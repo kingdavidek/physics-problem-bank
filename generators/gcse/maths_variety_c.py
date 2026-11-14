@@ -912,6 +912,76 @@ def gcse_prob_two_dice_product():
     return _space_question(6, 6, 'product', 'First', 'Second', intro, 'product')
 
 
+# Phase 4 of docs/GCSE_MATHS_VARIETY.md: the sample space and two-way table kinds as multiple choice (P1 gap rows).
+# Each wrong option is a computed slip with a verified note (scripts/gcse_verify/mcq_notes.py); the question and the
+# drawing are the practice item's, so the same solver and diagram check re-solve them.
+
+def _noted_choice(q, s, hint, marks, key, wrongs):
+    from generators.gcse.maths_bank_procedural_mcq import _letter_opts_tagged
+    opts, letter = _letter_opts_tagged(key, wrongs, lambda v: _frac_text(Fraction(v)))
+    return q, s + f' Answer: <strong>{letter}</strong>', hint, marks, {'type': 'choice', 'options': opts, 'correct': letter}
+
+
+def gcse_prob_mcq_sample_space():
+    """Two spinners or two dice, the total: the probability of an event read from the sample space (MCQ, F and I)."""
+    n1, n2 = random.choice([(3, 4), (4, 4), (3, 5), (4, 5), (6, 6)])
+    events = _space_event('sum', n1, n2)
+    while True:
+        text, test = events[random.randrange(len(events))]
+        totals = [a + b for a in range(1, n1 + 1) for b in range(1, n2 + 1)]
+        hits = sum(1 for v in totals if test(v))
+        distinct = len(set(totals))
+        fav = len({v for v in totals if test(v)})                 # the different totals that fit
+        if 2 <= hits <= n1 * n2 - 2 and Fraction(fav, distinct) != Fraction(hits, n1 * n2):
+            break
+    names = ('First', 'Second') if n1 == n2 == 6 else ('A', 'B')
+    if n1 == n2 == 6:
+        intro = 'Two fair six-sided dice are rolled and the scores are added. The sample space diagram shows every total.'
+    else:
+        intro = (f'Spinner A is numbered 1 to {n1} and spinner B is numbered 1 to {n2}. Both are fair. They are spun and '
+                 f'the scores are added. The sample space diagram shows every total.')
+    svg = _space_svg(n1, n2, 'sum', *names)
+    q = f'{intro}<br>{svg}<br>What is the probability that the total is {text}?'
+    s = (f'There are {n1} × {n2} = {n1 * n2} equally likely outcomes. {hits} of them give a total {text}, so the '
+         f'probability is {_frac_text(Fraction(hits, n1 * n2))}.')
+    key = Fraction(hits, n1 * n2)
+    wrongs = [(Fraction(fav, distinct), 'prob.space_distinct_totals'), (Fraction(hits, n1 + n2), 'mcq.prob_outcomes_added'),
+              (Fraction(n1 * n2 - hits, n1 * n2), 'mcq.prob_complement_given')]
+    record('prob_sample_space', n1=n1, n2=n2, op='sum', event_word=text)
+    return _noted_choice(q, s, 'Every cell of the table is one equally likely outcome. Count the cells that fit.', 2, key, wrongs)
+
+
+def gcse_stats_mcq_two_way_read():
+    """A two-way table: the total of one row or one column (MCQ, F and I)."""
+    spec = random.choice(_TWO_WAY)
+    rows_, cols, person, phrase = spec['rows'], spec['cols'], spec['person'], spec['plural']
+    while True:
+        cells = _two_way_cells()
+        if len({sum(cells[0]), sum(cells[1]), *(cells[0][j] + cells[1][j] for j in range(3))}) == 5:
+            break
+    svg = _two_way_svg(spec, cells)
+    if random.random() < 0.5:
+        i = random.randrange(2)
+        key = sum(cells[i])
+        ask = f'How many {spec["groups"][i]} are there altogether?'
+        s = f'Add along the {rows_[i]} row: {" + ".join(str(v) for v in cells[i])} = {key}.'
+        wrongs = [(cells[0][i] + cells[1][i], 'stats.two_way_other_way'), (sum(map(sum, cells)), 'mcq.two_way_whole_table'),
+                  max(cells[i])]
+        record('stats_two_way_read', cells=cells, ask='row', index=i, group_word=spec['groups'][i], derived=('index',))
+    else:
+        j = random.randrange(3)
+        key = cells[0][j] + cells[1][j]
+        ask = f'How many {_people(person)} {phrase[cols[j]]} altogether?'
+        s = f'Add down the {cols[j]} column: {cells[0][j]} + {cells[1][j]} = {key}.'
+        k = j if j < 2 else 1
+        wrongs = [(sum(cells[k]), 'stats.two_way_other_way'), (sum(map(sum, cells)), 'mcq.two_way_whole_table'),
+                  max(cells[0][j], cells[1][j])]
+        record('stats_two_way_read', cells=cells, ask='col', index=j, group_word=phrase[cols[j]], derived=('index',))
+    q = (f'The two-way table shows information about some {_people(person)}, sorted by {spec["row_word"]} and '
+         f'{spec["col_word"]}.<br>{svg}<br>{ask}')
+    return _noted_choice(q, s, 'Find the row or column for the group asked about, then add every number along it.', 1, key, wrongs)
+
+
 _FREQ_TREE = [
     # (people, group 1, group 2, property, not property, relative pronoun)
     ('people', 'adults', 'children', 'are vegetarian', 'are not vegetarian', 'who'),

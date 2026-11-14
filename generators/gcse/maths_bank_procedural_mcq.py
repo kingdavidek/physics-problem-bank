@@ -1026,3 +1026,9 @@ _INTERMEDIATE_FNS = {
     "trigonometry": [_trig_proc_find_side, _trig_proc_exact],
 }
 _BAND_FNS = {"foundational": _FOUNDATIONAL_FNS, "intermediate": _INTERMEDIATE_FNS}
+
+# Phase 4 of docs/GCSE_MATHS_VARIETY.md: the new procedural kinds join the lists above (appended, so every existing
+# generator keeps its place). Imported last: maths_mcq_growth uses the option helpers defined in this module.
+from generators.gcse import maths_mcq_growth as _growth  # noqa: E402
+_growth.register(_PROCEDURAL, _FOUNDATIONAL_FNS, _INTERMEDIATE_FNS)
+

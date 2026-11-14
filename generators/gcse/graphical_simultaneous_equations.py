@@ -9,6 +9,7 @@ import math
 import random
 from generators.shared.answer_checkers import linear_format_hint
 from generators.shared.utils import make_problem
+from generators.gcse import maths_mcq_growth as _G
 from generators.shared.verify_hook import record, verifies
 from models import svg_kit
 from generators.gcse.maths_variety_b import _lin, _quad
@@ -1033,6 +1034,8 @@ _GSIM_MCQ_POOL = [
     _gsim_mcq_find_intersection,
     _gsim_mcq_parallel_zero,
     _gsim_mcq_tangent_count,
+    _G.gsim_mcq_point_on_both,          # Phase 4 of docs/GCSE_MATHS_VARIETY.md (maths_mcq_growth)
+    _G.gsim_mcq_cross_horizontal,
 ]
 
 # Phase 2 (2026-10-27): each band has its own list of the 8 generators (before, every band served the first four).
@@ -1040,7 +1043,8 @@ _GSIM_MCQ_POOL = [
 # intersection and a point on a line and a parabola are the middle and top; the tangent (one solution) is the top.
 _GSIM_MCQ_BANDS = {
     "foundational": [_gsim_mcq_read_coords, _gsim_mcq_solution_meaning, _gsim_mcq_parallel_count,
-                     _gsim_mcq_parallel_zero, _gsim_mcq_parabola_intersections],
+                     _gsim_mcq_parallel_zero, _gsim_mcq_parabola_intersections, _G.gsim_mcq_point_on_both,
+                     _G.gsim_mcq_cross_horizontal],
     "intermediate": [_gsim_mcq_find_intersection, _gsim_mcq_parabola_intersections, _gsim_mcq_parabola_point,
                      _gsim_mcq_read_coords, _gsim_mcq_parallel_zero, _gsim_mcq_parallel_count],
     "difficult": [_gsim_mcq_tangent_count, _gsim_mcq_parabola_point, _gsim_mcq_find_intersection,

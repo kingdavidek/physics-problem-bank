@@ -818,6 +818,81 @@ def _cts_mcq_force():
     return q, sol, "Divide both sides by the other factor.", 2, opts, correct_letter
 
 
+# Phase 4 of docs/GCSE_MATHS_VARIETY.md: five more kinds (two first steps, a bracket, the subject on both sides).
+
+def _cts_options(correct, wrong):
+    forms = wrong + [correct]
+    random.shuffle(forms)
+    letters = "ABCD"
+    correct_letter = letters[forms.index(correct)]
+    return [f"{letters[i]}  {forms[i]}" for i in range(4)], correct_letter
+
+
+@verifies('alg', task='rearrange')
+def _cts_mcq_perimeter():
+    """P = 2l + 2w, make w the subject (F)."""
+    correct = r"\(w = \dfrac{P - 2l}{2}\)"
+    wrong = [r"\(w = \dfrac{P - l}{2}\)", r"\(w = \dfrac{P}{2} - 2l\)", r"\(w = \dfrac{P + 2l}{2}\)"]
+    opts, letter = _cts_options(correct, wrong)
+    q = r"The perimeter of a rectangle is \(P = 2l + 2w\). Make \(w\) the subject."
+    sol = rf"Take away \(2l\): \(2w = P - 2l\). Divide by 2: <strong>{correct}</strong>. Answer: <strong>{letter}</strong>"
+    return q, sol, "Undo the + 2l first, then undo the × 2.", 2, opts, letter
+
+
+@verifies('alg', task='rearrange')
+def _cts_mcq_over_number():
+    """y = (x + a)/b, make x the subject (F)."""
+    a, b = random.randint(2, 9), random.randint(2, 6)
+    correct = rf"\(x = {b}y - {a}\)"
+    wrong = [rf"\(x = {b}(y - {a})\)", rf"\(x = \dfrac{{y}}{{{b}}} - {a}\)", rf"\(x = {b}y + {a}\)"]
+    opts, letter = _cts_options(correct, wrong)
+    q = rf"Make \(x\) the subject of \(y = \dfrac{{x + {a}}}{{{b}}}\)."
+    sol = rf"Multiply by {b}: \({b}y = x + {a}\). Take away {a}: <strong>{correct}</strong>. Answer: <strong>{letter}</strong>"
+    return q, sol, "Clear the fraction first by multiplying both sides.", 2, opts, letter
+
+
+@verifies('alg', task='rearrange')
+def _cts_mcq_bracket():
+    """y = a(x − b), make x the subject (I)."""
+    a, b = random.randint(2, 6), random.randint(2, 9)
+    correct = rf"\(x = \dfrac{{y}}{{{a}}} + {b}\)"
+    wrong = [rf"\(x = \dfrac{{y}}{{{a}}} - {b}\)", rf"\(x = \dfrac{{y - {b}}}{{{a}}}\)", rf"\(x = {a}y + {b}\)"]
+    opts, letter = _cts_options(correct, wrong)
+    q = rf"Make \(x\) the subject of \(y = {a}(x - {b})\)."
+    sol = rf"Divide by {a}: \(\dfrac{{y}}{{{a}}} = x - {b}\). Add {b}: <strong>{correct}</strong>. Answer: <strong>{letter}</strong>"
+    return q, sol, "Undo the bracket's multiplier first, then the subtraction inside it.", 2, opts, letter
+
+
+@verifies('alg', task='rearrange')
+def _cts_mcq_both_sides():
+    """a x + y = b x + c with x on both sides (D)."""
+    b = random.randint(1, 4)
+    a = b + random.randint(2, 5)
+    c = random.randint(2, 12)
+    d = a - b
+    bx = 'x' if b == 1 else f'{b}x'
+    correct = rf"\(x = \dfrac{{{c} - y}}{{{d}}}\)"
+    wrong = [rf"\(x = \dfrac{{{c} + y}}{{{d}}}\)", rf"\(x = \dfrac{{y - {c}}}{{{d}}}\)", rf"\(x = \dfrac{{{c} - y}}{{{a + b}}}\)"]
+    opts, letter = _cts_options(correct, wrong)
+    q = rf"Make \(x\) the subject of \({a}x + y = {bx} + {c}\)."
+    sol = (rf"Collect the \(x\) terms on one side: \({a}x - {bx} = {c} - y\), so \({d}x = {c} - y\). "
+           rf"Divide by {d}: <strong>{correct}</strong>. Answer: <strong>{letter}</strong>")
+    return q, sol, "Get every x term on one side and everything else on the other.", 3, opts, letter
+
+
+@verifies('alg', task='rearrange')
+def _cts_mcq_fraction_both():
+    """y = (x + a)/(x − b): the subject appears twice (D)."""
+    a, b = random.randint(1, 7), random.randint(1, 6)
+    correct = rf"\(x = \dfrac{{{a} + {b}y}}{{y - 1}}\)"
+    wrong = [rf"\(x = \dfrac{{{a} - {b}y}}{{y - 1}}\)", rf"\(x = \dfrac{{{a} + {b}y}}{{y + 1}}\)", rf"\(x = \dfrac{{{a} + {b}}}{{y - 1}}\)"]
+    opts, letter = _cts_options(correct, wrong)
+    q = rf"Make \(x\) the subject of \(y = \dfrac{{x + {a}}}{{x - {b}}}\)."
+    sol = (rf"Multiply by \(x - {b}\): \(xy - {b}y = x + {a}\). Collect the \(x\) terms: \(xy - x = {a} + {b}y\), so "
+           rf"\(x(y - 1) = {a} + {b}y\). Divide by \(y - 1\): <strong>{correct}</strong>. Answer: <strong>{letter}</strong>")
+    return q, sol, "Multiply out the fraction, collect the x terms, then factorise x out.", 4, opts, letter
+
+
 _CTS_MCQ_POOL = [
     _cts_mcq_y_mx_c,
     _cts_mcq_vuat,
@@ -831,6 +906,11 @@ _CTS_MCQ_POOL = [
     _cts_mcq_pythagoras,
     _cts_mcq_speed,
     _cts_mcq_force,
+    _cts_mcq_perimeter,            # Phase 4 of docs/GCSE_MATHS_VARIETY.md
+    _cts_mcq_over_number,
+    _cts_mcq_bracket,
+    _cts_mcq_both_sides,
+    _cts_mcq_fraction_both,
 ]
 
 # Phase 2 (2026-10-27): each band has its own list of the 12 generators (slot i is list[i % len]); before, every band
@@ -839,11 +919,11 @@ _CTS_MCQ_POOL = [
 # a half and a root together (E = 1/2 m v^2, c^2 = a^2 + b^2) are the top band.  All twelve are reachable.
 _CTS_MCQ_BANDS = {
     "foundational": [_cts_mcq_force, _cts_mcq_two_step, _cts_mcq_y_mx_c, _cts_mcq_triangle_h,
-                     _cts_mcq_circumference, _cts_mcq_vuat],
+                     _cts_mcq_circumference, _cts_mcq_vuat, _cts_mcq_perimeter, _cts_mcq_over_number],
     "intermediate": [_cts_mcq_vuat, _cts_mcq_triangle_h, _cts_mcq_circumference, _cts_mcq_speed,
-                     _cts_mcq_density, _cts_mcq_inverse, _cts_mcq_sqrt_r],
+                     _cts_mcq_density, _cts_mcq_inverse, _cts_mcq_sqrt_r, _cts_mcq_bracket],
     "difficult": [_cts_mcq_kinetic, _cts_mcq_pythagoras, _cts_mcq_sqrt_r, _cts_mcq_inverse,
-                  _cts_mcq_density, _cts_mcq_speed],
+                  _cts_mcq_density, _cts_mcq_speed, _cts_mcq_both_sides, _cts_mcq_fraction_both],
 }
 
 

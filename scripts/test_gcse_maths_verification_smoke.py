@@ -43,7 +43,7 @@ from gcse_verify import (core, coverage, engine, forms, harness, mcq, options, o
 from gcse_verify import (solvers_algebra, solvers_bank, solvers_bank_algebra, solvers_bank_geometry, solvers_proofs,  # noqa: E402,F401
                          solvers_bank_number, solvers_geometry, solvers_number, solvers_probability,
                          solvers_loci, solvers_shapes, solvers_stats, solvers_transform, solvers_variety_b,
-                         solvers_variety_c, solvers_variety_c2, solvers_vectors)  # (register the solvers)
+                         solvers_variety_c, solvers_variety_c2, solvers_vectors, solvers_mcq_growth)  # (register the solvers)
 from gcse_verify.latex import plain  # noqa: E402
 from gcse_verify.registry import DIAGRAM_CHECKS  # noqa: E402
 
@@ -1153,6 +1153,33 @@ def run_checks(args, wanted):
         tally['mcq_direct_verified'] = len(direct_ok)
         tally['mcq_direct_total'] = len(direct)
 
+        # Phase 4 of docs/GCSE_MATHS_VARIETY.md: a direct slot that draws from several band entries has each entry
+        # verified on its own seeds, so no entry is left to the luck of the slot's draw.
+        n_entries = 0
+        for slug in mcq.DIRECT_TOPICS:
+            if slug not in register.VERIFIED_TOPICS:
+                continue
+            for tier in harness.TIERS:
+                for slot_name, entries in mcq.direct_entries(slug, tier).items():
+                    for entry in entries:
+                        n_entries += 1
+                        label = f'{slug}/{tier}/{slot_name}/{entry.__name__}'
+                        for r in range(base, base + cfg['mcq_direct']):
+                            try:
+                                p, recs = harness.generate_callable(slug, entry, zlib.crc32(label.encode()) + r)
+                            except Exception as exc:
+                                issue('mcq_key', f'{label}#{r}', f'generator raised {exc!r}')
+                                continue
+                            o = engine.verify_problem(p, recs)
+                            if o.status != 'verified':
+                                for kind, msg in o.findings or [('norecord', 'no record() call reached')]:
+                                    name = 'stated_accuracy' if kind == 'accuracy' else 'mcq_key'
+                                    issue(name, f'{label}#{r}', f'[{kind}] {msg} :: {plain(p["question"])[-90:]!r}')
+                            else:
+                                for m in keys_exact_or_stated(p, o):
+                                    issue('stated_accuracy', f'{label}#{r}', m)
+        tally['mcq_direct_entries'] = n_entries
+
         n_proc = 0
         for slug in sorted(mcq.BANK_REFS):
             for fn in mcq.procedural(slug):
@@ -1163,7 +1190,7 @@ def run_checks(args, wanted):
                     except Exception as exc:
                         issue('mcq_key', f'{slug}/{fn.__name__}#{r}', f'raised {exc!r}')
                         continue
-                    if r - base < PROC_SAMPLES:
+                    if base == 0 and r < PROC_SAMPLES:        # the variety measure reads fixed seeds (section 8 below)
                         proc_samples.setdefault(slug, {}).setdefault(fn.__name__, []).append(
                             (o.records[-1]['family'] if o.records else '', variety.template(o.problem.get('question', ''))))
                     if o.status != 'verified':
@@ -1711,11 +1738,13 @@ def run_checks(args, wanted):
         t_variety = time.perf_counter()
         vcache = [c for c in cache if c[1] < base + cfg['variety_runs']]
         pr = variety.practice(practice, vcache)
-        if not proc_samples:                                # --only variety: the procedural functions are not run by the MCQ check
+        # --only variety, --seed or --deep: the procedural draws the measure reads are made here, on the fixed seeds of the
+        # default run (Phase 4: generators with several templates made the count, and so the ratchet, depend on the seed)
+        if not proc_samples:
             from generators.gcse.maths_bank_procedural_mcq import procedural_mcq_for  # noqa: F401
             for slug in sorted(mcq.BANK_REFS):
                 for fn in mcq.procedural(slug):
-                    for r in range(base, base + PROC_SAMPLES):
+                    for r in range(PROC_SAMPLES):
                         p_, recs_ = harness.generate_callable(slug, fn, zlib.crc32(f'{slug}/difficult/{fn.__name__}'.encode()) + r)
                         proc_samples.setdefault(slug, {}).setdefault(fn.__name__, []).append(
                             (recs_[-1]['family'] if recs_ else '', variety.template(p_['question'])))

@@ -197,6 +197,9 @@ HINT_LONG_WORD_ALLOW = frozenset({
     'semicircle', 'quadrilateral', 'perimeters',
     # Phase 5c (misconception_5b): words the question itself uses ("significant figures", "sum to infinity")
     'significant', 'infinity',
+    # Phase 4 of docs/GCSE_MATHS_VARIETY.md (MCQ notes): words the question itself uses ("an isosceles triangle",
+    # "the front elevation")
+    'isosceles', 'elevation',
 })
 EXCLAIM_MAX_SHARE = 0.25  # at most one Zorp line in four carries a "!"
 # Words of 4+ syllables are allowed only from this list (physics terms and placeholders).

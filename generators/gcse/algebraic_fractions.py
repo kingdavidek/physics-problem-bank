@@ -847,6 +847,57 @@ def _af_mcq_solve_over_number():
     return q, sol, "Multiply both sides by the denominator first, then subtract.", 2, opts, correct_letter
 
 
+# Phase 4 of docs/GCSE_MATHS_VARIETY.md: two more difficult kinds (factorise top and bottom; solve by cross-multiplying).
+
+@verifies('alg', task='simplify', form=None)
+def _af_mcq_quadratic_over_square():
+    """(x² + (p + q)x + pq) / (x² − p²) = (x + q) / (x − p) (D)."""
+    p_, q_ = random.sample(range(1, 7), 2)
+    num = f"x^2 + {p_ + q_}x + {p_ * q_}"
+    den = f"x^2 - {p_ * p_}"
+    correct = rf"\({_frac(f'x + {q_}', f'x - {p_}')}\)"
+    wrong = [rf"\({_frac(f'x + {q_}', f'x + {p_}')}\)", rf"\({_frac(f'x + {p_}', f'x - {p_}')}\)",
+             rf"\({_frac(f'x - {q_}', f'x - {p_}')}\)"]
+    forms = wrong + [correct]
+    random.shuffle(forms)
+    letters = "ABCD"
+    correct_letter = letters[forms.index(correct)]
+    opts = [f"{letters[i]}  {forms[i]}" for i in range(4)]
+    q = rf"Simplify {_math(_frac(num, den))}."
+    sol = (rf"Factorise both: the top is \((x + {p_})(x + {q_})\) and the bottom is \((x + {p_})(x - {p_})\), a "
+           rf"difference of two squares. Cancel \((x + {p_})\): <strong>{correct}</strong>. Answer: <strong>{correct_letter}</strong>")
+    return q, sol, "Factorise the top and the bottom fully before you cancel anything.", 3, opts, correct_letter
+
+
+@verifies('alg', task='solve_linear')
+def _af_mcq_solve_cross():
+    """a / (x + b) = c / (x − d), solved by cross-multiplying (D)."""
+    while True:
+        a, c = random.randint(2, 7), random.randint(2, 7)
+        b, d = random.randint(1, 6), random.randint(1, 6)
+        if a != c and (a * d + c * b) % (a - c) == 0:
+            x = (a * d + c * b) // (a - c)
+            if x not in (-b, d) and abs(x) <= 30:
+                break
+    correct = rf"\(x = {x}\)"
+    wrong_vals = []
+    for v in (-x, x + 1, (a * d - c * b) // (a - c) if (a * d - c * b) % (a - c) == 0 else x - 2, x - 1):
+        if v != x and v not in wrong_vals:
+            wrong_vals.append(v)
+    wrong = [rf"\(x = {v}\)" for v in wrong_vals[:3]]
+    forms = wrong + [correct]
+    random.shuffle(forms)
+    letters = "ABCD"
+    correct_letter = letters[forms.index(correct)]
+    opts = [f"{letters[i]}  {forms[i]}" for i in range(4)]
+    tex = _frac(str(a), f"x + {b}") + " = " + _frac(str(c), f"x - {d}")
+    q = rf"Solve {_math(tex)}."
+    sol = (rf"Cross-multiply: \({a}(x - {d}) = {c}(x + {b})\), so \({a}x - {a * d} = {c}x + {c * b}\) and "
+           rf"\({'' if a - c == 1 else '-' if a - c == -1 else a - c}x = {a * d + c * b}\). So <strong>{correct}</strong>. "
+           rf"Answer: <strong>{correct_letter}</strong>")
+    return q, sol, "Multiply both sides by both denominators (cross-multiply), then solve the linear equation.", 4, opts, correct_letter
+
+
 _AF_MCQ_POOL = [
     _af_mcq_cancel,
     _af_mcq_add_same,
@@ -859,6 +910,8 @@ _AF_MCQ_POOL = [
     _af_mcq_unlike_add,
     _af_mcq_common_factor_cancel,
     _af_mcq_solve_over_number,
+    _af_mcq_quadratic_over_square,     # Phase 4 of docs/GCSE_MATHS_VARIETY.md
+    _af_mcq_solve_cross,
 ]
 
 # Phase 2 (2026-10-27): each band has its own list of the 11 generators (3 added to give a ten-question quiz enough kinds) (before, every band served the first four).
@@ -871,7 +924,7 @@ _AF_MCQ_BANDS = {
     "intermediate": [_af_mcq_multiply, _af_mcq_divide, _af_mcq_unlike_add, _af_mcq_factor_cancel,
                      _af_mcq_diff_squares, _af_mcq_subtract_same, _af_mcq_common_factor_cancel],
     "difficult": [_af_mcq_factor_cancel, _af_mcq_diff_squares, _af_mcq_solve, _af_mcq_unlike_add,
-                  _af_mcq_divide, _af_mcq_cancel],
+                  _af_mcq_divide, _af_mcq_cancel, _af_mcq_quadratic_over_square, _af_mcq_solve_cross],
 }
 
 

@@ -4,7 +4,7 @@ What a pupil meets, not whether it is right: how many genuinely different kinds 
 often a seven-question practice queue repeats a kind, how many kinds a multiple-choice band serves, and how often
 a lesson quiz asks the same kind twice.  Everything here reads problems the verification smoke has already
 generated (practice, quizzes) or enumerates the pools structurally (the static MCQ banks); the only generation it
-does itself is 4 fixed-seed draws per directly generated MCQ slot.
+does itself is 8 fixed-seed draws per directly generated MCQ slot.
 
 Definitions (the plan's section 2):
 
@@ -38,7 +38,8 @@ from . import harness, mcq, register
 
 TIERS = harness.TIERS
 QUEUE_LENGTH = 7
-MCQ_SAMPLES_PER_SLOT = 4          # fixed-seed draws per directly generated MCQ slot (not offset by --seed or --deep)
+MCQ_SAMPLES_PER_SLOT = 8          # fixed-seed draws per directly generated MCQ slot (not offset by --seed or --deep);
+                                  # 4 until Phase 4, when bands of eight kinds or more needed more draws to be seen
 MCQ_SAMPLE_BASE = 9000
 
 flat = question_kind.flat                   # the text work lives in generators/shared/question_kind.py (the quiz builder uses it)
@@ -327,8 +328,21 @@ def practice(slots, cache, exempt=None):
 def mcq_samples(slots, per_slot=MCQ_SAMPLES_PER_SLOT):
     """{(slug, tier): [(family, template)]} from fixed-seed draws of every directly generated MCQ slot."""
     out = collections.defaultdict(list)
+    entries = {}
     for s in slots:
         if s.mode != 'mcq' or s.slug not in mcq.DIRECT_TOPICS or s.slug not in register.VERIFIED_TOPICS:
+            continue
+        if (s.slug, s.tier) not in entries:
+            entries[(s.slug, s.tier)] = mcq.direct_entries(s.slug, s.tier)
+        several = entries[(s.slug, s.tier)].get(s.fn)
+        if several:                                 # a slot that draws from several band entries: sample each one
+            for entry in several:
+                for i in range(per_slot):
+                    try:
+                        p, recs = harness.generate_callable(s.slug, entry, MCQ_SAMPLE_BASE + i)
+                    except Exception:
+                        continue
+                    out[(s.slug, s.tier)].append((recs[-1]['family'] if recs else '', template(p.get('question', ''))))
             continue
         for i in range(per_slot):
             try:

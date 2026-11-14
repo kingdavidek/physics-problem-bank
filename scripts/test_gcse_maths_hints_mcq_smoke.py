@@ -62,6 +62,7 @@ START = time.time()
 BUDGET_SECONDS = 12.0
 SEEDS = 5                       # per generator for the verification (the build notes were run with 40)
 COVERAGE_FLOOR = 0.50           # share of procedural distractors of waves A and B with a verified note
+GROWTH_FLOOR = 0.60             # share of the Phase 4 variety distractors (maths_mcq_growth) with a verified note
 
 WAVES = ('mensuration', 'pythagoras', 'trigonometry', 'number', 'fdp', 'decimals', 'bidmas', 'compound_measures',
          'ratio_proportion')
@@ -175,7 +176,10 @@ BANK_PINS = {
 # Moved again on 2026-11-03 (whole-change review pass 3) for number_mcq 6 (money to the penny; its third option is the
 # decrease slip, no longer a repeat) and _sim_proc_elimination (equations labelled (1) and (2); subtract (1) from (2)).
 # 2026-11-03: re-pinned after em dashes were removed from step labels and hints in maths_bank_procedural_mcq.py (text only)
-DRIFT_PIN = '1fedb043e3a069ca'
+# 2026-11-14: re-pinned for Phase 4 of docs/GCSE_MATHS_VARIETY.md. The new generators of maths_mcq_growth.py join the
+# wave topics' lists (17 new labels), and the scope now reaches number types 19 to 23 and ratio types 10 to 15; a
+# per-label hash against the tree before Phase 4 shows no existing label moved (number 1 to 18, ratio 1 to 12).
+DRIFT_PIN = '2f45b67fa0ee64a7'
 
 ISSUES = collections.defaultdict(list)
 
@@ -222,8 +226,8 @@ def scope():
     for slug in WAVES:
         for fn in P.procedural_mcq_for(slug):
             out.append((slug, fn.__name__, fn))
-    out += [('number', f'number_mcq_{k}', lambda k=k: N.number_mcq(k)) for k in range(1, 19)]
-    out += [('ratio_proportion', f'ratio_mcq_{k}', lambda k=k: N.ratio_proportion_mcq(k)) for k in range(1, 10)]
+    out += [('number', f'number_mcq_{k}', lambda k=k: N.number_mcq(k)) for k in range(1, 24)]       # 19 to 23: Phase 4
+    out += [('ratio_proportion', f'ratio_mcq_{k}', lambda k=k: N.ratio_proportion_mcq(k)) for k in range(1, 16)]   # 13 to 15
     return out
 
 
@@ -233,7 +237,8 @@ def scope():
 
 def check_catalogue():
     used = set()
-    for rel in ('generators/gcse/maths_bank_procedural_mcq.py', 'generators/gcse/maths_num_stats_prob_rat.py'):
+    for rel in ('generators/gcse/maths_bank_procedural_mcq.py', 'generators/gcse/maths_num_stats_prob_rat.py',
+                'generators/gcse/maths_mcq_growth.py', 'generators/gcse/maths_variety_c.py'):   # Phase 4 of docs/GCSE_MATHS_VARIETY.md
         used |= set(re.findall(r"'((?:mcq|bank)\.[a-z0-9_]+)'", read(rel)))
     used |= {r[0] for r in COPY.BANK_WHY}
     for note_id in sorted(used):
@@ -295,6 +300,38 @@ def check_catalogue():
 # ─────────────────────────────────────────────────────────────────────────────
 # verified notes and coverage
 # ─────────────────────────────────────────────────────────────────────────────
+
+def check_growth():
+    """Phase 4 of docs/GCSE_MATHS_VARIETY.md: every note on a new procedural MCQ (generators/gcse/maths_mcq_growth.py,
+    all topics, not only waves A and B) verifies, and at least GROWTH_FLOOR of their distractors carry one."""
+    from generators.gcse import maths_mcq_growth as G
+    total = ok = 0
+    kinds = list(G.ALL) + [(slug, fn) for slug, _label, fn in G.phase4_direct()]    # with the direct topics' new kinds
+    for slug, fn in kinds:
+        for seed in range(SEEDS):
+            random.seed(2000 + seed)
+            with verify_hook.recording() as sink, ON.capture() as notes:
+                q, _sol, _hint, _marks, opts, letter = quiet(fn)
+            texts = {o[0]: o[3:] for o in opts}
+            key = texts[letter]
+            total += len(opts) - 1
+            for text, note_id in notes.items():
+                if text not in texts.values() or text == key:
+                    issue('growth', fn.__name__, f'note {note_id} on a missing option or on the key ({text!r})')
+                    continue
+                good, why = False, 'the generator recorded no inputs'
+                for rec in sink:
+                    good, why = V.verify_option(note_id, rec['family'], rec['inputs'], text, key)
+                    if good:
+                        break
+                if good:
+                    ok += 1
+                else:
+                    issue('growth', f'{slug}/{fn.__name__} seed {seed}', f'{note_id} on {text!r} is not verified: {why} (q {q[:50]!r})')
+    share = ok / max(total, 1)
+    expect('growth', 'coverage', share >= GROWTH_FLOOR, f'{ok} of {total} new distractors verified ({share:.0%}), floor {GROWTH_FLOOR:.0%}')
+    return ok, total, len(kinds)
+
 
 def check_verified():
     total = collections.Counter()
@@ -901,6 +938,7 @@ def main():
     from app import app
     check_catalogue()
     ok, total, by_wave = check_verified()
+    g_ok, g_total, g_fns = check_growth()
     check_review()
     check_bank()
     n_drift = check_drift()
@@ -913,6 +951,8 @@ def main():
           f'({ok / max(total, 1):.0%}, floor {COVERAGE_FLOOR:.0%}; {SEEDS} seeds per generator), {n_drift} drift samples, '
           f'{len(COPY.BANK_WHY)} bank rows, {elapsed:.1f}s (budget {BUDGET_SECONDS:g}s)')
     print('  by topic: ' + ', '.join(f'{k} {v[0]}/{v[1]}' for k, v in by_wave.items()))
+    print(f'  Phase 4 variety MCQs ({g_fns} new kinds, every topic): {g_ok} of {g_total} distractors have a '
+          f'verified note ({g_ok / max(g_total, 1):.0%}, floor {GROWTH_FLOOR:.0%})')
     print(f'  site.js {js} B (+{js - SITE_JS_BASE_BYTES}, cap +{SITE_JS_PHASE4_MAX_ADD})')
     if ISSUES:
         for check, lines in ISSUES.items():

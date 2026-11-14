@@ -1028,6 +1028,18 @@ def _ap_mcq_square_parity():
     return q, sol, "Try an even n and an odd n and see what happens to n squared.", 3, opts, letter
 
 
+@verifies('alg', task='simplify', form=None)
+def _ap_mcq_sum_two_evens():
+    """Phase 4 of docs/GCSE_MATHS_VARIETY.md: the sum of two even numbers 2m + 2n as 2(m + n) (F)."""
+    correct = r"\(2(m + n)\)"
+    wrong = [r"\(4mn\)", r"\(2(m + 2n)\)", r"\(m + n + 2\)"]
+    opts, letter = _ap_options(correct, wrong)
+    q = r"For any integers \(m\) and \(n\), the sum of two even numbers is \(2m + 2n\). This can also be written as:"
+    sol = (r"Take out the common factor 2: \(2m + 2n = 2(m + n)\). It is 2 times a whole number, so the sum of two even "
+           rf"numbers is always even. Answer: <strong>{letter}</strong>")
+    return q, sol, "Look for a factor that both terms share.", 2, opts, letter
+
+
 # One pool per band, so a lesson quiz (3 foundational, 4 intermediate, 3 difficult, no repeated question) is
 # never short of distinct questions. Every function here is re-solved by the verification test.
 _AP_MCQ_FOUNDATIONAL = [
@@ -1035,6 +1047,13 @@ _AP_MCQ_FOUNDATIONAL = [
     _ap_mcq_sum_consecutive,
     _ap_mcq_three_consecutive,
     _ap_mcq_proof_valid,
+    # Phase 4 of docs/GCSE_MATHS_VARIETY.md: a new first-step kind, and three intermediate kinds that are also the
+    # easiest part of the topic (the forms of consecutive odd or even numbers, a multiple of k, a counterexample by
+    # substitution); they stay in the intermediate band too
+    _ap_mcq_sum_two_evens,
+    _ap_mcq_consecutive_form,
+    _ap_mcq_multiple_expression,
+    _ap_mcq_counterexample_value,
 ]
 
 _AP_MCQ_INTERMEDIATE = [
@@ -1063,7 +1082,7 @@ _AP_MCQ_POOLS = {
 }
 
 # Kept for callers that want every multiple-choice generator in one list.
-_AP_MCQ_POOL = _AP_MCQ_FOUNDATIONAL + _AP_MCQ_INTERMEDIATE + _AP_MCQ_DIFFICULT
+_AP_MCQ_POOL = list(dict.fromkeys(_AP_MCQ_FOUNDATIONAL + _AP_MCQ_INTERMEDIATE + _AP_MCQ_DIFFICULT))   # each once
 
 
 def _ap_mcq_dispatch():

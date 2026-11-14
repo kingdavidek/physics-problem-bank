@@ -48,8 +48,8 @@ DIRECT_TOPICS = (
 #   ('index', n): positions 0..n-1 of a generator list, a band list holds positions
 #   ('pool', name): the functions of a pool list in the module, a band list holds functions
 REACH = {
-    'number': ('generators.gcse.maths_num_stats_prob_rat', '_NUMBER_MCQ_BANDS', ('types', 18)),
-    'ratio_proportion': ('generators.gcse.maths_num_stats_prob_rat', '_RATIO_MCQ_BANDS', ('types', 12)),
+    'number': ('generators.gcse.maths_num_stats_prob_rat', '_NUMBER_MCQ_BANDS', ('types', 23)),
+    'ratio_proportion': ('generators.gcse.maths_num_stats_prob_rat', '_RATIO_MCQ_BANDS', ('types', 15)),
     'statistics': ('generators.gcse.maths_num_stats_prob_rat', '_STATISTICS_MCQ_BANDS', ('index', 'statistics')),
     'probability': ('generators.gcse.maths_num_stats_prob_rat', '_PROBABILITY_MCQ_BANDS', ('index', 'probability')),
     'changing_the_subject': ('generators.gcse.changing_the_subject', '_CTS_MCQ_BANDS', ('pool', '_CTS_MCQ_POOL')),
@@ -61,6 +61,13 @@ REACH = {
     'quadratic_simultaneous_equations': ('generators.gcse.quadratic_simultaneous_equations', '_QSIM_MCQ_BANDS',
                                          ('pool', '_QSIM_MCQ_POOL')),
 }
+
+
+def direct_entries(slug, tier):
+    """{slot name: (entry, ...)} for the slots of a direct topic's band that draw from several band entries (Phase 4 of
+    docs/GCSE_MATHS_VARIETY.md, ``variant_utils``): each entry is a zero-argument MCQ function, verified on its own."""
+    variants = harness.topics()[slug]['variants_func'](tier, 'mcq') or []
+    return {v.__name__: tuple(v._mcq_direct_entries) for v in variants if getattr(v, '_mcq_direct_entries', None)}
 
 
 def reach(slug):

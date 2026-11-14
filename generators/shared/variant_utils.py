@@ -281,13 +281,30 @@ def mcq_variants_from_fn(
     ``slot_values`` is the band's own list of values (cycled if shorter than ``count``): slot ``i`` binds to
     ``slot_values[i % len(slot_values)]`` instead of the slot number, so the three bands of a topic can serve
     different generators (docs/GCSE_MATHS_VARIETY.md, 5.1).
+
+    A list longer than ``count`` (Phase 4 of the variety plan) gives slot ``i`` the values ``i, i + count, ...`` of
+    the list, and the slot draws one of them at random each time it runs (``_mcq_direct_entries`` names them, one
+    zero-argument callable per value, for the verification).  A slot with a single value behaves exactly as before:
+    it draws no random number of its own.
     """
     fns = []
     sig = inspect.signature(mcq_fn)
     use_slot = slot_param is not None and slot_param in sig.parameters
 
     for i in range(count):
-        if use_slot:
+        if use_slot and slot_values and len(slot_values) > count and len(slot_values[i::count]) > 1:
+            values = tuple(slot_values[i::count])
+
+            def _variant(svs=values, fn=mcq_fn, param=slot_param):
+                sv = random.choice(svs)
+                _MCQ_SOURCE.set((topic_slug, f"{param}={sv}"))
+                return fn(**{param: sv})
+
+            _variant.__name__ = f"{topic_slug}_mcq_{difficulty}_{i + 1}"
+            _variant._mcq_sources = frozenset((topic_slug, f"{slot_param}={v}") for v in values)
+            _variant._mcq_direct_entries = tuple(_bound_entry(mcq_fn, slot_param, v) for v in values)
+            _variant._randomizable = True
+        elif use_slot:
             if slot_values:
                 slot_value = slot_values[i % len(slot_values)]
             else:
@@ -313,14 +330,39 @@ def mcq_variants_from_fn(
     return fns
 
 
+def _bound_entry(fn, param, value):
+    """``fn(param=value)`` as a zero-argument callable named after the value (one entry of a multi-entry slot)."""
+    def entry():
+        return fn(**{param: value})
+    entry.__name__ = f"{getattr(fn, '__name__', 'mcq')}[{param}={value}]"
+    return entry
+
+
 def mcq_variants_from_pool(generator_fns, topic_slug, difficulty, count=TIER_VARIANT_COUNT):
-    """One queue slot per generator in ``generator_fns`` (cycled if needed)."""
+    """One queue slot per generator in ``generator_fns`` (cycled if needed).
+
+    A list longer than ``count`` (Phase 4 of the variety plan) gives slot ``i`` the generators ``i, i + count, ...``
+    and the slot draws one of them at random each time it runs; a slot with one generator draws no random number."""
     pool = list(generator_fns)
     if not pool:
         return []
 
     fns = []
     for i in range(count):
+        if len(pool) > count and len(pool[i::count]) > 1:
+            gens = tuple(pool[i::count])
+
+            def _variant(sources=gens):
+                source = random.choice(sources)
+                _MCQ_SOURCE.set((topic_slug, source.__name__))
+                return source()
+
+            _variant.__name__ = f"{topic_slug}_mcq_{difficulty}_{i + 1}"
+            _variant._mcq_sources = frozenset((topic_slug, g.__name__) for g in gens)
+            _variant._mcq_direct_entries = gens
+            _variant._randomizable = True
+            fns.append(_variant)
+            continue
         gen = pool[i % len(pool)]
 
         def _variant(source=gen):

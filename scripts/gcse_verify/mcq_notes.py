@@ -31,7 +31,7 @@ _POW = re.compile(rf'^\s*({_NUM})\s*\^\s*(-?\d+)\s*$')
 _FRAC = re.compile(r'^\s*(-?\d+)\s*/\s*(\d+)\s*$')
 _RATIO = re.compile(r'^\s*(\d+)\s*:\s*(\d+)\s*$')
 _INTERVAL = re.compile(rf'^\s*({_NUM})\s*(≤|<)\s*x\s*(≤|<)\s*({_NUM})\s*$')
-_PLAIN = re.compile(rf'^\s*(£)?\s*({_NUM})\s*(%|[A-Za-z][A-Za-z ]*)?\s*$')
+_PLAIN = re.compile(rf'^\s*(£)?\s*({_NUM})\s*(%|°|[A-Za-z][A-Za-z ]*)?\s*$')   # ° since Phase 4 of the variety plan (angle options)
 
 
 def F(x):
@@ -697,6 +697,720 @@ def _inverse_as_direct(i):
 def _work_not_shared(i):
     return vals(F(i['a']) * F(i['b']), unit='hours')
 
+
+# ---------------------------------------------------------------------------------------------
+# Phase 4 of docs/GCSE_MATHS_VARIETY.md (generators/gcse/maths_mcq_growth.py)
+# ---------------------------------------------------------------------------------------------
+
+def _fl(x):
+    return Fraction(round(float(x), 10)).limit_denominator(10 ** 10)
+
+
+def _trig_pair(i):
+    """(ratio, function) of the two sides a trig_angle record gives."""
+    if i.get('opp') is not None and i.get('adj') is not None:
+        return F(i['opp']) / F(i['adj']), 'tan'
+    if i.get('opp') is not None and i.get('hyp') is not None:
+        return F(i['opp']) / F(i['hyp']), 'sin'
+    return F(i['adj']) / F(i['hyp']), 'cos'
+
+
+def _trig_angle_value(i):
+    r, fn = _trig_pair(i)
+    g = {'sin': math.asin, 'cos': math.acos, 'tan': math.atan}[fn]
+    return math.degrees(g(float(r)))
+
+
+@slip('mcq.trig_other_angle', 'trig_angle')
+def _trig_other_angle(i):
+    return vals(_fl(90 - _trig_angle_value(i)))
+
+
+@slip('mcq.trig_wrong_inverse', 'trig_angle')
+def _trig_wrong_inverse(i):
+    r, fn = _trig_pair(i)
+    out = []
+    for name, g in (('sin', math.asin), ('cos', math.acos), ('tan', math.atan)):
+        if name != fn and (name == 'tan' or r <= 1):
+            out.append(_fl(math.degrees(g(float(r)))))
+    return vals(*out)
+
+
+@slip('mcq.trig_divided', 'trig_side')
+def _trig_divided(i):
+    if i['known_kind'] != 'hyp':
+        return []
+    return vals(_fl(float(F(i['known'])) / _sin_cos_tan(i['angle'])['sin' if i['find_kind'] == 'opp' else 'cos']))
+
+
+@slip('mcq.trig_multiplied', 'trig_side')
+def _trig_multiplied(i):
+    if i['find_kind'] != 'hyp':
+        return []
+    return vals(_fl(float(F(i['known'])) * _sin_cos_tan(i['angle'])['sin' if i['known_kind'] == 'opp' else 'cos']))
+
+
+@slip('mcq.trig_exact_value', 'trig_exact_expr')
+def _trig_exact_value(i):
+    m = re.fullmatch(r'(\d+) (sin 30|cos 60)° \+ (\d+) tan 45°', str(i['expr']))
+    if not m:
+        return []
+    a, b = F(m.group(1)), F(m.group(3))
+    return vals(a + b / 2, (a + b) / 2, a + b)
+
+
+
+# Phase 4, the other bank topics ------------------------------------------------------------------
+
+def _pair_of(opt):
+    m = re.fullmatch(r'\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)', opt.raw.replace('−', '-'))
+    return (F(m.group(1)), F(m.group(2))) if m else None
+
+
+def _col_is(x, y):
+    want = (F(x), F(y))
+    return Pred(lambda o: _pair_of(o) == want, f'({want[0]}, {want[1]})')
+
+
+def _set_is(*t):
+    want = sorted(F(v) for v in t)
+    return Pred(lambda o: sorted(F(v) for v in re.findall(r'\d+(?:\.\d+)?', o.raw)) == want, ', '.join(map(str, want)))
+
+
+@slip('pyth.subtracted_for_hyp', 'pyth_dist')
+def _dist_subtracted(i):
+    dx, dy = F(i['x2']) - F(i['x1']), F(i['y2']) - F(i['y1'])
+    return vals(_fl(math.sqrt(abs(dx * dx - dy * dy))))
+
+
+@slip('mcq.pyth_sum_test', 'pyth_right_set')
+def _right_set_sum(i):
+    return [_set_is(i['a'], i['b'], F(i['a']) + F(i['b']))]
+
+
+@slip('mcq.pyth_not_rooted', 'pyth_right_set')
+def _right_set_not_rooted(i):
+    return [_set_is(i['a'], i['b'], F(i['a']) ** 2 + F(i['b']) ** 2)]
+
+
+def _ab(i, p='a', q='b'):
+    return F(i[p + 'x']), F(i[p + 'y']), F(i[q + 'x']), F(i[q + 'y'])
+
+
+@slip('mcq.vec_added', 'vec_sub_options')
+def _vec_sub_added(i):
+    ax, ay, bx, by = _ab(i)
+    return [_col_is(ax + bx, ay + by)]
+
+
+@slip('mcq.vec_order_swapped', 'vec_sub_options')
+def _vec_sub_swapped(i):
+    ax, ay, bx, by = _ab(i)
+    return [_col_is(bx - ax, by - ay)]
+
+
+@slip('mcq.vec_order', 'vec_ab_options')
+def _vec_ab_order(i):
+    ax, ay, bx, by = _ab(i)
+    return [_col_is(ax - bx, ay - by)]
+
+
+@slip('mcq.vec_points_added', 'vec_ab_options')
+def _vec_ab_added(i):
+    ax, ay, bx, by = _ab(i)
+    return [_col_is(ax + bx, ay + by)]
+
+
+@slip('mcq.vec_components_swapped', 'vec_ab_options')
+def _vec_ab_swapped(i):
+    ax, ay, bx, by = _ab(i)
+    return [_col_is(by - ay, bx - ax)]
+
+
+@slip('mcq.vec_translate_back', 'vec_translate_options')
+def _vec_translate_back(i):
+    px, py, vx, vy = _ab(i, 'p', 'v')
+    return [_col_is(px - vx, py - vy)]
+
+
+@slip('mcq.vec_components_swapped', 'vec_translate_options')
+def _vec_translate_swapped(i):
+    px, py, vx, vy = _ab(i, 'p', 'v')
+    return [_col_is(px + vy, py + vx)]
+
+
+@slip('mcq.vec_scalar_missed', 'vec_combo_options')
+def _vec_scalar_missed(i):
+    m, n = F(i['m']), F(i['n'])
+    ax, ay, bx, by = _ab(i)
+    sgn = 1 if n > 0 else -1
+    return [_col_is(ax + n * bx, ay + n * by), _col_is(m * ax + sgn * bx, m * ay + sgn * by), _col_is(ax + sgn * bx, ay + sgn * by)]
+
+
+@slip('mcq.vec_added', 'vec_combo_options')
+def _vec_combo_added(i):
+    m, n = F(i['m']), F(i['n'])
+    ax, ay, bx, by = _ab(i)
+    return [_col_is(m * ax - n * bx, m * ay - n * by)] if n < 0 else []
+
+
+def _solve2(i):
+    a1, b1, c1, a2, b2, c2 = (F(i[k]) for k in ('a1', 'b1', 'c1', 'a2', 'b2', 'c2'))
+    det = a1 * b2 - a2 * b1
+    return (c1 * b2 - c2 * b1) / det, (a1 * c2 - a2 * c1) / det
+
+
+@slip('mcq.sim_other_unknown', 'sim_solve2')
+def _sim_other(i):
+    x, y = _solve2(i)
+    return vals(y if i['ask'] == 'x' else x)
+
+
+@slip('alg.sign_moved', 'sim_solve2')
+def _sim_sign_moved(i):
+    """y found from a2 x - y = c2 as c2 - a2 x: the sign of y lost."""
+    x, y = _solve2(i)
+    return vals(-y) if i['ask'] == 'y' and F(i['b2']) == -1 else []
+
+
+@slip('mcq.sim_not_divided', 'sim_solve2')
+def _sim_not_divided(i):
+    """Equal y terms: the difference of the totals taken as the price of one x."""
+    return vals(F(i['c1']) - F(i['c2'])) if i['ask'] == 'x' and F(i['b1']) == F(i['b2']) else []
+
+
+@slip('mcq.sim_rhs_not_multiplied', 'sim_solve2')
+def _sim_rhs(i):
+    """The second equation multiplied by b1 on the left only, then taken away."""
+    a1, b1, c1, a2, b2, c2 = (F(i[k]) for k in ('a1', 'b1', 'c1', 'a2', 'b2', 'c2'))
+    if i['ask'] != 'x' or b2 != 1 or a1 == b1 * a2:
+        return []
+    return vals((c1 - c2) / (a1 - b1 * a2))
+
+
+@slip('mcq.sim_other_unknown', 'sim_sum_diff')
+def _sum_diff_other(i):
+    s, d = F(i['s']), F(i['d'])
+    return vals((s - d) / 2 if i['ask'] == 'larger' else (s + d) / 2)
+
+
+@slip('mcq.sim_not_halved', 'sim_sum_diff')
+def _sum_diff_not_halved(i):
+    s, d = F(i['s']), F(i['d'])
+    return vals(s + d if i['ask'] == 'larger' else s - d)
+
+
+@slip('alg.lin_wrong_inverse', 'eq_div_two_step')
+def _div_wrong_inverse(i):
+    return vals((F(i['c']) - F(i['b'])) / F(i['a']))
+
+
+@slip('alg.lin_sign_moved', 'eq_div_two_step')
+def _div_sign_moved(i):
+    return vals(F(i['a']) * (F(i['c']) + F(i['b'])))
+
+
+@slip('eq.think_undo_order', 'eq_div_two_step')
+def _div_undo_order(i):
+    return vals(F(i['a']) * F(i['c']) - F(i['b']))
+
+
+@slip('alg.lin_bracket_partial', 'eq_bracket_both')
+def _bracket_partial(i):
+    k, p, c, d = (F(i[n]) for n in 'kpcd')
+    return vals((d - p) / (k - c))
+
+
+@slip('alg.lin_sign_moved', 'eq_bracket_both')
+def _bracket_sign_moved(i):
+    k, p, c, d = (F(i[n]) for n in 'kpcd')
+    return vals((d - k * p) / (k + c), (d + k * p) / (k - c))
+
+
+_UNDO_OP = {'+': lambda v, n: v - n, '-': lambda v, n: v + n, '*': lambda v, n: v / n, '/': lambda v, n: v * n}
+_DO_OP = {'+': lambda v, n: v + n, '-': lambda v, n: v - n, '*': lambda v, n: v * n, '/': lambda v, n: v / n}
+
+
+@slip('eq.think_undo_order', 'eq_think')
+def _think_order(i):
+    v = F(i['result'])
+    for op, n in i['steps']:                      # undone first step first
+        v = _UNDO_OP[op](v, F(n))
+    return vals(v)
+
+
+@slip('eq.think_wrong_inverse', 'eq_think')
+def _think_inverse(i):
+    v = F(i['result'])
+    for op, n in reversed(i['steps']):            # an added number added again, a taken away one taken away again
+        v = (_DO_OP if op in '+-' else _UNDO_OP)[op](v, F(n))
+    return vals(v)
+
+
+def _ineq_is(op, bound):
+    def test(o):
+        m = re.fullmatch(r'x\s*(<|>|≤|≥)\s*(-?\d+(?:/\d+)?)', o.raw.replace('−', '-'))
+        return bool(m) and m.group(1) == op and F(m.group(2)) == F(bound)
+    return Pred(test, f'x {op} {bound}')
+
+
+_FLIP_OP = {'<': '>', '>': '<', '≤': '≥', '≥': '≤'}
+
+
+@slip('mcq.ineq_flipped', 'ineq_linear_options')
+def _ineq_flipped(i):
+    a, b, c = F(i['a']), F(i['b']), F(i['c'])
+    return [_ineq_is(_FLIP_OP[i['op']], (c - b) / a)]
+
+
+@slip('mcq.eq_not_divided', 'ineq_linear_options')
+def _ineq_not_divided(i):
+    return [_ineq_is(i['op'], F(i['c']) - F(i['b']))]
+
+
+@slip('alg.lin_sign_moved', 'ineq_linear_options')
+def _ineq_sign_moved(i):
+    return [_ineq_is(i['op'], (F(i['c']) + F(i['b'])) / F(i['a']))]
+
+
+def _terms_of(text):
+    t = text.replace('−', '-').replace(' ', '')
+    if not re.fullmatch(r'[+-]?\d*[a-z](?:[+-]\d*[a-z])*', t):
+        return None
+    out = {}
+    for sign, num, letter in re.findall(r'([+-]?)(\d*)([a-z])', t):
+        k = int(num) if num else 1
+        out[letter] = out.get(letter, 0) + (-k if sign == '-' else k)
+    return {v: k for v, k in out.items() if k}
+
+
+@slip('mcq.alg_sign_ignored', 'alg_collect_options')
+def _collect_sign_ignored(i):
+    want = {}
+    for k, v in i['terms']:
+        want[v] = want.get(v, 0) + abs(int(k))
+    return [Pred(lambda o: _terms_of(o.raw) == want, 'every term added')]
+
+
+@slip('mcq.alg_unlike_added', 'alg_collect_options')
+def _collect_unlike(i):
+    total = sum(int(k) for k, _ in i['terms'])
+    letters = sorted({v for _, v in i['terms']})
+
+    def test(o):
+        m = re.fullmatch(r'(\d+)([a-z])([a-z])', o.raw.replace(' ', ''))
+        return bool(m) and int(m.group(1)) == total and sorted(m.group(2, 3)) == letters
+    return [Pred(test, f'{total}{"".join(letters)}')]
+
+
+@slip('mcq.sub_square_whole', 'alg_subst_sq')
+def _subst_square_whole(i):
+    a, x, b, y = (F(i[n]) for n in 'axby')
+    return vals((a * x) ** 2 + b * y)
+
+
+@slip('bidmas.power_multiplied', 'alg_subst_sq')
+def _subst_power_multiplied(i):
+    a, x, b, y = (F(i[n]) for n in 'axby')
+    return vals(2 * a * x + b * y)
+
+
+@slip('bidmas.left_to_right', 'bid_power_term')
+def _power_term_ltr(i):
+    a, b, c = (F(i[n]) for n in 'abc')
+    return vals((a + b) * c * c)
+
+
+@slip('mcq.bid_power_first', 'bid_power_term')
+def _power_term_whole(i):
+    a, b, c = (F(i[n]) for n in 'abc')
+    return vals(a + (b * c) ** 2)
+
+
+@slip('bidmas.power_multiplied', 'bid_power_term')
+def _power_term_times_two(i):
+    a, b, c = (F(i[n]) for n in 'abc')
+    return vals(a + 2 * b * c)
+
+
+@slip('bidmas.left_to_right', 'bid_sub_div')
+def _sub_div_ltr(i):
+    a, b, c = (F(i[n]) for n in 'abc')
+    return vals((a - b) / c)
+
+
+@slip('mcq.isos_not_halved', 'ang_isos_base')
+def _isos_not_halved(i):
+    return vals(180 - F(i['apex']))
+
+
+@slip('mens.full_rectangle', 'mens_tri_area_slant')
+def _tri_slant_rectangle(i):
+    return vals(F(i['b']) * F(i['h']))
+
+
+@slip('mcq.mens_slant_height', 'mens_tri_area_slant')
+def _tri_slant_used(i):
+    return vals(F(i['b']) * F(i['slant']) / 2)
+
+
+@slip('mcq.cm_formula_upside', 'cm_mass_from_density')
+def _density_upside(i):
+    d, v = F(i['density']), F(i['volume'])
+    return vals(v / d, d / v)
+
+
+@slip('ratio.scale_direction', 'loci_map_real')
+def _map_divided(i):
+    return vals(F(i['map_cm']) / F(i['cm_per']))
+
+
+@slip('ratio.additive', 'loci_map_real')
+def _map_added(i):
+    return vals(F(i['map_cm']) + F(i['cm_per']))
+
+
+def _dist2(i, o):
+    p = _pair_of(o)
+    return None if p is None else (p[0] - F(i['ax'])) ** 2 + (p[1] - F(i['ay'])) ** 2
+
+
+@slip('mens.whole_circle', 'loci_graze')
+def _graze_whole(i):
+    return vals(_fl(math.pi * float(F(i['radius'])) ** 2)) if F(i['angle']) != 360 else []
+
+
+@slip('mens.arc_formula', 'loci_graze')
+def _graze_arc(i):
+    return vals(_fl(float(F(i['angle'])) / 360 * 2 * math.pi * float(F(i['radius']))))
+
+
+@slip('dec.whole_minus_decimal', 'dec_whole_minus')
+def _whole_minus_digits_kept(i):
+    """No zeros written: the whole parts taken away and the decimal digits brought down."""
+    w, d = F(i['w']), F(i['d'])
+    whole = d.numerator // d.denominator
+    return vals(w - whole + (d - whole))
+
+
+@slip('mcq.seq_term_for_position', 'seq_position')
+def _seq_term_in_rule(i):
+    return vals(F(i['a']) * F(i['term']) + F(i['b']))
+
+
+@slip('mcq.seq_not_divided', 'seq_position')
+def _seq_not_divided(i):
+    return vals(F(i['term']) - F(i['b']))
+
+
+@slip('alg.lin_sign_moved', 'seq_position')
+def _seq_sign_moved(i):
+    return vals((F(i['term']) + F(i['b'])) / F(i['a']))
+
+
+@slip('mcq.index_power_added', 'num_index_pow')
+def _index_power_added(i):
+    return vals(F(i['base']) ** (int(i['a']) + int(i['b'])))
+
+
+@slip('mcq.index_base_changed', 'num_index_pow')
+def _index_pow_base(i):
+    return vals((F(i['base']) * int(i['b'])) ** int(i['a']))
+
+
+@slip('mcq.est_one_rounded', 'num_estimate_product_1sf')
+def _estimate_one_rounded(i):
+    a, b = F(i['a']), F(i['b'])
+    ra, rb = F(float(f"{float(a):.1g}")), F(float(f"{float(b):.1g}"))
+    return vals(ra * b, a * rb)
+
+
+@slip('mcq.bounds_full_unit', 'num_bounds_area_upper')
+def _area_upper_full(i):
+    u = F(i['unit'])
+    return vals((F(i['length']) + u) * (F(i['width']) + u))
+
+
+@slip('mcq.bounds_signs', 'num_bounds_area_upper')
+def _area_upper_signs(i):
+    h = F(i['unit']) / 2
+    return vals((F(i['length']) - h) * (F(i['width']) - h))
+
+
+@slip('mcq.bounds_product_once', 'num_bounds_area_upper')
+def _area_upper_once(i):
+    return vals(F(i['length']) * F(i['width']) + F(i['unit']) / 2)
+
+
+@slip('mcq.prop_k_only', 'prop_direct')
+def _direct_k(i):
+    return vals(F(i['y1']) / F(i['x1']))
+
+
+@slip('mcq.prop_k_only', 'prop_square')
+def _square_k(i):
+    return vals(F(i['y1']) / F(i['x1']) ** 2)
+
+
+@slip('mcq.prop_k_only', 'prop_inverse_xy')
+def _inverse_k(i):
+    return vals(F(i['y1']) * F(i['x1']))
+
+
+@slip('ratio.direct_for_inverse', 'prop_inverse_xy')
+def _inverse_as_direct_xy(i):
+    return vals(F(i['y1']) * F(i['x2']) / F(i['x1']))
+
+
+@slip('mcq.ratio_given_amount', 'ratio_find_missing')
+def _missing_given(i):
+    return vals(F(i['known']))
+
+
+@slip('ratio.additive', 'ratio_find_missing')
+def _missing_additive(i):
+    return vals(F(i['known']) + F(i['b']) - F(i['a']))
+
+
+@slip('fn.composite_order', 'fn_solve_fg')
+def _fg_as_gf(i):
+    a, b, c, d, k = (F(i[n]) for n in 'abcdk')
+    return vals(((k - d) / c - b) / a)
+
+
+@slip('mcq.fn_inner_missed', 'fn_solve_fg')
+def _fg_inner_missed(i):
+    return vals((F(i['k']) - F(i['b'])) / F(i['a']))
+
+
+@slip('mcq.sim_point_one_graph', 'gsim_point_both_options')
+def _point_one_line(i):
+    m1, c1, m2, c2 = (F(i[n]) for n in ('m1', 'c1', 'm2', 'c2'))
+
+    def test(o):
+        p = _pair_of(o)
+        if p is None:
+            return False
+        on1, on2 = p[1] == m1 * p[0] + c1, p[1] == m2 * p[0] + c2
+        return on1 != on2
+    return [Pred(test, 'a point on one line only')]
+
+
+@slip('mcq.gsim_y_for_x', 'gsim_cross_horizontal')
+def _cross_y(i):
+    return vals(F(i['k']))
+
+
+@slip('alg.sign_moved', 'gsim_cross_horizontal')
+def _cross_sign(i):
+    return vals((F(i['k']) + F(i['c'])) / F(i['m']))
+
+
+def _quad_of(o):
+    t = o.raw.replace('−', '-').replace(' ', '').replace('\\(', '').replace('\\)', '')
+    m = re.fullmatch(r'x\^2(?:([+-])(\d*)x)?(?:([+-])(\d+))?=0', t)
+    if not m:
+        return None
+    p = 0 if m.group(1) is None else (-1 if m.group(1) == '-' else 1) * int(m.group(2) or 1)
+    q = 0 if m.group(3) is None else (-1 if m.group(3) == '-' else 1) * int(m.group(4))
+    return F(p), F(q)
+
+
+@slip('alg.sign_moved', 'qsim_rearrange_options')
+def _rearrange_sign(i):
+    c, m, k = F(i['c']), F(i['m']), F(i['k'])
+    wrong = [(m, c - k), (-m, c + k)]                       # the x term or the number moved without its sign changing
+    return [Pred(lambda o: _quad_of(o) in wrong, 'one moved term with its sign kept')]
+
+
+def _space_hits(i):
+    """(hits, outcomes) for a sum sample space and an event worded as the generators word it, or None."""
+    n1, n2 = int(i['n1']), int(i['n2'])
+    if i['op'] != 'sum':
+        return None
+    w = i['event_word']
+    tests = [(r'equal to (\d+)', lambda v, k: v == k), (r'more than (\d+)', lambda v, k: v > k),
+             (r'less than (\d+)', lambda v, k: v < k), (r'a multiple of (\d+)', lambda v, k: v % k == 0)]
+    fixed = {'an even number': lambda v: v % 2 == 0, 'an odd number': lambda v: v % 2 == 1,
+             'a prime number': lambda v: v > 1 and all(v % d for d in range(2, math.isqrt(v) + 1)),
+             'a square number': lambda v: math.isqrt(v) ** 2 == v}
+    test = fixed.get(w)
+    if test is None:
+        for pat, fn in tests:
+            m = re.fullmatch(pat, w)
+            if m:
+                test = (lambda fn, k: lambda v: fn(v, k))(fn, int(m.group(1)))
+                break
+    if test is None:
+        return None
+    totals = [a + b for a in range(1, n1 + 1) for b in range(1, n2 + 1)]
+    return sum(1 for v in totals if test(v)), len(totals)
+
+
+@slip('mcq.prob_outcomes_added', 'prob_sample_space')
+def _space_added(i):
+    """The count of cells that fit, over n1 + n2 outcomes in place of n1 n2."""
+    p = _space_hits(i)
+    return vals(F(p[0]) / (int(i['n1']) + int(i['n2']))) if p else []
+
+
+@slip('mcq.prob_complement_given', 'prob_sample_space')
+def _space_complement(i):
+    p = _space_hits(i)
+    return vals(1 - F(p[0]) / p[1]) if p else []
+
+
+@slip('mcq.two_way_whole_table', 'stats_two_way_read')
+def _two_way_whole(i):
+    return vals(sum(F(v) for row in i['cells'] for v in row)) if i['ask'] != 'all' else []
+
+
+@slip('mcq.elev_all_cubes', 'mens_front_elevation')
+def _elev_all(i):
+    return vals(sum(F(v) for row in i['grid'] for v in row))
+
+
+@slip('mcq.elev_side_view', 'mens_front_elevation')
+def _elev_side(i):
+    return vals(sum(max(F(v) for v in row) for row in i['grid']))
+
+
+@slip('mcq.elev_plan_area', 'mens_front_elevation')
+def _elev_plan(i):
+    return vals(len(i['grid']) * len(i['grid'][0]))
+
+
+@slip('mcq.vec_point_ignored', 'vec_translate_options')
+def _translate_vector_only(i):
+    return [_col_is(i['vx'], i['vy'])]
+
+
+@slip('mcq.think_result_given', 'eq_think')
+def _think_result(i):
+    return vals(F(i['result']))
+
+
+@slip('mcq.bid_division_skipped', 'bid_sub_div')
+def _sub_div_skipped(i):
+    return vals(F(i['a']) - F(i['b']))
+
+
+@slip('mcq.mens_lengths_added', 'mens_tri_area_slant')
+def _tri_lengths_added(i):
+    return vals(F(i['b']) + F(i['h']) + F(i['slant']))
+
+
+@slip('mcq.loci_on_edge', 'loci_within_options')
+def _within_edge(i):
+    return [Pred(lambda o: _dist2(i, o) == F(i['r']) ** 2, 'a point exactly r away')]
+
+
+@slip('mcq.loci_square', 'loci_within_options')
+def _within_square(i):
+    r = F(i['r'])
+
+    def test(o):
+        p, d2 = _pair_of(o), _dist2(i, o)
+        return p is not None and d2 > r * r and abs(p[0] - F(i['ax'])) < r and abs(p[1] - F(i['ay'])) < r
+    return [Pred(test, 'a point less than r across and up, but more than r away')]
+
+
+@slip('mcq.circ_stopped_at_centre', 'circ_centre_isos')
+def _centre_isos_stopped(i):
+    return vals(2 * F(i['acb']))
+
+
+@slip('mcq.circ_isos_not_halved', 'circ_centre_isos')
+def _centre_isos_not_halved(i):
+    return vals(180 - 2 * F(i['acb']))
+
+
+@slip('mcq.circ_tangent_angle_only', 'circ_tangent_oab')
+def _tangent_pab(i):
+    return vals((180 - F(i['p'])) / 2)
+
+
+@slip('mcq.circ_centre_for_oab', 'circ_tangent_oab')
+def _tangent_aob(i):
+    return vals(180 - F(i['p']))
+
+
+@slip('mcq.circ_not_doubled', 'circ_reflex')
+def _reflex_not_doubled(i):
+    return vals(360 - F(i['arc']))
+
+
+@slip('sim.direction', 'sim_missing_side')
+def _missing_side_inverted(i):
+    return vals(F(i['other']) * F(i['small']) / F(i['big']))
+
+
+@slip('ratio.additive', 'sim_missing_side')
+def _missing_side_added(i):
+    return vals(F(i['other']) + F(i['big']) - F(i['small']))
+
+
+@slip('unit.not_converted', 'sim_model_length')
+def _model_cm(i):
+    return vals(F(i['model_cm']) * F(i['scale']))
+
+
+@slip('sim.direction', 'sim_model_length')
+def _model_divided(i):
+    return vals(F(i['model_cm']) / F(i['scale']))
+
+
+@slip('ratio.additive', 'sim_model_length')
+def _model_added(i):
+    return vals(F(i['model_cm']) + F(i['scale']))
+
+
+@slip('bidmas.power_multiplied', 'surds_square')
+def _surd_square_doubled(i):
+    return vals(2 * F(i['k']) * F(i['r']))
+
+
+@slip('mcq.surd_square_of_root', 'surds_square')
+def _surd_square_root_squared(i):
+    return vals(F(i['k']) ** 2 * F(i['r']) ** 2)
+
+
+def _rotated(x, y, quarters):
+    for _ in range(quarters % 4):
+        x, y = y, -x
+    return x, y
+
+
+_QUARTERS = {'90 clockwise': 1, '180': 2, '90 anticlockwise': 3}
+
+
+@slip('mcq.trans_turn_direction', 'trans_rotate_point')
+def _rotate_other_way(i):
+    q = _QUARTERS[i['turn']]
+    return [_col_is(*_rotated(F(i['px']), F(i['py']), 4 - q))] if q != 2 else []
+
+
+@slip('mcq.trans_swapped_only', 'trans_rotate_point')
+def _rotate_swapped(i):
+    return [_col_is(i['py'], i['px'])] if i['turn'] != '180' else []
+
+
+@slip('mcq.trans_one_sign', 'trans_rotate_point')
+def _rotate_one_sign(i):
+    x, y = F(i['px']), F(i['py'])
+    return [_col_is(-x, y), _col_is(x, -y)] if i['turn'] == '180' else []
+
+
+@slip('mcq.trans_centre_ignored', 'trans_enlarge_point')
+def _enlarge_from_origin(i):
+    k = F(i['k'])
+    return [_col_is(k * F(i['px']), k * F(i['py']))]
+
+
+@slip('mcq.trans_from_point', 'trans_enlarge_point')
+def _enlarge_from_point(i):
+    k, px, py, cx, cy = (F(i[n]) for n in ('k', 'px', 'py', 'cx', 'cy'))
+    return [_col_is(px + k * (px - cx), py + k * (py - cy))]
 
 # ---------------------------------------------------------------------------------------------
 # Fixed bank questions (BANK_WHY rows)

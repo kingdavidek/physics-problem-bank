@@ -1136,6 +1136,71 @@ def number_mcq(mcq_type=None):
         record('num_to_standard_form', n=n)
         hint = "Move the decimal point until the front number is between 1 and 10."
 
+    # Phase 4 of docs/GCSE_MATHS_VARIETY.md: types 19 to 23 (placed in the band lists below; the call with no type
+    # still draws 1 to 18, so it gives what it gave before).
+    elif mcq_type == 19:
+        a, b = random.choice([(4, 6), (6, 8), (6, 9), (8, 12), (9, 12), (10, 15), (12, 18), (4, 10), (6, 10),
+                              (12, 16), (14, 21), (15, 20)])
+        g = math.gcd(a, b)
+        correct = a * b // g
+        q = rf"What is the LCM of {a} and {b}?"
+        options, correct_letter = _number_mcq_options(correct, [(g, 'mf.hcf_for_lcm'), (a * b, 'mf.product_for_lcm'), correct * 2])
+        record('num_lcm', a=a, b=b)
+        hint = "List the multiples of each number until you find the first one they share."
+
+    elif mcq_type == 20:
+        base = random.choice([2, 3, 5, 7])
+        a, b = random.randint(2, 5), random.randint(2, 4)
+        correct = rf"{base}^{a * b}"
+        q = rf"Simplify \(({base}^{a})^{b}\)."
+        changed = (rf"{base * b}^{a}", 'mcq.index_base_changed') if base * b != base ** b else rf"{base}^{a * b - 1}"   # (2·2)³ = 2⁶
+        options, correct_letter = _number_mcq_options(correct, [(rf"{base}^{a + b}", 'mcq.index_power_added'), changed,
+                                                                rf"{base}^{a * b + 1}"])
+        record('num_index_pow', base=base, a=a, b=b)
+        hint = "A power of a power: the base is multiplied by itself again and again, so multiply the indices."
+
+    elif mcq_type == 21:
+        a = random.choice([3.82, 4.13, 5.91, 6.24, 7.68, 8.37, 2.93])
+        b = random.choice([18.6, 21.4, 29.7, 38.2, 41.5, 52.8, 61.3])
+        ra, rb = float(f"{a:.1g}"), float(f"{b:.1g}")
+        correct = _number_fmt(ra * rb)
+        q = rf"Estimate the value of \({a} 	imes {b}\) by rounding each number to 1 significant figure."
+        options, correct_letter = _number_mcq_options(correct, [(fmt_dp(Decimal(str(a)) * Decimal(str(b)), 2), 'dec.estimate_exact'),
+                                                                (_number_fmt(ra * b), 'mcq.est_one_rounded'),
+                                                                _number_fmt(ra * rb * 10)])
+        record('num_estimate_product_1sf', a=a, b=b)
+        hint = "Round each number to its first non-zero digit, then multiply."
+
+    elif mcq_type == 22:
+        length, width = random.randint(5, 14), random.randint(3, 9)
+        correct = _number_fmt((length + 0.5) * (width + 0.5))
+        q = (rf"A rectangle measures {length} cm by {width} cm, each to the nearest centimetre. "
+             rf"What is the upper bound of its area, in cm²?")
+        options, correct_letter = _number_mcq_options(correct, [(_number_fmt((length + 1) * (width + 1)), 'mcq.bounds_full_unit'),
+                                                                (_number_fmt((length - 0.5) * (width - 0.5)), 'mcq.bounds_signs'),
+                                                                (_number_fmt(length * width + 0.5), 'mcq.bounds_product_once')])
+        record('num_bounds_area_upper', derived=('unit',), length=length, width=width, unit=1)
+        hint = "Use the upper bound of each length: half a centimetre more than the rounded value."
+
+    elif mcq_type == 23:
+        value = random.choice([4000, 6000, 8000, 12000, 15000])
+        rate = random.choice([10, 15, 20, 25])
+        years = random.choice([2, 3])
+        m = 1 - Fraction(rate, 100)                       # exact, so a value ending in half a penny rounds up (9211.875)
+
+        def pennies(v):
+            return fmt_dp(Decimal(v.numerator) / Decimal(v.denominator), 2)
+        correct = pennies(value * m ** years)
+        q = (rf"A car costs £{value}. Its value falls by {rate}% each year. What is it worth after {years} years? "
+             rf"Give your answer to the nearest penny.")
+        options, correct_letter = _number_mcq_options(correct, [
+            (pennies(value * (1 - Fraction(rate * years, 100))), 'pct.same_each_year'),
+            (pennies(value * (1 + Fraction(rate, 100)) ** years), 'pct.opposite'),
+            (pennies(value * m ** (years - 1)), 'pct.years_missed'),
+        ])
+        record('num_compound', principal=value, rate=rate, years=years, sign='down')
+        hint = "Each year the value is multiplied by the same decimal multiplier, applied to the new value."
+
     else:
         principal = random.choice([500, 800, 1000])
         rate = random.choice([3, 4, 5])
@@ -1296,9 +1361,9 @@ def _number_problem_from_output(out, difficulty):
 # product, 13 fractional index, 14 negative index and 15 percentage error are Higher; 18 compound interest serves the
 # top two bands.  Lists shorter than 7 are cycled.
 _NUMBER_MCQ_BANDS = {
-    'foundational': [1, 2, 3, 4, 5, 6, 16],
-    'intermediate': [5, 7, 8, 9, 10, 17, 18],
-    'difficult': [11, 12, 13, 14, 15, 18],
+    'foundational': [1, 2, 3, 4, 5, 6, 16, 19],
+    'intermediate': [5, 7, 8, 9, 10, 17, 18, 20, 21],
+    'difficult': [11, 12, 13, 14, 15, 18, 22, 23],
 }
 
 
@@ -2315,7 +2380,9 @@ def ratio_proportion_mcq(mcq_type=None):
         known = a * k
         correct = str(b * k)
         q = rf"The ratio of boys to girls in a class is {a}:{b}. There are {known} boys. How many girls are there?"
-        distractors = [(str(known), 'mcq.ratio_part_as_amount'), str(known + b - a), str(b * k + a)]
+        # Phase 4 review of the notes scope (types 10 to 12 joined it): the given number of boys was noted as a ratio part;
+        # it is the amount the question gives, and the second option adds the gap between the parts
+        distractors = [(str(known), 'mcq.ratio_given_amount'), (str(known + b - a), 'ratio.additive'), str(b * k + a)]
         options, correct_letter = _mcq_options(correct, distractors)
         record('ratio_find_missing', a=a, b=b, known=known)
         hint = "Find the multiplier from the boys, then apply it to the girls' part."
@@ -2331,6 +2398,55 @@ def ratio_proportion_mcq(mcq_type=None):
         options, correct_letter = _mcq_options(correct, distractors)
         record('prop_scale', q1=q1, n1=n1, n2=n2)
         hint = "Find the flour for one person, then multiply by the new number of people."
+
+    # Phase 4 of docs/GCSE_MATHS_VARIETY.md: types 13 to 15, proportion with a constant k (the call with no type still
+    # draws 1 to 9).
+    elif mcq_type == 13:
+        x1 = random.randint(2, 6)
+        k = random.choice([Fraction(3, 2), Fraction(5, 2), 2, 3, 4, 5, 6])
+        y1 = k * x1
+        while True:
+            x2 = random.randint(x1 + 2, 15)
+            if (k * x2).denominator == 1:
+                break
+        correct = _fmt_num(k * x2)
+        q = (rf"\(y\) is directly proportional to \(x\). When \(x = {x1}\), \(y = {_fmt_num(y1)}\). "
+             rf"Find \(y\) when \(x = {x2}\).")
+        distractors = [(_fmt_num(y1 + x2 - x1), 'ratio.additive'), (_fmt_num(y1 * x1 / x2), 'ratio.inverse_for_direct'),
+                       (_fmt_num(k), 'mcq.prop_k_only')]
+        options, correct_letter = _mcq_options(correct, distractors)
+        record('prop_direct', x1=x1, y1=y1, x2=x2)
+        hint = "Find k from y = kx, then use it with the new value of x."
+
+    elif mcq_type == 14:
+        x1 = random.randint(2, 4)
+        k = random.randint(2, 5)
+        y1 = k * x1 * x1
+        x2 = random.choice([n for n in range(3, 8) if n != x1])
+        correct = str(k * x2 * x2)
+        q = (rf"\(y\) is directly proportional to \(x^2\). When \(x = {x1}\), \(y = {y1}\). "
+             rf"Find \(y\) when \(x = {x2}\).")
+        distractors = [(_fmt_num(y1 * x2 / x1), 'ratio.square_as_linear'), (str(k), 'mcq.prop_k_only'),
+                       str(k * x2 * 2)]
+        options, correct_letter = _mcq_options(correct, distractors)
+        record('prop_square', x1=x1, y1=y1, x2=x2)
+        hint = "Write y = kx², find k from the pair you are given, then substitute the new x."
+
+    elif mcq_type == 15:
+        while True:
+            x1, x2 = random.randint(2, 8), random.randint(2, 12)
+            k = x1 * random.randint(3, 12)
+            if x2 != x1 and k % x2 == 0:
+                break
+        y1 = k // x1
+        correct = str(k // x2)
+        q = (rf"\(y\) is inversely proportional to \(x\). When \(x = {x1}\), \(y = {y1}\). "
+             rf"Find \(y\) when \(x = {x2}\).")
+        distractors = [(_fmt_num(y1 * x2 / x1), 'ratio.direct_for_inverse'), (str(k), 'mcq.prop_k_only'),
+                       str(abs(y1 - (x2 - x1)) or y1 + 1)]
+        options, correct_letter = _mcq_options(correct, distractors)
+        record('prop_inverse_xy', x1=x1, y1=y1, x2=x2)
+        hint = "Write y = k/x, so k = xy. Find k, then divide it by the new x."
 
     else:
         a, b = random.randint(3, 8), random.randint(3, 8)
@@ -2425,8 +2541,8 @@ def _ratio_problem_from_output(out, difficulty):
 # 8 three-part sharing are the top of the range.
 _RATIO_MCQ_BANDS = {
     'foundational': [1, 2, 3, 5, 10, 12, 9],
-    'intermediate': [4, 6, 11, 8, 5, 9, 3],
-    'difficult': [7, 8, 4, 6, 11, 9],
+    'intermediate': [4, 6, 11, 8, 5, 9, 3, 13],
+    'difficult': [7, 8, 4, 6, 11, 9, 14, 15],
 }
 
 
@@ -3358,6 +3474,12 @@ def _prob_diff_17(): return _prob_or_not_exclusive()
 
 
 # ---- Probability MCQ (shows full solution) ----
+def _prob_mcq_sample_space():
+    """Phase 4 of docs/GCSE_MATHS_VARIETY.md: a sample space MCQ with computed, noted slips (maths_variety_c)."""
+    from generators.gcse import maths_variety_c as vc
+    return vc.gcse_prob_mcq_sample_space()
+
+
 _PROBABILITY_MCQ_GENERATORS = [
     _prob_single_die,
     _prob_single_bag,
@@ -3367,6 +3489,7 @@ _PROBABILITY_MCQ_GENERATORS = [
     _prob_mutually_exclusive,
     _prob_relative_frequency,
     _prob_independent_product,
+    _prob_mcq_sample_space,           # 8: Phase 4
 ]
 
 
@@ -3376,8 +3499,8 @@ _PROBABILITY_MCQ_GENERATORS = [
 # Foundation; expected frequency and mutually exclusive events (adding probabilities) are the middle band; the
 # product of independent events, with the exclusive-events and expected-frequency questions, is the top band.
 _PROBABILITY_MCQ_BANDS = {
-    'foundational': [0, 1, 2, 4, 6, 3, 5],
-    'intermediate': [1, 4, 6, 3, 5, 2, 7],
+    'foundational': [0, 1, 2, 4, 6, 3, 5, 8],
+    'intermediate': [1, 4, 6, 3, 5, 2, 7, 8],
     'difficult': [7, 5, 3, 6, 4],
 }
 
@@ -3387,7 +3510,11 @@ def probability_mcq(slot_index=None):
         func = random.choice(_PROBABILITY_MCQ_GENERATORS)
     else:
         func = _PROBABILITY_MCQ_GENERATORS[slot_index % len(_PROBABILITY_MCQ_GENERATORS)]
-    q, full_s, hint_text, marks = func()[:4]
+    out = func()
+    packed = _mcq_from_variant_output(out)           # Phase 4: a generator that builds its own options
+    if packed:
+        return packed
+    q, full_s, hint_text, marks = out[:4]
 
     correct = ""
     if '<strong>' in full_s:
@@ -4239,6 +4366,12 @@ def _stats_diff_17(): return _stats_diff_histogram_multipart()
 
 
 
+def _stats_mcq_two_way():
+    """Phase 4 of docs/GCSE_MATHS_VARIETY.md: a two-way table MCQ with computed, noted slips (maths_variety_c)."""
+    from generators.gcse import maths_variety_c as vc
+    return vc.gcse_stats_mcq_two_way_read()
+
+
 _STATISTICS_MCQ_GENERATORS = [
     _stats_mean_list,
     _stats_median_list,
@@ -4253,6 +4386,7 @@ _STATISTICS_MCQ_GENERATORS = [
     _stats_box_iqr,
     _stats_hist_density,
     _stats_compare_distributions,
+    _stats_mcq_two_way,                # 13: Phase 4
 ]
 
 
@@ -4264,8 +4398,8 @@ _STATISTICS_MCQ_GENERATORS = [
 # middle band; the box plot, histogram and grouped data are the top.  The scatter graph is not asked in the difficult
 # band (as before) and that band has five generators of its own, so two of its slots repeat one.
 _STATISTICS_MCQ_BANDS = {
-    'foundational': [0, 1, 2, 3, 6, 5, 7],
-    'intermediate': [4, 5, 7, 8, 9, 1, 12],
+    'foundational': [0, 1, 2, 3, 6, 5, 7, 13],
+    'intermediate': [4, 5, 7, 8, 9, 1, 12, 13],
     'difficult': [10, 11, 12, 9, 8],
 }
 

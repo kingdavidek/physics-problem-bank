@@ -9,6 +9,7 @@ Conceptual practice variants return MCQ 6-tuples (options + correct letter).
 import random
 from generators.shared.answer_checkers import linear_format_hint
 from generators.shared.utils import make_problem, quadratic_roots_format_hint, quadratic_roots_ui_labels, coef
+from generators.gcse import maths_mcq_growth as _G
 from generators.shared.verify_hook import verifies
 from generators.shared.variant_utils import (
     select_tier_variants,
@@ -627,13 +628,15 @@ _QSIM_MCQ_POOL = [
     _qsim_mcq_correct_pair,
     _qsim_mcq_number_of_solutions,
     _qsim_mcq_find_x,
+    _G.qsim_mcq_rearrange,              # Phase 4 of docs/GCSE_MATHS_VARIETY.md (maths_mcq_growth)
 ]
 
 # Phase 2 (2026-10-27): band lists over the 4 generators (all four were already reachable, the same in every band).
 # Forming the equation in x and counting the solutions are the first steps; finding x, and the point (x, y), are the
 # top.  Four generators cannot make three different bands: more kinds are Phase 4 work.
 _QSIM_MCQ_BANDS = {
-    "foundational": [_qsim_mcq_substitution_equation, _qsim_mcq_number_of_solutions, _qsim_mcq_find_x],
+    "foundational": [_qsim_mcq_substitution_equation, _qsim_mcq_number_of_solutions, _qsim_mcq_find_x,
+                     _G.qsim_mcq_rearrange],
     "intermediate": [_qsim_mcq_substitution_equation, _qsim_mcq_find_x, _qsim_mcq_correct_pair,
                      _qsim_mcq_number_of_solutions],
     "difficult": [_qsim_mcq_correct_pair, _qsim_mcq_find_x, _qsim_mcq_substitution_equation],

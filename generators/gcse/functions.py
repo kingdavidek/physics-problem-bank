@@ -8,6 +8,7 @@ import random
 from fractions import Fraction
 from generators.shared.answer_checkers import linear_format_hint
 from generators.shared.utils import make_problem, quadratic_roots_format_hint, quadratic_roots_ui_labels
+from generators.gcse import maths_mcq_growth as _G
 from generators.shared.verify_hook import verifies
 from generators.shared.variant_utils import (
     select_tier_variants,
@@ -864,6 +865,27 @@ def _fn_mcq_notation_meaning():
     return q, sol, "f(input) gives the output for that input.", 1, opts, correct_letter
 
 
+# Phase 4 of docs/GCSE_MATHS_VARIETY.md: two more difficult kinds (a function applied to itself; solving fg(x) = k,
+# written with the other Phase 4 kinds in maths_mcq_growth so its distractors carry verified notes).
+
+@verifies('alg', task='fn_eval')
+def _fn_mcq_ff():
+    """f(f(x)) for a linear f (D)."""
+    a = random.randint(2, 5)
+    b = random.choice([-7, -5, -3, -2, -1, 1, 2, 3, 5, 7])
+    correct = rf"\({_linear(a * a, a * b + b)}\)"
+    wrong = [rf"\({_linear(a * a, b)}\)", rf"\({_linear(a * a, a * b)}\)", rf"\({a}x^2 {_fmt_b(b)}\)"]
+    forms = wrong + [correct]
+    random.shuffle(forms)
+    letters = "ABCD"
+    correct_letter = letters[forms.index(correct)]
+    opts = [f"{letters[i]}  {forms[i]}" for i in range(4)]
+    q = rf"\(f(x) = {_linear(a, b)}\). Which is \(f(f(x))\)?"
+    sol = (rf"Put \(f(x)\) into \(f\): \({a}({_linear(a, b)}) {_fmt_b(b)} = {_linear(a * a, a * b + b)}\). "
+           rf"Answer: <strong>{correct_letter}</strong>")
+    return q, sol, "Replace every x in f(x) with the whole of f(x), in a bracket.", 3, opts, correct_letter
+
+
 _FN_MCQ_POOL = [
     _fn_mcq_evaluate,
     _fn_mcq_composite,
@@ -873,6 +895,8 @@ _FN_MCQ_POOL = [
     _fn_mcq_gf_composite,
     _fn_mcq_solve_linear,
     _fn_mcq_notation_meaning,
+    _fn_mcq_ff,                        # Phase 4 of docs/GCSE_MATHS_VARIETY.md
+    _G.fn_mcq_solve_composite,
 ]
 
 # Phase 2 (2026-10-27): each band has its own list of the 8 generators (before, every band served the first four).
@@ -884,7 +908,7 @@ _FN_MCQ_BANDS = {
     "intermediate": [_fn_mcq_evaluate_quadratic, _fn_mcq_solve_linear, _fn_mcq_composite, _fn_mcq_gf_composite,
                      _fn_mcq_fg_expression, _fn_mcq_inverse],
     "difficult": [_fn_mcq_inverse, _fn_mcq_fg_expression, _fn_mcq_gf_composite, _fn_mcq_composite,
-                  _fn_mcq_solve_linear],
+                  _fn_mcq_solve_linear, _fn_mcq_ff, _G.fn_mcq_solve_composite],
 }
 
 
