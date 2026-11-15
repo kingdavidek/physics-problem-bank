@@ -133,6 +133,10 @@ from generators.shared.variant_utils import (
     variant_is_randomizable,
 )
 from generators.shared.whole_pool import generate_from_pool, uses_whole_pool
+from generators.eursc import maths as eursc_maths
+from generators.eursc import maths_course as eursc_maths_course
+from generators.eursc import maths_syllabus as eursc_maths_syllabus
+from generators.shared.conventions import eursc_value
 from models.user import (
     User,
     can_access_difficulty,
@@ -143,6 +147,8 @@ from models.user import (
     validate_password,
 )
 from models.social import (
+    get_maths_course,
+    set_maths_course,
     VISIBILITY_CHOICES,
     VISIBILITY_FOLLOWERS,
     VISIBILITY_PRIVATE,
@@ -2960,7 +2966,52 @@ GENERATOR_LAUNCH_PATHS = frozenset({
     ('gcse', 'maths'),
     ('gcse', 'cs'),
     ('eursc', 'science'),
+    ('eursc', 'maths'),
 })
+
+
+# --- European School maths: the pupil's course (docs/EURSC_MATHS_S4_S5_PLAN.md, section 6 and decision M3) ---
+def _request_maths_course():
+    """The course the pupil chose (session first, then their settings), or None; read once per request."""
+    if not has_request_context():
+        return None
+    if 'eursc_maths_course' in g:
+        return g.eursc_maths_course
+    value = eursc_maths_course.normalize(session.get('eursc_maths_course'))
+    if value is None and current_user.is_authenticated:
+        try:
+            with get_db() as conn:
+                value = get_maths_course(conn, current_user.id)
+        except Exception:  # noqa: BLE001 - no course is a valid state (6P is shown)
+            value = None
+        if value:
+            session['eursc_maths_course'] = value
+    g.eursc_maths_course = value
+    return value
+
+
+eursc_maths_course.set_resolver(_request_maths_course)
+
+
+def _maths_course_view(next_url=None):
+    """What a page needs to show the course question (M3) or the course switch."""
+    chosen = eursc_maths_course.chosen_course()
+    current = chosen or eursc_maths_course.DEFAULT_COURSE
+    return {
+        'chosen': chosen,
+        'current': current,
+        'label': eursc_maths_course.LABELS[current],
+        'next': next_url or (request.full_path.rstrip('?') if has_request_context() else '/'),
+        'options': [
+            {'id': c, 'short': eursc_maths_course.SHORT[c], 'label': eursc_maths_course.LABELS[c],
+             'blurb': eursc_maths_course.BLURBS[c], 'active': c == current}
+            for c in eursc_maths_course.COURSES
+        ],
+    }
+
+
+def _is_eursc_maths(level, subject):
+    return level == 'eursc' and subject == 'maths'
 GENERATOR_DEFAULT_LEVEL = 'eursc'
 GENERATOR_DEFAULT_SUBJECT = 'science'
 GENERATOR_DEFAULT_TOPIC = 'what_is_science'
@@ -3065,6 +3116,20 @@ def _live_catalogue_topics():
         for slug, cfg in iter_topics(topics):
             if slug == 'es0_fixture' or not cfg.get('func'):
                 continue
+            if _is_eursc_maths(level, subject):
+                # the teacher picks the course with the topic (docs/EURSC_MATHS_S4_S5_PLAN.md, section 6)
+                for course in cfg.get('courses', ()):
+                    with eursc_maths_course.course(course):
+                        modes = topic_mode_capabilities(level, subject, slug)
+                    out.append({
+                        'level': level,
+                        'subject': subject,
+                        'topic': slug,
+                        'course': course,
+                        'label': f"{cfg.get('name', slug)} ({eursc_maths_course.SHORT[course]})",
+                        'modes': modes,
+                    })
+                continue
             out.append({
                 'level': level,
                 'subject': subject,
@@ -3075,7 +3140,22 @@ def _live_catalogue_topics():
     return out
 
 
-def _freeze_class_work_problems(level, subject, topic, mode, difficulty, count, rng=None):
+def _freeze_class_work_problems(level, subject, topic, mode, difficulty, count, rng=None, course=None):
+    if _is_eursc_maths(level, subject):
+        # European School maths: the frozen questions are the chosen course's (an unknown course is refused)
+        try:
+            courses = TOPICS[level][subject][topic].get('courses', ())
+        except KeyError:
+            raise ValueError('invalid_topic')
+        chosen = eursc_maths_course.normalize(course) or (courses[0] if len(courses) == 1 else None)
+        if chosen not in courses:
+            raise ValueError('invalid_topic')
+        with eursc_maths_course.course(chosen):
+            return _freeze_class_work_draw(level, subject, topic, mode, difficulty, count, rng=rng)
+    return _freeze_class_work_draw(level, subject, topic, mode, difficulty, count, rng=rng)
+
+
+def _freeze_class_work_draw(level, subject, topic, mode, difficulty, count, rng=None):
     if not _generator_path_allowed(level, subject):
         raise ValueError('invalid_topic')
     try:
@@ -3262,7 +3342,7 @@ _WELCOME_LEVEL_ORDER = ('eursc', 'gcse')
 # Preferred display order for known subjects within a level. A launch path whose
 # subject isn't listed here still appears (sorted alphabetically, after the
 # preferred ones) rather than being silently dropped.
-_WELCOME_SUBJECT_DISPLAY_ORDER = {'eursc': ('science',), 'gcse': ('maths', 'cs')}
+_WELCOME_SUBJECT_DISPLAY_ORDER = {'eursc': ('science', 'maths'), 'gcse': ('maths', 'cs')}
 WELCOME_SURPRISE = 'surprise'
 # Safety invariant relied on by welcome_step(): no real registry topic slug may ever
 # equal WELCOME_SURPRISE, or the "surprise me" card would collide with a real topic.
@@ -3290,6 +3370,21 @@ def _welcome_tracks():
     for level in _WELCOME_LEVEL_ORDER:
         for subject in _welcome_level_subjects(level):
             topics = (TOPICS.get(level) or {}).get(subject) or {}
+            if _is_eursc_maths(level, subject):
+                # one track per (year, course): eursc_maths_s4_6p (the science keys eursc_s1 ... stay as they are)
+                pairs = sorted({(cfg['placement'][c], c) for cfg in topics.values() for c in cfg.get('courses', ())})
+                for year, course in pairs:
+                    tracks.append({
+                        'key': f'{level}_{subject}_{year}_{course}',
+                        'label': (f"{LEVEL_LABELS.get(level, level.title())} {YEAR_LABELS.get(year, year.upper())} "
+                                  f"{SUBJECT_LABELS.get(subject, subject.title())} ({eursc_maths_course.LABELS[course]})"),
+                        'level': level,
+                        'subject': subject,
+                        'year': year,
+                        'course': course,
+                        'icon': subject,
+                    })
+                continue
             years = sorted({
                 cfg.get('year') for _slug, cfg in topics.items() if cfg.get('year')
             })
@@ -3343,7 +3438,10 @@ def _welcome_topics(track):
     for slug, cfg in iter_topics(topics):
         if slug == 'es0_fixture':
             continue
-        if track.get('year') and cfg.get('year') != track['year']:
+        if track.get('course'):
+            if (cfg.get('placement') or {}).get(track['course']) != track.get('year'):
+                continue
+        elif track.get('year') and cfg.get('year') != track['year']:
             continue
         out.append({
             'slug': slug,
@@ -3440,6 +3538,9 @@ def welcome_step():
             new_topic = existing_topic if existing_topic in _welcome_topic_slugs(track) else None
             set_welcome_state(conn, current_user.id, level=track['key'], topic=new_topic)
             set_guide_origin(conn, current_user.id, True)
+            if track.get('course'):
+                set_maths_course(conn, current_user.id, track['course'])
+                session['eursc_maths_course'] = track['course']
         return redirect(url_for('welcome', step='topic'))
 
     if step == 'topic':
@@ -3635,12 +3736,31 @@ def index():
             for lv in _generator_launch_level_ids()
         ],
         generator_topics=_generator_topic_options(),
+        maths_course=(_maths_course_view(f'/?level=eursc&subject=maths&topic={selected_topic}')
+                      if _is_eursc_maths(selected_level, selected_subject) else None),
         recent_topics=recent_topics,
         today_card=today_card,
         # E10 phase 3: only the question that Start on /welcome (the arrival) asks for is coached (guide.js decides if it is due)
         coach_first=bool(problem and not error and request.method == 'POST' and request.form.get('coach') == '1'),
     )
 
+
+
+@app.post('/eursc/maths/course')
+def eursc_maths_course_choose():
+    """Remember the European School maths course (decision M3: asked once, changeable from the same switch)."""
+    target = _safe_redirect_target(request.form.get('next'), 'topics_index')
+    if not _validate_csrf(request.form.get('csrf_token')):
+        return redirect(target)
+    value = eursc_maths_course.normalize(request.form.get('course'))
+    if value is None:
+        abort(400)
+    session['eursc_maths_course'] = value
+    g.pop('eursc_maths_course', None)
+    if current_user.is_authenticated:
+        with get_db() as conn:
+            set_maths_course(conn, current_user.id, value)
+    return redirect(target)
 
 
 @app.route("/topic/<level>/<subject>/<topic>")
@@ -3673,6 +3793,8 @@ YEAR_LABELS = {
     's1': 'S1',
     's2': 'S2',
     's3': 'S3',
+    's4': 'S4',
+    's5': 'S5',
 }
 SUBJECT_LABELS = {
     'maths': 'Mathematics',
@@ -5308,6 +5430,9 @@ def _lesson_render_spec(level, subject, topic):
     except TemplateNotFound:
         pass
 
+    if _is_eursc_maths(level, subject):
+        return 'eursc_maths_topic.html', _eursc_maths_topic_context(topic, topic_data)
+
     content = get_topic_content(level, subject, topic)
     if not content:
         return None
@@ -5321,6 +5446,29 @@ def _lesson_render_spec(level, subject, topic):
             'supports_lesson_quiz': _lesson_quiz_available(level, subject, topic),
         },
     )
+
+
+def _eursc_maths_topic_context(topic, cfg):
+    """The European School maths topic page (Phase 1; Phase 5 writes the lessons): what the syllabus asks in the
+    pupil's course, and the ways to practise it."""
+    view = _maths_course_view(f'/topic/eursc/maths/{topic}')
+    courses = cfg.get('courses', ())
+    course = view['current'] if view['current'] in courses else courses[0]
+    lines = [ln['text'] for ln in eursc_maths.syllabus_lines(topic, course)]
+    year = cfg['placement'][course]
+    return {
+        'topic_cfg': cfg,
+        'level': 'eursc',
+        'subject': 'maths',
+        'topic': topic,
+        'course': course,
+        'course_label': eursc_maths_course.LABELS[course],
+        'other_course_only': view['current'] not in courses,
+        'year_label': YEAR_LABELS.get(year, year.upper()),
+        'syllabus_lines': lines,
+        'maths_course': view,
+        'supports_lesson_quiz': _lesson_quiz_available('eursc', 'maths', topic),
+    }
 
 
 def _render_lesson_html(level, subject, topic):
@@ -5784,8 +5932,45 @@ _TOPIC_SUBJECT_ORDER = {
     'gcse': ('maths', 'physics', 'cs'),
     'alevel': ('physics',),
     'myp': ('chemistry',),
-    'eursc': ('science',),
+    'eursc': ('science', 'maths'),
 }
+
+
+def _eursc_maths_topic_group(topics):
+    """The European School maths group of /topics for the pupil's course: its topics under the course's own year
+    (decision M4), then Algebra, Geometry, Statistics and probability; the other course's topics are hidden."""
+    view = _maths_course_view('/topics#topics-eursc-maths')
+    course = view['current']
+    domains = tuple(eursc_maths_syllabus.DOMAINS)
+    items = []
+    for slug, cfg in iter_topics(topics):
+        if course not in cfg.get('courses', ()):
+            continue
+        year = cfg['placement'][course]
+        items.append({
+            'slug': slug,
+            'name': cfg['name'],
+            'level': 'eursc',
+            'subject': 'maths',
+            'url': f'/topic/eursc/maths/{slug}',
+            'order': cfg.get('order'),
+            'prereqs': [],
+            'year': year,
+            'year_label': YEAR_LABELS.get(year, year.upper()),
+            'unit_code': '',
+            'unit_name': cfg.get('unit_name'),
+            'syllabus_ref': None,
+        })
+    items.sort(key=lambda t: (t['year'], domains.index(topics[t['slug']]['unit_code']), t['order']))
+    for position, item in enumerate(items, start=1):
+        item['order'] = position          # the path numbers the course's own topics 1, 2, 3 ...
+    return {
+        'title': f"{LEVEL_LABELS['eursc']} {SUBJECT_LABELS['maths']} ({view['label']})",
+        'level': 'eursc',
+        'subject': 'maths',
+        'topics': items,
+        'maths_course': view,
+    }
 
 
 def _eursc_ibl_path_topics():
@@ -5819,6 +6004,9 @@ def _build_topic_groups():
         for subject in _TOPIC_SUBJECT_ORDER.get(level, tuple(subjects.keys())):
             topics = subjects.get(subject)
             if topics is None:
+                continue
+            if _is_eursc_maths(level, subject):
+                groups.append(_eursc_maths_topic_group(topics))
                 continue
             items = [
                 {
@@ -5953,8 +6141,11 @@ def _generator_topic_options():
             if not _generator_path_allowed(level, subject):
                 continue
             topics = subjects.get(subject) or {}
+            course = eursc_maths_course.current_course() if _is_eursc_maths(level, subject) else None
             for slug, cfg in iter_topics(topics):
                 if slug == 'es0_fixture':
+                    continue
+                if course and course not in cfg.get('courses', ()):
                     continue
                 items.append({
                     'slug': slug,
@@ -7020,7 +7211,7 @@ def _teacher_create_assignment(conn, teacher_id, class_id, payload):
         )
     level, subject, topic, difficulty, mode, count = _parse_assignment_scope(payload)
     problems, mode = _freeze_class_work_problems(
-        level, subject, topic, mode, difficulty, count,
+        level, subject, topic, mode, difficulty, count, course=payload.get('course'),
     )
     assign_all = _json_flag(payload, 'all')
     student_ids = resolve_recipients(
@@ -7047,7 +7238,7 @@ def _teacher_create_assignment(conn, teacher_id, class_id, payload):
 def _teacher_preview_assignment(conn, teacher_id, class_id, payload):
     level, subject, topic, difficulty, mode, count = _parse_assignment_scope(payload)
     problems, mode = _freeze_class_work_problems(
-        level, subject, topic, mode, difficulty, count,
+        level, subject, topic, mode, difficulty, count, course=payload.get('course'),
     )
     return save_preview(
         conn,
@@ -7300,13 +7491,16 @@ def teacher_student_progress(class_id, student_id):
 
 def _assignment_form_payload(form):
     scope = (form.get('scope') or '').strip()
-    level = subject = topic = ''
+    level = subject = topic = course = ''
     if scope.count(':') >= 2:
-        level, subject, topic = scope.split(':', 2)
+        parts = scope.split(':')
+        level, subject, topic = parts[0], parts[1], parts[2]
+        course = parts[3] if len(parts) > 3 else ''
     payload = {
         'level': level or form.get('level'),
         'subject': subject or form.get('subject'),
         'topic': topic or form.get('topic'),
+        'course': course or form.get('course'),
         'difficulty': form.get('difficulty') or GENERATOR_DEFAULT_DIFFICULTY,
         'mode': form.get('mode') or GENERATOR_DEFAULT_MODE,
         'count': form.get('count') or 5,
@@ -8234,10 +8428,15 @@ def api_v1_problems_check():
         return _api_error(message, 400, 'invalid_correct_answer')
 
     response = {'ok': True, **result}
-    if session_bound and level == 'gcse' and subject == 'maths':
+    if session_bound and level in ('gcse', 'eursc') and subject == 'maths':
         # A named slip instead of a bare "Not quite" (docs/GCSE_MATHS_HINTS.md, Phase 1). Session problem only,
         # computed from the stored key now and kept nowhere: no row, event, stat or log holds it.
+        # European School maths reuses GCSE slots: the rules read the GCSE topic the question came from and the
+        # message is reworded for the European School (docs/EURSC_MATHS_S4_S5_PLAN.md, section 6).
         from generators.shared.misconceptions import diagnose
+
+        eursc = level == 'eursc'
+        rules_topic = (problem.get('source_topic') or topic) if eursc else topic
 
         whole = not partial_field
         diagnosis = diagnose(
@@ -8258,12 +8457,12 @@ def api_v1_problems_check():
             ).get('correct')),
             level=level,
             subject=subject,
-            topic=topic,
+            topic=rules_topic,
             form=problem_answer_form(problem) if whole else None,
             part=_checked_part_index(payload, problem, stored_type, correct_answer_raw) if partial_field else None,
         )
         if diagnosis is not None:
-            response['feedback'] = diagnosis.message
+            response['feedback'] = eursc_value(diagnosis.message) if eursc else diagnosis.message
             if diagnosis.kind == 'misconception':
                 response['hint'] = {'kind': 'misconception', 'id': diagnosis.rule_id}
         # The hint ladder (Phase 3): only when the practice page asks for it, never in Quick Test or a lesson quiz
@@ -8281,10 +8480,11 @@ def api_v1_problems_check():
 
             slip = diagnosis.rule_id if diagnosis is not None and diagnosis.kind == 'misconception' else None
             try:
-                response['hint'] = build_ladder(
-                    problem, topic=topic, correct_raw=str(problem.get('correct_answer_raw') or ''), slip=slip,
+                ladder = build_ladder(
+                    problem, topic=rules_topic, correct_raw=str(problem.get('correct_answer_raw') or ''), slip=slip,
                     slip_text=diagnosis.message if slip else '',
                 )
+                response['hint'] = eursc_value(ladder) if eursc else ladder
             except Exception:  # noqa: BLE001 - the ladder is a courtesy; the grade is already decided
                 pass
     if current_user.is_authenticated and level and subject and topic:

@@ -130,7 +130,7 @@ _NEAREST_UNITS = {
     'whole number': 1, 'integer': 1, 'unit': 1, 'degree': 1, 'minute': 1, 'second': 1, 'hour': 1,
     'metre': 1, 'meter': 1, 'centimetre': 1, 'centimeter': 1, 'millimetre': 1, 'kilometre': 1,
     'cm': 1, 'mm': 1, 'm': 1, 'km': 1, 'kg': 1, 'g': 1, 'gram': 1, 'kilogram': 1, 'litre': 1, 'ml': 1,
-    'pound': 1, 'penny': Fraction(1, 100), 'cent': Fraction(1, 100), 'tenth': Fraction(1, 10),
+    'pound': 1, 'euro': 1, 'penny': Fraction(1, 100), 'cent': Fraction(1, 100), 'tenth': Fraction(1, 10),
     'hundredth': Fraction(1, 100), 'ten': 10, 'hundred': 100, 'thousand': 1000,
     'person': 1, 'people': 1, 'year': 1, 'day': 1, 'week': 1, 'month': 1, 'mile': 1, 'item': 1,
     'tile': 1, 'tin': 1, 'bus': 1, 'bag': 1, 'pack': 1, 'box': 1, 'car': 1,

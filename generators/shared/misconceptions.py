@@ -342,6 +342,10 @@ ANGLE_TOPICS = frozenset({'geometry_angles', 'circle_theorems'})
 
 _POW10_STEPS = (1, 2, 3, -1, -2, -3)
 
+# Levels whose maths questions carry the GCSE rules: GCSE, and European School maths, which reuses GCSE slots
+# (docs/EURSC_MATHS_S4_S5_PLAN.md, section 6). The caller passes the GCSE topic (problem['source_topic']).
+MATHS_LEVELS = frozenset({'gcse', 'eursc'})
+
 
 def _expand(answer_type, text):
     if answer_type in _ac._VERBATIM_ANSWER_TYPES:
@@ -410,6 +414,7 @@ _NEAREST_WORDS = {
     'whole': 1, 'integer': 1, 'unit': 1, 'degree': 1, 'minute': 1, 'second': 1, 'hour': 1, 'metre': 1, 'meter': 1,
     'centimetre': 1, 'millimetre': 1, 'kilometre': 1, 'cm': 1, 'mm': 1, 'm': 1, 'km': 1, 'kg': 1, 'g': 1,
     'gram': 1, 'kilogram': 1, 'litre': 1, 'ml': 1, 'pound': 1, 'penny': Fraction(1, 100), 'cent': Fraction(1, 100),
+    'euro': 1,   # European School wording of 'to the nearest pound' (docs/EURSC_MATHS_S4_S5_PLAN.md, section 5)
     'tenth': Fraction(1, 10), 'hundredth': Fraction(1, 100), 'ten': 10, 'hundred': 100, 'thousand': 1000,
     'person': 1, 'people': 1, 'year': 1, 'day': 1, 'week': 1, 'month': 1, 'mile': 1, 'item': 1,
 }
@@ -1491,7 +1496,7 @@ def diagnose(problem, user_answer, result, *, answer_type, correct_raw, accepts,
 
 def _diagnose(problem, user_answer, result, answer_type, correct_raw, accepts, level, subject, topic, form,
               part=None):
-    if level != 'gcse' or subject != 'maths' or not isinstance(result, dict):
+    if level not in MATHS_LEVELS or subject != 'maths' or not isinstance(result, dict):
         return None
     if result.get('correct'):
         if answer_type == 'bearing':
@@ -2094,8 +2099,14 @@ def graded_message(problem, user_answer, *, level, subject, topic=''):
     Called only after the answer has been graded; never raises.
     """
     try:
-        if level != 'gcse' or subject != 'maths' or not isinstance(problem, dict):
+        if level not in MATHS_LEVELS or subject != 'maths' or not isinstance(problem, dict):
             return ''
+        if level == 'eursc':
+            # European School maths reuses GCSE slots (docs/EURSC_MATHS_S4_S5_PLAN.md): the GCSE topic's rules, the
+            # European School wording
+            from generators.shared.conventions import eursc_value
+            return eursc_value(graded_message(problem, user_answer, level='gcse', subject=subject,
+                                              topic=problem.get('source_topic') or topic))
         if problem.get('options'):
             from generators.shared import option_notes
             return option_notes.picked_note(problem, user_answer)

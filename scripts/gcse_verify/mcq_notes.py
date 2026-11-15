@@ -1481,3 +1481,2610 @@ def bank_row_pin(row, note_text):
     """A short hash of a reviewed row and the words of its note: change either and the pin in the smoke must be re-reviewed."""
     import hashlib
     return hashlib.sha1('\x1f'.join([*(str(x) for x in row), note_text]).encode()).hexdigest()[:10]
+
+
+# ---------------------------------------------------------------------------------------------
+# European School maths, the European School's own kinds (docs/EURSC_MATHS_S4_S5_PLAN.md, Phase 2)
+#
+# The generators are generators/eursc/maths_kinds_algebra.py, _geometry.py and _stats.py. Each slip below works out,
+# from the recorded inputs alone, what the slip its note names gives; text options (a point, a list, a set of
+# roots, an expression) are compared through small readers written here.
+# ---------------------------------------------------------------------------------------------
+
+_Q = Fraction
+_ES_MINUS = str.maketrans({'−': '-', '–': '-'})
+_ES_SUPERS = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻', '0123456789-')
+
+
+def _es_text(o):
+    return str(o.raw).translate(_ES_MINUS).strip()
+
+
+def _es_point(o):
+    m = re.fullmatch(r'\(\s*(-?[\d./]+)\s*,\s*(-?[\d./]+)\s*\)', _es_text(o))
+    return None if not m else (_Q(m.group(1)), _Q(m.group(2)))
+
+
+def _es_point_is(*targets):
+    want = [tuple(_Q(v) for v in t) for t in targets]
+    return [Pred(lambda o: _es_point(o) in want, f'the point {want}')]
+
+
+def _es_roots(o):
+    out = set()
+    for part in re.split(r'\s*\bor\b\s*', _es_text(o)):
+        part = re.sub(r'^x\s*=\s*', '', part.strip())
+        try:
+            out.add(_Q(part.replace(' ', '')))
+        except (ValueError, ZeroDivisionError):
+            return None
+    return out
+
+
+def _es_roots_are(*roots):
+    want = {_Q(r) for r in roots}
+    return [Pred(lambda o: _es_roots(o) == want, f'the roots {sorted(str(r) for r in want)}')]
+
+
+def _es_list_is(values):
+    want = [int(v) for v in values]
+    return [Pred(lambda o: [int(s) for s in re.findall(r'\d+', _es_text(o))] == want and '/' not in o.raw, f'the list {want}')]
+
+
+def _es_expr_value(o):
+    t = _es_text(o).replace('²', '**2').replace('×', '*')
+    if not re.fullmatch(r'[\d\s+\-*()]+', t):
+        return None
+    try:
+        return eval_expr(t)
+    except (ValueError, ZeroDivisionError, SyntaxError):
+        return None
+
+
+def _es_expr_is(value):
+    return [Pred(lambda o: _es_expr_value(o) == _Q(value), f'a calculation worth {value}')]
+
+
+def _es_poly(o):
+    t = _es_text(o).translate(_ES_SUPERS).replace(' ', '')
+    t = re.sub(r'x(\d+)', r'x^\1', t)
+    out = {}
+    for term in re.findall(r'[+-]?[^+-]+', t):
+        m = re.fullmatch(r'([+-]?)(\d*)(x(?:\^(\d+))?)?', term)
+        if not m or (not m.group(2) and not m.group(3)):
+            return None
+        c = _Q(int(m.group(2))) if m.group(2) else _Q(1)
+        c = -c if m.group(1) == '-' else c
+        n = 0 if not m.group(3) else int(m.group(4) or 1)
+        out[n] = out.get(n, 0) + c
+    return {n: c for n, c in out.items() if c}
+
+
+def _es_poly_is(coeffs):
+    want = {n: _Q(c) for n, c in coeffs.items() if c}
+    return [Pred(lambda o: _es_poly(o) == want, f'the polynomial {want}')]
+
+
+def _es_line(o):
+    t = _es_text(o).replace(' ', '')
+    if not t.endswith('=0'):
+        return None
+    out = {'x': _Q(0), 'y': _Q(0), '': _Q(0)}
+    for sign, coef, var in re.findall(r'([+-]?)(\d*)([xy]?)', t[:-2]):
+        if not coef and not var:
+            continue
+        v = _Q(int(coef)) if coef else _Q(1)
+        out[var] += -v if sign == '-' else v
+    return out['x'], out['y'], out['']
+
+
+def _es_line_like(*coeffs):
+    """The option is the line a*x + b*y + c = 0, up to a non-zero multiple."""
+    ref = tuple(_Q(c) for c in coeffs)
+
+    def test(o):
+        got = _es_line(o)
+        if got is None:
+            return False
+        i = next(j for j, r in enumerate(ref) if r)
+        if not got[i]:
+            return False
+        lam = got[i] / ref[i]
+        return all(g == lam * r for g, r in zip(got, ref))
+    return [Pred(test, f'the line {ref}')]
+
+
+def _es_formula(o):
+    """(kind, constant) of 'y = 3x', 'y = 36/x', 'y = x/1.5', 'y = x + 9', 'y = x − 2'."""
+    t = _es_text(o).replace(' ', '')
+    for kind, pat in (('direct', r'y=([\d.]*)x'), ('inverse', r'y=([\d.]+)/x'), ('divide', r'y=x/([\d.]+)'),
+                      ('add', r'y=x([+-][\d.]+)')):
+        m = re.fullmatch(pat, t)
+        if m:
+            return kind, _Q(m.group(1) or 1)
+    return None
+
+
+def _es_formula_is(kind, const):
+    return [Pred(lambda o: _es_formula(o) == (kind, _Q(const)), f'the formula {kind} {const}')]
+
+
+def _es_interval(o):
+    m = re.fullmatch(r'\s*(-?\d+)\s*≤\s*x\s*<\s*(-?\d+)\s*', _es_text(o))
+    return None if not m else (int(m.group(1)), int(m.group(2)))
+
+
+def _es_interval_is(lo, width):
+    return [Pred(lambda o: _es_interval(o) == (lo, lo + width), f'the class from {lo}')]
+
+
+def _es_sqrt(n, dp):
+    from decimal import ROUND_HALF_UP, Decimal, localcontext
+    n = _Q(n)
+    with localcontext() as ctx:
+        ctx.prec = 40
+        root = (Decimal(n.numerator) / Decimal(n.denominator)).sqrt()
+        return _Q(str(root.quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP)))
+
+
+def _es_isqrt(x):
+    x = _Q(x)
+    a, b = math.isqrt(x.numerator), math.isqrt(x.denominator)
+    return _Q(a, b) if a * a == x.numerator and b * b == x.denominator else None
+
+
+# number --------------------------------------------------------------------------------------
+
+@slip('mcq.es_exact_rounded', 'es_exact_side')
+def _es_exact_rounded(i):
+    return [Pred(lambda o: o.kind == 'num' and o.dp > 0 and o.value == _es_sqrt(i['area'], o.dp), 'a rounding of the root')]
+
+
+@slip('mcq.es_root_halved', 'es_exact_side')
+def _es_root_halved(i):
+    return vals(_Q(i['area'], 2))
+
+
+def _es_sigma_terms(i):
+    return [i['a'] * k ** i['power'] + i['b'] for k in range(i['lo'], i['hi'] + 1)]
+
+
+@slip('mcq.es_sigma_first_missed', 'es_sigma')
+def _es_sigma_first(i):
+    t = _es_sigma_terms(i)
+    return vals(sum(t) - t[0])
+
+
+@slip('mcq.es_sigma_constant_once', 'es_sigma')
+def _es_sigma_once(i):
+    t = _es_sigma_terms(i)
+    return vals(sum(t) - i['b'] * (len(t) - 1))
+
+
+@slip('mcq.es_sigma_last_term', 'es_sigma')
+def _es_sigma_last(i):
+    return vals(_es_sigma_terms(i)[-1])
+
+
+_ES_SETS = ('ℕ', 'ℤ', 'ℚ', 'ℝ')
+
+
+def _es_set_index(i):
+    form = i['form']
+    if form in ('int', 'frac', 'decimal'):
+        x = _Q(i['value']) if form == 'int' else _Q(i['p'], i['q']) if form == 'frac' else _Q(str(i['decimal_word']).translate(_ES_MINUS))
+        return 2 if x.denominator != 1 else 0 if x >= 0 else 1
+    if form == 'root':
+        r = _es_isqrt(i['rad'])
+        return 3 if r is None else 0 if i.get('sign', 1) > 0 else 1
+    return 3
+
+
+@slip('mcq.es_set_not_smallest', 'es_number_set')
+def _es_set_bigger(i):
+    k = _es_set_index(i)
+    return [Pred(lambda o: o.raw in _ES_SETS[k + 1:], 'a bigger set')]
+
+
+@slip('mcq.es_set_too_small', 'es_number_set')
+def _es_set_smaller(i):
+    k = _es_set_index(i)
+    return [Pred(lambda o: o.raw in _ES_SETS[:k], 'a smaller set')]
+
+
+@slip('mcq.es_root_sign', 'es_abs_root')
+def _es_root_sign(i):
+    return vals(i['a'] - i['b'])
+
+
+@slip('mcq.es_root_not_taken', 'es_abs_root')
+def _es_root_not_taken(i):
+    return vals((i['a'] - i['b']) ** 2)
+
+
+@slip('mcq.es_root_sign_inside', 'es_abs_root')
+def _es_root_inside(i):
+    return vals(abs(i['a'] + i['b']))
+
+
+# proportion ----------------------------------------------------------------------------------
+
+def _es_prop(i):
+    x1, y1, x2 = _Q(i['x1']), _Q(i['y1']), _Q(i['x2'])
+    return i['kind'], x1, y1, x2
+
+
+@slip('mcq.es_prop_direct_for_inverse', 'es_prop_value', 'es_prop_graph')
+def _es_prop_direct(i):
+    kind, x1, y1, x2 = _es_prop(i)
+    return vals(y1 / x1 * x2) if kind == 'inverse' else []
+
+
+@slip('mcq.es_prop_inverse_for_direct', 'es_prop_value', 'es_prop_graph')
+def _es_prop_inverse(i):
+    kind, x1, y1, x2 = _es_prop(i)
+    return vals(y1 * x1 / x2) if kind == 'direct' else []
+
+
+@slip('mcq.prop_k_only', 'es_prop_value', 'es_prop_graph')
+def _es_prop_k(i):
+    kind, x1, y1, x2 = _es_prop(i)
+    return vals(y1 / x1 if kind == 'direct' else y1 * x1)
+
+
+@slip('mcq.es_prop_added', 'es_prop_value', 'es_prop_graph')
+def _es_prop_added(i):
+    kind, x1, y1, x2 = _es_prop(i)
+    return vals(y1 + x2 - x1)
+
+
+def _es_table(i):
+    xs, ys = [_Q(x) for x in i['xs']], [_Q(y) for y in i['ys']]
+    direct = len({y / x for x, y in zip(xs, ys)}) == 1
+    return xs[0], ys[0], direct
+
+
+@slip('mcq.es_formula_kind', 'es_prop_formula')
+def _es_formula_kind(i):
+    x1, y1, direct = _es_table(i)
+    return _es_formula_is('inverse', x1 * y1) if direct else _es_formula_is('direct', y1 / x1)
+
+
+@slip('mcq.es_formula_first_column', 'es_prop_formula')
+def _es_formula_first(i):
+    x1, y1, _direct = _es_table(i)
+    return _es_formula_is('add', y1 - x1)
+
+
+@slip('mcq.es_formula_ratio_inverted', 'es_prop_formula')
+def _es_formula_inverted(i):
+    x1, y1, direct = _es_table(i)
+    return _es_formula_is('divide', y1 / x1) if direct else []
+
+
+@slip('mcq.es_formula_constant_kind', 'es_prop_formula')
+def _es_formula_constant(i):
+    x1, y1, direct = _es_table(i)
+    return [] if direct else _es_formula_is('direct', x1 * y1)
+
+
+# lines and functions -------------------------------------------------------------------------
+
+def _es_line_ref(i):
+    # y = (r/s)x + p  <=>  r x - s y + s p = 0
+    return _Q(i['m_num']), _Q(-i['m_den']), _Q(i['p'] * i['m_den'])
+
+
+@slip('mcq.es_line_y_sign', 'es_line_same')
+def _es_line_y(i):
+    a, b, c = _es_line_ref(i)
+    return _es_line_like(a, -b, c)
+
+
+@slip('mcq.es_line_constant_sign', 'es_line_same')
+def _es_line_c(i):
+    a, b, c = _es_line_ref(i)
+    return _es_line_like(a, b, -c)
+
+
+@slip('mcq.es_line_swapped', 'es_line_same')
+def _es_line_swap(i):
+    a, b, c = _es_line_ref(i)
+    return _es_line_like(-b, -a, c)
+
+
+@slip('mcq.es_fn_repeated_x', 'es_which_function')
+def _es_fn_repeated(i):
+    def repeated(o):
+        pairs = re.findall(r'\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)', _es_text(o))
+        seen = {}
+        for x, y in pairs:
+            if x in seen and seen[x] != y:
+                return True
+            seen.setdefault(x, y)
+        return False
+    return [Pred(repeated, 'an x with two values of y')]
+
+
+# polynomials, identities, Pascal's triangle --------------------------------------------------
+
+def _es_collect(terms):
+    out = {}
+    for c, n in terms:
+        out[n] = out.get(n, 0) + c
+    return {n: c for n, c in out.items() if c}
+
+
+@slip('mcq.es_deg_coefficient', 'es_poly_degree', 'es_poly_degree_xy')
+def _es_deg_coef(i):
+    return vals(max(abs(t[0]) for t in i['terms']))
+
+
+@slip('mcq.es_deg_terms', 'es_poly_degree', 'es_poly_degree_xy')
+def _es_deg_terms(i):
+    return vals(len(i['terms']))
+
+
+@slip('mcq.es_deg_first_term', 'es_poly_degree')
+def _es_deg_first(i):
+    return vals(i['terms'][0][1])
+
+
+@slip('mcq.es_deg_not_collected', 'es_poly_degree')
+def _es_deg_raw(i):
+    return vals(max(n for _, n in i['terms']))
+
+
+@slip('mcq.es_deg_one_variable', 'es_poly_degree_xy')
+def _es_deg_one(i):
+    return vals(max(e for _, exps in i['terms'] for e in exps))
+
+
+@slip('mcq.es_coeff_power', 'es_poly_coeff')
+def _es_coeff_power(i):
+    return vals(i['power'])
+
+
+@slip('mcq.es_coeff_sign', 'es_poly_coeff')
+def _es_coeff_sign(i):
+    return vals(-_es_collect(i['terms']).get(i['power'], 0))
+
+
+@slip('mcq.es_coeff_not_collected', 'es_poly_coeff')
+def _es_coeff_first(i):
+    return vals(next(c for c, n in i['terms'] if n == i['power']))
+
+
+@slip('mcq.es_coeff_wrong_term', 'es_poly_coeff')
+def _es_coeff_other(i):
+    return vals(*[c for c, n in i['terms'] if n != i['power']])
+
+
+@slip('mcq.es_coeff_one_product', 'es_poly_product_coeff')
+def _es_coeff_one(i):
+    (a, b), (c, d, _e) = i['p'], i['q']
+    return vals(a * d, b * c)
+
+
+@slip('mcq.es_coeff_wrong_term', 'es_poly_product_coeff')
+def _es_coeff_cube(i):
+    (a, _b), (c, _d, _e) = i['p'], i['q']
+    return vals(a * c)
+
+
+def _es_base(i):
+    x, y = i['x'], i['y']
+    return _Q(x + y, 2), _Q(y - x, 2)
+
+
+@slip('mcq.es_identity_unsquared', 'es_identity_product')
+def _es_id_unsq(i):
+    base, d = _es_base(i)
+    return _es_expr_is(base * base - d)
+
+
+@slip('mcq.es_identity_sign', 'es_identity_product')
+def _es_id_sign(i):
+    base, d = _es_base(i)
+    return _es_expr_is(base * base + d * d)
+
+
+@slip('mcq.es_identity_square', 'es_identity_product')
+def _es_id_square(i):
+    return _es_expr_is(i['x'] ** 2)
+
+
+def _es_round_ten(x):
+    base = int(round(x / 10.0)) * 10
+    return base, x - base
+
+
+@slip('mcq.es_square_two_terms', 'es_identity_square')
+def _es_sq_two(i):
+    base, d = _es_round_ten(i['x'])
+    return _es_expr_is(base * base + d * d)
+
+
+@slip('mcq.es_square_middle_once', 'es_identity_square')
+def _es_sq_once(i):
+    base, d = _es_round_ten(i['x'])
+    return _es_expr_is(base * base + base * d + d * d)
+
+
+@slip('mcq.es_square_middle_sign', 'es_identity_square')
+def _es_sq_sign(i):
+    base, d = _es_round_ten(i['x'])
+    return _es_expr_is(base * base - 2 * base * d + d * d)
+
+
+def _es_row(n):
+    return [math.comb(n, k) for k in range(n + 1)]
+
+
+@slip('mcq.es_pascal_end_missing', 'es_pascal_next')
+def _es_pascal_ends(i):
+    return _es_list_is(_es_row(len(i['row']))[1:-1])
+
+
+@slip('mcq.es_pascal_row_above', 'es_pascal_next')
+def _es_pascal_above(i):
+    return _es_list_is(_es_row(len(i['row']) - 2))
+
+
+@slip('mcq.es_pascal_two_rows', 'es_pascal_next')
+def _es_pascal_two(i):
+    return _es_list_is(_es_row(len(i['row']) + 1))
+
+
+@slip('mcq.es_pascal_row_above', 'es_binom_coeff')
+def _es_binom_above(i):
+    n, k, a, b = i['n'], i['k'], i['a'], i['b']
+    return vals(math.comb(n - 1, k) * a ** k * b ** (n - k))
+
+
+@slip('mcq.es_pascal_row_below', 'es_binom_coeff')
+def _es_binom_below(i):
+    return vals(math.comb(i['n'] + 1, i['k']))
+
+
+@slip('mcq.es_binom_times', 'es_binom_coeff')
+def _es_binom_times(i):
+    return vals(i['n'] * i['k'])
+
+
+@slip('mcq.es_binom_powers_missed', 'es_binom_coeff')
+def _es_binom_missed(i):
+    return vals(math.comb(i['n'], i['k']))
+
+
+@slip('mcq.es_binom_power_once', 'es_binom_coeff')
+def _es_binom_once(i):
+    return vals(math.comb(i['n'], i['k']) * i['a'] * i['b'])
+
+
+def _es_expansion(n, coef):
+    return {k: coef(k) for k in range(n + 1)}
+
+
+@slip('mcq.es_binom_ends_only', 'es_binom_expand')
+def _es_exp_ends(i):
+    n, a, b = i['n'], i['a'], i['b']
+    return _es_poly_is({n: a ** n, 0: b ** n})
+
+
+@slip('mcq.es_binom_no_coefficients', 'es_binom_expand')
+def _es_exp_ones(i):
+    return _es_poly_is(_es_expansion(i['n'], lambda k: 1))
+
+
+@slip('mcq.es_pascal_row_above', 'es_binom_expand')
+def _es_exp_above(i):
+    n = i['n']
+    return _es_poly_is(_es_expansion(n, lambda k: 1 if k == n else math.comb(n - 1, k)))
+
+
+@slip('mcq.es_binom_powers_missed', 'es_binom_expand')
+def _es_exp_missed(i):
+    return _es_poly_is(_es_expansion(i['n'], lambda k: math.comb(i['n'], k)))
+
+
+@slip('mcq.es_binom_power_once', 'es_binom_expand')
+def _es_exp_once(i):
+    n, a, b = i['n'], i['a'], i['b']
+    return _es_poly_is(_es_expansion(n, lambda k: math.comb(n, k) * (a if k else 1) * (b if k < n else 1)))
+
+
+@slip('mcq.es_binom_sum_times', 'es_binom_sum')
+def _es_sum_times(i):
+    return vals((i['a'] + i['b']) * i['n'])
+
+
+@slip('mcq.es_binom_terms_count', 'es_binom_sum')
+def _es_sum_terms(i):
+    return vals(i['n'] + 1)
+
+
+@slip('mcq.es_binom_sum_ones', 'es_binom_sum')
+def _es_sum_ones(i):
+    return vals(2 ** i['n'])
+
+
+@slip('mcq.es_pascal_row_above', 'es_binom_sum')
+def _es_sum_above(i):
+    return vals(2 ** (i['n'] - 1))
+
+
+# power functions and simple equations --------------------------------------------------------
+
+def _es_sq(i):
+    return _Q(i['b'] - i.get('c', 0), i['a'])
+
+
+@slip('mcq.es_root_not_taken', 'es_ax2_b')
+def _es_ax2_unrooted(i):
+    sq = _es_sq(i)
+    return _es_roots_are(sq, -sq)
+
+
+@slip('mcq.es_root_one_sign', 'es_ax2_b')
+def _es_ax2_one(i):
+    return _es_roots_are(_es_isqrt(_es_sq(i)))
+
+
+@slip('mcq.es_root_divided_late', 'es_ax2_b')
+def _es_ax2_late(i):
+    r = _es_isqrt(i['b'] - i.get('c', 0))
+    return [] if r is None else _es_roots_are(r / i['a'], -r / i['a'])
+
+
+@slip('mcq.es_sqrt_halved', 'es_ax2_b')
+def _es_ax2_halved(i):
+    h = _es_sq(i) / 2
+    return _es_roots_are(h, -h)
+
+
+@slip('mcq.es_root_zero_lost', 'es_ax2_bx')
+def _es_bx_zero(i):
+    return _es_roots_are(_Q(-i['b'], i['a']))
+
+
+@slip('mcq.es_root_sign_flip', 'es_ax2_bx')
+def _es_bx_sign(i):
+    return _es_roots_are(0, _Q(i['b'], i['a']))
+
+
+@slip('mcq.es_root_inverted', 'es_ax2_bx')
+def _es_bx_inverted(i):
+    return _es_roots_are(0, _Q(-i['a'], i['b']))
+
+
+@slip('mcq.es_power_ignored', 'es_power_find_a')
+def _es_pa_ignored(i):
+    return vals(_Q(i['y']) / i['x'])
+
+
+@slip('mcq.es_power_subtracted', 'es_power_find_a')
+def _es_pa_sub(i):
+    return vals(_Q(i['y']) - i['x'] ** i['n'])
+
+
+@slip('mcq.es_power_times_n', 'es_power_find_a')
+def _es_pa_times(i):
+    return vals(_Q(i['y']) / (i['n'] * i['x']))
+
+
+def _es_power_n(i):
+    xs, ys = i['xs'], i['ys']
+    return next(n for n in range(1, 8) if all(_Q(y) == _Q(ys[0]) * _Q(x) ** n for x, y in zip(xs, ys)))
+
+
+@slip('mcq.es_power_ratio', 'es_power_find_n')
+def _es_pn_ratio(i):
+    return vals(_Q(i['ys'][1], i['ys'][0]))
+
+
+@slip('mcq.es_power_counted_from_one', 'es_power_find_n')
+def _es_pn_plus(i):
+    return vals(_es_power_n(i) + 1)
+
+
+@slip('mcq.es_power_difference', 'es_power_find_n')
+def _es_pn_diff(i):
+    return vals(i['ys'][1] - i['ys'][0])
+
+
+@slip('mcq.es_power_whole_product', 'es_power_value')
+def _es_pv_whole(i):
+    return vals((i['a'] * i['x']) ** i['n'])
+
+
+@slip('mcq.es_power_times_n', 'es_power_value')
+def _es_pv_times(i):
+    return vals(i['a'] * i['x'] * i['n'])
+
+
+@slip('mcq.es_power_added', 'es_power_value')
+def _es_pv_added(i):
+    return vals(i['a'] + i['x'] ** i['n'])
+
+
+# geometry ------------------------------------------------------------------------------------
+
+def _es_hyp(i):
+    return _es_isqrt(i['a'] ** 2 + i['b'] ** 2)
+
+
+@slip('mcq.es_median_whole', 'es_median_legs')
+def _es_med_whole(i):
+    return vals(_es_hyp(i))
+
+
+@slip('mcq.es_median_legs_mean', 'es_median_legs', 'es_circumcircle')
+def _es_med_mean(i):
+    return vals(_Q(i['a'] + i['b'], 2))
+
+
+@slip('mcq.es_median_half_leg', 'es_median_legs', 'es_circumcircle')
+def _es_med_half(i):
+    return vals(_Q(i['b'], 2))
+
+
+@slip('mcq.es_diameter_for_radius', 'es_circumcircle')
+def _es_circ_d(i):
+    return vals(_es_hyp(i))
+
+
+@slip('mcq.es_circ_radius_only', 'es_circumcircle')
+def _es_circ_half(i):
+    return vals(_Q(math.pi * float(_es_hyp(i)) / 2))
+
+
+@slip('mcq.es_circ_diameter_doubled', 'es_circumcircle')
+def _es_circ_double(i):
+    return vals(_Q(2 * math.pi * float(_es_hyp(i))))
+
+
+@slip('mcq.es_circ_area', 'es_circumcircle')
+def _es_circ_area(i):
+    return vals(_Q(math.pi * (float(_es_hyp(i)) / 2) ** 2))
+
+
+@slip('mcq.es_thales_isosceles', 'es_thales')
+def _es_th_iso(i):
+    return vals(i['angle'])
+
+
+@slip('mcq.es_thales_straight', 'es_thales')
+def _es_th_straight(i):
+    return vals(180 - i['angle'])
+
+
+@slip('mcq.es_thales_right_missed', 'es_thales')
+def _es_th_right(i):
+    return vals(180 - 2 * i['angle'])
+
+
+@slip('mcq.es_sides_subtracted', 'es_hyp_diameter')
+def _es_hd_sub(i):
+    return vals(i['diameter'] - i['leg'])
+
+
+@slip('mcq.es_root_not_taken', 'es_hyp_diameter')
+def _es_hd_sq(i):
+    return vals(i['diameter'] ** 2 - i['leg'] ** 2)
+
+
+@slip('mcq.es_radius_for_side', 'es_hyp_diameter')
+def _es_hd_radius(i):
+    return vals(_Q(i['diameter'], 2))
+
+
+def _es_sin_cos(i):
+    if 'cos_num' in i:
+        return _Q(i['sin_num'], i['sin_den']), _Q(i['cos_num'], i['cos_den'])
+    s = _Q(i['num'], i['den'])
+    return s, _es_isqrt(1 - s * s)
+
+
+@slip('mcq.es_tan_inverted', 'es_tan_quotient', 'es_tan_from_sin')
+def _es_tan_inv(i):
+    s, c = _es_sin_cos(i)
+    return vals(c / s)
+
+
+@slip('mcq.es_tan_multiplied', 'es_tan_quotient', 'es_tan_from_sin')
+def _es_tan_mult(i):
+    s, c = _es_sin_cos(i)
+    return vals(s * c)
+
+
+@slip('mcq.es_tan_is_sin', 'es_tan_quotient', 'es_tan_from_sin')
+def _es_tan_sin(i):
+    return vals(_es_sin_cos(i)[0])
+
+
+@slip('mcq.es_enl_angle_scaled', 'es_enl_angle')
+def _es_enl_ang(i):
+    return vals(_Q(i['angle']) * _Q(i['k']), _Q(i['angle']) / _Q(i['k']))
+
+
+@slip('mcq.es_angle_supplement', 'es_enl_angle')
+def _es_enl_supp(i):
+    return vals(180 - i['angle'])
+
+
+def _es_k(i):
+    return _Q(i['ab2']) / i['ab']
+
+
+@slip('mcq.es_enl_added', 'es_enl_ratio')
+def _es_er_added(i):
+    return vals(i['bc'] + _Q(i['ab2']) - i['ab'])
+
+
+@slip('mcq.es_enl_ratio_inverted', 'es_enl_ratio')
+def _es_er_inv(i):
+    return vals(_Q(i['bc']) / _es_k(i))
+
+
+@slip('mcq.es_enl_area_factor', 'es_enl_ratio')
+def _es_er_area(i):
+    return vals(_es_k(i) ** 2 * i['bc'])
+
+
+@slip('mcq.es_enl_area_factor', 'es_enl_perimeter')
+def _es_ep_area(i):
+    return vals(_Q(i['k']) ** 2 * i['perimeter'])
+
+
+@slip('mcq.es_enl_added_factor', 'es_enl_perimeter')
+def _es_ep_added(i):
+    return vals(i['perimeter'] + _Q(i['k']))
+
+
+@slip('mcq.es_enl_divided', 'es_enl_perimeter')
+def _es_ep_div(i):
+    return vals(i['perimeter'] / _Q(i['k']))
+
+
+@slip('mcq.es_intercept_whole_part', 'es_intercept')
+def _es_ic_whole(i):
+    return vals((_Q(i['oa']) + i['ab']) * _Q(i['oa2']) / i['oa']) if i['ask'] == 'ab2' else []
+
+
+@slip('mcq.es_intercept_part_whole', 'es_intercept')
+def _es_ic_part(i):
+    return vals(_Q(i['ab']) * _Q(i['oa2']) / i['oa']) if i['ask'] == 'ob2' else []
+
+
+@slip('mcq.es_intercept_added', 'es_intercept')
+def _es_ic_added(i):
+    if i['ask'] == 'ab2':
+        return vals(i['ab'] + _Q(i['oa2']) - i['oa'])
+    return vals(_Q(i['oa2']) + i['ab']) if i['ask'] == 'ob2' else []
+
+
+@slip('mcq.es_intercept_inverted', 'es_intercept')
+def _es_ic_inv(i):
+    if i['ask'] == 'ab2':
+        return vals(_Q(i['ab']) * i['oa'] / _Q(i['oa2']))
+    return vals((_Q(i['oa']) + i['ab']) * i['oa'] / _Q(i['oa2'])) if i['ask'] == 'ob2' else []
+
+
+@slip('mcq.es_enl_ratio_inverted', 'es_enl_centre_factor')
+def _es_cf_inv(i):
+    return vals(_Q(i['oa'], i['oa'] + i['ab']))
+
+
+@slip('mcq.es_intercept_part_whole', 'es_enl_centre_factor')
+def _es_cf_part(i):
+    return vals(_Q(i['ab'], i['oa']))
+
+
+@slip('mcq.es_enl_added', 'es_enl_centre_factor')
+def _es_cf_added(i):
+    return vals(i['ab'])
+
+
+def _es_frame(i):
+    (a, b), (c, d), x, y = i['oi'], i['oj'], i['x'], i['y']
+    return a, b, c, d, x, y
+
+
+@slip('mcq.es_frame_swapped', 'es_frame')
+def _es_fr_swap(i):
+    a, b, c, d, x, y = _es_frame(i)
+    return _es_point_is((y * a + x * c, y * b + x * d))
+
+
+@slip('mcq.es_frame_transposed', 'es_frame')
+def _es_fr_trans(i):
+    a, b, c, d, x, y = _es_frame(i)
+    return _es_point_is((x * a + y * b, x * c + y * d))
+
+
+@slip('mcq.es_frame_ordinary', 'es_frame')
+def _es_fr_ord(i):
+    return _es_point_is((i['x'], i['y']))
+
+
+@slip('mcq.vec_point_ignored', 'es_equal_vectors')
+def _es_ev_vec(i):
+    (ax, ay), (bx, by), _c = i['A'], i['B'], i['C']
+    return _es_point_is((bx - ax, by - ay))
+
+
+@slip('mcq.es_vec_reversed', 'es_equal_vectors')
+def _es_ev_rev(i):
+    (ax, ay), (bx, by), (cx, cy) = i['A'], i['B'], i['C']
+    return _es_point_is((cx + ax - bx, cy + ay - by))
+
+
+@slip('mcq.es_vec_wrong_point', 'es_equal_vectors')
+def _es_ev_wrong(i):
+    (ax, ay), (bx, by), (cx, cy) = i['A'], i['B'], i['C']
+    return _es_point_is((ax + bx - cx, ay + by - cy))
+
+
+@slip('mcq.es_vec_translated', 'es_vector_image')
+def _es_vi_trans(i):
+    (a, b), (p, q) = i['u'], i['t']
+    return _es_point_is((a + p, b + q))
+
+
+@slip('mcq.es_vec_reversed_image', 'es_vector_image')
+def _es_vi_rev(i):
+    a, b = i['u']
+    return _es_point_is((-a, -b))
+
+
+@slip('mcq.es_vec_translation_itself', 'es_vector_image')
+def _es_vi_t(i):
+    return _es_point_is(i['t'])
+
+
+@slip('mcq.es_vec_half_turn_kept', 'es_vector_image')
+def _es_vi_kept(i):
+    return _es_point_is(i['u'])
+
+
+@slip('mcq.es_vec_one_sign', 'es_vector_image')
+def _es_vi_one(i):
+    a, b = i['u']
+    return _es_point_is((-a, b), (a, -b))
+
+
+@slip('mcq.es_vec_enl_kept', 'es_vector_image')
+def _es_vi_enl_kept(i):
+    return _es_point_is(i['u'])
+
+
+@slip('mcq.es_vec_enl_added', 'es_vector_image')
+def _es_vi_enl_add(i):
+    (a, b), k = i['u'], _Q(i['k'])
+    return _es_point_is((a + k, b + k))
+
+
+@slip('mcq.es_vec_enl_one', 'es_vector_image')
+def _es_vi_enl_one(i):
+    (a, b), k = i['u'], _Q(i['k'])
+    return _es_point_is((k * a, b))
+
+
+# statistics ----------------------------------------------------------------------------------
+
+@slip('mcq.es_trunc_real_ratio', 'es_truncated')
+def _es_tr_real(i):
+    return vals(_Q(i['a'], i['b']))
+
+
+@slip('mcq.es_trunc_difference', 'es_truncated')
+def _es_tr_diff(i):
+    return vals(i['a'] - i['b'])
+
+
+@slip('mcq.es_trunc_height_only', 'es_truncated')
+def _es_tr_height(i):
+    return vals(i['a'] - i['start'])
+
+
+@slip('mcq.es_picto_one_direction', 'es_pictogram')
+def _es_pi_one(i):
+    return vals(_Q(i['k']))
+
+
+@slip('mcq.es_picto_doubled', 'es_pictogram')
+def _es_pi_double(i):
+    return vals(2 * _Q(i['k']))
+
+
+@slip('mcq.es_picto_volume', 'es_pictogram')
+def _es_pi_cube(i):
+    return vals(_Q(i['k']) ** 3)
+
+
+@slip('mcq.es_pct_change_amount', 'es_pct_change')
+def _es_pc_amount(i):
+    return vals(i['final'] - i['first'])
+
+
+@slip('mcq.es_pct_new_base', 'es_pct_change')
+def _es_pc_new(i):
+    return vals(_Q(i['final'] - i['first'], i['final']) * 100)
+
+
+@slip('mcq.es_pct_ratio', 'es_pct_change')
+def _es_pc_ratio(i):
+    return vals(_Q(i['final'], i['first']) * 100)
+
+
+@slip('mcq.es_rate_per_hundred', 'es_rate')
+def _es_rt_100(i):
+    return vals(_Q(i['y'] * 100, i['q']))
+
+
+@slip('mcq.es_rate_other_town', 'es_rate')
+def _es_rt_other(i):
+    return vals(_Q(i['x'] * 1000, i['p']))
+
+
+@slip('mcq.es_rate_count', 'es_rate')
+def _es_rt_count(i):
+    return vals(i['y'])
+
+
+def _es_overall(rows):
+    return _Q(sum(s for s, _ in rows), sum(n for _, n in rows)) * 100
+
+
+@slip('mcq.es_simpson_mean_of_rates', 'es_simpson')
+def _es_si_mean(i):
+    rows = i['a'] if i['who'] == 'A' else i['b']
+    return vals((_Q(*rows[0]) + _Q(*rows[1])) * 50)
+
+
+@slip('mcq.es_simpson_other', 'es_simpson')
+def _es_si_other(i):
+    return vals(_es_overall(i['b'] if i['who'] == 'A' else i['a']))
+
+
+@slip('mcq.es_simpson_one_group', 'es_simpson')
+def _es_si_one(i):
+    rows = i['a'] if i['who'] == 'A' else i['b']
+    return vals(_Q(*rows[0]) * 100, _Q(*rows[1]) * 100)
+
+
+def _es_rel(i):
+    counts, k = list(i['counts']), i['index']
+    return counts, k, sum(counts)
+
+
+@slip('mcq.es_rel_count', 'es_rel_freq')
+def _es_rf_count(i):
+    counts, k, _t = _es_rel(i)
+    return vals(counts[k])
+
+
+@slip('mcq.es_rel_cumulative', 'es_rel_freq')
+def _es_rf_cum(i):
+    counts, k, t = _es_rel(i)
+    return vals(_Q(sum(counts[:k + 1]), t) * 100)
+
+
+@slip('mcq.es_rel_complement', 'es_rel_freq')
+def _es_rf_comp(i):
+    counts, k, t = _es_rel(i)
+    return vals(100 - _Q(counts[k], t) * 100)
+
+
+@slip('mcq.es_cum_own_class', 'es_cum_freq')
+def _es_cf_own(i):
+    return vals(i['counts'][i['index']])
+
+
+@slip('mcq.es_cum_one_short', 'es_cum_freq')
+def _es_cf_short(i):
+    return vals(sum(i['counts'][:i['index']]))
+
+
+@slip('mcq.es_cum_total', 'es_cum_freq')
+def _es_cf_total(i):
+    return vals(sum(i['counts']))
+
+
+@slip('mcq.es_mean_of_means', 'es_mean_change')
+def _es_mc_means(i):
+    return vals(_Q(i['mean'] + i['value'], 2))
+
+
+@slip('mcq.es_mean_old_count', 'es_mean_change')
+def _es_mc_old(i):
+    n, m, v = i['n'], i['mean'], i['value']
+    return vals(_Q(n * m + v, n) if i['op'] == 'add' else _Q(n * m - v, n))
+
+
+@slip('mcq.es_mean_unchanged', 'es_mean_change')
+def _es_mc_same(i):
+    return vals(i['mean'])
+
+
+def _es_median(values):
+    v = sorted(_Q(x) for x in values)
+    m = len(v) // 2
+    return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2
+
+
+@slip('mcq.es_median_unchanged', 'es_median_add')
+def _es_md_old(i):
+    return vals(_es_median(i['values']))
+
+
+@slip('mcq.es_median_mean', 'es_median_add')
+def _es_md_mean(i):
+    allv = list(i['values']) + [i['new']]
+    return vals(_Q(sum(allv), len(allv)))
+
+
+@slip('mcq.es_median_unsorted', 'es_median_add')
+def _es_md_unsorted(i):
+    w = [_Q(v) for v in list(i['values']) + [i['new']]]
+    m = len(w) // 2
+    return vals(w[m] if len(w) % 2 else (w[m - 1] + w[m]) / 2)
+
+
+@slip('mcq.es_hist_bars_counted', 'es_hist_total')
+def _es_ht_bars(i):
+    return vals(len(i['freqs']))
+
+
+@slip('mcq.es_hist_tallest_bar', 'es_hist_total')
+def _es_ht_tall(i):
+    return vals(max(i['freqs']))
+
+
+@slip('mcq.es_hist_bar_missed', 'es_hist_total')
+def _es_ht_missed(i):
+    return vals(*[sum(i['freqs']) - f for f in i['freqs']])
+
+
+def _es_bars(i):
+    return list(zip(i['lows'], i['freqs']))
+
+
+@slip('mcq.es_hist_boundary_class', 'es_hist_at_least')
+def _es_hl_boundary(i):
+    return vals(sum(f for lo, f in _es_bars(i) if lo > i['bound']))
+
+
+@slip('mcq.es_hist_other_side', 'es_hist_at_least')
+def _es_hl_below(i):
+    return vals(sum(f for lo, f in _es_bars(i) if lo < i['bound']))
+
+
+@slip('mcq.es_hist_one_bar', 'es_hist_at_least')
+def _es_hl_one(i):
+    return vals(*[f for lo, f in _es_bars(i) if lo == i['bound']])
+
+
+@slip('mcq.es_hist_lower_bound', 'es_hist_mean')
+def _es_hm_low(i):
+    return vals(_Q(sum(lo * f for lo, f in _es_bars(i)), sum(i['freqs'])))
+
+
+def _es_mids(i):
+    return [_Q(lo) + _Q(i['width'], 2) for lo in i['lows']]
+
+
+@slip('mcq.es_hist_divided_by_bars', 'es_hist_mean')
+def _es_hm_bars(i):
+    return vals(sum(m * f for m, f in zip(_es_mids(i), i['freqs'])) / len(i['freqs']))
+
+
+@slip('mcq.es_hist_midpoints_only', 'es_hist_mean')
+def _es_hm_mids(i):
+    mids = _es_mids(i)
+    return vals(sum(mids) / len(mids))
+
+
+@slip('mcq.es_hist_shortest_bar', 'es_hist_modal')
+def _es_hmo_short(i):
+    lows, freqs = i['lows'], i['freqs']
+    return _es_interval_is(lows[freqs.index(min(freqs))], i['width'])
+
+
+@slip('mcq.es_hist_middle_class', 'es_hist_modal')
+def _es_hmo_mid(i):
+    return _es_interval_is(i['lows'][len(i['lows']) // 2], i['width'])
+
+
+@slip('mcq.es_hist_highest_class', 'es_hist_modal')
+def _es_hmo_last(i):
+    return _es_interval_is(i['lows'][-1], i['width'])
+
+
+# ---------------------------------------------------------------------------------------------
+# European School maths S5 (docs/EURSC_MATHS_S4_S5_PLAN.md, Phase 3): generators/eursc/maths_kinds_algebra_s5.py,
+# _geometry_s5.py and _stats_s5.py. Text options (a point, a line x = c, a move, a multiple of pi, an exact value, a
+# statement) are read by the small readers below.
+# ---------------------------------------------------------------------------------------------
+
+_ES_SI = {'nano': -9, 'micro': -6, 'milli': -3, 'kilo': 3, 'mega': 6, 'giga': 9, 'tera': 12}
+
+
+def _es_near_powers(power):
+    return [power + s for s in (-6, -3, 3, 6) if power + s]
+
+
+@slip('mcq.es_prefix_sign', 'es_prefix_power')
+def _es_pp_sign(i):
+    return vals(_Q(10) ** -_ES_SI[i['prefix']])
+
+
+@slip('mcq.es_prefix_neighbour', 'es_prefix_power')
+def _es_pp_near(i):
+    return vals(*[_Q(10) ** p for p in _es_near_powers(_ES_SI[i['prefix']])])
+
+
+@slip('mcq.es_prefix_sign', 'es_prefix_value')
+def _es_pv_sign(i):
+    return vals(_Q(i['number_word']) * _Q(10) ** -_ES_SI[i['prefix']])
+
+
+@slip('mcq.es_prefix_neighbour', 'es_prefix_value')
+def _es_pv_near(i):
+    return vals(*[_Q(i['number_word']) * _Q(10) ** p for p in _es_near_powers(_ES_SI[i['prefix']])])
+
+
+# indices ----------------------------------------------------------------------------------------
+
+def _es_whole_root(n, q):
+    r = round(n ** (1 / q))
+    return next(c for c in (r - 1, r, r + 1) if c >= 0 and c ** q == n)
+
+
+def _es_power_base(i):
+    return _Q(i['base_num'], i['base_den'])
+
+
+def _es_rational_value(i):
+    root = _Q(_es_whole_root(i['base_num'], i['q']), _es_whole_root(i['base_den'], i['q']))
+    return root ** i['p']
+
+
+@slip('mcq.es_index_negative_sign', 'es_rational_power')
+def _es_rp_neg(i):
+    # the minus of the index put on the answer: 2^-3 read as -(2^3)
+    return vals(-1 / _es_rational_value(i)) if i['p'] < 0 else []
+
+
+@slip('mcq.es_index_reciprocal_missed', 'es_rational_power')
+def _es_rp_recip(i):
+    return vals(1 / _es_rational_value(i)) if i['p'] < 0 else []
+
+
+@slip('mcq.es_index_fraction_as_reciprocal', 'es_rational_power')
+def _es_rp_frac_recip(i):
+    return vals(1 / _es_rational_value(i)) if i['q'] > 1 else []
+
+
+@slip('mcq.es_index_multiplied', 'es_rational_power')
+def _es_rp_times(i):
+    return vals(_es_power_base(i) * _Q(i['p'], i['q']))
+
+
+@slip('mcq.es_index_inverted', 'es_rational_power')
+def _es_rp_inverted(i):
+    return vals(_es_power_base(i) ** i['q']) if i['p'] == 1 else []
+
+
+@slip('mcq.es_index_power_only', 'es_rational_power')
+def _es_rp_power(i):
+    return vals(_es_power_base(i) ** i['p'])
+
+
+@slip('mcq.es_index_root_only', 'es_rational_power')
+def _es_rp_root(i):
+    return vals(_Q(_es_whole_root(i['base_num'], i['q']), _es_whole_root(i['base_den'], i['q'])))
+
+
+def _es_index(i):
+    return _Q(i['power'], i.get('root', 1))
+
+
+@slip('mcq.es_index_sign', 'es_root_index', 'es_formula_index', 'es_unit_index')
+def _es_ix_sign(i):
+    return vals(-_es_index(i))
+
+
+@slip('mcq.es_index_inverted', 'es_root_index', 'es_formula_index')
+def _es_ix_inverted(i):
+    return vals(1 / _es_index(i))
+
+
+@slip('mcq.es_index_multiplied', 'es_root_index')
+def _es_ix_times(i):
+    return vals(i['power'] * i['root'])
+
+
+@slip('mcq.es_index_off_by_one', 'es_root_index', 'es_formula_index', 'es_unit_index')
+def _es_ix_off(i):
+    return vals(_es_index(i) - 1, _es_index(i) + 1)
+
+
+@slip('mcq.es_index_fraction_for_negative', 'es_unit_index')
+def _es_ix_frac(i):
+    return vals(_Q(1, -i['power']))
+
+
+# (a + b)^3 --------------------------------------------------------------------------------------
+
+@slip('mcq.es_cube_no_threes', 'es_binom_expand')
+def _es_be_no_threes(i):
+    a, b, n = i['a'], i['b'], i['n']
+    return _es_poly_is({k: a ** k * b ** (n - k) for k in range(n + 1)})
+
+
+@slip('mcq.es_cube_signs', 'es_binom_expand')
+def _es_be_signs(i):
+    a, b, n = i['a'], i['b'], i['n']
+    return _es_poly_is({k: abs(math.comb(n, k) * a ** k * b ** (n - k)) for k in range(n + 1)})
+
+
+# y = a(x - p)^2 + q -------------------------------------------------------------------------------
+
+def _es_equals(o):
+    """('x', value) of 'x = 3' (None if unread)."""
+    m = re.fullmatch(r'([xy])\s*=\s*(-?[\d./]+)', _es_text(o))
+    return None if not m else (m.group(1), _Q(m.group(2)))
+
+
+def _es_equals_is(var, value):
+    return [Pred(lambda o: _es_equals(o) == (var, _Q(value)), f'the line {var} = {value}')]
+
+
+def _es_extreme(o):
+    m = re.fullmatch(r'a (minimum|maximum) of (-?[\d./]+)', _es_text(o).lower())
+    return None if not m else (m.group(1), _Q(m.group(2)))
+
+
+def _es_extreme_is(word, value):
+    return [Pred(lambda o: _es_extreme(o) == (word, _Q(value)), f'a {word} of {value}')]
+
+
+def _es_vertex_word(i, flip=False):
+    up = _Q(i['a_num'], i['a_den']) > 0
+    return 'minimum' if up != flip else 'maximum'
+
+
+@slip('mcq.es_vertex_p_sign', 'es_vertex_form')
+def _es_vf_p_sign(i):
+    if i['ask'] == 'axis':
+        return _es_equals_is('x', -i['p'])
+    return _es_point_is((-i['p'], i['q']))
+
+
+@slip('mcq.es_vertex_q_sign', 'es_vertex_form')
+def _es_vf_q_sign(i):
+    if i['ask'] == 'extreme_kind':
+        return _es_extreme_is(_es_vertex_word(i), -i['q'])
+    return _es_point_is((i['p'], -i['q']))
+
+
+@slip('mcq.es_vertex_swapped', 'es_vertex_form')
+def _es_vf_swapped(i):
+    return _es_point_is((i['q'], i['p']))
+
+
+@slip('mcq.es_extreme_kind', 'es_vertex_form')
+def _es_vf_kind(i):
+    return _es_extreme_is(_es_vertex_word(i, flip=True), i['q'])
+
+
+@slip('mcq.es_extreme_p', 'es_vertex_form')
+def _es_vf_p(i):
+    return _es_extreme_is(_es_vertex_word(i), i['p'])
+
+
+@slip('mcq.es_axis_q', 'es_vertex_form')
+def _es_vf_axis_q(i):
+    return _es_equals_is('x', i['q'])
+
+
+@slip('mcq.es_axis_horizontal', 'es_vertex_form')
+def _es_vf_axis_y(i):
+    return _es_equals_is('y', i['q'])
+
+
+@slip('mcq.es_intercept_q_only', 'es_vertex_form')
+def _es_vf_yi_q(i):
+    return vals(i['q'])
+
+
+@slip('mcq.es_intercept_a_missed', 'es_vertex_form')
+def _es_vf_yi_a(i):
+    return vals(i['p'] ** 2 + i['q'])
+
+
+@slip('mcq.es_intercept_not_squared', 'es_vertex_form')
+def _es_vf_yi_sq(i):
+    return vals(_Q(i['a_num'], i['a_den']) * (0 - i['p']) + i['q'])      # a(0 − p) + q, the bracket left unsquared
+
+
+def _es_move(o):
+    m = re.fullmatch(r'moved (\d+) (right|left) and (\d+) (up|down)', _es_text(o).lower())
+    if not m:
+        return None
+    return (int(m.group(1)) * (1 if m.group(2) == 'right' else -1), int(m.group(3)) * (1 if m.group(4) == 'up' else -1))
+
+
+def _es_move_is(dx, dy):
+    return [Pred(lambda o: _es_move(o) == (dx, dy), f'moved {dx} across and {dy} up')]
+
+
+@slip('mcq.es_shift_p_sign', 'es_vertex_shift')
+def _es_vs_p(i):
+    return _es_move_is(-i['p'], i['q'])
+
+
+@slip('mcq.es_shift_q_sign', 'es_vertex_shift')
+def _es_vs_q(i):
+    return _es_move_is(i['p'], -i['q'])
+
+
+@slip('mcq.es_shift_swapped', 'es_vertex_shift')
+def _es_vs_swap(i):
+    return _es_move_is(i['q'], i['p'])
+
+
+# growth, linear or exponential, a^x = k ------------------------------------------------------------
+
+def _es_sign(i):
+    return 1 if i['sign'] == 'up' else -1
+
+
+@slip('mcq.es_factor_rate_only', 'es_growth_factor')
+def _es_gf_rate(i):
+    return vals(_Q(i['pct'], 100))
+
+
+@slip('mcq.es_factor_direction', 'es_growth_factor')
+def _es_gf_dir(i):
+    return vals(1 - _es_sign(i) * _Q(i['pct'], 100))
+
+
+@slip('mcq.es_factor_decimal_place', 'es_growth_factor')
+def _es_gf_place(i):
+    return vals(1 + _es_sign(i) * _Q(i['pct'], 10))
+
+
+def _es_factor(i):
+    if i.get('factor') is not None:
+        return _Q(i['factor'])
+    return 1 + _es_sign(i) * _Q(i['pct'], 100)
+
+
+@slip('mcq.es_growth_simple', 'es_growth_value')
+def _es_gv_simple(i):
+    return vals(i['start'] * (1 + (_es_factor(i) - 1) * i['steps']))
+
+
+@slip('mcq.es_growth_times_n', 'es_growth_value')
+def _es_gv_times(i):
+    return vals(i['start'] * _es_factor(i) * i['steps'])
+
+
+@slip('mcq.es_growth_one_step_short', 'es_growth_value')
+def _es_gv_short(i):
+    return vals(i['start'] * _es_factor(i) ** (i['steps'] - 1))
+
+
+def _es_step(ys):
+    """('add', d) or ('times', r) for a linear or exponential table (None for neither)."""
+    ys = [_Q(y) for y in ys]
+    d = {ys[k + 1] - ys[k] for k in range(len(ys) - 1)}
+    if len(d) == 1:
+        return 'add', d.pop()
+    r = {ys[k + 1] / ys[k] for k in range(len(ys) - 1)} if all(ys[:-1]) else set()
+    return ('times', r.pop()) if len(r) == 1 else None
+
+
+@slip('mcq.es_next_linear', 'es_lin_exp_next')
+def _es_ln_linear(i):
+    ys = [_Q(y) for y in i['ys']]
+    return vals(ys[-1] + (ys[-1] - ys[-2]))
+
+
+@slip('mcq.es_next_exponential', 'es_lin_exp_next')
+def _es_ln_exp(i):
+    ys = [_Q(y) for y in i['ys']]
+    return vals(ys[-1] * ys[1] / ys[0], ys[-1] * ys[-1] / ys[-2])     # the ratio of the first or of the last two values
+
+
+@slip('mcq.es_next_two_steps', 'es_lin_exp_next')
+def _es_ln_two(i):
+    kind, step = _es_step(i['ys'])
+    last = _Q(i['ys'][-1])
+    return vals(last + 2 * step if kind == 'add' else last * step ** 2)
+
+
+@slip('mcq.es_next_repeat', 'es_lin_exp_next')
+def _es_ln_repeat(i):
+    return vals(i['ys'][-1])
+
+
+def _es_exp_x(i):
+    k = _Q(i['k_num'], i['k_den'])
+    return next(x for x in range(-12, 13) if i['c'] * _Q(i['a']) ** x == k)
+
+
+@slip('mcq.es_exp_divided', 'es_exp_equation')
+def _es_ee_div(i):
+    return vals(_Q(i['k_num'], i['k_den']) / i['c'] / i['a'])
+
+
+@slip('mcq.es_exp_off_by_one', 'es_exp_equation')
+def _es_ee_off(i):
+    return vals(_es_exp_x(i) - 1, _es_exp_x(i) + 1)
+
+
+@slip('mcq.es_exp_sign', 'es_exp_equation')
+def _es_ee_sign(i):
+    return vals(-_es_exp_x(i))
+
+
+def _es_first_year(i):
+    v, n = _Q(i['start']), 0
+    while v <= i['target']:
+        v, n = v * (1 + _Q(i['pct'], 100)), n + 1
+    return n
+
+
+@slip('mcq.es_first_time_before', 'es_first_exceed')
+def _es_fe_before(i):
+    return vals(_es_first_year(i) - 1)
+
+
+@slip('mcq.es_first_time_after', 'es_first_exceed')
+def _es_fe_after(i):
+    return vals(_es_first_year(i) + 1, _es_first_year(i) + 2)
+
+
+# flowcharts and programs --------------------------------------------------------------------------
+
+def _es_branch(y, i):
+    return y - i['sub'] if y > i['t'] else y
+
+
+@slip('mcq.es_flow_other_branch', 'es_flowchart')
+def _es_fc_other(i):
+    y = i['m'] * i['x'] + i['c']
+    return vals(y if y > i['t'] else y - i['sub'])
+
+
+@slip('mcq.es_flow_order', 'es_flowchart')
+def _es_fc_order(i):
+    return vals(_es_branch(i['m'] * (i['x'] + i['c']), i))
+
+
+@slip('mcq.es_flow_step_missed', 'es_flowchart')
+def _es_fc_missed(i):
+    return vals(_es_branch(i['m'] * i['x'], i), _es_branch(i['x'] + i['c'], i))
+
+
+def _es_loop_values(i):
+    seen = [i['n0']]
+    while True:
+        seen.append(seen[-1] * i['m'])
+        if seen[-1] > i['t']:
+            return seen
+
+
+@slip('mcq.es_loop_one_short', 'es_flow_loop')
+def _es_fl_short(i):
+    return vals(_es_loop_values(i)[-2])
+
+
+@slip('mcq.es_loop_one_extra', 'es_flow_loop')
+def _es_fl_extra(i):
+    return vals(_es_loop_values(i)[-1] * i['m'])
+
+
+@slip('mcq.es_loop_count_for_value', 'es_flow_loop')
+def _es_fl_count(i):
+    return vals(len(_es_loop_values(i)) - 1)
+
+
+def _es_repeat(i, times, body):
+    x = i['start']
+    for _ in range(times):
+        x = body(x)
+    return x
+
+
+@slip('mcq.es_loop_one_short', 'es_loop_repeat')
+def _es_lr_short(i):
+    return vals(_es_repeat(i, i['times'] - 1, lambda x: i['mult'] * x + i['add']))
+
+
+@slip('mcq.es_loop_one_extra', 'es_loop_repeat')
+def _es_lr_extra(i):
+    return vals(_es_repeat(i, i['times'] + 1, lambda x: i['mult'] * x + i['add']))
+
+
+@slip('mcq.es_loop_order', 'es_loop_repeat')
+def _es_lr_order(i):
+    return vals(_es_repeat(i, i['times'], lambda x: i['mult'] * (x + i['add'])))
+
+
+def _es_while(i):
+    n = total = 0
+    while total < i['target']:
+        n += 1
+        total += n if i['step'] == 0 else i['step']
+    return n, total
+
+
+@slip('mcq.es_loop_one_short', 'es_loop_while')
+def _es_lw_short(i):
+    return vals(_es_while(i)[0] - 1)
+
+
+@slip('mcq.es_loop_one_extra', 'es_loop_while')
+def _es_lw_extra(i):
+    return vals(_es_while(i)[0] + 1)
+
+
+@slip('mcq.es_loop_total_for_count', 'es_loop_while')
+def _es_lw_total(i):
+    return vals(_es_while(i)[1])
+
+
+@slip('mcq.es_assign_added', 'es_assign')
+def _es_as_added(i):
+    a = i['p']
+    b = a + i['q']
+    a = a + b
+    return vals(a - b)
+
+
+@slip('mcq.es_assign_first_value', 'es_assign')
+def _es_as_first(i):
+    return vals(i['p'] + i['q'])
+
+
+@slip('mcq.es_assign_other_variable', 'es_assign')
+def _es_as_other(i):
+    return vals(i['p'] * (i['p'] + i['q']))
+
+
+def _es_heron(i, steps, body=None):
+    x = _Q(i['x0'])
+    for _ in range(steps):
+        x = body(x) if body else (x + _Q(i['n']) / x) / 2
+    return x
+
+
+@slip('mcq.es_heron_n_not_divided', 'es_heron')
+def _es_hn_nd(i):
+    return vals(_es_heron(i, i['steps'], lambda x: (x + i['n']) / 2))
+
+
+@slip('mcq.es_heron_not_halved', 'es_heron')
+def _es_hn_nh(i):
+    return vals(_es_heron(i, i['steps'], lambda x: x + _Q(i['n']) / x))
+
+
+@slip('mcq.es_loop_one_short', 'es_heron')
+def _es_hn_short(i):
+    return vals(_es_heron(i, i['steps'] - 1)) if i['steps'] > 1 else []
+
+
+@slip('mcq.es_loop_one_extra', 'es_heron')
+def _es_hn_extra(i):
+    return vals(_es_heron(i, i['steps'] + 1))
+
+
+# periodic graphs and y = a sin(bx) + d ------------------------------------------------------------
+
+@slip('mcq.es_amp_full_height', 'es_wave_graph')
+def _es_wg_full(i):
+    return vals(i['top'] - i['bottom'])
+
+
+@slip('mcq.es_amp_max', 'es_wave_graph')
+def _es_wg_max(i):
+    return vals(i['top'])
+
+
+@slip('mcq.es_amp_midline', 'es_wave_graph')
+def _es_wg_mid(i):
+    return vals(_Q(i['top'] + i['bottom'], 2))
+
+
+@slip('mcq.es_period_half', 'es_wave_graph')
+def _es_wg_half(i):
+    return vals(_Q(i['period'], 2))
+
+
+@slip('mcq.es_period_double', 'es_wave_graph')
+def _es_wg_double(i):
+    return vals(2 * i['period'])
+
+
+@slip('mcq.es_period_b', 'es_wave_graph')
+def _es_wg_b(i):
+    return vals(_Q(360, i['period']))
+
+
+@slip('mcq.es_period_b', 'es_wave_equation')
+def _es_we_b(i):
+    return vals(i['b'])
+
+
+@slip('mcq.es_period_times_b', 'es_wave_equation')
+def _es_we_times(i):
+    return vals(360 * i['b'])
+
+
+@slip('mcq.es_period_half', 'es_wave_equation')
+def _es_we_half(i):
+    return vals(_Q(180, i['b']))
+
+
+@slip('mcq.es_max_a_only', 'es_wave_equation')
+def _es_we_a(i):
+    return vals(abs(i['a']))
+
+
+@slip('mcq.es_max_min', 'es_wave_equation')
+def _es_we_min(i):
+    return vals(i['d'] - abs(i['a']))
+
+
+@slip('mcq.es_max_times', 'es_wave_equation')
+def _es_we_times_d(i):
+    return vals(i['a'] * i['d'])
+
+
+# radians and exact values ----------------------------------------------------------------------------
+
+def _es_pi(o):
+    m = re.fullmatch(r'(\d*)\s*π\s*(?:/\s*(\d+))?', _es_text(o))
+    return None if not m else _Q(int(m.group(1) or 1), int(m.group(2) or 1))
+
+
+def _es_pi_is(k):
+    return [Pred(lambda o: _es_pi(o) == _Q(k), f'{k}π')]
+
+
+@slip('mcq.es_rad_inverted', 'es_deg_to_rad')
+def _es_dr_inv(i):
+    return _es_pi_is(_Q(180, i['deg']))
+
+
+@slip('mcq.es_rad_not_divided', 'es_deg_to_rad')
+def _es_dr_nd(i):
+    return _es_pi_is(i['deg'])
+
+
+@slip('mcq.es_rad_full_turn', 'es_deg_to_rad')
+def _es_dr_full(i):
+    return _es_pi_is(_Q(i['deg'], 360))
+
+
+@slip('mcq.es_deg_full_turn', 'es_rad_to_deg')
+def _es_rd_full(i):
+    return vals(_Q(i['num'], i['den']) * 360)
+
+
+@slip('mcq.es_deg_pi_dropped', 'es_rad_to_deg')
+def _es_rd_pi(i):
+    return vals(_Q(i['num'], i['den']))
+
+
+@slip('mcq.es_deg_inverted', 'es_rad_to_deg')
+def _es_rd_inv(i):
+    return vals(180 / _Q(i['num'], i['den']))
+
+
+_ES_TRIG = {'sin': math.sin, 'cos': math.cos, 'tan': math.tan}
+
+
+def _es_surd(o):
+    m = re.fullmatch(r'(\d*)(√(\d+))?(?:/(\d+))?', _es_text(o).replace(' ', ''))
+    if not m or (not m.group(1) and not m.group(2)):
+        return None
+    return (int(m.group(1)) if m.group(1) else 1) * math.sqrt(int(m.group(3) or 1)) / int(m.group(4) or 1)
+
+
+def _es_surd_in(values, why):
+    return [Pred(lambda o: _es_surd(o) is not None and any(abs(_es_surd(o) - v) < 1e-9 for v in values), why)]
+
+
+def _es_trig_deg(i):
+    return i['deg'] if i.get('deg') is not None else _Q(i['rad_num'], i['rad_den']) * 180
+
+
+def _es_trig(fn, deg):
+    return _ES_TRIG[fn](math.radians(float(deg)))
+
+
+@slip('mcq.es_exact_other_ratio', 'es_exact_trig')
+def _es_et_ratio(i):
+    deg = _es_trig_deg(i)
+    return _es_surd_in([_es_trig(f, deg) for f in _ES_TRIG if f != i['fn']], 'another ratio of the angle')
+
+
+@slip('mcq.es_exact_other_angle', 'es_exact_trig')
+def _es_et_angle(i):
+    deg = _es_trig_deg(i)
+    return _es_surd_in([_es_trig(i['fn'], d) for d in (30, 45, 60) if d != deg], 'the ratio of another special angle')
+
+
+@slip('mcq.es_exact_tan', 'es_exact_trig')
+def _es_et_tan(i):
+    return _es_surd_in([_es_trig('tan', _es_trig_deg(i))], 'the tangent of the angle')
+
+
+# lengths in solids --------------------------------------------------------------------------------------
+
+@slip('mcq.es_sides_added', 'es_cone_slant')
+def _es_cs_added(i):
+    return vals(i['r'] + i['h'])
+
+
+@slip('mcq.es_root_not_taken', 'es_cone_slant')
+def _es_cs_root(i):
+    return vals(i['r'] ** 2 + i['h'] ** 2)
+
+
+@slip('mcq.es_sides_subtracted', 'es_cone_slant')
+def _es_cs_sub(i):
+    return vals(abs(i['h'] - i['r']))
+
+
+@slip('mcq.es_sides_subtracted', 'es_pyramid_height')
+def _es_ph_sub(i):
+    return vals(i['slant'] - _Q(i['side'], 2))
+
+
+@slip('mcq.es_root_not_taken', 'es_pyramid_height')
+def _es_ph_root(i):
+    return vals(i['slant'] ** 2 - _Q(i['side'], 2) ** 2)
+
+
+@slip('mcq.es_pyramid_slant', 'es_pyramid_height')
+def _es_ph_slant(i):
+    return vals(i['slant'])
+
+
+@slip('mcq.es_diag_face_only', 'es_cuboid_diagonal')
+def _es_cd_face(i):
+    edges = (i['a'], i['b'], i['c'])
+    faces = [x * x + y * y for j, x in enumerate(edges) for y in edges[j + 1:]]
+    return [Pred(lambda o: o.kind == 'num' and o.dp >= 0 and any(o.value == _es_sqrt(f, o.dp) for f in faces),
+                 'the diagonal of one face')]
+
+
+@slip('mcq.es_sides_added', 'es_cuboid_diagonal')
+def _es_cd_added(i):
+    return vals(i['a'] + i['b'] + i['c'])
+
+
+@slip('mcq.es_root_not_taken', 'es_cuboid_diagonal')
+def _es_cd_root(i):
+    return vals(i['a'] ** 2 + i['b'] ** 2 + i['c'] ** 2)
+
+
+@slip('mcq.es_intercept_inverted', 'es_cone_section')
+def _es_cn_inv(i):
+    return vals(_Q(i['R'] * i['H'], i['h']))
+
+
+@slip('mcq.es_intercept_added', 'es_cone_section')
+def _es_cn_added(i):
+    return vals(i['R'] - (i['H'] - i['h']))
+
+
+@slip('mcq.es_section_from_base', 'es_cone_section')
+def _es_cn_base(i):
+    return vals(_Q(i['R'] * (i['H'] - i['h']), i['H']))
+
+
+# probability and statistics -----------------------------------------------------------------------------
+
+def _es_p(i, key):
+    return _Q(i[key])
+
+
+@slip('mcq.es_indep_added', 'es_indep_product')
+def _es_ip_added(i):
+    return vals(_es_p(i, 'pa') + _es_p(i, 'pb'))
+
+
+@slip('mcq.es_indep_union', 'es_indep_product')
+def _es_ip_union(i):
+    pa, pb = _es_p(i, 'pa'), _es_p(i, 'pb')
+    return vals(pa + pb - pa * pb)
+
+
+@slip('mcq.es_indep_mean', 'es_indep_product')
+def _es_ip_mean(i):
+    return vals((_es_p(i, 'pa') + _es_p(i, 'pb')) / 2)
+
+
+@slip('mcq.es_indep_multiplied', 'es_indep_missing')
+def _es_im_times(i):
+    return vals(_es_p(i, 'pab') * _es_p(i, 'pa'))
+
+
+@slip('mcq.es_indep_subtracted', 'es_indep_missing')
+def _es_im_sub(i):
+    return vals(_es_p(i, 'pa') - _es_p(i, 'pab'))
+
+
+@slip('mcq.es_indep_complement', 'es_indep_missing')
+def _es_im_comp(i):
+    return vals(1 - _es_p(i, 'pa'))
+
+
+@slip('mcq.es_strat_equal', 'es_stratified')
+def _es_st_equal(i):
+    return vals(_Q(i['sample'], len(i['sizes'])))
+
+
+@slip('mcq.es_strat_percent', 'es_stratified')
+def _es_st_pct(i):
+    return vals(_Q(100 * i['size'], sum(i['sizes'])))
+
+
+@slip('mcq.es_strat_wrong_total', 'es_stratified')
+def _es_st_total(i):
+    return vals(_Q(i['sample'] * i['size'], sum(i['sizes']) - i['size']))
+
+
+def _es_means(i):
+    return [_Q(m) for m in i['means']]
+
+
+@slip('mcq.es_range_max', 'es_sample_means')
+def _es_sm_max(i):
+    return vals(max(_es_means(i)))
+
+
+@slip('mcq.es_range_mean', 'es_sample_means')
+def _es_sm_mean(i):
+    ms = _es_means(i)
+    return vals(sum(ms) / len(ms))
+
+
+@slip('mcq.es_range_ends', 'es_sample_means')
+def _es_sm_ends(i):
+    ms = _es_means(i)
+    return vals(abs(ms[-1] - ms[0]))
+
+
+@slip('mcq.es_estimate_sample_count', 'es_estimate_total', 'es_estimate_percent')
+def _es_est_count(i):
+    return vals(i['count'])
+
+
+@slip('mcq.es_estimate_complement', 'es_estimate_total')
+def _es_et_comp(i):
+    return vals(i['population'] - _Q(i['count'] * i['population'], i['sample']))
+
+
+@slip('mcq.es_estimate_count_as_percent', 'es_estimate_total')
+def _es_et_pct(i):
+    return vals(_Q(i['count'] * i['population'], 100))
+
+
+@slip('mcq.es_estimate_complement', 'es_estimate_percent')
+def _es_ep_comp(i):
+    return vals(100 - _Q(100 * i['count'], i['sample']))
+
+
+@slip('mcq.es_estimate_wrong_total', 'es_estimate_percent')
+def _es_ep_total(i):
+    return vals(_Q(100 * i['count'], i['population']))
+
+
+def _es_spread(values, sample=False):
+    vs = [_Q(v) for v in values]
+    mean = sum(vs) / len(vs)
+    return sum((v - mean) ** 2 for v in vs) / (len(vs) - 1 if sample else len(vs)), mean
+
+
+@slip('mcq.es_sd_variance', 'es_sd_values')
+def _es_sd_var(i):
+    return vals(_es_spread(i['values'])[0])
+
+
+@slip('mcq.es_sd_sample_for_population', 'es_sd_values')
+def _es_sd_sample(i):
+    var = _es_spread(i['values'], sample=True)[0]
+    return [Pred(lambda o: o.kind == 'num' and o.dp >= 0 and o.value == _es_sqrt(var, o.dp), 'the root of the n − 1 spread')]
+
+
+@slip('mcq.es_sd_mean_deviation', 'es_sd_values')
+def _es_sd_mad(i):
+    mean = _es_spread(i['values'])[1]
+    return vals(sum(abs(_Q(v) - mean) for v in i['values']) / len(i['values']))
+
+
+@slip('mcq.es_sd_added_k', 'es_sd_value')
+def _es_sv_k(i):
+    return vals(i['mean'] + i['k'] * (1 if i['side'] == 'above' else -1))
+
+
+@slip('mcq.es_sd_once', 'es_sd_value')
+def _es_sv_once(i):
+    return vals(i['mean'] + i['sd'] * (1 if i['side'] == 'above' else -1))
+
+
+@slip('mcq.es_sd_mean_missed', 'es_sd_value')
+def _es_sv_missed(i):
+    return vals(i['k'] * i['sd'])
+
+
+_ES_RULE = {1: _Q(68), 2: _Q(95), 3: _Q(997, 10)}
+
+
+def _es_rule_k(i):
+    return int(_Q(i['hi'] - i['mean'], i['sd']))
+
+
+@slip('mcq.es_rule_wrong_band', 'es_sd_rule')
+def _es_sr_band(i):
+    return vals(*[v for k, v in _ES_RULE.items() if k != _es_rule_k(i)])
+
+
+@slip('mcq.es_rule_half', 'es_sd_rule')
+def _es_sr_half(i):
+    return vals(_ES_RULE[_es_rule_k(i)] / 2)
+
+
+def _es_claim(o):
+    m = re.fullmatch(r'class ([ab]) did better on average, (?:and|but) its marks were (more|less) consistent',
+                     _es_text(o).lower())
+    return None if not m else (m.group(1).upper(), m.group(2))
+
+
+def _es_claim_is(cls, steadier):
+    want = (cls, 'more' if cls == steadier else 'less')
+    return [Pred(lambda o: _es_claim(o) == want, f'class {cls} better, class {steadier} steadier')]
+
+
+def _es_classes(i):
+    better = 'A' if i['mean_a'] > i['mean_b'] else 'B'
+    steadier = 'A' if i['sd_a'] < i['sd_b'] else 'B'
+    return better, steadier, {'A': 'B', 'B': 'A'}
+
+
+@slip('mcq.es_compare_sd_reversed', 'es_compare_sets')
+def _es_cs_sd(i):
+    better, steadier, other = _es_classes(i)
+    return _es_claim_is(better, other[steadier])
+
+
+@slip('mcq.es_compare_mean_reversed', 'es_compare_sets')
+def _es_cs_mean(i):
+    better, steadier, other = _es_classes(i)
+    return _es_claim_is(other[better], steadier)
+
+
+@slip('mcq.es_compare_both_reversed', 'es_compare_sets')
+def _es_cs_both(i):
+    better, steadier, other = _es_classes(i)
+    return _es_claim_is(other[better], other[steadier])
+
+
+# ---------------------------------------------------------------------------------------------
+# European School maths, 6P-only S5 (docs/EURSC_MATHS_S4_S5_PLAN.md, Phase 4): generators/eursc/maths_kinds_algebra_6p.py,
+# _geometry_6p.py and _stats_6p.py. Helpers here are named _es6_* so they cannot replace an earlier helper.
+# ---------------------------------------------------------------------------------------------
+
+def _es6_poly(coeffs, x):
+    v = _Q(0)
+    for c in coeffs:
+        v = v * x + c
+    return v
+
+
+@slip('mcq.es_factor_value_sign', 'es_factor_value')
+def _es6_fv_sign(i):
+    return vals(_es6_poly(i['coeffs'], -i['a']))
+
+
+@slip('mcq.es_factor_constant_only', 'es_factor_value')
+def _es6_fv_const(i):
+    return vals(i['coeffs'][-1])
+
+
+@slip('mcq.es_factor_power_times', 'es_factor_value')
+def _es6_fv_times(i):
+    n = len(i['coeffs']) - 1
+    return vals(sum(c * (n - j) * i['a'] if j < n else c for j, c in enumerate(i['coeffs'])))
+
+
+def _es6_bracket_root(o):
+    m = re.fullmatch(r'x\s*([+-])\s*(\d+)', _es_text(o))
+    return None if not m else (-int(m.group(2)) if m.group(1) == '+' else int(m.group(2)))
+
+
+@slip('mcq.es_factor_sign', 'es_factor_which')
+def _es6_fw_sign(i):
+    f = i['coeffs']
+    return [Pred(lambda o: _es6_bracket_root(o) is not None and _es6_poly(f, -_es6_bracket_root(o)) == 0
+                 and _es6_poly(f, _es6_bracket_root(o)) != 0, 'the bracket of a root with its sign flipped')]
+
+
+@slip('mcq.es_factor_divisor', 'es_factor_which')
+def _es6_fw_div(i):
+    f = i['coeffs']
+
+    def test(o):
+        r = _es6_bracket_root(o)
+        return r is not None and r != 0 and f[-1] % r == 0 and _es6_poly(f, r) != 0
+    return [Pred(test, 'a divisor of the constant term that is not a root')]
+
+
+def _es6_region(o):
+    t = _es_text(o).replace('\\lt', '<').replace('\\gt', '>').replace('\\(', '').replace('\\)', '').replace(' ', '')
+    for pat, kind in ((r'x<(-?\d+)orx>(-?\d+)', 'out'), (r'(-?\d+)<x<(-?\d+)', 'in'), (r'x<(-?\d+)', 'lt'), (r'x>(-?\d+)', 'gt')):
+        m = re.fullmatch(pat, t)
+        if m:
+            return (kind,) + tuple(int(g) for g in m.groups())
+    return None
+
+
+def _es6_zeros(i):
+    return sorted({_Q(-q, p) for p, q in (i['f'], i['g'])})
+
+
+@slip('mcq.es_sign_reversed', 'es_sign_interval')
+def _es6_si_rev(i):
+    z1, z2 = _es6_zeros(i)
+    lead = i['f'][0] * i['g'][0]
+    pos_outside = lead > 0
+    other = 'in' if (i['ask'] == '>') == pos_outside else 'out'       # the region of the other sign
+    return [Pred(lambda o: _es6_region(o) == (other, z1, z2), 'the region where h has the other sign')]
+
+
+@slip('mcq.es_sign_one_side', 'es_sign_interval')
+def _es6_si_one(i):
+    zs = set(_es6_zeros(i))
+    return [Pred(lambda o: _es6_region(o) is not None and _es6_region(o)[0] in ('lt', 'gt') and _es6_region(o)[1] in zs,
+                 'a half-line from one zero')]
+
+
+def _es6_log(base, x):
+    for q in range(1, 13):
+        for p in range(-60, 61):
+            if _Q(base) ** p == _Q(x) ** q:
+                return _Q(p, q)
+    raise ValueError('no simple log')
+
+
+def _es6_lv(i):
+    return _es6_log(i['base'], _Q(i['num'], i['den']))
+
+
+@slip('mcq.es_log_divided', 'es_log_value')
+def _es6_lv_div(i):
+    return vals(_Q(i['num'], i['den']) / i['base'])
+
+
+@slip('mcq.es_log_inverted', 'es_log_value')
+def _es6_lv_inv(i):
+    return vals(1 / _es6_lv(i))
+
+
+@slip('mcq.es_log_off_by_one', 'es_log_value')
+def _es6_lv_off(i):
+    return vals(_es6_lv(i) - 1, _es6_lv(i) + 1)
+
+
+@slip('mcq.es_log_sign', 'es_log_value')
+def _es6_lv_sign(i):
+    return vals(-_es6_lv(i))
+
+
+def _es6_log_form(o):
+    sup = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹', '0123456789')
+    t = _es_text(o).replace(' ', '').replace('×', '*').replace('÷', '/')
+    return re.sub(r'([⁰¹²³⁴⁵⁶⁷⁸⁹]+)', lambda m: '^' + m.group(1).translate(sup), t)
+
+
+def _es6_form_is(*forms):
+    return [Pred(lambda o: _es6_log_form(o) in forms, f'the expression {forms}')]
+
+
+@slip('mcq.es_logrule_inside', 'es_log_rule')
+def _es6_lr_inside(i):
+    return _es6_form_is({'sum': 'log(x+y)', 'difference': 'log(x-y)'}.get(i['rule'], ''))
+
+
+@slip('mcq.es_logrule_logs_multiplied', 'es_log_rule')
+def _es6_lr_mul(i):
+    return _es6_form_is('log(x)*log(y)')
+
+
+@slip('mcq.es_logrule_logs_divided', 'es_log_rule')
+def _es6_lr_div(i):
+    return _es6_form_is('log(x)/log(y)')
+
+
+@slip('mcq.es_logrule_other_rule', 'es_log_rule')
+def _es6_lr_other(i):
+    return _es6_form_is({'sum': 'log(x/y)', 'difference': 'log(xy)'}.get(i['rule'], ''))
+
+
+@slip('mcq.es_logrule_power_times', 'es_log_rule')
+def _es6_lr_ptimes(i):
+    return _es6_form_is(f"log({i['k']}x)")
+
+
+@slip('mcq.es_logrule_power_outside', 'es_log_rule')
+def _es6_lr_pout(i):
+    return _es6_form_is(f"(logx)^{i['k']}")
+
+
+@slip('mcq.es_logrule_power_added', 'es_log_rule')
+def _es6_lr_padd(i):
+    return _es6_form_is(f"log(x)+{i['k']}")
+
+
+def _es6_top(i):
+    return _Q(i['a']) ** i['ka']
+
+
+@slip('mcq.es_logrule_inside', 'es_log_combine_arg')
+def _es6_la_inside(i):
+    return vals(_es6_top(i) + i['c'] if i['op'] == '+' else _es6_top(i) - i['c'])
+
+
+@slip('mcq.es_logrule_other_rule', 'es_log_combine_arg')
+def _es6_la_other(i):
+    return vals(_es6_top(i) / i['c'] if i['op'] == '+' else _es6_top(i) * i['c'])
+
+
+@slip('mcq.es_logrule_value_instead', 'es_log_combine_arg')
+def _es6_la_value(i):
+    arg = _es6_top(i) * i['c'] if i['op'] == '+' else _es6_top(i) / i['c']
+    return vals(_es6_log(i['base'], arg))
+
+
+@slip('mcq.es_logrule_power_times', 'es_log_combine_arg')
+def _es6_la_ptimes(i):
+    return vals(_Q(i['a'] * i['ka']) * i['c'] if i['op'] == '+' else _Q(i['a'] * i['ka'], i['c']))
+
+
+def _es6_le(i, power):
+    return (power - i['c']) / _Q(i['m'])
+
+
+@slip('mcq.es_logeq_times', 'es_log_equation')
+def _es6_le_times(i):
+    return vals(_es6_le(i, i['base'] * i['k']))
+
+
+@slip('mcq.es_logeq_swapped', 'es_log_equation')
+def _es6_le_swap(i):
+    return vals(_es6_le(i, _Q(i['k']) ** i['base']))
+
+
+@slip('mcq.es_logeq_added', 'es_log_equation')
+def _es6_le_added(i):
+    return vals(_es6_le(i, i['base'] + i['k']))
+
+
+@slip('mcq.es_logeq_shift_sign', 'es_log_equation')
+def _es6_le_shift(i):
+    return vals((_Q(i['base']) ** i['k'] + i['c']) / i['m'])
+
+
+def _es6_sum_roots(i):
+    """The two roots of x(x + m) = base^k."""
+    m, t = i['m'], _Q(i['base']) ** i['k']
+    d = _es_isqrt(m * m + 4 * t)
+    if d is None:
+        raise ValueError('the roots are not rational')
+    return sorted({(-m - d) / 2, (-m + d) / 2})
+
+
+def _es6_root_set(o):
+    t = _es_text(o).lower().strip()
+    if t == 'no solution':
+        return set()
+    t = re.sub(r'\s*only$', '', t)
+    out = set()
+    for part in re.split(r'\s+or\s+', t):
+        m = re.fullmatch(r'x\s*=\s*(-?\d+)', part.strip())
+        if not m:
+            return None
+        out.add(_Q(m.group(1)))
+    return out
+
+
+@slip('mcq.es_logeq_not_checked', 'es_log_sum_equation')
+def _es6_ls_both(i):
+    roots = set(_es6_sum_roots(i))
+    return [Pred(lambda o: _es6_root_set(o) == roots, 'both roots of the quadratic, unchecked')]
+
+
+@slip('mcq.es_logeq_wrong_root', 'es_log_sum_equation')
+def _es6_ls_wrong(i):
+    bad = {r for r in _es6_sum_roots(i) if r <= 0 or r + i['m'] <= 0}
+    return [Pred(lambda o: _es6_root_set(o) == bad and bad, 'the root where a log is not defined')]
+
+
+@slip('mcq.es_logeq_none', 'es_log_sum_equation')
+def _es6_ls_none(i):
+    return [Pred(lambda o: _es6_root_set(o) == set(), 'no solution')]
+
+
+_ES6_TRIG = {'sin': math.sin, 'cos': math.cos, 'tan': math.tan}
+
+
+def _es6_t(fn, deg):
+    return _ES6_TRIG[fn](math.radians(float(deg)))
+
+
+def _es6_round3(x):
+    from decimal import ROUND_HALF_UP, Decimal
+    return _Q(str(Decimal(repr(x)).quantize(Decimal('0.001'), rounding=ROUND_HALF_UP)))
+
+
+def _es6_assoc_key(i):
+    sign = 1 if _es6_t(i['fn'], i['deg']) * _es6_t(i['given_fn'], i['x']) > 0 else -1
+    return _Q(i['value_word']) * sign
+
+
+@slip('mcq.es_assoc_sign', 'es_associated')
+def _es6_as_sign(i):
+    return vals(-_es6_assoc_key(i))
+
+
+@slip('mcq.es_assoc_other_ratio', 'es_associated')
+def _es6_as_other(i):
+    w = _es6_round3(_es6_t('cos' if i['given_fn'] == 'sin' else 'sin', i['x']))
+    return vals(w, -w)
+
+
+@slip('mcq.es_assoc_half_turn', 'es_same_ratio')
+def _es6_sr_half(i):
+    return vals(i['deg'] + 180)
+
+
+@slip('mcq.es_assoc_cos_pair', 'es_same_ratio')
+def _es6_sr_cos(i):
+    return vals(360 - i['deg'])
+
+
+@slip('mcq.es_assoc_sin_pair', 'es_same_ratio')
+def _es6_sr_sin(i):
+    return vals(180 - i['deg'])
+
+
+@slip('mcq.es_assoc_complement', 'es_same_ratio')
+def _es6_sr_comp(i):
+    return vals(90 - i['deg'])
+
+
+def _es6_other(i):
+    """(|given|, the other ratio with its sign) of sin² + cos² = 1 in the quadrant lo < x < hi."""
+    g = abs(_Q(i['num'], i['den']))
+    other_fn = 'cos' if i['given'] == 'sin' else 'sin'
+    mid = (i['lo'] + i['hi']) / 2
+    size = _es_isqrt(1 - g * g)
+    return g, size * (1 if _es6_t(other_fn, mid) > 0 else -1)
+
+
+@slip('mcq.es_pythid_quadrant', 'es_pyth_identity')
+def _es6_pi_quad(i):
+    return vals(-_es6_other(i)[1])
+
+
+@slip('mcq.es_pythid_unsquared', 'es_pyth_identity')
+def _es6_pi_unsq(i):
+    return vals(1 - _es6_other(i)[0])
+
+
+@slip('mcq.es_pythid_root_missed', 'es_pyth_identity')
+def _es6_pi_root(i):
+    return vals(1 - _es6_other(i)[0] ** 2)
+
+
+@slip('mcq.es_pythid_ratio', 'es_pyth_identity')
+def _es6_pi_ratio(i):
+    g, o = _es6_other(i)
+    return vals(g / abs(o))
+
+
+def _es6_degree_set(o):
+    t = _es_text(o)
+    found = re.findall(r'(\d+)\s*°', t)
+    rest = re.sub(r'(\d+)\s*°', '', t).replace('and', '').replace('only', '').strip()
+    return None if (not found or rest) else {int(v) for v in found}
+
+
+def _es6_eq_first(i):
+    value = i['k'] * math.sqrt(i['rad']) / i['den']
+    sols = [d for d in range(360) if not (i['fn'] == 'tan' and d % 180 == 90) and abs(_es6_t(i['fn'], d) - value) < 1e-9]
+    return sols[0]
+
+
+def _es6_pair_is(*angles):
+    want = {a % 360 for a in angles}
+    return [Pred(lambda o: _es6_degree_set(o) == want, f'the angles {sorted(want)}')]
+
+
+@slip('mcq.es_trigeq_sin_pair', 'es_trig_eq')
+def _es6_te_sin(i):
+    x1 = _es6_eq_first(i)
+    return _es6_pair_is(x1, 180 - x1)
+
+
+@slip('mcq.es_trigeq_cos_pair', 'es_trig_eq')
+def _es6_te_cos(i):
+    x1 = _es6_eq_first(i)
+    return _es6_pair_is(x1, 360 - x1)
+
+
+@slip('mcq.es_trigeq_half_turn', 'es_trig_eq')
+def _es6_te_half(i):
+    x1 = _es6_eq_first(i)
+    return _es6_pair_is(x1, x1 + 180)
+
+
+@slip('mcq.es_trigeq_one_solution', 'es_trig_eq')
+def _es6_te_one(i):
+    return _es6_pair_is(_es6_eq_first(i))
+
+
+def _es6_sc(i):
+    s = _Q(i['s_num'], i['s_den'])
+    c = _es_isqrt(1 - s * s) * (1 if _es6_t('cos', (i['lo'] + i['hi']) / 2) > 0 else -1)
+    return s, c
+
+
+@slip('mcq.es_double_twice', 'es_double_angle')
+def _es6_da_twice(i):
+    return vals(2 * _es6_sc(i)[0])
+
+
+@slip('mcq.es_double_sin_squared', 'es_double_angle')
+def _es6_da_sq(i):
+    return vals(2 * _es6_sc(i)[0] ** 2)
+
+
+@slip('mcq.es_double_two_missed', 'es_double_angle')
+def _es6_da_half(i):
+    s, c = _es6_sc(i)
+    return vals(s * c)
+
+
+def _es6_surd_value(o):
+    t = _es_text(o).replace(' ', '')
+    m = re.fullmatch(r'\((.+)\)/(\d+)', t) or re.fullmatch(r'(.+)/(\d+)', t)
+    if not m:
+        return None
+    total = 0.0
+    for sign, body in re.findall(r'([+-]?)([^+-]+)', m.group(1)):
+        mt = re.fullmatch(r'(\d*)√(\d+)', body) or re.fullmatch(r'(\d+)()', body)
+        if not mt:
+            return None
+        total += (-1 if sign == '-' else 1) * (int(mt.group(1)) if mt.group(1) else 1) * math.sqrt(int(mt.group(2) or 1))
+    return total / int(m.group(2))
+
+
+def _es6_surd_is(value, why):
+    return [Pred(lambda o: _es6_surd_value(o) is not None and abs(_es6_surd_value(o) - value) < 1e-9, why)]
+
+
+@slip('mcq.es_compound_sign', 'es_compound_exact')
+def _es6_ce_sign(i):
+    a, b, fn = i['a'], i['b'], i['fn']
+    sg = 1 if i['deg'] == a + b else -1
+    if fn == 'sin':       # sin(a ± b) with the middle sign flipped
+        v = _es6_t('sin', a) * _es6_t('cos', b) - sg * _es6_t('cos', a) * _es6_t('sin', b)
+    else:                 # cos(a ± b) = cos a cos b ∓ sin a sin b, flipped
+        v = _es6_t('cos', a) * _es6_t('cos', b) + sg * _es6_t('sin', a) * _es6_t('sin', b)
+    return _es6_surd_is(v, 'the addition formula with the other sign')
+
+
+@slip('mcq.es_compound_added', 'es_compound_exact')
+def _es6_ce_added(i):
+    sg = 1 if i['deg'] == i['a'] + i['b'] else -1
+    return _es6_surd_is(_es6_t(i['fn'], i['a']) + sg * _es6_t(i['fn'], i['b']), 'the ratio of each angle, added')
+
+
+@slip('mcq.es_compound_product', 'es_compound_exact')
+def _es6_ce_prod(i):
+    return _es6_surd_is(_es6_t(i['fn'], i['a']) * _es6_t(i['fn'], i['b']), 'the ratios of the two angles, multiplied')
+
+
+@slip('mcq.es_vec_ratio_inverted', 'es_vec_k')
+def _es6_vk_inv(i):
+    return vals(_Q(i['v'][1]) * i['v'][0] / i['p'])
+
+
+@slip('mcq.es_vec_added', 'es_vec_k')
+def _es6_vk_add(i):
+    return vals(i['v'][1] - (i['v'][0] - i['p']))
+
+
+@slip('mcq.es_vec_copied', 'es_vec_k')
+def _es6_vk_copy(i):
+    return vals(i['v'][1])
+
+
+@slip('mcq.es_dot_crossed', 'es_dot')
+def _es6_dot_cross(i):
+    u, v = i['u'], i['v']
+    return vals(u[0] * v[1] + u[1] * v[0])
+
+
+@slip('mcq.es_dot_subtracted', 'es_dot')
+def _es6_dot_sub(i):
+    u, v = i['u'], i['v']
+    return vals(u[0] * v[0] - u[1] * v[1])
+
+
+@slip('mcq.es_dot_sums', 'es_dot')
+def _es6_dot_sums(i):
+    u, v = i['u'], i['v']
+    return vals((u[0] + u[1]) * (v[0] + v[1]))
+
+
+@slip('mcq.es_perp_sign', 'es_perp_k')
+def _es6_pk_sign(i):
+    return vals(_Q(i['a'] * i['v'][0], i['v'][1]))
+
+
+@slip('mcq.es_perp_parallel', 'es_perp_k')
+def _es6_pk_par(i):
+    return vals(_Q(i['a'] * i['v'][1], i['v'][0]))       # (a, k) parallel to (b, c): a·c = k·b
+
+
+@slip('mcq.es_perp_multiplied', 'es_perp_k')
+def _es6_pk_mul(i):
+    return vals(-i['a'] * i['v'][0] * i['v'][1])
+
+
+def _es6_theta(i):
+    u, v = i['u'], i['v']
+    return math.degrees(math.acos((u[0] * v[0] + u[1] * v[1]) / math.hypot(*u) / math.hypot(*v)))
+
+
+@slip('mcq.es_vecangle_supplement', 'es_vec_angle')
+def _es6_va_sup(i):
+    return vals(180 - _es6_theta(i))
+
+
+@slip('mcq.es_vecangle_radians', 'es_vec_angle')
+def _es6_va_rad(i):
+    return vals(math.radians(_es6_theta(i)))
+
+
+@slip('mcq.es_vecangle_cos', 'es_vec_angle')
+def _es6_va_cos(i):
+    return vals(math.cos(math.radians(_es6_theta(i))))
+
+
+# the proofs, as the slips read them: the true steps in order and the false variants
+_ES6_PROOF = {
+    'area': ((r'height h from a\b', r'sin c = h/b\b', r'^so h = b sin c\b', r'½ × base × height', r'^so the area is ½ab sin c'),
+             (r'^so h = b cos c\b', r'^the area is a × h\b', r'cos c = h/b\b')),
+    'sine': ((r'height h from c\b', r'contains a, sin a = h/b', r'contains b, sin b = h/a', r'^so b sin a = a sin b\b',
+              r'a/sin a = b/sin b'),
+             (r'cos a = h/b', r'^so a sin a = b sin b\b', r'sin a/a = b/sin b')),
+    'cosine': ((r'height ch from c', r'ahc: ch² = b² - x²', r'bhc: ch² = a² - \(c - x\)²', r'gives a² = b² \+ c² - 2cx',
+                r'x = b cos a\b', r'^so a² = b² \+ c² - 2bc cos a\b'),
+               (r'\+ 2bc cos a\b', r'x = b sin a\b', r'ch² = a² \+ \(c - x\)²')),
+}
+
+
+def _es6_step_text(o):
+    return re.sub(r'\s+', ' ', _es_text(o).replace('−', '-')).lower()
+
+
+def _es6_matches(o, patterns):
+    return any(re.search(p, _es6_step_text(o)) for p in patterns)
+
+
+@slip('mcq.es_proof_step_ahead', 'es_proof_next')
+def _es6_pn_ahead(i):
+    steps = _ES6_PROOF[i['proof']][0]
+    return [Pred(lambda o: _es6_matches(o, steps[i['done'] + 1:]), 'a later step of the proof')]
+
+
+@slip('mcq.es_proof_step_repeated', 'es_proof_next')
+def _es6_pn_back(i):
+    steps = _ES6_PROOF[i['proof']][0]
+    return [Pred(lambda o: _es6_matches(o, steps[:i['done']]), 'a step already shown')]
+
+
+@slip('mcq.es_proof_false_step', 'es_proof_next')
+def _es6_pn_false(i):
+    return [Pred(lambda o: _es6_matches(o, _ES6_PROOF[i['proof']][1]), 'a false version of a step')]
+
+
+@slip('mcq.es_area_half_missed', 'es_tri_area')
+def _es6_ta_half(i):
+    return vals(i['a'] * i['b'] * math.sin(math.radians(i['C'])))
+
+
+@slip('mcq.es_area_cos', 'es_tri_area')
+def _es6_ta_cos(i):
+    return vals(0.5 * i['a'] * i['b'] * math.cos(math.radians(i['C'])))
+
+
+@slip('mcq.es_area_sin_missed', 'es_tri_area')
+def _es6_ta_nosin(i):
+    return vals(_Q(i['a'] * i['b'], 2))
+
+
+def _es6_c2(i, sign=-1):
+    return i['a'] ** 2 + i['b'] ** 2 + sign * 2 * i['a'] * i['b'] * math.cos(math.radians(i['C']))
+
+
+@slip('mcq.es_cosrule_sign', 'es_cos_rule_side')
+def _es6_cr_sign(i):
+    return vals(math.sqrt(_es6_c2(i, +1)))
+
+
+@slip('mcq.es_cosrule_pythagoras', 'es_cos_rule_side')
+def _es6_cr_pyth(i):
+    return vals(math.sqrt(i['a'] ** 2 + i['b'] ** 2))
+
+
+@slip('mcq.es_root_not_taken', 'es_cos_rule_side')
+def _es6_cr_root(i):
+    return vals(_es6_c2(i))
+
+
+@slip('mcq.es_sinrule_inverted', 'es_sin_rule_side')
+def _es6_sn_inv(i):
+    return vals(i['a'] * math.sin(math.radians(i['A'])) / math.sin(math.radians(i['B'])))
+
+
+@slip('mcq.es_sinrule_angles', 'es_sin_rule_side')
+def _es6_sn_ang(i):
+    return vals(_Q(i['a'] * i['B'], i['A']))
+
+
+@slip('mcq.es_sinrule_cos', 'es_sin_rule_side')
+def _es6_sn_cos(i):
+    return vals(i['a'] * math.cos(math.radians(i['B'])) / math.cos(math.radians(i['A'])))
+
+
+@slip('mcq.es_linmean_no_add', 'es_linear_change')
+def _es6_lm_noadd(i):
+    return vals(_Q(i['a']) * i['mean'])
+
+
+@slip('mcq.es_linmean_no_times', 'es_linear_change')
+def _es6_lm_notimes(i):
+    return vals(i['mean'] + _Q(i['b']))
+
+
+@slip('mcq.es_linmean_order', 'es_linear_change')
+def _es6_lm_order(i):
+    return vals(_Q(i['a']) * (i['mean'] + _Q(i['b'])))
+
+
+@slip('mcq.es_linsd_added', 'es_linear_change')
+def _es6_ls_added(i):
+    return vals(_Q(i['a']) * i['sd'] + _Q(i['b']))
+
+
+@slip('mcq.es_linsd_unchanged', 'es_linear_change')
+def _es6_ls_same(i):
+    return vals(i['sd'])
+
+
+@slip('mcq.es_linsd_squared', 'es_linear_change')
+def _es6_ls_sq(i):
+    return vals(_Q(i['a']) ** 2 * i['sd'])

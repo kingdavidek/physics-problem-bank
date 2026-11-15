@@ -158,8 +158,9 @@ def test_movement_standard_is_kinematics():
 
 
 def test_practice_home_and_api_accept_eursc():
+    # 2026-11-14: European School maths S4 (docs/EURSC_MATHS_S4_S5_PLAN.md, Phase 1) is a launch path too
     assert GENERATOR_LAUNCH_PATHS == frozenset(
-        {('gcse', 'maths'), ('gcse', 'cs'), ('eursc', 'science')}
+        {('gcse', 'maths'), ('gcse', 'cs'), ('eursc', 'science'), ('eursc', 'maths')}
     )
     assert all(level != 'eursc' for level, *_rest in list_mcq_topic_paths())
     with app.test_client() as client:

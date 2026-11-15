@@ -208,7 +208,12 @@ def picked_note(problem, letter):
         for opt in problem.get('options') or []:
             opt = str(opt)
             if _LABEL.match(opt) and opt[0] == pick:
-                return note_text(notes.get(opt[3:], '')) if notes.get(opt[3:]) else ''
+                text = note_text(notes.get(opt[3:], '')) if notes.get(opt[3:]) else ''
+                if text and problem.get('level') == 'eursc':
+                    # European School maths reuses GCSE notes in its own wording (docs/EURSC_MATHS_S4_S5_PLAN.md)
+                    from generators.shared.conventions import eursc_text
+                    text = eursc_text(text)
+                return text
         return ''
     except Exception:  # noqa: BLE001
         return ''

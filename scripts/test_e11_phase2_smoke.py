@@ -81,7 +81,7 @@ def test_catalogue():
     assert cat['perfect_1']['family'] == cat['perfect_5']['family'] == 'perfect' and cat['bounce_1']['family'] == 'growth'
     assert cat['questions_50']['how'] == 'Get 100 practice questions right.', 'answered right now (David, answer 4)'
     assert cat['setwork_1'].get('class_only') and cat['setwork_10'].get('class_only')
-    assert len(cat) == 56
+    assert len(cat) == 59    # 2026-11-14: +3 subject badges for European School maths (docs/EURSC_MATHS_S4_S5_PLAN.md)
 
 
 # ---- the rules ----

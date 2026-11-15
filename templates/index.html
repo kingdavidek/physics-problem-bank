@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "partials/page_flashes.html" import render as page_flashes %}
 {% from "partials/icon.html" import icon %}
+{% from "partials/maths_course.html" import course_choice with context %}
 {% block title %}Practice Generator – Problem Bank{% endblock %}
 
 {% block content %}
@@ -81,6 +82,7 @@
                     <option value="maths" data-level="gcse" data-launch-subject="1" {% if selected_level == 'gcse' and selected_subject == 'maths' %}selected{% endif %}>Maths</option>
                     <option value="cs" data-level="gcse" data-launch-subject="1" {% if selected_level == 'gcse' and selected_subject == 'cs' %}selected{% endif %}>Computer Science</option>
                     <option value="science" data-level="eursc" data-launch-subject="1" {% if selected_level == 'eursc' and selected_subject == 'science' %}selected{% endif %}>Integrated Science</option>
+                    <option value="maths" data-level="eursc" data-launch-subject="1" {% if selected_level == 'eursc' and selected_subject == 'maths' %}selected{% endif %}>Mathematics</option>
                     <option value="physics" data-level="alevel" class="launch-hidden" {% if selected_level == 'alevel' and selected_subject == 'physics' %}selected{% endif %}>Physics</option>
                     <option value="chemistry" data-level="myp" class="launch-hidden" {% if selected_level == 'myp' and selected_subject == 'chemistry' %}selected{% endif %}>Chemistry</option>
                 </select>
@@ -125,6 +127,10 @@
     </form>
 </div>
 
+{% if maths_course %}
+{{ course_choice(maths_course) }}
+{% endif %}
+
 {% if error %}
     <p class="error">{{ error }}</p>
 {% endif %}
@@ -163,7 +169,7 @@
     </div>
 
     {# GCSE maths hint ladder (docs/GCSE_MATHS_HINTS.md, 2026-11-04 change): Show answer is greyed until the pupil's first try. Pacing only. #}
-    {% set hint_ladder = selected_level == 'gcse' and selected_subject == 'maths' and (problem.options or problem.correct_answer_raw) %}
+    {% set hint_ladder = selected_level in ('gcse', 'eursc') and selected_subject == 'maths' and (problem.options or problem.correct_answer_raw) %}
     <div class="question">
         {% if problem.options %}
             <div class="question-content">{{ problem.question | safe }}</div>

@@ -438,22 +438,21 @@ def milestone_keys_for_statuses(statuses):
             if n >= threshold:
                 keys.append(aggregate_badge_key(kind, threshold))
     for level, subject, slugs in subject_slugs_for_badges():
-        if slugs and all(
-            statuses.get((level, subject, slug), {}).get('lesson_complete')
-            for slug in slugs
-        ):
-            keys.append(subject_badge_key('completed', level, subject))
-        if slugs and all(
-            statuses.get((level, subject, slug), {}).get('ninja')
-            for slug in slugs
-        ):
-            keys.append(subject_badge_key('ninja', level, subject))
-        if slugs and all(
-            statuses.get((level, subject, slug), {}).get('master_ever')
-            for slug in slugs
-        ):
-            keys.append(subject_badge_key('master', level, subject))
+        for kind, flag in (('completed', 'lesson_complete'), ('ninja', 'ninja'), ('master', 'master_ever')):
+            if any(group and all(statuses.get((level, subject, slug), {}).get(flag) for slug in group)
+                   for group in course_slug_groups(level, subject, slugs)):
+                keys.append(subject_badge_key(kind, level, subject))
     return keys
+
+
+def course_slug_groups(level, subject, slugs):
+    """The topic lists whose completion completes the subject: one per course for European School maths (a pupil
+    completes their own course, docs/EURSC_MATHS_S4_S5_PLAN.md section 6), else the subject's whole list."""
+    topics = (TOPICS.get(level) or {}).get(subject) or {}
+    courses = sorted({c for slug in slugs for c in (topics.get(slug) or {}).get('courses', ())})
+    if not courses:
+        return [slugs]
+    return [[slug for slug in slugs if c in (topics.get(slug) or {}).get('courses', ())] for c in courses]
 
 
 def evaluate_topic_milestones(conn, user_id, award_fn, now=None):

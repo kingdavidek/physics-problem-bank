@@ -597,7 +597,7 @@ def best_first_step(c):
 
 def ticket_prices(c):
     """Two purchases written 'k adult tickets and m child tickets cost £t': solve for the price asked about."""
-    rows = re.findall(r'(\d+) adult tickets? and (\d+) child tickets? cost £(\d+)', c.stem)
+    rows = re.findall(r'(\d+) adult tickets? and (\d+) child tickets? cost [£€](\d+)', c.stem)
     ask = re.search(r'one (adult|child) ticket\?', c.stem)
     if len(rows) != 2 or not ask:
         raise Cannot(f'cannot read two purchases and a question in {c.stem!r}')
@@ -606,7 +606,7 @@ def ticket_prices(c):
     if len(sol) != 1:
         raise Cannot('expected one solution')
     want = sol[0][adult if ask.group(1) == 'adult' else child]
-    return pick(lambda t: sx(t.replace('£', '')) == want, f'£{want}')
+    return pick(lambda t: sx(t.replace('£', '').replace('€', '')) == want, f'£{want}')
 
 
 add('simultaneous_equations', {

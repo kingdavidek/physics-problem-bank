@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "partials/maths_course.html" import course_choice with context %}
+{% block title %}{{ topic_cfg.name }} – Problem Bank{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+
+<div class="lesson-hero">
+    <h1>{{ topic_cfg.name }}</h1>
+    <p class="hero-sub">European School {{ year_label }} Mathematics, {{ course_label }}</p>
+</div>
+
+{{ course_choice(maths_course) }}
+
+{% if other_course_only %}
+<p class="page-intro">This topic is in the {{ course_label }} course only.</p>
+{% endif %}
+
+<div class="section-panel">
+    <div class="section-panel-header">What the syllabus asks</div>
+    <div class="section-panel-body">
+        <ul class="tips-list">
+            {% for line in syllabus_lines %}
+            <li>{{ line }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<div class="problem-actions" style="border-top: none; padding-top: 0; margin-top: 8px;">
+    {% if supports_lesson_quiz %}
+    <a href="{{ url_for('lesson_mcq_quiz', level=level, subject=subject, topic=topic) }}" class="btn btn-primary">
+        Quick Test →
+    </a>
+    {% endif %}
+    <a href="/?level=eursc&amp;subject=maths&amp;topic={{ topic }}" class="btn btn-primary">
+        Practise {{ topic_cfg.name }} →
+    </a>
+    <a href="/topics#topics-eursc-maths" class="btn btn-secondary">← All topics</a>
+</div>
+
+</div>
+{% endblock %}

@@ -1063,6 +1063,14 @@ for _maths_cfg in TOPICS["gcse"]["maths"].values():
         _maths_cfg["func"] = with_answer_record(_maths_cfg["func"])
 del _maths_cfg
 
+# European School mathematics S4 and S5 (docs/EURSC_MATHS_S4_S5_PLAN.md): one subject for the 4P and 6P courses. Each
+# topic carries the courses that have it in a built year, its year per course (``placement``) and its syllabus lines
+# per course (``syllabus_ref``); the generators answer for the pupil's course (generators/eursc/maths_course.py) and
+# record their own answer record, so they are not wrapped again here.
+from generators.eursc.maths import registry_entries as _eursc_maths_entries  # noqa: E402
+
+TOPICS["eursc"]["maths"] = _eursc_maths_entries()
+
 _VALID_YEARS = frozenset({"s1", "s2", "s3"})
 
 # Optional product-level overrides live in one place. EURSC advanced capability
@@ -1083,6 +1091,9 @@ def topic_mode_capabilities(level, subject, topic):
     elif level == "eursc" and subject == "science":
         declared = getattr(cfg.get("variants_func"), "_supported_modes", ())
         modes = {STANDARD_MODE, *(mode for mode in declared if mode in ADVANCED_MODES)}
+    elif level == "eursc" and subject == "maths":
+        from generators.eursc.maths import modes as _eursc_maths_modes
+        modes = set(_eursc_maths_modes(topic))
     else:
         modes = {STANDARD_MODE, MCQ_MODE}
 

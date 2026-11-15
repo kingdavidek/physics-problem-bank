@@ -461,8 +461,8 @@ def _t_gsim_tangent_k(ctx, **kw):
 
 def _cost_plans(ctx, d):
     """[(rate, fee), (rate, fee)] written in the question, checked against the two drawn lines."""
-    fees = [int(m.group(1) or 0) for m in re.finditer(r'(?:a \u00a3(\d+)|no) [a-z]+ fee', ctx.low)]
-    rates = [int(v) for v in re.findall(r'\u00a3(\d+) per', ctx.low)]
+    fees = [int(m.group(1) or 0) for m in re.finditer(r'(?:a [\u00a3\u20ac](\d+)|no) [a-z]+ fee', ctx.low)]
+    rates = [int(v) for v in re.findall(r'[\u00a3\u20ac](\d+) per', ctx.low)]
     if len(fees) != 2 or len(rates) != 2:
         raise Cannot(f'cannot read two fees and two rates from the question: {fees}, {rates}')
     plans = [(rates[0], fees[0]), (rates[1], fees[1])]

@@ -1,0 +1,32 @@
+{# European School maths course (docs/EURSC_MATHS_S4_S5_PLAN.md, decision M3): asked once, then a switch.
+   `mc` is app._maths_course_view(): chosen, current, next, options [{id, label, blurb, active}]. #}
+{% macro course_choice(mc) %}
+<form method="POST" action="/eursc/maths/course" class="maths-course-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ mc.next }}">
+    {% if not mc.chosen %}
+    <div class="section-panel maths-course-question">
+        <div class="section-panel-header">Which maths course do you take?</div>
+        <div class="section-panel-body">
+            <ul class="tips-list">
+                {% for o in mc.options %}
+                <li><strong>{{ o.label }}:</strong> {{ o.blurb }}</li>
+                {% endfor %}
+            </ul>
+            <div class="segmented-control" role="group" aria-label="Maths course">
+                {% for o in mc.options %}
+                <button type="submit" name="course" value="{{ o.id }}">{{ o.label }}</button>
+                {% endfor %}
+            </div>
+            <p class="page-intro">Until you choose, you see the 6-period course.</p>
+        </div>
+    </div>
+    {% else %}
+    <div class="segmented-control maths-course-switch" role="group" aria-label="Maths course">
+        {% for o in mc.options %}
+        <button type="submit" name="course" value="{{ o.id }}"{% if o.active %} class="is-active" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ o.label }}</button>
+        {% endfor %}
+    </div>
+    {% endif %}
+</form>
+{% endmacro %}

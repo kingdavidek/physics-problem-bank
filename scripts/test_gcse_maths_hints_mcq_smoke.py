@@ -238,7 +238,14 @@ def scope():
 def check_catalogue():
     used = set()
     for rel in ('generators/gcse/maths_bank_procedural_mcq.py', 'generators/gcse/maths_num_stats_prob_rat.py',
-                'generators/gcse/maths_mcq_growth.py', 'generators/gcse/maths_variety_c.py'):   # Phase 4 of docs/GCSE_MATHS_VARIETY.md
+                'generators/gcse/maths_mcq_growth.py', 'generators/gcse/maths_variety_c.py',   # Phase 4 of docs/GCSE_MATHS_VARIETY.md
+                # the European School's own kinds (docs/EURSC_MATHS_S4_S5_PLAN.md, Phases 2 to 4): their notes are
+                # verified by scripts/test_eursc_maths_smoke.py
+                'generators/eursc/maths_kinds_algebra.py', 'generators/eursc/maths_kinds_geometry.py',
+                'generators/eursc/maths_kinds_stats.py', 'generators/eursc/maths_kinds_algebra_s5.py',
+                'generators/eursc/maths_kinds_geometry_s5.py', 'generators/eursc/maths_kinds_stats_s5.py',
+                'generators/eursc/maths_kinds_algebra_6p.py', 'generators/eursc/maths_kinds_geometry_6p.py',
+                'generators/eursc/maths_kinds_stats_6p.py'):
         used |= set(re.findall(r"'((?:mcq|bank)\.[a-z0-9_]+)'", read(rel)))
     used |= {r[0] for r in COPY.BANK_WHY}
     for note_id in sorted(used):

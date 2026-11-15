@@ -146,8 +146,10 @@ _CURRENCY_SYMBOLS = {'£': '£', '€': '€', '$': '$'}
 _CURRENCY_WORDS = {
     'p': 'p', 'pence': 'p', 'penny': 'p', 'pound': '£', 'pounds': '£', 'euro': '€', 'euros': '€',
     'dollar': '$', 'dollars': '$',
+    # cents: the minor unit of European School money questions (docs/EURSC_MATHS_S4_S5_PLAN.md, section 5)
+    'cent': 'c', 'cents': 'c',
 }
-_CURRENCY_NAMES = {'p': 'pence (p)', '£': 'pounds (£)', '€': 'euros (€)', '$': 'dollars ($)'}
+_CURRENCY_NAMES = {'p': 'pence (p)', '£': 'pounds (£)', '€': 'euros (€)', '$': 'dollars ($)', 'c': 'cents'}
 _PERCENT_WORDS = ('%', 'percent', 'per cent')
 _TIME_WORDS = {'s': 'seconds', 'min': 'minutes', 'h': 'hours', 'day': 'days', 'week': 'weeks', 'month': 'months',
                'year': 'years', 'l': 'litres'}
@@ -331,7 +333,7 @@ _UNIT_CUT_RE = re.compile(
     r'(?:(?:sq\.?|square|cubic)\s+)?[a-z]+(?:\s*\^\s*[23]|[23](?![\d.])|\s+squared|\s+cubed)?'
     r'(?:\s*(?:/|\bper\b)\s*[a-z]+(?:\s*\^\s*[23]|[23](?![\d.]))?)?')
 _CURRENCY_ASK_RE = re.compile(
-    r'(?:\bin|\bto|\bhow\s+many)\s+(?:the\s+)?(pence|penny|pounds?|euros?|dollars?)(?![a-z])'
+    r'(?:\bin|\bto|\bhow\s+many)\s+(?:the\s+)?(pence|penny|pounds?|euros?|dollars?|cents?)(?![a-z])'
     r'|\bnearest\s+(?:the\s+)?(pounds?|euros?|dollars?)(?![a-z])'
     r'|(?:\bin|\bnearest|\bto)\s*(£|€|\$)(?!\s*\.?\d)|\(\s*(?:in\s+)?(p|£|€|\$)\s*\)')
 # "to the nearest penny" (or cent) is how accurately to give an amount in pounds (or euros), not the unit asked for:
@@ -549,7 +551,7 @@ def question_units(question):
     for sym in ('£', '€', '$'):
         if sym in t:
             info.currencies.add(sym)
-    for m in re.finditer(r'(?<![a-z0-9])(pence|penny|pounds|euros|dollars)(?![a-z])|\d(p)(?![a-z])',
+    for m in re.finditer(r'(?<![a-z0-9])(pence|penny|pounds|euros|dollars|cents)(?![a-z])|\d(p)(?![a-z])',
                          _NEAREST_SUBUNIT_RE.sub(' ', t)):     # "to the nearest penny" is an accuracy, not pence
         info.currencies.add(_CURRENCY_WORDS[m.group(1) or m.group(2)])
     info.mentions_percent = bool(re.search(r'%|percent|per cent', t))

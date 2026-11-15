@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/icon.html" import icon %}
+{% from "partials/maths_course.html" import course_choice with context %}
 {% block title %}Topics – Problem Bank{% endblock %}
 
 {% block content %}
@@ -35,17 +36,19 @@
             <p class="topic-group-progress">{{ group.completed_count }} of {{ group.topic_count }} lessons · {{ group.ninja_count }} ninja · {{ group.master_count }} masters</p>
         </div>
     </div>
+    {% if group.maths_course %}{{ course_choice(group.maths_course) }}{% endif %}
     <ol class="topic-path">
-        {% set unit_ns = namespace(year='', unit='') %}
+        {% set unit_ns = namespace(year='', unit='', name='') %}
         {% for topic in group.topics %}
         {% if topic.year or topic.unit_name %}
-        {% if topic.year != unit_ns.year or topic.unit_code != unit_ns.unit %}
+        {% if topic.year != unit_ns.year or topic.unit_code != unit_ns.unit or topic.unit_name != unit_ns.name %}
         <li class="topic-path-unit">
             {% if topic.year_label %}<span class="topic-path-year">{{ topic.year_label }}</span>{% endif %}
             <span class="topic-path-unit-name">{% if topic.unit_code %}{{ topic.unit_code }} {% endif %}{{ topic.unit_name }}</span>
         </li>
         {% set unit_ns.year = topic.year %}
         {% set unit_ns.unit = topic.unit_code %}
+        {% set unit_ns.name = topic.unit_name %}
         {% endif %}
         {% endif %}
         <li class="topic-path-node topic-path-node--{{ 'a' if loop.index0 % 2 == 0 else 'b' }}{% if topic.is_master %} is-complete is-master{% elif topic.is_complete %} is-complete{% endif %}{% if topic.is_current %} is-current{% endif %}{% if topic.is_later %} is-later{% endif %}">

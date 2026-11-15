@@ -22,6 +22,7 @@ LAUNCH_PATHS = frozenset({
     ('gcse', 'maths'),
     ('gcse', 'cs'),
     ('eursc', 'science'),
+    ('eursc', 'maths'),     # 2026-11-14: European School maths S4 (docs/EURSC_MATHS_S4_S5_PLAN.md, Phase 1)
 })
 
 

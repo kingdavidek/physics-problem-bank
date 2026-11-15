@@ -170,6 +170,47 @@ def set_welcome_state(conn, user_id, *, done=_UNSET, level=_UNSET, topic=_UNSET)
     conn.commit()
 
 
+_MATHS_COURSES = ('4p', '6p')
+
+
+def maths_course_state(raw_or_dict):
+    """The European School maths course (4p or 6p) a pupil chose, kept in guide_json beside the welcome keys, or None."""
+    if isinstance(raw_or_dict, dict):
+        data = raw_or_dict
+    else:
+        try:
+            data = json.loads(raw_or_dict or '{}')
+        except (TypeError, ValueError):
+            data = {}
+    value = data.get('maths_course') if isinstance(data, dict) else None
+    return value if value in _MATHS_COURSES else None
+
+
+def get_maths_course(conn, user_id):
+    row = conn.execute('SELECT guide_json FROM user_profile_settings WHERE user_id = ?', (user_id,)).fetchone()
+    return maths_course_state(row['guide_json'] if row else None)
+
+
+def set_maths_course(conn, user_id, course):
+    """Targeted update of the ``maths_course`` key in guide_json (docs/EURSC_MATHS_S4_S5_PLAN.md, decision M3)."""
+    if course not in _MATHS_COURSES:
+        raise ValueError('maths course must be 4p or 6p')
+    ensure_user_profile(conn, user_id)
+    row = conn.execute('SELECT guide_json FROM user_profile_settings WHERE user_id = ?', (user_id,)).fetchone()
+    try:
+        base = json.loads((row['guide_json'] if row else '') or '{}')
+    except (TypeError, ValueError):
+        base = {}
+    if not isinstance(base, dict):
+        base = {}
+    base['maths_course'] = course
+    dumped = json.dumps(base, separators=(',', ':'))
+    if len(dumped) > GUIDE_JSON_MAX:
+        raise ValueError('guide_json too large')
+    conn.execute('UPDATE user_profile_settings SET guide_json = ? WHERE user_id = ?', (dumped, user_id))
+    conn.commit()
+
+
 def set_guide_origin(conn, user_id, seen=True):
     """E10: record the Guide origin story as seen (or not) in guide_json, keeping every other key.
 
@@ -565,6 +606,7 @@ def get_profile_settings(conn, user_id):
     data['guide'] = public_guide_state(data.get('guide_json'))
     data['guide_json_persisted'] = guide_json_is_stored(data.get('guide_json'))
     data['welcome'] = welcome_state(data.get('guide_json'))
+    data['maths_course'] = maths_course_state(data.get('guide_json'))
     return data
 
 

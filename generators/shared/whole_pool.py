@@ -36,8 +36,9 @@ _SPACES = re.compile(r'\s+')
 
 
 def uses_whole_pool(level, subject):
-    """GCSE maths Quick Tests and set work draw from the whole tier pool (decision V8); other subjects keep the queue."""
-    return level == 'gcse' and subject == 'maths'
+    """GCSE maths Quick Tests and set work draw from the whole tier pool (decision V8), and so does European School
+    maths, which reuses the GCSE slots (docs/EURSC_MATHS_S4_S5_PLAN.md, section 6); other subjects keep the queue."""
+    return level in ('gcse', 'eursc') and subject == 'maths'
 
 
 class PoolDraw:

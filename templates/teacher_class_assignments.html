@@ -26,10 +26,10 @@
                 <label for="set-work-scope">Topic</label>
                 <select id="set-work-scope" name="scope" required>
                     {% for item in catalogue %}
-                    {% set value = item.level ~ ':' ~ item.subject ~ ':' ~ item.topic %}
+                    {% set value = item.level ~ ':' ~ item.subject ~ ':' ~ item.topic ~ ((':' ~ item.course) if item.course else '') %}
                     <option value="{{ value }}"
                             data-modes="{{ (item.modes or ['standard']) | join(',') }}"
-                            {% if form and form.level == item.level and form.subject == item.subject and form.topic == item.topic %} selected{% endif %}>{{ item.level | upper }} · {{ item.subject | replace('_', ' ') | title }} · {{ item.label }}</option>
+                            {% if form and form.level == item.level and form.subject == item.subject and form.topic == item.topic and (not item.course or form.course == item.course) %} selected{% endif %}>{{ item.level | upper }} · {{ item.subject | replace('_', ' ') | title }} · {{ item.label }}</option>
                     {% endfor %}
                 </select>
             </div>

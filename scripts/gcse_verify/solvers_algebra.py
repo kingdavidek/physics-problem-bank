@@ -915,7 +915,7 @@ def t_ineq_words(ctx, **kw):
             break
     if rel is None:
         raise Cannot('no inequality wording found')
-    m = re.search(r'(?:' + '|'.join(p for p, _ in _WORD_REL) + r')\s+£?(\d+(?:\.\d+)?)', ctx.low)
+    m = re.search(r'(?:' + '|'.join(p for p, _ in _WORD_REL) + r')\s+[£€]?(\d+(?:\.\d+)?)', ctx.low)
     if not m:
         raise Cannot('no number after the inequality wording')
     segvars = [s for s in ctx.segs if re.fullmatch(_VAR, s.strip())]
@@ -1814,8 +1814,8 @@ def t_count_lines_text(ctx, **kw):
 def t_gsim_context(ctx, **kw):
     """Two cost plans written in the question and drawn on the graph: the number of items where the costs match."""
     d = _drawn(ctx, 'lines')
-    fees = [int(m.group(1) or 0) for m in re.finditer(r'(?:a £(\d+)|no) (?:setup|joining|delivery) fee', ctx.low)]
-    rates = [int(v) for v in re.findall(r'£(\d+) per', ctx.low)]
+    fees = [int(m.group(1) or 0) for m in re.finditer(r'(?:a [£€](\d+)|no) (?:setup|joining|delivery) fee', ctx.low)]
+    rates = [int(v) for v in re.findall(r'[£€](\d+) per', ctx.low)]
     if len(fees) != 2 or len(rates) != 2:
         raise Cannot(f'cannot read two fees and two rates from the question: {fees}, {rates}')
     text_lines = [(sympy.Integer(rates[0]), sympy.Integer(fees[0])), (sympy.Integer(rates[1]), sympy.Integer(fees[1]))]
@@ -3091,7 +3091,7 @@ def t_seq_rows(ctx, **kw):
 
 @task('seq_context')
 def t_seq_context(ctx, **kw):
-    m = re.search(r'£(\d+) in year 1\. each year .*increases by £(\d+)', ctx.low)
+    m = re.search(r'[£€](\d+) in year 1\. each year .*increases by [£€](\d+)', ctx.low)
     k = re.search(r'salary in year (\d+)', ctx.low)
     if not m or not k:
         raise Cannot('cannot read the salary question')
