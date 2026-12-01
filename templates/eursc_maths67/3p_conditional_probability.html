@@ -1,0 +1,528 @@
+{#- 3p_conditional_probability: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_P2_Conditional_Probability_Bayes_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
+
+{{ S.hero("Probabilities that depend on information: conditional probability, independence, the total probability law and Bayes’ theorem.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Conditional probability: “given that”", syllabus="3p.s6.SP08", checks=("given_cyclist",),
+               graph=("explorer", "twoway", "s6_m3_p2"),
+               caption="Change the numbers in the table and choose a probability. Notice that only the students in the condition count: the fraction is taken out of that row or column, not out of all the students.", open=True) %}
+  <ul>
+  <li>The probability of <i>A</i> <b>given</b> <i>B</i> is the probability that <i>A</i> happens when you already know that <i>B</i> has happened. It is written <i>P</i>(<i>A</i> | <i>B</i>); some books write \(P_B(A)\).</li>
+  <li>Given <i>B</i>, only the outcomes in <i>B</i> count. For two dice, list only the outcomes where <i>B</i> happens.</li>
+  <li>If the data are in a <b>two-way table</b> (also called a contingency table), divide the number in the cell by the total of the row or column of the condition.</li>
+  <li>If you know <i>P</i>(<i>A</i>) and <i>P</i>(<i>B</i> | <i>A</i>) and are asked for the probability of both, use the <b>multiplication rule</b> in the box. You also use it when you multiply along a path of a tree diagram (Key idea 3).</li>
+  </ul>
+  <div class="s67-key">\(P(A\mid B) = \dfrac{P(A\cap B)}{P(B)}\)<br>
+  multiplication rule: \(P(A\cap B) = P(A)\times P(B\mid A)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> 200 students, as in the table of the figure: 80 come by bus (18 late, 62 on time) and 120 walk (12 late, 108 on time).</p>
+  <p>(a) \(P(\text{late}) =\) \(\frac{30}{200} =\) \(0.15\).</p>
+  <p>(b) Only the 80 bus students count: \(P(\text{late}\mid \text{bus}) =\) \(\frac{18}{80} =\) \(0.225\).</p>
+  <p>(c) Only the 30 late students count: \(P(\text{bus}\mid \text{late}) =\) \(\frac{18}{30} =\) \(0.6\).</p>
+  <p>(d) Multiplication rule: \(P(\text{bus and late}) =\) \(\frac{80}{200}\times\frac{18}{80} =\) \(\frac{18}{200} =\) \(0.09\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>P</i>(late | bus) and <i>P</i>(bus | late) are different. Check which group you divide by: here the 80 bus students or the 30 late students.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Of 50 students, 20 have a pet, and 8 of those also have a sister. Find the probability that a student has a sister, given that they have a pet. 
+  <details class="s67-ans"><summary>Answer</summary>Only the 20 pet owners count: \(\frac{8}{20} = 0.4\).</details></li>
+  <li>Two fair dice are thrown. Given that the sum is 6, find the probability that both dice show an odd number. 
+  <details class="s67-ans"><summary>Answer</summary>Sum 6: (1, 5), (2, 4), (3, 3), (4, 2), (5, 1), so 5 outcomes. Both odd: (1, 5), (3, 3), (5, 1). The probability is \(\frac{3}{5}\).</details></li>
+  <li>\(P(A) = 0.4\) and \(P(B\mid A) = 0.3\). Find \(P(A\cap B)\). 
+  <details class="s67-ans"><summary>Answer</summary>\(P(A\cap B) =\) \(0.4\times 0.3 =\) \(0.12\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Independent events: checking and multiplying", syllabus="3p.s6.SP09", checks=("independent_check",),
+               graph=("explorer", "indep", "s6_m3_p2"),
+               caption="Change how much of each column B covers. Notice that A and B are independent only when B covers the same share inside A as outside A.") %}
+  <ul>
+  <li><i>A</i> and <i>B</i> are <b>independent</b> when knowing that one happened does not change the probability of the other.</li>
+  <li>If you are asked whether <i>A</i> and <i>B</i> are independent:</li>
+  <li><b>Step 1:</b> work out <i>P</i>(<i>A</i>) × <i>P</i>(<i>B</i>).</li>
+  <li><b>Step 2:</b> compare it with the probability of both, <i>P</i>(<i>A</i> ∩ <i>B</i>). If they are equal, <i>A</i> and <i>B</i> are independent; if not, they are not independent.</li>
+  <li>If you are told that <i>A</i> and <i>B</i> are independent, multiply their probabilities to find the probability of both.</li>
+  <li>Separate throws of dice or coins, and draws <b>with</b> replacement, are independent.</li>
+  </ul>
+  <div class="s67-key">independent: \(P(A\cap B) = P(A)\times P(B)\)<br>
+  or: \(P(A\mid B) = P(A)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> In a school, 40 % of students play a sport (<i>S</i>), 50 % play an instrument (<i>I</i>) and 20 % do both.</p>
+  <p>Step 1: \(P(S)\times P(I) =\) \(0.4\times 0.5 =\) \(0.2\).</p>
+  <p>Step 2: this equals \(P(S\cap I) = 0.2\), so <i>S</i> and <i>I</i> are independent.</p>
+  <p>If 25 % did both: \(0.25\ne 0.2\), so <i>S</i> and <i>I</i> would not be independent.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> independent is not the same as mutually exclusive. Mutually exclusive events (they cannot both happen) are <b>not</b> independent when both have a probability above 0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(P(A) = 0.5\), \(P(B) = 0.6\) and \(P(A\cap B) = 0.25\). Decide whether <i>A</i> and <i>B</i> are independent. Justify your answer. 
+  <details class="s67-ans"><summary>Answer</summary>\(0.5\times 0.6 = 0.3\), but \(P(A\cap B) = 0.25\). They are not equal, so <i>A</i> and <i>B</i> are not independent.</details></li>
+  <li>A coin is tossed and a die is thrown. Find the probability of a head and a six. 
+  <details class="s67-ans"><summary>Answer</summary>The coin and the die are independent, so multiply: \(\frac{1}{2}\times\frac{1}{6} = \frac{1}{12}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Tree diagrams and the total probability law", syllabus="3p.s6.SP08 3p.s6.SP10", checks=("ferry_late",),
+               graph=("explorer", "tree", "s6_m3_p2"),
+               caption="Change the probabilities on the branches and choose “faulty” or “good”. Notice that the branches leaving each point add up to 1, and that the answer adds the two blue paths.") %}
+  <ul>
+  <li>If a problem has two stages (for example: which machine made an item, then whether the item is faulty), draw a tree diagram. The branches leaving one point add up to 1.</li>
+  <li>The second-stage branches are conditional probabilities: after machine 1, the branch “faulty” carries <i>P</i>(faulty | machine 1).</li>
+  <li>If you are asked for the probability of a second-stage result:</li>
+  <li><b>Step 1:</b> multiply along each path that ends in that result (the multiplication rule of Key idea 1).</li>
+  <li><b>Step 2:</b> add these paths. This is the <b>total probability law</b>.</li>
+  <li>The first-stage cases must not overlap, and one of them must happen: their probabilities add up to 1. With three first-stage cases there are three paths to add.</li>
+  </ul>
+  <div class="s67-key">total probability law (<i>A</i><sub>1</sub>, <i>A</i><sub>2</sub>: first-stage cases; <i>B</i>: second-stage result):<br>
+  \(P(B) = P(A_1)\times P(B\mid A_1)\) \(+\,P(A_2)\times P(B\mid A_2)\)<br>
+  three first-stage cases: add a third path \(P(A_3)\times P(B\mid A_3)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Machine 1 makes 60 % of the items in a factory, and 3 % of its items are faulty. Machine 2 makes the other 40 %, and 5 % of its items are faulty. Find the probability that an item is faulty.</p>
+  <p>Draw the tree: first machine 1 (0.6) or machine 2 (0.4), then faulty or good.</p>
+  <p>Machine 1 and faulty: \(0.6\times 0.03 = 0.018\). Machine 2 and faulty: \(0.4\times 0.05 = 0.02\).</p>
+  <p>Add: \(P(\text{faulty}) =\) \(0.018+0.02 =\) \(0.038\), that is 3.8 % of all items.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> 0.03 is <i>P</i>(faulty | machine 1), not the probability of “machine 1 and faulty”. Multiply by 0.6 first.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>It rains on 30 % of days. On a rainy day I am late with probability 0.4, on a dry day with probability 0.1. Find the probability that I am late. 
+  <details class="s67-ans"><summary>Answer</summary>\(P(\text{late}) = 0.3\times 0.4+0.7\times 0.1\) \(= 0.12+0.07 = 0.19\).</details></li>
+  <li>A shop sells three brands of phone: 50 % brand X, 30 % brand Y and 20 % brand Z. Of these, 1 %, 2 % and 5 % are faulty. Find the probability that a phone is faulty. 
+  <details class="s67-ans"><summary>Answer</summary>Three paths: \(0.5\times 0.01+0.3\times 0.02\) \(+\,0.2\times 0.05\) \(= 0.005+0.006+0.01 = 0.021\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Bayes’ theorem: turning a condition around", syllabus="3p.s6.SP10 3p.s6.SP11", checks=("ferry_windy",),
+               graph=("explorer", "bayes", "s6_m3_p2"),
+               caption="Change the share of people who are ill and the two test rates. Notice that when the illness is rare, most positive tests come from healthy people, so <i>P</i>(ill | +) is small.") %}
+  <ul>
+  <li>Use Bayes’ theorem when you know the second-stage result and are asked about the first stage, for example: an item is faulty; find the probability that machine 1 made it.</li>
+  <li>If you are asked for <i>P</i>(<i>A</i><sub>1</sub> | <i>B</i>):</li>
+  <li><b>Step 1:</b> find <i>P</i>(<i>B</i>) with the total probability law (Key idea 3).</li>
+  <li><b>Step 2:</b> divide the path through <i>A</i><sub>1</sub> and <i>B</i> by <i>P</i>(<i>B</i>).</li>
+  <li>For a medical test, “+” means the test is positive. A <b>false positive</b> is a positive test for a healthy person.</li>
+  <li>To check, imagine 1000 people and count: <i>P</i>(ill | +) is the number of ill people who test positive divided by the number of all positive tests.</li>
+  </ul>
+  <div class="s67-key">\(P(A_1\mid B) = \dfrac{P(A_1)\times P(B\mid A_1)}{P(B)}\)<br>
+  (the path through <i>A</i><sub>1</sub> to <i>B</i>, divided by all the paths to <i>B</i>)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> 2 % of people have an illness. A test is positive for 95 % of ill people and for 10 % of healthy people. A person tests positive. Find the probability that the person is ill.</p>
+  <p>Step 1: \(P(+) = 0.02\times 0.95+0.98\times 0.1\) \(= 0.019+0.098 = 0.117\).</p>
+  <p>Step 2: \(P(\text{ill}\mid+) = \frac{0.019}{0.117}\approx 0.162\).</p>
+  <p>In counts: of 1000 people, 19 are ill and test positive and 98 are healthy and test positive, so \(\frac{19}{117}\approx 0.162\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>P</i>(ill | +) is not the 95 % of the test. For a rare illness, most positive tests come from healthy people.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>With the numbers of the first Try it of Key idea 3, I was late. Find the probability that it rained. 
+  <details class="s67-ans"><summary>Answer</summary>\(P(\text{rain}\mid \text{late}) =\) \(\frac{0.3\times 0.4}{0.19} =\) \(\frac{0.12}{0.19}\approx 0.632\).</details></li>
+  <li>Out of 1000 people, 10 % are ill. A test is positive for 90 % of ill people and for 10 % of healthy people. Find <i>P</i>(ill | +). 
+  <details class="s67-ans"><summary>Answer</summary>100 ill: 90 test positive. 900 healthy: 90 test positive. \(P(\text{ill}\mid+) =\) \(\frac{90}{90+90} =\) \(\frac{1}{2}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- added (syllabus 3p.s6.SP11, not on the sheet) -#}
+{% call S.idea(5, "Sensitivity, specificity and accuracy of a test", syllabus="3p.s6.SP11 3p.s6.SP10", checks=("test_accuracy",), origin="added") %}
+  <ul>
+  <li>The <b>sensitivity</b> of a test is <span class="s67-nw">\(P(+\mid \text{ill})\):</span> the share of ill people who test positive.</li>
+  <li>The <b>specificity</b> is <span class="s67-nw">\(P(-\mid \text{healthy})\):</span> the share of healthy people who test negative.</li>
+  <li>The <b>accuracy</b> is the share of all people for whom the test is right: the ill who test positive and the healthy who test negative.</li>
+  </ul>
+  <div class="s67-key">sensitivity \(= P(+\mid \text{ill})\)    specificity \(= P(-\mid \text{healthy})\)<br>accuracy \(= P(\text{ill})\times\text{sensitivity}\)<br>\(\qquad +\,P(\text{healthy})\times\text{specificity}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> In Key idea 4, 2 % are ill, and the test is positive for 95 % of ill people and for 10 % of healthy people.</p>
+  <p>Sensitivity 0.95. Specificity <span class="s67-nw">\(1-0.10 = 0.90\).</span> Accuracy \(0.02\times 0.95+0.98\times 0.90 =\) \(0.019+0.882 =\) <span class="s67-nw">\(0.901\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> a test with a high sensitivity and a high specificity can still give mostly false positives when the illness is rare: in Key idea 4, \(P(\text{ill}\mid +)\approx 0.162\) only.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A breath test detects 98 % of drivers over the limit and wrongly flags 4 % of the others. Give its sensitivity and its specificity. 
+  <details class="s67-ans"><summary>Answer</summary>Sensitivity 0.98. Specificity <span class="s67-nw">\(1-0.04 = 0.96\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(6, "Choosing a method from the words in the question", syllabus="3p.s6.SP08 3p.s6.SP09 3p.s6.SP10", checks=("which_rule",)) %}
+  <p>Look for these words in the question:</p>
+  <div class="s67-key">
+  <ul>
+  <li>“given that …”, “of those who …”, or a table of counts: <b>conditional probability</b>, using only the group of the condition (Key idea 1).</li>
+  <li>“are … independent?”: the two steps of Key idea 2. “independently”, or separate throws or draws with replacement: multiply.</li>
+  <li>a percentage for each group, then a percentage inside each group (“of which 2 % are faulty”): a <b>tree diagram</b> and the total probability law (Key idea 3).</li>
+  <li>the second-stage result is known and the first stage is asked (“an item is faulty; find the probability that it was made by …”): <b>Bayes’ theorem</b> (Key idea 4).</li>
+  <li data-origin="added">how good a test is: sensitivity, specificity and accuracy (Key idea 5).</li>
+  </ul></div>
+  <div class="s67-ex">
+  <p><b>Example · bus and late.</b> 60 % of students take the bus. A bus student is late with probability 0.2, and a student who does not take the bus is late with probability 0.05.</p>
+  <p>(a) Find the probability that a student is late. Percentages inside groups, so use a tree: \(0.6\times 0.2+0.4\times 0.05\) \(= 0.12+0.02 = 0.14\).</p>
+  <p>(b) A student is late. Find the probability that they came by bus. The result is known, so use Bayes: \(\frac{0.12}{0.14}\approx 0.857\).</p>
+  <p>(c) Decide whether “bus” and “late” are independent. \(P(\text{late}\mid \text{bus}) = 0.2\), but \(P(\text{late}) = 0.14\). They are different, so “bus” and “late” are not independent.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the condition is “late”, so divide by <i>P</i>(late) = 0.14, not by <i>P</i>(bus).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Say which method you would use. (a) A table shows 120 students by year group and by sport; find the probability that a student plays football, given that they are in Year 6. (b) 5 % of men and 1 % of women are colour-blind, and half of the people are men; a colour-blind person is chosen; find the probability that it is a man. (c) \(P(A) = 0.3\), \(P(B) = 0.5\) and \(P(A\cap B) = 0.15\); decide whether <i>A</i> and <i>B</i> are independent. 
+  <details class="s67-ans"><summary>Answer</summary>(a) Divide by the Year 6 total (Key idea 1). (b) A tree diagram, then Bayes’ theorem (Key ideas 3 and 4). (c) Compare \(0.3\times 0.5 = 0.15\) with \(P(A\cap B) = 0.15\): equal, so independent (Key idea 2).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Coffee and sleep", syllabus="3p.s6.SP08") %}
+  <p>In a survey of 160 adults, 100 drink coffee in the evening and 30 of them sleep badly; of the 60 others, 6 sleep badly.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Draw a two-way table of the data.</li>
+  <li><b class="pl">(b)</b>Find the probability that a random adult sleeps badly.</li>
+  <li><b class="pl">(c)</b>Find the probability that an adult sleeps badly, given that they drink coffee in the evening.</li>
+  <li><b class="pl">(d)</b>Find the probability that an adult drinks coffee in the evening, given that they sleep badly.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">two-way table, divide by the condition</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Coffee: 30 sleep badly, \(100-30 = 70\) sleep well. No coffee: 6 sleep badly, \(60-6 = 54\) sleep well.</p>
+  <table class="s67-data"><tbody>
+  <tr><th></th><th>sleeps badly</th><th>sleeps well</th><th>total</th></tr>
+  <tr><th>coffee</th><td>30</td><td>70</td><td>100</td></tr>
+  <tr><th>no coffee</th><td>6</td><td>54</td><td>60</td></tr>
+  <tr><th>total</th><td>36</td><td>124</td><td>160</td></tr></tbody></table></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>36 of the 160 adults sleep badly: \(\frac{36}{160} = 0.225\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Only the 100 coffee drinkers count, and 30 of them sleep badly: \(\frac{30}{100} = 0.3\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Only the 36 bad sleepers count, and 30 of them drink coffee: \(\frac{30}{36} = \frac{5}{6}\approx 0.833\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Using the formula", syllabus="3p.s6.SP08 3p.s6.SP09") %}
+  <p>\(P(A) = 0.5\), \(P(B) = 0.25\) and \(P(A\cap B) = 0.2\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(P(B\mid A)\).</li>
+  <li><b class="pl">(b)</b>Find \(P(A\mid B)\).</li>
+  <li><b class="pl">(c)</b>Decide whether \(A\) and \(B\) are independent. Justify your answer.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">conditional probability, independence</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(B\mid A) =\) \(\frac{P(A\cap B)}{P(A)} =\) \(\frac{0.2}{0.5} =\) \(0.4\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(A\mid B) =\) \(\frac{P(A\cap B)}{P(B)} =\) \(\frac{0.2}{0.25} =\) \(0.8\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Step 1: \(P(A)\times P(B) =\) \(0.5\times 0.25 =\) \(0.125\).</p></li>
+  <li>
+  <p>Step 2: \(P(A\cap B) = 0.2\ne 0.125\), so <i>A</i> and <i>B</i> are <b>not independent</b>.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Two dice, with information", syllabus="3p.s6.SP08") %}
+  <p>Two fair dice are thrown.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Given that the sum is 8, find the probability that the throw is a double.</li>
+  <li><b class="pl">(b)</b>Given that at least one die shows a 6, find the probability that the sum is at least 10.</li>
+  <li><b class="pl">(c)</b>Given that the first die shows an even number, find the probability that the sum is 7.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">only the outcomes of the condition count</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Sum 8: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2), so 5 outcomes.</p></li>
+  <li>
+  <p>One of them is a double, (4, 4): the probability is \(\frac{1}{5}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>At least one 6: 6 outcomes with the first die 6, 6 with the second die 6, minus (6, 6) counted twice: 11 outcomes.</p></li>
+  <li>
+  <p>Sum at least 10: (4, 6), (6, 4), (5, 6), (6, 5), (6, 6), so 5 outcomes. The probability is \(\frac{5}{11}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>First die even: \(3\times 6 = 18\) outcomes.</p></li>
+  <li>
+  <p>Sum 7: (2, 5), (4, 3), (6, 1), so 3 outcomes. The probability is \(\frac{3}{18} = \frac{1}{6}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Independent or not?", syllabus="3p.s6.SP09") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(P(A) = 0.6\), \(P(B) = 0.5\) and \(P(A\cap B) = 0.3\). Decide whether \(A\) and \(B\) are independent.</li>
+  <li><b class="pl">(b)</b>\(P(C) = 0.6\), \(P(D) = 0.5\) and \(P(C\cap D) = 0.25\). Decide whether \(C\) and \(D\) are independent.</li>
+  <li><b class="pl">(c)</b>Use the table of question 1 to decide whether “drinks coffee” and “sleeps badly” are independent.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">compare P(A) × P(B) with P(A ∩ B)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(A)\times P(B) =\) \(0.6\times 0.5 =\) \(0.3 =\) \(P(A\cap B)\), so <i>A</i> and <i>B</i> are <b>independent</b>.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(C)\times P(D) =\) \(0.6\times 0.5 =\) \(0.3\), but \(P(C\cap D) = 0.25\). They are not equal, so <i>C</i> and <i>D</i> are <b>not independent</b>.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>From the table: \(P(\text{bad}) =\) \(\frac{36}{160} =\) \(0.225\) and \(P(\text{bad}\mid \text{coffee}) =\) \(\frac{30}{100} =\) \(0.3\).</p></li>
+  <li>
+  <p>\(0.3\ne 0.225\): drinking coffee changes the probability of sleeping badly, so the two are <b>not independent</b>.</p>
+  <p>(Or: \(P(\text{coffee})\times P(\text{bad}) =\) \(\frac{100}{160}\times\frac{36}{160}\approx\) \(0.141\), but \(P(\text{coffee and bad}) =\) \(\frac{30}{160} =\) \(0.1875\).)</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Two traffic lights", syllabus="3p.s6.SP09") %}
+  <p>On the way to school there are two traffic lights; they work independently. The first is green with probability 0.6, the second with probability 0.7.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that both are green.</li>
+  <li><b class="pl">(b)</b>Find the probability that at least one is green.</li>
+  <li><b class="pl">(c)</b>Find the probability that exactly one is green.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">independent: multiply</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The lights are independent, so multiply: \(0.6\times 0.7 = 0.42\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Neither green: \(0.4\times 0.3 = 0.12\).</p></li>
+  <li>
+  <p>At least one green: \(1-0.12 = 0.88\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>First green only: \(0.6\times 0.3 = 0.18\). Second green only: \(0.4\times 0.7 = 0.28\).</p></li>
+  <li>
+  <p>Exactly one: \(0.18+0.28 = 0.46\). (Check: \(0.42+0.46+0.12 = 1\).)</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Exclusive or independent?", syllabus="3p.s6.SP09 3p.s6.SP08") %}
+  <p>\(P(A) = 0.3\) and \(P(B) = 0.4\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(P(A\cup B)\) if \(A\) and \(B\) are mutually exclusive.</li>
+  <li><b class="pl">(b)</b>Find \(P(A\cup B)\) if \(A\) and \(B\) are independent.</li>
+  <li><b class="pl">(c)</b>Explain why two mutually exclusive events, each with a probability above 0, cannot be independent.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">addition rule, independence</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Mutually exclusive: \(P(A\cap B) = 0\), so \(P(A\cup B) = 0.3+0.4 = 0.7\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Independent: \(P(A\cap B) =\) \(0.3\times 0.4 =\) \(0.12\).</p></li>
+  <li>
+  <p>\(P(A\cup B) =\) \(0.3+0.4-0.12 =\) \(0.58\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>If <i>A</i> and <i>B</i> are mutually exclusive, \(P(A\cap B) = 0\).</p></li>
+  <li>
+  <p>If both probabilities are above 0, then \(P(A)\times P(B)\) is above 0, so \(P(A\cap B)\ne P(A)\times P(B)\): they are not independent.</p></li>
+  <li>
+  <p>In words: if <i>A</i> happens, <i>B</i> cannot happen, so knowing <i>A</i> changes the probability of <i>B</i> to 0.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Total probability", syllabus="3p.s6.SP10 3p.s6.SP08") %}
+  <p>A factory has two machines: A makes 70 % of the items, of which 2 % are faulty; B makes 30 %, of which 6 % are faulty.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Draw a tree diagram.</li>
+  <li><b class="pl">(b)</b>Find the probability that a random item is faulty.</li>
+  <li><b class="pl">(c)</b>Find the percentage of the items that are good.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tree diagram, total probability law</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>First stage: machine A 0.7, machine B 0.3.</p></li>
+  <li>
+  <p>Second stage: after A, faulty 0.02 and good 0.98; after B, faulty 0.06 and good 0.94.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Multiply along the two paths that end in “faulty”, then add:</p>
+  <p>\(P(\text{faulty}) = 0.7\times 0.02+0.3\times 0.06\)</p>
+  <p>\(= 0.014+0.018 = 0.032\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(\text{good}) =\) \(1-0.032 =\) \(0.968\), so 96.8 % of the items are good.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Which machine?", syllabus="3p.s6.SP10") %}
+  <p>Use the factory of question 7.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>An item is faulty. Find the probability that it was made by machine B.</li>
+  <li><b class="pl">(b)</b>An item is good. Find the probability that it was made by machine A.</li>
+  <li><b class="pl">(c)</b>Machine B makes only 30 % of the items. Explain why the answer to (a) is much more than 30 %.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Bayes’ theorem</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Step 1 (question 7): \(P(\text{faulty}) = 0.032\).</p></li>
+  <li>
+  <p>Step 2: the path through B and faulty is \(0.3\times 0.06 = 0.018\).</p>
+  <p>\(P(\text{B}\mid \text{faulty}) =\) \(\frac{0.018}{0.032} =\) \(0.5625\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(\text{good}) = 0.968\), and the path through A and good is \(0.7\times 0.98 = 0.686\).</p>
+  <p>\(P(\text{A}\mid \text{good}) = \frac{0.686}{0.968}\approx 0.709\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Machine B’s fault rate (6 %) is three times machine A’s (2 %).</p></li>
+  <li>
+  <p>So machine B makes more of the faulty items than machine A (0.018 against 0.014), although it makes only 30 % of all items. That is why the answer to (a) is more than half.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Screening with 1000 people", syllabus="3p.s6.SP10 3p.s6.SP11") %}
+  <p>4 % of people have a condition. A test is positive for 90 % of people with the condition and for 5 % of people without it. Imagine 1000 people.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find how many of the 1000 people have the condition, and how many of them test positive.</li>
+  <li><b class="pl">(b)</b>Find how many people without the condition test positive.</li>
+  <li><b class="pl">(c)</b>Find the probability that a person with a positive test has the condition.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">counting with 1000 people</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>4 % of 1000: \(0.04\times 1000 = 40\) people have the condition.</p></li>
+  <li>
+  <p>90 % of them test positive: \(0.9\times 40 = 36\) people.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(1000-40 = 960\) people do not have the condition, and 5 % of them test positive: \(0.05\times 960 = 48\) people.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>All positive tests: \(36+48 = 84\).</p></li>
+  <li>
+  <p>\(P(\text{condition}\mid+) =\) \(\frac{36}{84} =\) \(\frac{3}{7}\approx 0.429\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Studying and passing", syllabus="3p.s6.SP10") %}
+  <p>A student studies for a test with probability 0.7. If she studies she passes with probability 0.9; if not, with probability 0.4.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that she passes.</li>
+  <li><b class="pl">(b)</b>She passed. Find the probability that she studied.</li>
+  <li><b class="pl">(c)</b>She failed. Find the probability that she did not study.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">total probability law, Bayes’ theorem</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(\text{pass}) = 0.7\times 0.9+0.3\times 0.4\)</p>
+  <p>\(= 0.63+0.12 = 0.75\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(\text{studied}\mid \text{pass}) =\) \(\frac{0.63}{0.75} =\) \(0.84\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(\text{fail}) = 1-0.75 = 0.25\). Path “did not study and failed”: \(0.3\times 0.6 = 0.18\).</p></li>
+  <li>
+  <p>\(P(\text{did not study}\mid \text{fail}) =\) \(\frac{0.18}{0.25} =\) \(0.72\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "A survey of transport", calc=True, syllabus="3p.s6.SP10") %}
+  <p>In a town, 45 % of workers drive, 35 % take public transport and 20 % cycle. The probability of arriving late is 0.15 for drivers, 0.10 for public transport and 0.04 for cyclists.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that a worker arrives late.</li>
+  <li><b class="pl">(b)</b>A worker arrived late. Find the probability that they drove.</li>
+  <li><b class="pl">(c)</b>Find the probability that a worker who arrived on time cycled.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">three first-stage cases</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Three paths end in “late”:</p>
+  <p>\(0.45\times 0.15 = 0.0675\), \(0.35\times 0.10 = 0.035\), \(0.20\times 0.04 = 0.008\).</p></li>
+  <li>
+  <p>\(P(\text{late}) =\) \(0.0675+0.035+0.008 =\) \(0.1105\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(\text{drive}\mid \text{late}) = \frac{0.0675}{0.1105}\approx 0.611\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(\text{on time}) =\) \(1-0.1105 =\) \(0.8895\). Path “cycles and on time”: \(0.20\times 0.96 = 0.192\).</p></li>
+  <li>
+  <p>\(P(\text{cycle}\mid \text{on time}) = \frac{0.192}{0.8895}\approx 0.216\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a spam filter", calc=True, syllabus="3p.s6.SP10 3p.s6.SP11") %}
+  <p>40 % of the e-mails a company receives are spam. Its filter flags 95 % of spam e-mails, but also flags 3 % of the genuine ones.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Draw a tree diagram.</li>
+  <li><b class="pl">(b)</b>Find the probability that an e-mail is flagged.</li>
+  <li><b class="pl">(c)</b>An e-mail is flagged. Find the probability that it is spam.</li>
+  <li><b class="pl">(d)</b>An e-mail is not flagged. Find the probability that it is spam.</li>
+  <li><b class="pl">(e)</b>The company receives 200 e-mails a day. Find how many genuine e-mails are flagged each day on average. Is the filter useful? Give a reason, using your answers to (c) and (d).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tree diagram, Bayes’ theorem, counts</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>First stage: spam 0.4, genuine 0.6.</p></li>
+  <li>
+  <p>Second stage: after spam, flagged 0.95 and not flagged 0.05; after genuine, flagged 0.03 and not flagged 0.97.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(\text{flagged}) = 0.4\times 0.95+0.6\times 0.03\)</p>
+  <p>\(= 0.38+0.018 = 0.398\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(\text{spam}\mid \text{flagged}) = \frac{0.38}{0.398}\approx 0.955\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(P(\text{not flagged}) =\) \(1-0.398 =\) \(0.602\). Path “spam and not flagged”: \(0.4\times 0.05 = 0.02\).</p></li>
+  <li>
+  <p>\(P(\text{spam}\mid \text{not flagged}) =\) \(\frac{0.02}{0.602}\approx\) \(0.0332\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Genuine and flagged: \(200\times 0.6\times 0.03 = 3.6\), so on average 3.6 genuine e-mails are flagged each day.</p></li>
+  <li>
+  <p>The filter is useful: about 95.5 % of the flagged e-mails really are spam (c), and only about 3.3 % of the e-mails that are not flagged are spam (d).</p></li>
+  <li>
+  <p>But a few genuine e-mails are flagged every day, so the flagged e-mails should still be checked.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_p2",)) }}
+{% endblock %}

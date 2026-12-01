@@ -1,0 +1,59 @@
+{#- The Phase 1 fixture (docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md, section 14): one key idea of the derivative lesson in
+    the S6-S7 lesson format. Only scripts/test_eursc_maths67_lessons_smoke.py registers it. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson">
+
+{{ S.hero("The power rule: multiply by the power, then lower the power by 1.") }}
+
+{% call S.idea(1, "The power rule", syllabus="3p.s6.AN14 3p.s6.AN16", figure_name="fixture_power_rule",
+               caption_anim="▶ Watch the power jump to the front and the new power appear, one less.",
+               caption_still="x³ → 3x² and 5x⁴ → 20x³: power to the front, power minus 1.",
+               checks=("power_x3",), open=True) %}
+  <div class="s67-key">\(f(x) = x^n \;\Rightarrow\; f'(x) = n\,x^{n-1}\)</div>
+  <p>In words: <b>multiply by the power, then lower the power by 1</b>.</p>
+  <ul>
+    <li>\(x^3 \to 3x^2\) and \(x^6 \to 6x^5\)</li>
+    <li>\(x \to 1\), because \(x = x^1 \to 1 \cdot x^0 = 1\)</li>
+    <li>a constant \(\to 0\)</li>
+  </ul>
+{% endcall %}
+
+{% call S.idea(2, "A number in front", syllabus="3p.s6.AN14", checks=("power_5x4",)) %}
+  <div class="s67-key">\(f(x) = a\,x^n \;\Rightarrow\; f'(x) = a\,n\,x^{n-1}\)</div>
+  <p>The number in front comes along as a factor: multiply it by the power.</p>
+  <ul>
+    <li>\(5x^4 \to 5 \cdot 4\,x^3 = 20x^3\)</li>
+    <li>\(4x^2 \to 8x\) and \(-2x \to -2\)</li>
+  </ul>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{% call S.card(1, "The power rule", syllabus="3p.s6.AN14 3p.s6.AN16") %}
+  <p>Differentiate:</p>
+  <ul class="s67-parts">
+    <li><b class="pl">(a)</b>\(x^5\)</li>
+    <li><b class="pl">(b)</b>\(4x^3\)</li>
+    <li><b class="pl">(c)</b>\(3x^4 - 5x^2 + 6x - 1\)</li>
+  </ul>
+  {% call S.reveal("Answers") %}<p>(a) \(5x^4\) (b) \(12x^2\) (c) \(12x^3 - 10x + 6\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <ol class="s67-steps">
+    <li><p>(a) Power to the front, power minus 1.</p><p class="m">\(x^5 \to 5x^4\)</p></li>
+    <li><p>(b) The 4 in front multiplies: \(4 \times 3 = 12\).</p><p class="m">\(4x^3 \to 12x^2\)</p></li>
+    <li><p>(c) One term at a time; the constant \(-1\) disappears.</p><p class="m">\(3x^4 - 5x^2 + 6x - 1 \to 12x^3 - 10x + 6\)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(5x^4\) (b) \(12x^2\) (c) \(12x^3 - 10x + 6\)</div>
+  <div class="s67-watch"><b>Watch out:</b> keep the signs, \(-5x^2 \to -10x\), and \(6x \to 6\), not \(6x\) or \(0\).</div>
+  <p class="s67-revisit">Uses <a href="#idea-1">key ideas 1</a> and <a href="#idea-2">2</a>.</p>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise() }}
+{% endblock %}

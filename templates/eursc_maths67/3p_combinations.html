@@ -1,0 +1,460 @@
+{#- 3p_combinations: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_C2_Combinations_Pascal_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
+
+{{ S.hero("Counting choices where the order does not matter: combinations, Pascal’s triangle, problems with groups and “at least one”.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "Combinations: choosing when order does not matter", syllabus="3p.s6.SP04 3p.s6.SP05", checks=("representatives",),
+               graph=("explorer", "groups", "s6_m3_c2"),
+               caption="Change <i>n</i> and <i>k</i>, then move through the groups. Each row is one group of <i>k</i> letters written in all its <i>k</i>! orders, so the number of groups is the number of ordered choices divided by <i>k</i>!.", open=True) %}
+  <ul>
+  <li>Use a <b>combination</b> if you choose <i>k</i> of <i>n</i> different objects and only <b>which</b> objects you choose matters, not their order: a team, a committee, a hand of cards.</li>
+  <li>To check whether the order matters, swap two of the chosen objects. If you get a different outcome, use an ordered choice (see the lesson on counting). If not, use a combination.</li>
+  <li>On the GDC, use the <b>nCr</b> key: type <i>n</i>, then nCr, then <i>k</i>. Still write the combination in your answer, so that your method is visible.</li>
+  <li>To work one out by hand: <b>Step 1:</b> on top, multiply <i>k</i> numbers counting down from <i>n</i>. <b>Step 2:</b> underneath, write <i>k</i>!. <b>Step 3:</b> cancel and calculate.</li>
+  </ul>
+  <div class="s67-key">\({\displaystyle\binom{n}{k} = \frac{n!}{k!\,(n-k)!}}\)<br>
+  By hand, with <i>k</i> numbers on top: \({\displaystyle\binom{n}{k} = \frac{n\times(n-1)\times\cdots}{k!}}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A club has 9 members. (a) How many ways are there to choose 3 representatives? (b) How many ways are there to choose a president, a secretary and a treasurer?</p>
+  <p>(a) The 3 representatives have the same role, so the order does not matter: \(\binom{9}{3} =\) \(\frac{9\times 8\times 7}{3!} =\) \(\frac{504}{6} =\) \(84\).</p>
+  <p>(b) The three posts are different, so the order matters: \(9\times 8\times 7 = 504\). This is \(3! = 6\) times as many: each group of 3 can share out the posts in 6 ways.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> if the chosen people get different roles (president, secretary, …), the order matters: use \(9\times 8\times 7\), not \(\binom{9}{3}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>In how many ways can you choose 2 books from 6 to take on holiday? 
+  <details class="s67-ans"><summary>Answer</summary>\(\binom{6}{2} =\) \(\frac{6\times 5}{2!} =\) \(15\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "A member who must be in; choosing, then arranging; grid routes", syllabus="3p.s6.SP04", checks=("captain_in_team",),
+               figure_name="5p_combinations_grid_route",
+               caption="A shortest route from A to B takes 3 steps East and 2 steps North, in some order. Choosing which 2 of the 5 steps go North fixes the route, so there are C(5, 2) = 10 routes.") %}
+  <ul>
+  <li>If one particular person must be in the group, put that person in first, then choose the other <span style="white-space:nowrap"><i>k</i> − 1</span> from the remaining <span style="white-space:nowrap"><i>n</i> − 1</span>.</li>
+  <li>If you must choose and then arrange, choose with a combination, then multiply by the number of orders.</li>
+  <li>A shortest route on a grid, walking only East or North, is fixed by choosing which of its steps go North.</li>
+  </ul>
+  <div class="s67-key">One given person must be in the group: \(\binom{n-1}{k-1}\)<br>
+  <span data-origin="added">Choose, then arrange: \(\binom{n}{k}\times k!\)</span><br>
+  Grid route with <i>p</i> steps East and <i>q</i> steps North: \(\binom{p+q}{q}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> A club has 9 members. How many groups of 3 representatives include Lina?</p>
+  <p>Lina is in. Choose the other 2 from the remaining 8: \(\binom{8}{2} =\) \(\frac{8\times 7}{2!} =\) \(28\).</p>
+  <p><b>Example 2.</b> A shortest route goes 3 steps East and 2 steps North, 5 steps in all. Choose which 2 of the 5 steps go North: \(\binom{5}{2} =\) \(\frac{5\times 4}{2!} =\) \(10\) routes.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a grid route is not \(2^{p+q}\): each step goes East or North, but exactly \(q\) of them must go North.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A team of 4 is chosen from 10 players. How many teams include Sam? 
+  <details class="s67-ans"><summary>Answer</summary>Sam is in; choose the other 3 from 9: \(\binom{9}{3} =\) \(\frac{9\times 8\times 7}{3!} =\) \(84\).</details></li>
+  <li>How many shortest routes go 2 steps East and 2 steps North? 
+  <details class="s67-ans"><summary>Answer</summary>Choose which 2 of the 4 steps go North: \(\binom{4}{2} = 6\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(3, "Pascal’s triangle: combinations by hand", syllabus="3p.s6.SP05 3p.s6.SP04", checks=("pascal_row_7",),
+               graph=("explorer", "pascal", "s6_m3_c2"),
+               caption="Choose a row <i>n</i> and a position <i>k</i>. The number is the sum of the two numbers above it, and the row reads the same from both ends.") %}
+  <ul>
+  <li>If you are asked to find a combination by hand and the numbers are small, use Pascal’s triangle.</li>
+  <li><b>Step 1:</b> write row 0 (1) and row 1 (1 1). <b>Step 2:</b> start and end each new row with 1; every other number is the sum of the two numbers just above it. <b>Step 3:</b> read the answer in row <i>n</i> at position <i>k</i>, counting rows and positions from 0.</li>
+  <li>Choosing the <i>k</i> objects you take is the same as choosing the <span style="white-space:nowrap"><i>n</i> − <i>k</i></span> you leave, so each row reads the same from both ends.</li>
+  <li><span class="s67-calc">extension</span> Why the sum rule works: a group of <i>k</i> from <i>n</i> either contains one particular object or it does not, and the two numbers above count these two kinds of group. The numbers in row <i>n</i> add up to 2<sup><i>n</i></sup>, the number of ways to choose a group of any size (including none and all) from <i>n</i> objects. </li>
+  </ul>
+  <div class="s67-key">Ends of a row: \(\binom{n}{0} = \binom{n}{n} = 1\)<br>
+  Symmetry: \(\binom{n}{k} = \binom{n}{n-k}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Use Pascal’s triangle to find \(\binom{6}{2}\) and \(\binom{6}{4}\), and check with the formula.</p>
+  <p>Rows 0 to 6: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1; 1 6 15 20 15 6 1.</p>
+  <p>Row 6, counting positions from 0: \(\binom{6}{2} = 15\), and by symmetry \(\binom{6}{4} = 15\).</p>
+  <p>Check: \(\binom{6}{2} =\) \(\frac{6\times 5}{2!} =\) \(15\). ✓</p>
+  <p><b>Symmetry saves work:</b> \(\binom{10}{8} =\) \(\binom{10}{2} =\) \(\frac{10\times 9}{2!} =\) \(45\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> count rows and positions from 0. \(\binom{6}{2}\) is the third number in row 6, not the second.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use Pascal’s triangle to find \(\binom{5}{2}\) and \(\binom{5}{3}\). 
+  <details class="s67-ans"><summary>Answer</summary>Row 5 is 1 5 10 10 5 1, so both are 10.</details></li>
+  <li>Find \(\binom{12}{10}\) without a GDC. 
+  <details class="s67-ans"><summary>Answer</summary>\(\binom{12}{10} =\) \(\binom{12}{2} =\) \(\frac{12\times 11}{2!} =\) \(66\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Choosing from groups and counting “at least one”", syllabus="3p.s6.SP04 3p.s6.SP07", checks=("two_red",),
+               graph=("explorer", "atleast", "s6_m3_c2"),
+               caption="The bar shows all the committees, split by the number of boys. Choose “exactly”, “at least” or “at most” and a number of boys: the shaded parts are the committees you count.") %}
+  <ul>
+  <li>If the objects come in groups (girls and boys, red and blue balls, aces and other cards), choose from each group separately, then multiply.</li>
+  <li>If a question asks for exactly some of a special kind (aces, your lottery numbers), split the objects into the special ones and the others, and choose from each.</li>
+  <li>If you are asked for “at least one”: <b>Step 1:</b> count all the choices. <b>Step 2:</b> subtract the choices with none.</li>
+  <li>If you are asked for “at most” a number, list the cases (0, 1, …), count each one and add them.</li>
+  <li>If the choice is made at random, every choice is equally likely. The probability is the number of favourable choices divided by the number of all choices.</li>
+  </ul>
+  <div class="s67-key"><i>i</i> from a group of <i>a</i> and <i>j</i> from a group of <i>b</i>: \(\binom{a}{i}\times\binom{b}{j}\)<br>
+  At least one = all − none<br>
+  \({\displaystyle P = \frac{\text{number of favourable choices}}{\text{number of all choices}}}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A club has 5 girls and 4 boys. A committee of 3 is chosen. How many committees have (a) exactly 1 girl, (b) at least one boy, (c) at most one girl? (d) The committee is chosen at random. Find the probability that it has exactly 1 girl.</p>
+  <p>(a) 1 girl from 5 and 2 boys from 4: \(\binom{5}{1}\times\binom{4}{2} =\) \(5\times 6 =\) \(30\).</p>
+  <p>(b) All committees: \(\binom{9}{3} = 84\). With no boy (3 girls): \(\binom{5}{3} = 10\). So \(84-10 = 74\).</p>
+  <p>(c) 0 girls: \(\binom{4}{3} = 4\); 1 girl: 30. Add the cases: \(4+30 = 34\).</p>
+  <p>(d) \(P =\) \(\frac{30}{84} =\) \(\frac{5}{14}\approx 0.357\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> “at least one boy” is not \(\binom{4}{1}\times\binom{8}{2}\). That counts some committees more than once. Use all − none.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A bag has 6 red and 3 blue balls. In how many ways can you take 3 balls with exactly 2 red? 
+  <details class="s67-ans"><summary>Answer</summary>\(\binom{6}{2}\times\binom{3}{1} =\) \(15\times 3 =\) \(45\).</details></li>
+  <li>In how many ways can you take 3 balls with at least one blue? 
+  <details class="s67-ans"><summary>Answer</summary>All minus no blue: \(\binom{9}{3}-\binom{6}{3} =\) \(84-20 =\) \(64\).</details></li>
+  <li>3 balls are taken at random. Find the probability that exactly 2 are red. 
+  <details class="s67-ans"><summary>Answer</summary>\(P =\) \(\frac{45}{84} =\) \(\frac{15}{28}\approx 0.536\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Permutation or combination?", syllabus="3p.s6.SP04", checks=("cone_flavours",)) %}
+  <p>If you are asked to count the ways to choose <i>k</i> objects from <i>n</i>:</p>
+  <ul>
+  <li><b>Step 1:</b> swap two of the chosen objects. If the outcome changes (different roles, places or positions), the order matters: it is an ordered choice, a permutation (see the lesson on counting). If nothing changes, it is a combination.</li>
+  <li><b>Step 2:</b> decide whether the same object can be chosen again. People and books cannot; digits of a code and flavours can.</li>
+  <li><b>Step 3:</b> check your answer with a small case that you can list.</li>
+  </ul>
+  <div class="s67-key">Order matters: \(n^k\) with repeats, \(\frac{n!}{(n-k)!}\) without (the lesson on counting)<br>
+  Order does not matter, no repeats: \(\binom{n}{k}\) (Key idea 1)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> An ice-cream shop has 6 flavours. How many ways are there to (a) choose 2 different flavours for a cone; (b) choose a flavour for the bottom and a different one for the top; (c) fill in a “favourite, second favourite” survey where the same flavour may be given twice?</p>
+  <p>(a) The order does not matter and there are no repeats: \(\binom{6}{2} = 15\).</p>
+  <p>(b) The order matters (bottom, top) and there are no repeats: \(6\times 5 = 30\).</p>
+  <p>(c) The order matters and repeats are allowed: \(6^2 = 36\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> “choose 3 people” is a combination, but “choose 3 people for 1st, 2nd and 3rd prize” is an ordered choice.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>In how many ways can 3 identical prizes be given to 3 of 10 students, one prize each? 
+  <details class="s67-ans"><summary>Answer</summary>The order does not matter (the prizes are the same): \(\binom{10}{3} = 120\).</details></li>
+  <li>In how many ways can a 1st, a 2nd and a 3rd prize be given to 3 of 10 students, one prize each? 
+  <details class="s67-ans"><summary>Answer</summary>Now the order matters: \(10\times 9\times 8 = 720\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Calculating combinations", syllabus="3p.s6.SP04 3p.s6.SP05") %}
+  <p>Calculate without a GDC, then check with the nCr key.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\binom{5}{2}\)</li>
+  <li><b class="pl">(b)</b>\(\binom{7}{3}\)</li>
+  <li><b class="pl">(c)</b>\(\binom{10}{0}\)</li>
+  <li><b class="pl">(d)</b>\(\binom{8}{5}\)</li></ul>
+  <ul class="s67-parts">
+  <li><b class="pl">(e)</b>Explain why \(\binom{8}{5} = \binom{8}{3}\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">combinations by hand</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\binom{5}{2} =\) \(\frac{5\times 4}{2!} =\) \(\frac{20}{2} =\) \(10\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\binom{7}{3} =\) \(\frac{7\times 6\times 5}{3!} =\) \(\frac{210}{6} =\) \(35\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\binom{10}{0} = 1\): there is exactly one way to choose nothing.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(\binom{8}{5} =\) \(\binom{8}{3} =\) \(\frac{8\times 7\times 6}{3!} =\) \(\frac{336}{6} =\) \(56\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Choosing the 5 objects you take is the same as choosing the 3 you leave, so \(\binom{8}{5} = \binom{8}{3}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Choosing a team", syllabus="3p.s6.SP04") %}
+  <p>A coach chooses a team of 4 players from a squad of 12.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many teams are possible?</li>
+  <li><b class="pl">(b)</b>How many teams include the best player, Zoé?</li>
+  <li><b class="pl">(c)</b>The coach then names one of the 4 as captain. How many choices of team and captain are there?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">one person must be in</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The order does not matter: \(\binom{12}{4} =\) \(\frac{12\times 11\times 10\times 9}{4!} =\) \(495\) teams.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Zoé is in. Choose the other 3 from the remaining 11: \(\binom{11}{3} = 165\) teams.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Each team has 4 possible captains: \(495\times 4 = 1980\).</p></li>
+  <li>
+  <p>Check: captain first (12 ways), then 3 of the other 11: \(12\times 165 = 1980\). ✓</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Handshakes and shapes", syllabus="3p.s6.SP04") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>20 people meet and everybody shakes hands with everybody else once. How many handshakes are there?</li>
+  <li><b class="pl">(b)</b>10 points lie on a circle. How many chords (segments joining two points) can be drawn?</li>
+  <li><b class="pl">(c)</b>How many triangles have their three vertices among these 10 points?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">choose 2 or 3 points</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Each handshake is a pair of people, and the order does not matter: \(\binom{20}{2} =\) \(\frac{20\times 19}{2!} =\) \(190\) handshakes.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Each chord joins 2 of the 10 points: \(\binom{10}{2} = 45\) chords.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>No three points on a circle lie on one line, so any 3 of the points make a triangle: \(\binom{10}{3} = 120\) triangles.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "The lottery", calc=True, syllabus="3p.s6.SP06 3p.s6.SP07") %}
+  <p>In a lottery, 6 numbers are drawn from 1 to 49; the order of the draw does not matter.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many different results are possible?</li>
+  <li><b class="pl">(b)</b>You choose 6 numbers. How many results match exactly 5 of them?</li>
+  <li><b class="pl">(c)</b>How many results match none of your numbers?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">your numbers and the others</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\binom{49}{6} = 13\,983\,816\) results.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Choose 5 of your 6 numbers and 1 of the 43 other numbers:</p>
+  <div class="m">\(\binom{6}{5}\times\binom{43}{1} =\) \(6\times 43 =\) \(258\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>All 6 numbers come from the 43 you did not choose: \(\binom{43}{6} = 6\,096\,454\) results.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "A committee", syllabus="3p.s6.SP04") %}
+  <p>A committee of 4 is chosen from 7 women and 5 men.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many committees are possible?</li>
+  <li><b class="pl">(b)</b>How many contain exactly 2 women?</li>
+  <li><b class="pl">(c)</b>How many contain at least one man?</li>
+  <li><b class="pl">(d)</b>How many contain at most one woman?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">groups, “at least”, “at most”</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>4 from 12 people: \(\binom{12}{4} = 495\) committees.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>2 women from 7 and 2 men from 5: \(\binom{7}{2}\times\binom{5}{2} =\) \(21\times 10 =\) \(210\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>All minus no man (4 women): \(495-\binom{7}{4} = 495-35 = 460\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>0 women: \(\binom{5}{4} = 5\). 1 woman: \(\binom{7}{1}\times\binom{5}{3} =\) \(7\times 10 =\) \(70\).</p></li>
+  <li>
+  <p>Add the cases: \(5+70 = 75\) committees.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Order or not?", syllabus="3p.s6.SP04") %}
+  <p>There are 10 people in a group.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many ways are there to choose a captain and a vice-captain?</li>
+  <li><b class="pl">(b)</b>How many ways are there to choose 2 representatives?</li>
+  <li><b class="pl">(c)</b>Explain why one answer is twice the other.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">permutation or combination</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The two posts are different, so the order matters: \(10\times 9 = 90\) ways.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The two representatives have the same role: \(\binom{10}{2} = 45\) ways.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Each pair of representatives can share the two posts in \(2! = 2\) ways, so \(90 = 2\times 45\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(7, "Pascal’s triangle", syllabus="3p.s6.SP05") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write down rows 0 to 7 of Pascal’s triangle.</li>
+  <li><b class="pl">(b)</b>Read off \(\binom{7}{3}\) and \(\binom{7}{5}\), and check \(\binom{6}{2}+\binom{6}{3} = \binom{7}{3}\).</li>
+  <li><b class="pl">(c)</b><span class="s67-calc">extension</span> Add the numbers in row 5. Explain what this total counts when you choose from 5 objects.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">rows, symmetry; extension in (c)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Row 0: 1. Row 1: 1 1. Row 2: 1 2 1. Row 3: 1 3 3 1.</p></li>
+  <li>
+  <p>Row 4: 1 4 6 4 1. Row 5: 1 5 10 10 5 1.</p></li>
+  <li>
+  <p>Row 6: 1 6 15 20 15 6 1. Row 7: 1 7 21 35 35 21 7 1.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Row 7, counting positions from 0: \(\binom{7}{3} = 35\) and \(\binom{7}{5} = 21\).</p></li>
+  <li>
+  <p>Check: \(\binom{6}{2}+\binom{6}{3} =\) \(15+20 =\) \(35 =\) \(\binom{7}{3}\). ✓</p></li>
+  <li class="part">(c) extension</li>
+  <li>
+  <p>\(1+5+10+10+5+1 = 32 = 2^5\).</p></li>
+  <li>
+  <p>The total counts all the groups of any size (including none and all) that you can choose from 5 objects: each object is either in or out, \(2\times 2\times 2\times 2\times 2 = 32\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(8, "Routes again", syllabus="3p.s6.SP04") %}
+  <p>On a grid you walk from A to B, which is 4 steps East and 3 steps North of A. You walk only East or North (as in the lesson on counting).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Explain why the number of shortest routes is \(\binom{7}{3}\).</li>
+  <li><b class="pl">(b)</b>How many shortest routes pass through the point C that is 2 East and 1 North of A?</li>
+  <li><b class="pl">(c)</b>How many shortest routes avoid C?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">grid routes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Every shortest route has 7 steps: 4 East and 3 North.</p></li>
+  <li>
+  <p>Choosing which 3 of the 7 steps go North fixes the route, so there are \(\binom{7}{3} = 35\) routes.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>A to C (2 East, 1 North): \(\binom{3}{1} = 3\). C to B (2 East, 2 North): \(\binom{4}{2} = 6\).</p></li>
+  <li>
+  <p>Multiply: \(3\times 6 = 18\) routes.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>All minus through C: \(35-18 = 17\) routes.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(9, "Hands of cards", calc=True, syllabus="3p.s6.SP06 3p.s6.SP04") %}
+  <p>A hand of 5 cards is dealt from a standard pack of 52 cards (4 suits of 13, including 4 aces).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many hands are possible?</li>
+  <li><b class="pl">(b)</b>How many hands are all hearts?</li>
+  <li><b class="pl">(c)</b>How many hands contain exactly 2 aces?</li>
+  <li><b class="pl">(d)</b>How many hands contain at least one ace?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">aces and the others, all − none</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\binom{52}{5} = 2\,598\,960\) hands.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>All 5 from the 13 hearts: \(\binom{13}{5} = 1287\) hands.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>2 of the 4 aces and 3 of the 48 other cards:</p>
+  <div class="m">\(\binom{4}{2}\times\binom{48}{3} =\) \(6\times 17\,296 =\) \(103\,776\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>All minus no ace:</p>
+  <div class="m">\(\binom{52}{5}-\binom{48}{5} = 2\,598\,960-1\,712\,304\)</div>
+  <div class="m">\(= 886\,656\) hands</div></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(10, "Choose, then arrange", syllabus="3p.s6.SP04") %}
+  <p>You choose 3 of your 8 favourite books and put them in a row on a shelf.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Count the ways by first choosing 3 books and then arranging them.</li>
+  <li><b class="pl">(b)</b>Count the ways directly as an ordered choice, and compare.</li>
+  <li><b class="pl">(c)</b>In how many arrangements is your favourite book on the shelf?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">choose, then multiply by the orders</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Choose 3 of the 8 books: \(\binom{8}{3} = 56\). Arrange them: \(3! = 6\).</p></li>
+  <li>
+  <p>Multiply: \(56\times 6 = 336\) ways.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Ordered choice of 3 places from 8 books: \(8\times 7\times 6 = 336\). The same answer: an ordered choice is a choice followed by an order.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Your favourite is in. Choose the other 2 from 7: \(\binom{7}{2} = 21\). Arrange the 3 books: \(3! = 6\).</p></li>
+  <li>
+  <p>Multiply: \(21\times 6 = 126\) arrangements.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(11, "BAC-style: a quiz team", calc=True, syllabus="3p.s6.SP04 3p.s6.SP07") %}
+  <p>A class has 12 girls and 10 boys. A team of 5 is chosen for a quiz.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many teams are possible?</li>
+  <li><b class="pl">(b)</b>How many teams have 3 girls and 2 boys?</li>
+  <li><b class="pl">(c)</b>How many teams have at least one boy?</li>
+  <li><b class="pl">(d)</b>After choosing the team, a captain is chosen from its members. Show in two different ways that there are 131 670 possible choices of team and captain.</li>
+  <li><b class="pl">(e)</b>The team is chosen at random. Find the probability that it has 3 girls and 2 boys.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">groups, “at least one”, probability</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>5 from 22 students: \(\binom{22}{5} = 26\,334\) teams.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>3 girls from 12 and 2 boys from 10: \(\binom{12}{3}\times\binom{10}{2} =\) \(220\times 45 =\) \(9900\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>All minus no boy (5 girls): \(26\,334-\binom{12}{5} =\) \(26\,334-792 =\) \(25\,542\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Way 1: team first, then one of its 5 members as captain: \(26\,334\times 5 = 131\,670\).</p></li>
+  <li>
+  <p>Way 2: captain first (22 ways), then 4 of the other 21: \(22\times\binom{21}{4} =\) \(22\times 5985 =\) \(131\,670\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Every team is equally likely. Favourable teams: 9900 (from (b)). All teams: 26 334 (from (a)).</p>
+  <div class="m">\(P =\) \(\frac{9900}{26\,334} =\) \(\frac{50}{133}\approx 0.376\)</div></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_c2",)) }}
+{% endblock %}

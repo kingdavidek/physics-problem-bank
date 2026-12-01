@@ -1,0 +1,552 @@
+{#- 3p_linear_inverse_exponential: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F3_Linear_Inverse_Exponential_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
+
+{{ S.hero("The other S5 models, revisited: linear (add the same amount each step), inverse proportionality (x·y stays the same) and exponential (multiply by the same number each step), how to use them and how to tell them apart.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Linear models: finding and using y = mx + p", syllabus="3p.s6.AN04", checks=("line_two_points",),
+               graph=("explorer", "linear", "s6_m3_f3"),
+               caption="Change the slope <i>m</i> and the <i>y</i>-intercept <i>p</i>. Each step of 1 in <i>x</i> adds the same amount <i>m</i>, so the graph is a straight line through (0, <i>p</i>).", open=True) %}
+  <ul>
+  <li>A <b>linear model</b> changes by the <b>same amount</b> for each step of 1 in <i>x</i>. Its graph is a straight line.</li>
+  <li><i>m</i> is the <b>slope</b> (also called the gradient): the change in <i>y</i> for each extra unit of <i>x</i>. In a word problem it has units such as “€ per km”, and <i>p</i> is the starting value.</li>
+  <li>Parallel lines have the same slope <i>m</i>.</li>
+  <li>If you are asked for the equation of a line through two points:</li>
+  <li><b>Step 1:</b> find the slope <i>m</i> with the formula in the box.</li>
+  <li><b>Step 2:</b> put <i>m</i> and one of the points into <span style="white-space:nowrap">y = mx + p</span>, and solve for <i>p</i>.</li>
+  <li>If you are asked when the model reaches a value, set the formula equal to that value and solve for <i>x</i>.</li>
+  </ul>
+  <div class="s67-key">\(y = mx+p\)<br>slope: \(m = \dfrac{y_2-y_1}{x_2-x_1}\)<br>\(y\)-intercept: <span style="white-space:nowrap">\(p\),</span> the value of \(y\) when \(x = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> A taxi costs 5 € to start plus 2 € per km: <span style="white-space:nowrap">\(C(x) = 2x+5\),</span> with slope 2 € per km and \(y\)-intercept 5 €. A 7 km ride costs \(C(7) = 2\cdot 7+5 = 19\) €.</p>
+  <p><b>Example 2.</b> The line through \((2,7)\) and <span style="white-space:nowrap">\((5,16)\).</span> Step 1: <span style="white-space:nowrap">\(m = \dfrac{16-7}{5-2} = 3\).</span> Step 2: <span style="white-space:nowrap">\(7 = 3\cdot 2+p\),</span> so <span style="white-space:nowrap">\(p = 1\).</span> The line is <span style="white-space:nowrap">\(y = 3x+1\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> put the \(y\)-difference on top and subtract in the same order: <span style="white-space:nowrap">\(\dfrac{y_2-y_1}{x_2-x_1}\),</span> not <span style="white-space:nowrap">\(\dfrac{y_2-y_1}{x_1-x_2}\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the equation of the line through \((-1,4)\) and <span style="white-space:nowrap">\((2,-2)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(m = \dfrac{-2-4}{2-(-1)} = -2\).</span> Then <span style="white-space:nowrap">\(4 = -2\cdot(-1)+p\),</span> so \(p = 2\): <span style="white-space:nowrap">\(y = -2x+2\).</span></details></li>
+  <li>A plumber charges 40 € to come plus 25 € per hour. Write the cost \(C\) for \(h\) hours, and find how many hours cost 140 €. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(C = 25h+40\).</span> Then <span style="white-space:nowrap">\(25h+40 = 140\),</span> so \(25h = 100\) and \(h = 4\) hours.</details></li>
+  <li>Find the equation of the line parallel to \(y = 2x+7\) that passes through <span style="white-space:nowrap">\((1,1)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Same slope, <span style="white-space:nowrap">\(m = 2\).</span> Then <span style="white-space:nowrap">\(1 = 2\cdot 1+p\),</span> so \(p = -1\): <span style="white-space:nowrap">\(y = 2x-1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Inverse proportionality: y = k/x (x·y stays the same)", syllabus="3p.s6.AN04", checks=("inverse_value",),
+               graph=("explorer", "inverse", "s6_m3_f3"),
+               caption="Move the point along the curve. The rectangle changes shape, but its area <i>x</i>·<i>y</i> is always <i>k</i>. Doubling <i>x</i> halves <i>y</i>.") %}
+  <ul>
+  <li><i>y</i> is <b>inversely proportional</b> to <i>x</i> when the <b>product</b> <i>x</i>·<i>y</i> always has the same value <i>k</i>.</li>
+  <li>Doubling <i>x</i> halves <i>y</i>; multiplying <i>x</i> by 3 divides <i>y</i> by 3.</li>
+  <li>Use this model when a product stays the same: for example time × speed for a fixed distance, or workers × days for a fixed job.</li>
+  <li>The graph is a curve called a <b>hyperbola</b>. It has two parts: top right and bottom left when <i>k</i> is positive. It never touches the axes: when <i>x</i> is far from 0, <i>y</i> is close to 0, and when <i>x</i> is close to 0, <i>y</i> is far from 0.</li>
+  <li>If you know one pair of values: <b>Step 1:</b> multiply them to find <i>k</i>. <b>Step 2:</b> write <span style="white-space:nowrap">y = k/x</span>. <b>Step 3:</b> put in the new <i>x</i> to find <i>y</i>.</li>
+  </ul>
+  <div class="s67-key">\(y = \dfrac{k}{x}\iff xy = k\)<br>domain and range: all numbers except 0</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A trip takes 3 h at 80 km/h. Step 1: <span style="white-space:nowrap">\(k = 3\cdot 80 = 240\).</span> Step 2: <span style="white-space:nowrap">\(t = \dfrac{240}{v}\).</span> Step 3: at 60 km/h, \(t = \dfrac{240}{60} = 4\) h.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> going down is not enough. \(y = 20-2x\) also decreases, but it is linear. Check that \(x\cdot y\) stays the same.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><i>y</i> is inversely proportional to <i>x</i>, and \(y = 6\) when <span style="white-space:nowrap">\(x = 4\).</span> Find \(y\) when <span style="white-space:nowrap">\(x = 8\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(k = 4\cdot 6 = 24\),</span> so <span style="white-space:nowrap">\(y = \dfrac{24}{8} = 3\).</span></details></li>
+  <li>Is <i>y</i> inversely proportional to <i>x</i> in the table <i>x</i>: 1, 2, 5 and <i>y</i>: 10, 5, 2? Explain. 
+  <details class="s67-ans"><summary>Answer</summary>Yes: <span style="white-space:nowrap">\(1\cdot 10 = 2\cdot 5 = 5\cdot 2 = 10\),</span> so \(xy = 10\) each time.</details></li>
+  <li>Find all the points of the graph of \(y = \dfrac{6}{x}\) whose coordinates are both whole numbers. 
+  <details class="s67-ans"><summary>Answer</summary>\(x\) must divide 6, and \(x\) can be negative: <span style="white-space:nowrap">\((1,6)\),</span> <span style="white-space:nowrap">\((2,3)\),</span> <span style="white-space:nowrap">\((3,2)\),</span> <span style="white-space:nowrap">\((6,1)\),</span> <span style="white-space:nowrap">\((-1,-6)\),</span> <span style="white-space:nowrap">\((-2,-3)\),</span> <span style="white-space:nowrap">\((-3,-2)\),</span> <span style="white-space:nowrap">\((-6,-1)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Exponential models: y = a·bˣ from a percentage or two points", syllabus="3p.s6.AN04", checks=("decay_factor",),
+               graph=("explorer", "expo", "s6_m3_f3"),
+               caption="Change the starting value <i>a</i> and the factor <i>b</i>. Each bar is <i>b</i> times the one before: <i>y</i> grows when <i>b</i> &gt; 1 and decreases when <i>b</i> &lt; 1.") %}
+  <ul>
+  <li>If a quantity is multiplied by the <b>same factor</b> at each step, for example when it changes by the same percentage each year, the model is <b>exponential</b>.</li>
+  <li><i>a</i> is the starting value (at <span style="white-space:nowrap"><i>x</i> = 0</span>). <i>b</i> is the factor for each step of 1 in <i>x</i>: if <i>b</i> is more than 1, <i>y</i> grows; if <i>b</i> is between 0 and 1, <i>y</i> decreases (this is called decay).</li>
+  <li>If you are told a percentage change, find <i>b</i> with the formulas in the box: +3 % gives <span style="white-space:nowrap"><i>b</i> = 1.03</span>, and −12 % gives <span style="white-space:nowrap"><i>b</i> = 0.88.</span></li>
+  <li>If <i>a</i> is positive, <i>y</i> is always positive. If <i>b</i> is between 0 and 1, <i>b</i><sup><i>x</i></sup> gets closer and closer to 0 as <i>x</i> gets large: so <i>a</i>·<i>b</i><sup><i>x</i></sup> gets close to 0. In a model such as <span class="s67-nw">\(y = 20+70\cdot 0.9^x\),</span> <i>y</i> gets close to 20.</li>
+  <li>If you are asked for <i>a</i> and <i>b</i> from two points: <b>Step 1:</b> if one point has <span style="white-space:nowrap"><i>x</i> = 0</span>, its <i>y</i>-value is <i>a</i>. <b>Step 2:</b> put the other point into <span style="white-space:nowrap">y = a·bˣ</span> and solve for <i>b</i>. Keep only the positive <i>b</i>.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(y = a\cdot b^x\),</span> with <span style="white-space:nowrap">\(b>0\),</span> \(b\ne 1\)<br>increase of \(r\,\%\): \(b = 1+\frac{r}{100}\)<br>decrease of \(r\,\%\): \(b = 1-\frac{r}{100}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> A painting worth 1500 € gains 4 % per year: <span style="white-space:nowrap">\(b = 1+\dfrac{4}{100} = 1.04\),</span> so <span style="white-space:nowrap">\(V = 1500\cdot 1.04^t\).</span> After 2 years, \(V = 1500\cdot 1.04^2 = 1622.40\) €.</p>
+  <p><b>Example 2.</b> Through \((0,3)\) and <span style="white-space:nowrap">\((2,48)\).</span> Step 1: <span style="white-space:nowrap">\(a = 3\).</span> Step 2: <span style="white-space:nowrap">\(3b^2 = 48\),</span> so \(b^2 = 16\) and, as <span style="white-space:nowrap">\(b>0\),</span> <span style="white-space:nowrap">\(b = 4\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> −12 % per year means <span style="white-space:nowrap">\(b = 0.88\),</span> not \(b = 0.12\) and not <span style="white-space:nowrap">\(b = -0.12\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A phone worth 800 € loses 10 % of its value each year. Find its value after 2 years. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(b = 0.9\),</span> so \(800\cdot 0.9^2 = 648\) €.</details></li>
+  <li>Find \(a\) and \(b\) so that \(y = a\cdot b^x\) passes through \((0,2)\) and <span style="white-space:nowrap">\((3,54)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(a = 2\).</span> Then <span style="white-space:nowrap">\(2b^3 = 54\),</span> so \(b^3 = 27\) and <span style="white-space:nowrap">\(b = 3\).</span></details></li>
+  <li>Give the percentage change per step for <span style="white-space:nowrap">\(y = 50\cdot 0.75^x\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(b = 0.75 = 1-\dfrac{25}{100}\): a decrease of 25 % per step.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Comparing linear and exponential growth", syllabus="3p.s6.AN04", checks=("linear_vs_exponential",),
+               graph=("explorer", "race", "s6_m3_f3"),
+               caption="Linear adds the same amount <i>d</i> each year, exponential the same percentage <i>r</i>. Raise <i>d</i> as much as you like: the exponential still overtakes, only later.") %}
+  <ul>
+  <li>In a linear model you add the same <b>amount</b> each year. In an exponential model you add the same <b>percentage</b>, so the amount added gets bigger every year.</li>
+  <li>Exponential growth (<i>a</i> positive, <i>b</i> more than 1) always overtakes linear growth in the end, however steep the line is.</li>
+  <li>In exponential decay it is the other way round: the amount lost gets smaller each step.</li>
+  <li>If you are asked when one model overtakes the other:</li>
+  <li><b>Step 1:</b> write the equation model A = model B.</li>
+  <li><b>Step 2:</b> solve it on the GDC with <b>intersect</b>. If both models start at the same value, one solution is <span style="white-space:nowrap"><i>t</i> = 0</span>: you want the other one.</li>
+  <li><b>Step 3:</b> answer in the context. If the question asks for a whole year, take the next whole number.</li>
+  </ul>
+  <table class="s67-data" style="width:100%"><tbody>
+  <tr><th>year</th><th>0</th><th>1</th><th>2</th><th>3</th><th>10</th></tr>
+  <tr><td>+20 per year</td><td>100</td><td>120</td><td>140</td><td>160</td><td>300</td></tr>
+  <tr><td>+15 % per year (rounded)</td><td>100</td><td>115</td><td>132</td><td>152</td><td>405</td></tr></tbody></table>
+  <div class="s67-key" data-origin="added">linear: add the same amount \(m\) each step, <span class="s67-nw">\(y = mx+p\)</span><br>exponential: multiply by the same factor \(b\) each step, <span class="s67-nw">\(y = a\cdot b^x\)</span><br>with \(a>0\) and \(b>1\), the exponential overtakes the line in the end</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(100+20t = 100\cdot 1.15^t\).</span> Both sides are 100 at <span style="white-space:nowrap">\(t = 0\),</span> the start. The GDC gives the other solution, <span style="white-space:nowrap">\(t\approx 4.85\).</span> So the exponential model is bigger from \(t = 5\) on.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> +15 % per year is not +15 per year. Multiply by 1.15 each year.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Model A is \(50+10t\) and model B is <span style="white-space:nowrap">\(50\cdot 1.1^t\).</span> Find which is bigger at <span style="white-space:nowrap">\(t = 5\),</span> and at <span style="white-space:nowrap">\(t = 20\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(A(5) = 100\),</span> \(B(5)\approx 80.5\): A is bigger. <span style="white-space:nowrap">\(A(20) = 250\),</span> \(B(20)\approx 336.4\): B is bigger.</details></li>
+  <li>Both start at 100. Find which is bigger after 10 steps: +10 each step, or +10 % each step. 
+  <details class="s67-ans"><summary>Answer</summary>\(100+10\cdot 10 = 200\) and \(100\cdot 1.1^{10}\approx 259.4\): +10 % each step is bigger.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Solving exponential equations with a table or a GDC", syllabus="3p.s6.AN04", checks=("whole_steps",),
+               graph=("explorer", "solveExp", "s6_m3_f3"),
+               caption="Step through the whole hours until the curve drops below the target line, then switch to 0.1 steps or to intersect to find <i>t</i> more accurately.") %}
+  <ul>
+  <li>If you are asked when an exponential model reaches a value, solve the equation with a table of values or with a graph on the GDC.</li>
+  <li><b>With a table:</b> Step 1: make a table with steps of 1. Step 2: find the two whole numbers between which the model passes the value. Step 3: for more accuracy, make a new table with steps of 0.1 between them.</li>
+  <li><b>With a graph:</b> Step 1: enter Y1 = the model and Y2 = the value. Step 2: use <b>intersect</b>. Step 3: round as the question asks.</li>
+  <li>If you are asked for a doubling time or a half-life (the time for the amount to halve), solve the equation in the box.</li>
+  <li>To give a time in hours and minutes, multiply the decimal part by 60: <span style="white-space:nowrap">3.25 h = 3 h 15 min.</span></li>
+  </ul>
+  <div class="s67-key">doubling time: solve \(b^t = 2\)    half-life: solve \(b^t = \frac{1}{2}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> A medicine in the blood is \(M = 100\cdot 0.8^t\) mg after \(t\) hours. When is \(M\) equal to 30?</p>
+  <p>Table: \(M(5)\approx 32.77\) and <span style="white-space:nowrap">\(M(6)\approx 26.21\),</span> so \(t\) is between 5 and 6. Then \(M(5.3)\approx 30.65\) and <span style="white-space:nowrap">\(M(5.4)\approx 29.97\),</span> so <span style="white-space:nowrap">\(t\approx 5.4\).</span></p>
+  <p>Graph: intersect gives \(t\approx 5.40\) h, about 5 h 24 min.</p>
+  <p><b>Example 2.</b> For +8 % per year, the doubling time solves \(1.08^t = 2\): \(t\approx 9.01\) years.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> read what the question asks. “When is it first below 30?” needs a time: \(t\approx 5.40\) h. “After how many whole hours is it below 30?” needs a whole number: 6 hours.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \(200\cdot 1.1^t = 500\) with your GDC, to 3 significant figures. 
+  <details class="s67-ans"><summary>Answer</summary>Intersect of Y1 = 200·1.1^X and Y2 = 500: <span style="white-space:nowrap">\(t\approx 9.61\).</span></details></li>
+  <li>A substance loses 10 % per hour. Find its half-life in hours and minutes. 
+  <details class="s67-ans"><summary>Answer</summary>\(0.9^t = \frac{1}{2}\) gives \(t\approx 6.58\) h. <span style="white-space:nowrap">\(0.58\cdot 60\approx 35\),</span> so about 6 h 35 min.</details></li>
+  <li><span style="white-space:nowrap">\(y = 50\cdot 1.2^t\).</span> After how many whole steps is \(y\) above 200? 
+  <details class="s67-ans"><summary>Answer</summary>\(y(7)\approx 179.2\) and <span style="white-space:nowrap">\(y(8)\approx 215.0\),</span> so after 8 steps.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(6, "Which model? Testing a table", syllabus="3p.s6.AN04", checks=("which_model",),
+               graph=("explorer", "tables", "s6_m3_f3"),
+               caption="Choose a table and a test. The test that gives a constant row tells you the model. Table 4 has unequal steps in <i>x</i>, so only the products test works there.") %}
+  <p>If you are asked which model fits a table:</p>
+  <ul>
+  <li><b>Step 1:</b> if the steps in <i>x</i> are equal, work out the difference between each <i>y</i>-value and the next, and if needed the differences of those differences (the second differences).</li>
+  <li><b>Step 2:</b> if the steps in <i>x</i> are equal, divide each <i>y</i>-value by the one before (the ratios).</li>
+  <li><b>Step 3:</b> for any table, multiply each <i>x</i> by its <i>y</i> (the products).</li>
+  <li><b>Step 4:</b> find the test that gives a constant in the box, then find the formula as in Key ideas 1 to 3.</li>
+  </ul>
+  <div class="s67-key">constant differences: linear \(y = mx+p\)<br>constant 2nd differences: quadratic \(y = ax^2+bx+c\)<br>constant ratios: exponential <span style="white-space:nowrap">\(y = a\cdot b^x\),</span> \(b\) = the ratio<br>constant products: inverse <span style="white-space:nowrap">\(y = \frac{k}{x}\),</span> \(k\) = the product \(xy\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <i>x</i>: 0, 1, 2, 3 and <i>y</i>: 4, 6, 9, 13.5. The differences 2, 3, 4.5 are not constant. The ratios are \(\dfrac{6}{4} =\) \(\dfrac{9}{6} =\) \(\dfrac{13.5}{9} =\) \(1.5\), so the model is exponential: <span style="white-space:nowrap">\(y = 4\cdot 1.5^x\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the differences and ratios tests need equal steps in <i>x</i>. The products test works for any <i>x</i>-values.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the model that fits <i>x</i>: 0, 1, 2, 3 and <i>y</i>: 200, 100, 50, 25, and give its formula. 
+  <details class="s67-ans"><summary>Answer</summary>The ratios are all 0.5, so it is exponential: <span style="white-space:nowrap">\(y = 200\cdot 0.5^x\).</span></details></li>
+  <li>Find the model that fits <i>x</i>: 2, 3, 5, 6 and <i>y</i>: 15, 10, 6, 5, and give its formula. 
+  <details class="s67-ans"><summary>Answer</summary>The steps in <i>x</i> are not equal, so use the products: \(xy = 30\) each time, so <span style="white-space:nowrap">\(y = \dfrac{30}{x}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "A linear cost", syllabus="3p.s6.AN04") %}
+  <p>A gym costs 150 € for 3 months and 270 € for 7 months. The cost \(C\) is a linear function of the number of months <span style="white-space:nowrap">\(t\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the model <span style="white-space:nowrap">\(C(t) = mt+p\).</span></li>
+  <li><b class="pl">(b)</b>Explain what <i>m</i> and <i>p</i> mean in this context.</li>
+  <li><b class="pl">(c)</b>Find the cost for 12 months.</li>
+  <li><b class="pl">(d)</b>How many months can you have for 600 €?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">line through two points</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The points are \((3,150)\) and \((7,270)\).</p>
+  <p>Step 1: \(m =\) \(\dfrac{270-150}{7-3} =\) \(\dfrac{120}{4} =\) \(30\).</p>
+  <p>Step 2: \(150 = 30\cdot 3+p\), so \(p = 60\).</p>
+  <div class="m">\(C(t) = 30t+60\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(m = 30\): the cost goes up by 30 € for each extra month (30 € per month).</p>
+  <p>\(p = 60\): the cost at \(t = 0\), a fixed 60 € you pay whatever the number of months (for example a joining fee).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(C(12) = 30\cdot 12+60 = 420\) €.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(30t+60 = 600\), so \(30t = 540\) and \(t = 18\). You can have 18 months.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Line through two points", syllabus="3p.s6.AN04") %}
+  <p>The line \(d\) passes through \((-2,5)\) and \((4,-1)\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the equation of \(d\).</li>
+  <li><b class="pl">(b)</b>Find the x-intercept of <span style="white-space:nowrap">\(d\),</span> and the point of \(d\) where <span style="white-space:nowrap">\(y = 10\).</span></li>
+  <li><b class="pl">(c)</b>Give the equation of the line parallel to \(d\) through the origin.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">slope, then p</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Step 1: \(m =\) \(\dfrac{-1-5}{4-(-2)} =\) \(\dfrac{-6}{6} =\) \(-1\).</p>
+  <p>Step 2: \(5 = -1\cdot(-2)+p\), so \(5 = 2+p\) and \(p = 3\).</p>
+  <div class="m">\(d:~y = -x+3\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(x\)-intercept: \(-x+3 = 0\), so \(x = 3\). The line meets the \(x\)-axis at \((3,0)\).</p>
+  <p>\(y = 10\): \(-x+3 = 10\), so \(x = -7\). The point is \((-7,10)\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>A parallel line has the same slope \(m = -1\). Through the origin, \(p = 0\): \(y = -x\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Temperature scales", syllabus="3p.s6.AN04") %}
+  <p>\(F = 1.8C+32\) converts degrees Celsius into degrees Fahrenheit.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Convert 100 °C and 37 °C.</li>
+  <li><b class="pl">(b)</b>What does the number 1.8 mean?</li>
+  <li><b class="pl">(c)</b>At which temperature do both scales show the same number?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">using a linear model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(F = 1.8\cdot 100+32 = 212\): 100 °C is 212 °F.</p>
+  <p>\(F =\) \(1.8\cdot 37+32 =\) \(66.6+32 =\) \(98.6\): 37 °C is 98.6 °F.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>1.8 is the slope: each extra 1 °C adds 1.8 °F.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Set \(F = C\): \(C = 1.8C+32\), so \(-0.8C = 32\) and \(C = -40\).</p>
+  <p>Both scales show \(-40\): \(-40\) °C is \(-40\) °F.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Workers and days", syllabus="3p.s6.AN04") %}
+  <p>6 workers take 10 days to build a wall. The time is inversely proportional to the number of workers.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the number of days \(D\) as a function of the number of workers \(n\).</li>
+  <li><b class="pl">(b)</b>How long do 4 workers take? 15 workers?</li>
+  <li><b class="pl">(c)</b>How many workers are needed to finish in 3 days?</li>
+  <li><b class="pl">(d)</b>Explain why the model is not linear.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">y = k/x</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Step 1: \(k = 6\cdot 10 = 60\).</p>
+  <p>Step 2: \(D = \dfrac{60}{n}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(D = \dfrac{60}{4} = 15\) days for 4 workers.</p>
+  <p>\(D = \dfrac{60}{15} = 4\) days for 15 workers.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\dfrac{60}{n} = 3\), so \(n = \dfrac{60}{3} = 20\) workers.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>A linear model changes by the same amount for each extra worker. Here \(D(1) = 60\), \(D(2) = 30\), \(D(3) = 20\): the changes \(-30\) and \(-10\) are not the same.</p>
+  <p>Instead the product \(n\cdot D\) stays 60, and the graph is a hyperbola, not a straight line.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "The hyperbola y = 8/x", syllabus="3p.s6.AN04") %}
+  <p>\(f(x) = \dfrac{8}{x}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Complete a table for \(x = -8,-4,-2,-1,1,2,4,8\) and sketch the graph.</li>
+  <li><b class="pl">(b)</b>Give the domain and range of f.</li>
+  <li><b class="pl">(c)</b>Solve \(f(x) = 2.5\).</li>
+  <li><b class="pl">(d)</b>Find all points of the graph with whole-number coordinates.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">table, domain, range</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th><i>x</i></th><td>−8</td><td>−4</td><td>−2</td><td>−1</td><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+  <tr><th><i>f</i>(<i>x</i>)</th><td>−1</td><td>−2</td><td>−4</td><td>−8</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></tbody></table>
+  <p>The graph is a hyperbola in two parts: top right through \((1,8)\), \((2,4)\), \((4,2)\), \((8,1)\), and bottom left through \((-1,-8)\), \((-2,-4)\), \((-4,-2)\), \((-8,-1)\).</p>
+  <p>It never touches the axes: far from 0, \(y\) is close to 0; close to 0, \(y\) is far from 0.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>You cannot divide by 0: the domain is all numbers except 0, \(\mathbb{R}\setminus\{0\}\).</p>
+  <p>\(\dfrac{8}{x}\) is never 0: the range is also \(\mathbb{R}\setminus\{0\}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\dfrac{8}{x} = 2.5\), so \(x = \dfrac{8}{2.5} = 3.2\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(x\) must divide 8, and \(x\) can be negative: \(x = \pm 1,\pm 2,\pm 4,\pm 8\).</p>
+  <p>Eight points: \((1,8)\), \((2,4)\), \((4,2)\), \((8,1)\), \((-1,-8)\), \((-2,-4)\), \((-4,-2)\), \((-8,-1)\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Population growth", calc=True, syllabus="3p.s6.AN04") %}
+  <p>A town has 2000 inhabitants and grows by 5 % per year.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the population \(P\) after \(t\) years.</li>
+  <li><b class="pl">(b)</b>Find the population after 10 years.</li>
+  <li><b class="pl">(c)</b>Find when the population first exceeds 4000. Give the time in years, to 3 significant figures.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">exponential model, GDC</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>+5 % gives \(b = 1+\dfrac{5}{100} = 1.05\). \(P = 2000\cdot 1.05^t\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(10) = 2000\cdot 1.05^{10}\approx 3257.8\). About 3258 inhabitants.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Solve \(2000\cdot 1.05^t = 4000\): Y1 = 2000·1.05^X, Y2 = 4000, intersect.</p>
+  <p>\(t\approx 14.2\) years.</p>
+  <p>Check with a table: \(P(14)\approx 3960\) and \(P(15)\approx 4158\). ✓</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Depreciation", calc=True, syllabus="3p.s6.AN04") %}
+  <p>A car bought for 24 000 € loses 15 % of its value every year.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write its value \(V\) after \(t\) years.</li>
+  <li><b class="pl">(b)</b>Find its value after 4 years.</li>
+  <li><b class="pl">(c)</b>After how many whole years is it worth less than 10 000 €?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">exponential decay</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>−15 % gives \(b = 1-\dfrac{15}{100} = 0.85\). \(V = 24\,000\cdot 0.85^t\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(V(4) = 24\,000\cdot 0.85^4\approx 12\,528\) €.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Table with steps of 1: \(V(5)\approx 10\,649\) € and \(V(6)\approx 9052\) €.</p>
+  <p>It is worth less than 10 000 € after 6 whole years.</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> −15 % per year means \(b = 0.85\), not \(b = 0.15\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Which model?", syllabus="3p.s6.AN04") %}
+  <p>For each table, decide whether a linear, quadratic, inverse or exponential model fits, and find its formula.</p>
+  <table class="s67-data"><tbody>
+  <tr><th>A</th><td>x</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+  <tr><th></th><td>y</td><td>3</td><td>7</td><td>11</td><td>15</td><td>19</td></tr>
+  <tr><th>B</th><td>x</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+  <tr><th></th><td>y</td><td>3</td><td>6</td><td>12</td><td>24</td><td>48</td></tr>
+  <tr><th>C</th><td>x</td><td>1</td><td>2</td><td>3</td><td>4</td><td>6</td></tr>
+  <tr><th></th><td>y</td><td>12</td><td>6</td><td>4</td><td>3</td><td>2</td></tr>
+  <tr><th>D</th><td>x</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+  <tr><th></th><td>y</td><td>1</td><td>2</td><td>5</td><td>10</td><td>17</td></tr></tbody></table>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">differences, ratios, products</p>
+  <ol class="s67-steps">
+  <li class="part">A</li>
+  <li>
+  <p>Equal steps in \(x\). Differences: 4, 4, 4, 4. Constant, so linear: \(m = 4\), and \(p = 3\) (the value at \(x = 0\)).</p>
+  <div class="m">\(y = 4x+3\)</div></li>
+  <li class="part">B</li>
+  <li>
+  <p>Differences 3, 6, 12, 24: not constant. Ratios \(\tfrac{6}{3} =\) \(\tfrac{12}{6} =\) \(\tfrac{24}{12} =\) \(\tfrac{48}{24} =\) \(2\). Constant, so exponential: \(a = 3\), \(b = 2\).</p>
+  <div class="m">\(y = 3\cdot 2^x\)</div></li>
+  <li class="part">C</li>
+  <li>
+  <p>The steps in \(x\) are not equal (4 to 6), so use the products: \(1\cdot 12 =\) \(2\cdot 6 =\) \(3\cdot 4 =\) \(4\cdot 3 =\) \(6\cdot 2 =\) \(12\). Inverse:</p>
+  <div class="m">\(y = \dfrac{12}{x}\)</div></li>
+  <li class="part">D</li>
+  <li>
+  <p>Differences 1, 3, 5, 7: not constant. Second differences 2, 2, 2: constant, so quadratic \(y = ax^2+bx+c\).</p>
+  <p>\(x = 0\) gives \(c = 1\). \(x = 1\): \(a+b+1 = 2\), so \(a+b = 1\). \(x = 2\): \(4a+2b+1 = 5\), so \(2a+b = 2\).</p>
+  <p>Subtract: \(a = 1\), then \(b = 0\).</p>
+  <div class="m">\(y = x^2+1\)</div>
+  <p>Check \(x = 4\): \(16+1 = 17\). ✓</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Exponential from two points", syllabus="3p.s6.AN04") %}
+  <p>Find \(a\) and \(b\) so that \(y = a\cdot b^x\) passes through the points.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\((0,5)\) and \((2,45)\)</li>
+  <li><b class="pl">(b)</b>\((1,6)\) and \((3,24)\)</li>
+  <li><b class="pl">(c)</b>\((0,80)\) and \((2,20)\). Give the percentage change per step.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">find a, then b</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Step 1: \((0,5)\) gives \(a = 5\).</p>
+  <p>Step 2: \(5b^2 = 45\), so \(b^2 = 9\) and, as \(b>0\), \(b = 3\).</p>
+  <div class="m">\(y = 5\cdot 3^x\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>No point has \(x = 0\). The two points give \(ab = 6\) and \(ab^3 = 24\).</p>
+  <p>Divide: \(\dfrac{ab^3}{ab} =\) \(b^2 =\) \(\dfrac{24}{6} =\) \(4\), so \(b = 2\). Then \(a = \dfrac{6}{2} = 3\).</p>
+  <div class="m">\(y = 3\cdot 2^x\)</div>
+  <p>Check: \(3\cdot 2^3 = 24\). ✓</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(a = 80\). \(80b^2 = 20\), so \(b^2 = 0.25\) and \(b = 0.5\).</p>
+  <div class="m">\(y = 80\cdot 0.5^x\)</div>
+  <p>\(b = 0.5 = 1-\dfrac{50}{100}\): a decrease of 50 % per step.</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> keep only the positive \(b\): \(b = -3\) also gives \(b^2 = 9\), but \(b\) must be positive.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Two salary offers", calc=True, syllabus="3p.s6.AN04") %}
+  <p>Offer A: 30 000 € the first year, then +1500 € each year. Offer B: 30 000 € the first year, then +4 % each year. Let \(n\) be the number of years after the first.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the salaries \(A(n)\) and \(B(n)\).</li>
+  <li><b class="pl">(b)</b>Compare them for \(n = 5\) and \(n = 15\).</li>
+  <li><b class="pl">(c)</b>Find the smallest whole number \(n\) for which <span style="white-space:nowrap">\(B(n)>A(n)\).</span> Which year of the job is this?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">linear against exponential</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(A(n) = 30\,000+1500n\).</p>
+  <p>+4 % gives \(b = 1.04\): \(B(n) = 30\,000\cdot 1.04^n\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(n = 5\): \(A(5) = 37\,500\) € and \(B(5)\approx 36\,500\) €. Offer A pays more.</p>
+  <p>\(n = 15\): \(A(15) = 52\,500\) € and \(B(15)\approx 54\,028\) €. Offer B pays more.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Table on the GDC: \(A(11) = 46\,500\) € and \(B(11)\approx 46\,184\) €, so A is still bigger.</p>
+  <p>\(A(12) = 48\,000\) € and \(B(12)\approx 48\,031\) €, so B is bigger.</p>
+  <p>The smallest whole number is \(n = 12\). As \(n\) counts the years after the first, this is the 13th year of the job.</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> \(n = 12\) is not the 12th year: \(n = 0\) is the first year.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "A medicine in the blood", calc=True, syllabus="3p.s6.AN04") %}
+  <p>A patient takes 400 mg of a medicine; every hour the body removes 20 % of the amount present.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the amount \(M(t)\) after \(t\) hours.</li>
+  <li><b class="pl">(b)</b>Find the amount after 3 hours.</li>
+  <li><b class="pl">(c)</b>After how many whole hours is there less than 100 mg left?</li>
+  <li><b class="pl">(d)</b>Find the half-life (the time for the amount to halve), to the nearest minute.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">decay and half-life</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The body removes 20 %, so 80 % is left each hour: \(b = 0.8\). \(M(t) = 400\cdot 0.8^t\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(M(3) =\) \(400\cdot 0.8^3 =\) \(400\cdot 0.512 =\) \(204.8\) mg.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Table: \(M(6)\approx 104.9\) mg and \(M(7)\approx 83.9\) mg.</p>
+  <p>There is less than 100 mg left after 7 whole hours.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Half-life: solve \(0.8^t = \tfrac{1}{2}\) on the GDC: \(t\approx 3.106\) h.</p>
+  <p>\(0.106\cdot 60\approx 6\) min, so the half-life is about 3 h 6 min.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a cup of coffee cools", calc=True, syllabus="3p.s6.AN04") %}
+  <p>The temperature of a coffee, \(t\) minutes after it is poured, is \(T(t) = 20+70\cdot 0.9^t\) (°C).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the temperature when the coffee is poured.</li>
+  <li><b class="pl">(b)</b>Explain what happens to \(0.9^t\), and to \(T\), as \(t\) gets large. What does the number 20 represent?</li>
+  <li><b class="pl">(c)</b>Find the temperature after 5 minutes.</li>
+  <li><b class="pl">(d)</b>The coffee is pleasant to drink at 50 °C. Find when the temperature reaches 50 °C. Give the time to the nearest second.</li>
+  <li><b class="pl">(e)</b>Compare the temperature drop during the first minute with the drop between t = 10 and t = 11. Explain why the second drop is smaller.</li>
+  <li><b class="pl">(f)</b>Sketch the graph of T for 0 ≤ t ≤ 30.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">model in context</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(T(0) =\) \(20+70\cdot 0.9^0 =\) \(20+70 =\) \(90\) °C.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>0.9 is between 0 and 1, so \(0.9^t\) gets closer and closer to 0 as \(t\) gets large.</p>
+  <p>So \(70\cdot 0.9^t\) gets close to 0 and \(T\) gets close to 20, without going below it.</p>
+  <p>20 °C is the temperature of the room: the coffee cools down towards room temperature.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(T(5) = 20+70\cdot 0.9^5\approx 61.3\) °C.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Solve \(20+70\cdot 0.9^t = 50\): Y1 = 20 + 70·0.9^X, Y2 = 50, intersect.</p>
+  <p>\(t\approx 8.0419\) min. \(0.0419\cdot 60\approx 2.51\) s, which rounds to 3 s.</p>
+  <p>It reaches 50 °C after about 8 min 3 s.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>First minute: \(T(0)-T(1) = 90-83 = 7\) °C.</p>
+  <p>From \(t = 10\) to \(t = 11\): \(T(10)-T(11)\approx\) \(44.41-41.97\approx\) \(2.44\) °C.</p>
+  <p>Each minute the difference \(T-20\) is multiplied by 0.9: the coffee loses 10 % of how far it is above room temperature. Later the coffee is closer to 20 °C, so 10 % of a smaller difference is a smaller drop.</p></li>
+  <li class="part">(f)</li>
+  <li>
+  <p>The graph starts at \((0,90)\) and decreases, steeply at first and then more and more slowly.</p>
+  <p>Some points: \(T(5)\approx 61.3\), \(T(10)\approx 44.4\), \(T(20)\approx 28.5\), \(T(30)\approx 23.0\).</p>
+  <p>It stays above the line \(T = 20\) and gets closer and closer to it.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_f3",)) }}
+{% endblock %}

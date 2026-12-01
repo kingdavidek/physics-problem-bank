@@ -1,0 +1,439 @@
+{#- 5p_complex_numbers: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("Complex numbers as points of the plane, their modulus and argument, the trigonometric form r(cos θ + i sin θ), the exponential form re^(iθ) with Euler's formula, and how each form makes some calculations easy.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "The complex plane: a + bi as a point", syllabus="5p.s7.AL01", checks=("plane_point",), origin="written",
+               graph=("explorer", "plane", "5p_complex_numbers"),
+               caption="Move the real and imaginary parts of <i>z</i>₁ and <i>z</i>₂. Each number is a point, or the vector from O to it; the sum is the fourth corner of the parallelogram, and the conjugate is the reflection in the real axis.", open=True) %}
+  <ul>
+  <li>The complex number \(z = a+bi\) is drawn as the point <span class="s67-nw">\(M(a,\,b)\),</span> or as the vector <span class="s67-nw">\(\overrightarrow{OM}\).</span> The horizontal axis is the <b>real axis</b> and the vertical one the <b>imaginary axis</b>: this is the <b>complex plane</b>.</li>
+  <li>Real numbers lie on the real axis, and the numbers <i>bi</i> on the imaginary axis.</li>
+  <li>The conjugate \(\bar z = a-bi\) is the reflection of <i>z</i> in the real axis, and \(-z\) its image through O.</li>
+  <li>Adding complex numbers adds their vectors: \(z_1+z_2\) is the fourth corner of the parallelogram on \(z_1\) and <span class="s67-nw">\(z_2\).</span> So the distance between the points of \(z_1\) and \(z_2\) is \(|z_1-z_2|\) (Key idea 2).</li>
+  <li>In physics, alternating voltages and currents are drawn as turning vectors of this plane.</li>
+  <li>If you are asked to place a number: <b>Step 1:</b> write it as <i>a</i> + <i>bi</i>, calculating first if needed. <b>Step 2:</b> plot the point (<i>a</i>, <i>b</i>).</li>
+  </ul>
+  <div class="s67-key">\(z = a+bi\ \leftrightarrow\ M(a,\,b)\)<br><span class="s67-nw">\(\bar z = a-bi\):</span> the reflection in the real axis<br><span class="s67-nw">\(z_1+z_2\):</span> the sum of the vectors</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Place <span class="s67-nw">\(z_1 = 2+i\),</span> \(z_2 = -1+2i\) and <span class="s67-nw">\(z_1+z_2\).</span></p>
+  <p>\(z_1\) is the point (2, 1) and \(z_2\) is (−1, 2).</p>
+  <p>\(z_1+z_2 = 1+3i\) is (1, 3), the fourth corner of the parallelogram with sides \(\overrightarrow{OM_1}\) and <span class="s67-nw">\(\overrightarrow{OM_2}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the point of \(a+bi\) is (<i>a</i>, <i>b</i>), not (<i>a</i>, <i>bi</i>): its second coordinate is the real number <i>b</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Place \(z = (1+i)^2\) in the complex plane. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\((1+i)^2 = 1+2i+i^2 = 2i\):</span> the point (0, 2), on the imaginary axis.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "Modulus and argument", syllabus="5p.s7.AL02 5p.s7.AL03", checks=("mod_arg",), origin="written",
+               graph=("explorer", "modarg", "5p_complex_numbers"),
+               caption="Move <i>a</i> and <i>b</i>. The modulus is the length of the arrow, and the argument is the angle from the positive real axis, between −π and π. Watch how the quadrant changes the argument.") %}
+  <ul>
+  <li>The <b>modulus</b> \(|z| = \sqrt{a^2+b^2}\) is the distance OM. The <b>argument</b> arg <i>z</i> is the angle θ from the positive real axis to <span class="s67-nw">\(\overrightarrow{OM}\),</span> anticlockwise positive. It is taken in <span class="s67-nw">\(]-\pi,\,\pi]\);</span> 0 has no argument.</li>
+  <li>If you are asked for the argument of <span class="s67-nw">\(a+bi\):</span> <b>Step 1:</b> find the quadrant from the signs of <i>a</i> and <i>b</i> (sketch). <b>Step 2:</b> find the angle α with <span class="s67-nw">\(\tan\alpha = \left|\frac{b}{a}\right|\).</span> <b>Step 3:</b> first quadrant θ = α; second θ = π − α; third θ = −π + α; fourth θ = −α.</li>
+  <li>On the axes: a positive real number has argument 0, a negative one π, <i>bi</i> has \(\frac{\pi}{2}\) if <i>b</i> > 0 and \(-\frac{\pi}{2}\) if <i>b</i> &lt; 0.</li>
+  <li>\(|\bar z| = |z|\) and <span class="s67-nw">\(\arg\bar z = -\arg z\).</span></li>
+  </ul>
+  <div class="s67-key">\(|z| = \sqrt{a^2+b^2}\)<br><span class="s67-nw">\(\cos\theta = \dfrac{a}{|z|}\),</span> <span class="s67-nw">\(\sin\theta = \dfrac{b}{|z|}\),</span> θ in \(]-\pi,\,\pi]\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the modulus and the argument of <span class="s67-nw">\(z = -1+i\sqrt{3}\).</span></p>
+  <p><span class="s67-nw">\(|z| = \sqrt{1+3} = 2\).</span></p>
+  <p>Second quadrant (<i>a</i> &lt; 0, <i>b</i> > 0). <span class="s67-nw">\(\tan\alpha = \sqrt{3}\),</span> so \(\alpha = \frac{\pi}{3}\) and <span class="s67-nw">\(\theta = \pi-\frac{\pi}{3} = \frac{2\pi}{3}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the calculator’s \(\tan^{-1}\frac{b}{a}\) gives an angle of the first or the fourth quadrant only: always check the quadrant on a sketch.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(|z|\) and arg <i>z</i> for <span class="s67-nw">\(z = -2-2i\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(|z| = \sqrt{8} = 2\sqrt{2}\).</span> Third quadrant, <span class="s67-nw">\(\alpha = \frac{\pi}{4}\),</span> so <span class="s67-nw">\(\arg z = -\pi+\frac{\pi}{4} = -\frac{3\pi}{4}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "The trigonometric form r(cos θ + i sin θ)", syllabus="5p.s7.AL03", checks=("trig_form",), origin="written",
+               graph=("explorer", "polar", "5p_complex_numbers"),
+               caption="Move <i>r</i> and θ: the point is <i>r</i>(cos θ + <i>i</i> sin θ). Its real part is <i>r</i> cos θ (teal, on the real axis) and its imaginary part is <i>r</i> sin θ (green, dotted).") %}
+  <ul>
+  <li>Since \(a = r\cos\theta\) and <span class="s67-nw">\(b = r\sin\theta\),</span> with \(r = |z|\) and θ = arg <i>z</i>, every non-zero number can be written <span class="s67-nw">\(z = r(\cos\theta+i\sin\theta)\):</span> the <b>trigonometric form</b> (box).</li>
+  <li>If you are asked for the trigonometric form of <span class="s67-nw">\(a+bi\):</span> find <i>r</i> and θ (Key idea 2) and write <span class="s67-nw">\(r(\cos\theta+i\sin\theta)\).</span></li>
+  <li>If you are asked for the algebraic form of <span class="s67-nw">\(r(\cos\theta+i\sin\theta)\):</span> work out \(r\cos\theta\) and <span class="s67-nw">\(r\sin\theta\),</span> with exact values where you can.</li>
+  <li>Two numbers in trigonometric form are equal when their moduli are equal and their arguments differ by a multiple of 2π.</li>
+  </ul>
+  <div class="s67-key">\(z = a+bi = r(\cos\theta+i\sin\theta)\)<br><span class="s67-nw">\(a = r\cos\theta\),</span> \(b = r\sin\theta\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Write \(z = \sqrt{3}-i\) in trigonometric form, then write \(4\left(\cos\frac{3\pi}{4}+i\sin\frac{3\pi}{4}\right)\) in algebraic form.</p>
+  <p><span class="s67-nw">\(r = 2\);</span> fourth quadrant and <span class="s67-nw">\(\tan\alpha = \frac{1}{\sqrt{3}}\),</span> so <span class="s67-nw">\(\theta = -\frac{\pi}{6}\):</span> <span class="s67-nw">\(z = 2\left(\cos\left(-\frac{\pi}{6}\right)+i\sin\left(-\frac{\pi}{6}\right)\right)\).</span></p>
+  <p>\(4\cos\frac{3\pi}{4} = -2\sqrt{2}\) and <span class="s67-nw">\(4\sin\frac{3\pi}{4} = 2\sqrt{2}\):</span> the number is <span class="s67-nw">\(-2\sqrt{2}+2\sqrt{2}\,i\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(2\left(\cos\frac{\pi}{6}-i\sin\frac{\pi}{6}\right)\) is not in trigonometric form: the sign in the bracket must be +. Write it <span class="s67-nw">\(2\left(\cos\left(-\frac{\pi}{6}\right)+i\sin\left(-\frac{\pi}{6}\right)\right)\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write \(z = -3i\) in trigonometric form. 
+  <details class="s67-ans"><summary>Answer</summary>\(r = 3\) and <span class="s67-nw">\(\theta = -\frac{\pi}{2}\):</span> <span class="s67-nw">\(z = 3\left(\cos\left(-\frac{\pi}{2}\right)+i\sin\left(-\frac{\pi}{2}\right)\right)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "The exponential form and Euler's formula", syllabus="5p.s7.AL03", checks=("exp_form",), origin="written",
+               graph=("explorer", "euler", "5p_complex_numbers"),
+               caption="Move θ: the point <i>e</i><sup><i>i</i>θ</sup> = cos θ + <i>i</i> sin θ turns around the unit circle. At θ = π it reaches −1: <i>e</i><sup><i>i</i>π</sup> + 1 = 0.") %}
+  <ul>
+  <li><b>Euler’s formula</b> \(e^{i\theta} = \cos\theta+i\sin\theta\) names the point of the unit circle at angle θ. So every non-zero number can be written <span class="s67-nw">\(z = re^{i\theta}\):</span> the <b>exponential form</b> (box).</li>
+  <li>With θ = π: <span class="s67-nw">\(e^{i\pi} = -1\),</span> so <span class="s67-nw">\(e^{i\pi}+1 = 0\).</span> This is <b>Euler’s identity</b>: it links 0, 1, <i>e</i>, <i>i</i> and π.</li>
+  <li>Useful values: <span class="s67-nw">\(e^{i0} = 1\),</span> <span class="s67-nw">\(e^{i\pi/2} = i\),</span> <span class="s67-nw">\(e^{i\pi} = -1\),</span> <span class="s67-nw">\(e^{-i\pi/2} = -i\).</span> The conjugate of \(re^{i\theta}\) is <span class="s67-nw">\(re^{-i\theta}\).</span></li>
+  <li>The exponential form follows the laws of powers: <span class="s67-nw">\(e^{i\alpha}e^{i\beta} = e^{i(\alpha+\beta)}\).</span> This makes products, quotients and powers easy (Key ideas 5 and 6).</li>
+  <li>If you are asked to convert: from <span class="s67-nw">\(a+bi\),</span> find <i>r</i> and θ and write <span class="s67-nw">\(re^{i\theta}\);</span> from <span class="s67-nw">\(re^{i\theta}\),</span> work out <span class="s67-nw">\(r\cos\theta+ir\sin\theta\).</span></li>
+  </ul>
+  <div class="s67-key">\(e^{i\theta} = \cos\theta+i\sin\theta\)<br>\(z = re^{i\theta}\) with <span class="s67-nw">\(r = |z|\),</span> θ = arg <i>z</i><br>\(e^{i\pi}+1 = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Write \(z = 1+i\) in exponential form, and \(w = 6e^{-i\pi/3}\) in algebraic form.</p>
+  <p>\(r = \sqrt{2}\) and <span class="s67-nw">\(\theta = \frac{\pi}{4}\):</span> <span class="s67-nw">\(z = \sqrt{2}\,e^{i\pi/4}\).</span></p>
+  <p>\(w = 6\cos\left(-\frac{\pi}{3}\right)+6i\sin\left(-\frac{\pi}{3}\right)\) <span class="s67-nw">\(= 3-3\sqrt{3}\,i\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> in \(re^{i\theta}\) the modulus <i>r</i> is positive: \(-2e^{i\pi/3}\) is not in exponential form. Since <span class="s67-nw">\(-1 = e^{i\pi}\),</span> it equals <span class="s67-nw">\(2e^{i4\pi/3} = 2e^{-i2\pi/3}\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write −5 and 4<i>i</i> in exponential form. 
+  <details class="s67-ans"><summary>Answer</summary>\(-5 = 5e^{i\pi}\) and <span class="s67-nw">\(4i = 4e^{i\pi/2}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "Products, quotients and the inverse", syllabus="5p.s7.AL02", checks=("product_rule",), origin="written",
+               graph=("explorer", "product", "5p_complex_numbers"),
+               caption="Move the moduli and the arguments of <i>z</i>₁ and <i>z</i>₂. The product (green) has the product of the moduli and the sum of the arguments: multiplying by <i>z</i>₂ turns <i>z</i>₁ and stretches it.") %}
+  <ul>
+  <li>With \(z_1 = r_1e^{i\theta_1}\) and <span class="s67-nw">\(z_2 = r_2e^{i\theta_2}\),</span> the laws of powers give the product and the quotient (box).</li>
+  <li>So the modulus of a product is the product of the moduli, and its argument is the sum of the arguments. For a quotient, divide the moduli and subtract the arguments. In particular <span class="s67-nw">\(\frac{1}{re^{i\theta}} = \frac{1}{r}e^{-i\theta}\).</span></li>
+  <li>On the plane, multiplying by \(re^{i\theta}\) turns a point by θ about O and multiplies its distance from O by <i>r</i>. Multiplying by <i>i</i> is a quarter turn.</li>
+  <li>If you are asked for the modulus or the argument of a product or a quotient: <b>Step 1:</b> find those of each factor. <b>Step 2:</b> multiply or divide the moduli, add or subtract the arguments. <b>Step 3:</b> bring the argument into \(]-\pi,\,\pi]\) by adding or subtracting 2π.</li>
+  </ul>
+  <div class="s67-key">\(z_1z_2 = r_1r_2\,e^{i(\theta_1+\theta_2)}\)<br>\(\dfrac{z_1}{z_2} = \dfrac{r_1}{r_2}\,e^{i(\theta_1-\theta_2)}\)<br>\(\dfrac{1}{z} = \dfrac{1}{r}\,e^{-i\theta}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(z_1 = 1+i\) and <span class="s67-nw">\(z_2 = \sqrt{3}+i\).</span> Find \(z_1z_2\) and \(\frac{z_1}{z_2}\) in exponential form.</p>
+  <p>\(z_1 = \sqrt{2}\,e^{i\pi/4}\) and <span class="s67-nw">\(z_2 = 2e^{i\pi/6}\).</span></p>
+  <p>\(z_1z_2 = 2\sqrt{2}\,e^{i5\pi/12}\) and <span class="s67-nw">\(\frac{z_1}{z_2} = \frac{\sqrt{2}}{2}\,e^{i\pi/12}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> add the arguments, but multiply the moduli: \(|z_1z_2|\) is <span class="s67-nw">\(\sqrt{2}\times 2\),</span> not <span class="s67-nw">\(\sqrt{2}+2\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(z = 2e^{i3\pi/4}\) and <span class="s67-nw">\(w = 4e^{i\pi/2}\).</span> Find <i>zw</i> and \(\frac{1}{z}\) in exponential form, with arguments in <span class="s67-nw">\(]-\pi,\,\pi]\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(zw = 8e^{i5\pi/4} = 8e^{-i3\pi/4}\),</span> and <span class="s67-nw">\(\frac{1}{z} = \frac{1}{2}e^{-i3\pi/4}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 6 -#}
+{% call S.idea(6, "Powers, and choosing the best form", syllabus="5p.s7.AL03", checks=("best_form",), origin="written",
+               graph=("explorer", "powers", "5p_complex_numbers"),
+               caption="Move <i>r</i>, θ and the power <i>n</i>. Each power turns by θ and multiplies the distance from O by <i>r</i>: the points spiral out if <i>r</i> > 1, in if <i>r</i> &lt; 1, and stay on the circle if <i>r</i> = 1.") %}
+  <ul>
+  <li>Powers follow from the products: \(\left(re^{i\theta}\right)^n = r^ne^{in\theta}\) (box). This gives large powers, such as <span class="s67-nw">\((1+i)^{10}\),</span> without expanding.</li>
+  <li>Choosing the best form: for sums and differences, use the algebraic form <span class="s67-nw">\(a+bi\).</span> For products, quotients, powers and roots, use the exponential (or trigonometric) form.</li>
+  <li>A proof of the double-angle formulas: \((\cos\theta+i\sin\theta)^2 = e^{2i\theta}\) <span class="s67-nw">\(= \cos 2\theta+i\sin 2\theta\).</span> Expanding the left side gives <span class="s67-nw">\(\cos^2\theta-\sin^2\theta+2i\sin\theta\cos\theta\);</span> comparing the real and imaginary parts gives \(\cos 2\theta = \cos^2\theta-\sin^2\theta\) and <span class="s67-nw">\(\sin 2\theta = 2\sin\theta\cos\theta\).</span></li>
+  <li>If you are asked for a power <span class="s67-nw">\(z^n\):</span> <b>Step 1:</b> write <i>z</i> in exponential form. <b>Step 2:</b> <span class="s67-nw">\(z^n = r^ne^{in\theta}\).</span> <b>Step 3:</b> bring the argument into <span class="s67-nw">\(]-\pi,\,\pi]\),</span> and convert back if asked.</li>
+  </ul>
+  <div class="s67-key">\(\left(re^{i\theta}\right)^n = r^ne^{in\theta}\)<br>sums: algebraic form; products, quotients, powers: exponential form</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Calculate <span class="s67-nw">\((1+i)^{10}\).</span></p>
+  <p><span class="s67-nw">\(1+i = \sqrt{2}\,e^{i\pi/4}\),</span> so \((1+i)^{10} = \left(\sqrt{2}\right)^{10}e^{i10\pi/4}\) <span class="s67-nw">\(= 32e^{i5\pi/2}\).</span></p>
+  <p><span class="s67-nw">\(\frac{5\pi}{2}-2\pi = \frac{\pi}{2}\),</span> so <span class="s67-nw">\((1+i)^{10} = 32e^{i\pi/2} = 32i\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the modulus is raised to the power: <span class="s67-nw">\(\left(\sqrt{2}\right)^{10} = 2^5 = 32\),</span> not <span class="s67-nw">\(10\sqrt{2}\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Calculate <span class="s67-nw">\(\left(\sqrt{3}+i\right)^6\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\sqrt{3}+i = 2e^{i\pi/6}\),</span> so the power is <span class="s67-nw">\(2^6e^{i\pi} = -64\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "Points of the complex plane", syllabus="5p.s7.AL01 5p.s7.AL02", origin="written") %}
+  <p>\(z_1 = 3-2i\) and <span class="s67-nw">\(z_2 = -1+i\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Place <span class="s67-nw">\(z_1\),</span> <span class="s67-nw">\(z_2\),</span> <span class="s67-nw">\(\bar z_1\),</span> \(z_1+z_2\) and \(z_1-z_2\) in the complex plane.</li>
+  <li><b class="pl">(b)</b>Find the distance between the points of \(z_1\) and <span class="s67-nw">\(z_2\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) (3, −2), (−1, 1), (3, 2), (2, −1), (4, −3)</span> <span class="s67-gp">(b) 5</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the complex plane</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\bar z_1 = 3+2i\),</span> \(z_1+z_2 = 2-i\) and <span class="s67-nw">\(z_1-z_2 = 4-3i\):</span> the points (3, −2), (−1, 1), (3, 2), (2, −1) and (4, −3).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The distance is the modulus of the difference:</p>
+  <div class="m">\[ |z_1-z_2| = |4-3i| = \sqrt{16+9} = 5 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) the points (3, −2), (−1, 1), (3, 2), (2, −1), (4, −3) (b) 5</div>
+  <div class="s67-watch"><b>Watch out:</b> \(\bar z_1\) changes the sign of the imaginary part only.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "Modulus and argument", syllabus="5p.s7.AL02 5p.s7.AL03", origin="written") %}
+  <p>Find the modulus and the argument (in \(]-\pi,\,\pi]\)) of each number.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(4\)</li>
+  <li><b class="pl">(b)</b>\(-3i\)</li>
+  <li><b class="pl">(c)</b>\(1-i\)</li>
+  <li><b class="pl">(d)</b>\(-\sqrt{3}+i\)</li>
+  <li><b class="pl">(e)</b>\(-2-2\sqrt{3}\,i\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 4, 0</span> <span class="s67-gp">(b) 3, \(-\frac{\pi}{2}\)</span> <span class="s67-gp">(c) \(\sqrt{2}\), \(-\frac{\pi}{4}\)</span> <span class="s67-gp">(d) 2, \(\frac{5\pi}{6}\)</span> <span class="s67-gp">(e) 4, \(-\frac{2\pi}{3}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">modulus and argument</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>On the positive real axis: <span class="s67-nw">\(|4| = 4\),</span> arg = 0.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>On the negative imaginary axis: modulus 3, argument <span class="s67-nw">\(-\frac{\pi}{2}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\sqrt{2}\);</span> fourth quadrant with <span class="s67-nw">\(\alpha = \frac{\pi}{4}\):</span> <span class="s67-nw">\(-\frac{\pi}{4}\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span class="s67-nw">\(\sqrt{3+1} = 2\);</span> second quadrant, <span class="s67-nw">\(\tan\alpha = \frac{1}{\sqrt{3}}\),</span> <span class="s67-nw">\(\alpha = \frac{\pi}{6}\):</span> <span class="s67-nw">\(\pi-\frac{\pi}{6} = \frac{5\pi}{6}\).</span></p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p><span class="s67-nw">\(\sqrt{4+12} = 4\);</span> third quadrant, <span class="s67-nw">\(\tan\alpha = \sqrt{3}\),</span> <span class="s67-nw">\(\alpha = \frac{\pi}{3}\):</span> <span class="s67-nw">\(-\pi+\frac{\pi}{3} = -\frac{2\pi}{3}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 4, 0 (b) 3, \(-\frac{\pi}{2}\) (c) <span class="s67-nw">\(\sqrt{2}\),</span> \(-\frac{\pi}{4}\) (d) 2, \(\frac{5\pi}{6}\) (e) 4, \(-\frac{2\pi}{3}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (e) the calculator’s \(\tan^{-1}\) gives <span class="s67-nw">\(\frac{\pi}{3}\),</span> which is in the wrong quadrant.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "The trigonometric form", syllabus="5p.s7.AL03", origin="written") %}
+  <p>Write each number in trigonometric form.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(1+i\sqrt{3}\)</li>
+  <li><b class="pl">(b)</b>\(-5\)</li>
+  <li><b class="pl">(c)</b>\(3-3i\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(2\left(\cos\frac{\pi}{3}+i\sin\frac{\pi}{3}\right)\)</span> <span class="s67-gp">(b) \(5(\cos\pi+i\sin\pi)\)</span> <span class="s67-gp">(c) \(3\sqrt{2}\left(\cos\left(-\frac{\pi}{4}\right)+i\sin\left(-\frac{\pi}{4}\right)\right)\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the trigonometric form</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(r = 2\),</span> first quadrant, <span class="s67-nw">\(\tan\theta = \sqrt{3}\):</span> <span class="s67-nw">\(\theta = \frac{\pi}{3}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(r = 5\),</span> on the negative real axis: <span class="s67-nw">\(\theta = \pi\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(r = \sqrt{18} = 3\sqrt{2}\),</span> fourth quadrant, <span class="s67-nw">\(\alpha = \frac{\pi}{4}\):</span> <span class="s67-nw">\(\theta = -\frac{\pi}{4}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(2\left(\cos\frac{\pi}{3}+i\sin\frac{\pi}{3}\right)\) (b) \(5(\cos\pi+i\sin\pi)\) (c) \(3\sqrt{2}\left(\cos\left(-\frac{\pi}{4}\right)+i\sin\left(-\frac{\pi}{4}\right)\right)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the modulus is always positive: −5 is <span class="s67-nw">\(5(\cos\pi+i\sin\pi)\),</span> not <span class="s67-nw">\(-5(\cos 0+i\sin 0)\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "Back to the algebraic form", syllabus="5p.s7.AL03", origin="written") %}
+  <p>Write each number in the form <span class="s67-nw">\(a+bi\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(4e^{i\pi/6}\)</li>
+  <li><b class="pl">(b)</b>\(2e^{-i3\pi/4}\)</li>
+  <li><b class="pl">(c)</b>\(e^{i\pi}+e^{-i\pi/2}\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(2\sqrt{3}+2i\)</span> <span class="s67-gp">(b) \(-\sqrt{2}-\sqrt{2}\,i\)</span> <span class="s67-gp">(c) \(-1-i\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">from the exponential form</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ 4\cos\tfrac{\pi}{6}+4i\sin\tfrac{\pi}{6} = 2\sqrt{3}+2i \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ 2\cos\left(-\tfrac{3\pi}{4}\right)+2i\sin\left(-\tfrac{3\pi}{4}\right) = -\sqrt{2}-\sqrt{2}\,i \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(e^{i\pi} = -1\) and <span class="s67-nw">\(e^{-i\pi/2} = -i\),</span> so the sum is <span class="s67-nw">\(-1-i\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(2\sqrt{3}+2i\) (b) \(-\sqrt{2}-\sqrt{2}\,i\) (c) \(-1-i\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (c) add in the algebraic form: the exponential form does not add.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "Products and quotients", syllabus="5p.s7.AL02", origin="written") %}
+  <p>\(z_1 = 2e^{i\pi/3}\) and <span class="s67-nw">\(z_2 = 3e^{-i\pi/4}\).</span> Write each number in exponential form, with its argument in <span class="s67-nw">\(]-\pi,\,\pi]\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(z_1z_2\)</li>
+  <li><b class="pl">(b)</b>\(\frac{z_1}{z_2}\)</li>
+  <li><b class="pl">(c)</b>\(\frac{1}{z_1}\)</li>
+  <li><b class="pl">(d)</b>\(z_1^2\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(6e^{i\pi/12}\)</span> <span class="s67-gp">(b) \(\frac{2}{3}e^{i7\pi/12}\)</span> <span class="s67-gp">(c) \(\frac{1}{2}e^{-i\pi/3}\)</span> <span class="s67-gp">(d) \(4e^{i2\pi/3}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">products and quotients</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ 2\times 3\,e^{i(\pi/3-\pi/4)} = 6e^{i\pi/12} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ \frac{2}{3}\,e^{i(\pi/3+\pi/4)} = \frac{2}{3}\,e^{i7\pi/12} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \frac{1}{2}\,e^{-i\pi/3} \]</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\[ 2^2e^{i2\pi/3} = 4e^{i2\pi/3} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(6e^{i\pi/12}\) (b) \(\frac{2}{3}e^{i7\pi/12}\) (c) \(\frac{1}{2}e^{-i\pi/3}\) (d) \(4e^{i2\pi/3}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) subtract the argument of <span class="s67-nw">\(z_2\):</span> <span class="s67-nw">\(\frac{\pi}{3}-\left(-\frac{\pi}{4}\right) = \frac{7\pi}{12}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "A modulus and an argument without expanding", syllabus="5p.s7.AL02", origin="written") %}
+  <p><span class="s67-nw">\(z = \dfrac{(1+i)\left(\sqrt{3}-i\right)}{1-i\sqrt{3}}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the modulus and the argument of <span class="s67-nw">\(1+i\),</span> \(\sqrt{3}-i\) and <span class="s67-nw">\(1-i\sqrt{3}\).</span></li>
+  <li><b class="pl">(b)</b>Deduce \(|z|\) and arg <i>z</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\sqrt{2}\) and \(\frac{\pi}{4}\); 2 and \(-\frac{\pi}{6}\); 2 and \(-\frac{\pi}{3}\)</span> <span class="s67-gp">(b) \(|z| = \sqrt{2}\), \(\arg z = \frac{5\pi}{12}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the rules for moduli and arguments</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(1+i = \sqrt{2}\,e^{i\pi/4}\),</span> <span class="s67-nw">\(\sqrt{3}-i = 2e^{-i\pi/6}\),</span> <span class="s67-nw">\(1-i\sqrt{3} = 2e^{-i\pi/3}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ |z| = \frac{\sqrt{2}\times 2}{2} = \sqrt{2},\qquad \arg z = \frac{\pi}{4}-\frac{\pi}{6}+\frac{\pi}{3} = \frac{5\pi}{12} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) <span class="s67-nw">\(|z| = \sqrt{2}\),</span> \(\arg z = \frac{5\pi}{12}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the argument of the bottom is subtracted: <span class="s67-nw">\(-\left(-\frac{\pi}{3}\right) = +\frac{\pi}{3}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "Powers", syllabus="5p.s7.AL03", origin="written") %}
+  <p>Calculate each power, and give the answer in algebraic form.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\((1-i)^8\)</li>
+  <li><b class="pl">(b)</b>\(\left(-1+i\sqrt{3}\right)^3\)</li>
+  <li><b class="pl">(c)</b>\(\left(\frac{1}{2}+\frac{\sqrt{3}}{2}i\right)^{2026}\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 16</span> <span class="s67-gp">(b) 8</span> <span class="s67-gp">(c) \(-\frac{1}{2}-\frac{\sqrt{3}}{2}i\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">powers in exponential form</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(1-i = \sqrt{2}\,e^{-i\pi/4}\):</span></p>
+  <div class="m">\[ (1-i)^8 = 2^4e^{-i2\pi} = 16 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(-1+i\sqrt{3} = 2e^{i2\pi/3}\):</span></p>
+  <div class="m">\[ 2^3e^{i2\pi} = 8 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{1}{2}+\frac{\sqrt{3}}{2}i = e^{i\pi/3}\),</span> so the power is <span class="s67-nw">\(e^{i2026\pi/3}\).</span></p></li>
+  <li>
+  <p><span class="s67-nw">\(2026 = 6\times 337+4\),</span> so <span class="s67-nw">\(\frac{2026\pi}{3} = 674\pi+\frac{4\pi}{3}\),</span> and <span class="s67-nw">\(e^{i4\pi/3} = -\frac{1}{2}-\frac{\sqrt{3}}{2}i\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 16 (b) 8 (c) \(-\frac{1}{2}-\frac{\sqrt{3}}{2}i\)</div>
+  <div class="s67-watch"><b>Watch out:</b> remove whole turns of 2π from the argument before you convert back.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "Euler's identity", syllabus="5p.s7.AL03", origin="written") %}
+  <p>Use <span class="s67-nw">\(e^{i\theta} = \cos\theta+i\sin\theta\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <span class="s67-nw">\(e^{i\pi}+1 = 0\).</span></li>
+  <li><b class="pl">(b)</b>Find \(e^{i2\pi}\) and <span class="s67-nw">\(e^{i\pi/2}\times e^{i\pi/2}\).</span></li>
+  <li><b class="pl">(c)</b>Show that \(\left|e^{i\theta}\right| = 1\) for every θ.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\cos\pi+i\sin\pi = -1\)</span> <span class="s67-gp">(b) 1 and −1</span> <span class="s67-gp">(c) \(\cos^2\theta+\sin^2\theta = 1\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Euler’s formula</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(e^{i\pi} = \cos\pi+i\sin\pi = -1+0i = -1\),</span> so <span class="s67-nw">\(e^{i\pi}+1 = 0\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(e^{i2\pi} = \cos 2\pi+i\sin 2\pi = 1\).</span> <span class="s67-nw">\(e^{i\pi/2}e^{i\pi/2} = e^{i\pi} = -1\),</span> which is also <span class="s67-nw">\(i\times i\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \left|e^{i\theta}\right| = \sqrt{\cos^2\theta+\sin^2\theta} = 1 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(e^{i\pi} = -1\) (b) 1; −1 (c) \(\sqrt{\cos^2\theta+\sin^2\theta} = 1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> \(e^{i\theta}\) always lies on the unit circle, whatever θ.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "The triple-angle formula", syllabus="5p.s7.AL03", origin="written") %}
+  <p>\((\cos\theta+i\sin\theta)^3 = e^{3i\theta}\) <span class="s67-nw">\(= \cos 3\theta+i\sin 3\theta\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Expand \((\cos\theta+i\sin\theta)^3\) with the binomial theorem.</li>
+  <li><b class="pl">(b)</b>Compare the real parts to show that <span class="s67-nw">\(\cos 3\theta = 4\cos^3\theta-3\cos\theta\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\cos^3\theta-3\cos\theta\sin^2\theta\) \(+\,i(3\cos^2\theta\sin\theta-\sin^3\theta)\)</span> <span class="s67-gp">(b) use \(\sin^2\theta = 1-\cos^2\theta\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">trigonometric formulas from complex numbers</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>With <span class="s67-nw">\(c = \cos\theta\),</span> <span class="s67-nw">\(s = \sin\theta\):</span></p>
+  <div class="m">\[ (c+is)^3 = c^3+3c^2(is)+3c(is)^2+(is)^3 \]</div></li>
+  <li>
+  <p>\(i^2 = -1\) and <span class="s67-nw">\(i^3 = -i\):</span> \(c^3-3cs^2\) <span class="s67-nw">\(+\,i\left(3c^2s-s^3\right)\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Real parts: \(\cos 3\theta = c^3-3cs^2 = c^3-3c\left(1-c^2\right)\) <span class="s67-nw">\(= 4c^3-3c\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) \(\cos 3\theta = 4\cos^3\theta-3\cos\theta\)</div>
+  <div class="s67-watch"><b>Watch out:</b> \((is)^2 = -s^2\) and <span class="s67-nw">\((is)^3 = -is^3\):</span> keep track of the powers of <i>i</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "BAC-style: an exact value of cos(π/12)", syllabus="5p.s7.AL02 5p.s7.AL03", origin="written") %}
+  <p>\(z_1 = 1+i\sqrt{3}\) and <span class="s67-nw">\(z_2 = 1-i\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write \(z_1\) and \(z_2\) in exponential form.</li>
+  <li><b class="pl">(b)</b>Write \(z_1z_2\) in exponential form.</li>
+  <li><b class="pl">(c)</b>Write \(z_1z_2\) in algebraic form.</li>
+  <li><b class="pl">(d)</b>Deduce the exact values of \(\cos\frac{\pi}{12}\) and <span class="s67-nw">\(\sin\frac{\pi}{12}\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(2e^{i\pi/3}\), \(\sqrt{2}\,e^{-i\pi/4}\)</span> <span class="s67-gp">(b) \(2\sqrt{2}\,e^{i\pi/12}\)</span> <span class="s67-gp">(c) \((1+\sqrt{3})+(\sqrt{3}-1)i\)</span> <span class="s67-gp">(d) \(\frac{\sqrt{6}+\sqrt{2}}{4}\), \(\frac{\sqrt{6}-\sqrt{2}}{4}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">two forms of the same number</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(|z_1| = 2\),</span> <span class="s67-nw">\(\arg z_1 = \frac{\pi}{3}\);</span> <span class="s67-nw">\(|z_2| = \sqrt{2}\),</span> <span class="s67-nw">\(\arg z_2 = -\frac{\pi}{4}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ z_1z_2 = 2\sqrt{2}\,e^{i(\pi/3-\pi/4)} = 2\sqrt{2}\,e^{i\pi/12} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ (1+i\sqrt{3})(1-i) = 1-i+i\sqrt{3}+\sqrt{3} = (1+\sqrt{3})+(\sqrt{3}-1)\,i \]</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Compare: <span class="s67-nw">\(2\sqrt{2}\cos\frac{\pi}{12} = 1+\sqrt{3}\),</span> so</p>
+  <div class="m">\[ \cos\frac{\pi}{12} = \frac{1+\sqrt{3}}{2\sqrt{2}} = \frac{\sqrt{6}+\sqrt{2}}{4} \]</div></li>
+  <li>
+  <p>and <span class="s67-nw">\(2\sqrt{2}\sin\frac{\pi}{12} = \sqrt{3}-1\),</span> so <span class="s67-nw">\(\sin\frac{\pi}{12} = \frac{\sqrt{6}-\sqrt{2}}{4}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (d) <span class="s67-nw">\(\cos\frac{\pi}{12} = \frac{\sqrt{6}+\sqrt{2}}{4}\),</span> \(\sin\frac{\pi}{12} = \frac{\sqrt{6}-\sqrt{2}}{4}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> compare the real parts with each other and the imaginary parts with each other, after multiplying out in (c).</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("5p_complex_numbers",)) }}
+{% endblock %}

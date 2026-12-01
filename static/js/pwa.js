@@ -43,7 +43,7 @@
         }
         navigator.serviceWorker.getRegistrations().then(function (regs) {
           regs.forEach(function (reg) {
-            reg.update();
+            reg.update().catch(function () {});
           });
         });
         storageSet('pb_buddy_sw_migrate', 'v4');

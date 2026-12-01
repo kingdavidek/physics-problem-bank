@@ -1,0 +1,437 @@
+{#- 5p_velocity_vectors: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V7_Velocity_Motion_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
+
+{{ S.hero("Lines in motion: position and velocity vectors, speed, the path of an object, whether two objects collide, and when they are closest.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Position and velocity of a moving object", syllabus="5p.s6.GE09 5p.s6.GE01", checks=("position",),
+               graph=("explorer", "boatPos", "s6_m5_v7"),
+               caption="Move the time <i>t</i>, or press Play. Notice that in every half hour the boat moves by the same step, half of the velocity vector: that is what a constant velocity means.", open=True) %}
+  <ul>
+  <li>If an object moves in a straight line at constant velocity, its position at time <i>t</i> is given by the first formula in the box. This is the parametric equation of a line, where <i>t</i> is now the time.</li>
+  <li>\({\vec{r}}_0\) is the position at the start (<i>t</i> = 0), and \(\vec{v}\) is the <b>velocity vector</b>: in each unit of time (for example each hour) the object moves by <span style="white-space:nowrap">\(\vec{v}\).</span></li>
+  <li>If you are asked for the position at a given time, put that value of <i>t</i> into the formula.</li>
+  <li>If you are asked for the velocity from two positions A (at time <i>t</i><sub>1</sub>) and B (at time <i>t</i><sub>2</sub>): <b>Step 1:</b> find the vector from A to B. <b>Step 2:</b> divide it by the time between them, as in the box.</li>
+  <li>Always give the units, for example km, h and km/h.</li>
+  </ul>
+  <div class="s67-key">Position at time <i>t</i>: \(\vec{r}(t) = {\vec{r}}_0+t\,\vec{v}\)<br>Velocity from two positions: \(\vec{v} = \dfrac{\vec{AB}}{t_2-t_1}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A boat moves with \(\vec{r}(t) = \left( \begin{array}{c}1 \\ 1\end{array}\right) +t\left( \begin{array}{c}3 \\ 2\end{array}\right)\) (km, hours).</p>
+  <p>After 2 h: \(\vec{r}(2) =\) \(\left( \begin{array}{c}1 \\ 1\end{array}\right) +2\left( \begin{array}{c}3 \\ 2\end{array}\right) =\) \(\left( \begin{array}{c}7 \\ 5\end{array}\right)\), so the boat is at (7, 5).</p>
+  <p>After 30 min, <span style="white-space:nowrap">\(t = 0.5\):</span> \(\vec{r}(0.5) = \left( \begin{array}{c}2.5 \\ 2\end{array}\right)\), so the boat is at (2.5, 2).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> when the time is in hours, 30 minutes is <i>t</i> = 0.5, not <i>t</i> = 30.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>An object moves at constant velocity. It is at (2, 1) at <i>t</i> = 1 and at (8, 9) at <i>t</i> = 3. Find its velocity vector and its position at <i>t</i> = 0. 
+  <details class="s67-ans"><summary>Answer</summary>\(\vec{AB} = \left( \begin{array}{c}6 \\ 8\end{array}\right)\) and the time between is 2, so \(\vec{v} =\) \(\frac{1}{2}\left( \begin{array}{c}6 \\ 8\end{array}\right) =\) \(\left( \begin{array}{c}3 \\ 4\end{array}\right)\). At <span style="white-space:nowrap">\(t = 0\):</span> \(\left( \begin{array}{c}2 \\ 1\end{array}\right) -\left( \begin{array}{c}3 \\ 4\end{array}\right) = \left( \begin{array}{c}-1 \\ -3\end{array}\right)\).</details></li></ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Finding the speed, and a velocity with a given speed", syllabus="5p.s6.GE09", checks=("speed",),
+               graph=("explorer", "speedDir", "s6_m5_v7"),
+               caption="Change the two components of the velocity. The length of the arrow is the speed. Make the first component negative and see why the calculator’s angle needs a sketch.") %}
+  <ul>
+  <li>The <b>speed</b> is the length of the velocity vector. It is a number, with units such as km/h.</li>
+  <li>At constant velocity, the distance travelled is the speed times the time.</li>
+  <li>If you are asked for the velocity when you know the speed and a direction vector: <b>Step 1:</b> find the length of the direction vector. <b>Step 2:</b> divide the direction vector by its length. <b>Step 3:</b> multiply by the speed.</li>
+  <li>If you are asked for the angle between the velocity and the <i>x</i>-axis, use the inverse tangent of the second component divided by the first. Make a sketch: if the velocity points to the left, the angle with the positive <i>x</i>-axis is 180° minus the size of the angle your calculator gives (ignore its sign). For <span class="s67-nw">\(\vec{v} = \left( \begin{array}{c}-4 \\ 3\end{array}\right)\)</span> the calculator gives about \(-36.9^{\circ}\), so the angle is <span class="s67-nw">\(180^{\circ}-36.9^{\circ} = 143.1^{\circ}\).</span></li>
+  </ul>
+  <div class="s67-key">Speed: \(|\vec{v}| = \sqrt{v_1^2+v_2^2}\)<br>Distance travelled: \(|\vec{v}|\times t\)<br>Velocity with speed <i>s</i> in the direction <span style="white-space:nowrap">\(\vec{d}\):</span> \(\vec{v} = \dfrac{s}{|\vec{d}|}\,\vec{d}\)<br>Angle with the <i>x</i>-axis: \(\tan\theta= \dfrac{v_2}{v_1}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(\vec{v} = \left( \begin{array}{c}5 \\ 12\end{array}\right)\) km/h. The speed is \(\sqrt{5^2+12^2} =\) \(\sqrt{169} =\) \(13\) km/h.</p>
+  <p>The angle with the <i>x</i>-axis is <span style="white-space:nowrap">\(\tan^{-1}\frac{12}{5}\approx 67.4^{\circ}\).</span></p>
+  <p><b>Example 2.</b> A speed of 10 km/h in the direction <span style="white-space:nowrap">\(\left( \begin{array}{c}4 \\ 3\end{array}\right)\).</span> The direction vector has length <span style="white-space:nowrap">\(\sqrt{16+9} = 5\),</span> so \(\vec{v} =\) \(\frac{10}{5}\left( \begin{array}{c}4 \\ 3\end{array}\right) =\) \(\left( \begin{array}{c}8 \\ 6\end{array}\right)\) km/h.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the speed is a number, not a vector: for \(\vec{v} = \left( \begin{array}{c}5 \\ 12\end{array}\right)\) the speed is 13 km/h.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the speed of \(\vec{v} = \left( \begin{array}{c}-8 \\ 15\end{array}\right)\) km/h. 
+  <details class="s67-ans"><summary>Answer</summary>\(\sqrt{(-8)^2+15^2} =\) \(\sqrt{289} =\) \(17\) km/h.</details></li>
+  <li>Find the velocity vector with speed 26 km/h in the direction <span style="white-space:nowrap">\(\left( \begin{array}{c}5 \\ 12\end{array}\right)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>The length of \(\left( \begin{array}{c}5 \\ 12\end{array}\right)\) is 13, so \(\vec{v} =\) \(\frac{26}{13}\left( \begin{array}{c}5 \\ 12\end{array}\right) =\) \(\left( \begin{array}{c}10 \\ 24\end{array}\right)\) km/h.</details></li></ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "The path of an object, and when it reaches a line or a point", syllabus="5p.s6.GE09 5p.s6.GE01", checks=("path_point",),
+               graph=("explorer", "pathTime", "s6_m5_v7"),
+               caption="Move the time <i>t</i>. Notice when the object is on an axis, and that every position satisfies the Cartesian equation of the path. Negative times are before the start.") %}
+  <ul>
+  <li>The <b>path</b> is the line the object moves along. If you are asked for its Cartesian equation: <b>Step 1:</b> write <i>x</i> and <i>y</i> in terms of <i>t</i>. <b>Step 2:</b> make <i>t</i> the subject of one of them. <b>Step 3:</b> put it into the other one and simplify, to remove <i>t</i>.</li>
+  <li>If you are asked when the object crosses the <i>x</i>-axis, set <i>y</i> = 0 and solve for <i>t</i>, then put this <i>t</i> in to find where. For the <i>y</i>-axis, set <i>x</i> = 0.</li>
+  <li>If you are asked whether the object passes through a point, find <i>t</i> from each coordinate. It passes through the point only if both give the same <i>t</i> (as for a point on a line, see the lesson on equations of a line).</li>
+  </ul>
+  <div class="s67-key">\(x = x_0+t\,v_1\) and \(y = y_0+t\,v_2\)<br>On the <i>x</i>-axis: <span style="white-space:nowrap">\(y = 0\);</span> on the <i>y</i>-axis: \(x = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(\vec{r}(t) = \left( \begin{array}{c}-4 \\ -1\end{array}\right) +t\left( \begin{array}{c}2 \\ 1\end{array}\right)\).</p>
+  <p>Path: \(x = -4+2t\) and <span style="white-space:nowrap">\(y = -1+t\).</span> From the second, <span style="white-space:nowrap">\(t = y+1\).</span> So <span style="white-space:nowrap">\(x = -4+2(y+1)\),</span> that is <span style="white-space:nowrap">\(x-2y = -2\).</span></p>
+  <p>The <i>x</i>-axis: \(y = 0\) gives <span style="white-space:nowrap">\(t = 1\),</span> and <span style="white-space:nowrap">\(x = -4+2 = -2\).</span> The object crosses it at \((-2,0)\) at time 1.</p>
+  <p>The point (2, 2): \(-4+2t = 2\) gives <span style="white-space:nowrap">\(t = 3\),</span> and \(-1+t = 2\) gives <span style="white-space:nowrap">\(t = 3\).</span> The same <i>t</i>, so the object is there at time 3.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a time <i>t</i> &lt; 0 is before the start. Check that your <i>t</i> makes sense in the problem.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Does \(\vec{r}(t) = \left( \begin{array}{c}1 \\ -1\end{array}\right) +t\left( \begin{array}{c}3 \\ 2\end{array}\right)\) pass through (10, 4)? Through (7, 3)? If so, when? 
+  <details class="s67-ans"><summary>Answer</summary>(10, 4): \(1+3t = 10\) gives <span style="white-space:nowrap">\(t = 3\),</span> but \(-1+2t = 4\) gives <span style="white-space:nowrap">\(t = 2.5\).</span> Different, so no. (7, 3): \(t = 2\) from both coordinates, so yes, at time 2.</details></li></ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Deciding whether two objects collide", syllabus="5p.s6.GE09 5p.s6.GE04", checks=("collide",),
+               graph=("explorer", "twoShips", "s6_m5_v7"),
+               caption="Move the time and watch both ships. A passes the crossing point first and B reaches it later, so they do not collide. Then choose “ships that collide”: B now reaches (4, 3) at the same time as A.") %}
+  <ul>
+  <li>Two objects <b>collide</b> only if they are at the same place <b>at the same time</b>.</li>
+  <li>If you are asked whether they collide: <b>Step 1:</b> set the <i>x</i>-coordinates equal and solve for <i>t</i>. <b>Step 2:</b> set the <i>y</i>-coordinates equal and solve for <i>t</i>. <b>Step 3:</b> they collide only if both give the same <i>t</i>; put it in to find where.</li>
+  <li>Their paths can cross without a collision, when the objects reach the crossing point at different times.</li>
+  <li>If you are asked where the paths cross, use another letter, <i>s</i>, for the time of the second object, and solve as for intersecting lines (see the lesson on intersecting lines).</li>
+  </ul>
+  <div class="s67-key">Collision: \({\vec{r}}_A(t) = {\vec{r}}_B(t)\) for the same <i>t</i><br>Paths cross: \({\vec{r}}_A(t) = {\vec{r}}_B(s)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Two ships move with \({\vec{r}}_A(t) = \left( \begin{array}{c}0 \\ 1\end{array}\right) +t\left( \begin{array}{c}2 \\ 1\end{array}\right)\) and \({\vec{r}}_B(t) = \left( \begin{array}{c}6 \\ -2\end{array}\right) +t\left( \begin{array}{c}-1 \\ 2\end{array}\right)\) (km, hours).</p>
+  <p>Step 1: <span style="white-space:nowrap">\(2t = 6-t\),</span> so <span style="white-space:nowrap">\(t = 2\).</span> Step 2: <span style="white-space:nowrap">\(1+t = -2+2t\),</span> so <span style="white-space:nowrap">\(t = 3\).</span></p>
+  <p>Step 3: the values are different, so the ships do not collide.</p>
+  <p>Paths: \(2t = 6-s\) and \(1+t = -2+2s\) give \(t = 1.8\) and <span style="white-space:nowrap">\(s = 2.4\).</span> The paths cross at (3.6, 2.8): A is there at time 1.8 h and B at time 2.4 h.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> crossing paths do not mean a collision. Check the times.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Two objects move with \({\vec{r}}_A(t) = t\left( \begin{array}{c}1 \\ 1\end{array}\right)\) and \({\vec{r}}_B(t) = \left( \begin{array}{c}4 \\ 0\end{array}\right) +t\left( \begin{array}{c}-1 \\ 1\end{array}\right)\). Do they collide? 
+  <details class="s67-ans"><summary>Answer</summary><i>x</i>: <span style="white-space:nowrap">\(t = 4-t\),</span> so <span style="white-space:nowrap">\(t = 2\).</span> <i>y</i>: \(t = t\) holds for every <i>t</i>, so also for <span style="white-space:nowrap">\(t = 2\).</span> They collide at time 2, at (2, 2).</details></li></ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Finding when two objects are closest", syllabus="5p.s6.GE09 5p.s6.GE02", checks=("closest",),
+               graph=("explorer", "closest", "s6_m5_v7"),
+               caption="Move the time <i>t</i> and read the distance between the ships of Key idea 4. It falls to its smallest value at <i>t</i> = 2.1 h and then grows again; <i>d</i> and <i>d</i>² are smallest at the same time.") %}
+  <ul>
+  <li>Write <i>d</i>(<i>t</i>) for the distance between the two objects at time <i>t</i>.</li>
+  <li>If you are asked when two objects are closest: <b>Step 1:</b> find the vector from one object to the other at time <i>t</i>. <b>Step 2:</b> square its length to get <i>d</i>(<i>t</i>)², a quadratic in <i>t</i>. <b>Step 3:</b> the closest time is the <i>t</i> of the vertex of this parabola. <b>Step 4:</b> put this <i>t</i> into <i>d</i>(<i>t</i>)² and take the square root to get the smallest distance.</li>
+  <li>Work with <i>d</i>(<i>t</i>)², not <i>d</i>(<i>t</i>): it is smallest at the same time, and it has no square root. You can also set its derivative equal to 0.</li>
+  <li>Give the answer in words with units, for example: the ships are closest after 2 h 6 min, about 950 m apart.</li>
+  </ul>
+  <div class="s67-key">\(d(t)^2 =\) \(|{\vec{r}}_B(t)-{\vec{r}}_A(t)|^2 =\) \(at^2+bt+c\)<br>Closest at the vertex: \(t = -\dfrac{b}{2a}\)</div>
+  <div class="s67-ex">
+  <p><b>Example</b> (the ships A and B of Key idea 4).</p>
+  <p>Step 1: \({\vec{r}}_B(t)-{\vec{r}}_A(t) = \left( \begin{array}{c}6-3t \\ t-3\end{array}\right)\).</p>
+  <p>Step 2: \(d(t)^2 =\) \((6-3t)^2+(t-3)^2 =\) <span class="s67-nw">\(10t^2-42t+45\).</span></p>
+  <p>Step 3: the vertex is at \(t = \frac{42}{20} = 2.1\) h, that is 2 h 6 min.</p>
+  <p>Step 4: <span style="white-space:nowrap">\(d(2.1)^2 = 0.9\),</span> so \(d = \sqrt{0.9}\approx 0.95\) km.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the vertex gives the smallest value of <i>d</i>(<i>t</i>)². Take the square root at the end to get the distance.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Two objects move with \({\vec{r}}_A(t) = t\left( \begin{array}{c}2 \\ 0\end{array}\right)\) and \({\vec{r}}_B(t) = \left( \begin{array}{c}0 \\ 4\end{array}\right) +t\left( \begin{array}{c}0 \\ -2\end{array}\right)\). Find when they are closest, and the smallest distance. 
+  <details class="s67-ans"><summary>Answer</summary>\({\vec{r}}_B-{\vec{r}}_A = \left( \begin{array}{c}-2t \\ 4-2t\end{array}\right)\), so <span style="white-space:nowrap">\(d(t)^2 = 8t^2-16t+16\).</span> The vertex is at <span style="white-space:nowrap">\(t = \frac{16}{16} = 1\),</span> where \(d^2 = 8\) and <span style="white-space:nowrap">\(d = \sqrt{8}\approx 2.83\).</span></details></li></ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Positions", syllabus="5p.s6.GE09") %}
+  <p>A boat moves with \(\vec{r}(t) = \left( \begin{array}{c}2 \\ -1\end{array}\right) +t\left( \begin{array}{c}3 \\ 4\end{array}\right)\) (km, hours).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find its position at <i>t</i> = 0, <i>t</i> = 2 and <i>t</i> = 0.5.</li>
+  <li><b class="pl">(b)</b>Find its speed.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\((2,-1)\),</span> <span style="white-space:nowrap">\((8,7)\),</span> <span style="white-space:nowrap">\((3.5,1)\);</span> (b) 5 km/h</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">position at a given time, speed</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Put each time into <span style="white-space:nowrap">\(\vec{r}(t)\):</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(t = 0\):</span> \(\vec{r}(0) = \left( \begin{array}{c}2 \\ -1\end{array}\right)\), the point <span style="white-space:nowrap">\((2,-1)\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(t = 2\):</span> \(\left( \begin{array}{c}2 \\ -1\end{array}\right) +2\left( \begin{array}{c}3 \\ 4\end{array}\right) = \left( \begin{array}{c}8 \\ 7\end{array}\right)\), the point <span style="white-space:nowrap">\((8,7)\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(t = 0.5\):</span> \(\left( \begin{array}{c}2 \\ -1\end{array}\right) +0.5\left( \begin{array}{c}3 \\ 4\end{array}\right) = \left( \begin{array}{c}3.5 \\ 1\end{array}\right)\), the point <span style="white-space:nowrap">\((3.5,1)\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The velocity is <span style="white-space:nowrap">\(\vec{v} = \left( \begin{array}{c}3 \\ 4\end{array}\right)\),</span> so the speed is \(|\vec{v}| = \sqrt{3^2+4^2} = 5\) km/h.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\((2,-1)\),</span> <span style="white-space:nowrap">\((8,7)\),</span> <span style="white-space:nowrap">\((3.5,1)\);</span> (b) 5 km/h</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Velocity from two positions", syllabus="5p.s6.GE09") %}
+  <p>An object moves at constant velocity. It is at (1, 2) at \(t = 0\) and at (10, −10) at \(t = 3\) (km, hours).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find its velocity vector and its speed.</li>
+  <li><b class="pl">(b)</b>Write its position vector <span style="white-space:nowrap">\(\vec{r}(t)\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span style="white-space:nowrap">\(\vec{v} = \left( \begin{array}{c}3 \\ -4\end{array}\right)\),</span> 5 km/h <b>(b)</b> \(\vec{r}(t) = \left( \begin{array}{c}1 \\ 2\end{array}\right) +t\left( \begin{array}{c}3 \\ -4\end{array}\right)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">velocity from two positions</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>From \((1,2)\) to <span style="white-space:nowrap">\((10,-10)\):</span> <span style="white-space:nowrap">\(\left( \begin{array}{c}9 \\ -12\end{array}\right)\),</span> in 3 hours.</p></li>
+  <li>
+  <p>\(\vec{v} =\) \(\frac{1}{3}\left( \begin{array}{c}9 \\ -12\end{array}\right) =\) \(\left( \begin{array}{c}3 \\ -4\end{array}\right)\) km/h.</p></li>
+  <li>
+  <p>Speed: \(\sqrt{3^2+(-4)^2} = 5\) km/h.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>At \(t = 0\) the object is at <span style="white-space:nowrap">\((1,2)\),</span> so \(\vec{r}(t) = \left( \begin{array}{c}1 \\ 2\end{array}\right) +t\left( \begin{array}{c}3 \\ -4\end{array}\right)\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(\vec{v} = \left( \begin{array}{c}3 \\ -4\end{array}\right)\),</span> 5 km/h; (b) \(\vec{r}(t) = \left( \begin{array}{c}1 \\ 2\end{array}\right) +t\left( \begin{array}{c}3 \\ -4\end{array}\right)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Speed and direction", calc=True, syllabus="5p.s6.GE09") %}
+  <p>An object has velocity \(\vec{v} = \left( \begin{array}{c}6 \\ 8\end{array}\right)\) km/h.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find its speed.</li>
+  <li><b class="pl">(b)</b>Find the angle between \(\vec{v}\) and the <i>x</i>-axis.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 10 km/h <b>(b)</b> \(\approx 53.1^{\circ}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">speed, angle with the x-axis</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(|\vec{v}| =\) \(\sqrt{6^2+8^2} =\) \(\sqrt{100} =\) \(10\) km/h.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\vec{v}\) points up and to the right, so <span style="white-space:nowrap">\(\tan\theta= \frac{8}{6}\).</span></p></li>
+  <li>
+  <p>\(\theta= \tan^{-1}\frac{8}{6}\approx 53.13^{\circ}\), about <span style="white-space:nowrap">\(53.1^{\circ}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 10 km/h; (b) \(\approx 53.1^{\circ}\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Velocity from a speed", syllabus="5p.s6.GE09") %}
+  <p>A ship leaves the origin at speed 15 km/h in the direction <span style="white-space:nowrap">\(\left( \begin{array}{c}3 \\ 4\end{array}\right)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find its velocity vector.</li>
+  <li><b class="pl">(b)</b>Find its position after 2 hours and the distance travelled.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> \(\left( \begin{array}{c}9 \\ 12\end{array}\right)\) km/h <b>(b)</b> <span style="white-space:nowrap">\((18,24)\),</span> 30 km</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">velocity with a given speed</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The direction vector has length <span style="white-space:nowrap">\(\sqrt{3^2+4^2} = 5\).</span></p></li>
+  <li>
+  <p>\(\vec{v} =\) \(\frac{15}{5}\left( \begin{array}{c}3 \\ 4\end{array}\right) =\) \(3\left( \begin{array}{c}3 \\ 4\end{array}\right) =\) \(\left( \begin{array}{c}9 \\ 12\end{array}\right)\) km/h.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\vec{r}(2) =\) \(2\left( \begin{array}{c}9 \\ 12\end{array}\right) =\) \(\left( \begin{array}{c}18 \\ 24\end{array}\right)\): the ship is at <span style="white-space:nowrap">\((18,24)\).</span></p></li>
+  <li>
+  <p>Distance: speed × time \(= 15\times 2 = 30\) km (check: \(\sqrt{18^2+24^2} = 30\)).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\left( \begin{array}{c}9 \\ 12\end{array}\right)\) km/h; (b) <span style="white-space:nowrap">\((18,24)\),</span> 30 km</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "The path", syllabus="5p.s6.GE09 5p.s6.GE01") %}
+  <p>An object moves with \(\vec{r}(t) = \left( \begin{array}{c}-3 \\ 4\end{array}\right) +t\left( \begin{array}{c}2 \\ -1\end{array}\right)\) (km, hours).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the Cartesian equation of the path.</li>
+  <li><b class="pl">(b)</b>When and where does the object cross the <i>x</i>-axis and the <i>y</i>-axis?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\(x+2y = 5\);</span> (b) <i>x</i>-axis at <span style="white-space:nowrap">\(t = 4\),</span> <span style="white-space:nowrap">\((5,0)\);</span> <i>y</i>-axis at <span style="white-space:nowrap">\(t = 1.5\),</span> \((0,2.5)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Cartesian equation, crossing the axes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x = -3+2t\) and <span style="white-space:nowrap">\(y = 4-t\).</span></p></li>
+  <li>
+  <p>From the second, <span style="white-space:nowrap">\(t = 4-y\).</span></p></li>
+  <li>
+  <p>So <span style="white-space:nowrap">\(x = -3+2(4-y) = 5-2y\),</span> that is <span style="white-space:nowrap">\(x+2y = 5\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>x</i>-axis: \(y = 0\) gives <span style="white-space:nowrap">\(4-t = 0\),</span> so <span style="white-space:nowrap">\(t = 4\).</span> Then <span style="white-space:nowrap">\(x = -3+8 = 5\):</span> the point \((5,0)\) at <span style="white-space:nowrap">\(t = 4\).</span></p></li>
+  <li>
+  <p><i>y</i>-axis: \(x = 0\) gives <span style="white-space:nowrap">\(-3+2t = 0\),</span> so <span style="white-space:nowrap">\(t = 1.5\).</span> Then <span style="white-space:nowrap">\(y = 4-1.5 = 2.5\):</span> the point \((0,2.5)\) at <span style="white-space:nowrap">\(t = 1.5\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(x+2y = 5\);</span> (b) <i>x</i>-axis at <span style="white-space:nowrap">\(t = 4\),</span> <span style="white-space:nowrap">\((5,0)\);</span> <i>y</i>-axis at <span style="white-space:nowrap">\(t = 1.5\),</span> \((0,2.5)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Passing through a point", syllabus="5p.s6.GE09 5p.s6.GE01") %}
+  <p>An object moves with \(\vec{r}(t) = \left( \begin{array}{c}1 \\ -2\end{array}\right) +t\left( \begin{array}{c}2 \\ 3\end{array}\right)\) (km, hours).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Does the object pass through (7, 7)? If so, when?</li>
+  <li><b class="pl">(b)</b>Does it pass through (5, 5)?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) yes, at <span style="white-space:nowrap">\(t = 3\);</span> (b) no</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the same t from both coordinates</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><i>x</i>: \(1+2t = 7\) gives <span style="white-space:nowrap">\(t = 3\).</span></p></li>
+  <li>
+  <p><i>y</i>: \(-2+3t = 7\) gives <span style="white-space:nowrap">\(t = 3\).</span></p></li>
+  <li>
+  <p>The same <i>t</i>, so yes: the object passes through \((7,7)\) at <span style="white-space:nowrap">\(t = 3\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>x</i>: \(1+2t = 5\) gives <span style="white-space:nowrap">\(t = 2\).</span> <i>y</i>: \(-2+3t = 5\) gives <span style="white-space:nowrap">\(t = \frac{7}{3}\).</span></p></li>
+  <li>
+  <p>Different values, so no: the object does not pass through <span style="white-space:nowrap">\((5,5)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) yes, at <span style="white-space:nowrap">\(t = 3\);</span> (b) no</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Crossing paths", syllabus="5p.s6.GE09 5p.s6.GE04") %}
+  <p>Two objects move with \({\vec{r}}_A(t) = t\left( \begin{array}{c}4 \\ 2\end{array}\right)\) and \({\vec{r}}_B(t) = \left( \begin{array}{c}10 \\ -4\end{array}\right) +t\left( \begin{array}{c}-1 \\ 3\end{array}\right)\) (km, hours).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that A and B never collide.</li>
+  <li><b class="pl">(b)</b>Find the point where their paths cross.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> \(t = 2\) and <span style="white-space:nowrap">\(t = 4\):</span> no collision <b>(b)</b> \(\left( \frac{52}{7},\frac{26}{7}\right) \approx(7.43,3.71)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">collision test, crossing point</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Same time, <i>x</i>: <span style="white-space:nowrap">\(4t = 10-t\),</span> so <span style="white-space:nowrap">\(t = 2\).</span></p></li>
+  <li>
+  <p>Same time, <i>y</i>: <span style="white-space:nowrap">\(2t = -4+3t\),</span> so <span style="white-space:nowrap">\(t = 4\).</span></p></li>
+  <li>
+  <p>Different values of <i>t</i>, so A and B are never at the same place at the same time: they never collide.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Use <i>s</i> for the time of B: \(4t = 10-s\) and <span style="white-space:nowrap">\(2t = -4+3s\).</span></p></li>
+  <li>
+  <p>From the first, <span style="white-space:nowrap">\(s = 10-4t\).</span> Then <span style="white-space:nowrap">\(2t = -4+30-12t\),</span> so \(14t = 26\) and \(t = \frac{13}{7}\) (and \(s = \frac{18}{7}\)).</p></li>
+  <li>
+  <p>The point is \(\frac{13}{7}\left( \begin{array}{c}4 \\ 2\end{array}\right) = \left( \frac{52}{7},\frac{26}{7}\right) \approx(7.43,3.71)\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(t = 2\) and <span style="white-space:nowrap">\(t = 4\):</span> no collision; (b) \(\left( \frac{52}{7},\frac{26}{7}\right) \approx(7.43,3.71)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "A collision", syllabus="5p.s6.GE09 5p.s6.GE04") %}
+  <p>Two objects move with \({\vec{r}}_A(t) = \left( \begin{array}{c}1 \\ 2\end{array}\right) +t\left( \begin{array}{c}2 \\ 1\end{array}\right)\) and \({\vec{r}}_B(t) = \left( \begin{array}{c}7 \\ -4\end{array}\right) +t\left( \begin{array}{c}-1 \\ 4\end{array}\right)\) (km, hours).</p>
+  <p>Show that A and B collide, and find when and where.</p>
+  {% call S.reveal("Answers") %}<p>they collide at <span style="white-space:nowrap">\(t = 2\),</span> at \((5,4)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">collision test</p>
+  <ol class="s67-steps">
+  <li>
+  <p><i>x</i>: <span style="white-space:nowrap">\(1+2t = 7-t\),</span> so \(3t = 6\) and <span style="white-space:nowrap">\(t = 2\).</span></p></li>
+  <li>
+  <p><i>y</i>: <span style="white-space:nowrap">\(2+t = -4+4t\),</span> so \(3t = 6\) and <span style="white-space:nowrap">\(t = 2\).</span></p></li>
+  <li>
+  <p>The same <i>t</i>, so A and B collide at <span style="white-space:nowrap">\(t = 2\).</span></p></li>
+  <li>
+  <p>Where: \({\vec{r}}_A(2) =\) \(\left( \begin{array}{c}1 \\ 2\end{array}\right) +2\left( \begin{array}{c}2 \\ 1\end{array}\right) =\) \(\left( \begin{array}{c}5 \\ 4\end{array}\right)\) (check: \({\vec{r}}_B(2) =\) \(\left( \begin{array}{c}7-2 \\ -4+8\end{array}\right) =\) \(\left( \begin{array}{c}5 \\ 4\end{array}\right)\)).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> they collide at <span style="white-space:nowrap">\(t = 2\),</span> at \((5,4)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Closest approach", calc=True, syllabus="5p.s6.GE09 5p.s6.GE02") %}
+  <p>Two objects move with \({\vec{r}}_A(t) = t\left( \begin{array}{c}1 \\ 2\end{array}\right)\) and \({\vec{r}}_B(t) = \left( \begin{array}{c}6 \\ 0\end{array}\right) +t\left( \begin{array}{c}-1 \\ 1\end{array}\right)\) (km, hours). Let <i>d</i>(<i>t</i>) be the distance between A and B at time <i>t</i>.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <span style="white-space:nowrap">\(d(t)^2 = 5t^2-24t+36\).</span></li>
+  <li><b class="pl">(b)</b>Find the time when A and B are closest, and the smallest distance.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> \(d(t)^2 = 5t^2-24t+36\) (shown) <b>(b)</b> \(t = 2.4\) h (2 h 24 min), \(d\approx 2.68\) km</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">d(t)², vertex</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\({\vec{r}}_B(t)-{\vec{r}}_A(t) =\) \(\left( \begin{array}{c}6-t-t \\ t-2t\end{array}\right) =\) \(\left( \begin{array}{c}6-2t \\ -t\end{array}\right)\).</p></li>
+  <li>
+  <p>\(d(t)^2 =\) \((6-2t)^2+(-t)^2 =\) \(36-24t+4t^2+t^2 =\) \(5t^2-24t+36\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The vertex of <span style="white-space:nowrap">\(5t^2-24t+36\):</span> \(t = \frac{24}{2\cdot 5} = 2.4\) h, that is 2 h 24 min.</p></li>
+  <li>
+  <p>\(d(2.4)^2 =\) \(5\cdot 2.4^2-24\cdot 2.4+36 =\) \(28.8-57.6+36 =\) \(7.2\).</p></li>
+  <li>
+  <p>\(d = \sqrt{7.2}\approx 2.68\) km. A and B are closest after 2 h 24 min, about 2.68 km apart.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(d(t)^2 = 5t^2-24t+36\) (shown); (b) \(t = 2.4\) h (2 h 24 min), \(d\approx 2.68\) km</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Meeting a ship", calc=True, syllabus="5p.s6.GE09") %}
+  <p>A ship moves with \({\vec{r}}_S(t) = \left( \begin{array}{c}10 \\ 0\end{array}\right) +t\left( \begin{array}{c}0 \\ 3\end{array}\right)\) (km, hours). A boat leaves the origin at <span style="white-space:nowrap">\(t = 0\),</span> moves at constant velocity and meets the ship at <span style="white-space:nowrap">\(t = 2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Where do they meet?</li>
+  <li><b class="pl">(b)</b>Find the velocity and the speed of the boat.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\((10,6)\);</span> (b) \(\left( \begin{array}{c}5 \\ 3\end{array}\right)\) km/h, \(\sqrt{34}\approx 5.83\) km/h</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">velocity from two positions</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>They meet where the ship is at <span style="white-space:nowrap">\(t = 2\):</span> \({\vec{r}}_S(2) =\) \(\left( \begin{array}{c}10 \\ 0\end{array}\right) +2\left( \begin{array}{c}0 \\ 3\end{array}\right) =\) \(\left( \begin{array}{c}10 \\ 6\end{array}\right)\), the point <span style="white-space:nowrap">\((10,6)\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The boat goes from \((0,0)\) to \((10,6)\) in 2 hours: \(\vec{v} =\) \(\frac{1}{2}\left( \begin{array}{c}10 \\ 6\end{array}\right) =\) \(\left( \begin{array}{c}5 \\ 3\end{array}\right)\) km/h.</p></li>
+  <li>
+  <p>Speed: \(\sqrt{5^2+3^2} = \sqrt{34}\approx 5.83\) km/h.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\((10,6)\);</span> (b) \(\left( \begin{array}{c}5 \\ 3\end{array}\right)\) km/h, \(\sqrt{34}\approx 5.83\) km/h</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "BAC-style: two ships", calc=True, syllabus="5p.s6.GE09 5p.s6.GE04 5p.s6.GE02") %}
+  <p>Two ships P and Q move with \({\vec{r}}_P(t) = \left( \begin{array}{c}-4 \\ 2\end{array}\right) +t\left( \begin{array}{c}3 \\ 1\end{array}\right)\) and \({\vec{r}}_Q(t) = \left( \begin{array}{c}6 \\ -3\end{array}\right) +t\left( \begin{array}{c}-1 \\ 2\end{array}\right)\) (km, hours).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the speed of each ship.</li>
+  <li><b class="pl">(b)</b>Find the Cartesian equation of the path of P.</li>
+  <li><b class="pl">(c)</b>Find where the paths cross. Do the ships collide?</li>
+  <li><b class="pl">(d)</b>Show that the square of the distance between the ships at time <i>t</i> is <span style="white-space:nowrap">\(17t^2-90t+125\).</span> Find the time when the ships are closest, and the smallest distance between them.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) P: \(\sqrt{10}\approx 3.16\) km/h, Q: \(\sqrt{5}\approx 2.24\) km/h; (b) <span style="white-space:nowrap">\(x-3y = -10\);</span> (c) \(\left( \frac{17}{7},\frac{29}{7}\right) \approx(2.43,4.14)\), no collision; (d) \(t = \frac{45}{17}\approx 2.65\) h, \(d = \frac{10}{\sqrt{17}}\approx 2.43\) km</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">speed, path, crossing, closest approach</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>P: \(\sqrt{3^2+1^2} = \sqrt{10}\approx 3.16\) km/h.</p></li>
+  <li>
+  <p>Q: \(\sqrt{(-1)^2+2^2} = \sqrt{5}\approx 2.24\) km/h.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(x = -4+3t\) and <span style="white-space:nowrap">\(y = 2+t\).</span> From the second, <span style="white-space:nowrap">\(t = y-2\).</span></p></li>
+  <li>
+  <p>So <span style="white-space:nowrap">\(x = -4+3(y-2) = 3y-10\),</span> that is <span style="white-space:nowrap">\(x-3y = -10\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Use <i>s</i> for the time of Q: \(-4+3t = 6-s\) and <span style="white-space:nowrap">\(2+t = -3+2s\).</span></p></li>
+  <li>
+  <p>From the first, <span style="white-space:nowrap">\(s = 10-3t\).</span> Then <span style="white-space:nowrap">\(2+t = -3+20-6t\),</span> so \(7t = 15\) and <span style="white-space:nowrap">\(t = \frac{15}{7}\),</span> <span style="white-space:nowrap">\(s = \frac{25}{7}\).</span></p></li>
+  <li>
+  <p>The paths cross at \(\left( -4+\frac{45}{7},\,2+\frac{15}{7}\right) =\) \(\left( \frac{17}{7},\frac{29}{7}\right) \approx\) \((2.43,4.14)\).</p></li>
+  <li>
+  <p>P is there at \(t\approx 2.14\) h and Q at \(t\approx 3.57\) h: different times, so the ships do not collide.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\({\vec{r}}_Q(t)-{\vec{r}}_P(t) = \left( \begin{array}{c}10-4t \\ t-5\end{array}\right)\).</p></li>
+  <li>
+  <p>\(d(t)^2 =\) \((10-4t)^2+(t-5)^2 =\) \(100-80t+16t^2+t^2-10t+25 =\) \(17t^2-90t+125\).</p></li>
+  <li>
+  <p>Vertex: \(t =\) \(\frac{90}{34} =\) \(\frac{45}{17}\approx 2.65\) h, about 2 h 39 min.</p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(d^2 = \frac{100}{17}\approx 5.88\),</span> so \(d = \frac{10}{\sqrt{17}}\approx 2.43\) km. The ships are closest after about 2 h 39 min, about 2.43 km apart.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) P: \(\sqrt{10}\approx 3.16\) km/h, Q: \(\sqrt{5}\approx 2.24\) km/h; (b) <span style="white-space:nowrap">\(x-3y = -10\);</span> (c) \(\left( \frac{17}{7},\frac{29}{7}\right) \approx(2.43,4.14)\), no collision; (d) \(t = \frac{45}{17}\approx 2.65\) h, \(d = \frac{10}{\sqrt{17}}\approx 2.43\) km</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_v7",)) }}
+{% endblock %}

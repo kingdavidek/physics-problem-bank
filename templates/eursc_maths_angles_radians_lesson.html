@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Degrees and Radians – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("The radian as an angle measured by arc length on the unit circle, converting between degrees and radians, and the exact sine, cosine and tangent of the standard angles.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s5.G01 6p.s5.G01">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Radians</summary>
+  <div class="lesson-section-body">
+    <p>On a circle of radius 1, an angle of 1 <strong>radian</strong> at the centre cuts off an arc of length 1. So on the unit circle the angle in radians is the arc length, and a full turn, the whole circumference, is \(2\pi\) radians.</p>
+    <p class="lesson-callout lesson-callout--formula">\(360° = 2\pi\) rad &nbsp;·&nbsp; \(180° = \pi\) rad &nbsp;·&nbsp; 1 rad ≈ 57.3°</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>How many radians make a full turn?</p>
+        <button class="btn mcq-btn" data-letter="A">π</button>
+        <button class="btn mcq-btn" data-letter="B">2π</button>
+        <button class="btn mcq-btn" data-letter="C">360</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{\pi}{2}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.G01 6p.s5.G01">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Converting</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">degrees → radians: \(\times \frac{\pi}{180}\) &nbsp;·&nbsp; radians → degrees: \(\times \frac{180}{\pi}\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(45° = \frac{45\pi}{180} = \frac{\pi}{4}\), \(120° = \frac{2\pi}{3}\), and \(2\text{ rad} = \frac{360°}{\pi} \approx 114.6°\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>What is 150° in radians?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{5\pi}{3}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{3\pi}{5}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\frac{5\pi}{12}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{5\pi}{6}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.G01 6p.s5.G01">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Exact values</summary>
+  <div class="lesson-section-body">
+    <p>Half a square (sides 1, 1, \(\sqrt{2}\)) gives the 45° values; half an equilateral triangle of side 2 (sides 1, \(\sqrt{3}\), 2) gives the 30° and 60° values.</p>
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th>angle</th><th>0</th><th>30° = \(\frac{\pi}{6}\)</th><th>45° = \(\frac{\pi}{4}\)</th><th>60° = \(\frac{\pi}{3}\)</th><th>90° = \(\frac{\pi}{2}\)</th></tr></thead>
+      <tbody>
+        <tr><th>sin</th><td>0</td><td>\(\frac{1}{2}\)</td><td>\(\frac{\sqrt{2}}{2}\)</td><td>\(\frac{\sqrt{3}}{2}\)</td><td>1</td></tr>
+        <tr><th>cos</th><td>1</td><td>\(\frac{\sqrt{3}}{2}\)</td><td>\(\frac{\sqrt{2}}{2}\)</td><td>\(\frac{1}{2}\)</td><td>0</td></tr>
+        <tr><th>tan</th><td>0</td><td>\(\frac{\sqrt{3}}{3}\)</td><td>1</td><td>\(\sqrt{3}\)</td><td>undefined</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>What is the exact value of \(\cos 60°\)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{\sqrt{3}}{2}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{\sqrt{2}}{2}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\frac{1}{2}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\sqrt{3}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.G01 6p.s5.G01">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Degree mode and radian mode</summary>
+  <div class="lesson-section-body">
+    <p>A calculator reads every angle in its current mode. In radian mode, sin 30 is the sine of 30 radians (about −0.988), not of 30°. Check the D or R on the display before any trigonometry; GeoGebra reads angles in radians unless they carry the ° sign.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>The calculator is in radian mode. Which input gives the sine of 30°?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\sin\left(\frac{\pi}{6}\right)\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\sin(30)\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\sin\left(\frac{\pi}{3}\right)\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\sin(30\pi)\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Radians</h4>
+      <ul>
+        <li>\(180° = \pi\)</li>
+        <li>Unit circle: angle = arc length</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Exact sines</h4>
+      <ul>
+        <li>\(\frac{1}{2}, \frac{\sqrt{2}}{2}, \frac{\sqrt{3}}{2}\) for 30°, 45°, 60°</li>
+        <li>cos: the same list backwards</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

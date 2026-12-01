@@ -1,0 +1,513 @@
+{#- 3p_random_variables: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_R1_Random_Variables_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
+
+{{ S.hero("How to describe a random quantity: the table of its values and probabilities, its expected value, and how spread out it is; then how to use these to judge a game or compare two choices.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "The probability distribution of a random variable", syllabus="3p.s6.SP12 3p.s6.SP13", checks=("no_boys",),
+               figure_name="3p_random_variables_girls",
+               caption="The distribution of the number of girls <i>X</i> in the example, as a bar chart. The bars add up to 1.", open=True) %}
+  <ul>
+  <li>A <b>random variable</b> <i>X</i> gives a number to each outcome of an experiment, for example the number of heads, the prize won or the number of throws.</li>
+  <li>Its <b>probability distribution</b> is a table: the values of <i>X</i> in the first row and their probabilities in the second.</li>
+  <li>If you are asked for the distribution of <i>X</i>: <b>Step 1:</b> list the values <i>X</i> can take. <b>Step 2:</b> find the probability of each value by counting, with a grid or with a tree diagram (the lessons on counting and on probability). <b>Step 3:</b> write them in a table and check that they add up to 1.</li>
+  <li>If all <i>n</i> values are equally likely (for example a spinner with equal sectors), <i>X</i> has a <b>discrete uniform distribution</b>: each value has the same probability (see the box).</li>
+  </ul>
+  <div class="s67-key">Each probability is between 0 and 1, and \(P(X = x_1)+P(X = x_2)+\cdots= 1\)<br>Discrete uniform, <i>n</i> values: \(P(X = x) = \dfrac{1}{n}\) for each value</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A group has 3 girls and 2 boys. Two of them are chosen at random, and <i>X</i> is the number of girls chosen.</p>
+  <p>There are \(\binom{5}{2} = 10\) possible pairs, all equally likely. <i>X</i> can be 0, 1 or 2.<br>
+  <i>X</i> = 0: both boys, 1 pair, so \(P(X = 0) = \frac{1}{10} = 0.1\).<br>
+  <i>X</i> = 1: one of 3 girls and one of 2 boys, \(3\times 2 = 6\) pairs, so \(P(X = 1) = 0.6\).<br>
+  <i>X</i> = 2: \(\binom{3}{2} = 3\) pairs, so \(P(X = 2) = 0.3\). Check: \(0.1+0.6+0.3 = 1\).</p>
+  <table class="s67-data"><tbody>
+  <tr><th>\(x\)</th><td>0</td><td>1</td><td>2</td></tr>
+  <tr><th>\(P(X = x)\)</th><td>0.1</td><td>0.6</td><td>0.3</td></tr></tbody></table></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> check that the probabilities add up to 1 before you use the table. If they do not, a value or a probability is missing.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A spinner has 4 equal sectors numbered 1 to 4, and <i>X</i> is the number it stops on. Write the distribution of <i>X</i>. 
+  <details class="s67-ans"><summary>Answer</summary>A discrete uniform distribution: \(P(X = 1) =\) \(P(X = 2) =\) \(P(X = 3) =\) \(P(X = 4) =\) \(\frac{1}{4}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "An unknown probability, and probabilities such as P(X ≥ 2)", syllabus="3p.s6.SP12", checks=("find_k",),
+               graph=("explorer", "rv_table", "s6_m3_r1"),
+               caption="Choose an experiment and move <i>a</i>. Add the shaded bars to get <i>P</i>(<i>X</i> ≥ <i>a</i>). Notice that all the bars always add up to 1.") %}
+  <ul>
+  <li>If one probability is unknown (for example <i>k</i>): <b>Step 1:</b> add all the probabilities. <b>Step 2:</b> set the sum equal to 1 and solve for <i>k</i>.</li>
+  <li>If you are asked for a probability such as <span style="white-space:nowrap"><i>P</i>(<i>X</i> ≥ 2)</span>, add the probabilities of all the values that are allowed: 2, 3, and so on.</li>
+  <li data-origin="added">If many values are allowed, the complement can be quicker: <span class="s67-nw">\(P(X\ge 1) = 1-P(X = 0)\).</span></li>
+  </ul>
+  <div class="s67-key">\(P(X\ge 2) =\) \(P(X = 2)+P(X = 3)+\ldots\)</div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example 1.</b> <i>X</i> takes the values 0, 1 and 2 with probabilities 0.5, \(2k\) and \(k\). Then \(0.5+3k = 1\), so <span class="s67-nw">\(k = \tfrac{1}{6}\).</span></p>
+  <p><b>Example 2.</b> In the girls example of Key idea 1, at least one girl: \(P(X\ge 1) = 0.6+0.3 = 0.9\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> <span style="white-space:nowrap"><i>P</i>(<i>X</i> &gt; 1)</span> does not include the value 1, but <span style="white-space:nowrap"><i>P</i>(<i>X</i> ≥ 1)</span> does.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><i>X</i> takes the values 1, 2 and 3 with probabilities 0.1, <i>k</i> and 4<i>k</i>. Find <i>k</i>. 
+  <details class="s67-ans"><summary>Answer</summary>\(0.1+k+4k = 1\), so \(5k = 0.9\) and \(k = 0.18\).</details></li>
+  <li><i>X</i> takes the values 0, 1, 2 and 3 with probabilities 0.4, 0.35, 0.15 and 0.1. Find <span style="white-space:nowrap"><i>P</i>(<i>X</i> ≥ 2)</span>. 
+  <details class="s67-ans"><summary>Answer</summary>\(P(X\ge 2) = 0.15+0.1 = 0.25\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
+{% call S.idea(3, "The expected value: the long-run mean", syllabus="3p.s6.SP13", checks=("expected_value",)) %}
+  <ul>
+  <li>The <b>expected value</b> <i>E</i>(<i>X</i>) is the long-run mean: the average value of <i>X</i> if the experiment is repeated many times. Find it with the formula in the box.</li>
+  <li><i>E</i>(<i>X</i>) does not have to be a possible value of <i>X</i>: a game that pays 0 € or 1 € with equal chances pays 0.50 € on average.</li>
+  <li>If the table or bar chart is symmetric about a middle value, <i>E</i>(<i>X</i>) is that middle value.</li>
+  </ul>
+  <div class="s67-key">\(E(X) =\) \(x_1\,P(X = x_1)+x_2\,P(X = x_2)+\ldots\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A die game pays 6 € for a six, 2 € for a 4 or a 5, and nothing otherwise. Find the expected prize.</p>
+  <p><i>X</i> is the prize: 6 € with probability \(\frac{1}{6}\), 2 € with probability \(\frac{2}{6}\), 0 € with probability \(\frac{3}{6}\).<br>
+  \(E(X) = 6\times\frac{1}{6}+2\times\frac{2}{6}+0\times\frac{3}{6}\) \(= \frac{5}{3}\approx 1.67\) €.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> multiply each value by its probability before you add. The plain average of the values, \(\frac{6+2+0}{3}\), ignores how likely each value is.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><i>X</i> takes the values 1, 2 and 3 with probabilities 0.2, 0.5 and 0.3. Find <i>E</i>(<i>X</i>). 
+  <details class="s67-ans"><summary>Answer</summary>\(E(X) =\) \(1\times 0.2+2\times 0.5+3\times 0.3 =\) \(2.1\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, second part -#}
+{% call S.idea(4, "Fair games: the expected gain", syllabus="3p.s6.SP14 3p.s6.SP13", checks=("expected_gain",),
+               graph=("explorer", "expected_gain", "s6_m3_r1"),
+               caption="Choose a game and move the stake. <i>E</i>(<i>X</i>) is where the bars balance. Notice that the game is fair only when the stake is equal to <i>E</i>(<i>X</i>).") %}
+  <ul>
+  <li>In a game, the <b>stake</b> is what you pay to play. Your <b>gain</b> is what you receive minus what you pay; it is negative when you lose money. The game is <b>fair</b> when the expected gain is 0, so a fair stake is equal to <i>E</i>(<i>X</i>).</li>
+  <li>If a prize or a probability is unknown and you are told the expected gain (0 for a fair game): <b>Step 1:</b> write <i>E</i>(<i>X</i>) with the unknown. <b>Step 2:</b> subtract the stake and set the result equal to the expected gain you are given. <b>Step 3:</b> solve.</li>
+  <li>Over many games, multiply the expected gain by the number of games to estimate the total gain.</li>
+  </ul>
+  <div class="s67-key">expected gain = \(E(X)\) − stake<br>fair game: expected gain = 0<br>total gain over <i>n</i> games ≈ <i>n</i> × expected gain</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> In the die game of Key idea 3, a player pays 2 € to play. A six wins 6 €, a 4 or a 5 wins 2 €, anything else wins nothing. Is the game fair?</p>
+  <p>The expected prize is \(E(X) = \frac{5}{3}\approx 1.67\) €.<br>
+  Expected gain: \(\frac{5}{3}-2 = -\frac{1}{3}\approx-0.33\) €. Not fair: on average the player loses about 0.33 € per game.<br>
+  A stake of \(\frac{5}{3}\approx 1.67\) € would make the game fair.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> subtract the stake. A game is fair when the expected gain is 0, not when <i>E</i>(<i>X</i>) is 0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A game costs 1 €. You win 5 € with probability 0.1 and nothing otherwise. Find the expected gain. Is the game fair? 
+  <details class="s67-ans"><summary>Answer</summary>\(E(X) = 5\times 0.1 = 0.5\) €, so the expected gain is \(0.5-1 = -0.5\) €. Not fair: the player loses 0.50 € per game on average.</details></li>
+  <li>A game costs 1 €. A six on a die wins <i>a</i> €, anything else wins nothing. Find <i>a</i> so that the game is fair. 
+  <details class="s67-ans"><summary>Answer</summary>\(E(X) = a\times\frac{1}{6}\). Fair: \(\frac{a}{6}-1 = 0\), so \(a = 6\) €.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(5, "Standard deviation: how spread out the values are", syllabus="3p.s6.SP13 3p.s6.SP15", checks=("sd_two_values",),
+               graph=("explorer", "spread", "s6_m3_r1"),
+               caption="Move <i>d</i> to push the outer values away from 5, and <i>q</i> to give them more probability. <i>E</i>(<i>X</i>) stays at 5, while σ and the shaded band around 5 grow with the spread.") %}
+  <ul>
+  <li>The <b>standard deviation</b> σ tells you how far the values of <i>X</i> typically are from <i>E</i>(<i>X</i>). Questions may write it σ(<i>X</i>).</li>
+  <li>σ is in the same units as <i>X</i> (euros, points). A larger σ means the values are more spread out.</li>
+  <li>If you are asked for σ by hand: <b>Step 1:</b> find <i>E</i>(<i>X</i>). <b>Step 2:</b> for each value <i>x</i>, work out <span style="white-space:nowrap">(<i>x</i> − <i>E</i>(<i>X</i>))²</span>. <b>Step 3:</b> multiply each of these by its probability and add. The result is <i>V</i>(<i>X</i>), called the <b>variance</b>. <b>Step 4:</b> σ is the square root of <i>V</i>(<i>X</i>).</li>
+  <li>If you are asked for σ with the GDC: <b>Step 1:</b> put the values in list 1 and the probabilities in list 2 (your GDC may call them L1 and L2). <b>Step 2:</b> choose one-variable statistics, with list 1 as the data and list 2 as the frequencies. <b>Step 3:</b> read <i>E</i>(<i>X</i>) as x̄ and σ as σx.</li>
+  <li>A program can play the game many times and print the mean gain: it gets closer and closer to the expected gain.</li>
+  </ul>
+  <div class="s67-key">\(V(X) =\) \(P(X = x_1)\,\big(x_1-E(X)\big)^2\)<br>\(\qquad\quad+\) \(\,P(X = x_2)\,\big(x_2-E(X)\big)^2+\ldots\)<br>\(\sigma= \sqrt{V(X)}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find σ for the number of girls in Key idea 1: \(P(X = 0) = 0.1\), \(P(X = 1) = 0.6\), \(P(X = 2) = 0.3\).</p>
+  <p>Step 1: \(E(X) =\) \(0\times 0.1+1\times 0.6+2\times 0.3 =\) \(1.2\).<br>
+  Step 2: \((0-1.2)^2 = 1.44\), \((1-1.2)^2 = 0.04\), \((2-1.2)^2 = 0.64\).<br>
+  Step 3: \(V(X) =\) \(0.1\times 1.44+0.6\times 0.04+0.3\times 0.64\) \(= 0.144+0.024+0.192 = 0.36\).<br>
+  Step 4: \(\sigma= \sqrt{0.36} = 0.6\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> square <span style="white-space:nowrap">(<i>x</i> − <i>E</i>(<i>X</i>))</span> before you multiply by the probability, and take the square root at the end: σ is not <i>V</i>(<i>X</i>).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><i>X</i> is 0 or 4, each with probability 0.5. Find σ by hand. 
+  <details class="s67-ans"><summary>Answer</summary>\(E(X) = 2\). \(V(X) =\) \(0.5\times(0-2)^2+\) \(0.5\times(4-2)^2 =\) \(4\), so \(\sigma= \sqrt{4} = 2\).</details></li>
+  <li><i>X</i> takes the values 1, 2 and 3 with probabilities 0.25, 0.5 and 0.25. Find σ with the GDC. 
+  <details class="s67-ans"><summary>Answer</summary>List 1: 1, 2, 3; list 2: 0.25, 0.5, 0.25. The GDC gives x̄ = 2 and σx ≈ 0.707.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(6, "Comparing two games: expected value and standard deviation", syllabus="3p.s6.SP14", checks=("compare_games",),
+               graph=("explorer", "two_games", "s6_m3_r1"),
+               caption="Change game B's prize and its probability; game A stays the same, and both games cost 3 €. Notice that two games can have the same expected value but very different σ.") %}
+  <ul>
+  <li>If you are asked to compare two games or two investments: <b>Step 1:</b> find <i>E</i>(<i>X</i>) and σ for each. <b>Step 2:</b> compare the expected values: the higher one is better in the long run. <b>Step 3:</b> if the expected values are equal, compare σ: the smaller σ is safer, the larger σ is riskier.</li>
+  <li>Give your answer in words, with units, for example: “On average the player loses 0.50 € per game.”</li>
+  <li>An organiser or an insurance company gains what the players or clients pay, minus what it pays out. It wants a positive expected gain per client.</li>
+  </ul>
+  <div class="s67-key"><i>E</i>(<i>X</i>): what happens <b>on average</b>    σ: how <b>risky</b> it is</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Both games cost 3 €. Game A wins 2 € or 4 €, with probability 0.5 each. Game B wins 0 € with probability 0.8 and 15 € with probability 0.2. Compare them.</p>
+  <p>Step 1: \(E(A) =\) \(2\times 0.5+4\times 0.5 =\) \(3\) €.<br>
+  \(E(B) =\) \(0\times 0.8+15\times 0.2 =\) \(3\) €.<br>
+  \(V(A) =\) \(0.5\times(2-3)^2+0.5\times(4-3)^2 =\) \(1\), so \(\sigma_A = 1\) €.<br>
+  \(V(B) =\) \(0.8\times(0-3)^2+0.2\times(15-3)^2\) \(= 7.2+28.8 = 36\), so \(\sigma_B = 6\) €.<br>
+  Step 2: both expected values are 3 €, the cost, so both games are fair.<br>
+  Step 3: \(\sigma_B\) is much larger, so B is riskier: you usually lose your 3 €, but sometimes win 15 €.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a fair game (expected gain 0 €) can still be very risky. Look at σ too.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Investment A gives 100 € or 200 €, with probability 0.5 each. Investment B gives 150 € for sure. Which is safer? Explain. 
+  <details class="s67-ans"><summary>Answer</summary>Both have \(E = 150\) €. \(\sigma_A = 50\) € and \(\sigma_B = 0\) €, so B is safer.</details></li>
+  <li>An insurer charges 40 € and pays out 600 € with probability 0.05. Find the insurer's expected gain per client. 
+  <details class="s67-ans"><summary>Answer</summary>Expected payout: \(0.05\times 600 = 30\) €. Expected gain: \(40-30 = 10\) € per client.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Three coins", syllabus="3p.s6.SP12 3p.s6.SP13") %}
+  <p>A fair coin is tossed three times and \(X\) is the number of heads.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the distribution of \(X\) in a table.</li>
+  <li><b class="pl">(b)</b>Find \(P(X\ge 2)\).</li>
+  <li><b class="pl">(c)</b>Find \(E(X)\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distribution by counting</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>There are \(2^3 = 8\) equally likely outcomes. Count the heads in each: HHH; HHT, HTH, THH; HTT, THT, TTH; TTT.</p></li>
+  <li>
+  <p>\(P(X = 0) = \frac{1}{8}\), \(P(X = 1) = \frac{3}{8}\), \(P(X = 2) = \frac{3}{8}\), \(P(X = 3) = \frac{1}{8}\). Check: the total is \(\frac{8}{8} = 1\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X\ge 2) =\) \(P(X = 2)+P(X = 3) =\) \(\frac{3}{8}+\frac{1}{8} =\) \(\frac{1}{2}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(E(X) =\) \(0\times\frac{1}{8}+1\times\frac{3}{8}+2\times\frac{3}{8}+3\times\frac{1}{8}\) \(= \frac{12}{8} = 1.5\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "A missing probability", syllabus="3p.s6.SP12 3p.s6.SP13") %}
+  <p>\(X\) has the distribution below.</p>
+  <table class="s67-data"><tbody>
+  <tr><th>\(x\)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+  <tr><th>\(P(X = x)\)</th><td>0.1</td><td>0.3</td><td>\(2k\)</td><td>\(k\)</td></tr></tbody></table>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(k\).</li>
+  <li><b class="pl">(b)</b>Find \(P(X\ge 3)\).</li>
+  <li><b class="pl">(c)</b>Find \(E(X)\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">probabilities add up to 1</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Add all the probabilities and set the sum equal to 1: \(0.1+0.3+2k+k = 1\).</p></li>
+  <li>
+  <p>\(3k = 0.6\), so \(k = 0.2\). The probabilities are 0.1, 0.3, 0.4 and 0.2.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X\ge 3) =\) \(P(X = 3)+P(X = 4) =\) \(0.4+0.2 =\) \(0.6\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(E(X) =\) \(1\times 0.1+2\times 0.3+3\times 0.4+4\times 0.2\) \(= 0.1+0.6+1.2+0.8 = 2.7\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "One die", calc=True, syllabus="3p.s6.SP12 3p.s6.SP13 3p.s6.SP15") %}
+  <p>A fair die is thrown and \(X\) is the score.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the distribution of \(X\).</li>
+  <li><b class="pl">(b)</b>Find \(E(X)\).</li>
+  <li><b class="pl">(c)</b>Find \(\sigma(X)\) with your GDC.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">discrete uniform distribution</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>All six scores are equally likely, so <i>X</i> has a discrete uniform distribution: \(P(X = x) = \frac{1}{6}\) for \(x = 1,2,3,4,5,6\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The table is symmetric about 3.5, so \(E(X) = 3.5\).</p>
+  <p>By the formula: \(E(X) =\) \(\frac{1+2+3+4+5+6}{6} =\) \(\frac{21}{6} =\) \(3.5\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>List 1: 1, 2, 3, 4, 5, 6; list 2: six times \(\frac{1}{6}\) (or 1 each, since the frequencies are equal).</p></li>
+  <li>
+  <p>One-variable statistics gives x̄ = 3.5 and \(\sigma\approx 1.71\).</p>
+  <p>By hand: \(V(X) =\) \(\frac{6.25+2.25+0.25+0.25+2.25+6.25}{6} =\) \(\frac{17.5}{6}\approx 2.917\), and \(\sqrt{2.917}\approx 1.71\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Sum of two dice", syllabus="3p.s6.SP12") %}
+  <p>Two fair dice are thrown and \(X\) is the sum of the scores.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Use a 6 × 6 grid to write the distribution of \(X\).</li>
+  <li><b class="pl">(b)</b>Find \(P(X>8)\).</li>
+  <li><b class="pl">(c)</b>Explain without calculating why \(E(X) = 7\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">grid and symmetry</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The 6 × 6 grid has 36 equally likely cells. Count the cells for each sum:</p>
+  <table class="s67-data"><tbody>
+  <tr><th>\(x\)</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+  <tr><th>cells</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></tbody></table>
+  <p>Each probability is the number of cells divided by 36, for example \(P(X = 7) = \frac{6}{36}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(X>8\) means 9, 10, 11 or 12 (not 8): \(P(X>8) =\) \(\frac{4+3+2+1}{36} =\) \(\frac{10}{36} =\) \(\frac{5}{18}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The table is symmetric about 7: \(P(X = 6) = P(X = 8)\), \(P(X = 5) = P(X = 9)\), and so on. So the expected value is the middle value, \(E(X) = 7\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "A raffle", syllabus="3p.s6.SP14") %}
+  <p>200 raffle tickets are sold at 2 € each. There is one prize of 100 € and four prizes of 10 €.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the distribution of the prize won by one ticket.</li>
+  <li><b class="pl">(b)</b>Find the expected prize and the expected gain for a ticket.</li>
+  <li><b class="pl">(c)</b>All the tickets are sold. Find the organiser’s gain.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expected prize and gain</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Prize 100 €: \(\frac{1}{200} = 0.005\). Prize 10 €: \(\frac{4}{200} = 0.02\). Prize 0 €: \(\frac{195}{200} = 0.975\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Expected prize: \(100\times 0.005+10\times 0.02\) \(+0\times 0.975 =\) \(0.70\) €.</p></li>
+  <li>
+  <p>Expected gain: \(0.70-2 = -1.30\) € per ticket.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The organiser receives \(200\times 2 = 400\) € and pays out \(100+4\times 10 = 140\) €.</p></li>
+  <li>
+  <p>The organiser's gain is \(400-140 = 260\) € (also \(200\times 1.30 = 260\) €).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Doubles and sevens", syllabus="3p.s6.SP14") %}
+  <p>A player pays 3 € and throws two dice. A double wins 10 €, a total of 7 wins 5 €, anything else wins nothing.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability of each prize.</li>
+  <li><b class="pl">(b)</b>Find the expected prize and the expected gain.</li>
+  <li><b class="pl">(c)</b>Is the game fair? If not, what stake would make it fair?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">fair stake</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>In the 6 × 6 grid there are 6 doubles and 6 cells with total 7, and a double never has total 7.</p></li>
+  <li>
+  <p>10 €: \(\frac{6}{36} = \frac{1}{6}\). 5 €: \(\frac{6}{36} = \frac{1}{6}\). 0 €: \(\frac{24}{36} = \frac{2}{3}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Expected prize: \(10\times\frac{1}{6}+5\times\frac{1}{6} =\) \(\frac{15}{6} =\) \(2.50\) €.</p></li>
+  <li>
+  <p>Expected gain: \(2.50-3 = -0.50\) €.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Not fair: on average the player loses 0.50 € per game. A stake of 2.50 €, the expected prize, would make it fair.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Expected value and standard deviation", calc=True, syllabus="3p.s6.SP13 3p.s6.SP15") %}
+  <p>\(X\) has the distribution below.</p>
+  <table class="s67-data"><tbody>
+  <tr><th>\(x\)</th><td>0</td><td>1</td><td>2</td></tr>
+  <tr><th>\(P(X = x)\)</th><td>0.3</td><td>0.5</td><td>0.2</td></tr></tbody></table>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(E(X)\).</li>
+  <li><b class="pl">(b)</b>Find \(V(X)\) and \(\sigma(X)\) with a table.</li>
+  <li><b class="pl">(c)</b>Check your answers with the GDC.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">σ by hand</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(E(X) =\) \(0\times 0.3+1\times 0.5+2\times 0.2 =\) \(0.9\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\((0-0.9)^2 = 0.81\), \((1-0.9)^2 = 0.01\), \((2-0.9)^2 = 1.21\).</p></li>
+  <li>
+  <p>\(V(X) =\) \(0.3\times 0.81+0.5\times 0.01+0.2\times 1.21\) \(= 0.243+0.005+0.242 = 0.49\).</p></li>
+  <li>
+  <p>\(\sigma(X) = \sqrt{0.49} = 0.7\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>List 1: 0, 1, 2; list 2: 0.3, 0.5, 0.2 as the frequencies. One-variable statistics gives x̄ = 0.9 and σx = 0.7. ✓</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Television sales", calc=True, syllabus="3p.s6.SP13 3p.s6.SP14 3p.s6.SP15") %}
+  <p>A shop sells 0, 1, 2 or 3 televisions a day with probabilities 0.2, 0.4, 0.3 and 0.1. It gains 50 € on each television it sells.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the expected number of televisions sold in a day and its standard deviation.</li>
+  <li><b class="pl">(b)</b>Find the expected daily gain.</li>
+  <li><b class="pl">(c)</b>Estimate the gain over 300 days.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expected value in context</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(E(X) =\) \(0\times 0.2+1\times 0.4\) \(+\,2\times 0.3+3\times 0.1\) \(= 1.3\) televisions.</p></li>
+  <li>
+  <p>\(V(X) = 0.2\times 1.69+0.4\times 0.09\) \(+\,0.3\times 0.49+0.1\times 2.89\) \(= 0.81\), so \(\sigma= \sqrt{0.81} = 0.9\) televisions.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Expected daily gain: \(50\times 1.3 = 65\) €.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Over 300 days: \(300\times 65 = 19\,500\) €.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Same expected value, different risk", calc=True, syllabus="3p.s6.SP13 3p.s6.SP14 3p.s6.SP15") %}
+  <p>Two games cost 2 € each. Game A wins 1 € or 3 € with probability 0.5 each. Game B wins 0 € with probability 0.75 and 8 € with probability 0.25.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that both games have the same expected prize.</li>
+  <li><b class="pl">(b)</b>Find the standard deviation of each prize.</li>
+  <li><b class="pl">(c)</b>Which game would you choose? Explain.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">comparing with σ</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(E(A) =\) \(1\times 0.5+3\times 0.5 =\) \(2\) €.</p></li>
+  <li>
+  <p>\(E(B) =\) \(0\times 0.75+8\times 0.25 =\) \(2\) €. The expected prizes are equal.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(V(A) =\) \(0.5\times(1-2)^2+0.5\times(3-2)^2 =\) \(1\), so \(\sigma_A = 1\) €.</p></li>
+  <li>
+  <p>\(V(B) =\) \(0.75\times(0-2)^2+0.25\times(8-2)^2\) \(= 3+9 = 12\), so \(\sigma_B = \sqrt{12}\approx 3.46\) €.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Both games cost 2 €, the expected prize, so both are fair (expected gain 0 €).</p></li>
+  <li>
+  <p>A is safer (smaller σ). B is riskier: you usually lose your 2 €, but sometimes win 8 €. Either choice is correct if you explain it with the expected value and σ.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "An insurance company", syllabus="3p.s6.SP14") %}
+  <p>A company insures phones for 50 € a year. In a year, 5 % of the phones are stolen and the company then pays 800 €.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the expected amount the company pays per phone.</li>
+  <li><b class="pl">(b)</b>Find the company’s expected gain per phone.</li>
+  <li><b class="pl">(c)</b>The company insures 1000 phones. Estimate its gain.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expected gain of a company</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The company pays 800 € with probability 0.05 and 0 € otherwise: \(0.05\times 800 = 40\) € per phone.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Expected gain: \(50-40 = 10\) € per phone.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>For 1000 phones: \(1000\times 10 = 10\,000\) €.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Waiting for a girl", syllabus="3p.s6.SP12 3p.s6.SP13") %}
+  <p>Students are chosen one after the other until a girl is chosen, but at most 3 are chosen. Each student chosen is a girl with probability 0.5, independently. \(X\) is the number of students chosen.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Explain why \(P(X = 3) = 0.25\).</li>
+  <li><b class="pl">(b)</b>Write the distribution of \(X\).</li>
+  <li><b class="pl">(c)</b>Find \(E(X)\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distribution with a tree</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(X = 3\) when the first two students are boys. Then a third student is chosen, girl or boy, and the choosing stops.</p></li>
+  <li>
+  <p>\(P(X = 3) = 0.5\times 0.5 = 0.25\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X = 1) = 0.5\) (the first student is a girl). \(P(X = 2) = 0.5\times 0.5 = 0.25\) (a boy, then a girl).</p></li>
+  <li>
+  <p>So \(P(X = 1) = 0.5\), \(P(X = 2) = 0.25\), \(P(X = 3) = 0.25\). Check: the total is 1.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(E(X) =\) \(1\times 0.5+2\times 0.25+3\times 0.25 =\) \(1.75\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: scratch cards", calc=True, syllabus="3p.s6.SP12 3p.s6.SP13 3p.s6.SP14") %}
+  <p>A scratch card costs 2 €. 1 % of the cards win 50 €, 4 % win 10 €, 15 % win 2 € and the rest win nothing. \(X\) is the prize on a card.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the distribution of \(X\).</li>
+  <li><b class="pl">(b)</b>Find the probability that a card wins something.</li>
+  <li><b class="pl">(c)</b>Find \(E(X)\) and the expected gain of a player.</li>
+  <li><b class="pl">(d)</b>Find \(\sigma(X)\).</li>
+  <li><b class="pl">(e)</b>The organiser sells 5000 cards. Estimate the organiser’s gain.</li>
+  <li><b class="pl">(f)</b>The 50 € prize is changed to \(a\) €. Find \(a\) so that the expected gain of a player is −0.50 €.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expected gain, σ, unknown prize</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(X = 0) = 0.80\), \(P(X = 2) = 0.15\), \(P(X = 10) = 0.04\), \(P(X = 50) = 0.01\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X>0) = 1-0.80 = 0.20\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(E(X) =\) \(2\times 0.15+10\times 0.04+50\times 0.01\) \(= 0.3+0.4+0.5 = 1.20\) €.</p></li>
+  <li>
+  <p>Expected gain: \(1.20-2 = -0.80\) € per card.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>With the GDC (list 1: 0, 2, 10, 50; list 2: 0.80, 0.15, 0.04, 0.01): \(\sigma(X)\approx 5.31\) €.</p></li>
+  <li>
+  <p>By hand: \(V(X) = 0.8\times 1.2^2+0.15\times 0.8^2\) \(+0.04\times 8.8^2+0.01\times 48.8^2 = 28.16\), and \(\sqrt{28.16}\approx 5.31\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>The organiser gains 0.80 € per card on average: \(5000\times 0.80 = 4000\) €.</p></li>
+  <li class="part">(f)</li>
+  <li>
+  <p>Write <i>E</i>(<i>X</i>) with the unknown: \(E(X) = 0.3+0.4+0.01a\).</p></li>
+  <li>
+  <p>Subtract the stake and set the result equal to the expected gain: expected gain \(= 0.7+0.01a-2 = -0.5\).</p></li>
+  <li>
+  <p>Solve: \(0.01a = 0.8\), so \(a = 80\) €.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_r1",)) }}
+{% endblock %}

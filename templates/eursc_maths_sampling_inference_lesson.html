@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Sampling and Inference – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Good and bad survey questions, populations and random samples, how much samples vary, presenting survey results, and what a sample can say about the whole population.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s5.S05" data-course="4p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Good and bad surveys <span class="lesson-tag">4P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('4p') }}
+    <ul>
+      <li>Ask one thing per question, in neutral words. "Don't you agree that the canteen is too expensive?" is a <strong>leading question</strong>.</li>
+      <li>Answer boxes must be <strong>exhaustive</strong> (every answer has a box) and must not overlap (no answer fits two boxes).</li>
+      <li>Who is asked matters as much as what: asking only friends, or only people who volunteer, gives <strong>bias</strong>.</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>"How many hours of sport do you do a week?" Which answer boxes are exhaustive and do not overlap?</p>
+        <button class="btn mcq-btn" data-letter="A">0–2, 2–4, 4–6</button>
+        <button class="btn mcq-btn" data-letter="B">0–1, 2–3, 4–5</button>
+        <button class="btn mcq-btn" data-letter="C">under 2, 2 to under 4, 4 or more</button>
+        <button class="btn mcq-btn" data-letter="D">1–3, 3–5, more than 5</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S08 6p.s5.S04">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Population and random sample</summary>
+  <div class="lesson-section-body">
+    <p>The <strong>population</strong> is the whole group a question is about; a <strong>sample</strong> is the part that is actually asked or measured. In a <strong>random sample</strong> every member of the population has the same chance of being chosen, for instance by drawing numbers from a full list with a calculator or a spreadsheet's random numbers.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>A school wants its pupils' views on lunch. Which is a random sample?</p>
+        <button class="btn mcq-btn" data-letter="A">the first 30 pupils in the lunch queue</button>
+        <button class="btn mcq-btn" data-letter="B">30 names drawn at random from the full pupil list</button>
+        <button class="btn mcq-btn" data-letter="C">30 pupils who volunteer</button>
+        <button class="btn mcq-btn" data-letter="D">the 30 pupils of one class</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S07 6p.s5.S04">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Sample variation and simulation</summary>
+  <div class="lesson-section-body">
+    <p>Different random samples from the same population give different results; this is <strong>sample variation</strong>, not a mistake. Larger samples vary less.</p>
+    <p>A simulation shows it: in a spreadsheet, <code>=RANDBETWEEN(1, 6)</code> copied into 20 cells is a sample of 20 dice; repeating it gives sample after sample, and their means spread around 3.5.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>Five random samples of 20 pupils give mean heights of 161, 158, 163, 160 and 159 cm. What does this show?</p>
+        <button class="btn mcq-btn" data-letter="A">results vary from sample to sample</button>
+        <button class="btn mcq-btn" data-letter="B">the samples were chosen badly</button>
+        <button class="btn mcq-btn" data-letter="C">one of the samples is wrong</button>
+        <button class="btn mcq-btn" data-letter="D">the population mean is 163 cm</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S06" data-course="4p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Presenting survey results <span class="lesson-tag">4P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('4p') }}
+    <p>Choose the chart and the average that fit the data: the mode for categories (favourite fruit), the median for ranked answers or skewed numbers, the mean for measurements. On a chart, a stretched or cut axis can make a small difference look large; label the axes and start the scale at 0 where the size of the bars matters.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Which average suits the answers to "Which is your favourite fruit?"</p>
+        <button class="btn mcq-btn" data-letter="A">the mean</button>
+        <button class="btn mcq-btn" data-letter="B">the median</button>
+        <button class="btn mcq-btn" data-letter="C">the range</button>
+        <button class="btn mcq-btn" data-letter="D">the mode</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S09 6p.s5.S07">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Inference: from sample to population</summary>
+  <div class="lesson-section-body">
+    <p>A sample result is an estimate of the population value, never certain. A claim about the population should say how uncertain it is: "about 40%, give or take a few percent". A <strong>biased</strong> sample, where some members are more likely to be chosen, can be wrong however large it is.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>300 people leaving a sports centre are asked, and 70% say they exercise every week. Why can this not tell us how many people in the whole town exercise every week?</p>
+        <button class="btn mcq-btn" data-letter="A">300 people is too many to ask.</button>
+        <button class="btn mcq-btn" data-letter="B">People at a sports centre exercise more than most: the sample is biased.</button>
+        <button class="btn mcq-btn" data-letter="C">A percentage cannot describe a town.</button>
+        <button class="btn mcq-btn" data-letter="D">The answer would need to be exactly 50%.</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S09" data-course="4p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">6</span>Stratified samples <span class="lesson-tag">4P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('4p') }}
+    <p>A <strong>stratified sample</strong> takes each group in proportion to its size. In a school of 600 S4 and 400 S5 pupils, a sample of 50 takes 30 from S4 and 20 from S5.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>A school has 450 boys and 550 girls. A stratified sample of 80 is taken. How many girls are in it?</p>
+        <button class="btn mcq-btn" data-letter="A">40</button>
+        <button class="btn mcq-btn" data-letter="B">55</button>
+        <button class="btn mcq-btn" data-letter="C">36</button>
+        <button class="btn mcq-btn" data-letter="D">44</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.S07 6p.s5.S08" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">7</span>The statistical enquiry cycle <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>A statistical enquiry runs through five steps, and its conclusion often raises the next question:</p>
+    <ol>
+      <li><strong>Problem</strong>: a question about a population.</li>
+      <li><strong>Plan</strong>: what to measure, how to sample, how to avoid bias.</li>
+      <li><strong>Data</strong>: collect and clean them.</li>
+      <li><strong>Analysis</strong>: tables, charts, averages and spread.</li>
+      <li><strong>Conclusion</strong>: answer the question, with its uncertainty.</li>
+    </ol>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>In the enquiry cycle, which step comes straight after collecting the data?</p>
+        <button class="btn mcq-btn" data-letter="A">Problem</button>
+        <button class="btn mcq-btn" data-letter="B">Plan</button>
+        <button class="btn mcq-btn" data-letter="C">Analysis</button>
+        <button class="btn mcq-btn" data-letter="D">Conclusion</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Samples</h4>
+      <ul>
+        <li>Random: equal chance for everyone</li>
+        <li>Stratified (4P): groups in proportion</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Variation</h4>
+      <ul>
+        <li>Samples differ; larger ones less</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Inference</h4>
+      <ul>
+        <li>An estimate, with its uncertainty</li>
+        <li>Bias is not cured by size</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

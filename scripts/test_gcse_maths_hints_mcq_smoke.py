@@ -245,7 +245,7 @@ def check_catalogue():
                 'generators/eursc/maths_kinds_stats.py', 'generators/eursc/maths_kinds_algebra_s5.py',
                 'generators/eursc/maths_kinds_geometry_s5.py', 'generators/eursc/maths_kinds_stats_s5.py',
                 'generators/eursc/maths_kinds_algebra_6p.py', 'generators/eursc/maths_kinds_geometry_6p.py',
-                'generators/eursc/maths_kinds_stats_6p.py'):
+                'generators/eursc/maths_kinds_stats_6p.py', 'generators/eursc/maths_kinds_review.py'):
         used |= set(re.findall(r"'((?:mcq|bank)\.[a-z0-9_]+)'", read(rel)))
     used |= {r[0] for r in COPY.BANK_WHY}
     for note_id in sorted(used):

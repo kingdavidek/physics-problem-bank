@@ -1,0 +1,582 @@
+{#- 5p_probability: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_P1_Probability_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-alt-teal">
+
+{{ S.hero("The rules of probability and how to use them: equally likely outcomes, the complement and the addition rule, conditional probability, independence, tree diagrams and the total probability formula, and Bayes’ theorem.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Probability with equally likely outcomes", syllabus="5p.s6.SP06 5p.s6.SP02", checks=("equally_likely",),
+               graph=("explorer", "dice36", "s6_m5_p1"),
+               caption="Choose an event and move <i>k</i>. Count the shaded outcomes and divide by 36.", open=True) %}
+  <ul>
+  <li>When all the outcomes are <b>equally likely</b>, the probability of an event is the number of outcomes in the event divided by the total number of outcomes (see the box).</li>
+  <li>A probability is always between 0 and 1: 0 means the event cannot happen, 1 means it is certain.</li>
+  <li>If you are asked for a probability when a group (a committee, a hand of cards) is chosen at random: <b>Step 1:</b> count all the possible groups with combinations (see the lesson on combinations). <b>Step 2:</b> count the groups that fit the event; multiply the choices for each part of the group. <b>Step 3:</b> divide Step 2 by Step 1.</li>
+  <li>For “at least one”, it is often quicker to work out the probability of “none” and subtract it from 1 (Key idea 2).</li>
+  </ul>
+  <div class="s67-key">\(P(A) = \dfrac{\text{number of outcomes in }A}{\text{total number of outcomes}}\)    \(0\le P(A)\le 1\)<br>a random group of <i>k</i> from <i>n</i>: \(\binom{n}{k}\) equally likely groups</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A club has 6 girls and 4 boys. A committee of 3 is chosen at random. Find the probability that (a) all three are girls, (b) at least one is a boy, (c) exactly two are girls.</p>
+  <p>All the committees are equally likely: there are \(\binom{10}{3} = 120\) of them.<br>
+  (a) Three girls from 6: \(\binom{6}{3} = 20\), so \(P =\) \(\frac{20}{120} =\) \(\frac{1}{6}\).<br>
+  (b) “At least one boy” is the complement of “all girls”: \(P = 1-\frac{1}{6} = \frac{5}{6}\).<br>
+  (c) Two girls and one boy: \(\binom{6}{2}\times\binom{4}{1} =\) \(15\times 4 =\) \(60\), so \(P =\) \(\frac{60}{120} =\) \(\frac{1}{2}\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> for two dice, count the 36 pairs (first die, second die), not the 11 possible sums. The sum 7 has probability \(\frac{6}{36}\), not \(\frac{1}{11}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Two dice are thrown. Find the probability that both show an even number. 
+  <details class="s67-ans"><summary>Answer</summary>3 × 3 = 9 of the 36 pairs, so \(P = \frac{9}{36} = \frac{1}{4}\).</details></li>
+  <li>Two balls are taken at random from a bag of 5 red and 3 blue balls. Find the probability that both are red. 
+  <details class="s67-ans"><summary>Answer</summary>\(\binom{5}{2} = 10\) red pairs out of \(\binom{8}{2} = 28\) pairs, so \(P =\) \(\frac{10}{28} =\) \(\frac{5}{14}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "“Not”, “or” and “and”: the complement and the addition rule", syllabus="5p.s6.SP06", checks=("addition",),
+               graph=("explorer", "venn", "s6_m5_p1"),
+               caption="Move the three probabilities and choose a region. Fill in the overlap first: every other region follows by subtraction.") %}
+  <ul>
+  <li>The <b>complement</b> of A (written \(\bar{A}\), “not A”) happens exactly when A does not happen.</li>
+  <li>“A or B” means that at least one of them happens. “A and B” means that both happen.</li>
+  <li>Two events are <b>mutually exclusive</b> when they cannot happen together. Then you can simply add their probabilities.</li>
+  <li>If you are asked for “only A”, “exactly one” or “neither”, use a <b>Venn diagram</b>. <b>Step 1:</b> write the probability of “A and B” in the overlap. <b>Step 2:</b> subtract it from P(A) and from P(B) to get “only A” and “only B”. <b>Step 3:</b> outside both circles, write 1 minus the other three regions.</li>
+  </ul>
+  <div class="s67-key">\(\bar{A}\): not A<br>\(A\cup B\): A or B (at least one)<br>\(A\cap B\): A and B (both)<br>complement: \(P(\bar{A}) = 1-P(A)\)    \(P(\text{at least one}) = 1-P(\text{none})\)<br>addition rule: \(P(A\cup B) =\) \(P(A)+P(B)-P(A\cap B)\)<br>mutually exclusive: \(P(A\cup B) = P(A)+P(B)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(P(A) = 0.6\), \(P(B) = 0.45\) and the probability that neither happens is 0.15. Find \(P(A\cup B)\), \(P(A\cap B)\) and the probability that exactly one of them happens.</p>
+  <p>“Neither” is the complement of “A or B”: \(P(A\cup B) = 1-0.15 = 0.85\).<br>
+  Addition rule: \(0.85 = 0.6+0.45-P(A\cap B)\), so \(P(A\cap B) = 0.2\).<br>
+  Only A: \(0.6-0.2 = 0.4\). Only B: \(0.45-0.2 = 0.25\).<br>
+  Exactly one: \(0.4+0.25 = 0.65\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(P(A\cup B)\) is not \(P(A)+P(B)\) unless A and B cannot happen together. Subtract the overlap once.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(P(A) = 0.7\), \(P(B) = 0.5\) and \(P(A\cap B) = 0.3\). Find \(P(A\cup B)\) and the probability that neither happens. 
+  <details class="s67-ans"><summary>Answer</summary>\(P(A\cup B) =\) \(0.7+0.5-0.3 =\) \(0.9\); neither: \(1-0.9 = 0.1\).</details></li>
+  <li>A and B are mutually exclusive, with \(P(A) = 0.25\) and \(P(B) = 0.4\). Find \(P(A\cup B)\). 
+  <details class="s67-ans"><summary>Answer</summary>They cannot happen together, so \(P(A\cup B) = 0.25+0.4 = 0.65\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Conditional probability: the probability of A given B", syllabus="5p.s6.SP07", checks=("conditional",),
+               graph=("explorer", "twoway", "s6_m5_p1"),
+               caption="Choose a probability. The event you already know decides which row or column counts: divide the cell by the total of that row or column.") %}
+  <ul>
+  <li>The probability of A <b>given</b> B is the probability of A when you already know that B has happened: only the outcomes in B count. It is written <i>P</i>(<i>A</i> | <i>B</i>) or <i>P</i><sub><i>B</i></sub>(<i>A</i>).</li>
+  <li>If you are asked for a conditional probability from a <b>two-way table</b>: <b>Step 1:</b> find the row or column of the event you already know (the one after the bar). <b>Step 2:</b> divide the number in the cell where both events happen by the total of that row or column.</li>
+  <li>If you know P(B) and P(A | B), multiply them to get the probability of “A and B”. This is the multiplication rule you use along the branches of a tree (Key idea 5).</li>
+  </ul>
+  <div class="s67-key">\(P(A\mid B) =\) \(P_B(A) =\) \(\dfrac{P(A\cap B)}{P(B)}\)  (when \(P(B)>0\))<br>multiplication rule: \(P(A\cap B) = P(B)\times P(A\mid B)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> 200 students are counted by how they travel to school and whether they arrive late.</p>
+  <table class="s67-data"><tbody>
+  <tr><th></th><th>late</th><th>on time</th><th>total</th></tr>
+  <tr><th>bus</th><td>18</td><td>62</td><td>80</td></tr>
+  <tr><th>walk</th><td>12</td><td>108</td><td>120</td></tr>
+  <tr><th>total</th><td>30</td><td>170</td><td>200</td></tr></tbody></table>
+  <p>Find (a) P(late), (b) P(late | bus), (c) P(bus | late).</p>
+  <p>(a) 30 of the 200 students are late: \(P(\text{late}) =\) \(\frac{30}{200} =\) \(0.15\).<br>
+  (b) Only the 80 bus students count, and 18 of them are late: \(P(\text{late}\mid \text{bus}) =\) \(\frac{18}{80} =\) \(0.225\).<br>
+  Check with the formula: \(\frac{18/200}{80/200} =\) \(\frac{18}{80} =\) \(0.225\).<br>
+  (c) Only the 30 late students count, and 18 of them came by bus: \(P(\text{bus}\mid \text{late}) =\) \(\frac{18}{30} =\) \(0.6\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> P(late | bus) and P(bus | late) are different numbers. The event after the bar is the one you already know.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>In the table of the example, find P(on time | walk). 
+  <details class="s67-ans"><summary>Answer</summary>Only the 120 walkers count, and 108 of them are on time: \(\frac{108}{120} = 0.9\).</details></li>
+  <li>\(P(B) = 0.5\) and \(P(A\cap B) = 0.2\). Find \(P(A\mid B)\). 
+  <details class="s67-ans"><summary>Answer</summary>\(P(A\mid B) =\) \(\frac{0.2}{0.5} =\) \(0.4\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Testing whether two events are independent", syllabus="5p.s6.SP08", checks=("independence",),
+               graph=("explorer", "indep", "s6_m5_p1"),
+               caption="Move the three sliders. A and B are independent exactly when B takes the same share of A as of not A.") %}
+  <ul>
+  <li>A and B are <b>independent</b> when knowing that one has happened does not change the probability of the other.</li>
+  <li>If you are asked whether A and B are independent: <b>Step 1:</b> work out P(A) × P(B). <b>Step 2:</b> compare it with the probability of “A and B”. If they are equal, A and B are independent; if not, they are not. (You can also compare P(A | B) with P(A).)</li>
+  <li>Throws of dice or coins, and draws with replacement, do not affect each other. They are independent, so multiply their probabilities.</li>
+  <li>If you are asked how many trials you need for “at least one” to reach a given probability, make a table of values on your calculator (or solve with logarithms).</li>
+  </ul>
+  <div class="s67-key">independent: \(P(A\cap B) = P(A)\times P(B)\)<br>this is the same as \(P(A\mid B) = P(A)\), and the same as \(P(B\mid A) = P(B)\)<br><i>n</i> independent trials, each with probability <i>p</i>: \(P(\text{none}) = (1-p)^n\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(P(A) = 0.4\), \(P(B) = 0.25\) and \(P(A\cap B) = 0.1\). Are A and B independent?</p>
+  <p>\(P(A)\times P(B) =\) \(0.4\times 0.25 =\) \(0.1\), which equals \(P(A\cap B)\). So A and B are independent.</p>
+  <p><b>Example 2.</b> A coin is tossed 5 times. Find the probability of at least one head. How many tosses do you need for this probability to be more than 0.99?</p>
+  <p>\(P(\text{no head}) =\) \(0.5^5 =\) \(0.03125\), so \(P(\text{at least one head}) =\) \(1-0.03125\approx\) \(0.969\).<br>
+  Table of \(1-0.5^n\): \(n = 6\) gives 0.984 and \(n = 7\) gives 0.992. You need 7 tosses.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> independent is not the same as mutually exclusive. Two events that cannot happen together (each with a probability above 0) are never independent.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(P(A) = 0.5\), \(P(B) = 0.6\) and \(P(A\cap B) = 0.25\). Are A and B independent? 
+  <details class="s67-ans"><summary>Answer</summary>\(0.5\times 0.6 = 0.3\ne 0.25\), so A and B are not independent.</details></li>
+  <li>A die is rolled 3 times. Find the probability of at least one six. 
+  <details class="s67-ans"><summary>Answer</summary>\(P(\text{no six}) = \left( \frac{5}{6}\right)^3\approx 0.579\), so \(P(\text{at least one six})\approx 0.421\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Tree diagrams and the total probability formula", syllabus="5p.s6.SP09", checks=("total_prob",),
+               graph=("explorer", "tree2", "s6_m5_p1"),
+               caption="Move the probabilities and choose a result. Multiply along each path that ends in that result, then add those paths.") %}
+  <ul>
+  <li>If you are asked for the probability of an event that can happen in several ways: <b>Step 1:</b> draw a <b>tree diagram</b>; on each branch, write the probability given the branches before it. <b>Step 2:</b> multiply along each path that ends in the event. <b>Step 3:</b> add these paths.</li>
+  <li>The first branches must cover every case with no overlap, for example M (“machine M made it”) and not M.</li>
+  <li>The branches from one point add up to 1, and the products at the ends of all the paths add up to 1.</li>
+  <li>Without replacement, the probabilities on the second branches change after the first draw: there is one ball fewer.</li>
+  </ul>
+  <div class="s67-key">total probability formula:<br>\(P(D) = P(M)\times P(D\mid M)\)<br>\(\phantom{P(D) =}+P(\bar{M})\times P(D\mid\bar{M})\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Machine M makes 70 % of a factory’s items and 4 % of them are defective. The other machine makes the rest, and 10 % of its items are defective. Find the probability that a random item is defective, and that it is good.</p>
+  <p>Draw the tree: first M (0.7) or not M (0.3); then D (defective) or G (good) on each branch.<br>
+  Path M, D: \(0.7\times 0.04 = 0.028\). Path not M, D: \(0.3\times 0.10 = 0.030\).<br>
+  Add: \(P(D) = 0.028+0.030 = 0.058\), so \(P(G) = 1-0.058 = 0.942\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> from a bag of 5 red and 3 green balls, after a red ball is taken (and not put back), the next ball is red with probability \(\frac{4}{7}\), not \(\frac{5}{8}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Bag A is chosen with probability 0.5, and 30 % of its balls are red. Otherwise bag B is chosen, and 60 % of its balls are red. Find the probability of a red ball. 
+  <details class="s67-ans"><summary>Answer</summary>\(0.5\times 0.3+0.5\times 0.6 =\) \(0.15+0.3 =\) \(0.45\).</details></li>
+  <li>Two balls are taken without replacement from a bag of 5 red and 3 green balls. Find the probability that both are green. 
+  <details class="s67-ans"><summary>Answer</summary>\(\frac{3}{8}\times\frac{2}{7} =\) \(\frac{6}{56} =\) \(\frac{3}{28}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(6, "Bayes’ theorem: from P(D | M) to P(M | D)", syllabus="5p.s6.SP09", checks=("bayes",),
+               graph=("explorer", "bayes", "s6_m5_p1"),
+               caption="Move the percentages. The frame holds everyone who tests positive: the share of them who are ill is P(ill | positive), the same number as the tree gives.") %}
+  <ul>
+  <li>Use <b>Bayes’ theorem</b> when the tree gives the probabilities of the second stage, but the question tells you the result of the second stage and asks about the first. For example: an item is defective; find the probability that machine M made it.</li>
+  <li>If you are asked for P(M | D): <b>Step 1:</b> multiply along the path M, D. <b>Step 2:</b> add all the paths that end in D: this is P(D) (Key idea 5). <b>Step 3:</b> divide Step 1 by Step 2.</li>
+  <li>To check the answer, imagine 1000 people (or items) and count how many end up on each path.</li>
+  </ul>
+  <div class="s67-key">\(P(M\mid D) = \dfrac{P(M)\times P(D\mid M)}{P(D)}\)<br>the path through M and D, divided by all the paths that end in D</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> 5 % of a population have an illness. A test is positive for 90 % of ill people and for 10 % of healthy people. A person tests positive. Find the probability that they are ill.</p>
+  <p>Path ill, positive: \(0.05\times 0.9 = 0.045\). Path healthy, positive: \(0.95\times 0.1 = 0.095\).<br>
+  \(P(\text{positive}) =\) \(0.045+0.095 =\) \(0.14\).<br>
+  \(P(\text{ill}\mid \text{positive}) = \frac{0.045}{0.14}\approx 0.321\).<br>
+  Check with 1000 people: 50 are ill and 45 of them test positive; 950 are healthy and 95 of them test positive. So 45 of the 140 positives are ill: \(\frac{45}{140}\approx 0.321\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> P(ill | positive) is not the 90 % of the test. Divide by all the positive results, including the healthy people who test positive.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>In the example of Key idea 5, an item is defective. Find the probability that machine M made it. 
+  <details class="s67-ans"><summary>Answer</summary>\(P(M\mid D) = \frac{0.028}{0.058}\approx 0.483\).</details></li>
+  <li>In the example above, a person tests negative. Find the probability that they are ill. 
+  <details class="s67-ans"><summary>Answer</summary>Path ill, negative: \(0.05\times 0.1 = 0.005\); \(P(\text{negative}) =\) \(1-0.14 =\) \(0.86\); so \(\frac{0.005}{0.86}\approx 0.00581\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Two dice", syllabus="5p.s6.SP06 5p.s6.SP07") %}
+  <p>Two fair dice are thrown.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that the sum is 8.</li>
+  <li><b class="pl">(b)</b>Find the probability that the product is even.</li>
+  <li><b class="pl">(c)</b>Find the probability of at least one 5.</li>
+  <li><b class="pl">(d)</b>The first die shows 5. Find the probability that the sum is at least 10.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\frac{5}{36}\) (b) \(\frac{3}{4}\) (c) \(\frac{11}{36}\) (d) \(\frac{1}{3}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">36 equally likely pairs</p>
+  <ol class="s67-steps">
+  <li>
+  <p>There are \(6\times 6 = 36\) equally likely pairs (first die, second die).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>Sum 8: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2), so 5 pairs: \(P = \frac{5}{36}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The product is odd only when both dice are odd: \(3\times 3 = 9\) pairs.</p></li>
+  <li>
+  <p>\(P(\text{even product}) =\) \(1-\frac{9}{36} =\) \(\frac{27}{36} =\) \(\frac{3}{4}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>No 5 on either die: \(5\times 5 = 25\) pairs.</p></li>
+  <li>
+  <p>\(P(\text{at least one 5}) =\) \(1-\frac{25}{36} =\) \(\frac{11}{36}\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Only the second die is unknown: the sum is at least 10 when it shows 5 or 6, so \(P = \frac{2}{6} = \frac{1}{3}\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{5}{36}\) (b) \(\frac{3}{4}\) (c) \(\frac{11}{36}\) (d) \(\frac{1}{3}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (d) the first die is known, so only the 6 outcomes of the second die count.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Hands of cards", calc=True, syllabus="5p.s6.SP06 5p.s6.SP02") %}
+  <p>A hand of 5 cards is dealt from a standard pack of 52 cards (4 suits of 13 cards, including 4 aces).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that the hand contains exactly 2 hearts.</li>
+  <li><b class="pl">(b)</b>Find the probability that it contains at least one ace.</li>
+  <li><b class="pl">(c)</b>Find the probability that all 5 cards are of the same suit.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\approx 0.274\) (b) \(\approx 0.341\) (c) \(\approx 0.00198\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">counting with combinations</p>
+  <ol class="s67-steps">
+  <li>
+  <p>All hands are equally likely: \(\binom{52}{5} = 2\,598\,960\) hands.</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>2 hearts from 13 and 3 other cards from 39: \(\binom{13}{2}\times\binom{39}{3} =\) \(78\times 9139 =\) \(712\,842\).</p></li>
+  <li>
+  <p>\(P = \frac{712\,842}{2\,598\,960}\approx 0.274\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>No ace: all 5 cards from the 48 others: \(\binom{48}{5} = 1\,712\,304\).</p></li>
+  <li>
+  <p>\(P(\text{at least one ace}) =\) \(1-\frac{1\,712\,304}{2\,598\,960}\approx 1-0.659 =\) \(0.341\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Choose the suit (4 ways), then 5 cards of that suit: \(4\times\binom{13}{5} =\) \(4\times 1287 =\) \(5148\).</p></li>
+  <li>
+  <p>\(P = \frac{5148}{2\,598\,960}\approx 0.00198\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\approx 0.274\) (b) \(\approx 0.341\) (c) \(\approx 0.00198\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "A random committee", syllabus="5p.s6.SP06 5p.s6.SP02") %}
+  <p>A committee of 4 is chosen at random from 7 women and 5 men.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that it has exactly 2 women.</li>
+  <li><b class="pl">(b)</b>Find the probability that it has at least one man.</li>
+  <li><b class="pl">(c)</b>Find the probability that it has more women than men.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\frac{14}{33}\approx 0.424\) (b) \(\frac{92}{99}\approx 0.929\) (c) \(\frac{14}{33}\approx 0.424\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">counting with combinations</p>
+  <ol class="s67-steps">
+  <li>
+  <p>All committees are equally likely: \(\binom{12}{4} = 495\).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>2 women and 2 men: \(\binom{7}{2}\times\binom{5}{2} =\) \(21\times 10 =\) \(210\), so \(P =\) \(\frac{210}{495} =\) \(\frac{14}{33}\approx 0.424\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>No man means 4 women: \(\binom{7}{4} = 35\).</p></li>
+  <li>
+  <p>\(P(\text{at least one man}) =\) \(1-\frac{35}{495} =\) \(\frac{460}{495} =\) \(\frac{92}{99}\approx 0.929\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>More women than men: 3 women and 1 man, or 4 women.</p></li>
+  <li>
+  <p>\(\binom{7}{3}\times\binom{5}{1}+\binom{7}{4} =\) \(35\times 5+35 =\) \(210\), so \(P =\) \(\frac{210}{495} =\) \(\frac{14}{33}\approx 0.424\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{14}{33}\approx 0.424\) (b) \(\frac{92}{99}\approx 0.929\) (c) \(\frac{14}{33}\approx 0.424\)</div>
+  <div class="s67-watch"><b>Watch out:</b> (a) and (c) have the same answer by chance: both counts are 210.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Union and intersection", syllabus="5p.s6.SP06 5p.s6.SP08") %}
+  <p>\(P(A) = 0.5\), \(P(B) = 0.4\) and \(P(A\cup B) = 0.7\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(P(A\cap B)\).</li>
+  <li><b class="pl">(b)</b>Find the probability that A happens but not B.</li>
+  <li><b class="pl">(c)</b>Find the probability that neither happens.</li>
+  <li><b class="pl">(d)</b>Are A and B independent? Are they mutually exclusive? Justify your answers.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 0.2 (b) 0.3 (c) 0.3 (d) independent; not mutually exclusive</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">addition rule, Venn diagram</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Addition rule: \(0.7 = 0.5+0.4-P(A\cap B)\), so \(P(A\cap B) = 0.2\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Only A: \(P(A)-P(A\cap B) = 0.5-0.2 = 0.3\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Neither: \(1-P(A\cup B) = 1-0.7 = 0.3\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(P(A)\times P(B) =\) \(0.5\times 0.4 =\) \(0.2 =\) \(P(A\cap B)\), so A and B are independent.</p></li>
+  <li>
+  <p>\(P(A\cap B) = 0.2\ne 0\): A and B can happen together, so they are not mutually exclusive.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.2 (b) 0.3 (c) 0.3 (d) independent; not mutually exclusive</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "A two-way table", syllabus="5p.s6.SP07 5p.s6.SP08") %}
+  <p>120 students sat an exam: 40 of them attended support lessons and 34 of those passed; of the 80 who did not attend, 52 passed.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Draw the two-way table.</li>
+  <li><b class="pl">(b)</b>Find the probability that a random student passed.</li>
+  <li><b class="pl">(c)</b>Find P(passed | attended) and P(attended | passed).</li>
+  <li><b class="pl">(d)</b>Are the events “passed” and “attended” independent? Explain what your answer means for the support lessons.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) see the table (b) \(\frac{43}{60}\approx 0.717\) (c) 0.85 and \(\frac{17}{43}\approx 0.395\) (d) not independent: students who attended passed more often</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">conditional probability from a table</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <table class="s67-data"><tbody>
+  <tr><th></th><th>passed</th><th>failed</th><th>total</th></tr>
+  <tr><th>attended</th><td>34</td><td>6</td><td>40</td></tr>
+  <tr><th>did not attend</th><td>52</td><td>28</td><td>80</td></tr>
+  <tr><th>total</th><td>86</td><td>34</td><td>120</td></tr></tbody></table></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(\text{passed}) =\) \(\frac{86}{120} =\) \(\frac{43}{60}\approx 0.717\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Given “attended”, only the 40 in that row count: \(P(\text{passed}\mid \text{attended}) =\) \(\frac{34}{40} =\) \(0.85\).</p></li>
+  <li>
+  <p>Given “passed”, only the 86 in that column count: \(P(\text{attended}\mid \text{passed}) =\) \(\frac{34}{86} =\) \(\frac{17}{43}\approx 0.395\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(P(\text{passed}\mid \text{attended}) = 0.85\), but \(P(\text{passed})\approx 0.717\). They are different, so the events are not independent.</p></li>
+  <li>
+  <p>Students who attended passed more often (85 %) than those who did not (\(\frac{52}{80} = 65\) %).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) see the table (b) \(\frac{43}{60}\approx 0.717\) (c) 0.85 and \(\frac{17}{43}\approx 0.395\) (d) not independent: students who attended passed more often</div>
+  <div class="s67-watch"><b>Watch out:</b> in (c) the event after the bar decides the row or column you divide by.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Independent events", syllabus="5p.s6.SP08 5p.s6.SP06") %}
+  <p>A and B are independent, with \(P(A) = 0.3\) and \(P(B) = 0.6\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(P(A\cap B)\) and \(P(A\cup B)\).</li>
+  <li><b class="pl">(b)</b>Find the probability that exactly one of the events happens.</li>
+  <li><b class="pl">(c)</b>Show that \(P(\bar{A}\cap\bar{B}) = P(\bar{A})\times P(\bar{B})\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 0.18 and 0.72 (b) 0.54 (c) both sides equal 0.28</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">multiplying for independent events</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Independent: \(P(A\cap B) =\) \(0.3\times 0.6 =\) \(0.18\).</p></li>
+  <li>
+  <p>\(P(A\cup B) =\) \(0.3+0.6-0.18 =\) \(0.72\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Exactly one: \(P(A\cup B)-P(A\cap B) =\) \(0.72-0.18 =\) \(0.54\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>“Not A and not B” is “neither”: \(P(\bar{A}\cap\bar{B}) =\) \(1-P(A\cup B) =\) \(1-0.72 =\) \(0.28\).</p></li>
+  <li>
+  <p>\(P(\bar{A})\times P(\bar{B}) =\) \(0.7\times 0.4 =\) \(0.28\). The two are equal.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.18 and 0.72 (b) 0.54 (c) both sides equal 0.28</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "At least one", calc=True, syllabus="5p.s6.SP08 5p.s6.SP06") %}
+  <p>In each part, the trials are independent.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability of at least one six in 4 rolls of a die.</li>
+  <li><b class="pl">(b)</b>How many times must a die be rolled for the probability of at least one six to be more than 0.9?</li>
+  <li><b class="pl">(c)</b>A test has 8 multiple-choice questions with 4 options each. Find the probability that a student who guesses every answer gets at least one right.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\approx 0.518\) (b) 13 rolls (c) \(\approx 0.8999\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">“none” and the complement</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(\text{no six}) = \left( \frac{5}{6}\right)^4\approx 0.482\).</p></li>
+  <li>
+  <p>\(P(\text{at least one six})\approx\) \(1-0.482 =\) \(0.518\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>You need \(1-\left( \frac{5}{6}\right)^n>0.9\). Table of values on the calculator:</p></li>
+  <li>
+  <p>\(n = 12\): 0.888 (too small). \(n = 13\): 0.907.</p></li>
+  <li>
+  <p>The die must be rolled at least 13 times.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>One guess is wrong with probability \(\frac{3}{4}\). All 8 wrong: \(\left( \frac{3}{4}\right)^8\approx 0.1001\).</p></li>
+  <li>
+  <p>\(P(\text{at least one right})\approx\) \(1-0.1001 =\) \(0.8999\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\approx 0.518\) (b) 13 rolls (c) \(\approx 0.8999\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (c), 0.8999 is just below 0.9: do not round it to 0.900.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Without replacement", syllabus="5p.s6.SP09 5p.s6.SP02") %}
+  <p>A bag contains 6 red and 4 green balls. Three are taken out, one after the other, without replacement.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that all three are red.</li>
+  <li><b class="pl">(b)</b>Find the probability that exactly two are red, (i) with a tree, (ii) with combinations.</li>
+  <li><b class="pl">(c)</b>Find the probability of at least one green ball.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\frac{1}{6}\) (b) \(\frac{1}{2}\) (both ways) (c) \(\frac{5}{6}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tree and combinations</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\frac{6}{10}\times\frac{5}{9}\times\frac{4}{8} =\) \(\frac{120}{720} =\) \(\frac{1}{6}\).</p></li>
+  <li class="part">(b) (i) with a tree</li>
+  <li>
+  <p>The green ball can come first, second or third: GRR, RGR, RRG.</p></li>
+  <li>
+  <p>Each of these paths gives \(\frac{6\times 5\times 4}{10\times 9\times 8} =\) \(\frac{120}{720} =\) \(\frac{1}{6}\), for example \(\frac{6}{10}\times\frac{5}{9}\times\frac{4}{8}\) for RRG.</p></li>
+  <li>
+  <p>Three paths: \(3\times\frac{1}{6} = \frac{1}{2}\).</p></li>
+  <li class="part">(b) (ii) with combinations</li>
+  <li>
+  <p>\(\frac{\binom{6}{2}\times\binom{4}{1}}{\binom{10}{3}} =\) \(\frac{15\times 4}{120} =\) \(\frac{1}{2}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>“At least one green” is the complement of “all red”: \(1-\frac{1}{6} = \frac{5}{6}\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{1}{6}\) (b) \(\frac{1}{2}\) (both ways) (c) \(\frac{5}{6}\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Two suppliers", syllabus="5p.s6.SP09") %}
+  <p>A shop buys 60 % of its light bulbs from supplier A and the rest from supplier B. 2 % of the bulbs from A and 5 % of the bulbs from B are faulty.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that a random bulb is faulty.</li>
+  <li><b class="pl">(b)</b>A bulb is faulty. Find the probability that it came from B.</li>
+  <li><b class="pl">(c)</b>A bulb works. Find the probability that it came from A.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 0.032 (b) 0.625 (c) \(\approx 0.607\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">total probability formula, Bayes</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Tree: A (0.6) or B (0.4); then faulty F or working W. From A: 0.02 and 0.98; from B: 0.05 and 0.95.</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(F) =\) \(0.6\times 0.02+0.4\times 0.05 =\) \(0.012+0.020 =\) \(0.032\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(B\mid F) =\) \(\frac{0.020}{0.032} =\) \(0.625\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(W) = 1-0.032 = 0.968\); path A, W: \(0.6\times 0.98 = 0.588\).</p></li>
+  <li>
+  <p>\(P(A\mid W) = \frac{0.588}{0.968}\approx 0.607\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.032 (b) 0.625 (c) \(\approx 0.607\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Testing twice", calc=True, syllabus="5p.s6.SP09") %}
+  <p>1 % of a population carry a virus. A test is positive for 99 % of carriers and for 5 % of non-carriers.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that a random person tests positive.</li>
+  <li><b class="pl">(b)</b>Find the probability that a person who tests positive is a carrier.</li>
+  <li><b class="pl">(c)</b>Find the probability that a person who tests negative is a carrier.</li>
+  <li><b class="pl">(d)</b>A person who tested positive takes a second, independent test, which is positive again. Find the new probability that they are a carrier. Use your answer to (b) as the probability that this person is a carrier before the second test.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 0.0594 (b) \(\frac{1}{6}\approx 0.167\) (c) \(\approx 0.000106\) (d) \(\approx 0.798\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">total probability formula, Bayes</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Tree: carrier C (0.01) or not (0.99); then positive or negative. Carrier: 0.99 and 0.01; not a carrier: 0.05 and 0.95.</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(+) =\) \(0.01\times 0.99+0.99\times 0.05 =\) \(0.0099+0.0495 =\) \(0.0594\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(C\mid+) =\) \(\frac{0.0099}{0.0594} =\) \(\frac{1}{6}\approx 0.167\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Path carrier, negative: \(0.01\times 0.01 = 0.0001\); \(P(-) = 1-0.0594 = 0.9406\).</p></li>
+  <li>
+  <p>\(P(C\mid-) = \frac{0.0001}{0.9406}\approx 0.000106\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Start again with \(P(C) = \frac{1}{6}\) and \(P(\text{not }C) = \frac{5}{6}\).</p></li>
+  <li>
+  <p>Paths to “positive”: \(\frac{1}{6}\times 0.99 = 0.165\) and \(\frac{5}{6}\times 0.05\approx 0.0417\).</p></li>
+  <li>
+  <p>\(P(C\mid \text{two positives}) =\) \(\frac{0.165}{0.165+0.0417}\approx\) \(0.798\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.0594 (b) \(\frac{1}{6}\approx 0.167\) (c) \(\approx 0.000106\) (d) \(\approx 0.798\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (d) use the exact value \(\frac{1}{6}\), not a rounded 0.17.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Children", syllabus="5p.s6.SP07") %}
+  <p>A family has three children. Each child is a boy or a girl with probability \(\frac{1}{2}\), independently.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that all three are girls, given that at least one is a girl.</li>
+  <li><b class="pl">(b)</b>Find the probability of at least two girls, given that the eldest is a girl.</li>
+  <li><b class="pl">(c)</b>Explain why the two answers are so different.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\frac{1}{7}\) (b) \(\frac{3}{4}\) (c) the two conditions leave different outcomes (7 and 4)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">conditional probability by counting</p>
+  <ol class="s67-steps">
+  <li>
+  <p>The 8 outcomes (eldest first) are equally likely: GGG, GGB, GBG, GBB, BGG, BGB, BBG, BBB.</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>At least one girl: every outcome except BBB, so 7 outcomes. Only GGG has three girls: \(P = \frac{1}{7}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Eldest a girl: GGG, GGB, GBG, GBB (4 outcomes). At least two girls: GGG, GGB, GBG (3 outcomes): \(P = \frac{3}{4}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The conditions remove different outcomes. “At least one is a girl” removes only BBB and leaves 7 outcomes, most of them with one or two girls. “The eldest is a girl” fixes one child, and only the other two are left to chance, so “at least two girls” needs just one more girl.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{1}{7}\) (b) \(\frac{3}{4}\) (c) the two conditions leave different outcomes (7 and 4)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: rain and the bus", calc=True, syllabus="5p.s6.SP09 5p.s6.SP08") %}
+  <p>On a school day it rains with probability 0.3. When it rains the bus is late with probability 0.4; otherwise it is late with probability 0.1.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Draw a tree diagram for the weather and the bus.</li>
+  <li><b class="pl">(b)</b>Find the probability that the bus is late on a given day.</li>
+  <li><b class="pl">(c)</b>The bus is late. Find the probability that it is raining.</li>
+  <li><b class="pl">(d)</b>Are the events “rain” and “late” independent? Justify your answer.</li>
+  <li><b class="pl">(e)</b>Assuming the days are independent, find the probability that the bus is late at least once in a 5-day week.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) see the tree (b) 0.19 (c) \(\frac{12}{19}\approx 0.632\) (d) not independent (e) \(\approx 0.651\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tree, total probability, Bayes, independence</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>First stage: rain R (0.3) or no rain (0.7). Second stage: after R, late L (0.4) or on time (0.6); after no rain, L (0.1) or on time (0.9).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(L) =\) \(0.3\times 0.4+0.7\times 0.1 =\) \(0.12+0.07 =\) \(0.19\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(R\mid L) =\) \(\frac{0.12}{0.19} =\) \(\frac{12}{19}\approx 0.632\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(P(L\mid R) = 0.4\), but \(P(L) = 0.19\). They are different, so “rain” and “late” are not independent.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Not late on one day: \(1-0.19 = 0.81\). Not late on any of the 5 days: \(0.81^5\approx 0.349\).</p></li>
+  <li>
+  <p>\(P(\text{late at least once})\approx\) \(1-0.349 =\) \(0.651\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) see the tree (b) 0.19 (c) \(\frac{12}{19}\approx 0.632\) (d) not independent (e) \(\approx 0.651\)</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_p1",)) }}
+{% endblock %}

@@ -19,6 +19,7 @@ _LEVEL_LABELS = {
 }
 _SUBJECT_LABELS = {
     'maths': 'Maths',
+    'maths67': 'Maths S6–S7',   # European School S6-S7 (docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md)
     'physics': 'Physics',
     'cs': 'Computer Science',
     'chemistry': 'Chemistry',
@@ -58,6 +59,9 @@ def _group_label(level, subject):
 def extract_lesson_html_text(level, subject, topic):
     """Plain text from a topic's lesson template, if one exists."""
     path = _TEMPLATES_DIR / f'{level}_{subject}_{topic}_lesson.html'
+    if not path.is_file():
+        # the S6-S7 maths lessons live in a folder of their own: templates/eursc_maths67/<topic>.html
+        path = _TEMPLATES_DIR / f'{level}_{subject}' / f'{topic}.html'
     if not path.is_file():
         return ''
     try:

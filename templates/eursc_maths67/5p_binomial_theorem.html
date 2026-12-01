@@ -1,0 +1,673 @@
+{#- 5p_binomial_theorem: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_C3_Pascal_Binomial_Theorem_v2.html, all five key ideas
+    and all twelve questions. Phase 3 pilot (plan, section 17): Quick Checks from maths67_bank.BANKS, syllabus lines on
+    every section and card, additions marked data-origin="added". Waiting for David's review. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-alt-teal">
+
+{{ S.hero("Where combinations meet algebra: Pascal’s triangle, proving formulas in two ways, the binomial theorem, Σ notation and the general term.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Building Pascal’s triangle and reading combinations from it", syllabus="5p.s6.SP03 5p.s6.SP04", checks=("pascal_rule",),
+               graph=("explorer", "pascal", "s6_m5_c3"),
+               caption="Choose a row and a position, then pick a button. Notice that each number is the sum of the two above it, that each row adds up to a power of 2, and that each row reads the same from both ends.", open=True) %}
+  <ul>
+  <li>Row <i>n</i> of Pascal’s triangle lists <i>n</i> choose <i>k</i> (written C(<i>n</i>, <i>k</i>) in the graphs), for <i>k</i> = 0 up to <i>k</i> = <i>n</i>. The top row is row 0.</li>
+  <li>Each row starts and ends with 1.</li>
+  <li>To get the next row, add each pair of neighbouring numbers in the row above (Pascal’s rule, in the box).</li>
+  <li>Use it to read off a combination, or the coefficients of <span style="white-space:nowrap">(<i>a</i> + <i>b</i>)ⁿ</span> for small <i>n</i>.</li>
+  </ul>
+  <div class="s67-key">\(\binom{n-1}{k-1}+\binom{n-1}{k} = \binom{n}{k}\) (Pascal’s rule)<br>Row 4: 1  4  6  4  1</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Build row 6 from row 5 and read off \(\binom{6}{2}\).</p>
+  <p>Row 5: 1, 5, 10, 10, 5, 1. Add the neighbours: 1, 1 + 5, 5 + 10, 10 + 10, 10 + 5, 5 + 1, 1.</p>
+  <p>Row 6: 1, 6, 15, 20, 15, 6, 1. So \(\binom{6}{2} = 15\) (= 5 + 10, the two numbers above it).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> rows and places start at 0: the top 1 is row 0, and \(\binom{6}{2}\) is the third number in row 6.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write row 7 of Pascal’s triangle from row 6. 
+  <details class="s67-ans"><summary>Answer</summary>Add the neighbours in 1, 6, 15, 20, 15, 6, 1: row 7 is 1, 7, 21, 35, 35, 21, 7, 1.</details></li>
+  <li>Use your row 7 to read off \(\binom{7}{3}\). 
+  <details class="s67-ans"><summary>Answer</summary>Count the places from 0: 1, 7, 21, 35. So \(\binom{7}{3} = 35\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, first part (split at David's review, 2026-11-28) -#}
+{% call S.idea(2, "Proving formulas with factorials", syllabus="5p.s6.SP03", checks=("factorial_ratio",)) %}
+  <ul>
+  <li>If you are asked to prove a formula with combinations using factorials:
+  <ul class="s67-stp">
+  <li><b>Step 1:</b> write each combination with factorials.</li>
+  <li><b>Step 2:</b> put the fractions over a common denominator.</li>
+  <li><b>Step 3:</b> simplify until both sides are the same.</li></ul></li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(\binom{n}{k} = \dfrac{n!}{k!\,(n-k)!}\)<br>\(n! = n\times(n-1)!\), so \((n-1)!\times n = n!\) and <span class="s67-nw">\(\dfrac{n!}{(n-1)!} = n\)</span></div>
+  <div class="s67-ex">
+  <p><b>Example, with factorials.</b> Prove Pascal’s rule \(\binom{n-1}{k-1}+\binom{n-1}{k} = \binom{n}{k}\), for <i>k</i> from 1 to <i>n</i> − 1.</p>
+  <p>Step 1: \(\binom{n-1}{k-1} = \frac{(n-1)!}{(k-1)!\,(n-k)!}\) and <span style="white-space:nowrap">\(\binom{n-1}{k} = \frac{(n-1)!}{k!\,(n-1-k)!}\).</span></p>
+  <p>Step 2: the common denominator is \(k!\,(n-k)!\). Multiply the first fraction by \(\frac{k}{k}\) and the second by <span style="white-space:nowrap">\(\frac{n-k}{n-k}\).</span></p>
+  <p>Step 3: add the fractions: \(\frac{(n-1)!\,[k+(n-k)]}{k!\,(n-k)!}\)<br>\(= \frac{(n-1)!\,n}{k!\,(n-k)!} =\) \(\frac{n!}{k!\,(n-k)!} =\) \(\binom{n}{k}\).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> factorials do not cancel like powers: \(\dfrac{6!}{3!} = 6\times 5\times 4 = 120\), not \(2!\) or <span class="s67-nw">\(3!\).</span> Write the larger factorial as a product down to the smaller one, then cancel.</div>
+{% endcall %}
+
+{#- sheet key idea 2, second part -#}
+{% call S.idea(3, "Proving formulas by counting", syllabus="5p.s6.SP03 5p.s6.SP04", checks=("subsets",),
+               graph=("explorer", "subsets", "s6_m5_c3"),
+               caption="Change <i>n</i> and <i>k</i> to list all the groups you can choose from the letters A, B, …, by size. Notice that the numbers of groups in the columns form row <i>n</i> of Pascal’s triangle, and that together they make 2ⁿ groups.") %}
+  <ul>
+  <li>If you are asked to prove a formula by counting:
+  <ul class="s67-stp">
+  <li><b>Step 1:</b> describe in words a group of things to count (for example committees with a chair).</li>
+  <li><b>Step 2:</b> show that the left side counts it one way.</li>
+  <li><b>Step 3:</b> show that the right side counts it another way.</li></ul></li>
+  <li>Choosing who is in is the same as choosing who is out.</li>
+  <li>Each of <i>n</i> objects is either chosen or not, so there are 2ⁿ ways to choose some of them (any number, including none).</li>
+  </ul>
+  <div class="s67-key">\(\binom{n}{k} = \binom{n}{n-k}\)<br>\(\binom{n}{0}+\binom{n}{1}+\cdots+\binom{n}{n} = 2^n\)<br><span class="s67-calc">extension</span> \(k\binom{n}{k} = n\binom{n-1}{k-1}\) </div>
+  <div class="s67-ex">
+  <p><b>Example, by counting.</b> Prove Pascal’s rule \(\binom{n-1}{k-1}+\binom{n-1}{k} = \binom{n}{k}\) again, by counting.</p>
+  <p>Step 1: count the groups of <i>k</i> people chosen from <i>n</i> people, one of whom is Ana.</p>
+  <p>Step 2: groups with Ana: choose the other <i>k</i> − 1 from the other <i>n</i> − 1, \(\binom{n-1}{k-1}\) ways. Groups without Ana: choose all <i>k</i> from the other <i>n</i> − 1, \(\binom{n-1}{k}\) ways. Together: \(\binom{n-1}{k-1}+\binom{n-1}{k}\).</p>
+  <p>Step 3: counted directly, there are \(\binom{n}{k}\) groups. Both sides count the same groups, so they are equal.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a numerical check is not a proof. Say in words what each side counts.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Explain by counting why \(\binom{5}{2} = \binom{5}{3}\). 
+  <details class="s67-ans"><summary>Answer</summary>From 5 people, choosing the 2 people you take is the same as choosing the 3 you leave. Both sides count the same groups (10 of them).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(4, "The binomial theorem", syllabus="5p.s6.SP04", checks=("expand_x_minus_2",),
+               graph=("explorer", "expand", "s6_m5_c3"),
+               caption="Set the bracket (<i>px</i> + <i>q</i>)ⁿ with the sliders. Each box multiplies a number from row <i>n</i> by the powers of <i>p</i> and <i>q</i>; notice that the signs alternate when exactly one of <i>p</i> and <i>q</i> is negative.") %}
+  <p>Use the binomial theorem to expand a bracket raised to a power, such as <span style="white-space:nowrap">(2<i>x</i> − 1)⁴</span>, without multiplying out one bracket at a time.</p>
+  <ul>
+  <li>To expand <span style="white-space:nowrap">(<i>a</i> + <i>b</i>)ⁿ</span>:
+  <ul class="s67-stp">
+  <li><b>Step 1:</b> write down row <i>n</i> of Pascal’s triangle; these are the coefficients.</li>
+  <li><b>Step 2:</b> start with <i>a</i>ⁿ; in each next term the power of <i>a</i> goes down by 1 and the power of <i>b</i> goes up by 1, and they always add up to <i>n</i>.</li>
+  <li><b>Step 3:</b> work out each term and simplify.</li></ul></li>
+  <li>Put each whole term in brackets, with its sign: in <span style="white-space:nowrap">(2<i>x</i> − 1)⁴</span> the first term is 2<i>x</i> and the second is −1.</li>
+  <li>With a minus sign, the signs alternate +, −, +, …</li>
+  </ul>
+  <div class="s67-key">\((a+b)^n =\) \(\binom{n}{0}a^n+\binom{n}{1}a^{n-1}b+\binom{n}{2}a^{n-2}b^2\)<br>\(\phantom{(a+b)^n}+\cdots+\binom{n}{n}b^n\)<br>\((a+b)^n =\) \(\sum_{k = 0}^n\binom{n}{k}a^{n-k}b^k\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Expand \((2x-1)^4\). Row 4: 1, 4, 6, 4, 1, with \(a = 2x\) and \(b = -1\).</p>
+  <p>\((2x)^4+4(2x)^3(-1)+6(2x)^2(-1)^2\)<br>\(\quad+4(2x)(-1)^3+(-1)^4\)</p>
+  <p>\(= 16x^4-32x^3+24x^2-8x+1\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> raise the number too: \((2x)^3 = 8x^3\), <span style="white-space:nowrap">not \(2x^3\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Expand \((x+3)^3\). 
+  <details class="s67-ans"><summary>Answer</summary>Row 3: 1, 3, 3, 1. \(x^3+3x^2\cdot 3+3x\cdot 3^2+3^3\) \(= x^3+9x^2+27x+27\).</details></li>
+  <li>Expand \((1-2x)^4\). 
+  <details class="s67-ans"><summary>Answer</summary>Row 4: 1, 4, 6, 4, 1. \(1+4(-2x)+6(-2x)^2\) \(+4(-2x)^3+(-2x)^4\) \(= 1-8x+24x^2-32x^3+16x^4\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, first part (split after David's review, 2026-11-28: the added infinite sum took it over 250 words) -#}
+{% call S.idea(5, "Sum notation", syllabus="5p.s6.SP05", checks=("sigma_value",)) %}
+  <ul>
+  <li>The symbol Σ (sigma) means “add up”. The letter under it, often <i>k</i>, takes every whole number from the bottom value to the top value, and you add all the terms.</li>
+  <li data-origin="added">A sum can also go on for ever. Then the top value is ∞: <span class="s67-nw">\(1+\tfrac{1}{2}+\tfrac{1}{4}+\tfrac{1}{8}+\cdots = \sum_{k = 0}^{\infty}\left(\tfrac{1}{2}\right)^k\).</span> Its value is a limit: the sums of more and more terms, <span class="s67-nw">\(1,\ 1.5,\ 1.75,\ 1.875,\ \ldots\),</span> get as close to 2 as you like, so the sum is 2.</li>
+  </ul>
+  <div class="s67-key">\(\sum_{k = 1}^5 k^2 =\) \(1^2+2^2+3^2+4^2+5^2 =\) \(55\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> Write \(3+6+9+\cdots+30\) in Σ notation.</p>
+  <p>The terms are \(3k\): \(3\times 1\), \(3\times 2\), …, up to <span class="s67-nw">\(3\times 10 = 30\).</span> So the sum is <span class="s67-nw">\(\sum_{k = 1}^{10}3k\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> count the terms from the bottom value: \(\sum_{k = 0}^{3}\) has 4 terms, for \(k = 0, 1, 2, 3\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write \(1+3+5+\cdots+19\) in Σ notation. 
+  <details class="s67-ans"><summary>Answer</summary>The odd numbers are \(2k-1\) for \(k = 1\) to 10: \(\sum_{k = 1}^{10}(2k-1)\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, second part -#}
+{% call S.idea(6, "The general term", syllabus="5p.s6.SP04", checks=("coeff_x3",),
+               graph=("explorer", "general_term", "s6_m5_c3"),
+               caption="Set the bracket and the power <i>t</i> that you want. The table shows the power of <i>x</i> in every term; notice that a term exists only when <i>k</i> is a whole number from 0 to <i>n</i>.") %}
+  <ul>
+  <li>If you are asked for one term (for example the term in <i>x</i>⁵ or the constant term):
+  <ul class="s67-stp">
+  <li><b>Step 1:</b> write the general term from the box with your <i>a</i>, <i>b</i> and <i>n</i>.</li>
+  <li><b>Step 2:</b> simplify the power of <i>x</i>.</li>
+  <li><b>Step 3:</b> set this power equal to the power you want (0 for the constant term) and solve for <i>k</i>.</li>
+  <li><b>Step 4:</b> check that <i>k</i> is a whole number from 0 to <i>n</i>; if not, that term does not appear.</li>
+  <li><b>Step 5:</b> put <i>k</i> back into the general term.</li></ul></li>
+  <li>If the coefficient is given and <i>n</i> is unknown, write the coefficient with <i>n</i> and solve, as in the lesson on combinations.</li>
+  <li>For a product such as <span style="white-space:nowrap">(1 + <i>x</i>)⁵(1 − <i>x</i>)²</span>, expand the short bracket and add up all the ways to make the power you want.</li>
+  </ul>
+  <div class="s67-key">General term (the (<i>k</i> + 1)-th term): \(T_{k+1} = \binom{n}{k}a^{n-k}b^k\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the term in \(x^5\) and the constant term in \(\left( x+\frac{2}{x}\right)^9\).</p>
+  <p>Steps 1 and 2: \(\binom{9}{k}x^{9-k}\left( \frac{2}{x}\right)^k = \binom{9}{k}2^k x^{9-2k}\).</p>
+  <p>Term in \(x^5\): \(9-2k = 5\), so \(k = 2\), a whole number from 0 to 9. The term is \(\binom{9}{2}2^2 x^5 =\) \(36\times 4x^5 =\) \(144x^5\).</p>
+  <p>Constant term: \(9-2k = 0\) gives \(k = 4.5\), not a whole number, so there is no constant term.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\left( \frac{2}{x}\right)^k = 2^k x^{-k}\): the 2 is raised to the power <i>k</i> too.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the coefficient of \(x^2\) in \((1+2x)^6\). 
+  <details class="s67-ans"><summary>Answer</summary>The term with \(k = 2\) is \(\binom{6}{2}(2x)^2 = 15\times 4x^2\), so the coefficient is 60.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(7, "Using the binomial theorem", syllabus="5p.s6.SP04 5p.s6.SP05", checks=("sum_powers_2",),
+               graph=("explorer", "special_x", "s6_m5_c3"),
+               caption="Choose <i>n</i> and a value of <i>x</i>, and follow the running total down the table. Notice that the total is always (1 + <i>x</i>)ⁿ.") %}
+  <ul>
+  <li>If you are asked for a sum of combinations, compare it with <span style="white-space:nowrap">(1 + <i>x</i>)ⁿ</span> in the box and choose the value of <i>x</i> that makes them match.</li>
+  <li>If you are asked for every second term, add the results for <i>x</i> = 1 and <i>x</i> = −1, then halve.</li>
+  <li>Putting <i>x</i> = 1 gives the sum of row <i>n</i>, 2ⁿ, from Key idea 3.</li>
+  </ul>
+  <div class="s67-key">\((1+x)^n = \binom{n}{0}+\binom{n}{1}x+\binom{n}{2}x^2\)<br>\(\phantom{(1+x)^n}+\cdots+\binom{n}{n}x^n\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Put \(x = 3\): \(\binom{n}{0}+\binom{n}{1}3+\binom{n}{2}3^2+\cdots+\binom{n}{n}3^n\) \(= (1+3)^n = 4^n\).</p></div>
+  <div class="s67-ext">
+  <p><span class="s67-calc">extension</span> <b>Approximations.</b></p>
+  <ul>
+  <li>If you are asked to estimate a power such as 0.98⁵:
+  <ul class="s67-stp">
+  <li><b>Step 1:</b> write the number as 1 + <i>x</i> with <i>x</i> small (here <i>x</i> = −0.02).</li>
+  <li><b>Step 2:</b> use the first three terms (box).</li>
+  <li><b>Step 3:</b> calculate.</li></ul></li></ul>
+  <div class="s67-key">\((1+x)^n\approx 1+nx+\binom{n}{2}x^2\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(0.98^5 = (1-0.02)^5\) \(\approx 1+5(-0.02)+10(-0.02)^2\) \(= 1-0.1+0.004 = 0.904\).</p>
+  <p>The calculator gives \(0.98^5 = 0.903\,92\ldots\), so the estimate is very close: the terms left out are tiny because <i>x</i> is small.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> use the approximation only when <i>x</i> is close to 0.</div></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(\binom{5}{0}+\binom{5}{1}\cdot 3+\) \(\binom{5}{2}\cdot 3^2+\cdots+\binom{5}{5}\cdot 3^5\). 
+  <details class="s67-ans"><summary>Answer</summary>This is \((1+x)^5\) with \(x = 3\), so the sum is \((1+3)^5 = 4^5 = 1024\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Pascal’s triangle", syllabus="5p.s6.SP03 5p.s6.SP04") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write down rows 0 to 8 of Pascal’s triangle.</li>
+  <li><b class="pl">(b)</b>Read off \(\binom{8}{3}\) and \(\binom{8}{5}\).</li>
+  <li><b class="pl">(c)</b>Use row 5 to write down the coefficients of \((a+b)^5\).</li>
+  <li><b class="pl">(d)</b>Add the numbers in row 8. What do you notice?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) see the solution; row 8 is 1, 8, 28, 56, 70, 56, 28, 8, 1 (b) both are 56 (c) 1, 5, 10, 10, 5, 1 (d) \(256 = 2^8\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">building rows, reading combinations</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Each row starts and ends with 1; add neighbouring numbers to get the next row.</p>
+  <p>Row 0: 1<br>Row 1: 1, 1<br>Row 2: 1, 2, 1<br>Row 3: 1, 3, 3, 1<br>Row 4: 1, 4, 6, 4, 1<br>Row 5: 1, 5, 10, 10, 5, 1<br>Row 6: 1, 6, 15, 20, 15, 6, 1<br>Row 7: 1, 7, 21, 35, 35, 21, 7, 1<br>Row 8: 1, 8, 28, 56, 70, 56, 28, 8, 1</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Count the places in row 8 from 0: 1, 8, 28, 56. So \(\binom{8}{3} = 56\).</p></li>
+  <li>
+  <p>Row 8 reads the same from both ends, so \(\binom{8}{5} =\) \(\binom{8}{3} =\) \(56\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Row 5 gives the coefficients 1, 5, 10, 10, 5, 1:</p>
+  <div class="m">\[ (a+b)^5 = a^5+5a^4 b+10a^3 b^2+10a^2 b^3+5ab^4+b^5 \]</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(1+8+28+56+70\) <span class="s67-nw">\(+\,56+28+8+1 = 256\).</span></p></li>
+  <li>
+  <p>\(256 = 2^8\): the numbers in row \(n\) add up to \(2^n\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) see the solution; row 8 is 1, 8, 28, 56, 70, 56, 28, 8, 1 (b) both are 56 (c) 1, 5, 10, 10, 5, 1 (d) \(256 = 2^8\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Algebraic proofs", syllabus="5p.s6.SP03") %}
+  <p>Prove with the factorial formula.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\binom{n}{k} = \binom{n}{n-k}\)</li>
+  <li><b class="pl">(b)</b>\(\binom{n}{2}+\binom{n}{3} = \binom{n+1}{3}\)</li>
+  <li><b class="pl">(c)</b>\(\binom{n}{2} = \frac{n(n-1)}{2}\) and deduce \(\binom{2n}{2} = 2\binom{n}{2}+n^2\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) and (b) proved in the solution (c) both sides equal \(2n^2-n\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">factorials, common denominator</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Write each side with factorials.</p>
+  <div class="m">\[ \binom{n}{n-k} = \frac{n!}{(n-k)!\,\big(n-(n-k)\big)!} \]</div>
+  <div class="m">\[ = \frac{n!}{(n-k)!\,k!} \]</div></li>
+  <li>
+  <p>This is \(\frac{n!}{k!\,(n-k)!} = \binom{n}{k}\), so both sides are the same.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\binom{n}{2} = \frac{n!}{2!\,(n-2)!}\) and \(\binom{n}{3} = \frac{n!}{3!\,(n-3)!}\).</p></li>
+  <li>
+  <p>The common denominator is \(3!\,(n-2)!\). Multiply the first fraction by \(\frac{3}{3}\) and the second by \(\frac{n-2}{n-2}\).</p></li>
+  <li>
+  <p>Add the fractions.</p>
+  <div class="m">\[ \frac{n!\,\big(3+(n-2)\big)}{3!\,(n-2)!} = \frac{n!\,(n+1)}{3!\,(n-2)!} \]</div>
+  <div class="m">\[ = \frac{(n+1)!}{3!\,(n-2)!} = \binom{n+1}{3} \]</div></li>
+  <li>
+  <p>The last step works because \(n+1-3 = n-2\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\binom{n}{2} =\) \(\frac{n!}{2!\,(n-2)!} =\) \(\frac{n(n-1)\,(n-2)!}{2\,(n-2)!} =\) \(\frac{n(n-1)}{2}\).</p></li>
+  <li>
+  <p>Left side, with \(2n\) in place of \(n\):</p>
+  <div class="m">\[ \binom{2n}{2} = \frac{2n(2n-1)}{2} = 2n^2-n \]</div></li>
+  <li>
+  <p>Right side:</p>
+  <div class="m">\[ 2\binom{n}{2}+n^2 = n(n-1)+n^2 = 2n^2-n \]</div></li>
+  <li>
+  <p>Both sides equal \(2n^2-n\), so \(\binom{2n}{2} = 2\binom{n}{2}+n^2\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) and (b) proved in the solution (c) both sides equal \(2n^2-n\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Counting proofs", syllabus="5p.s6.SP03 5p.s6.SP04") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Explain by counting groups of any size why \(\binom{n}{0}+\binom{n}{1}+\cdots+\binom{n}{n} = 2^n\).</li>
+  <li><b class="pl">(b)</b>A group has \(n\) girls and \(n\) boys. By choosing 2 people in two ways, explain why \(\binom{2n}{2} = 2\binom{n}{2}+n^2\).</li>
+  <li><b class="pl">(c)</b><span class="s67-calc">extension</span> Explain by counting why \(k\binom{n}{k} = n\binom{n-1}{k-1}\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) both sides count the groups of any size (b) both sides count the pairs of people (c) both sides count the committees of \(k\) with a chair</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">count the same groups two ways</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Count all the groups that can be chosen from \(n\) people, of any size (including the empty group).</p></li>
+  <li>
+  <p>By size: \(\binom{n}{0}\) groups of 0 people, \(\binom{n}{1}\) groups of 1, …, \(\binom{n}{n}\) groups of \(n\). Together: \(\binom{n}{0}+\binom{n}{1}+\cdots+\binom{n}{n}\).</p></li>
+  <li>
+  <p>Person by person: each of the \(n\) people is either in or out, 2 choices each, so \(2\times 2\times\cdots\times 2 = 2^n\) groups.</p></li>
+  <li>
+  <p>Both sides count the same groups, so they are equal.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Count the ways to choose 2 people from the \(2n\) people.</p></li>
+  <li>
+  <p>Directly: \(\binom{2n}{2}\) ways.</p></li>
+  <li>
+  <p>By cases: two girls, \(\binom{n}{2}\) ways; two boys, \(\binom{n}{2}\) ways; one girl and one boy, \(n\times n = n^2\) ways. Together: \(2\binom{n}{2}+n^2\).</p></li>
+  <li>
+  <p>Both sides count the same pairs, so \(\binom{2n}{2} = 2\binom{n}{2}+n^2\).</p></li>
+  <li class="part">(c) <span class="s67-calc">extension</span></li>
+  <li>
+  <p>Count the committees of \(k\) people from \(n\) people, with one of the \(k\) as chair.</p></li>
+  <li>
+  <p>Choose the committee first, \(\binom{n}{k}\) ways, then the chair from its \(k\) members, \(k\) ways: \(k\binom{n}{k}\).</p></li>
+  <li>
+  <p>Choose the chair first, \(n\) ways, then the other \(k-1\) members from the other \(n-1\) people: \(n\binom{n-1}{k-1}\).</p></li>
+  <li>
+  <p>Both sides count the same committees with a chair, so they are equal.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) both sides count the groups of any size (b) both sides count the pairs of people (c) both sides count the committees of \(k\) with a chair</div>
+  <div class="s67-watch"><b>Watch out:</b> checking the formula for one value of \(n\) is not a proof. Say in words what each side counts.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Expanding", syllabus="5p.s6.SP04") %}
+  <p>Expand and simplify.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\((x+2)^4\)</li>
+  <li><b class="pl">(b)</b>\((2a-b)^3\)</li>
+  <li><b class="pl">(c)</b>\((1-x)^5\)</li>
+  <li><b class="pl">(d)</b>\(\left( x-\frac{1}{x}\right)^4\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(x^4+8x^3+24x^2+32x+16\) (b) \(8a^3-12a^2 b+6ab^2-b^3\) (c) \(1-5x+10x^2-10x^3+5x^4-x^5\) (d) \(x^4-4x^2+6-\frac{4}{x^2}+\frac{1}{x^4}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">binomial theorem with signs</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \((x+2)^4\)</li>
+  <li>
+  <p>Row 4: 1, 4, 6, 4, 1, with \(a = x\) and \(b = 2\).</p>
+  <div class="m">\[ x^4+4x^3(2)+6x^2(2)^2+4x(2)^3+2^4 \]</div>
+  <div class="m">\[ = x^4+8x^3+24x^2+32x+16 \]</div></li>
+  <li class="part">(b) \((2a-b)^3\)</li>
+  <li>
+  <p>Row 3: 1, 3, 3, 1, with first term \(2a\) and second term \(-b\).</p>
+  <div class="m">\[ (2a)^3+3(2a)^2(-b)+3(2a)(-b)^2+(-b)^3 \]</div>
+  <div class="m">\[ = 8a^3-12a^2 b+6ab^2-b^3 \]</div></li>
+  <li class="part">(c) \((1-x)^5\)</li>
+  <li>
+  <p>Row 5: 1, 5, 10, 10, 5, 1, with second term \(-x\): the signs alternate.</p>
+  <div class="m">\[ 1-5x+10x^2-10x^3+5x^4-x^5 \]</div></li>
+  <li class="part">(d) \(\left( x-\frac{1}{x}\right)^4\)</li>
+  <li>
+  <p>Row 4, with first term \(x\) and second term \(-\frac{1}{x}\).</p>
+  <div class="m">\[ x^4+4x^3\left( -\tfrac{1}{x}\right) +6x^2\left( -\tfrac{1}{x}\right)^2 \]</div>
+  <div class="m">\[ +4x\left( -\tfrac{1}{x}\right)^3+\left( -\tfrac{1}{x}\right)^4 \]</div></li>
+  <li>
+  <p>Simplify each term:</p>
+  <div class="m">\[ x^4-4x^2+6-\frac{4}{x^2}+\frac{1}{x^4} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(x^4+8x^3+24x^2+32x+16\) (b) \(8a^3-12a^2 b+6ab^2-b^3\) (c) \(1-5x+10x^2-10x^3+5x^4-x^5\) (d) \(x^4-4x^2+6-\frac{4}{x^2}+\frac{1}{x^4}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> raise the number too: \((2a)^3 = 8a^3\), and keep the minus sign inside the bracket: \((-b)^2 = b^2\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "One coefficient", syllabus="5p.s6.SP04") %}
+  <p>Find the coefficient of</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(x^3\) in \((2x+3)^5\)</li>
+  <li><b class="pl">(b)</b>\(x^4\) in \((x-2)^7\)</li>
+  <li><b class="pl">(c)</b>\(x^2\) in \((1+3x)^{10}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 720 (b) \(-280\) (c) 405</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the general term</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(x^3\) in \((2x+3)^5\)</li>
+  <li>
+  <p>General term: \(\binom{5}{k}(2x)^{5-k}\,3^k\). The power of \(x\) is \(5-k = 3\), so \(k = 2\).</p></li>
+  <li>
+  <p>\(\binom{5}{2}(2x)^3\,3^2 =\) \(10\times 8x^3\times 9 =\) \(720x^3\).</p></li>
+  <li>
+  <p>The coefficient is 720.</p></li>
+  <li class="part">(b) \(x^4\) in \((x-2)^7\)</li>
+  <li>
+  <p>General term: \(\binom{7}{k}x^{7-k}(-2)^k\). \(7-k = 4\), so \(k = 3\).</p></li>
+  <li>
+  <p>\(\binom{7}{3}x^4(-2)^3 =\) \(35\times(-8)\,x^4 =\) \(-280x^4\).</p></li>
+  <li>
+  <p>The coefficient is \(-280\).</p></li>
+  <li class="part">(c) \(x^2\) in \((1+3x)^{10}\)</li>
+  <li>
+  <p>General term: \(\binom{10}{k}1^{10-k}(3x)^k = \binom{10}{k}3^k x^k\). The power is \(k = 2\).</p></li>
+  <li>
+  <p>\(\binom{10}{2}3^2 x^2 =\) \(45\times 9x^2 =\) \(405x^2\).</p></li>
+  <li>
+  <p>The coefficient is 405.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 720 (b) \(-280\) (c) 405</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the sign comes with the \(-2\): \((-2)^3 = -8\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Constant terms", syllabus="5p.s6.SP04") %}
+  <p>Find the term independent of \(x\) (the constant term), if there is one.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\left( x+\frac{1}{x}\right)^6\)</li>
+  <li><b class="pl">(b)</b>\(\left( x^2-\frac{2}{x}\right)^6\)</li>
+  <li><b class="pl">(c)</b>\(\left( x+\frac{1}{x^2}\right)^7\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 20 (b) 240 (c) there is no constant term</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">power of x equal to 0</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(\left( x+\frac{1}{x}\right)^6\)</li>
+  <li>
+  <p>General term: \(\binom{6}{k}x^{6-k}\left( \frac{1}{x}\right)^k = \binom{6}{k}x^{6-2k}\).</p></li>
+  <li>
+  <p>Set the power of \(x\) to 0: \(6-2k = 0\), so \(k = 3\), a whole number from 0 to 6.</p></li>
+  <li>
+  <p>\(\binom{6}{3} = 20\). The constant term is 20.</p></li>
+  <li class="part">(b) \(\left( x^2-\frac{2}{x}\right)^6\)</li>
+  <li>
+  <p>General term:</p>
+  <div class="m">\[ \binom{6}{k}(x^2)^{6-k}\left( -\frac{2}{x}\right)^k \]</div>
+  <div class="m">\[ = \binom{6}{k}(-2)^k\,x^{12-3k} \]</div></li>
+  <li>
+  <p>Set the power of \(x\) to 0: \(12-3k = 0\), so \(k = 4\), a whole number from 0 to 6.</p></li>
+  <li>
+  <p>\(\binom{6}{4}(-2)^4 =\) \(15\times 16 =\) \(240\). The constant term is 240.</p></li>
+  <li class="part">(c) \(\left( x+\frac{1}{x^2}\right)^7\)</li>
+  <li>
+  <p>General term: \(\binom{7}{k}x^{7-k}\left( \frac{1}{x^2}\right)^k = \binom{7}{k}x^{7-3k}\).</p></li>
+  <li>
+  <p>Set the power of \(x\) to 0: \(7-3k = 0\) gives \(k = \frac{7}{3}\).</p></li>
+  <li>
+  <p>\(\frac{7}{3}\) is not a whole number, so there is no constant term.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 20 (b) 240 (c) there is no constant term</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) \((x^2)^{6-k} = x^{12-2k}\), and \(\left( \frac{2}{x}\right)^k = 2^k x^{-k}\): the 2 is raised to the power \(k\) too.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Sum notation", syllabus="5p.s6.SP05") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write in Σ notation: \(1+4+9+\cdots+100\) and \(2+4+8+\cdots+1024\).</li>
+  <li><b class="pl">(b)</b>Calculate \({\displaystyle\sum_{k = 1}^4 k(k+1)}\).</li>
+  <li><b class="pl">(c)</b>Write \({\displaystyle\sum_{k = 0}^3\binom{3}{k}x^{3-k}}\) without Σ and simplify it.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\sum_{k = 1}^{10}k^2\) and \(\sum_{k = 1}^{10}2^k\) (b) 40 (c) \(x^3+3x^2+3x+1 = (x+1)^3\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reading and writing Σ</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(1+4+9+\cdots+100\) is \(1^2+2^2+\cdots+10^2\):</p>
+  <div class="m">\[ \sum_{k = 1}^{10}k^2 \]</div></li>
+  <li>
+  <p>\(2+4+8+\cdots+1024\) is \(2^1+2^2+\cdots+2^{10}\), since \(1024 = 2^{10}\):</p>
+  <div class="m">\[ \sum_{k = 1}^{10}2^k \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Put \(k = 1,2,3,4\) into \(k(k+1)\) and add:</p>
+  <div class="m">\[ 1\times 2+2\times 3+3\times 4+4\times 5 \]</div>
+  <div class="m">\[ = 2+6+12+20 = 40 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Put \(k = 0,1,2,3\):</p>
+  <div class="m">\[ \binom{3}{0}x^3+\binom{3}{1}x^2+\binom{3}{2}x+\binom{3}{3}x^0 \]</div>
+  <div class="m">\[ = x^3+3x^2+3x+1 \]</div></li>
+  <li>
+  <p>This is row 3 of Pascal’s triangle, so it equals \((x+1)^3\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\sum_{k = 1}^{10}k^2\) and \(\sum_{k = 1}^{10}2^k\) (b) 40 (c) \(x^3+3x^2+3x+1 = (x+1)^3\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Special sums", syllabus="5p.s6.SP04 5p.s6.SP05") %}
+  <p>Use the binomial theorem with suitable values of \(x\) in \((1+x)^n\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \({\displaystyle\sum_{k = 0}^n\binom{n}{k}2^k}\).</li>
+  <li><b class="pl">(b)</b>Find \({\displaystyle\sum_{k = 0}^{10}(-1)^k\binom{10}{k}}\).</li>
+  <li><b class="pl">(c)</b>Find \(\binom{10}{0}+\binom{10}{2}+\binom{10}{4}+\cdots+\binom{10}{10}\) (use \(x = 1\) and \(x = -1\)).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(3^n\) (b) 0 (c) 512</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">choosing x in (1 + x)ⁿ</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\((1+x)^n =\) \(\binom{n}{0}+\binom{n}{1}x+\binom{n}{2}x^2+\cdots+\binom{n}{n}x^n\).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>The sum is \(\binom{n}{0}+\binom{n}{1}2+\binom{n}{2}2^2+\cdots+\binom{n}{n}2^n\): put \(x = 2\).</p></li>
+  <li>
+  <p>\({\displaystyle\sum_{k = 0}^n\binom{n}{k}2^k = }\) \((1+2)^n =\) \(3^n\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Put \(n = 10\) and \(x = -1\):</p>
+  <div class="m">\[ \sum_{k = 0}^{10}(-1)^k\binom{10}{k} = (1-1)^{10} = 0 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(x = 1\): \(\binom{10}{0}+\binom{10}{1}+\binom{10}{2}+\cdots+\binom{10}{10} =\) \(2^{10} =\) \(1024\).</p></li>
+  <li>
+  <p>\(x = -1\): \(\binom{10}{0}-\binom{10}{1}+\binom{10}{2}-\cdots+\binom{10}{10} = 0\).</p></li>
+  <li>
+  <p>Add: the odd places cancel and the even places are doubled.</p>
+  <div class="m">\[ 2\left[ \binom{10}{0}+\binom{10}{2}+\cdots+\binom{10}{10}\right] = 1024 \]</div></li>
+  <li>
+  <p>So \(\binom{10}{0}+\binom{10}{2}+\binom{10}{4}+\cdots+\binom{10}{10} = 512\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(3^n\) (b) 0 (c) 512</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Approximations", calc=True, syllabus="5p.s6.SP04") %}
+  <p>Use the first three terms of a binomial expansion; then compare with the calculator.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(1.02^8\)</li>
+  <li><b class="pl">(b)</b>\(0.99^{10}\)</li>
+  <li><b class="pl">(c)</b>Explain why the approximation is good here but would be poor for \(1.5^8\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 1.1712 (calculator: 1.171 66…) (b) 0.9045 (calculator: 0.904 38…) (c) \(x = 0.5\) is not small: the estimate 12 is far from 25.63</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">first three terms</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Use \((1+x)^n\approx 1+nx+\binom{n}{2}x^2\).</p></li>
+  <li class="part">(a) \(1.02^8\)</li>
+  <li>
+  <p>\(1.02^8 = (1+0.02)^8\), so \(x = 0.02\) and \(n = 8\).</p></li>
+  <li>
+  <p>\(1+8(0.02)+28(0.02)^2\).</p></li>
+  <li>
+  <p>\(1+0.16+0.0112 = 1.1712\).</p></li>
+  <li>
+  <p>Calculator: \(1.02^8 = 1.171\,66\ldots\) The estimate is off by less than 0.0005.</p></li>
+  <li class="part">(b) \(0.99^{10}\)</li>
+  <li>
+  <p>\(0.99^{10} = (1-0.01)^{10}\), so \(x = -0.01\) and \(n = 10\).</p></li>
+  <li>
+  <p>\(1+10(-0.01)+45(-0.01)^2\).</p></li>
+  <li>
+  <p>\(1-0.1+0.0045 = 0.9045\).</p></li>
+  <li>
+  <p>Calculator: \(0.99^{10} = 0.904\,38\ldots\) The estimate is off by about 0.0001.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>For 1.02 and 0.99, \(x\) is close to 0, so \(x^3,x^4,\ldots\) are tiny and the terms left out hardly change the total.</p></li>
+  <li>
+  <p>For \(1.5^8\), \(x = 0.5\) is not small: the first three terms give \(1+8(0.5)+28(0.5)^2 =\) \(1+4+7 =\) \(12\).</p></li>
+  <li>
+  <p>The calculator gives \(1.5^8 = 25.63\) (2 d.p.). The left-out terms, such as \(\binom{8}{3}(0.5)^3 = 7\), are not small, so the estimate is poor.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 1.1712 (calculator: 1.171 66…) (b) 0.9045 (calculator: 0.904 38…) (c) \(x = 0.5\) is not small: the estimate 12 is far from 25.63</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Finding n", syllabus="5p.s6.SP03 5p.s6.SP04") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>In the expansion of \((1+x)^n\) the coefficient of \(x^2\) is 36. Find \(n\).</li>
+  <li><b class="pl">(b)</b>In \(\left( 1+\frac{x}{2}\right)^n\) the coefficients of \(x\) and \(x^2\) are equal. Find \(n\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(n = 9\) (b) \(n = 5\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">write the coefficient with n and solve</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The coefficient of \(x^2\) in \((1+x)^n\) is \(\binom{n}{2} = \frac{n(n-1)}{2}\).</p></li>
+  <li>
+  <p>\(\frac{n(n-1)}{2} = 36\), so \(n(n-1) = 72\), that is \(n^2-n-72 = 0\).</p></li>
+  <li>
+  <p>\((n-9)(n+8) = 0\), so \(n = 9\) or \(n = -8\).</p></li>
+  <li>
+  <p>Reject \(n = -8\): \(n\) must be a whole number. So \(n = 9\). Check: \(\binom{9}{2} = 36\). ✓</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>General term: \(\binom{n}{k}\left( \frac{x}{2}\right)^k = \binom{n}{k}\frac{1}{2^k}x^k\).</p></li>
+  <li>
+  <p>Coefficient of \(x\): \(\binom{n}{1}\frac{1}{2} = \frac{n}{2}\).</p></li>
+  <li>
+  <p>Coefficient of \(x^2\): \(\binom{n}{2}\frac{1}{4} = \frac{n(n-1)}{8}\).</p></li>
+  <li>
+  <p>Set them equal: \(\frac{n}{2} = \frac{n(n-1)}{8}\), so \(4n = n(n-1)\).</p></li>
+  <li>
+  <p>\(n^2-5n = 0\), so \(n(n-5) = 0\): \(n = 0\) or \(n = 5\).</p></li>
+  <li>
+  <p>Reject \(n = 0\): there is then no term in \(x\) or \(x^2\). So \(n = 5\).</p></li>
+  <li>
+  <p>Check: \(\frac{5}{2} = 2.5\) and \(\frac{10}{4} = 2.5\). ✓</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(n = 9\) (b) \(n = 5\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the \(\frac{1}{2}\) is raised to the power \(k\) too: the coefficient of \(x^2\) is \(\binom{n}{2}\times\frac{1}{4}\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Choosing toppings", syllabus="5p.s6.SP04") %}
+  <p>A pizza can be ordered with any selection of 8 toppings (possibly none).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many different pizzas are possible?</li>
+  <li><b class="pl">(b)</b>How many have exactly 3 toppings?</li>
+  <li><b class="pl">(c)</b>How many have at least 3 toppings?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 256 (b) 56 (c) 219</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">2ⁿ and combinations</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Each of the 8 toppings is either on or off, 2 choices each: \(2^8 = 256\) pizzas.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Choose 3 of the 8 toppings, order does not matter: \(\binom{8}{3} = 56\) pizzas.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Use the opposite: fewer than 3 toppings means 0, 1 or 2.</p>
+  <div class="m">\[ \binom{8}{0}+\binom{8}{1}+\binom{8}{2} = 1+8+28 = 37 \]</div></li>
+  <li>
+  <p>\(256-37 = 219\) pizzas have at least 3 toppings.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 256 (b) 56 (c) 219</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: the binomial theorem at work", calc=True, syllabus="5p.s6.SP04 5p.s6.SP05") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Use Pascal’s triangle to expand \((1+x)^5\).</li>
+  <li><b class="pl">(b)</b>Deduce the exact value of \(1.1^5\) without a calculator.</li>
+  <li><b class="pl">(c)</b>Prove that \({\displaystyle\sum_{k = 0}^n\binom{n}{k} = 2^n}\) and deduce how many non-empty groups (a group may be a single student) can be formed from a class of 25 students.</li>
+  <li><b class="pl">(d)</b>Find the coefficient of \(x^3\) in the expansion of \((1+x)^5(1-x)^2\).</li>
+  <li><b class="pl">(e)</b>Show that \((1+x)^5(1-x)^2 =\) \((1-x^2)^2(1+x)^3\) and use it to check your answer to (d).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(1+5x+10x^2+10x^3+5x^4+x^5\) (b) 1.610 51 (c) \(2^{25}-1 = 33\,554\,431\) (d) \(-5\) (e) shown in the solution</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expand, special values, coefficients</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Row 5: 1, 5, 10, 10, 5, 1.</p>
+  <div class="m">\[ (1+x)^5 = 1+5x+10x^2+10x^3+5x^4+x^5 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(1.1^5 = (1+0.1)^5\): put \(x = 0.1\) in (a).</p>
+  <div class="m">\[ 1+0.5+0.1+0.01+0.0005+0.00001 \]</div>
+  <div class="m">\[ = 1.610\,51 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Put \(x = 1\) in \((1+x)^n = \binom{n}{0}+\binom{n}{1}x+\cdots+\binom{n}{n}x^n\):</p>
+  <div class="m">\[ \sum_{k = 0}^n\binom{n}{k} = (1+1)^n = 2^n \]</div></li>
+  <li>
+  <p>With \(n = 25\), \(2^{25}\) counts all the groups, including the empty group \(\binom{25}{0} = 1\).</p></li>
+  <li>
+  <p>Non-empty groups: \(2^{25}-1 = 33\,554\,431\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Expand the short bracket: \((1-x)^2 = 1-2x+x^2\).</p></li>
+  <li>
+  <p>Ways to make \(x^3\): \(10x^3\times 1\), \(10x^2\times(-2x)\), \(5x\times x^2\).</p></li>
+  <li>
+  <p>\(10-20+5 = -5\). The coefficient of \(x^3\) is \(-5\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Write \((1+x)^5 = (1+x)^3(1+x)^2\):</p>
+  <div class="m">\[ (1+x)^5(1-x)^2 = (1+x)^3\big((1+x)(1-x)\big)^2 \]</div>
+  <div class="m">\[ = (1+x)^3(1-x^2)^2 \]</div></li>
+  <li>
+  <p>Check (d): \((1+x)^3 = 1+3x+3x^2+x^3\) and \((1-x^2)^2 = 1-2x^2+x^4\).</p></li>
+  <li>
+  <p>Ways to make \(x^3\): \(x^3\times 1\) and \(3x\times(-2x^2)\): \(1-6 = -5\). ✓</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(1+5x+10x^2+10x^3+5x^4+x^5\) (b) 1.610 51 (c) \(2^{25}-1 = 33\,554\,431\) (d) \(-5\) (e) shown in the solution</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_c3",)) }}
+{% endblock %}

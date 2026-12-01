@@ -1,0 +1,401 @@
+{#- 5p_normal_distribution: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("The normal distribution and standardisation, finding the mean or the standard deviation, the normal approximation of the binomial, the exponential distribution, and fitting a normal model to data.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "The normal distribution", syllabus="5p.s7.SP10", checks=("normal_model",), origin="written",
+               graph=("explorer", "bell", "5p_normal_distribution"),
+               caption="Change the mean and the standard deviation. The teal area, within one standard deviation of the mean, always holds about 68 % of the probability.", open=True) %}
+  <ul>
+  <li>Many measurements (masses, heights, errors) follow a <b>normal distribution</b> <span class="s67-nw">\(N(\mu,\,\sigma^2)\):</span> a bell-shaped density, symmetric about the mean μ, with points of inflection at <span class="s67-nw">\(\mu\pm\sigma\).</span></li>
+  <li>Its density has no simple primitive: find probabilities with the GDC (the normal cumulative distribution, with a lower bound, an upper bound, μ and σ). Use the rule in the box as a check.</li>
+  <li>Why is it so common? The <b>central limit theorem</b> says that a sum, or a mean, of many independent random variables is approximately normal, whatever their own distribution.</li>
+  </ul>
+  <div class="s67-key"><span class="s67-nw">\(X\sim N(\mu,\,\sigma^2)\):</span> mean μ, standard deviation σ<br>within <span class="s67-nw">\(\mu\pm\sigma\):</span> about 68 %<br>within <span class="s67-nw">\(\mu\pm 2\sigma\):</span> about 95 %; within <span class="s67-nw">\(\mu\pm 3\sigma\):</span> about 99.7 %</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The masses of apples are \(X\sim N(150,\,20^2)\) g. Find \(P(130\le X\le 170)\) and <span class="s67-nw">\(P(X > 190)\).</span></p>
+  <p>130 and 170 are <span class="s67-nw">\(\mu\pm\sigma\):</span> about 68 % (GDC: 0.683).</p>
+  <p>190 is <span class="s67-nw">\(\mu+2\sigma\):</span> \(P(X > 190)\approx\frac{1-0.95}{2} = 0.025\) (GDC: 0.0228).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the GDC asks for σ, not σ²: for \(N(150,\,400)\) enter <span class="s67-nw">\(\sigma = 20\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(X\sim N(150,\,20^2)\).</span> Estimate \(P(X &lt; 110)\) with the rule, then find it with the GDC. 
+  <details class="s67-ans"><summary>Answer</summary>110 is <span class="s67-nw">\(\mu-2\sigma\):</span> about 0.025. The GDC gives 0.0228.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "Standardisation", syllabus="5p.s7.SP11", checks=("standardise",), origin="written",
+               graph=("explorer", "zscore", "5p_normal_distribution"),
+               caption="Choose a mass <i>x</i>: it becomes <i>z</i> = (<i>x</i> − 150)/20 on the standard normal curve, and the shaded area is the probability of a smaller mass.") %}
+  <ul>
+  <li>Every normal variable can be turned into the <b>standard normal</b> variable \(Z\sim N(0,\,1)\) (box): <i>z</i> counts how many standard deviations <i>x</i> is from the mean.</li>
+  <li>Then <span class="s67-nw">\(P(X\le x) = P(Z\le z) = \Phi(z)\),</span> where Φ is the cumulative distribution function of <i>Z</i>, given by the GDC or a table.</li>
+  <li>Symmetry helps: <span class="s67-nw">\(\Phi(-z) = 1-\Phi(z)\).</span></li>
+  </ul>
+  <div class="s67-key">\(Z = \frac{X-\mu}{\sigma}\sim N(0,\,1)\)<br>\(P(X\le x) = \Phi\left(\frac{x-\mu}{\sigma}\right)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(X\sim N(150,\,20^2)\).</span> Find \(P(X\le 175)\) by standardising.</p>
+  <p><span class="s67-nw">\(z = \frac{175-150}{20} = 1.25\).</span></p>
+  <p><span class="s67-nw">\(P(X\le 175) = \Phi(1.25)\approx 0.894\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> divide by σ, not by σ².</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(X\sim N(150,\,20^2)\).</span> Find <span class="s67-nw">\(P(X\ge 120)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(z = \frac{120-150}{20} = -1.5\),</span> and <span class="s67-nw">\(P(Z\ge -1.5) = \Phi(1.5)\approx 0.933\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "Finding the mean or the standard deviation", syllabus="5p.s7.SP11", checks=("find_param",), origin="written",
+               graph=("explorer", "inverse", "5p_normal_distribution"),
+               caption="Move the mean until the shaded area beyond 60 is 0.1: the standard deviation stays 4.") %}
+  <ul>
+  <li>If a probability is given and μ or σ is unknown, work backwards. <b>Step 1:</b> find <i>z</i> with the inverse normal of <span class="s67-nw">\(N(0,\,1)\),</span> so that \(\Phi(z)\) is the area to the left of <i>x</i>. <b>Step 2:</b> write <span class="s67-nw">\(x = \mu+z\sigma\).</span> <b>Step 3:</b> solve for the unknown.</li>
+  <li>With two conditions you get two equations: solve them as a system for μ and σ.</li>
+  </ul>
+  <div class="s67-key">\(x = \mu+z\,\sigma\)<br>\(\Phi(z)\) = the area to the left of <i>x</i></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(X\sim N(\mu,\,4^2)\) and <span class="s67-nw">\(P(X > 60) = 0.1\).</span> Find μ.</p>
+  <p><span class="s67-nw">\(P(X\le 60) = 0.9\),</span> so <span class="s67-nw">\(z\approx 1.2816\).</span></p>
+  <p><span class="s67-nw">\(60 = \mu+1.2816\times 4\),</span> so <span class="s67-nw">\(\mu\approx 54.87\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the inverse normal uses the area to the left: \(P(X > 60) = 0.1\) means an area of 0.9 to the left of 60.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(X\sim N(50,\,\sigma^2)\) and <span class="s67-nw">\(P(X &lt; 45) = 0.2\).</span> Find σ. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(z\approx -0.8416\),</span> so \(45 = 50-0.8416\,\sigma\) and <span class="s67-nw">\(\sigma\approx 5.94\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "The normal approximation of the binomial", syllabus="5p.s7.SP10", checks=("normal_approx",), origin="written",
+               graph=("explorer", "binapprox", "5p_normal_distribution"),
+               caption="Change <i>n</i>, <i>p</i> and <i>k</i>: the bars are the binomial probabilities, the curve the normal approximation. Compare the two values of P(<i>X</i> ≤ <i>k</i>).") %}
+  <ul>
+  <li>For large <i>n</i>, \(B(n,\,p)\) is close to the normal distribution with the same mean and variance (box). Use it when <span class="s67-nw">\(npq > 9\),</span> where <span class="s67-nw">\(q = 1-p\).</span></li>
+  <li>The binomial takes whole values and the normal any value: a <b>continuity correction</b> replaces each whole number <i>k</i> by the interval from \(k-0.5\) to <span class="s67-nw">\(k+0.5\).</span></li>
+  <li>So <span class="s67-nw">\(P(X\le k)\approx P(Y\le k+0.5)\),</span> \(P(X\ge k)\approx P(Y\ge k-0.5)\) and \(P(X = k)\) <span class="s67-nw">\(\approx P(k-0.5\le Y\le k+0.5)\).</span></li>
+  </ul>
+  <div class="s67-key">\(B(n,\,p)\approx N(np,\,npq)\) when \(npq > 9\)<br>\(P(X\le k)\approx P(Y\le k+0.5)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(X\sim B(100,\,0.4)\).</span> Estimate <span class="s67-nw">\(P(X\le 35)\).</span></p>
+  <p>\(np = 40\) and <span class="s67-nw">\(npq = 24 > 9\):</span> <span class="s67-nw">\(Y\sim N(40,\,24)\).</span></p>
+  <p><span class="s67-nw">\(P(Y\le 35.5)\):</span> <span class="s67-nw">\(z = \frac{-4.5}{\sqrt{24}}\approx -0.919\),</span> so about 0.179. The exact binomial value is 0.179 too.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the variance is <i>npq</i>: the standard deviation is <span class="s67-nw">\(\sqrt{npq}\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(X\sim B(100,\,0.4)\).</span> Estimate <span class="s67-nw">\(P(X\ge 45)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(P(Y\ge 44.5)\):</span> <span class="s67-nw">\(z = \frac{4.5}{\sqrt{24}}\approx 0.919\),</span> so about 0.179.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "The exponential distribution", syllabus="5p.s7.SP10", checks=("exponential",), origin="written",
+               graph=("explorer", "expo", "5p_normal_distribution"),
+               caption="Change the rate and the time <i>t</i>: the shaded area is the probability of waiting longer than <i>t</i>.") %}
+  <ul>
+  <li>Waiting times between random events (calls, arrivals, breakdowns) often follow an <b>exponential distribution</b> with rate \(\lambda > 0\) (box).</li>
+  <li>Its cumulative distribution function gives <span class="s67-nw">\(P(X\le t) = 1-e^{-\lambda t}\),</span> so <span class="s67-nw">\(P(X > t) = e^{-\lambda t}\).</span></li>
+  <li>Its mean is \(\frac{1}{\lambda}\) and its variance <span class="s67-nw">\(\frac{1}{\lambda^2}\):</span> the standard deviation equals the mean.</li>
+  </ul>
+  <div class="s67-key">\(f(x) = \lambda e^{-\lambda x}\) for \(x\ge 0\)<br><span class="s67-nw">\(E(X) = \frac{1}{\lambda}\),</span> \(\text{Var}(X) = \frac{1}{\lambda^2}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The waiting time <i>X</i> for a call has mean 4 minutes. Find λ, \(P(X > 6)\) and <span class="s67-nw">\(P(X\le 2)\).</span></p>
+  <p>\(\lambda = \frac{1}{4} = 0.25\) per minute.</p>
+  <p>\(P(X > 6) = e^{-1.5}\approx 0.223\) and <span class="s67-nw">\(P(X\le 2) = 1-e^{-0.5}\approx 0.393\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> λ is the rate and \(\frac{1}{\lambda}\) the mean: a mean of 4 minutes gives <span class="s67-nw">\(\lambda = 0.25\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(\lambda = 0.5\).</span> Find <span class="s67-nw">\(P(1\le X\le 3)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(e^{-0.5}-e^{-1.5}\) <span class="s67-nw">\(\approx 0.607-0.223 = 0.383\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 6 -#}
+{% call S.idea(6, "Fitting a normal model to data", syllabus="5p.s7.SP12", checks=("fit_normal",), origin="written",
+               graph=("explorer", "fitdata", "5p_normal_distribution"),
+               caption="Change the mean and the standard deviation of the curve until it fits the histogram of the 200 reaction times.") %}
+  <ul>
+  <li>To model data with a normal curve: <b>Step 1:</b> use technology to find the mean \(\bar x\) and the standard deviation <i>s</i> of the data. <b>Step 2:</b> check the histogram: it should be roughly symmetric and bell-shaped. <b>Step 3:</b> use \(N(\bar x,\,s^2)\) to estimate probabilities, and compare them with the data.</li>
+  <li>A skewed histogram, or one with two peaks, is not well modelled by a normal curve.</li>
+  </ul>
+  <div class="s67-key">model: \(N(\bar x,\,s^2)\)<br>check the shape of the histogram first</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> For 200 reaction times the GDC gives \(\bar x\approx 0.250\) s and \(s\approx 0.040\) s, and the histogram is bell-shaped. Estimate the proportion of times above 0.31 s.</p>
+  <p>With <span class="s67-nw">\(N(0.25,\,0.04^2)\):</span> <span class="s67-nw">\(P(X > 0.31) = P(Z > 1.5)\approx 0.067\).</span></p>
+  <p>In the data, 14 of the 200 times (0.07) are above 0.31 s: the model fits well.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> compare the model with the data before you use it.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A histogram of salaries has a long tail to the right. Is a normal model suitable? 
+  <details class="s67-ans"><summary>Answer</summary>No: the distribution is skewed, not symmetric.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "Using the 68–95–99.7 rule", calc=True, syllabus="5p.s7.SP10", origin="written") %}
+  <p>The mass of a box of cereal is \(X\sim N(500,\,10^2)\) g.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Estimate <span class="s67-nw">\(P(490\le X\le 510)\).</span></li>
+  <li><b class="pl">(b)</b>Estimate <span class="s67-nw">\(P(X > 520)\).</span></li>
+  <li><b class="pl">(c)</b>Estimate <span class="s67-nw">\(P(480\le X\le 510)\),</span> and check with the GDC.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) about 0.68</span> <span class="s67-gp">(b) about 0.025</span> <span class="s67-gp">(c) about 0.815 (GDC 0.819)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the normal distribution</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\mu\pm\sigma\):</span> about 0.68.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Above <span class="s67-nw">\(\mu+2\sigma\):</span> about <span class="s67-nw">\(\frac{1-0.95}{2} = 0.025\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>From \(\mu-2\sigma\) to μ: about 0.475; from μ to <span class="s67-nw">\(\mu+\sigma\):</span> about 0.34. Total about 0.815; the GDC gives 0.819.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) about 0.68</span> <span class="s67-gp">(b) about 0.025</span> <span class="s67-gp">(c) about 0.815 (GDC 0.819)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> split an interval at μ and use the symmetry.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "Standardising", calc=True, syllabus="5p.s7.SP11", origin="written") %}
+  <p><span class="s67-nw">\(X\sim N(70,\,8^2)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(P(X\le 80)\).</span></li>
+  <li><b class="pl">(b)</b>Find <span class="s67-nw">\(P(62\le X\le 82)\).</span></li>
+  <li><b class="pl">(c)</b>Find <span class="s67-nw">\(P(X > 90)\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 0.894</span> <span class="s67-gp">(b) 0.775</span> <span class="s67-gp">(c) 0.0062</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">standardisation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(z = \frac{10}{8} = 1.25\):</span> <span class="s67-nw">\(\Phi(1.25)\approx 0.894\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>z</i> from −1 to 1.5: \(\Phi(1.5)-\Phi(-1)\) <span class="s67-nw">\(\approx 0.933-0.159 = 0.775\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(z = 2.5\):</span> <span class="s67-nw">\(1-\Phi(2.5)\approx 0.0062\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) 0.894</span> <span class="s67-gp">(b) 0.775</span> <span class="s67-gp">(c) 0.0062</span></div>
+  <div class="s67-watch"><b>Watch out:</b> for an interval, standardise both ends.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "Finding the mean", calc=True, syllabus="5p.s7.SP11", origin="written") %}
+  <p>\(X\sim N(\mu,\,2.5^2)\) and <span class="s67-nw">\(P(X &lt; 20) = 0.05\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <i>z</i> with <span class="s67-nw">\(\Phi(z) = 0.05\).</span></li>
+  <li><b class="pl">(b)</b>Find μ.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(z\approx -1.645\)</span> <span class="s67-gp">(b) \(\mu\approx 24.11\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">finding the mean</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The inverse normal: <span class="s67-nw">\(z\approx -1.645\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(20 = \mu-1.645\times 2.5\),</span> so <span class="s67-nw">\(\mu\approx 24.11\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(z\approx -1.645\)</span> <span class="s67-gp">(b) \(\mu\approx 24.11\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a small area on the left gives a negative <i>z</i>: μ is above 20.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "Finding the standard deviation", calc=True, syllabus="5p.s7.SP11", origin="written") %}
+  <p>\(X\sim N(80,\,\sigma^2)\) and <span class="s67-nw">\(P(X > 95) = 0.025\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <i>z</i> for 95.</li>
+  <li><b class="pl">(b)</b>Find σ.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(z\approx 1.96\)</span> <span class="s67-gp">(b) \(\sigma\approx 7.65\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">finding the standard deviation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The area to the left of 95 is 0.975: <span class="s67-nw">\(z\approx 1.96\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(95 = 80+1.96\,\sigma\),</span> so <span class="s67-nw">\(\sigma = \frac{15}{1.96}\approx 7.65\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(z\approx 1.96\)</span> <span class="s67-gp">(b) \(\sigma\approx 7.65\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> use the area to the left, 0.975, not 0.025.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "Finding the mean and the standard deviation", calc=True, syllabus="5p.s7.SP11", origin="written") %}
+  <p><i>X</i> is normal with \(P(X &lt; 40) = 0.1\) and <span class="s67-nw">\(P(X > 70) = 0.2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write two equations in μ and σ.</li>
+  <li><b class="pl">(b)</b>Solve them.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(40 = \mu-1.2816\,\sigma\),</span> \(70 = \mu+0.8416\,\sigma\)</span> <span class="s67-gp">(b) <span class="s67-nw">\(\mu\approx 58.11\),</span> \(\sigma\approx 14.13\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">finding the parameters</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\Phi(z) = 0.1\) gives <span class="s67-nw">\(z\approx -1.2816\);</span> \(\Phi(z) = 0.8\) gives <span class="s67-nw">\(z\approx 0.8416\).</span> So \(40 = \mu-1.2816\,\sigma\) and <span class="s67-nw">\(70 = \mu+0.8416\,\sigma\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Subtracting: <span class="s67-nw">\(30 = 2.1232\,\sigma\),</span> so \(\sigma\approx 14.13\) and <span class="s67-nw">\(\mu = 40+1.2816\times 14.13\approx 58.11\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(40 = \mu-1.2816\,\sigma\),</span> \(70 = \mu+0.8416\,\sigma\)</span> <span class="s67-gp">(b) <span class="s67-nw">\(\mu\approx 58.11\),</span> \(\sigma\approx 14.13\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> \(P(X > 70) = 0.2\) gives an area of 0.8 to the left of 70.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "The normal approximation", calc=True, syllabus="5p.s7.SP10", origin="written") %}
+  <p><span class="s67-nw">\(X\sim B(200,\,0.3)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Check that the normal approximation can be used, and give its parameters.</li>
+  <li><b class="pl">(b)</b>Estimate <span class="s67-nw">\(P(X\le 55)\).</span></li>
+  <li><b class="pl">(c)</b>Estimate <span class="s67-nw">\(P(X = 60)\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(npq = 42 > 9\):</span> \(N(60,\,42)\)</span> <span class="s67-gp">(b) about 0.244</span> <span class="s67-gp">(c) about 0.061</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the normal approximation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(np = 60\),</span> <span class="s67-nw">\(npq = 42 > 9\):</span> <span class="s67-nw">\(Y\sim N(60,\,42)\),</span> with <span class="s67-nw">\(\sigma = \sqrt{42}\approx 6.48\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(P(Y\le 55.5)\):</span> <span class="s67-nw">\(z = \frac{-4.5}{6.48}\approx -0.694\),</span> so about 0.244 (exact binomial 0.245).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(P(59.5\le Y\le 60.5)\approx 0.061\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(npq = 42 > 9\):</span> \(N(60,\,42)\)</span> <span class="s67-gp">(b) about 0.244</span> <span class="s67-gp">(c) about 0.061</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a single value <i>k</i> becomes the interval from \(k-0.5\) to <span class="s67-nw">\(k+0.5\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "When not to approximate", syllabus="5p.s7.SP10", origin="written") %}
+  <p><span class="s67-nw">\(X\sim B(20,\,0.1)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Can the normal approximation be used?</li>
+  <li><b class="pl">(b)</b>Find <span class="s67-nw">\(P(X = 0)\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">no: \(npq = 1.8\)</span></span> <span class="s67-gp">(b) \(0.9^{20}\approx 0.122\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the normal approximation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(npq = 20\times 0.1\times 0.9 = 1.8\le 9\):</span> no. The distribution is also very skewed.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>With the binomial: <span class="s67-nw">\(P(X = 0) = 0.9^{20}\approx 0.122\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">no: \(npq = 1.8\)</span></span> <span class="s67-gp">(b) \(0.9^{20}\approx 0.122\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> check \(npq > 9\) before you approximate.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "A lifetime", calc=True, syllabus="5p.s7.SP10", origin="written") %}
+  <p>The lifetime <i>X</i> of a lamp (years) is exponential with mean 5 years.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find λ.</li>
+  <li><b class="pl">(b)</b>Find \(P(X > 5)\) and <span class="s67-nw">\(P(X\le 2)\).</span></li>
+  <li><b class="pl">(c)</b>Find the median lifetime.</li>
+  <li><b class="pl">(d)</b>Find the standard deviation.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) λ = 0.2</span> <span class="s67-gp">(b) 0.368 and 0.330</span> <span class="s67-gp">(c) \(5\ln 2\approx 3.47\) years</span> <span class="s67-gp">(d) 5 years</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the exponential distribution</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\lambda = \frac{1}{5} = 0.2\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(e^{-1}\approx 0.368\) and <span class="s67-nw">\(1-e^{-0.4}\approx 0.330\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(e^{-0.2m} = 0.5\),</span> so \(m = \frac{\ln 2}{0.2} = 5\ln 2\approx 3.47\) years.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(\sigma = \frac{1}{\lambda} = 5\) years.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) λ = 0.2</span> <span class="s67-gp">(b) 0.368 and 0.330</span> <span class="s67-gp">(c) \(5\ln 2\approx 3.47\) years</span> <span class="s67-gp">(d) 5 years</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the median of an exponential distribution is less than its mean.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "A sum of many variables", calc=True, syllabus="5p.s7.SP10", origin="written") %}
+  <p><i>S</i> is the sum of 100 independent random variables, each with mean 2 and variance 1.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the mean and the variance of <i>S</i>.</li>
+  <li><b class="pl">(b)</b>Use the central limit theorem to estimate <span class="s67-nw">\(P(S > 215)\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <i>E</i>(<i>S</i>) = 200 and Var(<i>S</i>) = 100</span> <span class="s67-gp">(b) about 0.067</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the central limit theorem</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(E(S) = 100\times 2 = 200\) and <span class="s67-nw">\(\text{Var}(S) = 100\times 1 = 100\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(S\approx N(200,\,10^2)\):</span> <span class="s67-nw">\(z = 1.5\),</span> so <span class="s67-nw">\(P(S > 215)\approx 0.067\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <i>E</i>(<i>S</i>) = 200 and Var(<i>S</i>) = 100</span> <span class="s67-gp">(b) about 0.067</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the variances add up, not the standard deviations.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "BAC-style: rejected bolts", calc=True, syllabus="5p.s7.SP10 5p.s7.SP11", origin="written") %}
+  <p>The length of a bolt is \(X\sim N(50,\,0.4^2)\) mm. A bolt is rejected if its length is outside <span class="s67-nw">\([49.3,\,50.7]\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the proportion of bolts rejected.</li>
+  <li><b class="pl">(b)</b>In a box of 200 bolts, <i>R</i> is the number rejected. Give the distribution of <i>R</i> and E(<i>R</i>).</li>
+  <li><b class="pl">(c)</b>Estimate \(P(R\ge 20)\) with a normal approximation.</li>
+  <li><b class="pl">(d)</b>Find the σ that would make the proportion rejected 2 %.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 0.0801</span> <span class="s67-gp">(b) <span class="s67-nw">\(R\sim B(200,\,0.0801)\),</span> <i>E</i>(<i>R</i>) ≈ 16.0</span> <span class="s67-gp">(c) about 0.18</span> <span class="s67-gp">(d) about 0.301 mm</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">normal models</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(z = \pm 1.75\):</span> <span class="s67-nw">\(2(1-\Phi(1.75))\approx 0.0801\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(R\sim B(200,\,0.0801)\),</span> <span class="s67-nw">\(E(R) = 200\times 0.0801\approx 16.0\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(npq\approx 14.7 > 9\):</span> <span class="s67-nw">\(Y\sim N(16.02,\,14.74)\),</span> and <span class="s67-nw">\(P(Y\ge 19.5)\approx 0.18\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Each tail holds 0.01: <span class="s67-nw">\(z\approx 2.326\),</span> so \(0.7 = 2.326\,\sigma\) and \(\sigma\approx 0.301\) mm.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) 0.0801</span> <span class="s67-gp">(b) <span class="s67-nw">\(R\sim B(200,\,0.0801)\),</span> <i>E</i>(<i>R</i>) ≈ 16.0</span> <span class="s67-gp">(c) about 0.18</span> <span class="s67-gp">(d) about 0.301 mm</span></div>
+  <div class="s67-watch"><b>Watch out:</b> “outside an interval” has two tails: double one of them.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("5p_normal_distribution",)) }}
+{% endblock %}

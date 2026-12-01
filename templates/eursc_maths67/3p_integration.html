@@ -1,0 +1,524 @@
+{#- 3p_integration: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-teal">
+
+{{ S.hero("Primitives as derivatives read backwards, the area function, the primitives of polynomials, k·e^(ax+b) and k/(ax+b), the definite integral F(b) − F(a) and its properties, and areas by hand and with the GDC.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "Primitives: undoing the derivative", syllabus="3p.s7.AN13", checks=("prim_check",), origin="written",
+               graph=("explorer", "family", "3p_integration"),
+               caption="Move <i>C</i>: every curve <i>y</i> = <i>x</i>³/3 − <i>x</i> + <i>C</i> has the derivative <i>x</i>² − 1, so all of them are primitives of <i>x</i>² − 1. Move <i>x</i>: at the same <i>x</i> all the curves have the same slope.", open=True) %}
+  <ul>
+  <li>A <b>primitive</b> of <i>f</i> is a function <i>F</i> whose derivative is <i>f</i>: <span class="s67-nw">\(F'(x) = f(x)\).</span> For example, \(x^2\) is a primitive of 2<i>x</i>, because <span class="s67-nw">\((x^2)' = 2x\).</span></li>
+  <li>If <i>F</i> is a primitive, so is <i>F</i> + <i>C</i> for any number <i>C</i>: a constant disappears when you differentiate. The graphs of the primitives are the same curve moved up or down.</li>
+  <li>If you are asked to check that <i>F</i> is a primitive of <i>f</i>, differentiate <i>F</i> and show that you get <i>f</i>.</li>
+  <li>If you are asked for the primitive with a given value, such as <span class="s67-nw">\(F(1) = 4\):</span> <b>Step 1:</b> find a primitive and add + <i>C</i>. <b>Step 2:</b> put in the given <i>x</i> and set the result equal to the given value. <b>Step 3:</b> solve for <i>C</i>.</li>
+  </ul>
+  <div class="s67-key">\(F'(x) = f(x)\iff F\) is a primitive of <i>f</i><br>all the primitives: \(F(x)+C\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the primitive of \(f(x) = 3x^2-2\) with <span class="s67-nw">\(F(1) = 4\).</span></p>
+  <p>Step 1: <span class="s67-nw">\(F(x) = x^3-2x+C\).</span> Check: <span class="s67-nw">\(F'(x) = 3x^2-2\).</span></p>
+  <p>Step 2: <span class="s67-nw">\(F(1) = 1-2+C = -1+C = 4\).</span> Step 3: <span class="s67-nw">\(C = 5\),</span> so <span class="s67-nw">\(F(x) = x^3-2x+5\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> write + <i>C</i> before you use the given value: without it there is nothing to solve for.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Show that \(F(x) = x^4+3x\) is a primitive of <span class="s67-nw">\(f(x) = 4x^3+3\),</span> and find the primitive with <span class="s67-nw">\(F(0) = 2\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(F'(x) = 4x^3+3 = f(x)\).</span> The primitives are <span class="s67-nw">\(x^4+3x+C\),</span> and <span class="s67-nw">\(F(0) = C = 2\):</span> <span class="s67-nw">\(F(x) = x^4+3x+2\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "The area function is a primitive", syllabus="3p.s7.AN13", checks=("area_function",), origin="written",
+               graph=("explorer", "areafn", "3p_integration"),
+               caption="Move <i>x</i>: <i>A</i>(<i>x</i>) is the area under <i>f</i> from 0 to <i>x</i>. The thin strip of width <i>h</i> adds about <i>f</i>(<i>x</i>) × <i>h</i>, so the area grows at the rate <i>f</i>(<i>x</i>). Make <i>h</i> small: the rate gets closer and closer to <i>f</i>(<i>x</i>).") %}
+  <ul>
+  <li>For a non-negative <i>f</i>, let \(A(x)\) be the area under the graph of <i>f</i> from a fixed number <i>a</i> to <i>x</i>. As <i>x</i> moves to the right, the area grows.</li>
+  <li>Moving from <i>x</i> to <i>x</i> + <i>h</i> adds a thin strip of width <i>h</i> and height about <span class="s67-nw">\(f(x)\),</span> so <span class="s67-nw">\(A(x+h)-A(x)\approx f(x)\times h\).</span> As <i>h</i> → 0 this gives \(A'(x) = f(x)\) (box).</li>
+  <li>So the area function is a primitive of <i>f</i>. This is the link between areas and derivatives: to find an area, find a primitive.</li>
+  <li>Since \(A(a) = 0\) (no width), \(A(x) = F(x)-F(a)\) for any primitive <i>F</i> of <i>f</i>. This gives the formula of Key idea 4.</li>
+  </ul>
+  <div class="s67-key">\(A(x)\) = the area under <i>f</i> from <i>a</i> to <i>x</i><br><span class="s67-nw">\(A'(x) = f(x)\),</span> <span class="s67-nw">\(A(a) = 0\),</span> so \(A(x) = F(x)-F(a)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The area under \(f(t) = 2t\) from 0 to <i>x</i> is a triangle: <span class="s67-nw">\(A(x) = \frac{1}{2}\times x\times 2x = x^2\).</span></p>
+  <p><span class="s67-nw">\(A'(x) = 2x = f(x)\):</span> the area function is a primitive of <i>f</i>, and <span class="s67-nw">\(A(0) = 0\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>A</i> is a function of the end <i>x</i>. Inside the integral the letter is <i>t</i>, so that it is not confused with the end.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The area under \(f(t) = 3\) from 0 to <i>x</i> is a rectangle. Write \(A(x)\) and check that <span class="s67-nw">\(A'(x) = f(x)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(A(x) = 3x\),</span> and <span class="s67-nw">\(A'(x) = 3 = f(x)\).</span></details></li>
+  <li>The area under \(f(t) = t+1\) from 0 to <i>x</i> is a trapezium. Find \(A(x)\) and check that <span class="s67-nw">\(A'(x) = f(x)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(A(x) = \frac{1+(x+1)}{2}\times x = \frac{x^2}{2}+x\),</span> and <span class="s67-nw">\(A'(x) = x+1 = f(x)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "The primitives of polynomials, k·e^(ax+b) and k/(ax+b)", syllabus="3p.s7.AN14", checks=("table_prim",), origin="written",
+               graph=("explorer", "prim", "3p_integration"),
+               caption="Choose <i>f</i> (dashed) and move <i>x</i>: the slope of the tangent to the primitive <i>F</i> (orange) is always the value of <i>f</i>. Each row of the table is a derivative read backwards.") %}
+  <ul>
+  <li>Each row of the box is a derivative rule read backwards. In the box <i>a</i>, <i>b</i> and <i>k</i> are numbers, with <i>a</i> ≠ 0 and <i>k</i> ≠ 0, and + <i>C</i> is left out.</li>
+  <li>If you are asked for a primitive: <b>Step 1:</b> split a sum into its terms and keep each number in front. <b>Step 2:</b> use the box for each term. <b>Step 3:</b> add + <i>C</i>, and check by differentiating.</li>
+  <li>The 1/<i>a</i> undoes the <i>a</i> that the derivative brings down: <span class="s67-nw">\(\left(\frac{k}{a}e^{ax+b}\right)' = ke^{ax+b}\),</span> and <span class="s67-nw">\(\left(\frac{k}{a}\ln(ax+b)\right)' = \frac{k}{ax+b}\).</span> The rule with ln is for the <i>x</i> where <span class="s67-nw">\(ax+b>0\).</span></li>
+  <li>A CAS or a GDC with an integration command gives primitives too: use it to check your answer.</li>
+  </ul>
+  <div class="s67-key">\(x^n\to\dfrac{x^{n+1}}{n+1}\)  \(ke^{ax+b}\to\dfrac{k}{a}e^{ax+b}\)  \(\dfrac{k}{ax+b}\to\dfrac{k}{a}\ln(ax+b)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find a primitive of <span class="s67-nw">\(f(x) = 6x^2-4x+5e^{2x}+\frac{3}{x+1}\).</span></p>
+  <p>Term by term: <span class="s67-nw">\(6\cdot\frac{x^3}{3} = 2x^3\),</span> <span class="s67-nw">\(-4\cdot\frac{x^2}{2} = -2x^2\),</span> \(\frac{5}{2}e^{2x}\) and <span class="s67-nw">\(3\ln(x+1)\).</span></p>
+  <p>\(F(x) = 2x^3-2x^2\) <span class="s67-nw">\(+\frac{5}{2}e^{2x}+3\ln(x+1)+C\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> divide by <i>a</i>, do not multiply: a primitive of \(e^{2x}\) is <span class="s67-nw">\(\frac{1}{2}e^{2x}\),</span> because the derivative of \(\frac{1}{2}e^{2x}\) brings the 2 back.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find a primitive of <span class="s67-nw">\(4e^{-2x+1}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\frac{4}{-2}e^{-2x+1} = -2e^{-2x+1}\).</span> Check: \((-2e^{-2x+1})'\) \(= -2\cdot(-2)e^{-2x+1}\) <span class="s67-nw">\(= 4e^{-2x+1}\).</span></details></li>
+  <li>Find a primitive of \(\frac{6}{3x-2}\) for <span class="s67-nw">\(x>\frac{2}{3}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\frac{6}{3}\ln(3x-2) = 2\ln(3x-2)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "The definite integral: F(b) − F(a)", syllabus="3p.s7.AN15", checks=("ftc_value",), origin="written",
+               graph=("explorer", "ftc", "3p_integration"),
+               caption="Move <i>a</i> and <i>b</i>. The shaded area under <i>y</i> = <i>x</i>² + 1 is always <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>) with <i>F</i>(<i>x</i>) = <i>x</i>³/3 + <i>x</i>.") %}
+  <ul>
+  <li>From Key idea 2, the area under a non-negative <i>f</i> from <i>a</i> to <i>b</i> is <span class="s67-nw">\(F(b)-F(a)\),</span> for any primitive <i>F</i> of <i>f</i>. This number is the <b>definite integral</b> \(\int_a^b f(x)\,dx\) (box).</li>
+  <li>If you are asked to calculate <span class="s67-nw">\(\int_a^b f(x)\,dx\):</span> <b>Step 1:</b> find a primitive <i>F</i>; you do not need + <i>C</i>, because it cancels. <b>Step 2:</b> write <span class="s67-nw">\(\big[F(x)\big]_a^b\).</span> <b>Step 3:</b> calculate <span class="s67-nw">\(F(b)-F(a)\).</span></li>
+  <li>If <i>f</i> is not negative from <i>a</i> to <i>b</i>, the result is the area under the graph. The GDC calculates the same number directly: use it to check.</li>
+  </ul>
+  <div class="s67-key">\(\int_a^b f(x)\,dx = \Big[F(x)\Big]_a^b\)<br>\(= F(b)-F(a)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Calculate <span class="s67-nw">\(\int_1^3(2x+1)\,dx\).</span></p>
+  <p>Step 1: <span class="s67-nw">\(F(x) = x^2+x\).</span> Step 2: <span class="s67-nw">\(\big[x^2+x\big]_1^3\).</span></p>
+  <p>Step 3: <span class="s67-nw">\(F(3)-F(1) = 12-2 = 10\).</span> Check: the region is a trapezium, <span class="s67-nw">\(\frac{3+7}{2}\times 2 = 10\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> subtract the whole of <span class="s67-nw">\(F(a)\);</span> put it in brackets when it has several terms.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Calculate <span class="s67-nw">\(\int_0^2(3x^2+1)\,dx\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\big[x^3+x\big]_0^2 = (8+2)-0 = 10\).</span></details></li>
+  <li>Calculate <span class="s67-nw">\(\int_0^1 e^{2x}\,dx\),</span> exactly and to 3 decimal places. 
+  <details class="s67-ans"><summary>Answer</summary>\(\big[\frac{1}{2}e^{2x}\big]_0^1 = \frac{e^2}{2}-\frac{1}{2}\) <span class="s67-nw">\(= \frac{e^2-1}{2}\approx 3.195\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "Properties of the integral, seen on the graph", syllabus="3p.s7.AN16", checks=("integral_properties",), origin="written",
+               graph=("explorer", "props", "3p_integration"),
+               caption="Move <i>b</i>: the area from 1 to <i>b</i> (orange) plus the area from <i>b</i> to 5 (teal) is always the area from 1 to 5. Move <i>k</i>: multiplying the function by <i>k</i> multiplies every area by <i>k</i>.") %}
+  <ul>
+  <li>Three properties follow from the picture of the integral as an area (box).</li>
+  <li><b>Width 0.</b> From <i>a</i> to <i>a</i> there is no width, so the integral is 0.</li>
+  <li><b>Additivity.</b> The area from <i>a</i> to <i>b</i> plus the area from <i>b</i> to <i>c</i> is the area from <i>a</i> to <i>c</i>.</li>
+  <li><b>A constant factor.</b> Multiplying <i>f</i> by <i>k</i> multiplies every height, and so every area, by <i>k</i>.</li>
+  <li>If you are asked to find an integral from integrals you are given, write it with these properties, then put in the numbers.</li>
+  </ul>
+  <div class="s67-key">\(\int_a^a f(x)\,dx = 0\)<br>\(\int_a^b f(x)\,dx+\int_b^c f(x)\,dx\)<br>\(= \int_a^c f(x)\,dx\)<br>\(\int_a^b k\,f(x)\,dx = k\int_a^b f(x)\,dx\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> You are given \(\int_0^3 f(x)\,dx = 5\) and <span class="s67-nw">\(\int_3^7 f(x)\,dx = 2\).</span> Find \(\int_0^7 f(x)\,dx\) and <span class="s67-nw">\(\int_0^3 4f(x)\,dx\).</span></p>
+  <p>Additivity: <span class="s67-nw">\(\int_0^7 f(x)\,dx = 5+2 = 7\).</span></p>
+  <p>A constant factor: <span class="s67-nw">\(\int_0^3 4f(x)\,dx = 4\times 5 = 20\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> additivity needs the middle end to match: the integral from 0 to 3 and the one from 3 to 7 join, but those from 0 to 3 and from 4 to 7 do not.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>You are given \(\int_1^4 g(x)\,dx = 6\) and <span class="s67-nw">\(\int_1^2 g(x)\,dx = 1\).</span> Find \(\int_2^4 g(x)\,dx\) and <span class="s67-nw">\(\int_2^2 g(x)\,dx\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Additivity: <span class="s67-nw">\(1+\int_2^4 g(x)\,dx = 6\),</span> so <span class="s67-nw">\(\int_2^4 g(x)\,dx = 5\).</span> \(\int_2^2 g(x)\,dx = 0\) (width 0).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 6 -#}
+{% call S.idea(6, "Areas when the graph changes sign, and between two graphs", syllabus="3p.s7.AN17", checks=("sign_area",), origin="written",
+               graph=("explorer", "sign", "3p_integration"),
+               caption="Move the end <i>b</i>. The part of the region below the <i>x</i>-axis (teal) counts as negative in the integral, so the integral and the area are different once the graph crosses the axis at 4.") %}
+  <ul>
+  <li>Where the graph of <i>f</i> is below the <i>x</i>-axis, \(F(b)-F(a)\) is negative. So when <i>f</i> changes sign, the integral is not the area.</li>
+  <li>If you are asked for the area between the graph and the <i>x</i>-axis: <b>Step 1:</b> solve \(f(x) = 0\) to find the <i>x</i>-intercepts between <i>a</i> and <i>b</i>. <b>Step 2:</b> split the interval there and integrate on each piece. <b>Step 3:</b> add the results without their minus signs.</li>
+  <li>If you are asked for the area between two graphs: <b>Step 1:</b> solve \(f(x) = g(x)\) to find where they meet. <b>Step 2:</b> on each piece, find which graph is on top (test a point). <b>Step 3:</b> integrate top minus bottom on each piece and add (box).</li>
+  </ul>
+  <div class="s67-key">area = \(\Big|\int_a^c f(x)\,dx\Big|+\Big|\int_c^b f(x)\,dx\Big|\) (<i>c</i>: an <i>x</i>-intercept)<br>between two graphs: \(\int_a^b\big(\text{top}-\text{bottom}\big)\,dx\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the area between \(f(x) = x^2-4x\) and the <i>x</i>-axis from 0 to 5.</p>
+  <p>\(x^2-4x = 0\) at 0 and 4. With <span class="s67-nw">\(F(x) = \frac{x^3}{3}-2x^2\):</span> \(\int_0^4 f(x)\,dx = -\frac{32}{3}\) and <span class="s67-nw">\(\int_4^5 f(x)\,dx = \frac{7}{3}\).</span></p>
+  <p>Area <span class="s67-nw">\(= \frac{32}{3}+\frac{7}{3} = 13\),</span> while the integral from 0 to 5 is <span class="s67-nw">\(-\frac{25}{3}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> an integral of 0, or a negative integral, does not mean that the area is 0 or negative.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the area between \(y = x^2\) and <span class="s67-nw">\(y = 2x\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>They meet at <i>x</i> = 0 and <i>x</i> = 2, and 2<i>x</i> is on top (at <i>x</i> = 1, 2 > 1). <span class="s67-nw">\(\int_0^2(2x-x^2)\,dx = 4-\frac{8}{3} = \frac{4}{3}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 7 -#}
+{% call S.idea(7, "Areas with the GDC: the integral of |f(x)| or |f(x) − g(x)|", syllabus="3p.s7.AN18 3p.s7.AN19", checks=("gdc_area",), origin="written",
+               graph=("explorer", "absval", "3p_integration"),
+               caption="Show <i>f</i> or |<i>f</i>| and move the end <i>b</i>. The integral of <i>f</i> cancels the parts above and below the axis; the integral of |<i>f</i>| reflects the parts below upwards, so it gives the whole area.") %}
+  <ul>
+  <li>The GDC calculates a definite integral directly, for polynomials, <span class="s67-nw">\(ke^{ax+b}\),</span> \(\frac{k}{ax+b}\) and their combinations, even when you cannot find a primitive by hand.</li>
+  <li>|<i>f</i>(<i>x</i>)| is <i>f</i>(<i>x</i>) with its minus sign removed: the parts of the graph below the axis are reflected above it. So \(\int_a^b|f(x)|\,dx\) is the area between the graph and the axis, with no need to split.</li>
+  <li>In the same way, \(\int_a^b|f(x)-g(x)|\,dx\) is the area between the two graphs from <i>a</i> to <i>b</i>, whichever is on top.</li>
+  <li>If you are asked for an area with the GDC: <b>Step 1:</b> sketch the graphs and find the ends, the intersection points if needed (GDC intersect). <b>Step 2:</b> enter the integral of |<i>f</i>| or |<i>f</i> − <i>g</i>| between these ends. <b>Step 3:</b> round only at the end.</li>
+  </ul>
+  <div class="s67-key">area between the graph and the <i>x</i>-axis \(= \int_a^b|f(x)|\,dx\)<br>area between two graphs \(= \int_a^b|f(x)-g(x)|\,dx\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the area between \(f(x) = x^3-3x\) and the <i>x</i>-axis from −2 to 2.</p>
+  <p>The GDC gives <span class="s67-nw">\(\int_{-2}^2 f(x)\,dx = 0\):</span> the parts above and below the axis cancel.</p>
+  <p>With the absolute value: <span class="s67-nw">\(\int_{-2}^2|x^3-3x|\,dx = 5\).</span> The area is 5.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the GDC needs the ends: an area “between two graphs” usually runs from one intersection point to the next, which you find first.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use the GDC to find the area between \(y = e^{0.5x}\) and \(y = 4\) from \(x = 0\) to the point where they meet. 
+  <details class="s67-ans"><summary>Answer</summary>\(e^{0.5x} = 4\) at <span class="s67-nw">\(x = 2\ln 4\approx 2.773\).</span> <span class="s67-nw">\(\int_0^{2.773}|e^{0.5x}-4|\,dx\approx 5.09\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "Checking a primitive", syllabus="3p.s7.AN13", origin="written") %}
+  <p><span class="s67-nw">\(f(x) = 3x^2-2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(F(x) = x^3-2x+5\) is a primitive of <i>f</i>.</li>
+  <li><b class="pl">(b)</b>Write all the primitives of <i>f</i>.</li>
+  <li><b class="pl">(c)</b>Find the primitive <i>G</i> with <span class="s67-nw">\(G(2) = 1\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(F'(x) = 3x^2-2\) (b) \(x^3-2x+C\) (c) \(G(x) = x^3-2x-3\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">primitives</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ F'(x) = 3x^2-2+0 = f(x) \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(x^3-2x+C\),</span> for any number <i>C</i>.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ G(2) = 8-4+C = 4+C \]</div>
+  <div class="m">\[ 4+C = 1\iff C = -3 \]</div></li>
+  <li>
+  <p>So <span class="s67-nw">\(G(x) = x^3-2x-3\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(F'(x) = f(x)\) (b) \(x^3-2x+C\) (c) \(G(x) = x^3-2x-3\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the 5 in <i>F</i> is one value of <i>C</i>: <i>F</i> is one primitive among many.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "Area functions", syllabus="3p.s7.AN13", origin="written") %}
+  <p>For each <i>f</i>, the area under the graph from 0 to <i>x</i> is a simple shape.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b><span class="s67-nw">\(f(t) = 4\):</span> find <span class="s67-nw">\(A(x)\).</span></li>
+  <li><b class="pl">(b)</b><span class="s67-nw">\(f(t) = 2t+1\):</span> find <span class="s67-nw">\(A(x)\).</span></li>
+  <li><b class="pl">(c)</b>Check in both cases that \(A'(x) = f(x)\) and <span class="s67-nw">\(A(0) = 0\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(A(x) = 4x\) (b) \(A(x) = x^2+x\) (c) yes, in both cases</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the area function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A rectangle of height 4 and width <i>x</i>: <span class="s67-nw">\(A(x) = 4x\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>A trapezium with parallel sides \(f(0) = 1\) and <span class="s67-nw">\(f(x) = 2x+1\),</span> and width <i>x</i>:</p>
+  <div class="m">\[ A(x) = \frac{1+(2x+1)}{2}\times x = x^2+x \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\((4x)' = 4\) and <span class="s67-nw">\((x^2+x)' = 2x+1\):</span> in both cases <span class="s67-nw">\(A' = f\).</span> Both are 0 at <i>x</i> = 0.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(A(x) = 4x\) (b) \(A(x) = x^2+x\) (c) \(A' = f\) and \(A(0) = 0\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the width of the region is <i>x</i>, not 1: the area grows with <i>x</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "Primitives from the table", syllabus="3p.s7.AN14", origin="written") %}
+  <p>Find a primitive of each function.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(6x^2-4x+1\)</li>
+  <li><b class="pl">(b)</b>\(\frac{x^3}{2}+5\)</li>
+  <li><b class="pl">(c)</b>\(5e^{2x}\)</li>
+  <li><b class="pl">(d)</b>\(3e^{-x+1}\)</li>
+  <li><b class="pl">(e)</b><span class="s67-nw">\(\frac{4}{2x+1}\),</span> for \(x>-\frac{1}{2}\)</li>
+  <li><b class="pl">(f)</b><span class="s67-nw">\(\frac{6}{3x-2}\),</span> for \(x>\frac{2}{3}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(2x^3-2x^2+x\) (b) \(\frac{x^4}{8}+5x\) (c) \(\frac{5}{2}e^{2x}\) (d) \(-3e^{-x+1}\) (e) \(2\ln(2x+1)\) (f) \(2\ln(3x-2)\) (each + <i>C</i>)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the table of primitives</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ 6\cdot\frac{x^3}{3}-4\cdot\frac{x^2}{2}+x = 2x^3-2x^2+x \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ \frac{1}{2}\cdot\frac{x^4}{4}+5x = \frac{x^4}{8}+5x \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(k = 5\),</span> <span class="s67-nw">\(a = 2\):</span> <span class="s67-nw">\(\frac{5}{2}e^{2x}\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span class="s67-nw">\(k = 3\),</span> <span class="s67-nw">\(a = -1\):</span> <span class="s67-nw">\(\frac{3}{-1}e^{-x+1} = -3e^{-x+1}\).</span></p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p><span class="s67-nw">\(k = 4\),</span> <span class="s67-nw">\(a = 2\):</span> <span class="s67-nw">\(\frac{4}{2}\ln(2x+1) = 2\ln(2x+1)\).</span></p></li>
+  <li class="part">(f)</li>
+  <li>
+  <p><span class="s67-nw">\(k = 6\),</span> <span class="s67-nw">\(a = 3\):</span> <span class="s67-nw">\(2\ln(3x-2)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(2x^3-2x^2+x\) (b) \(\frac{x^4}{8}+5x\) (c) \(\frac{5}{2}e^{2x}\) (d) \(-3e^{-x+1}\) (e) \(2\ln(2x+1)\) (f) <span class="s67-nw">\(2\ln(3x-2)\),</span> each + <i>C</i></div>
+  <div class="s67-watch"><b>Watch out:</b> in (d) <i>a</i> = −1, so dividing by <i>a</i> changes the sign.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "A primitive through a point", syllabus="3p.s7.AN13 3p.s7.AN14", origin="written") %}
+  <p><span class="s67-nw">\(f(x) = e^{0.5x}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find all the primitives of <i>f</i>.</li>
+  <li><b class="pl">(b)</b>Find the primitive <i>F</i> with <span class="s67-nw">\(F(0) = 1\).</span></li>
+  <li><b class="pl">(c)</b>Check your answer by differentiating.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(2e^{0.5x}+C\) (b) \(F(x) = 2e^{0.5x}-1\) (c) \(F'(x) = e^{0.5x}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a primitive with a given value</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(k = 1\),</span> <span class="s67-nw">\(a = 0.5\):</span> <span class="s67-nw">\(\frac{1}{0.5}e^{0.5x} = 2e^{0.5x}\),</span> so all the primitives are <span class="s67-nw">\(2e^{0.5x}+C\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ F(0) = 2e^0+C = 2+C \]</div>
+  <div class="m">\[ 2+C = 1\iff C = -1 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ F'(x) = 2\times 0.5\,e^{0.5x} = e^{0.5x} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(2e^{0.5x}+C\) (b) \(F(x) = 2e^{0.5x}-1\) (c) \(F'(x) = f(x)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw">\(e^0 = 1\),</span> so <span class="s67-nw">\(F(0) = 2+C\),</span> not <i>C</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "Definite integrals", calc=True, syllabus="3p.s7.AN15", origin="written") %}
+  <p>Calculate each integral exactly, then check with the GDC.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\int_0^2(3x^2+1)\,dx\)</li>
+  <li><b class="pl">(b)</b>\(\int_1^3(2x-1)\,dx\)</li>
+  <li><b class="pl">(c)</b>\(\int_0^1 e^{2x}\,dx\)</li>
+  <li><b class="pl">(d)</b>\(\int_1^5\frac{1}{x}\,dx\)</li>
+  <li><b class="pl">(e)</b>\(\int_0^2\frac{4}{2x+1}\,dx\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 10 (b) 6 (c) \(\frac{e^2-1}{2}\approx 3.195\) (d) \(\ln 5\approx 1.609\) (e) \(2\ln 5\approx 3.219\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">F(b) − F(a)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \big[x^3+x\big]_0^2 = 10-0 = 10 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ \big[x^2-x\big]_1^3 = 6-0 = 6 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \Big[\tfrac{1}{2}e^{2x}\Big]_0^1 = \tfrac{1}{2}e^2-\tfrac{1}{2}\approx 3.195 \]</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\[ \big[\ln x\big]_1^5 = \ln 5-\ln 1 = \ln 5\approx 1.609 \]</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <div class="m">\[ \big[2\ln(2x+1)\big]_0^2 = 2\ln 5-2\ln 1 \]</div>
+  <div class="m">\[ = 2\ln 5\approx 3.219 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 10 (b) 6 (c) \(\frac{e^2-1}{2}\approx 3.195\) (d) \(\ln 5\approx 1.609\) (e) \(2\ln 5\approx 3.219\)</div>
+  <div class="s67-watch"><b>Watch out:</b> \(e^0 = 1\) and <span class="s67-nw">\(\ln 1 = 0\):</span> the value at the lower end is not always 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "Using the properties", syllabus="3p.s7.AN16", origin="written") %}
+  <p>You are given \(\int_0^3 f(x)\,dx = 5\) and <span class="s67-nw">\(\int_3^7 f(x)\,dx = 2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\int_0^7 f(x)\,dx\)</li>
+  <li><b class="pl">(b)</b>\(\int_0^3 4f(x)\,dx\)</li>
+  <li><b class="pl">(c)</b>\(\int_3^3 f(x)\,dx\)</li>
+  <li><b class="pl">(d)</b>\(\int_0^7 2f(x)\,dx\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 7 (b) 20 (c) 0 (d) 14</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">properties of the integral</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Additivity: <span class="s67-nw">\(5+2 = 7\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>A constant factor: <span class="s67-nw">\(4\times 5 = 20\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Width 0: the integral is 0.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span class="s67-nw">\(2\times\int_0^7 f(x)\,dx = 2\times 7 = 14\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 7 (b) 20 (c) 0 (d) 14</div>
+  <div class="s67-watch"><b>Watch out:</b> in (d), use (a) first: the factor 2 multiplies the whole integral from 0 to 7.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "A graph that crosses the axis", syllabus="3p.s7.AN17", origin="written") %}
+  <p><span class="s67-nw">\(f(x) = x^2-4x\),</span> from <i>x</i> = 0 to <i>x</i> = 5.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the <i>x</i>-intercepts of the graph.</li>
+  <li><b class="pl">(b)</b>Calculate <span class="s67-nw">\(\int_0^5 f(x)\,dx\).</span></li>
+  <li><b class="pl">(c)</b>Find the area between the graph and the <i>x</i>-axis from 0 to 5.</li>
+  <li><b class="pl">(d)</b>Explain why (b) and (c) are different.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 0 and 4 (b) \(-\frac{25}{3}\) (c) 13 (d) the part below the axis counts as negative in the integral</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">areas and the sign of f</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(x(x-4) = 0\):</span> <i>x</i> = 0 or <i>x</i> = 4.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(F(x) = \frac{x^3}{3}-2x^2\):</span></p>
+  <div class="m">\[ F(5)-F(0) = \tfrac{125}{3}-50 = -\tfrac{25}{3} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \int_0^4 f(x)\,dx = \tfrac{64}{3}-32 = -\tfrac{32}{3} \]</div>
+  <div class="m">\[ \int_4^5 f(x)\,dx = -\tfrac{25}{3}-\left(-\tfrac{32}{3}\right) = \tfrac{7}{3} \]</div></li>
+  <li>
+  <p>Area <span class="s67-nw">\(= \frac{32}{3}+\frac{7}{3} = 13\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>From 0 to 4 the graph is below the axis, so that part counts as negative in the integral; the area counts it as positive.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0 and 4 (b) \(-\frac{25}{3}\) (c) 13 (d) the part below the axis</div>
+  <div class="s67-watch"><b>Watch out:</b> split at every <i>x</i>-intercept between the ends, and add the pieces without their signs.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "A parabola and a line", syllabus="3p.s7.AN17", origin="written") %}
+  <p>\(f(x) = x^2\) and <span class="s67-nw">\(g(x) = x+6\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find where the graphs meet.</li>
+  <li><b class="pl">(b)</b>Which graph is on top between these points?</li>
+  <li><b class="pl">(c)</b>Find the area between the two graphs.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(x = -2\) and \(x = 3\) (b) the line (c) \(\frac{125}{6}\approx 20.83\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the area between two graphs</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x^2 = x+6\iff x^2-x-6 = 0\) <span class="s67-nw">\(\iff(x-3)(x+2) = 0\):</span> <i>x</i> = −2 or <i>x</i> = 3.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>At <i>x</i> = 0: <span class="s67-nw">\(g(0) = 6>0 = f(0)\),</span> so the line is on top.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \int_{-2}^3(x+6-x^2)\,dx \]</div>
+  <div class="m">\[ = \Big[\tfrac{x^2}{2}+6x-\tfrac{x^3}{3}\Big]_{-2}^3 \]</div>
+  <div class="m">\[ = \tfrac{27}{2}-\left(-\tfrac{22}{3}\right) = \tfrac{125}{6} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <i>x</i> = −2 and <i>x</i> = 3 (b) the line (c) \(\frac{125}{6}\approx 20.83\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw">\(F(-2) = 2-12+\frac{8}{3} = -\frac{22}{3}\):</span> subtracting a negative number adds it.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "The whole area with the GDC", calc=True, syllabus="3p.s7.AN19", origin="written") %}
+  <p>\(f(x) = x^3-3x\) on <span class="s67-nw">\([-2,\,2]\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Use the GDC to find <span class="s67-nw">\(\int_{-2}^2 f(x)\,dx\).</span> Explain the result with the graph.</li>
+  <li><b class="pl">(b)</b>Use the GDC to find the area between the graph and the <i>x</i>-axis.</li>
+  <li><b class="pl">(c)</b>Check (b) by hand: find the <i>x</i>-intercepts and integrate on each piece.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 0: the parts above and below the axis cancel (b) 5 (c) the pieces give 2.5 on each side</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">areas with the GDC</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The GDC gives 0. The graph is symmetric about the origin: the parts above and below the axis have the same area and cancel.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ \int_{-2}^2|x^3-3x|\,dx = 5 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(x(x^2-3) = 0\):</span> <i>x</i> = 0, <span class="s67-nw">\(\pm\sqrt{3}\).</span> With <span class="s67-nw">\(F(x) = \frac{x^4}{4}-\frac{3x^2}{2}\):</span></p></li>
+  <li>
+  <p>\(\int_0^{\sqrt{3}}f = -\frac{9}{4}\) and <span class="s67-nw">\(\int_{\sqrt{3}}^2 f = -2+\frac{9}{4} = \frac{1}{4}\),</span> so the area from 0 to 2 is <span class="s67-nw">\(\frac{9}{4}+\frac{1}{4} = 2.5\);</span> by symmetry the total is 5.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0 (b) 5 (c) 2.5 + 2.5 = 5</div>
+  <div class="s67-watch"><b>Watch out:</b> an integral of 0 does not mean that there is no area.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "An area bounded by two curves and an axis", calc=True, syllabus="3p.s7.AN18 3p.s7.AN19", origin="written") %}
+  <p>The region is bounded by <span class="s67-nw">\(y = e^{0.5x}\),</span> \(y = 3-x\) and the <i>y</i>-axis.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Sketch the region.</li>
+  <li><b class="pl">(b)</b>Use the GDC to find where the two graphs meet.</li>
+  <li><b class="pl">(c)</b>Find the area of the region.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) the region lies between the curve and the line, from <i>x</i> = 0 to the meeting point (b) \(x\approx 1.188\) (c) about 1.236</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">areas with the GDC</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>At <i>x</i> = 0 the line is at 3 and the curve at 1: the region lies between them, from the <i>y</i>-axis to the point where they meet.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>GDC intersect: \(e^{0.5x} = 3-x\) at <span class="s67-nw">\(x\approx 1.188\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \int_0^{1.188}\big|3-x-e^{0.5x}\big|\,dx\approx 1.236 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) the region from <i>x</i> = 0 to the meeting point (b) \(x\approx 1.188\) (c) about 1.236</div>
+  <div class="s67-watch"><b>Watch out:</b> keep the meeting point in the GDC’s memory rather than typing a rounded value.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 11 -#}
+{% call S.card(11, "BAC-style: a cubic and its areas", calc=True, syllabus="3p.s7.AN15 3p.s7.AN17 3p.s7.AN19", origin="written") %}
+  <p><span class="s67-nw">\(f(x) = x^3-6x^2+8x\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Factorise \(f(x)\) and find the <i>x</i>-intercepts of its graph.</li>
+  <li><b class="pl">(b)</b>Show that <span class="s67-nw">\(\int_0^4 f(x)\,dx = 0\).</span></li>
+  <li><b class="pl">(c)</b>Find the area between the graph and the <i>x</i>-axis from 0 to 4.</li>
+  <li><b class="pl">(d)</b>Check (c) with the GDC.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span class="s67-nw">\(x(x-2)(x-4)\):</span> 0, 2 and 4 (b) \(F(4)-F(0) = 0\) (c) 8 (d) \(\int_0^4|f(x)|\,dx = 8\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a complete area problem</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x^3-6x^2+8x = x(x^2-6x+8)\) <span class="s67-nw">\(= x(x-2)(x-4)\):</span> the <i>x</i>-intercepts are 0, 2 and 4.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(F(x) = \frac{x^4}{4}-2x^3+4x^2\):</span></p>
+  <div class="m">\[ F(4)-F(0) = 64-128+64-0 = 0 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\int_0^2 f(x)\,dx = 4-16+16 = 4\) (above the axis) and \(\int_2^4 f(x)\,dx = 0-4 = -4\) (below).</p></li>
+  <li>
+  <p>Area <span class="s67-nw">\(= 4+4 = 8\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\[ \int_0^4|x^3-6x^2+8x|\,dx = 8 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0, 2, 4 (b) 0 (c) 8 (d) 8</div>
+  <div class="s67-watch"><b>Watch out:</b> the integral is 0 because the two equal areas cancel, not because there is no area.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("3p_integration",)) }}
+{% endblock %}

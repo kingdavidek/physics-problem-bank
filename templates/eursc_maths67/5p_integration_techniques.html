@@ -1,0 +1,409 @@
+{#- 5p_integration_techniques: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_I3_Substitution_Parts_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
+
+{{ S.hero("Two techniques that extend the table of primitives: substitution, the chain rule in reverse, and integration by parts, the product rule in reverse.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Integration by substitution", syllabus="5p.s7.AN06", checks=("substitution_bounds",),
+               graph=("explorer", "subst", "s7_m5_i3"),
+               caption="Choose a function and move <i>a</i> and <i>b</i>. The orange area (in <i>x</i>, from <i>a</i> to <i>b</i>) and the blue area (in <i>u</i>, between the new bounds) are always equal, so you can work in <i>u</i> with the new bounds and never go back to <i>x</i>.", open=True) %}
+  <ul>
+  <li>Use substitution when the function you integrate contains an expression and a multiple of its derivative. For example, in <span class="s67-nw"><i>x</i>²(<i>x</i>³ + 1)²</span> the derivative of <i>x</i>³ + 1 is 3<i>x</i>². In the exam you are usually given the substitution.</li>
+  <li>The bounds of an integral (its ends, in the lesson on the definite integral) are the numbers at the bottom and the top of the integral sign: you integrate from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>.</li>
+  <li>If you are given a substitution <i>u</i> = …: <b>Step 1:</b> differentiate <i>u</i> and write d<i>u</i> in terms of d<i>x</i>. <b>Step 2:</b> change the bounds: put <i>x</i> = <i>a</i> and <i>x</i> = <i>b</i> into <i>u</i>. <b>Step 3:</b> write the whole integral in <i>u</i>, with no <i>x</i> left, and integrate. You never go back to <i>x</i>.</li>
+  <li>If the function has ln <i>x</i> and 1/<i>x</i>, take <i>u</i> = ln <i>x</i>, so d<i>u</i> = d<i>x</i>/<i>x</i>.</li>
+  <li>For an integral without bounds, put the expression in <i>x</i> back in place of <i>u</i> at the end, and add <i>C</i>.</li>
+  </ul>
+  <div class="s67-key">\(u = g(x),\)  \(du = g'(x)\,dx\)<br>\({\displaystyle\int_a^b f(g(x))\,g'(x)\,dx}\) \({\displaystyle= \int_{g(a)}^{g(b)}f(u)\,du}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Compute \(\int_0^1 x^2(x^3+1)^2\,dx\) with \(u = x^3+1.\)</p>
+  <p>Step 1: \(du = 3x^2\,dx,\) so \(x^2\,dx = \tfrac{1}{3}\,du.\)</p>
+  <p>Step 2: \(x = 0\) gives \(u = 1;\) \(x = 1\) gives \(u = 2.\)</p>
+  <p>Step 3: \(\int_0^1 x^2(x^3+1)^2\,dx = \tfrac{1}{3}\int_1^2 u^2\,du\) \(= \tfrac{1}{3}\left[ \tfrac{u^3}{3}\right]_1^2 =\) \(\tfrac{1}{3}\cdot\tfrac{8-1}{3} =\) \(\tfrac{7}{9}.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> change the bounds as well as d<i>x</i>: in the example, <i>x</i> = 0 gives <i>u</i> = 1, not 0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Compute \(\int_0^{\pi/4}\tan x\,dx\) with \(u = \cos x.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(\tan x = \frac{\sin x}{\cos x}\) and \(du = -\sin x\,dx.\) \(x = 0\) gives \(u = 1;\) \(x = \frac{\pi}{4}\) gives \(u = \frac{\sqrt{2}}{2}.\) So \(\int_0^{\pi/4}\tan x\,dx = -\int_1^{\sqrt{2}/2}\frac{1}{u}\,du\) \(= -\ln\frac{\sqrt{2}}{2} =\) \(\ln\sqrt{2} =\) \(\tfrac{1}{2}\ln 2.\)</details></li>
+  <li>Compute \(\int_1^e\frac{(\ln x)^2}{x}\,dx\) with \(u = \ln x.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(du = \frac{dx}{x}.\) \(x = 1\) gives \(u = 0;\) \(x = e\) gives \(u = 1.\) So the integral is \(\int_0^1 u^2\,du = \tfrac{1}{3}.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Substitution for x times a root: u = ax + b", syllabus="5p.s7.AN06", checks=("linear_root_sub",),
+               graph=("explorer", "rootsub", "s7_m5_i3"),
+               caption="Choose <i>a</i> and move the upper bound <i>b</i> of the integral of <span class=\"s67-nw\"><i>x</i>√(<i>ax</i> + 1)</span> from 0 to <i>b</i>. The readout rewrites the integral in <i>u</i> = <i>ax</i> + 1, splits it into powers of <i>u</i> and gives its value, the shaded area.") %}
+  <ul>
+  <li>Use this when the function you integrate is <i>x</i> times a root (or a power) of a linear expression <i>ax</i> + <i>b</i>, for example <span class="s67-nw"><i>x</i>√(<i>x</i> + 1)</span>. Put <i>u</i> = <i>ax</i> + <i>b</i>.</li>
+  <li><b>Step 1:</b> write <i>x</i> and d<i>x</i> in terms of <i>u</i> (box). <b>Step 2:</b> change the bounds. <b>Step 3:</b> multiply out, so that you have a sum of powers of <i>u</i>. <b>Step 4:</b> integrate each power with the power rule.</li>
+  <li>If you have your calculator, you can check the answer with its numerical integral.</li>
+  </ul>
+  <div class="s67-key">\(u = ax+b,\)  \(x = \frac{u-b}{a},\)  \(dx = \frac{du}{a}\)<br>\(\sqrt{u} = u^{1/2},\)  \(\frac{1}{\sqrt{u}} = u^{-1/2}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Compute \(\int_0^3 x\sqrt{x+1}\,dx\) with \(u = x+1.\)</p>
+  <p>Step 1: \(x = u-1\) and \(dx = du.\)</p>
+  <p>Step 2: \(x = 0\) gives \(u = 1;\) \(x = 3\) gives \(u = 4.\)</p>
+  <p>Step 3: \(\int_0^3 x\sqrt{x+1}\,dx = \int_1^4(u-1)\sqrt{u}\,du\) \(= \int_1^4\left( u^{3/2}-u^{1/2}\right) du.\)</p>
+  <p>Step 4: \(= \left[ \tfrac{2}{5}u^{5/2}-\tfrac{2}{3}u^{3/2}\right]_1^4\) \(= \left( \tfrac{64}{5}-\tfrac{16}{3}\right) -\left( \tfrac{2}{5}-\tfrac{2}{3}\right)\)</p>
+  <p>\(= \tfrac{112}{15}+\tfrac{4}{15} =\) \(\tfrac{116}{15}\approx 7.73.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> replace <i>x</i> and d<i>x</i> as well as the root: with <i>u</i> = 3<i>x</i> + 1, d<i>x</i> = d<i>u</i>/3, not d<i>u</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Compute \(\int_0^1 x\sqrt{1-x}\,dx\) with \(u = 1-x.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(x = 1-u\) and \(dx = -du.\) \(x = 0\) gives \(u = 1;\) \(x = 1\) gives \(u = 0.\) So the integral is \(\int_1^0(1-u)\sqrt{u}\,(-du)\) \(= \int_0^1\left( u^{1/2}-u^{3/2}\right) du\) \(= \tfrac{2}{3}-\tfrac{2}{5} =\) \(\tfrac{4}{15}.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Integration by parts", syllabus="5p.s7.AN06", checks=("by_parts",),
+               graph=("explorer", "parts", "s7_m5_i3"),
+               caption="Choose a product and move <i>b</i>. The readout splits the integral from 0 to <i>b</i> into the [<i>uv</i>] part and the new integral; together they give the shaded area. Area below the <i>x</i>-axis counts as negative.") %}
+  <ul>
+  <li>Use integration by parts when the function you integrate is a product, such as <i>x</i> e<sup><i>x</i></sup> or <i>x</i> sin <i>x</i>, and substitution does not help.</li>
+  <li><b>Step 1:</b> choose <i>u</i>, the factor that becomes simpler when you differentiate it: a polynomial, or ln <i>x</i>. The other factor is <i>v</i>′; it must be easy to integrate, for example e<sup><i>ax</i></sup>, sin(<i>ax</i>), cos(<i>ax</i>) or a power of <i>x</i>. <b>Step 2:</b> find <i>u</i>′ and <i>v</i>. <b>Step 3:</b> put them into the formula, then work out the new integral.</li>
+  <li>Here <i>u</i> and <i>v</i> are the two factors of the product. They are not the <i>u</i> of a substitution.</li>
+  <li>If the polynomial has degree 2, use integration by parts twice: each time, the power of <i>x</i> goes down by one.</li>
+  </ul>
+  <div class="s67-key">\({\displaystyle\int_a^b u\,v'\,dx}\) \({\displaystyle= \big[uv\big]_a^b-\int_a^b u'\,v\,dx}\)<br>\({\displaystyle\int u\,v'\,dx}\) \({\displaystyle= uv-\int u'\,v\,dx}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Compute \(\int_0^{\pi/2}x\cos x\,dx.\)</p>
+  <p>Step 1: \(u = x,\) \(v' = \cos x.\)</p>
+  <p>Step 2: \(u' = 1,\) \(v = \sin x.\)</p>
+  <p>Step 3: \(\int_0^{\pi/2}x\cos x\,dx\) \(= \big[x\sin x\big]_0^{\pi/2}-\int_0^{\pi/2}\sin x\,dx\)</p>
+  <p>\(= \frac{\pi}{2}-\big[-\cos x\big]_0^{\pi/2} =\) \(\frac{\pi}{2}-1\approx 0.571.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> watch the minus signs: with <i>v</i>′ = sin <i>x</i>, <i>v</i> = −cos <i>x</i>, so the minus sign of the formula meets another minus sign.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Compute \(\int_0^1(x+1)e^x\,dx.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(u = x+1,\) \(v' = e^x;\) \(u' = 1,\) \(v = e^x.\) So the integral is \(\big[(x+1)e^x\big]_0^1-\int_0^1 e^x\,dx\) \(= (2e-1)-(e-1) = e.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Integrals with ln x: integration by parts with u = ln x", syllabus="5p.s7.AN06", checks=("parts_ln",),
+               graph=("explorer", "lnparts", "s7_m5_i3"),
+               caption="Choose ln <i>x</i> or <i>x</i> ln <i>x</i> and move the upper bound <i>b</i>. The readout uses integration by parts with <i>u</i> = ln <i>x</i> and gives the shaded area from 1 to <i>b</i>.") %}
+  <ul>
+  <li>If the function you integrate is ln <i>x</i> times a power of <i>x</i>, such as <i>x</i> ln <i>x</i>, <i>x</i>² ln <i>x</i> or ln <i>x</i> divided by <i>x</i>², use integration by parts with <i>u</i> = ln <i>x</i>. ln <i>x</i> is easy to differentiate, but you cannot integrate it directly.</li>
+  <li><b>Step 1:</b> <i>u</i> = ln <i>x</i>, so <i>u</i>′ = 1/<i>x</i>. <b>Step 2:</b> <i>v</i>′ is the power of <i>x</i>; integrate it to get <i>v</i>. <b>Step 3:</b> in the new integral the ln <i>x</i> has gone, so only a power of <i>x</i> is left to integrate.</li>
+  <li>To integrate ln <i>x</i> on its own, write it as 1 · ln <i>x</i> and take <i>v</i>′ = 1.</li>
+  <li>For ln <i>x</i> divided by <i>x</i>, do not use parts: use the substitution <i>u</i> = ln <i>x</i> (Key idea 1).</li>
+  </ul>
+  <div class="s67-key">\(u = \ln x,\)  \(u' = \frac{1}{x}\)<br>\(\int\ln x\,dx = x\ln x-x+C\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Compute \(\int_1^2 x\ln x\,dx.\)</p>
+  <p>Step 1: \(u = \ln x,\) \(u' = \frac{1}{x}.\)</p>
+  <p>Step 2: \(v' = x,\) \(v = \frac{x^2}{2}.\)</p>
+  <p>Step 3: \(\int_1^2 x\ln x\,dx = \left[ \frac{x^2}{2}\ln x\right]_1^2-\int_1^2\frac{x}{2}\,dx\)</p>
+  <p>\(= 2\ln 2-\left[ \frac{x^2}{4}\right]_1^2 =\) \(2\ln 2-\frac{3}{4}\approx 0.636.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> ln 1 = 0, so the lower bound <i>x</i> = 1 gives 0 in the bracket <span class="s67-nw">[<i>x</i>²/2 · ln <i>x</i>]</span>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Compute \(\int_0^1\ln(2x+1)\,dx\) with \(u = \ln(2x+1)\) and \(v' = 1.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(u' = \frac{2}{2x+1},\) \(v = x:\) the integral is \(\big[x\ln(2x+1)\big]_0^1-\int_0^1\frac{2x}{2x+1}\,dx.\) Rewrite as in Key idea 5: \(\frac{2x}{2x+1} = 1-\frac{1}{2x+1},\) so the new integral is \(\left[ x-\tfrac{1}{2}\ln(2x+1)\right]_0^1 =\) \(1-\tfrac{1}{2}\ln 3.\) Answer: \(\ln 3-1+\tfrac{1}{2}\ln 3 =\) \(\tfrac{3}{2}\ln 3-1\approx\) \(0.648.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Linear over linear: a linear expression divided by a linear expression", syllabus="5p.s7.AN06", checks=("linear_fraction_integral",),
+               graph=("explorer", "linlin", "s7_m5_i3"),
+               caption="Move <i>p</i>, <i>q</i> and the upper bound <i>b</i> of the integral of <span class=\"s67-nw\">(<i>px</i> + <i>q</i>)/(<i>x</i> + 2)</span> from 0 to <i>b</i>. The readout rewrites the fraction as <span class=\"s67-nw\"><i>p</i> + <i>k</i>/(<i>x</i> + 2)</span>, then integrates. The dashed lines are the asymptotes <i>x</i> = −2 and <i>y</i> = <i>p</i>.") %}
+  <ul>
+  <li>If the function you integrate is a linear expression divided by a linear expression, such as <span class="s67-nw">(2<i>x</i> + 3)/(<i>x</i> + 2)</span>, rewrite it before you integrate (see also the lesson on primitives). There is no quotient rule for primitives.</li>
+  <li><b>Step 1:</b> write the top as a multiple of the bottom plus a number <i>k</i>. <b>Step 2:</b> divide each part by the bottom. <b>Step 3:</b> integrate each part: a number divided by the bottom gives a ln (box).</li>
+  <li>In the box, <i>p</i>, <i>q</i>, <i>c</i> and <i>d</i> are the numbers in the top and the bottom (the lesson on primitives calls them <i>a</i>, <i>b</i>, <i>c</i> and <i>d</i>), and <i>k</i> is the number left over in Step 1.</li>
+  </ul>
+  <div class="s67-key">\(\dfrac{px+q}{cx+d} = \dfrac{p}{c}+\dfrac{k}{cx+d},\)  with \(k = q-\dfrac{pd}{c}\)<br>\({\displaystyle\int\frac{1}{cx+d}\,dx = \frac{1}{c}\ln|cx+d|+C}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Compute \(\int_0^1\frac{2x+3}{x+2}\,dx.\)</p>
+  <p>Step 1: \(2x+3 = 2(x+2)-1.\)</p>
+  <p>Step 2: \(\frac{2x+3}{x+2} = 2-\frac{1}{x+2}.\)</p>
+  <p>Step 3: \(\int_0^1\frac{2x+3}{x+2}\,dx = \big[2x-\ln(x+2)\big]_0^1\) \(= (2-\ln 3)-(0-\ln 2) =\) \(2-\ln\frac{3}{2}\approx 1.595.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> do not integrate the top and the bottom separately: rewrite the fraction first.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Compute \(\int_0^2\frac{3x+1}{x+1}\,dx.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(3x+1 = 3(x+1)-2,\) so the integral is \(\int_0^2\left( 3-\frac{2}{x+1}\right) dx =\) \(\big[3x-2\ln(x+1)\big]_0^2\) \(= 6-2\ln 3\approx 3.803.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(6, "Which method? Choosing how to start", syllabus="5p.s7.AN06", checks=("choose_method",)) %}
+  <p>If you are given a substitution, or told to use integration by parts, do that. Otherwise, look at the function you integrate and find it in this table.</p>
+  <div class="s67-tblwrap">
+  <table class="s67-data s67-guide" style="width:100%"><tbody>
+  <tr><th>If the function you integrate is …</th><th>then use …</th><th>Key idea</th></tr>
+  <tr><td>an expression times a multiple of its derivative, for example <span class="s67-nw"><i>x</i>² e<sup><i>x</i>³</sup></span>, <span class="s67-nw">2<i>x</i>/(<i>x</i>² + 1)</span> or <span class="s67-nw">cos <i>x</i> sin³ <i>x</i></span></td><td>substitution, with <i>u</i> = the expression (here <i>u</i> = <i>x</i>³, <span class="s67-nw"><i>u</i> = <i>x</i>² + 1</span>, <i>u</i> = sin <i>x</i>)</td><td>1</td></tr>
+  <tr><td>ln <i>x</i> together with 1/<i>x</i>, for example <span class="s67-nw">(ln <i>x</i>)³/<i>x</i></span></td><td>substitution with <i>u</i> = ln <i>x</i></td><td>1</td></tr>
+  <tr><td>tan <i>x</i></td><td>write it as <span class="s67-nw">sin <i>x</i>/cos <i>x</i></span>, then substitution with <i>u</i> = cos <i>x</i></td><td>1</td></tr>
+  <tr><td><i>x</i> times a root or a power of a linear expression, for example <span class="s67-nw"><i>x</i>√(2<i>x</i> − 1)</span></td><td>substitution with <i>u</i> = the linear expression</td><td>2</td></tr>
+  <tr><td>a polynomial times e<sup><i>ax</i></sup>, sin(<i>ax</i>) or cos(<i>ax</i>)</td><td>integration by parts, with <i>u</i> = the polynomial (twice if it has degree 2)</td><td>3</td></tr>
+  <tr><td>ln <i>x</i>, or a power of <i>x</i> times ln <i>x</i></td><td>integration by parts, with <i>u</i> = ln <i>x</i></td><td>4</td></tr>
+  <tr><td>a linear expression divided by a linear expression</td><td>write the top as a multiple of the bottom plus a number, then divide</td><td>5</td></tr>
+  </tbody></table></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Say which method you would use for each integral. Do not compute them.
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\int x\cos 2x\,dx\)</li>
+  <li><b class="pl">(b)</b>\(\int 3x^2 e^{x^3}\,dx\)</li>
+  <li><b class="pl">(c)</b>\(\int\frac{x-1}{x+4}\,dx\)</li>
+  <li><b class="pl">(d)</b>\(\int x\sqrt{3x+1}\,dx\)</li></ul>
+  <details class="s67-ans"><summary>Answer</summary>(a) integration by parts with <i>u</i> = <i>x</i>, <i>v</i>′ = cos 2<i>x</i>. (b) substitution with <i>u</i> = <i>x</i>³. (c) rewrite: <i>x</i> − 1 = <span class="s67-nw">(<i>x</i> + 4) − 5</span>, so the fraction is <span class="s67-nw">1 − 5/(<i>x</i> + 4)</span>. (d) substitution with <i>u</i> = 3<i>x</i> + 1.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Substitution (1)", syllabus="5p.s7.AN06") %}
+  <p>Compute \(\int_0^2 x(x^2+1)^2\,dx\) with \(u = x^2+1.\)</p>
+  {% call S.reveal("Answers") %}<p>\(\frac{62}{3}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">substitution with new bounds</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(u = x^2+1,\) \(x\,dx = \frac{1}{2}\,du,\) bounds 1 and 5:</p>
+  <div class="m">\(\frac{1}{2}\int_1^5 u^2\,du =\) \(\frac{1}{2}\left[ \frac{u^3}{3}\right]_1^5 =\) \(\frac{1}{2}\cdot\frac{124}{3} =\) \(\frac{62}{3}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\frac{62}{3}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <i>x</i> = 2 gives <i>u</i> = 5, not 2.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Substitution (2)", syllabus="5p.s7.AN06") %}
+  <p>Compute \(\int_0^1 xe^{x^2}\,dx\) with \(u = x^2.\)</p>
+  {% call S.reveal("Answers") %}<p>\(\frac{e-1}{2}\approx 0.859\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">substitution with an exponential</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(u = x^2,\) \(x\,dx = \frac{1}{2}\,du,\) bounds 0 and 1:</p>
+  <div class="m">\(\frac{1}{2}\int_0^1 e^u\,du = \frac{e-1}{2}\approx 0.859\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\frac{e-1}{2}\approx 0.859\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the ½ comes from d<i>u</i> = 2<i>x</i> d<i>x</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Substitution (3)", syllabus="5p.s7.AN06") %}
+  <p>Compute \(\int_1^e\frac{\ln x}{x}\,dx\) with \(u = \ln x.\)</p>
+  {% call S.reveal("Answers") %}<p>\(\frac{1}{2}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">substitution with ln x</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(u = \ln x,\) \(du = \frac{dx}{x},\) bounds 0 and 1:</p>
+  <div class="m">\(\int_0^1 u\,du = \frac{1}{2}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\frac{1}{2}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> ln e = 1 and ln 1 = 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Substitution (4)", syllabus="5p.s7.AN06") %}
+  <p>Compute \(\int_0^{\pi/2}\sin x\cos^2 x\,dx\) with \(u = \cos x.\)</p>
+  {% call S.reveal("Answers") %}<p>\(\frac{1}{3}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">substitution with a trigonometric function</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(u = \cos x,\) \(du = -\sin x\,dx;\) \(x = 0\) gives \(u = 1,\) \(x = \frac{\pi}{2}\) gives \(u = 0:\)</p>
+  <div class="m">\(-\int_1^0 u^2\,du =\) \(\int_0^1 u^2\,du =\) \(\frac{1}{3}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\frac{1}{3}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the minus sign from d<i>u</i> and the reversed bounds cancel.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "A root in the denominator", calc=True, syllabus="5p.s7.AN06") %}
+  <p>Compute \(\int_0^4\frac{x}{\sqrt{2x+1}}\,dx\) with \(u = 2x+1,\) and check with your calculator.</p>
+  {% call S.reveal("Answers") %}<p>\(\frac{10}{3}\approx 3.333\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">substitution with x expressed through u</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(u = 2x+1,\) \(x = \frac{u-1}{2},\) \(dx = \frac{du}{2},\) bounds 1 and 9:</p>
+  <div class="m">\(\int_1^9\frac{u-1}{2}\cdot u^{-1/2}\cdot\frac{du}{2}\) \(= \frac{1}{4}\int_1^9\left( u^{1/2}-u^{-1/2}\right) du\)</div></li>
+  <li>
+  <div class="m">\(= \frac{1}{4}\left[ \frac{2}{3}u^{3/2}-2u^{1/2}\right]_1^9 =\) \(\frac{1}{4}\left[ (18-6)-\left( \frac{2}{3}-2\right) \right] =\) \(\frac{1}{4}\cdot\frac{40}{3} =\) \(\frac{10}{3}\)</div></li>
+  <li>
+  <p>Calculator: 3.333. ✓</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\frac{10}{3}\approx 3.333\)</div>
+  <div class="s67-watch"><b>Watch out:</b> replace d<i>x</i> too: d<i>x</i> = d<i>u</i>/2.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "By parts (1)", syllabus="5p.s7.AN06") %}
+  <p>Compute \(\int_0^1 xe^{2x}\,dx.\)</p>
+  {% call S.reveal("Answers") %}<p>\(\frac{e^2+1}{4}\approx 2.097\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">integration by parts with e<sup>2x</sup></p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(u = x,\) \(v' = e^{2x},\) \(v = \frac{1}{2}e^{2x}:\)</p>
+  <div class="m">\(\left[ \frac{x}{2}e^{2x}\right]_0^1-\frac{1}{2}\int_0^1 e^{2x}\,dx =\) \(\frac{e^2}{2}-\frac{e^2-1}{4} =\) \(\frac{e^2+1}{4}\approx 2.097\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\frac{e^2+1}{4}\approx 2.097\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <i>v</i> = ½e<sup>2<i>x</i></sup>: the ½ appears again in the second integral.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "By parts (2)", syllabus="5p.s7.AN06") %}
+  <p>Compute \(\int_0^{\pi}x\sin x\,dx.\)</p>
+  {% call S.reveal("Answers") %}<p>\(\pi\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">integration by parts with sin</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(u = x,\) \(v' = \sin x,\) \(v = -\cos x:\)</p>
+  <div class="m">\(\big[-x\cos x\big]_0^{\pi}+\int_0^{\pi}\cos x\,dx =\) \(\pi+\big[\sin x\big]_0^{\pi} =\) \(\pi\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\pi\)</div>
+  <div class="s67-watch"><b>Watch out:</b> −π cos π = +π.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Logarithms", syllabus="5p.s7.AN06") %}
+  <p>Compute:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\int_1^e\ln x\,dx\)</li>
+  <li><b class="pl">(b)</b>\(\int_1^e x^2\ln x\,dx\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 1 <span class="s67-nw">(b) \(\frac{2e^3+1}{9}\approx 4.575\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parts with u = ln x</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\big[x\ln x-x\big]_1^e =\) \((e-e)-(0-1) =\) \(1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(u = \ln x,\) \(v' = x^2,\) \(v = \frac{x^3}{3}:\)</p>
+  <div class="m">\(\left[ \frac{x^3}{3}\ln x\right]_1^e-\int_1^e\frac{x^2}{3}\,dx =\) \(\frac{e^3}{3}-\frac{e^3-1}{9} =\) \(\frac{2e^3+1}{9}\approx 4.575\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 1 <span class="s67-nw">(b) \(\frac{2e^3+1}{9}\approx 4.575\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> after one step the ln has gone: <i>u</i>′<i>v</i> = (1/<i>x</i>)(<i>x</i>³/3) = <i>x</i>²/3.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Parts twice", syllabus="5p.s7.AN06") %}
+  <p>Compute \(\int_0^1 x^2 e^x\,dx.\)</p>
+  {% call S.reveal("Answers") %}<p>\(e-2\approx 0.718\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">integration by parts twice</p>
+  <ol class="s67-steps">
+  <li>
+  <p>First \(u = x^2,\) \(v' = e^x,\) so \(u' = 2x,\) \(v = e^x:\)</p>
+  <div class="m">\(\int_0^1 x^2 e^x\,dx =\) \(\big[x^2 e^x\big]_0^1-2\int_0^1 xe^x\,dx =\) \(e-2\int_0^1 xe^x\,dx\)</div></li>
+  <li>
+  <p>Parts again, with \(u = x,\) \(v' = e^x:\)</p>
+  <div class="m">\(\int_0^1 xe^x\,dx =\) \(\big[xe^x\big]_0^1-\int_0^1 e^x\,dx =\) \(e-(e-1) =\) \(1\)</div></li>
+  <li>
+  <div class="m">\(\int_0^1 x^2 e^x\,dx = e-2\approx 0.718\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(e-2\approx 0.718\)</div>
+  <div class="s67-watch"><b>Watch out:</b> each application lowers the power of <i>x</i> by one.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "ln x divided by x²", syllabus="5p.s7.AN06") %}
+  <p>Compute \(\int_1^e\frac{\ln x}{x^2}\,dx.\)</p>
+  {% call S.reveal("Answers") %}<p>\(1-\frac{2}{e}\approx 0.264\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parts with x<sup>−2</sup> ln x</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(u = \ln x,\) \(v' = x^{-2},\) \(v = -\frac{1}{x}:\)</p>
+  <div class="m">\(\left[ -\frac{\ln x}{x}\right]_1^e+\int_1^e\frac{dx}{x^2} =\) \(-\frac{1}{e}+\left[ -\frac{1}{x}\right]_1^e =\) \(-\frac{1}{e}-\frac{1}{e}+1 =\) \(1-\frac{2}{e}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(1-\frac{2}{e}\approx 0.264\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the primitive of <i>x</i><sup>−2</sup> is −1/<i>x</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Linear divided by linear", syllabus="5p.s7.AN06") %}
+  <p>Compute:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\int_0^2\frac{x+1}{x+3}\,dx\)</li>
+  <li><b class="pl">(b)</b>\(\int_1^2\frac{3x-1}{x}\,dx\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-nw">(a) \(2-2\ln\frac{5}{3}\approx 0.978\)</span> <span class="s67-nw">(b) \(3-\ln 2\approx 2.307\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">rewriting a linear expression divided by a linear expression</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\frac{x+1}{x+3} = 1-\frac{2}{x+3}:\) \(\big[x-2\ln(x+3)\big]_0^2 =\) \(2-2\ln 5+2\ln 3 =\) \(2-2\ln\frac{5}{3}\approx 0.978\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\frac{3x-1}{x} = 3-\frac{1}{x}:\) \(\big[3x-\ln x\big]_1^2 = 3-\ln 2\approx 2.307\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-nw">(a) \(2-2\ln\frac{5}{3}\approx 0.978\)</span> <span class="s67-nw">(b) \(3-\ln 2\approx 2.307\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> rewrite before integrating: there is no quotient rule for primitives.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a sequence of integrals", syllabus="5p.s7.AN06") %}
+  <p>For each whole number \(n\ge 0,\) let \(I_n = \int_0^1 x^n e^x\,dx.\)</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Compute \(I_0.\)</li>
+  <li><b class="pl">(b)</b>Use integration by parts to show that \(I_{n+1} = e-(n+1)I_n.\)</li>
+  <li><b class="pl">(c)</b>Deduce \(I_1,\) \(I_2\) and \(I_3.\)</li>
+  <li><b class="pl">(d)</b>Show that \(0\le x^n e^x\le e\,x^n\) on \([0,1]\) and deduce that \(0\le I_n\le\frac{e}{n+1}.\)</li>
+  <li><b class="pl">(e)</b>Find the limit of \(I_n\) as \(n\to+\infty.\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-nw">(a) \(I_0 = e-1\)</span> <span class="s67-nw">(b) \(I_{n+1} = e-(n+1)I_n\)</span> <span class="s67-nw">(c) \(I_1 = 1,\)</span> \(I_2 = e-2,\) \(I_3 = 6-2e\) <span class="s67-nw">(d) \(0\le I_n\le\frac{e}{n+1}\)</span> (e) 0</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a recurrence by parts and a limit by comparison</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(I_0 = \int_0^1 e^x\,dx = e-1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(u = x^{n+1},\) \(v' = e^x:\)</p>
+  <div class="m">\(I_{n+1} =\) \(\big[x^{n+1}e^x\big]_0^1-(n+1)\int_0^1 x^n e^x\,dx =\) \(e-(n+1)I_n\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(I_1 = e-I_0 = 1,\) \(I_2 = e-2I_1 = e-2,\) \(I_3 =\) \(e-3I_2 =\) \(6-2e\approx 0.563\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>On \([0,1]:\) \(x^n\ge 0\) and \(1\le e^x\le e,\) so \(0\le x^n e^x\le e\,x^n.\) Integrate from 0 to 1. A smaller function has a smaller integral, so:</p>
+  <div class="m">\(0\le I_n\le e\int_0^1 x^n\,dx = \frac{e}{n+1}\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>\(I_n\) lies between 0 and \(\frac{e}{n+1},\) and \(\frac{e}{n+1}\) tends to 0, so \(I_n\) tends to 0:</p>
+  <div class="m">\(\lim_{n\to+\infty}I_n = 0\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-nw">(a) \(I_0 = e-1\)</span> <span class="s67-nw">(b) \(I_{n+1} = e-(n+1)I_n\)</span> <span class="s67-nw">(c) \(I_1 = 1,\)</span> \(I_2 = e-2,\) \(I_3 = 6-2e\) <span class="s67-nw">(d) \(0\le I_n\le\frac{e}{n+1}\)</span> (e) 0</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the boundary term is 1<sup><i>n</i>+1</sup>e − 0 = e.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_i3",)) }}
+{% endblock %}

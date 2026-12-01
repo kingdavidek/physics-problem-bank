@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Standard Deviation – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("What the standard deviation measures, working it out by hand for a few values and with technology for more, and using the mean and standard deviation to describe and compare data.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s5.S10 6p.s5.S05">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>What it measures</summary>
+  <div class="lesson-section-body">
+    <p>The <strong>standard deviation</strong> is a typical distance of the values from their mean. A small standard deviation means the values sit close to the mean; a large one means they are spread out. It has the same unit as the data.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Two data sets both have mean 50. Set P has standard deviation 2, set Q has 9. Which is true?</p>
+        <button class="btn mcq-btn" data-letter="A">Q's values lie closer to 50.</button>
+        <button class="btn mcq-btn" data-letter="B">P's values lie closer to 50.</button>
+        <button class="btn mcq-btn" data-letter="C">P certainly has the larger range.</button>
+        <button class="btn mcq-btn" data-letter="D">Q has the larger mean.</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S10 6p.s5.S05">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>By hand, for a few values</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">population: \(\sigma = \sqrt{\frac{\sum (x - \bar{x})^2}{n}}\) &nbsp;·&nbsp; sample: \(s = \sqrt{\frac{\sum (x - \bar{x})^2}{n - 1}}\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 2, 4, 4, 5, 10: mean 5; deviations −3, −1, −1, 0, 5; squares 9, 1, 1, 0, 25, sum 36. So \(\sigma = \sqrt{\frac{36}{5}} \approx 2.68\) and \(s = \sqrt{\frac{36}{4}} = 3\).</p>
+    </div>
+    <p>Use σ when the data are the whole population, s when they are a sample used to estimate the population's spread.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>What is the population standard deviation σ of 1, 3, 5?</p>
+        <button class="btn mcq-btn" data-letter="A">2</button>
+        <button class="btn mcq-btn" data-letter="B">2.67</button>
+        <button class="btn mcq-btn" data-letter="C">1.63</button>
+        <button class="btn mcq-btn" data-letter="D">8</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S10 6p.s5.S05">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>With technology and from a table</summary>
+  <div class="lesson-section-body">
+    <p>For more than a handful of values, use the calculator's statistics mode, which shows both σx and sx, or a spreadsheet: <code>=STDEV.P(A2:A41)</code> for a population and <code>=STDEV.S(A2:A41)</code> for a sample.</p>
+    <p>From a frequency table, each squared deviation counts f times: \(\sigma = \sqrt{\frac{\sum f(x - \bar{x})^2}{\sum f}}\). Entering the values with their frequencies in the calculator does the same.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Which spreadsheet function gives the standard deviation of a whole population?</p>
+        <button class="btn mcq-btn" data-letter="A">STDEV.S</button>
+        <button class="btn mcq-btn" data-letter="B">AVERAGE</button>
+        <button class="btn mcq-btn" data-letter="C">VAR.P</button>
+        <button class="btn mcq-btn" data-letter="D">STDEV.P</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S10" data-course="4p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>The mean ± one, two and three standard deviations <span class="lesson-tag">4P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('4p') }}
+    <p>For data with a roughly symmetric, bell-shaped distribution:</p>
+    <ul>
+      <li>about 68% of the values lie within \(\bar{x} \pm \sigma\);</li>
+      <li>about 95% within \(\bar{x} \pm 2\sigma\);</li>
+      <li>almost all (99.7%) within \(\bar{x} \pm 3\sigma\).</li>
+    </ul>
+    <p>A value more than 2 or 3 standard deviations from the mean is unusual, an extreme value worth checking.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>Bell-shaped data have mean 60 and σ = 5. Roughly what share of the values lies between 50 and 70?</p>
+        <button class="btn mcq-btn" data-letter="A">95%</button>
+        <button class="btn mcq-btn" data-letter="B">68%</button>
+        <button class="btn mcq-btn" data-letter="C">99.7%</button>
+        <button class="btn mcq-btn" data-letter="D">50%</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.S05" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Transforming the data <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>If every value is changed by \(y = ax + b\), then</p>
+    <p class="lesson-callout lesson-callout--formula">\(\bar{y} = a\bar{x} + b\) &nbsp;·&nbsp; \(\sigma_y = |a|\,\sigma_x\)</p>
+    <p>Adding a constant moves the data without spreading them, so it does not change the standard deviation.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> Temperatures with mean 20 °C and σ = 3 °C, in °F (\(F = 1.8C + 32\)): mean 68 °F, σ = 5.4 °F.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Every mark is doubled and then 5 is added. The old standard deviation was 4. What is the new one?</p>
+        <button class="btn mcq-btn" data-letter="A">13</button>
+        <button class="btn mcq-btn" data-letter="B">4</button>
+        <button class="btn mcq-btn" data-letter="C">8</button>
+        <button class="btn mcq-btn" data-letter="D">9</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S11 6p.s5.S06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">6</span>Comparing data sets</summary>
+  <div class="lesson-section-body">
+    <p>Compare a centre and a spread that belong together: the mean with the standard deviation, or the median with the IQR. The median and IQR are the better pair when there are extreme values or the data are skewed. Histograms and box plots on the same scale show the comparison at a glance.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> "Both classes have mean 64, but class P's standard deviation is 6 and class Q's is 15: P's marks are much more consistent."</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Class P: mean 64, σ = 6. Class Q: mean 64, σ = 15. Which is true?</p>
+        <button class="btn mcq-btn" data-letter="A">Q did better on average.</button>
+        <button class="btn mcq-btn" data-letter="B">The averages are equal, and P's marks are more consistent.</button>
+        <button class="btn mcq-btn" data-letter="C">The averages are equal, and Q's marks are more consistent.</button>
+        <button class="btn mcq-btn" data-letter="D">P did better on average.</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Formulas</h4>
+      <ul>
+        <li>σ: divide by n; s: divide by n − 1</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Technology</h4>
+      <ul>
+        <li>Calculator: σx and sx</li>
+        <li>STDEV.P and STDEV.S</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Comparing</h4>
+      <ul>
+        <li>Mean with σ, median with IQR</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

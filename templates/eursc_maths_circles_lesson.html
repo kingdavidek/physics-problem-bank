@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Circles – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("The parts of a circle, its circumference and area, arc length and sector area, tangents, and the right angle in a semicircle.") }}
+
+<details class="lesson-section" open data-syllabus="6p.s4.G04">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>The parts of a circle</summary>
+  <div class="lesson-section-body">
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="384" viewBox="0 0 320 240" role="img" aria-label="A circle with centre O, a radius, a chord, a shaded sector, a tangent touching at one point and a secant crossing at two points.">
+        <circle cx="150" cy="120" r="90" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M150,120 L240,120 A90,90 0 0,0 213.6,56.4 Z" fill="#1a6fa8" fill-opacity="0.2" stroke="#1a6fa8" stroke-width="1.5"/>
+        <circle cx="150" cy="120" r="3" fill="currentColor"/>
+        <text x="136" y="138" font-size="13" fill="currentColor">O</text>
+        <text x="200" y="112" font-size="12" fill="currentColor">sector</text>
+        <line x1="86.4" y1="183.6" x2="213.6" y2="183.6" stroke="#a13544" stroke-width="2"/>
+        <text x="150" y="200" font-size="12" text-anchor="middle" fill="currentColor">chord</text>
+        <line x1="150" y1="120" x2="86.4" y2="56.4" stroke="currentColor" stroke-width="1.5"/>
+        <text x="116" y="76" font-size="12" fill="currentColor">radius</text>
+        <line x1="20" y1="30" x2="300" y2="30" stroke="#059669" stroke-width="2"/>
+        <text x="250" y="24" font-size="12" fill="currentColor">tangent</text>
+        <line x1="40" y1="230" x2="300" y2="100" stroke="#8a5300" stroke-width="2"/>
+        <text x="268" y="128" font-size="12" fill="currentColor">secant</text>
+      </svg>
+    </figure>
+    <ul>
+      <li>A <strong>chord</strong> joins two points of the circle; the longest chords are the diameters.</li>
+      <li>An <strong>arc</strong> is a piece of the circle; a <strong>sector</strong> is the region between two radii and an arc.</li>
+      <li>A <strong>tangent</strong> meets the circle at exactly one point; a <strong>secant</strong> cuts it at two.</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>A line that meets a circle at exactly one point is…</p>
+        <button class="btn mcq-btn" data-letter="A">a chord</button>
+        <button class="btn mcq-btn" data-letter="B">a secant</button>
+        <button class="btn mcq-btn" data-letter="C">a tangent</button>
+        <button class="btn mcq-btn" data-letter="D">a radius</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.G04">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Circumference and area</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(C = 2\pi r = \pi d\) &nbsp;·&nbsp; \(A = \pi r^2\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> r = 5 cm: \(C = 10\pi \approx 31.4\) cm and \(A = 25\pi \approx 78.5\) cm². Leaving π in the answer keeps it exact.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>A circle has circumference \(20\pi\) cm. What is its area?</p>
+        <button class="btn mcq-btn" data-letter="A">\(100\pi\) cm²</button>
+        <button class="btn mcq-btn" data-letter="B">\(20\pi\) cm²</button>
+        <button class="btn mcq-btn" data-letter="C">\(400\pi\) cm²</button>
+        <button class="btn mcq-btn" data-letter="D">\(10\pi\) cm²</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.G04">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Arc length and sector area</summary>
+  <div class="lesson-section-body">
+    <p>A sector with angle θ at the centre is the fraction \(\frac{\theta}{360°}\) of the whole circle.</p>
+    <p class="lesson-callout lesson-callout--formula">arc \(= \frac{\theta}{360°} \cdot 2\pi r\) &nbsp;·&nbsp; sector \(= \frac{\theta}{360°} \cdot \pi r^2\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> r = 6, θ = 60°: the arc is \(\frac{1}{6} \cdot 12\pi = 2\pi \approx 6.28\), and the sector \(\frac{1}{6} \cdot 36\pi = 6\pi \approx 18.8\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>What is the area of a sector with radius 10 cm and angle 90°?</p>
+        <button class="btn mcq-btn" data-letter="A">\(5\pi\) cm²</button>
+        <button class="btn mcq-btn" data-letter="B">\(25\pi\) cm²</button>
+        <button class="btn mcq-btn" data-letter="C">\(50\pi\) cm²</button>
+        <button class="btn mcq-btn" data-letter="D">\(100\pi\) cm²</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.G04">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Tangents and the right angle in a semicircle</summary>
+  <div class="lesson-section-body">
+    <ul>
+      <li>A tangent is perpendicular to the radius at the point where it touches.</li>
+      <li>If AB is a diameter and C is any other point of the circle, the angle ACB is a right angle. The reason: OA = OB = OC, so the median OC is half of AB, which happens only in a right-angled triangle.</li>
+    </ul>
+    <div class="lesson-callout">
+      <p><strong>The sliding ladder.</strong> A ladder slides down a wall. Its midpoint is always half a ladder length from the foot of the wall, the right angle, so the midpoint moves on a quarter circle.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>AB is a diameter and C lies on the circle, with AC = 6 and BC = 8. How long is AB?</p>
+        <button class="btn mcq-btn" data-letter="A">14</button>
+        <button class="btn mcq-btn" data-letter="B">7</button>
+        <button class="btn mcq-btn" data-letter="C">48</button>
+        <button class="btn mcq-btn" data-letter="D">10</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Whole circle</h4>
+      <ul>
+        <li>\(C = 2\pi r\), \(A = \pi r^2\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Part of a circle</h4>
+      <ul>
+        <li>Multiply by \(\frac{\theta}{360°}\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Angles</h4>
+      <ul>
+        <li>Tangent ⟂ radius</li>
+        <li>Angle in a semicircle: 90°</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

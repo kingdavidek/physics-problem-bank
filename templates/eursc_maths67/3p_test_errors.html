@@ -1,0 +1,393 @@
+{#- 3p_test_errors: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_S4_Errors_Normal_Tests_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-teal">
+
+{{ S.hero("Every test can go wrong in two ways. How likely each error is, how the level and the sample size change them, and how to test a mean with the normal distribution.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Type 1 and type 2 errors", syllabus="3p.s7.SP15", checks=("type2_prob",),
+               graph=("explorer", "errors_binom", "s7_m3_s4"),
+               caption="Move the true <i>p</i>. The shaded top bars are the type 1 error and the shaded bottom bars are the type 2 error. Notice that the probability of a type 2 error gets smaller as <i>p</i> moves away from 0.5, while the type 1 error stays the same.", open=True) %}
+  <ul>
+  <li>A test can give a wrong decision in two ways, called type 1 and type 2 errors (also written type I and type II). A <b>type 1 error</b>: you reject \(H_0\) although it is true. A <b>type 2 error</b>: you accept \(H_0\) although it is false. Accepting \(H_0\) means that the data do not give enough evidence against it.</li>
+  <li>If you are asked to describe an error in context, say what the test concludes and what is actually true, for example “type 1 error: the test concludes that the coin favours heads, but in fact it is fair”.</li>
+  <li>If you are asked for the probability of a type 2 error, the question gives the true value of <i>p</i>. Step 1: write the values of <i>X</i> that are <b>not</b> in the critical region (for <span style="white-space:nowrap"><i>X</i> ≥ 15</span> this is <span style="white-space:nowrap"><i>X</i> ≤ 14</span>). Step 2: find their probability with the true <i>p</i>.</li>
+  <li>The further the true <i>p</i> is from <i>p</i>₀, the smaller the probability of a type 2 error.</li>
+  </ul>
+  <div class="s67-key"><i>P</i>(type 1 error) = <i>P</i>(<i>X</i> in the critical region), with <span class="s67-nw">\(p = p_0\):</span> this is the actual significance level<br><i>P</i>(type 2 error) = <i>P</i>(<i>X</i> not in the critical region), with the true <i>p</i></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Lucas tests his coin again, now with 20 tosses: \(H_0:p = 0.5\), \(H_1:p>0.5\), reject \(H_0\) if \(X\ge 15\). Find the probability of a type 1 error, and of a type 2 error if in fact \(p = 0.7\), and if \(p = 0.8\).</p>
+  <ol class="s67-mini">
+  <li>Type 1: with \(X\sim B(20,\,0.5)\), \(P(X\ge 15)\approx 0.0207\).</li>
+  <li>Type 2 if \(p = 0.7\): with \(X\sim B(20,\,0.7)\), \(P(X\le 14)\approx 0.584\).</li>
+  <li>Type 2 if \(p = 0.8\): with \(X\sim B(20,\,0.8)\), \(P(X\le 14)\approx 0.196\).</li>
+  <li>With only 20 tosses, a coin with \(p = 0.7\) goes undetected more than half the time.</li></ol></div>
+  <div class="s67-watch"><b>Watch out:</b> the probability of a type 2 error uses the true <i>p</i>, not <i>p</i>₀.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For Lucas’s test (reject \(H_0\) if \(X\ge 15\)), find the probability of a type 2 error if in fact \(p = 0.65\). 
+  <details class="s67-ans"><summary>Answer</summary>Accepting \(H_0\) means \(X\le 14\). With \(X\sim B(20,\,0.65)\), \(P(X\le 14)\approx 0.755\).</details></li>
+  <li>Describe a type 2 error for Lucas’s test in context. 
+  <details class="s67-ans"><summary>Answer</summary>The test accepts \(H_0\) (it finds no evidence that the coin favours heads), but in fact the coin does favour heads.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "How the significance level and the sample size change the errors", syllabus="3p.s7.SP15", checks=("smaller_level",),
+               graph=("explorer", "level_size", "s7_m3_s4"),
+               caption="Change the number of tosses <i>n</i>, the true <i>p</i> and the level. Notice that the 1 % level makes a type 2 error more likely, and that a larger sample makes it less likely.") %}
+  <ul>
+  <li>A smaller significance level makes the critical region smaller, so \(H_0\) is rejected less often.</li>
+  <li>With a larger sample, the distributions for <i>p</i>₀ and for the true <i>p</i> overlap less, so the test detects a change more often.</li>
+  <li>If rejecting \(H_0\) wrongly would be costly, for example an expensive change or a serious accusation, use the 1 % level.</li>
+  </ul>
+  <div class="s67-key">smaller significance level: \(P(\text{type 1 error})\) down, \(P(\text{type 2 error})\) up<br>larger sample, same level: \(P(\text{type 2 error})\) down</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Lucas now tosses the coin 50 times. Find the critical region at the 5 % level and the probability of a type 2 error if \(p = 0.7\). Compare with 20 tosses.</p>
+  <ol class="s67-mini">
+  <li>With \(X\sim B(50,\,0.5)\): \(P(X\ge 31)\approx 0.0595\) and \(P(X\ge 32)\approx 0.0325\). Critical region \(X\ge 32\).</li>
+  <li>Type 2 if \(p = 0.7\): with \(X\sim B(50,\,0.7)\), \(P(X\le 31)\approx 0.141\).</li>
+  <li>With 50 tosses, the probability of a type 2 error drops from 0.584 to 0.141, and the probability of a type 1 error is 0.0325, still below 5 %.</li></ol></div>
+  <div class="s67-watch"><b>Watch out:</b> a smaller level does not make the test better: it makes a type 2 error more likely.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Lucas tosses the coin 50 times and tests at the 1 % level. Find the critical region, the probability of a type 1 error, and the probability of a type 2 error if \(p = 0.7\). Compare with the 5 % test in the example. 
+  <details class="s67-ans"><summary>Answer</summary>With \(X\sim B(50,\,0.5)\): \(P(X\ge 33)\approx 0.0164>0.01\) and \(P(X\ge 34)\approx 0.0077\), so the region is \(X\ge 34\) and \(P(\text{type 1 error})\approx 0.0077\). With \(X\sim B(50,\,0.7)\): \(P(X\le 33)\approx 0.316\), larger than 0.141.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
+{% call S.idea(3, "Testing a mean with the normal distribution", syllabus="3p.s7.SP16 3p.s7.SP15", checks=("mean_p_value",),
+               graph=("explorer", "mean_test", "s7_m3_s4"),
+               caption="Move the observed sample mean <i>m</i> and choose the alternative hypothesis. The shaded area is the p-value. Notice that it is 0.05 or less exactly when <i>m</i> is beyond a critical value.") %}
+  <ul>
+  <li>Use this test when a question is about the mean μ of a quantity (a mass, a length, a volume) and gives a normal distribution for the mean of a sample.</li>
+  <li>Call <i>M</i> the mean of the sample and <i>m</i> the value you observe. If \(H_0\) is true, <i>M</i> follows a normal distribution with expected value μ₀, the value in \(H_0\). The question gives the standard deviation σ to use.</li>
+  <li>If you are asked to carry out the test: Step 1: write \(H_0\), \(H_1\) and the distribution of <i>M</i> under \(H_0\). Step 2: find the p-value with the normal cdf on the GDC (see the box). Step 3: compare it with the level and conclude in context.</li>
+  <li>For a two-tailed test, find the smaller tail (the one on the side of <i>m</i>), double it, and compare it with the level.</li>
+  </ul>
+  <div class="s67-key">under \(H_0\): \(M\sim N(\mu_0,\,\sigma^2)\)<br>\(H_1:\mu&lt;\mu_0\): p-value \(= P(M\le m)\)<br>\(H_1:\mu>\mu_0\): p-value \(= P(M\ge m)\)<br>\(H_1:\mu\ne\mu_0\): p-value \(= 2\times\) the smaller tail</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Bottles should contain 500 ml on average. An inspector suspects underfilling. For her samples, the mean volume <i>M</i> follows a normal distribution with standard deviation 1 ml. Her sample mean is 497.8 ml. Test at the 5 % level.</p>
+  <ol class="s67-mini">
+  <li>\(H_0:\mu= 500\), \(H_1:\mu&lt;500\). Under \(H_0\), \(M\sim N(500,\,1^2)\).</li>
+  <li>p-value \(=\) \(P(M\le 497.8)\approx\) \(0.0139\le\) \(0.05\): reject \(H_0\). There is evidence that the bottles are underfilled.</li></ol></div>
+  <div class="s67-watch"><b>Watch out:</b> in a two-tailed test, double the tail before you compare it with the level.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(H_0:\mu= 80\), \(H_1:\mu&lt;80\). Under \(H_0\), \(M\sim N(80,\,2^2)\). The observed sample mean is 76.8. Find the p-value and conclude at the 5 % level. 
+  <details class="s67-ans"><summary>Answer</summary>\(P(M\le 76.8)\approx 0.0548>0.05\): accept \(H_0\). There is not enough evidence that μ &lt; 80.</details></li>
+  <li>Now \(H_1:\mu\ne 80\) and \(m = 84.2\). Find the p-value. 
+  <details class="s67-ans"><summary>Answer</summary>84.2 is above 80: \(P(M\ge 84.2)\approx 0.01786\), so the p-value is \(2\times 0.01786\approx 0.0357\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, second part -#}
+{% call S.idea(4, "The critical value of a test on a mean", syllabus="3p.s7.SP16 3p.s7.SP17", checks=("mean_critical",)) %}
+  <ul>
+  <li>If you are asked for a critical value <i>c</i>, use the inverse normal on the GDC with the area of the level (lower-tailed test) or 1 − level (upper-tailed test).</li>
+  <li>The normal distribution is continuous, so the probability of a type 1 error is exactly the significance level.</li>
+  </ul>
+  <div class="s67-key">lower-tailed test at 5 %: \(P(M\le c) = 0.05\)<br><span data-origin="added">upper-tailed test at 5 %: \(P(M\ge c) = 0.05\), so enter the area 0.95</span></div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example.</b> For the bottles of Key idea 3 (<span class="s67-nw">\(H_1:\mu&lt;500\),</span> <span class="s67-nw">\(M\sim N(500,\,1^2)\)),</span> find the critical value at the 5 % level.</p>
+  <p>Critical value: inverse normal (area 0.05, \(\mu= 500\), \(\sigma= 1\)) gives \(c\approx 498.36\). \(H_0\) is rejected when \(m\le 498.36\), and 497.8 is below it.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> for an upper-tailed test, enter 1 − level (0.95 at the 5 % level), as for an area to the right.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(H_0:\mu= 80\),</span> <span class="s67-nw">\(H_1:\mu&lt;80\),</span> and under \(H_0\), <span class="s67-nw">\(M\sim N(80,\,2^2)\).</span> Find the critical value at the 5 % level. 
+  <details class="s67-ans"><summary>Answer</summary>Inverse normal (area 0.05, \(\mu= 80\), \(\sigma= 2\)): \(c\approx 76.71\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Errors in context", syllabus="3p.s7.SP15") %}
+  <p>A new medicine is tested against the old one. \(H_0\): the new medicine works for the same proportion of patients; \(H_1\): it works for more.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Describe a type 1 error in context.</li>
+  <li><b class="pl">(b)</b>Describe a type 2 error in context.</li>
+  <li><b class="pl">(c)</b>Which error would a patient worry about more? Which would the company worry about more?</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> the new medicine is judged better when it is not <b>(b)</b> a better medicine is not detected <b>(c)</b> a patient: type 1, the company: type 2</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">type 1 and type 2 errors in context</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Type 1 error: concluding that the new medicine works for more patients when in fact it does not.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Type 2 error: concluding there is not enough evidence that the new medicine is better when in fact it is.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>A patient worries about a type 1 error (being given a medicine that is no better). The company may worry more about a type 2 error (missing a better product).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) the new medicine is judged better when it is not (b) a better medicine is not detected (c) a patient: type 1, the company: type 2</div>
+  <div class="s67-watch"><b>Watch out:</b> say what is concluded and what is actually true.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Type 2 errors for other values of p", calc=True, syllabus="3p.s7.SP15") %}
+  <p>Lucas’s test: 20 tosses, \(H_0:p = 0.5\), \(H_1:p>0.5\), reject \(H_0\) if \(X\ge 15\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability of a type 2 error if \(p = 0.6\).</li>
+  <li><b class="pl">(b)</b>Find it if \(p = 0.9\).</li>
+  <li><b class="pl">(c)</b>Describe how the probability of a type 2 error changes as <i>p</i> moves away from 0.5.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 0.874 <b>(b)</b> 0.0113 <b>(c)</b> the probability of a type 2 error decreases as <i>p</i> moves away from 0.5</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">type 2 errors for different true values of p</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Accepting \(H_0\) means \(X\le 14\). With \(X\sim B(20,\,0.6)\):</p>
+  <div class="m">\[ P(X\le 14)\approx 0.874 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>With \(X\sim B(20,\,0.9)\):</p>
+  <div class="m">\[ P(X\le 14)\approx 0.0113 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>A small bias (0.6) is almost never detected with 20 tosses; a large bias (0.9) almost always is.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.874 (b) 0.0113 (c) the probability of a type 2 error decreases as <i>p</i> moves away from 0.5</div>
+  <div class="s67-watch"><b>Watch out:</b> the probability of a type 2 error uses the true <i>p</i>, not <i>p</i>₀.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Errors for a lower-tailed test", calc=True, syllabus="3p.s7.SP15") %}
+  <p>\(H_0:p = 0.4\), \(H_1:p&lt;0.4\), \(n = 30\); \(H_0\) is rejected if \(X\le 7\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability of a type 1 error.</li>
+  <li><b class="pl">(b)</b>Find the probability of a type 2 error if \(p = 0.25\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 0.0435 <b>(b)</b> 0.486</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the values outside the critical region</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>With \(X\sim B(30,\,0.4)\):</p>
+  <div class="m">\[ P(X\le 7)\approx 0.0435 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Accepting \(H_0\) means \(X\ge 8\). With \(X\sim B(30,\,0.25)\):</p>
+  <div class="m">\[ P(X\ge 8) = 1-P(X\le 7)\approx 0.486 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.0435 (b) 0.486</div>
+  <div class="s67-watch"><b>Watch out:</b> the complement of <span style="white-space:nowrap"><i>X</i> ≤ 7</span> is <span style="white-space:nowrap"><i>X</i> ≥ 8.</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Changing the level", calc=True, syllabus="3p.s7.SP15 3p.s7.SP17") %}
+  <p>Lucas uses the 1 % level instead of 5 %, still with 20 tosses: \(H_0\) is rejected if \(X\ge 16\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability of a type 1 error.</li>
+  <li><b class="pl">(b)</b>Find the probability of a type 2 error if \(p = 0.7\).</li>
+  <li><b class="pl">(c)</b>Compare with the 5 % test in Key idea 1 (0.0207 and 0.584).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 0.0059 <b>(b)</b> 0.762 <b>(c)</b> the probability of a type 1 error is smaller, the probability of a type 2 error is larger</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the effect of the level</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>With \(X\sim B(20,\,0.5)\):</p>
+  <div class="m">\[ P(X\ge 16)\approx 0.0059 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Accepting \(H_0\) means \(X\le 15\). With \(X\sim B(20,\,0.7)\):</p>
+  <div class="m">\[ P(X\le 15)\approx 0.762 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The probability of a type 1 error falls (0.0207 → 0.0059) but the probability of a type 2 error rises (0.584 → 0.762).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.0059 (b) 0.762 (c) the probability of a type 1 error is smaller, the probability of a type 2 error is larger</div>
+  <div class="s67-watch"><b>Watch out:</b> with the same sample size you cannot reduce both errors at once.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Sugar bags", calc=True, syllabus="3p.s7.SP16") %}
+  <p>Bags of sugar should weigh 1000 g on average. The mean mass <i>M</i> of a sample follows a normal distribution with standard deviation 2 g. The sample mean is 1004.5 g. Use a two-tailed test to decide whether the mean has changed.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>State \(H_0\) and \(H_1\).</li>
+  <li><b class="pl">(b)</b>Find the p-value.</li>
+  <li><b class="pl">(c)</b>Conclude at the 5 % and at the 1 % level.</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">\(H_0:\mu= 1000\),</span> <span style="white-space:nowrap">\(H_1:\mu\ne 1000\);</span> 0.0244; reject \(H_0\) at 5 %, accept \(H_0\) at 1 %</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a two-tailed test on a mean</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ H_0:\mu= 1000,\quad H_1:\mu\ne 1000 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Under \(H_0\), \(M\sim N(1000,\,2^2)\). 1004.5 is above the mean:</p>
+  <div class="m">\[ P(M\ge 1004.5)\approx 0.0122 \]</div></li>
+  <li>
+  <p>Two-tailed:</p>
+  <div class="m">\[ \text{p-value} = 2\times 0.0122\approx 0.0244 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At 5 %: \(0.0244\le 0.05\), reject \(H_0\): the mean seems to have changed. At 1 %: \(0.0244>0.01\), accept \(H_0\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(H_0:\mu= 1000\),</span> \(H_1:\mu\ne 1000\) (b) 0.0244 (c) reject \(H_0\) at 5 %; accept \(H_0\) at 1 %</div>
+  <div class="s67-watch"><b>Watch out:</b> double the one-tail probability for a two-tailed p-value.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Chocolate bars", calc=True, syllabus="3p.s7.SP16") %}
+  <p>Chocolate bars should weigh 50 g on average. For samples of 25 bars, the mean mass <i>M</i> follows a normal distribution with standard deviation 0.8 g. A sample of 25 bars has mean 48.6 g. A consumer group suspects the bars are too light.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Test at the 5 % level.</li>
+  <li><b class="pl">(b)</b>Would the conclusion be the same at the 1 % level?</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> p-value 0.0401: reject \(H_0\) <b>(b)</b> no, \(H_0\) is accepted at 1 %</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a lower-tailed test on a mean</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(H_0:\mu= 50\), \(H_1:\mu&lt;50\). Under \(H_0\), \(M\sim N(50,\,0.8^2)\):</p>
+  <div class="m">\[ P(M\le 48.6)\approx 0.0401 \]</div></li>
+  <li>
+  <p>\(0.0401\le 0.05\): reject \(H_0\). There is evidence at the 5 % level that the bars are too light.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>No: \(0.0401>0.01\), so at the 1 % level \(H_0\) is accepted.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) p-value 0.0401: reject \(H_0\) (b) no, \(H_0\) is accepted at 1 %</div>
+  <div class="s67-watch"><b>Watch out:</b> enter σ = 0.8 (the standard deviation of the sample mean <i>M</i>) in the GDC.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Critical values", calc=True, syllabus="3p.s7.SP16 3p.s7.SP17") %}
+  <p>This question uses the test of question 6: \(H_0:\mu= 50\), \(H_1:\mu&lt;50\), and <i>M</i> follows a normal distribution with standard deviation 0.8 g.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the critical value at the 1 % level.</li>
+  <li><b class="pl">(b)</b>Find the critical value at the 5 % level.</li>
+  <li><b class="pl">(c)</b>For which sample means <i>m</i> do the two levels give different decisions?</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> about 48.14 g <b>(b)</b> about 48.68 g <b>(c)</b> <span style="white-space:nowrap">\(48.14&lt;m\le 48.68\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the inverse normal on the GDC</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Inverse normal, area 0.01, \(\mu= 50\), \(\sigma= 0.8\):</p>
+  <div class="m">\[ c\approx 48.14\text{ g} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Inverse normal, area 0.05:</p>
+  <div class="m">\[ c\approx 48.68\text{ g} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>For \(48.14&lt;m\le 48.68\): \(H_0\) is rejected at 5 % but not at 1 %. (The sample of question 6, 48.6 g, is one of them.)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) about 48.14 g (b) about 48.68 g (c) <span style="white-space:nowrap">\(48.14&lt;m\le 48.68\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a smaller level moves the critical value further from μ₀.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "A two-tailed test on a mean", calc=True, syllabus="3p.s7.SP16") %}
+  <p>A machine is set to cut rods of mean length 1000 mm. The mean length <i>M</i> of a sample follows a normal distribution with standard deviation 1.5 mm. The sample mean is 996.8 mm. Test at the 5 % level whether the mean length has changed.</p>
+  {% call S.reveal("Answers") %}<p>p-value 0.0329: reject \(H_0\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">double the smaller tail</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(H_0:\mu= 1000\), \(H_1:\mu\ne 1000\). Under \(H_0\), \(M\sim N(1000,\,1.5^2)\):</p>
+  <div class="m">\[ P(M\le 996.8)\approx 0.01645 \]</div></li>
+  <li>
+  <div class="m">\[ \text{p-value} = 2\times 0.01645\approx 0.0329 \]</div></li>
+  <li>
+  <p><span class="s67-nw">\(0.0329\le 0.05\),</span> so reject \(H_0\): there is evidence that the mean length has changed.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> p-value 0.0329: reject \(H_0\)</div>
+  <div class="s67-watch"><b>Watch out:</b> 996.8 is below 1000, so the smaller tail is <span style="white-space:nowrap">P(<i>M</i> ≤ 996.8).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "What changes what?", syllabus="3p.s7.SP15") %}
+  <p>True or false? Explain each answer.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Lowering the significance level from 5 % to 1 % lowers the probability of a type 2 error.</li>
+  <li><b class="pl">(b)</b>With a larger sample, the probability of a type 2 error usually decreases.</li>
+  <li><b class="pl">(c)</b>The probability of a type 1 error of a binomial test is always exactly the significance level.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> false <b>(b)</b> true <b>(c)</b> false</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">how the level and the sample size act</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>False: a smaller level shrinks the critical region, so it is harder to reject \(H_0\) and the probability of a type 2 error increases.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>True: with more data the distributions for <i>p</i>₀ and for the true <i>p</i> overlap less.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>False: <i>X</i> is discrete, so the actual level, \(P(\text{type 1 error})\), is usually below the stated level (0.0207 instead of 0.05 for the coin).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) false (b) true (c) false</div>
+  <div class="s67-watch"><b>Watch out:</b> for a normal test the probability of a type 1 error is exactly the level; for a binomial test it is usually less.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "BAC-style: LED bulbs", calc=True, syllabus="3p.s7.SP15 3p.s7.SP17 3p.s7.SP18") %}
+  <p>A supplier claims that 5 % of its LED bulbs are faulty. A shop suspects the proportion is higher and tests 200 bulbs; <i>X</i> is the number of faulty bulbs.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>State \(H_0\) and \(H_1\). Give the distribution of <i>X</i> under \(H_0\), its expected value and standard deviation.</li>
+  <li><b class="pl">(b)</b>Use the binomial distribution to find the critical region at the 5 % level, and give the actual significance level.</li>
+  <li><b class="pl">(c)</b>17 bulbs are faulty. Conclude in context.</li>
+  <li><b class="pl">(d)</b>Find the probability of a type 2 error if in fact 8 % of the bulbs are faulty. Is the test good at detecting this change? Explain.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span style="white-space:nowrap">\(B(200,\,0.05)\),</span> expected value 10, σ ≈ 3.08 <b>(b)</b> \(X\ge 16\), level 0.0444 <b>(c)</b> reject \(H_0\) <b>(d)</b> 0.463: no, the test misses this change almost half the time</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a complete binomial test and a type 2 error</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ H_0:p = 0.05,\quad H_1:p>0.05 \]</div></li>
+  <li>
+  <p>Under \(H_0\):</p>
+  <div class="m">\[ X\sim B(200,\,0.05) \]</div>
+  <div class="m">\[ E(X) = 10 \]</div>
+  <div class="m">\[ \sigma= \sqrt{200\times 0.05\times 0.95}\approx 3.08 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ P(X\ge 15)\approx 0.0781>0.05 \]</div>
+  <div class="m">\[ P(X\ge 16)\approx 0.0444\le 0.05 \]</div></li>
+  <li>
+  <p>The critical region is \(X\ge 16\); actual significance level 0.0444.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>17 is in the critical region: reject \(H_0\). There is evidence at the 5 % level that more than 5 % of the bulbs are faulty.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Accepting \(H_0\) means \(X\le 15\). With \(X\sim B(200,\,0.08)\):</p>
+  <div class="m">\[ P(X\le 15)\approx 0.463 \]</div></li>
+  <li>
+  <p>Even if 8 % of the bulbs are faulty, the test misses it almost half the time: a larger sample would be needed to detect such a small change reliably.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(B(200,\,0.05)\),</span> expected value 10, σ ≈ 3.08 (b) \(X\ge 16\), level 0.0444 (c) reject \(H_0\) (d) 0.463: no, the test misses this change almost half the time</div>
+  <div class="s67-watch"><b>Watch out:</b> look at the two values on each side of the boundary, P(<i>X</i> ≥ 15) and P(<i>X</i> ≥ 16), to see where the critical region starts.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m3_s4",)) }}
+{% endblock %}

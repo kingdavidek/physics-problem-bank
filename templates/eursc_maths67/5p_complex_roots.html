@@ -1,0 +1,383 @@
+{#- 5p_complex_roots: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("The square roots of a complex number, the nth roots of unity, how to solve zⁿ = a in exponential form, and how the n solutions form a regular polygon.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "The square roots of a complex number", syllabus="5p.s7.AL04", checks=("square_roots",), origin="written",
+               graph=("explorer", "sqroot", "5p_complex_roots"),
+               caption="Move the modulus and the argument of <i>a</i>. Its two square roots (dots) have the square root of its modulus and half its argument, and they are always opposite each other.", open=True) %}
+  <ul>
+  <li>Every non-zero complex number <i>a</i> has exactly two square roots, opposite each other: if <span class="s67-nw">\(w^2 = a\),</span> then also <span class="s67-nw">\((-w)^2 = a\).</span></li>
+  <li>If you are asked to solve \(z^2 = a\) with <i>a</i> in exponential form <span class="s67-nw">\(Re^{i\alpha}\):</span> the roots are <span class="s67-nw">\(z = \pm\sqrt{R}\,e^{i\alpha/2}\),</span> with the square root of the modulus and half the argument (box).</li>
+  <li>With <i>a</i> in algebraic form, you can also write <span class="s67-nw">\(z = x+iy\).</span> Then <span class="s67-nw">\((x+iy)^2 = x^2-y^2+2xyi\),</span> and comparing with <i>a</i> gives two real equations. The modulus gives a third one, <span class="s67-nw">\(x^2+y^2 = |a|\),</span> which makes the system easy to solve.</li>
+  <li>On the plane, the two roots are opposite points of the circle of centre O and radius <span class="s67-nw">\(\sqrt{R}\).</span></li>
+  </ul>
+  <div class="s67-key">\(z^2 = Re^{i\alpha}\iff z = \pm\sqrt{R}\,e^{i\alpha/2}\)<br>with <span class="s67-nw">\(z = x+iy\):</span> <span class="s67-nw">\(x^2-y^2 = \operatorname{Re}(a)\),</span> <span class="s67-nw">\(2xy = \operatorname{Im}(a)\),</span> \(x^2+y^2 = |a|\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve <span class="s67-nw">\(z^2 = 2i\).</span></p>
+  <p><span class="s67-nw">\(2i = 2e^{i\pi/2}\),</span> so <span class="s67-nw">\(z = \pm\sqrt{2}\,e^{i\pi/4}\).</span></p>
+  <p><span class="s67-nw">\(\sqrt{2}\,e^{i\pi/4} = 1+i\):</span> the roots are \(1+i\) and <span class="s67-nw">\(-1-i\).</span> Check: <span class="s67-nw">\((1+i)^2 = 1+2i-1 = 2i\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> a negative real number also has two square roots: \(z^2 = -9\) gives \(z = 3i\) and <span class="s67-nw">\(z = -3i\),</span> not ±3.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve <span class="s67-nw">\(z^2 = -2+2\sqrt{3}\,i\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(|a| = 4\) and <span class="s67-nw">\(\arg a = \frac{2\pi}{3}\),</span> so <span class="s67-nw">\(z = \pm 2e^{i\pi/3} = \pm\left(1+i\sqrt{3}\right)\).</span></details></li>
+  <li>Solve \(z^2 = 3+4i\) with <span class="s67-nw">\(z = x+iy\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(x^2-y^2 = 3\),</span> \(2xy = 4\) and <span class="s67-nw">\(x^2+y^2 = 5\):</span> <span class="s67-nw">\(x^2 = 4\),</span> <span class="s67-nw">\(y^2 = 1\),</span> and <span class="s67-nw">\(xy>0\),</span> so <span class="s67-nw">\(z = \pm(2+i)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "The nth roots of unity", syllabus="5p.s7.AL04", checks=("unity",), origin="written",
+               graph=("explorer", "unity", "5p_complex_roots"),
+               caption="Move <i>n</i>. The <i>n</i> solutions of <i>z</i>ⁿ = 1 are the vertices of a regular <i>n</i>-gon on the unit circle, with one vertex at 1 (teal).") %}
+  <ul>
+  <li>The equation \(z^n = 1\) has exactly <i>n</i> solutions, the <b><i>n</i>th roots of unity</b>: <span class="s67-nw">\(z_k = e^{2k\pi i/n}\),</span> for <i>k</i> = 0, 1, …, <i>n</i> − 1 (box).</li>
+  <li>Why: write <span class="s67-nw">\(z = re^{i\theta}\).</span> Then \(z^n = r^ne^{in\theta}\) must equal <span class="s67-nw">\(1 = 1e^{i0}\).</span> So <span class="s67-nw">\(r^n = 1\),</span> which gives <i>r</i> = 1, and <span class="s67-nw">\(n\theta = 2k\pi\),</span> which gives <span class="s67-nw">\(\theta = \frac{2k\pi}{n}\).</span> Values of <i>k</i> from <i>n</i> on give the same points again.</li>
+  <li>On the plane, the roots are the vertices of a regular <i>n</i>-gon inscribed in the unit circle, with one vertex at 1. Each root is the previous one turned by <span class="s67-nw">\(\frac{2\pi}{n}\).</span></li>
+  <li>For <i>n</i> ≥ 2 their sum is 0: the polygon is balanced about O.</li>
+  </ul>
+  <div class="s67-key"><span class="s67-nw">\(z^n = 1\iff z = e^{2k\pi i/n}\),</span> <i>k</i> = 0, 1, …, <i>n</i> − 1<br>a regular <i>n</i>-gon on the unit circle, with a vertex at 1</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the cube roots of unity.</p>
+  <p><span class="s67-nw">\(z_k = e^{2k\pi i/3}\):</span> <span class="s67-nw">\(z_0 = 1\),</span> \(z_1 = e^{2\pi i/3} = -\frac{1}{2}+\frac{\sqrt{3}}{2}i\) and <span class="s67-nw">\(z_2 = e^{4\pi i/3} = -\frac{1}{2}-\frac{\sqrt{3}}{2}i\).</span></p>
+  <p>They form an equilateral triangle, and <span class="s67-nw">\(1+z_1+z_2 = 0\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>k</i> goes from 0 to <i>n</i> − 1: there are <i>n</i> roots, not <i>n</i> + 1, because <i>k</i> = <i>n</i> gives 1 again.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the fourth roots of unity. 
+  <details class="s67-ans"><summary>Answer</summary>\(e^{2k\pi i/4}\) for <i>k</i> = 0, 1, 2, 3: 1, <i>i</i>, −1 and −<i>i</i>, the corners of a square.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "Solving zⁿ = a", syllabus="5p.s7.AL04", checks=("nth_roots",), origin="written",
+               graph=("explorer", "nroots", "5p_complex_roots"),
+               caption="Move <i>n</i>, the modulus and the argument of <i>a</i>. The <i>n</i> roots lie on the circle of radius ⁿ√|<i>a</i>|; the first one (teal) is at the angle (arg <i>a</i>)/<i>n</i>.") %}
+  <ul>
+  <li>If you are asked to solve <span class="s67-nw">\(z^n = a\),</span> with <i>a</i> ≠ 0 and <i>n</i> ≥ 2: <b>Step 1:</b> write <i>a</i> in exponential form, <span class="s67-nw">\(a = Re^{i\alpha}\).</span> <b>Step 2:</b> write <span class="s67-nw">\(z = re^{i\theta}\),</span> so that <span class="s67-nw">\(z^n = r^ne^{in\theta}\).</span></li>
+  <li><b>Step 3:</b> compare: \(r^n = R\) gives <span class="s67-nw">\(r = \sqrt[n]{R}\),</span> and \(n\theta = \alpha+2k\pi\) gives <span class="s67-nw">\(\theta = \frac{\alpha+2k\pi}{n}\).</span> <b>Step 4:</b> write the <i>n</i> roots for <i>k</i> = 0, …, <i>n</i> − 1, with their arguments brought into \(]-\pi,\,\pi]\) (box).</li>
+  <li>There are always exactly <i>n</i> roots, and all have the same modulus <span class="s67-nw">\(\sqrt[n]{R}\).</span></li>
+  <li>Equations such as \((z-1)^3 = 8\) come back to this one: solve \(w^3 = 8\) for <span class="s67-nw">\(w = z-1\),</span> then add 1.</li>
+  </ul>
+  <div class="s67-key">\(z^n = Re^{i\alpha}\iff\) \(z = \sqrt[n]{R}\,e^{i(\alpha+2k\pi)/n}\)<br>for <i>k</i> = 0, …, <i>n</i> − 1</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve <span class="s67-nw">\(z^3 = 8i\).</span></p>
+  <p><span class="s67-nw">\(8i = 8e^{i\pi/2}\):</span> \(r = \sqrt[3]{8} = 2\) and <span class="s67-nw">\(\theta = \frac{\pi}{6}+\frac{2k\pi}{3}\).</span></p>
+  <p><i>k</i> = 0, 1, 2: <span class="s67-nw">\(2e^{i\pi/6}\),</span> \(2e^{i5\pi/6}\) and <span class="s67-nw">\(2e^{i3\pi/2} = 2e^{-i\pi/2}\),</span> that is <span class="s67-nw">\(\sqrt{3}+i\),</span> \(-\sqrt{3}+i\) and <span class="s67-nw">\(-2i\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> divide the whole argument by <i>n</i>, including the 2<i>k</i>π: <span class="s67-nw">\(\theta = \frac{\alpha+2k\pi}{n}\),</span> not <span class="s67-nw">\(\frac{\alpha}{n}+2k\pi\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve <span class="s67-nw">\(z^4 = -16\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(-16 = 16e^{i\pi}\):</span> \(r = 2\) and <span class="s67-nw">\(\theta = \frac{\pi}{4}+\frac{k\pi}{2}\).</span> The roots are \(2e^{\pm i\pi/4}\) and <span class="s67-nw">\(2e^{\pm i3\pi/4}\),</span> that is <span class="s67-nw">\(\pm\sqrt{2}\pm\sqrt{2}\,i\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "Drawing the solutions: a regular polygon", syllabus="5p.s7.AL04", checks=("roots_polygon",), origin="written",
+               graph=("explorer", "build", "5p_complex_roots"),
+               caption="Choose an equation and add the roots one at a time: the first one (teal), then turns of 2π/<i>n</i>. When all the roots are drawn, they make a regular polygon.") %}
+  <ul>
+  <li>The <i>n</i> roots of \(z^n = a\) lie on the circle of centre O and radius <span class="s67-nw">\(\sqrt[n]{R}\),</span> and neighbouring roots are \(\frac{2\pi}{n}\) apart: they are the vertices of a regular <i>n</i>-gon (box).</li>
+  <li>If you are asked to draw the solutions: <b>Step 1:</b> draw the circle of radius <span class="s67-nw">\(\sqrt[n]{R}\).</span> <b>Step 2:</b> place the first root, at the angle <span class="s67-nw">\(\frac{\alpha}{n}\).</span> <b>Step 3:</b> turn by \(\frac{2\pi}{n}\) again and again until you have <i>n</i> points.</li>
+  <li>In other words, every root is one root \(z_0\) times an <i>n</i>th root of unity: <span class="s67-nw">\(z_k = z_0\,e^{2k\pi i/n}\).</span></li>
+  <li>The polygon gives quick facts: the sum of the roots is 0, the side of the polygon is the distance between neighbouring roots, and its area is <i>n</i> times the area of one triangle at O.</li>
+  </ul>
+  <div class="s67-key">circle of radius <span class="s67-nw">\(\sqrt[n]{R}\),</span> first root at the angle <span class="s67-nw">\(\frac{\alpha}{n}\),</span> then turns of \(\frac{2\pi}{n}\)<br>\(z_k = z_0\,e^{2k\pi i/n}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Draw the solutions of \(z^6 = 64\) and find the area of the polygon.</p>
+  <p>Radius <span class="s67-nw">\(\sqrt[6]{64} = 2\);</span> the first root is 2 (argument 0), then turns of <span class="s67-nw">\(\frac{\pi}{3}\):</span> a regular hexagon.</p>
+  <p>It is made of 6 equilateral triangles of side 2, each of area <span class="s67-nw">\(\frac{\sqrt{3}}{4}\times 4 = \sqrt{3}\):</span> the area is <span class="s67-nw">\(6\sqrt{3}\approx 10.39\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the first root of \(z^n = a\) is at the angle <span class="s67-nw">\(\frac{\arg a}{n}\),</span> not at the angle of <i>a</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The solutions of \(z^5 = 32\) form a regular pentagon. Give its radius and the arguments of its vertices. 
+  <details class="s67-ans"><summary>Answer</summary>Radius <span class="s67-nw">\(\sqrt[5]{32} = 2\);</span> arguments 0, \(\pm\frac{2\pi}{5}\) and <span class="s67-nw">\(\pm\frac{4\pi}{5}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "Square roots in exponential form", syllabus="5p.s7.AL04", origin="written") %}
+  <p>Solve each equation, and give the roots in algebraic form.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(z^2 = -9\)</li>
+  <li><b class="pl">(b)</b>\(z^2 = 4i\)</li>
+  <li><b class="pl">(c)</b>\(z^2 = -2+2\sqrt{3}\,i\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\pm 3i\)</span> <span class="s67-gp">(b) \(\pm\sqrt{2}(1+i)\)</span> <span class="s67-gp">(c) \(\pm\left(1+i\sqrt{3}\right)\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">square roots</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(-9 = 9e^{i\pi}\):</span> <span class="s67-nw">\(z = \pm 3e^{i\pi/2} = \pm 3i\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(4i = 4e^{i\pi/2}\):</span> <span class="s67-nw">\(z = \pm 2e^{i\pi/4} = \pm\left(\sqrt{2}+\sqrt{2}\,i\right)\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Modulus <span class="s67-nw">\(\sqrt{4+12} = 4\),</span> argument <span class="s67-nw">\(\frac{2\pi}{3}\):</span> <span class="s67-nw">\(z = \pm 2e^{i\pi/3} = \pm\left(1+i\sqrt{3}\right)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\pm 3i\) (b) \(\pm\left(\sqrt{2}+\sqrt{2}\,i\right)\) (c) \(\pm\left(1+i\sqrt{3}\right)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> take the square root of the modulus and half the argument: \(\sqrt{4} = 2\) and <span class="s67-nw">\(\frac{\pi/2}{2} = \frac{\pi}{4}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "Square roots in algebraic form", syllabus="5p.s7.AL04", origin="written") %}
+  <p>Solve \(z^2 = -5+12i\) with <span class="s67-nw">\(z = x+iy\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the two equations given by the real and the imaginary parts.</li>
+  <li><b class="pl">(b)</b>Use \(|z|^2 = |-5+12i|\) to write a third equation.</li>
+  <li><b class="pl">(c)</b>Solve, and check one root.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(x^2-y^2 = -5\), \(2xy = 12\)</span> <span class="s67-gp">(b) \(x^2+y^2 = 13\)</span> <span class="s67-gp">(c) \(z = \pm(2+3i)\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">square roots in algebraic form</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ (x+iy)^2 = x^2-y^2+2xyi:\qquad x^2-y^2 = -5,\quad 2xy = 12 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(|-5+12i| = \sqrt{25+144} = 13\),</span> so <span class="s67-nw">\(x^2+y^2 = 13\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Adding: <span class="s67-nw">\(2x^2 = 8\),</span> so <span class="s67-nw">\(x = \pm 2\);</span> then <span class="s67-nw">\(y^2 = 9\).</span> <span class="s67-nw">\(xy = 6>0\),</span> so <i>x</i> and <i>y</i> have the same sign: <span class="s67-nw">\(z = \pm(2+3i)\).</span></p></li>
+  <li>
+  <p>Check: <span class="s67-nw">\((2+3i)^2 = 4+12i-9 = -5+12i\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(z = 2+3i\) or \(z = -2-3i\)</div>
+  <div class="s67-watch"><b>Watch out:</b> \(xy>0\) rules out \(2-3i\) and <span class="s67-nw">\(-2+3i\):</span> use the sign of 2<i>xy</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "The cube roots of unity", syllabus="5p.s7.AL04", origin="written") %}
+  <p><span class="s67-nw">\(\omega = e^{2\pi i/3}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the three cube roots of unity in algebraic form.</li>
+  <li><b class="pl">(b)</b>Show that <span class="s67-nw">\(1+\omega+\omega^2 = 0\).</span></li>
+  <li><b class="pl">(c)</b>Show that <span class="s67-nw">\(\omega^2 = \bar\omega\).</span></li>
+  <li><b class="pl">(d)</b>Draw the three roots.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(1\), \(-\frac{1}{2}\pm\frac{\sqrt{3}}{2}i\)</span> <span class="s67-gp">(b) the sum of the real parts is 0 and the imaginary parts cancel</span> <span class="s67-gp">(c) \(\omega^2 = e^{4\pi i/3} = e^{-2\pi i/3}\)</span> <span class="s67-gp">(d) an equilateral triangle</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">roots of unity</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(1\),</span> \(\omega = -\frac{1}{2}+\frac{\sqrt{3}}{2}i\) and <span class="s67-nw">\(\omega^2 = e^{4\pi i/3} = -\frac{1}{2}-\frac{\sqrt{3}}{2}i\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ 1+\left(-\tfrac{1}{2}+\tfrac{\sqrt{3}}{2}i\right)+\left(-\tfrac{1}{2}-\tfrac{\sqrt{3}}{2}i\right) = 0 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\omega^2 = e^{4\pi i/3} = e^{-2\pi i/3}\),</span> and <span class="s67-nw">\(\bar\omega = e^{-2\pi i/3}\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Three points of the unit circle, at the angles 0, \(\frac{2\pi}{3}\) and <span class="s67-nw">\(-\frac{2\pi}{3}\):</span> an equilateral triangle.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(1\),</span> \(-\frac{1}{2}\pm\frac{\sqrt{3}}{2}i\) (b) the sum is 0 (c) both are \(e^{-2\pi i/3}\) (d) an equilateral triangle</div>
+  <div class="s67-watch"><b>Watch out:</b> \(\frac{4\pi}{3}\) is not in <span class="s67-nw">\(]-\pi,\,\pi]\):</span> subtract 2π to get <span class="s67-nw">\(-\frac{2\pi}{3}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "The sixth roots of unity", syllabus="5p.s7.AL04", origin="written") %}
+  <p>Solve <span class="s67-nw">\(z^6 = 1\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the six roots in exponential form.</li>
+  <li><b class="pl">(b)</b>Give them in algebraic form.</li>
+  <li><b class="pl">(c)</b>Which of them are also cube roots of unity?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(e^{k\pi i/3}\), <i>k</i> = 0, …, 5</span> <span class="s67-gp">(b) \(\pm 1\), \(\pm\frac{1}{2}\pm\frac{\sqrt{3}}{2}i\)</span> <span class="s67-gp">(c) 1 and \(-\frac{1}{2}\pm\frac{\sqrt{3}}{2}i\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">roots of unity</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(z_k = e^{2k\pi i/6} = e^{k\pi i/3}\) for <i>k</i> = 0, 1, …, 5.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(1\),</span> <span class="s67-nw">\(\frac{1}{2}+\frac{\sqrt{3}}{2}i\),</span> <span class="s67-nw">\(-\frac{1}{2}+\frac{\sqrt{3}}{2}i\),</span> <span class="s67-nw">\(-1\),</span> \(-\frac{1}{2}-\frac{\sqrt{3}}{2}i\) and <span class="s67-nw">\(\frac{1}{2}-\frac{\sqrt{3}}{2}i\):</span> a regular hexagon.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The roots with an even <i>k</i>: \(z^3 = e^{k\pi i} = 1\) when <i>k</i> is even. They are 1 and <span class="s67-nw">\(-\frac{1}{2}\pm\frac{\sqrt{3}}{2}i\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(e^{k\pi i/3}\),</span> <i>k</i> = 0, …, 5 (b) \(\pm 1\) and \(\pm\frac{1}{2}\pm\frac{\sqrt{3}}{2}i\) (c) the three with <i>k</i> even</div>
+  <div class="s67-watch"><b>Watch out:</b> every cube root of unity is also a sixth root of unity, because <span class="s67-nw">\(z^6 = \left(z^3\right)^2\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "Three roots and a triangle", syllabus="5p.s7.AL04", origin="written") %}
+  <p>Solve <span class="s67-nw">\(z^3 = 8i\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the three roots in exponential and in algebraic form.</li>
+  <li><b class="pl">(b)</b>Draw them.</li>
+  <li><b class="pl">(c)</b>Find the length of a side of the triangle they form.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(2e^{i\pi/6} = \sqrt{3}+i\), \(2e^{i5\pi/6} = -\sqrt{3}+i\), \(2e^{-i\pi/2} = -2i\)</span> <span class="s67-gp">(b) an equilateral triangle on the circle of radius 2</span> <span class="s67-gp">(c) \(2\sqrt{3}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solving zⁿ = a</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(8i = 8e^{i\pi/2}\):</span> <span class="s67-nw">\(r = 2\),</span> <span class="s67-nw">\(\theta = \frac{\pi}{6}+\frac{2k\pi}{3}\).</span></p></li>
+  <li>
+  <p><span class="s67-nw">\(2e^{i\pi/6} = \sqrt{3}+i\),</span> <span class="s67-nw">\(2e^{i5\pi/6} = -\sqrt{3}+i\),</span> <span class="s67-nw">\(2e^{-i\pi/2} = -2i\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>On the circle of radius 2, at the angles <span class="s67-nw">\(\frac{\pi}{6}\),</span> \(\frac{5\pi}{6}\) and <span class="s67-nw">\(-\frac{\pi}{2}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \left|\left(\sqrt{3}+i\right)-\left(-\sqrt{3}+i\right)\right| = \left|2\sqrt{3}\right| = 2\sqrt{3} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(\sqrt{3}+i\),</span> <span class="s67-nw">\(-\sqrt{3}+i\),</span> \(-2i\) (c) \(2\sqrt{3}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> \(\frac{3\pi}{2}\) is the same direction as <span class="s67-nw">\(-\frac{\pi}{2}\):</span> give the argument in <span class="s67-nw">\(]-\pi,\,\pi]\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "Four roots and a square", syllabus="5p.s7.AL04", origin="written") %}
+  <p>Solve <span class="s67-nw">\(z^4 = -16\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the four roots in algebraic form.</li>
+  <li><b class="pl">(b)</b>Show that they form a square, and find its area.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\pm\sqrt{2}\pm\sqrt{2}\,i\)</span> <span class="s67-gp">(b) side \(2\sqrt{2}\), area 8</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solving zⁿ = a</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(-16 = 16e^{i\pi}\):</span> \(r = 2\) and <span class="s67-nw">\(\theta = \frac{\pi}{4}+\frac{k\pi}{2}\):</span> <span class="s67-nw">\(\frac{\pi}{4}\),</span> <span class="s67-nw">\(\frac{3\pi}{4}\),</span> <span class="s67-nw">\(-\frac{3\pi}{4}\),</span> <span class="s67-nw">\(-\frac{\pi}{4}\).</span></p></li>
+  <li>
+  <p><span class="s67-nw">\(2e^{i\pi/4} = \sqrt{2}+\sqrt{2}\,i\),</span> and the others are <span class="s67-nw">\(-\sqrt{2}+\sqrt{2}\,i\),</span> <span class="s67-nw">\(-\sqrt{2}-\sqrt{2}\,i\),</span> <span class="s67-nw">\(\sqrt{2}-\sqrt{2}\,i\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Four roots on a circle, a quarter turn apart: a square. Neighbouring roots are \(2\sqrt{2}\) apart, so the area is <span class="s67-nw">\(\left(2\sqrt{2}\right)^2 = 8\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\pm\sqrt{2}\pm\sqrt{2}\,i\) (b) area 8</div>
+  <div class="s67-watch"><b>Watch out:</b> the side of the square is not the radius 2: it is the distance between two neighbouring roots.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "Five roots", calc=True, syllabus="5p.s7.AL04", origin="written") %}
+  <p>Solve <span class="s67-nw">\(z^5 = 32\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the five roots in exponential form.</li>
+  <li><b class="pl">(b)</b>Give the root with the smallest positive argument in algebraic form, to 3 decimal places.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(2e^{2k\pi i/5}\), <i>k</i> = 0, ±1, ±2</span> <span class="s67-gp">(b) \(\approx 0.618+1.902i\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solving zⁿ = a</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(32 = 32e^{i0}\):</span> \(r = 2\) and <span class="s67-nw">\(\theta = \frac{2k\pi}{5}\):</span> <span class="s67-nw">\(2\),</span> <span class="s67-nw">\(2e^{\pm 2\pi i/5}\),</span> <span class="s67-nw">\(2e^{\pm 4\pi i/5}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ 2e^{2\pi i/5} = 2\cos\tfrac{2\pi}{5}+2i\sin\tfrac{2\pi}{5}\approx 0.618+1.902i \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(2\),</span> <span class="s67-nw">\(2e^{\pm 2\pi i/5}\),</span> \(2e^{\pm 4\pi i/5}\) (b) \(\approx 0.618+1.902i\)</div>
+  <div class="s67-watch"><b>Watch out:</b> use radians on the calculator: \(\frac{2\pi}{5}\) is 72°.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "A shifted equation", syllabus="5p.s7.AL04", origin="written") %}
+  <p>Solve <span class="s67-nw">\((z-1)^3 = 8\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Put \(w = z-1\) and solve <span class="s67-nw">\(w^3 = 8\).</span></li>
+  <li><b class="pl">(b)</b>Deduce the solutions <i>z</i>.</li>
+  <li><b class="pl">(c)</b>Draw them: where is the centre of the triangle?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(2\), \(-1\pm i\sqrt{3}\)</span> <span class="s67-gp">(b) \(3\), \(\pm i\sqrt{3}\)</span> <span class="s67-gp">(c) the centre is the point 1</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">equations that come back to zⁿ = a</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(8 = 8e^{i0}\):</span> <span class="s67-nw">\(w = 2e^{2k\pi i/3}\),</span> that is \(2\) and <span class="s67-nw">\(2e^{\pm 2\pi i/3} = -1\pm i\sqrt{3}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(z = w+1\):</span> <span class="s67-nw">\(z = 3\),</span> \(z = i\sqrt{3}\) and <span class="s67-nw">\(z = -i\sqrt{3}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Adding 1 moves every point one unit to the right: the triangle is centred at the point 1, not at O.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) <span class="s67-nw">\(z = 3\),</span> <span class="s67-nw">\(i\sqrt{3}\),</span> \(-i\sqrt{3}\) (c) centre 1</div>
+  <div class="s67-watch"><b>Watch out:</b> solve for <i>w</i> first, then add 1 to every root.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "Roots and factorising", syllabus="5p.s7.AL04", origin="written") %}
+  <p><span class="s67-nw">\(z^3-1 = (z-1)\left(z^2+z+1\right)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Check the factorisation by expanding.</li>
+  <li><b class="pl">(b)</b>Solve \(z^2+z+1 = 0\) with the quadratic formula.</li>
+  <li><b class="pl">(c)</b>Compare with the cube roots of unity.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(z^3+z^2+z-z^2-z-1 = z^3-1\)</span> <span class="s67-gp">(b) \(-\frac{1}{2}\pm\frac{\sqrt{3}}{2}i\)</span> <span class="s67-gp">(c) they are the two cube roots other than 1</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">roots and polynomials</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ (z-1)(z^2+z+1) = z^3+z^2+z-z^2-z-1 = z^3-1 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\Delta = 1-4 = -3\),</span> so <span class="s67-nw">\(z = \frac{-1\pm i\sqrt{3}}{2}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>These are <span class="s67-nw">\(e^{\pm 2\pi i/3}\):</span> together with 1, the three cube roots of unity.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) \(z = -\frac{1}{2}\pm\frac{\sqrt{3}}{2}i\) (c) the cube roots of unity other than 1</div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw">\(\sqrt{-3} = i\sqrt{3}\):</span> a negative discriminant gives two conjugate roots.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "BAC-style: the sixth roots of 64", syllabus="5p.s7.AL04", origin="written") %}
+  <p><span class="s67-nw">\(z^6 = 64\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Solve the equation, giving the roots in exponential form.</li>
+  <li><b class="pl">(b)</b>Draw the roots and find the area of the polygon.</li>
+  <li><b class="pl">(c)</b>Show that the sum of the roots is 0.</li>
+  <li><b class="pl">(d)</b>Show that the product of the roots is −64.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(2e^{k\pi i/3}\), <i>k</i> = 0, …, 5</span> <span class="s67-gp">(b) a regular hexagon of area \(6\sqrt{3}\)</span> <span class="s67-gp">(c) opposite roots cancel</span> <span class="s67-gp">(d) modulus \(2^6\), argument \(5\pi\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the roots as a polygon</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(64 = 64e^{i0}\):</span> <span class="s67-nw">\(r = 2\),</span> <span class="s67-nw">\(\theta = \frac{k\pi}{3}\):</span> <span class="s67-nw">\(2e^{k\pi i/3}\),</span> <i>k</i> = 0, …, 5.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>A regular hexagon on the circle of radius 2: six equilateral triangles of side 2, so the area is <span class="s67-nw">\(6\times\sqrt{3} = 6\sqrt{3}\approx 10.39\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The roots come in opposite pairs (<i>k</i> and <i>k</i> + 3): <span class="s67-nw">\(2e^{k\pi i/3}+2e^{(k+3)\pi i/3} = 0\),</span> so the sum is 0.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Multiply the moduli and add the arguments: modulus <span class="s67-nw">\(2^6 = 64\),</span> argument <span class="s67-nw">\(\frac{\pi}{3}(0+1+2+3+4+5) = 5\pi\).</span></p></li>
+  <li>
+  <p><span class="s67-nw">\(64e^{i5\pi} = 64e^{i\pi} = -64\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(2e^{k\pi i/3}\) (b) \(6\sqrt{3}\) (c) 0 (d) −64</div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw">\(e^{i5\pi} = e^{i\pi} = -1\):</span> remove whole turns of 2π.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("5p_complex_roots",)) }}
+{% endblock %}

@@ -1,0 +1,402 @@
+{#- 5p_distances_angles_3d: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-blue s67-alt-teal">
+
+{{ S.hero("The distance from a point to a plane or to a line, between parallel planes and parallel lines, and the angles between vectors, lines and planes, with the tests for parallel and perpendicular.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "The distance from a point to a plane", syllabus="5p.s7.GE09", checks=("dist_point_plane",), origin="written",
+               graph=("explorer", "ptplane", "5p_distances_angles_3d"),
+               caption="Move P up and down. The value of <i>x</i> + 2<i>y</i> + 2<i>z</i> − 5 at P, divided by 3, gives the distance; its sign tells you the side.", open=True) %}
+  <ul>
+  <li>The distance from a point P to a plane is the length PH, where H is the orthogonal projection of P on the plane: no point of the plane is closer to P.</li>
+  <li>For \(P(x_0, y_0, z_0)\) and the plane \(ax+by+cz = d\) there is a formula (box): put the coordinates of P into <span class="s67-nw">\(ax+by+cz-d\),</span> take the absolute value and divide by the length of the normal vector.</li>
+  <li>The sign of \(ax_0+by_0+cz_0-d\) tells you on which side of the plane P is; 0 means that P is in the plane.</li>
+  </ul>
+  <div class="s67-key">distance \(= \frac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the distance from P(3, 5, 5) to the plane <span class="s67-nw">\(x+2y+2z = 5\).</span></p>
+  <p><span class="s67-nw">\(\frac{|3+10+10-5|}{\sqrt{1+4+4}} = \frac{18}{3} = 6\).</span></p>
+  <p>This is the length PH found with the orthogonal projection in the lesson on planes.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> move <i>d</i> to the left side first: the formula uses <span class="s67-nw">\(ax_0+by_0+cz_0-d\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the distance from P(1, −2, 3) to the plane <span class="s67-nw">\(2x-y+2z = 1\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\frac{|2+2+6-1|}{\sqrt{4+1+4}} = \frac{9}{3} = 3\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "The distance between two parallel planes", syllabus="5p.s7.GE09", checks=("dist_planes",), origin="written",
+               graph=("explorer", "parplanes", "5p_distances_angles_3d"),
+               caption="Move <i>e</i>: the second plane moves parallel to the first. The distance is measured along the common normal.") %}
+  <ul>
+  <li>Two parallel planes are the same distance apart everywhere. If you are asked for this distance: <b>Step 1:</b> choose any point A of the first plane. <b>Step 2:</b> find the distance from A to the second plane (Key idea 1).</li>
+  <li>If the two equations have the same coefficients <i>a</i>, <i>b</i>, <i>c</i>, the distance is \(\frac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}\) (box). If the coefficients are multiples of each other, divide one equation first so that they match.</li>
+  <li>Two planes that are not parallel meet: the distance between them is 0.</li>
+  </ul>
+  <div class="s67-key">\(ax+by+cz = d_1\) and <span class="s67-nw">\(ax+by+cz = d_2\):</span> distance \(\frac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the distance between the planes \(x+2y+2z = 5\) and <span class="s67-nw">\(x+2y+2z = -4\).</span></p>
+  <p><span class="s67-nw">\(\frac{|5-(-4)|}{3} = \frac{9}{3} = 3\).</span></p>
+  <p>Check with A(5, 0, 0), a point of the first plane: its distance to the second plane is \(\frac{|5+4|}{3} = 3\) ✓.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> match the coefficients before you use <span class="s67-nw">\(|d_1-d_2|\):</span> \(2x+4y+4z = 10\) is the plane <span class="s67-nw">\(x+2y+2z = 5\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the distance between \(2x-y+2z = 1\) and <span class="s67-nw">\(-4x+2y-4z = 10\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Dividing the second equation by −2: <span class="s67-nw">\(2x-y+2z = -5\).</span> The distance is <span class="s67-nw">\(\frac{|1-(-5)|}{3} = 2\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "The distance from a point to a line", syllabus="5p.s7.GE09", checks=("dist_point_line",), origin="written",
+               graph=("explorer", "ptline", "5p_distances_angles_3d"),
+               caption="Move M along the line. PM is shortest when it is perpendicular to the line: then M is the point H, and PH is the distance.") %}
+  <ul>
+  <li>The distance from a point P to a line is PH, where H is the point of the line closest to P: \(\overrightarrow{PH}\) is perpendicular to the direction vector <span class="s67-nw">\(\vec u\).</span></li>
+  <li>If you are asked for this distance: <b>Step 1:</b> write a point of the line as <span class="s67-nw">\(M = A+t\,\vec u\).</span> <b>Step 2:</b> solve \(\overrightarrow{PM}\cdot\vec u = 0\) for <i>t</i>: this gives H. <b>Step 3:</b> the distance is PH.</li>
+  <li>With the vector product it is quicker (box): A is any point of the line, and the formula gives PH directly.</li>
+  <li>The distance between two parallel lines is the distance from any point of one line to the other line.</li>
+  </ul>
+  <div class="s67-key">\(\overrightarrow{PH}\cdot\vec u = 0\)<br>distance \(= \frac{|\overrightarrow{AP}\times\vec u|}{|\vec u|}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the distance from P(4, 1, 2) to the line <span class="s67-nw">\(\vec r = (1,0,0)+t(1,2,2)\).</span></p>
+  <p>\(M = (1+t,\ 2t,\ 2t)\) and <span class="s67-nw">\(\overrightarrow{PM} = (t-3,\ 2t-1,\ 2t-2)\).</span> <span class="s67-nw">\(\overrightarrow{PM}\cdot\vec u = 9t-9 = 0\),</span> so \(t = 1\) and H = (2, 2, 2).</p>
+  <p><span class="s67-nw">\(\overrightarrow{PH} = (-2,\,1,\,0)\):</span> the distance is <span class="s67-nw">\(\sqrt{5}\approx 2.24\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the distance is the shortest one: PA for a point A of the line is usually longer.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the distance from P(0, 0, 5) to the line <span class="s67-nw">\(\vec r = t(1,0,1)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>With A = O: \(\overrightarrow{AP}\times\vec u\) \(= (0,0,5)\times(1,0,1)\) <span class="s67-nw">\(= (0,\,5,\,0)\).</span> The distance is <span class="s67-nw">\(\frac{5}{\sqrt{2}} = \frac{5\sqrt{2}}{2}\approx 3.54\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "The angle between two vectors, and between two lines", syllabus="5p.s7.GE10", checks=("angle_lines",), origin="written",
+               graph=("explorer", "anglelines", "5p_distances_angles_3d"),
+               caption="Move <i>a</i>: the vector <i>v</i> turns. When the angle between the vectors passes 90°, the angle between the lines is 180° minus it.") %}
+  <ul>
+  <li>The angle θ between two vectors comes from the scalar product: <span class="s67-nw">\(\cos\theta = \frac{\vec u\cdot\vec v}{|\vec u|\,|\vec v|}\),</span> with θ between 0° and 180°.</li>
+  <li>The angle between two lines is the angle between their direction vectors, taken between 0° and 90°: use \(|\vec u\cdot\vec v|\) (box). It exists even for skew lines.</li>
+  <li><b>Parallel:</b> <span class="s67-nw">\(\vec v = k\,\vec u\).</span> <b>Perpendicular:</b> <span class="s67-nw">\(\vec u\cdot\vec v = 0\).</span></li>
+  </ul>
+  <div class="s67-key">two lines: \(\cos\theta = \frac{|\vec u\cdot\vec v|}{|\vec u|\,|\vec v|}\)<br><span class="s67-nw">\(\vec u\cdot\vec v = 0\):</span> perpendicular</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the angle between two lines with direction vectors \(\begin{pmatrix}1\\1\\0\end{pmatrix}\) and <span class="s67-nw">\(\begin{pmatrix}0\\1\\1\end{pmatrix}\).</span></p>
+  <p>\(\vec u\cdot\vec v = 1\) and <span class="s67-nw">\(|\vec u|\,|\vec v| = \sqrt{2}\times\sqrt{2} = 2\).</span></p>
+  <p><span class="s67-nw">\(\cos\theta = \frac{1}{2}\),</span> so θ = 60°.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> for two lines take the absolute value: 120° between the vectors means 60° between the lines.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the angle between two lines with directions \(\begin{pmatrix}1\\2\\2\end{pmatrix}\) and <span class="s67-nw">\(\begin{pmatrix}2\\-2\\1\end{pmatrix}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\vec u\cdot\vec v = 2-4+2 = 0\):</span> the lines are perpendicular, 90°.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "The angle between two planes", syllabus="5p.s7.GE10", checks=("angle_planes",), origin="written",
+               graph=("explorer", "angleplanes", "5p_distances_angles_3d"),
+               caption="Move <i>k</i>: the second plane turns about the <i>y</i>-axis, and so does its normal. The angle between the planes is the angle between the normals.") %}
+  <ul>
+  <li>The angle between two planes is the angle between their normal vectors, again taken between 0° and 90° (box).</li>
+  <li>The planes are <b>parallel</b> when their normal vectors are parallel, and <b>perpendicular</b> when <span class="s67-nw">\(\vec n_1\cdot\vec n_2 = 0\).</span></li>
+  </ul>
+  <div class="s67-key">\(\cos\theta = \frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1|\,|\vec n_2|}\)<br><span class="s67-nw">\(\vec n_1\cdot\vec n_2 = 0\):</span> perpendicular planes</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the angle between the planes \(z = 0\) and <span class="s67-nw">\(x+z = 2\).</span></p>
+  <p><span class="s67-nw">\(\vec n_1 = \begin{pmatrix}0\\0\\1\end{pmatrix}\),</span> <span class="s67-nw">\(\vec n_2 = \begin{pmatrix}1\\0\\1\end{pmatrix}\):</span> \(\vec n_1\cdot\vec n_2 = 1\) and <span class="s67-nw">\(|\vec n_1|\,|\vec n_2| = \sqrt{2}\).</span></p>
+  <p><span class="s67-nw">\(\cos\theta = \frac{1}{\sqrt{2}}\),</span> so θ = 45°.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> use the normal vectors read from the equations, not points of the planes.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the angle between the planes \(x-y+z = 1\) and <span class="s67-nw">\(x+y = 0\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\vec n_1\cdot\vec n_2 = 1-1+0 = 0\):</span> the planes are perpendicular, 90°.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 6 -#}
+{% call S.idea(6, "The angle between a line and a plane", syllabus="5p.s7.GE10", checks=("angle_line_plane",), origin="written",
+               graph=("explorer", "lineangle", "5p_distances_angles_3d"),
+               caption="Move <i>m</i>: the line tips up or down. The angle with the plane is measured from its projection on the plane (dashed).") %}
+  <ul>
+  <li>The angle between a line and a plane is the angle between the line and its orthogonal projection on the plane. It is 90° minus the angle between the line and the normal, so the formula uses a sine (box).</li>
+  <li><b>The line is parallel to the plane</b> (or lies in it) when <span class="s67-nw">\(\vec u\cdot\vec n = 0\).</span> <b>The line is perpendicular to the plane</b> when \(\vec u\) is parallel to <span class="s67-nw">\(\vec n\).</span></li>
+  </ul>
+  <div class="s67-key">\(\sin\theta = \frac{|\vec u\cdot\vec n|}{|\vec u|\,|\vec n|}\)<br><span class="s67-nw">\(\vec u\cdot\vec n = 0\):</span> parallel<br><span class="s67-nw">\(\vec u = k\,\vec n\):</span> perpendicular</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the angle between a line with direction \(\begin{pmatrix}1\\1\\1\end{pmatrix}\) and the plane <span class="s67-nw">\(z = 0\).</span></p>
+  <p>\(\vec u\cdot\vec n = 1\) and <span class="s67-nw">\(|\vec u|\,|\vec n| = \sqrt{3}\).</span></p>
+  <p><span class="s67-nw">\(\sin\theta = \frac{1}{\sqrt{3}}\),</span> so θ ≈ 35.3°.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> with \(\vec u\) and \(\vec n\) the formula gives a sine: the cosine would give the angle with the normal.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the angle between a line with direction \(\begin{pmatrix}2\\1\\2\end{pmatrix}\) and the plane <span class="s67-nw">\(x+2y+2z = 0\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\vec u\cdot\vec n = 2+2+4 = 8\) and <span class="s67-nw">\(|\vec u|\,|\vec n| = 9\):</span> <span class="s67-nw">\(\sin\theta = \frac{8}{9}\),</span> so θ ≈ 62.7°.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "Distance from a point to a plane", syllabus="5p.s7.GE09", origin="written") %}
+  <p>The plane <span class="s67-nw">\(2x-2y+z = 1\),</span> the point P(2, −1, 3) and the origin O.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the distance from P to the plane.</li>
+  <li><b class="pl">(b)</b>Find the distance from O to the plane.</li>
+  <li><b class="pl">(c)</b>Are P and O on the same side of the plane?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\frac{8}{3}\)</span> <span class="s67-gp">(b) \(\frac{1}{3}\)</span> <span class="s67-gp">(c) no, opposite sides</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance to a plane</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{|4+2+3-1|}{\sqrt{4+4+1}} = \frac{8}{3}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{|0-1|}{3} = \frac{1}{3}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At P, <span class="s67-nw">\(2x-2y+z-1 = 8 > 0\);</span> at O it is <span class="s67-nw">\(-1 &lt; 0\).</span> The signs differ: opposite sides.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\frac{8}{3}\)</span> <span class="s67-gp">(b) \(\frac{1}{3}\)</span> <span class="s67-gp">(c) no, opposite sides</span></div>
+  <div class="s67-watch"><b>Watch out:</b> keep the sign of \(ax_0+by_0+cz_0-d\) before taking the absolute value if you need the side.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "Two parallel planes", syllabus="5p.s7.GE09", origin="written") %}
+  <p><span class="s67-nw">\(P_1\):</span> \(x-2y+2z = 3\) and <span class="s67-nw">\(P_2\):</span> <span class="s67-nw">\(-2x+4y-4z = 12\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that the planes are parallel.</li>
+  <li><b class="pl">(b)</b>Write \(P_2\) in the form <span class="s67-nw">\(x-2y+2z = d\).</span></li>
+  <li><b class="pl">(c)</b>Find the distance between them.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\vec n_2 = -2\vec n_1\)</span> <span class="s67-gp">(b) \(x-2y+2z = -6\)</span> <span class="s67-gp">(c) 3</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance between planes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\begin{pmatrix}-2\\4\\-4\end{pmatrix} = -2\begin{pmatrix}1\\-2\\2\end{pmatrix}\):</span> the normals are parallel.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Divide by −2: <span class="s67-nw">\(x-2y+2z = -6\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{|3-(-6)|}{\sqrt{1+4+4}} = \frac{9}{3} = 3\).</span> Check with A(3, 0, 0) on <span class="s67-nw">\(P_1\):</span> \(\frac{|3+6|}{3} = 3\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\vec n_2 = -2\vec n_1\)</span> <span class="s67-gp">(b) \(x-2y+2z = -6\)</span> <span class="s67-gp">(c) 3</span></div>
+  <div class="s67-watch"><b>Watch out:</b> dividing by a negative number changes the sign of <i>d</i> too.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "Distance from a point to a line", syllabus="5p.s7.GE09", origin="written") %}
+  <p>P(3, 3, 2) and the line <span class="s67-nw">\(\vec r = (1,0,1)+t(0,1,2)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the point H of the line with <span class="s67-nw">\(\overrightarrow{PH}\cdot\vec u = 0\).</span></li>
+  <li><b class="pl">(b)</b>Find the distance from P to the line.</li>
+  <li><b class="pl">(c)</b>Check with <span class="s67-nw">\(\frac{|\overrightarrow{AP}\times\vec u|}{|\vec u|}\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) H(1, 1, 3)</span> <span class="s67-gp">(b) 3</span> <span class="s67-gp">(c) \(\frac{3\sqrt{5}}{\sqrt{5}} = 3\) ✓</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance to a line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(M = (1,\ t,\ 1+2t)\),</span> <span class="s67-nw">\(\overrightarrow{PM} = (-2,\ t-3,\ 2t-1)\):</span> <span class="s67-nw">\(\overrightarrow{PM}\cdot\vec u = t-3+4t-2 = 5t-5 = 0\),</span> so \(t = 1\) and H = (1, 1, 3).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{PH} = (-2,\,-2,\,1)\),</span> of length <span class="s67-nw">\(\sqrt{9} = 3\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\overrightarrow{AP} = (2,\,3,\,1)\) and <span class="s67-nw">\(\overrightarrow{AP}\times\vec u = (5,\,-4,\,2)\),</span> of length <span class="s67-nw">\(\sqrt{45} = 3\sqrt{5}\).</span> Divided by <span class="s67-nw">\(|\vec u| = \sqrt{5}\):</span> 3 ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) H(1, 1, 3)</span> <span class="s67-gp">(b) 3</span> <span class="s67-gp">(c) \(\frac{3\sqrt{5}}{\sqrt{5}} = 3\) ✓</span></div>
+  <div class="s67-watch"><b>Watch out:</b> check that H is on the line and that <span class="s67-nw">\(\overrightarrow{PH}\cdot\vec u = 0\):</span> \(0-2+2 = 0\) ✓.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "Two parallel lines", syllabus="5p.s7.GE09", origin="written") %}
+  <p><span class="s67-nw">\(d_1\):</span> \(\vec r = t(1,2,2)\) and <span class="s67-nw">\(d_2\):</span> <span class="s67-nw">\(\vec r = (3,0,0)+s(-2,-4,-4)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that the lines are parallel.</li>
+  <li><b class="pl">(b)</b>Find the distance between them.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\((-2,-4,-4) = -2(1,2,2)\),</span> and (3, 0, 0) is not on \(d_1\)</span> <span class="s67-gp">(b) \(2\sqrt{2}\approx 2.83\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance between parallel lines</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The directions are multiples: <span class="s67-nw">\((-2,-4,-4) = -2(1,2,2)\).</span> (3, 0, 0) is not on <span class="s67-nw">\(d_1\),</span> so the lines are different.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The distance from B(3, 0, 0) to <span class="s67-nw">\(d_1\),</span> with A = O: \(\overrightarrow{AB}\times\vec u\) \(= (3,0,0)\times(1,2,2)\) <span class="s67-nw">\(= (0,\,-6,\,6)\),</span> of length <span class="s67-nw">\(6\sqrt{2}\).</span></p></li>
+  <li>
+  <p>Divided by <span class="s67-nw">\(|\vec u| = 3\):</span> <span class="s67-nw">\(2\sqrt{2}\approx 2.83\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\((-2,-4,-4) = -2(1,2,2)\),</span> and (3, 0, 0) is not on \(d_1\)</span> <span class="s67-gp">(b) \(2\sqrt{2}\approx 2.83\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> any point of \(d_2\) gives the same distance: the lines are parallel.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "Angles between vectors and lines", calc=True, syllabus="5p.s7.GE10", origin="written") %}
+  <p>\(\vec u = \begin{pmatrix}-1\\1\\0\end{pmatrix}\) and <span class="s67-nw">\(\vec v = \begin{pmatrix}1\\0\\1\end{pmatrix}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the angle between the vectors \(\vec u\) and <span class="s67-nw">\(\vec v\).</span></li>
+  <li><b class="pl">(b)</b>Find the angle between two lines with these direction vectors.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 120°</span> <span class="s67-gp">(b) 60°</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">angles between lines</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\vec u\cdot\vec v = -1\) and <span class="s67-nw">\(|\vec u|\,|\vec v| = 2\):</span> <span class="s67-nw">\(\cos\theta = -\frac{1}{2}\),</span> so θ = 120°.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>With the absolute value: <span class="s67-nw">\(\cos\theta = \frac{1}{2}\),</span> so the lines make 60°.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) 120°</span> <span class="s67-gp">(b) 60°</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the two answers add up to 180°: one is the angle of the vectors, the other the angle of the lines.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "Parallel or perpendicular?", syllabus="5p.s7.GE10", origin="written") %}
+  <p><span class="s67-nw">\(\vec u = \begin{pmatrix}2\\-1\\3\end{pmatrix}\),</span> \(\vec v = \begin{pmatrix}1\\5\\1\end{pmatrix}\) and <span class="s67-nw">\(\vec w = \begin{pmatrix}-4\\2\\-6\end{pmatrix}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Which pairs of vectors are parallel, and which are perpendicular?</li>
+  <li><b class="pl">(b)</b>Find \(k\) so that \(\begin{pmatrix}k\\2\\1\end{pmatrix}\) is perpendicular to <span class="s67-nw">\(\vec u\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(\vec u\parallel\vec w\);</span> \(\vec u\perp\vec v\) and \(\vec v\perp\vec w\)</span> <span class="s67-gp">(b) \(k = -\frac{1}{2}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parallel and perpendicular</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\vec w = -2\vec u\):</span> parallel. \(\vec u\cdot\vec v = 2-5+3 = 0\) and <span class="s67-nw">\(\vec v\cdot\vec w = -4+10-6 = 0\):</span> perpendicular.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(2k-2+3 = 0\),</span> so \(2k+1 = 0\) and <span class="s67-nw">\(k = -\frac{1}{2}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(\vec u\parallel\vec w\);</span> \(\vec u\perp\vec v\) and \(\vec v\perp\vec w\)</span> <span class="s67-gp">(b) \(k = -\frac{1}{2}\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a vector perpendicular to \(\vec u\) is perpendicular to every multiple of \(\vec u\) too.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "Angles between planes", calc=True, syllabus="5p.s7.GE10", origin="written") %}
+  <p><span class="s67-nw">\(P_1\):</span> <span class="s67-nw">\(2x-y+2z = 3\),</span> <span class="s67-nw">\(P_2\):</span> \(z = 0\) and <span class="s67-nw">\(P_3\):</span> <span class="s67-nw">\(x+2y+2z = 0\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the angle between \(P_1\) and <span class="s67-nw">\(P_2\).</span></li>
+  <li><b class="pl">(b)</b>Find the angle between \(P_1\) and <span class="s67-nw">\(P_3\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) ≈ 48.2°</span> <span class="s67-gp">(b) ≈ 63.6°</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">angles between planes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\vec n_1\cdot\vec n_2 = 2\) and <span class="s67-nw">\(|\vec n_1|\,|\vec n_2| = 3\times 1\):</span> <span class="s67-nw">\(\cos\theta = \frac{2}{3}\),</span> so θ ≈ 48.2°.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\vec n_1\cdot\vec n_3 = 2-2+4 = 4\) and <span class="s67-nw">\(|\vec n_1|\,|\vec n_3| = 3\times 3 = 9\):</span> <span class="s67-nw">\(\cos\theta = \frac{4}{9}\),</span> so θ ≈ 63.6°.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) ≈ 48.2°</span> <span class="s67-gp">(b) ≈ 63.6°</span></div>
+  <div class="s67-watch"><b>Watch out:</b> \(z = 0\) has the normal vector <span class="s67-nw">\(\begin{pmatrix}0\\0\\1\end{pmatrix}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "A line and a plane", calc=True, syllabus="5p.s7.GE10", origin="written") %}
+  <p>The line \(\vec r = (1,0,2)+t(1,1,1)\) and the plane <span class="s67-nw">\(x+2y+2z = 4\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the angle between the line and the plane.</li>
+  <li><b class="pl">(b)</b>For which \(k\) is a line with direction \(\begin{pmatrix}1\\1\\k\end{pmatrix}\) parallel to the plane?</li>
+  <li><b class="pl">(c)</b>Give a direction vector of a line perpendicular to the plane.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) ≈ 74.2°</span> <span class="s67-gp">(b) \(k = -\frac{3}{2}\)</span> <span class="s67-gp">(c) \(\begin{pmatrix}1\\2\\2\end{pmatrix}\) (or any multiple)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a line and a plane</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\vec u\cdot\vec n = 1+2+2 = 5\) and <span class="s67-nw">\(|\vec u|\,|\vec n| = \sqrt{3}\times 3\):</span> <span class="s67-nw">\(\sin\theta = \frac{5}{3\sqrt{3}}\approx 0.962\),</span> so θ ≈ 74.2°.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(1+2+2k = 0\),</span> so <span class="s67-nw">\(k = -\frac{3}{2}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The normal vector \(\begin{pmatrix}1\\2\\2\end{pmatrix}\) (or any multiple).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) ≈ 74.2°</span> <span class="s67-gp">(b) \(k = -\frac{3}{2}\)</span> <span class="s67-gp">(c) \(\begin{pmatrix}1\\2\\2\end{pmatrix}\) (or any multiple)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> parallel to the plane means perpendicular to its normal: <span class="s67-nw">\(\vec u\cdot\vec n = 0\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "Points at a given distance", syllabus="5p.s7.GE09", origin="written") %}
+  <p>The plane <span class="s67-nw">\(2x+y-2z = 2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the points of the <i>z</i>-axis at distance 2 from the plane.</li>
+  <li><b class="pl">(b)</b>Check one of them.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) (0, 0, 2) and (0, 0, −4)</span> <span class="s67-gp">(b) (0, 0, −4): \(\frac{|8-2|}{3} = 2\) ✓</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance to a plane</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A point (0, 0, <i>z</i>): <span class="s67-nw">\(\frac{|-2z-2|}{3} = 2\),</span> so <span class="s67-nw">\(|2z+2| = 6\).</span></p></li>
+  <li>
+  <p>\(2z+2 = 6\) gives <span class="s67-nw">\(z = 2\);</span> \(2z+2 = -6\) gives <span class="s67-nw">\(z = -4\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>(0, 0, −4): \(\frac{|8-2|}{3} = 2\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) (0, 0, 2) and (0, 0, −4)</span> <span class="s67-gp">(b) (0, 0, −4): \(\frac{|8-2|}{3} = 2\) ✓</span></div>
+  <div class="s67-watch"><b>Watch out:</b> an equation with an absolute value has two cases: one point on each side of the plane.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "BAC-style: a tetrahedron", calc=True, syllabus="5p.s7.GE09 5p.s7.GE10", origin="written") %}
+  <p>A(1, 0, 0), B(0, 2, 0), C(0, 0, 2) and D(2, 2, 2).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find a Cartesian equation of the plane ABC.</li>
+  <li><b class="pl">(b)</b>Find the distance from D to the plane ABC.</li>
+  <li><b class="pl">(c)</b>Find the angle between the line AD and the plane ABC.</li>
+  <li><b class="pl">(d)</b>Find the volume of the tetrahedron ABCD as ⅓ × area of ABC × distance.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(2x+y+z = 2\)</span> <span class="s67-gp">(b) \(\sqrt{6}\approx 2.45\)</span> <span class="s67-gp">(c) ≈ 54.7°</span> <span class="s67-gp">(d) 2</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distances, angles and volumes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\overrightarrow{AB}\times\overrightarrow{AC} = \begin{pmatrix}-1\\2\\0\end{pmatrix}\times\begin{pmatrix}-1\\0\\2\end{pmatrix}\) <span class="s67-nw">\(= \begin{pmatrix}4\\2\\2\end{pmatrix}\),</span> so \(\vec n = \begin{pmatrix}2\\1\\1\end{pmatrix}\) and <span class="s67-nw">\(2x+y+z = 2\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{|4+2+2-2|}{\sqrt{6}} = \frac{6}{\sqrt{6}} = \sqrt{6}\approx 2.45\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AD} = (1,\,2,\,2)\):</span> <span class="s67-nw">\(\sin\theta = \frac{|2+2+2|}{3\sqrt{6}} = \frac{2}{\sqrt{6}}\approx 0.816\),</span> so θ ≈ 54.7°.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>The area of ABC is <span class="s67-nw">\(\frac{1}{2}\left|\begin{pmatrix}4\\2\\2\end{pmatrix}\right| = \frac{1}{2}\sqrt{24} = \sqrt{6}\),</span> so <span class="s67-nw">\(V = \frac{1}{3}\times\sqrt{6}\times\sqrt{6} = 2\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(2x+y+z = 2\)</span> <span class="s67-gp">(b) \(\sqrt{6}\approx 2.45\)</span> <span class="s67-gp">(c) ≈ 54.7°</span> <span class="s67-gp">(d) 2</span></div>
+  <div class="s67-watch"><b>Watch out:</b> check (d) with the triple product: <span class="s67-nw">\(\begin{pmatrix}4\\2\\2\end{pmatrix}\cdot\begin{pmatrix}1\\2\\2\end{pmatrix} = 12\),</span> and \(\frac{12}{6} = 2\) ✓.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("5p_distances_angles_3d",)) }}
+{% endblock %}

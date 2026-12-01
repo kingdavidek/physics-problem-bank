@@ -1,0 +1,558 @@
+{#- 5p_exp_log_methods: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-teal s67-alt-red">
+
+{{ S.hero("The exponential as the function equal to its own derivative, Euler's method to build it step by step, Newton's method to find roots, limits with e and ln, and the full study of a function with its models.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "eˣ: the function equal to its own derivative", syllabus="5p.s6.AN20", checks=("own_derivative",), origin="written",
+               graph=("explorer", "ownslope", "5p_exp_log_methods"),
+               caption="Move <i>k</i>: the slope of <i>y</i> = e<sup><i>kx</i></sup> is always <i>k</i> times its height. At <i>k</i> = 1 the slope equals the height at every point: this is eˣ. Move the point to compare the slope and the height along the curve.", open=True) %}
+  <ul>
+  <li>The exponential function is the only function that is equal to its own derivative and takes the value 1 at 0: if \(f'(x) = f(x)\) for every <i>x</i> and <span class="s67-nw">\(f(0) = 1\),</span> then <span class="s67-nw">\(f(x) = e^x\).</span> Its value at 1 is the number <span class="s67-nw">\(e\approx 2.718\).</span></li>
+  <li>So at every point of the graph of <span class="s67-nw">\(e^x\),</span> the slope equals the height. For <span class="s67-nw">\(e^{kx}\),</span> the slope is <i>k</i> times the height.</li>
+  <li>\(y = y_0e^{kx}\) is the function with \(y' = ky\) and <span class="s67-nw">\(y(0) = y_0\).</span> It models anything that changes at a rate proportional to its size: a population (<i>k</i> > 0), a radioactive sample (<i>k</i> &lt; 0), money with continuous interest.</li>
+  <li>If you are asked for the function with \(y' = ky\) and a given value: <b>Step 1:</b> write <span class="s67-nw">\(y = Ce^{kx}\).</span> <b>Step 2:</b> put in the given value and find <i>C</i>.</li>
+  <li>\(\ln\) is the inverse of <span class="s67-nw">\(e^x\):</span> <span class="s67-nw">\(y = \ln x\iff x = e^y\),</span> and the two graphs are mirror images in the line <i>y</i> = <i>x</i>. Differentiating \(e^{\ln x} = x\) gives <span class="s67-nw">\(e^{\ln x}\cdot(\ln x)' = 1\),</span> so <span class="s67-nw">\((\ln x)' = \frac{1}{x}\).</span></li>
+  </ul>
+  <div class="s67-key">\(f' = f\) and \(f(0) = 1\iff f(x) = e^x\)<br>\(y' = ky\) and \(y(0) = y_0\iff y = y_0e^{kx}\)<br><span class="s67-nw">\(y = \ln x\iff x = e^y\),</span> so \((\ln x)' = \dfrac{1}{x}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Bacteria grow with \(y' = 0.3y\) (<i>t</i> in hours) and <span class="s67-nw">\(y(0) = 50\).</span> Find \(y(t)\) and when it reaches 100.</p>
+  <p>Step 1: <span class="s67-nw">\(y = Ce^{0.3t}\).</span> Step 2: <span class="s67-nw">\(y(0) = C = 50\),</span> so <span class="s67-nw">\(y = 50e^{0.3t}\).</span></p>
+  <p>\(50e^{0.3t} = 100\) gives <span class="s67-nw">\(e^{0.3t} = 2\),</span> so \(t = \frac{\ln 2}{0.3}\approx 2.31\) hours.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(y' = ky\) alone does not fix the function: every \(Ce^{kx}\) works. You need a value such as \(y(0)\) to find <i>C</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Show that \(y = 3e^{-2x}\) satisfies <span class="s67-nw">\(y' = -2y\),</span> and give <span class="s67-nw">\(y(0)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(y' = 3\cdot(-2)e^{-2x}\) <span class="s67-nw">\(= -2\cdot 3e^{-2x} = -2y\),</span> and <span class="s67-nw">\(y(0) = 3e^0 = 3\).</span></details></li>
+  <li>Find the function with \(y' = 0.5y\) and <span class="s67-nw">\(y(0) = 4\),</span> and give <span class="s67-nw">\(y(2)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(y = 4e^{0.5x}\),</span> so <span class="s67-nw">\(y(2) = 4e\approx 10.87\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "Euler's method: building eˣ step by step", syllabus="5p.s6.AN21", checks=("euler_step",), origin="written",
+               graph=("explorer", "euler", "5p_exp_log_methods"),
+               caption="Move the number of steps <i>n</i>. The broken line is Euler's method from (0, 1) to <i>x</i> = 1 with <i>h</i> = 1/<i>n</i>; the curve is eˣ. With more, shorter steps the end point gets closer to <i>e</i>, but it always stays below.") %}
+  <ul>
+  <li>Euler’s method builds the solution of <span class="s67-nw">\(y' = y\),</span> \(y(0) = 1\) without knowing <span class="s67-nw">\(e^x\):</span> follow the tangent for a short step <i>h</i>, then start again from the new point.</li>
+  <li>Along a tangent, <i>y</i> goes up by <i>h</i> times the slope, and here the slope is <i>y</i> itself. So each step is <span class="s67-nw">\(y_{n+1} = y_n+h\,y_n = (1+h)\,y_n\),</span> with \(x_{n+1} = x_n+h\) (box).</li>
+  <li>If you are asked to use Euler’s method: <b>Step 1:</b> choose the step <i>h</i> and start at <span class="s67-nw">\((0,\,1)\).</span> <b>Step 2:</b> multiply <i>y</i> by 1 + <i>h</i> and add <i>h</i> to <i>x</i>. <b>Step 3:</b> repeat until you reach the <i>x</i> you want. A table with columns <i>n</i>, <span class="s67-nw">\(x_n\),</span> \(y_n\) keeps the work clear; a calculator or a short program can do the repeating.</li>
+  <li>To reach <i>x</i> = 1 in <i>n</i> steps, \(h = \frac{1}{n}\) and <span class="s67-nw">\(y(1)\approx\left(1+\frac{1}{n}\right)^n\).</span> This tends to <i>e</i> as <i>n</i> grows: \(h = 0.1\) gives 2.594, \(h = 0.01\) gives 2.705, \(h = 0.001\) gives 2.717. Dividing <i>h</i> by 10 divides the error by about 10.</li>
+  <li>For <span class="s67-nw">\(y' = ky\),</span> each step is <span class="s67-nw">\(y_{n+1} = (1+kh)\,y_n\).</span></li>
+  </ul>
+  <div class="s67-key"><span class="s67-nw">\(y_{n+1} = y_n+h\,y_n = (1+h)\,y_n\),</span> \(x_{n+1} = x_n+h\)<br><i>n</i> steps of <span class="s67-nw">\(h = \frac{1}{n}\):</span> \(y(1)\approx\left(1+\frac{1}{n}\right)^n\to e\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Use Euler’s method with \(h = 0.25\) to estimate <span class="s67-nw">\(e = y(1)\).</span></p>
+  <p>Each step multiplies <i>y</i> by 1.25: <span class="s67-nw">\(y_1 = 1.25\),</span> <span class="s67-nw">\(y_2 = 1.5625\),</span> <span class="s67-nw">\(y_3\approx 1.9531\),</span> <span class="s67-nw">\(y_4\approx 2.4414\).</span></p>
+  <p>So <span class="s67-nw">\(e\approx 2.441\),</span> with an error of about 0.277.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> for <span class="s67-nw">\(e^x\),</span> Euler’s method always gives too little: the curve is convex, so each step along a tangent ends below it.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use Euler’s method with \(h = 0.5\) to estimate \(y(2)\) for <span class="s67-nw">\(y' = y\),</span> <span class="s67-nw">\(y(0) = 1\).</span> Compare with <span class="s67-nw">\(e^2\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Four steps of × 1.5: <span class="s67-nw">\(1.5^4 = 5.0625\).</span> <span class="s67-nw">\(e^2\approx 7.389\),</span> so the estimate is 2.33 too small: the step is large.</details></li>
+  <li>For <span class="s67-nw">\(y' = -0.5y\),</span> <span class="s67-nw">\(y(0) = 4\),</span> what does one step of \(h = 0.5\) multiply <i>y</i> by? 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(1+kh = 1-0.25 = 0.75\),</span> so <span class="s67-nw">\(y_1 = 3\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "Newton's method: finding a root with tangents", syllabus="5p.s6.AN25", checks=("newton_step",), origin="written",
+               graph=("explorer", "newton", "5p_exp_log_methods"),
+               caption="Move the start <i>x</i>₀ and the number of steps. Each tangent meets the <i>x</i>-axis at the next value. From every start the values reach the root 0.567143 of ln <i>x</i> + <i>x</i> = 0 within five steps.") %}
+  <ul>
+  <li>Some equations, such as <span class="s67-nw">\(\ln x+x = 0\),</span> cannot be solved with algebra. Newton’s method finds a root of \(f(x) = 0\) to any accuracy: start near the root, follow the tangent to the <i>x</i>-axis, and repeat from there.</li>
+  <li>The tangent at \(x_n\) meets the <i>x</i>-axis at \(x_{n+1} = x_n-\frac{f(x_n)}{f'(x_n)}\) (box).</li>
+  <li>If you are asked to use Newton’s method: <b>Step 1:</b> find <span class="s67-nw">\(f'(x)\).</span> <b>Step 2:</b> choose \(x_0\) near the root; a sketch, or a change of sign of <i>f</i>, shows where it is. <b>Step 3:</b> work out <span class="s67-nw">\(x_1\),</span> <span class="s67-nw">\(x_2\),</span> … with the formula until two values agree to the accuracy you need. The calculator’s Ans key does the repeating.</li>
+  <li>Near the root the method is very fast: the number of correct decimals roughly doubles at each step.</li>
+  <li>It fails if <span class="s67-nw">\(f'(x_n) = 0\):</span> the tangent is flat and never meets the axis. It can also jump away from the root, or out of the domain, if \(x_0\) is far from it.</li>
+  </ul>
+  <div class="s67-key">\(x_{n+1} = x_n-\dfrac{f(x_n)}{f'(x_n)}\)<br>stop when two values agree to the accuracy you need</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve \(\ln x+x = 0\) to 6 decimal places, starting at <span class="s67-nw">\(x_0 = 0.5\).</span></p>
+  <p><span class="s67-nw">\(f'(x) = \frac{1}{x}+1\),</span> so <span class="s67-nw">\(x_1 = 0.5-\frac{\ln 0.5+0.5}{3}\approx 0.564382\).</span></p>
+  <p>Then <span class="s67-nw">\(x_2\approx 0.567139\),</span> \(x_3\approx 0.567143\) and <span class="s67-nw">\(x_4\approx 0.567143\):</span> the root is <span class="s67-nw">\(x\approx 0.567143\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> subtract <span class="s67-nw">\(\frac{f(x_n)}{f'(x_n)}\);</span> do not add it. A value that moves away from the root on your sketch is a sign of a slip.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use Newton’s method with \(x_0 = 1\) on <span class="s67-nw">\(f(x) = x^2-2\).</span> Find <span class="s67-nw">\(x_1\),</span> \(x_2\) and <span class="s67-nw">\(x_3\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(x_{n+1} = x_n-\frac{x_n^2-2}{2x_n}\):</span> <span class="s67-nw">\(x_1 = 1.5\),</span> <span class="s67-nw">\(x_2\approx 1.416667\),</span> <span class="s67-nw">\(x_3\approx 1.414216\),</span> close to <span class="s67-nw">\(\sqrt{2}\approx 1.414214\).</span></details></li>
+  <li>Why can Newton’s method not start at \(x_0 = 0\) for <span class="s67-nw">\(f(x) = x^2-2\)?</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(f'(0) = 0\):</span> the tangent is horizontal and never meets the <i>x</i>-axis (the formula divides by 0).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "Limits with eˣ and ln x: which one wins", syllabus="5p.s6.AN26", checks=("compare_growth",), origin="written",
+               graph=("explorer", "growth", "5p_exp_log_methods"),
+               caption="Move the power <i>n</i> and <i>x</i>. The graph of <i>x</i>ⁿe⁻ˣ rises to its top at <i>x</i> = <i>n</i>, then falls towards 0: in the long run eˣ grows faster than any power of <i>x</i>.") %}
+  <ul>
+  <li>As <i>x</i> tends to +∞, \(e^x\) grows faster than any power of <i>x</i>, and \(\ln x\) more slowly than any power. These limits settle the indeterminate forms ∞/∞ and 0 × ∞ that appear when <span class="s67-nw">\(e^x\),</span> \(\ln x\) and powers are mixed (box).</li>
+  <li>If you are asked for a limit with \(e^x\) or <span class="s67-nw">\(\ln x\):</span> <b>Step 1:</b> put the value in; if the result is clear, you are done. <b>Step 2:</b> if it is indeterminate, rewrite the expression as a product or a quotient that matches a line of the box. <b>Step 3:</b> use the box, then the rules for sums and products.</li>
+  <li>Asymptotes follow from the limits. \(e^x\to 0\) as \(x\to-\infty\) (and \(e^{-x}\to 0\) as \(x\to+\infty\)), so terms with <i>e</i> often give a horizontal asymptote. \(\ln x\to-\infty\) as <span class="s67-nw">\(x\to 0^+\),</span> so ln often gives a vertical asymptote at the end of its domain.</li>
+  </ul>
+  <div class="s67-key">\(\displaystyle\lim_{x\to+\infty}\frac{e^x}{x^n} = +\infty\) and \(\displaystyle\lim_{x\to+\infty}x^ne^{-x} = 0\)<br><span class="s67-nw">\(\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x} = 0\),</span> <span class="s67-nw">\(\displaystyle\lim_{x\to 0^+}x\ln x = 0\),</span> \(\displaystyle\lim_{x\to-\infty}xe^x = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the limits of \(f(x) = (x+2)e^{-x}\) at +∞ and at −∞.</p>
+  <p>At +∞: \(x+2\to+\infty\) and <span class="s67-nw">\(e^{-x}\to 0\),</span> a form 0 × ∞. Write <span class="s67-nw">\(f(x) = xe^{-x}+2e^{-x}\):</span> both terms tend to 0, so <span class="s67-nw">\(f(x)\to 0\),</span> and <i>y</i> = 0 is an asymptote.</p>
+  <p>At −∞: \(x+2\to-\infty\) and <span class="s67-nw">\(e^{-x}\to+\infty\),</span> so <span class="s67-nw">\(f(x)\to-\infty\).</span> Nothing is indeterminate.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> use the box only where it applies: \(xe^{-x}\to 0\) at +∞, but \(xe^{-x}\to-\infty\) at −∞, where nothing is indeterminate.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find <span class="s67-nw">\(\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x^2}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\frac{\ln x}{x^2} = \frac{\ln x}{x}\cdot\frac{1}{x}\):</span> both factors tend to 0, so the limit is 0.</details></li>
+  <li>Find <span class="s67-nw">\(\displaystyle\lim_{x\to 0^+}x^2\ln x\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(x^2\ln x = x\cdot x\ln x\):</span> \(x\to 0\) and <span class="s67-nw">\(x\ln x\to 0\),</span> so the limit is 0.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "The full study of a function, from the domain to the sketch", syllabus="5p.s6.AN26", checks=("full_study",), origin="written",
+               graph=("explorer", "study", "5p_exp_log_methods"),
+               caption="Move <i>x</i> along the graph of <i>f</i>(<i>x</i>) = ln <i>x</i>/<i>x</i>. The readout gives the signs of <i>f</i>′ and <i>f</i>″: they change at the maximum (<i>x</i> = <i>e</i>) and at the inflexion point (<i>x</i> = <i>e</i><sup>1.5</sup>). The dashed line <i>x</i> = 0 and the <i>x</i>-axis are the asymptotes.") %}
+  <ul>
+  <li>If you are asked to study <i>f</i> and sketch its graph, go through these steps:</li>
+  <li><b>Step 1:</b> the domain: ln needs a positive argument, and a fraction a non-zero bottom. <b>Step 2:</b> the intercepts: \(f(0)\) if 0 is in the domain, and the solutions of <span class="s67-nw">\(f(x) = 0\).</span></li>
+  <li><b>Step 3:</b> the limits at the ends of the domain, and the asymptotes they give. <b>Step 4:</b> <span class="s67-nw">\(f'(x)\),</span> its sign, the table of variations and the extrema.</li>
+  <li><b>Step 5:</b> <span class="s67-nw">\(f''(x)\),</span> its sign, where <i>f</i> is convex or concave, and the inflexion points. <b>Step 6:</b> the sketch: draw the asymptotes, plot the special points, and follow the table.</li>
+  </ul>
+  <div class="s67-key">domain → intercepts → limits and asymptotes → \(f'\) and extrema → \(f''\) and inflexion → sketch</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Study <span class="s67-nw">\(f(x) = \frac{\ln x}{x}\).</span></p>
+  <p>Domain <span class="s67-nw">\(]0,\,+\infty[\).</span> \(f(x) = 0\iff\ln x = 0\) <span class="s67-nw">\(\iff x = 1\).</span></p>
+  <p>At <span class="s67-nw">\(0^+\):</span> \(\ln x\to-\infty\) and <span class="s67-nw">\(\frac{1}{x}\to+\infty\),</span> so <span class="s67-nw">\(f\to-\infty\):</span> asymptote <i>x</i> = 0. At +∞: \(f\to 0\) (Key idea 4): asymptote <i>y</i> = 0.</p>
+  <p><span class="s67-nw">\(f'(x) = \frac{1-\ln x}{x^2}\):</span> positive before <i>e</i>, negative after, so the maximum is <span class="s67-nw">\(f(e) = \frac{1}{e}\approx 0.368\).</span></p>
+  <p><span class="s67-nw">\(f''(x) = \frac{2\ln x-3}{x^3}\):</span> it is 0 at <span class="s67-nw">\(x = e^{1.5}\approx 4.48\),</span> where <i>f</i> changes from concave to convex.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the sign of a fraction such as \(\frac{1-\ln x}{x^2}\) is the sign of its top, because the bottom is positive. Do not try to solve <span class="s67-nw">\(x^2 = 0\):</span> 0 is not in the domain.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Study the variations of \(g(x) = xe^{-x}\) on ℝ and give its maximum. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(g'(x) = (1-x)e^{-x}\):</span> positive for <i>x</i> &lt; 1 and negative after, so the maximum is <span class="s67-nw">\(g(1) = \frac{1}{e}\approx 0.368\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 6 -#}
+{% call S.idea(6, "Models: reading a situation from the study of a function", syllabus="5p.s6.AN26", checks=("model_peak",), origin="written",
+               graph=("explorer", "drug", "5p_exp_log_methods"),
+               caption="A drug model <i>C</i>(<i>t</i>) = <i>at</i> e<sup>−<i>bt</i></sup>. Move <i>a</i> and <i>b</i>: the peak is always at <i>t</i> = 1/<i>b</i> and the fastest fall at <i>t</i> = 2/<i>b</i>. Move <i>t</i> to read the concentration.") %}
+  <ul>
+  <li>Functions with <i>e</i> and ln model many situations: a drug in the blood, a cooling drink, the charge of a capacitor, a population that levels off, the cost of producing <i>q</i> items. The study of the function answers the questions about the situation.</li>
+  <li>If you are asked about a model, first translate the question: “the highest value” is a maximum, where <span class="s67-nw">\(f' = 0\);</span> “the fastest change” is an extremum of <span class="s67-nw">\(f'\),</span> where <span class="s67-nw">\(f'' = 0\);</span> “in the long run” is the limit at +∞; “when does it reach a value” is an equation, solved with ln, a graph, or Newton’s method.</li>
+  <li>Give the answer in the units of the situation, and check that it makes sense: a time is positive and a concentration is never negative.</li>
+  </ul>
+  <div class="s67-key">highest or lowest value: \(f'(t) = 0\)<br>fastest change: \(f''(t) = 0\)<br>in the long run: \(\displaystyle\lim_{t\to+\infty}f(t)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A drug’s concentration is \(C(t) = 10te^{-0.25t}\) mg/L, <i>t</i> in hours. When is it highest?</p>
+  <p>\(C'(t) = 10e^{-0.25t}-2.5te^{-0.25t}\) <span class="s67-nw">\(= 10(1-0.25t)\,e^{-0.25t}\).</span></p>
+  <p>\(C'(t) = 0\) at <span class="s67-nw">\(t = 4\);</span> \(C'\) is positive before and negative after, so the peak is \(C(4) = 40e^{-1}\approx 14.7\) mg/L, 4 hours after the dose.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(e^{-0.25t}\) is never 0, so only the other factor can make \(C'\) zero.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For the same model, when does the concentration fall fastest, and what happens in the long run? 
+  <details class="s67-ans"><summary>Answer</summary>\(C''(t)\) is <span class="s67-nw">\(10(0.0625t-0.5)\,e^{-0.25t}\),</span> which is 0 at <span class="s67-nw">\(t = 8\):</span> the fall is fastest 8 hours after the dose. \(C(t)\to 0\) as \(t\to+\infty\) (Key idea 4).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "Equal to its own derivative, up to a factor", calc=True, syllabus="5p.s6.AN20", origin="written") %}
+  <p><span class="s67-nw">\(y = 5e^{0.2x}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <span class="s67-nw">\(y' = 0.2y\),</span> and give <span class="s67-nw">\(y(0)\).</span></li>
+  <li><b class="pl">(b)</b>Find <span class="s67-nw">\(y(10)\),</span> exactly and to 2 decimal places.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(y' = 0.2y\), \(y(0) = 5\)</span> <span class="s67-gp">(b) \(5e^2\approx 36.95\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the exponential and y′ = ky</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The chain rule brings down the 0.2:</p>
+  <div class="m">\[ y' = 5\times 0.2\,e^{0.2x} = 0.2\times 5e^{0.2x} = 0.2y \]</div></li>
+  <li>
+  <p><span class="s67-nw">\(y(0) = 5e^0 = 5\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ y(10) = 5e^{2}\approx 36.95 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(y' = 0.2y\),</span> \(y(0) = 5\) (b) \(5e^2\approx 36.95\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the derivative of \(e^{0.2x}\) is <span class="s67-nw">\(0.2e^{0.2x}\),</span> not <span class="s67-nw">\(e^{0.2x}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "A growing population", calc=True, syllabus="5p.s6.AN20", origin="written") %}
+  <p>A population grows at a rate proportional to its size: <span class="s67-nw">\(P'(t) = 0.12\,P(t)\),</span> with <i>t</i> in days and <span class="s67-nw">\(P(0) = 500\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(P(t)\).</span></li>
+  <li><b class="pl">(b)</b>Find the population after 10 days.</li>
+  <li><b class="pl">(c)</b>When does the population reach 2000?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(P = 500e^{0.12t}\)</span> <span class="s67-gp">(b) about 1660</span> <span class="s67-gp">(c) \(t = \frac{\ln 4}{0.12}\approx 11.6\) days</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">growth proportional to size</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P' = kP\) with <span class="s67-nw">\(k = 0.12\):</span></p>
+  <div class="m">\[ P(t) = Ce^{0.12t},\quad P(0) = C = 500 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ P(10) = 500e^{1.2}\approx 1660 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ 500e^{0.12t} = 2000\iff e^{0.12t} = 4\iff t = \frac{\ln 4}{0.12}\approx 11.6 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(P(t) = 500e^{0.12t}\) (b) about 1660 (c) after about 11.6 days</div>
+  <div class="s67-watch"><b>Watch out:</b> divide by 500 before you take ln: \(\ln(500e^{0.12t})\) is <span class="s67-nw">\(\ln 500+0.12t\),</span> not <span class="s67-nw">\(500\times 0.12t\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "The derivative of ln from its inverse", syllabus="5p.s6.AN20", origin="written") %}
+  <p>\(\ln\) is the inverse of <span class="s67-nw">\(e^x\),</span> so \(e^{\ln x} = x\) for every <span class="s67-nw">\(x>0\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Differentiate both sides of \(e^{\ln x} = x\) to find <span class="s67-nw">\((\ln x)'\).</span></li>
+  <li><b class="pl">(b)</b>Do the same with \(e^{\ln(3x)} = 3x\) to find <span class="s67-nw">\((\ln 3x)'\).</span></li>
+  <li><b class="pl">(c)</b>Explain the answer to (b) with a law of logarithms.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\frac{1}{x}\)</span> <span class="s67-gp">(b) \(\frac{1}{x}\)</span> <span class="s67-gp">(c) \(\ln 3x = \ln 3+\ln x\), and \(\ln 3\) is a constant</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the derivative of an inverse function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Chain rule on the left:</p>
+  <div class="m">\[ e^{\ln x}\cdot(\ln x)' = 1 \]</div></li>
+  <li>
+  <p><span class="s67-nw">\(e^{\ln x} = x\),</span> so \(x\,(\ln x)' = 1\) and <span class="s67-nw">\((\ln x)' = \frac{1}{x}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ e^{\ln 3x}\cdot(\ln 3x)' = 3\iff 3x\,(\ln 3x)' = 3\iff(\ln 3x)' = \frac{1}{x} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\ln 3x = \ln 3+\ln x\).</span> The derivative of the constant \(\ln 3\) is 0, so both have the derivative <span class="s67-nw">\(\frac{1}{x}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{1}{x}\) (b) \(\frac{1}{x}\) (c) \(\ln 3x = \ln 3+\ln x\) differs from \(\ln x\) by a constant</div>
+  <div class="s67-watch"><b>Watch out:</b> \((\ln 3x)'\) is not <span class="s67-nw">\(\frac{1}{3x}\):</span> the chain rule multiplies by 3.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "Euler's method in a table", syllabus="5p.s6.AN21", origin="written") %}
+  <p><span class="s67-nw">\(y' = y\),</span> <span class="s67-nw">\(y(0) = 1\),</span> with the step <span class="s67-nw">\(h = 0.2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Make a table of \(x_n\) and \(y_n\) up to <span class="s67-nw">\(x = 1\).</span></li>
+  <li><b class="pl">(b)</b>Compare your \(y(1)\) with <i>e</i> and give the error.</li>
+  <li><b class="pl">(c)</b>Will a step of 0.1 give a larger or a smaller error?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 1, 1.2, 1.44, 1.728, 2.0736, 2.48832</span> <span class="s67-gp">(b) error ≈ 0.230</span> <span class="s67-gp">(c) smaller (about half)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Euler’s method</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Each step multiplies <i>y</i> by \(1+h = 1.2\) and adds 0.2 to <i>x</i>:</p></li>
+  <li>
+  <div class="m">\[ \begin{array}{c|cccccc} x_n & 0 & 0.2 & 0.4 & 0.6 & 0.8 & 1\\ \hline y_n & 1 & 1.2 & 1.44 & 1.728 & 2.0736 & 2.48832\end{array} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ e-2.48832\approx 2.71828-2.48832\approx 0.230 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>A smaller step follows the curve more closely: with <span class="s67-nw">\(h = 0.1\),</span> <span class="s67-nw">\(y(1)\approx 1.1^{10}\approx 2.594\),</span> an error of about 0.125, about half.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(y(1)\approx 1.2^5 = 2.48832\) (b) error ≈ 0.230 (c) smaller</div>
+  <div class="s67-watch"><b>Watch out:</b> the table has 6 columns for 5 steps: \(x_0 = 0\) is the start, not a step.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "Approaching e", calc=True, syllabus="5p.s6.AN21", origin="written") %}
+  <p>Euler’s method with <i>n</i> steps from 0 to 1 gives <span class="s67-nw">\(y(1)\approx\left(1+\frac{1}{n}\right)^n\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Work it out for <i>n</i> = 1, 10, 100 and 1000.</li>
+  <li><b class="pl">(b)</b>Give the error each time. What happens to the error when <i>n</i> is multiplied by 10?</li>
+  <li><b class="pl">(c)</b>About how many steps give an error under 0.001?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 2, 2.5937, 2.7048, 2.7169</span> <span class="s67-gp">(b) 0.718, 0.125, 0.0135, 0.0014: divided by about 10</span> <span class="s67-gp">(c) a little over 1000 (1359)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the step size and the error</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ 2,\quad 1.1^{10}\approx 2.5937,\quad 1.01^{100}\approx 2.7048,\quad 1.001^{1000}\approx 2.7169 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Subtract from <span class="s67-nw">\(e\approx 2.71828\):</span> 0.718, 0.125, 0.0135, 0.0014. From <i>n</i> = 10 on, each × 10 on <i>n</i> divides the error by about 10.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At <i>n</i> = 1000 the error is 0.0014, a little too big. Trying values: the error falls under 0.001 from <i>n</i> = 1359.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 2; 2.5937; 2.7048; 2.7169 (b) the error is divided by about 10 (c) a little over 1000 steps (from <i>n</i> = 1359)</div>
+  <div class="s67-watch"><b>Watch out:</b> \(1.001^{1000}\) needs the power key; working it out step by step is what a program is for.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "Euler’s method for decay", calc=True, syllabus="5p.s6.AN21", origin="written") %}
+  <p><span class="s67-nw">\(y' = -0.5y\),</span> <span class="s67-nw">\(y(0) = 4\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that one Euler step of size <i>h</i> multiplies <i>y</i> by <span class="s67-nw">\(1-0.5h\).</span></li>
+  <li><b class="pl">(b)</b>With <span class="s67-nw">\(h = 0.5\),</span> estimate <span class="s67-nw">\(y(2)\).</span></li>
+  <li><b class="pl">(c)</b>The exact solution is <span class="s67-nw">\(y = 4e^{-0.5x}\).</span> Compare.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(y_{n+1} = (1-0.5h)\,y_n\)</span> <span class="s67-gp">(b) \(4\times 0.75^4\approx 1.266\)</span> <span class="s67-gp">(c) \(4e^{-1}\approx 1.472\), so the estimate is 0.206 too small</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Euler’s method for y′ = ky</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ y_{n+1} = y_n+h\,y'_n = y_n+h(-0.5y_n) = (1-0.5h)\,y_n \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>With \(h = 0.5\) the factor is 0.75, and four steps reach <i>x</i> = 2:</p>
+  <div class="m">\[ 4\times 0.75^4\approx 1.266 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(4e^{-1}\approx 1.472\),</span> so Euler’s estimate is about 0.206 too small.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) the factor is \(1-0.5h\) (b) about 1.266 (c) exact 1.472, the estimate is 0.206 too small</div>
+  <div class="s67-watch"><b>Watch out:</b> the factor is \(1+kh\) with <span class="s67-nw">\(k = -0.5\):</span> <span class="s67-nw">\(1-0.25\),</span> not <span class="s67-nw">\(1+0.25\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "Newton's method on ln x + x = 0", calc=True, syllabus="5p.s6.AN25", origin="written") %}
+  <p><span class="s67-nw">\(f(x) = \ln x+x\),</span> <span class="s67-nw">\(x>0\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(f(x) = 0\) has exactly one root, between 0.5 and 0.6.</li>
+  <li><b class="pl">(b)</b>Use Newton’s method from \(x_0 = 0.5\) to find it to 4 decimal places.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(f(0.5)\approx-0.193\), \(f(0.6)\approx 0.089\), and <i>f</i> is increasing</span> <span class="s67-gp">(b) \(x\approx 0.5671\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Newton’s method</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f(0.5)\approx-0.193&lt;0\) and <span class="s67-nw">\(f(0.6)\approx 0.089>0\),</span> so the graph crosses the axis between them.</p></li>
+  <li>
+  <p><span class="s67-nw">\(f'(x) = \frac{1}{x}+1>0\):</span> <i>f</i> is increasing, so it crosses only once.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ x_{n+1} = x_n-\frac{\ln x_n+x_n}{\frac{1}{x_n}+1} \]</div></li>
+  <li>
+  <p><span class="s67-nw">\(x_1\approx 0.564382\),</span> <span class="s67-nw">\(x_2\approx 0.567139\),</span> <span class="s67-nw">\(x_3\approx 0.567143\).</span> \(x_2\) and \(x_3\) agree to 4 decimal places.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) a change of sign, and <i>f</i> is increasing (b) \(x\approx 0.5671\)</div>
+  <div class="s67-watch"><b>Watch out:</b> keep all the digits of \(x_n\) in the calculator (Ans); rounding each value slows the method down.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "Solving eˣ + x = 4", calc=True, syllabus="5p.s6.AN25", origin="written") %}
+  <p>Solve \(e^x+x = 4\) with Newton’s method.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the equation as \(f(x) = 0\) and find <span class="s67-nw">\(f'(x)\).</span></li>
+  <li><b class="pl">(b)</b>Start at \(x_0 = 1\) and give <span class="s67-nw">\(x_1\),</span> \(x_2\) and <span class="s67-nw">\(x_3\).</span></li>
+  <li><b class="pl">(c)</b>Give the solution to 4 decimal places.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(f(x) = e^x+x-4\), \(f'(x) = e^x+1\)</span> <span class="s67-gp">(b) 1.075766, 1.073730, 1.073729</span> <span class="s67-gp">(c) \(x\approx 1.0737\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Newton’s method</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ f(x) = e^x+x-4,\qquad f'(x) = e^x+1 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ x_1 = 1-\frac{e-3}{e+1}\approx 1.075766 \]</div></li>
+  <li>
+  <p>Then \(x_2\approx 1.073730\) and <span class="s67-nw">\(x_3\approx 1.073729\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(x_2\) and \(x_3\) agree to 4 decimal places: <span class="s67-nw">\(x\approx 1.0737\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(f'(x) = e^x+1\) (b) 1.075766, 1.073730, 1.073729 (c) \(x\approx 1.0737\)</div>
+  <div class="s67-watch"><b>Watch out:</b> put everything on one side first: Newton’s method solves <span class="s67-nw">\(f(x) = 0\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "When Newton's method fails", calc=True, syllabus="5p.s6.AN25", origin="written") %}
+  <p><span class="s67-nw">\(f(x) = x^3-3x+3\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Try Newton’s method from <span class="s67-nw">\(x_0 = 1\).</span> What happens?</li>
+  <li><b class="pl">(b)</b>Try <span class="s67-nw">\(x_0 = 0\):</span> find <span class="s67-nw">\(x_1\).</span> What happens next?</li>
+  <li><b class="pl">(c)</b>Start at \(x_0 = -2.5\) and find the root to 4 decimal places.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(f'(1) = 0\): no tangent crossing</span> <span class="s67-gp">(b) \(x_1 = 1\), then the same problem</span> <span class="s67-gp">(c) \(x\approx-2.1038\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">when Newton’s method fails</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(f'(x) = 3x^2-3\),</span> so <span class="s67-nw">\(f'(1) = 0\):</span> the tangent at \(x = 1\) is horizontal and never meets the axis.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ x_1 = 0-\frac{f(0)}{f'(0)} = 0-\frac{3}{-3} = 1 \]</div></li>
+  <li>
+  <p>The next step starts at 1, where the method fails as in (a).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(x_1\approx-2.174603\),</span> <span class="s67-nw">\(x_2\approx-2.106695\),</span> <span class="s67-nw">\(x_3\approx-2.103809\),</span> <span class="s67-nw">\(x_4\approx-2.103803\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) it fails: \(f'(1) = 0\) (b) <span class="s67-nw">\(x_1 = 1\),</span> so it fails at the next step (c) \(x\approx-2.1038\)</div>
+  <div class="s67-watch"><b>Watch out:</b> a start near a stationary point is a bad start: the tangent is nearly flat and sends the next value far away.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "Limits with e and ln", syllabus="5p.s6.AN26", origin="written") %}
+  <p>Find each limit.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\displaystyle\lim_{x\to+\infty}(x^2+1)\,e^{-x}\)</li>
+  <li><b class="pl">(b)</b>\(\displaystyle\lim_{x\to+\infty}\frac{e^x}{x^3}\)</li>
+  <li><b class="pl">(c)</b>\(\displaystyle\lim_{x\to 0^+}(x\ln x-x)\)</li>
+  <li><b class="pl">(d)</b>\(\displaystyle\lim_{x\to+\infty}(x-\ln x)\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 0</span> <span class="s67-gp">(b) +∞</span> <span class="s67-gp">(c) 0</span> <span class="s67-gp">(d) +∞</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">compared growth</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\((x^2+1)e^{-x} = x^2e^{-x}+e^{-x}\):</span> both terms tend to 0, so the limit is 0.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The box: \(e^x\) beats <span class="s67-nw">\(x^3\),</span> so the limit is +∞.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(x\ln x\to 0\) and <span class="s67-nw">\(x\to 0\),</span> so the limit is 0.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>A form ∞ − ∞. Factor out <i>x</i>:</p>
+  <div class="m">\[ x-\ln x = x\left(1-\frac{\ln x}{x}\right) \]</div></li>
+  <li>
+  <p><span class="s67-nw">\(\frac{\ln x}{x}\to 0\),</span> so the bracket tends to 1 and the limit is +∞.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0 (b) +∞ (c) 0 (d) +∞</div>
+  <div class="s67-watch"><b>Watch out:</b> in (d), ∞ − ∞ is indeterminate: factor out the term that grows fastest.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 11 -#}
+{% call S.card(11, "The full study of (x − 1)eˣ", syllabus="5p.s6.AN26", origin="written") %}
+  <p>\(f(x) = (x-1)\,e^x\) on ℝ.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the intercepts with the axes.</li>
+  <li><b class="pl">(b)</b>Find the limits at −∞ and +∞, and the asymptote.</li>
+  <li><b class="pl">(c)</b>Find <span class="s67-nw">\(f'(x)\),</span> the variations and the minimum.</li>
+  <li><b class="pl">(d)</b>Find \(f''(x)\) and the inflexion point.</li>
+  <li><b class="pl">(e)</b>Sketch the graph.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \((1,\,0)\), \((0,\,-1)\)</span> <span class="s67-gp">(b) 0 and +∞; <i>y</i> = 0</span> <span class="s67-gp">(c) \(f' = xe^x\), minimum \(-1\) at 0</span> <span class="s67-gp">(d) \(f'' = (x+1)e^x\), inflexion \(\left(-1,\,-\frac{2}{e}\right)\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the full study of a function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(f(0) = -1\).</span> <span class="s67-nw">\(f(x) = 0\iff x = 1\),</span> because <span class="s67-nw">\(e^x>0\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>At −∞: \(f(x) = xe^x-e^x\to 0-0 = 0\) (box), so <i>y</i> = 0 is an asymptote. At +∞: both factors tend to +∞, so <span class="s67-nw">\(f\to+\infty\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ f'(x) = e^x+(x-1)e^x = xe^x \]</div></li>
+  <li>
+  <p>Negative for <span class="s67-nw">\(x&lt;0\),</span> positive for <span class="s67-nw">\(x>0\):</span> <i>f</i> decreases, then increases. The minimum is <span class="s67-nw">\(f(0) = -1\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\[ f''(x) = e^x+xe^x = (x+1)\,e^x \]</div></li>
+  <li>
+  <p>It changes sign at <span class="s67-nw">\(x = -1\):</span> the inflexion point is <span class="s67-nw">\(\left(-1,\,-\frac{2}{e}\right)\approx(-1,\,-0.736)\).</span></p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>From just under the asymptote on the left, the curve goes down to <span class="s67-nw">\((0,\,-1)\),</span> then up through \((1,\,0)\) and steeply to +∞.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \((1,\,0)\) and \((0,\,-1)\) (b) 0 at −∞, asymptote <i>y</i> = 0; +∞ at +∞ (c) minimum −1 at <i>x</i> = 0 (d) inflexion \(\left(-1,\,-\frac{2}{e}\right)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the sign of \(xe^x\) is the sign of <i>x</i>: \(e^x\) is always positive.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 12 -#}
+{% call S.card(12, "The full study of x − 2 ln x", syllabus="5p.s6.AN26", origin="written") %}
+  <p><span class="s67-nw">\(g(x) = x-2\ln x\),</span> <span class="s67-nw">\(x>0\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the limits at \(0^+\) and at +∞.</li>
+  <li><b class="pl">(b)</b>Find <span class="s67-nw">\(g'(x)\),</span> the variations and the minimum.</li>
+  <li><b class="pl">(c)</b>Explain why \(g(x)>0\) for every <span class="s67-nw">\(x>0\).</span></li>
+  <li><b class="pl">(d)</b>Show that <i>g</i> is convex.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) +∞ and +∞</span> <span class="s67-gp">(b) \(g' = \frac{x-2}{x}\), minimum \(2-2\ln 2\approx 0.614\) at 2</span> <span class="s67-gp">(c) the minimum is positive</span> <span class="s67-gp">(d) \(g'' = \frac{2}{x^2}>0\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the full study of a function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>At <span class="s67-nw">\(0^+\):</span> <span class="s67-nw">\(-2\ln x\to+\infty\),</span> so \(g\to+\infty\) (asymptote <i>x</i> = 0).</p></li>
+  <li>
+  <p>At +∞: ∞ − ∞, so factor:</p>
+  <div class="m">\[ g(x) = x\left(1-\frac{2\ln x}{x}\right)\to+\infty \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ g'(x) = 1-\frac{2}{x} = \frac{x-2}{x} \]</div></li>
+  <li>
+  <p>Negative before 2, positive after: the minimum is <span class="s67-nw">\(g(2) = 2-2\ln 2\approx 0.614\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The smallest value of <i>g</i> is <span class="s67-nw">\(0.614>0\),</span> so every value is positive.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(g''(x) = \frac{2}{x^2}>0\) on the whole domain, so <i>g</i> is convex.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) +∞ at both ends (b) minimum \(2-2\ln 2\approx 0.614\) at \(x = 2\) (c) the minimum is positive (d) \(g''(x) = \frac{2}{x^2}>0\)</div>
+  <div class="s67-watch"><b>Watch out:</b> to show that a function is always positive, its minimum is enough: you do not need to solve <span class="s67-nw">\(g(x) = 0\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 13 -#}
+{% call S.card(13, "BAC-style: a drug in the blood", calc=True, syllabus="5p.s6.AN26 5p.s6.AN25", origin="written") %}
+  <p>After a dose, the concentration of a drug is \(C(t) = 8te^{-0.5t}\) mg/L, <i>t</i> in hours.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(C'(t)\) and the highest concentration.</li>
+  <li><b class="pl">(b)</b>What happens in the long run?</li>
+  <li><b class="pl">(c)</b>When does the concentration fall fastest?</li>
+  <li><b class="pl">(d)</b>Show that \(C(t) = 2\) has a solution between 6 and 7, and find it to 3 decimal places with Newton’s method from <span class="s67-nw">\(t_0 = 7\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(C' = 8(1-0.5t)e^{-0.5t}\), \(\frac{16}{e}\approx 5.89\) mg/L at \(t = 2\)</span> <span class="s67-gp">(b) \(C\to 0\)</span> <span class="s67-gp">(c) at \(t = 4\)</span> <span class="s67-gp">(d) \(t\approx 6.523\) hours</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a model with e</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ C'(t) = 8e^{-0.5t}-4te^{-0.5t} = 8(1-0.5t)\,e^{-0.5t} \]</div></li>
+  <li>
+  <p>Zero at <span class="s67-nw">\(t = 2\),</span> positive before, negative after: the peak is \(C(2) = 16e^{-1}\approx 5.89\) mg/L.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(te^{-0.5t}\to 0\) as \(t\to+\infty\) (Key idea 4): the drug leaves the blood.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ C''(t) = 8(0.25t-1)\,e^{-0.5t} \]</div></li>
+  <li>
+  <p>Zero at <span class="s67-nw">\(t = 4\),</span> where \(C'\) is smallest: the fall is fastest 4 hours after the dose.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(C(6)\approx 2.39>2\) and <span class="s67-nw">\(C(7)\approx 1.69&lt;2\).</span> Newton on <span class="s67-nw">\(f(t) = 8te^{-0.5t}-2\),</span> with <span class="s67-nw">\(f'(t) = C'(t)\):</span></p></li>
+  <li>
+  <p><span class="s67-nw">\(t_1\approx 6.48845\),</span> <span class="s67-nw">\(t_2\approx 6.52320\),</span> <span class="s67-nw">\(t_3\approx 6.52337\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) peak \(\frac{16}{e}\approx 5.89\) mg/L at \(t = 2\) (b) \(C\to 0\) (c) at \(t = 4\) (d) \(t\approx 6.523\) hours</div>
+  <div class="s67-watch"><b>Watch out:</b> in (d), apply Newton’s method to <span class="s67-nw">\(C(t)-2\),</span> not to <span class="s67-nw">\(C(t)\):</span> the root of \(C\) is <span class="s67-nw">\(t = 0\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("5p_exp_log_methods",)) }}
+{% endblock %}

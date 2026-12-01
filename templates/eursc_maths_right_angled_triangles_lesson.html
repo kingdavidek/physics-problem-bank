@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Right-Angled Triangles – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Pythagoras’ theorem with a proof and its converse, distances in the plane, sine, cosine and tangent, and angles of elevation and depression.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.G01 6p.s4.G02">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Pythagoras’ theorem, a proof and the converse</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">In a right-angled triangle with hypotenuse c: \(a^2 + b^2 = c^2\)</p>
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="288" viewBox="0 0 240 240" role="img" aria-label="A square of side a + b holding four copies of the right-angled triangle and a tilted square of side c.">
+        <rect x="20" y="20" width="200" height="200" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polygon points="150,20 220,150 90,220 20,90" fill="#1a6fa8" fill-opacity="0.18" stroke="#1a6fa8" stroke-width="2"/>
+        <text x="85" y="15" font-size="13" text-anchor="middle" fill="currentColor">a</text>
+        <text x="185" y="15" font-size="13" text-anchor="middle" fill="currentColor">b</text>
+        <text x="228" y="88" font-size="13" fill="currentColor">a</text>
+        <text x="228" y="190" font-size="13" fill="currentColor">b</text>
+        <text x="120" y="125" font-size="16" text-anchor="middle" fill="currentColor">c²</text>
+        <text x="80" y="52" font-size="13" text-anchor="middle" fill="currentColor">c</text>
+      </svg>
+      <figcaption>Four copies of the triangle inside a square of side a + b leave a square of side c.</figcaption>
+    </figure>
+    <p><strong>Proof.</strong> The big square has area \((a + b)^2\). It is also four triangles and the inner square: \(4 \cdot \frac{1}{2}ab + c^2\). So \(a^2 + 2ab + b^2 = 2ab + c^2\), and \(a^2 + b^2 = c^2\).</p>
+    <p><strong>Converse.</strong> If the sides of a triangle satisfy \(a^2 + b^2 = c^2\), the angle opposite c is a right angle.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>A triangle has sides 7, 24 and 25. Which is true?</p>
+        <button class="btn mcq-btn" data-letter="A">It is right-angled, opposite the side 25.</button>
+        <button class="btn mcq-btn" data-letter="B">It is right-angled, opposite the side 7.</button>
+        <button class="btn mcq-btn" data-letter="C">It is not right-angled.</button>
+        <button class="btn mcq-btn" data-letter="D">It is right-angled, opposite the side 24.</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.G02 6p.s4.G02">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Lengths and distances in the plane</summary>
+  <div class="lesson-section-body">
+    <p>To find a short side, subtract: \(a = \sqrt{c^2 - b^2}\). The distance between two points is the hypotenuse of the triangle made by their differences:</p>
+    <p class="lesson-callout lesson-callout--formula">\(AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> A(1, 2) and B(7, 10): \(AB = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\).</p>
+    </div>
+    <p>Whole-number solutions such as (3, 4, 5), (5, 12, 13) and (8, 15, 17) are <strong>Pythagorean triples</strong>; every multiple, such as (6, 8, 10), is one too.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>What is the distance between (−2, 1) and (4, 9)?</p>
+        <button class="btn mcq-btn" data-letter="A">14</button>
+        <button class="btn mcq-btn" data-letter="B">100</button>
+        <button class="btn mcq-btn" data-letter="C">\(\sqrt{20}\)</button>
+        <button class="btn mcq-btn" data-letter="D">10</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.G01" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Properties of the right-angled triangle <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <ul>
+      <li>A right-angled triangle is half of a rectangle cut along a diagonal.</li>
+      <li>The diagonals of that rectangle are equal and bisect each other, so the midpoint M of the hypotenuse is the same distance from all three vertices: M is the centre of the <strong>circumcircle</strong>, and the hypotenuse is a diameter.</li>
+      <li>So the <strong>median</strong> from the right angle to the hypotenuse is half the hypotenuse.</li>
+      <li>The two acute angles are <strong>complementary</strong>: they add up to 90°.</li>
+    </ul>
+    <p>An angle equal to a given angle is constructed with compasses: an arc about the vertex cuts both arms; the same arc about a new vertex and the same chord length copied across fix the second arm.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>The hypotenuse of a right-angled triangle is 14 cm. How long is the median from the right angle to the hypotenuse?</p>
+        <button class="btn mcq-btn" data-letter="A">14 cm</button>
+        <button class="btn mcq-btn" data-letter="B">28 cm</button>
+        <button class="btn mcq-btn" data-letter="C">7 cm</button>
+        <button class="btn mcq-btn" data-letter="D">\(7\sqrt{2}\) cm</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.G03 6p.s4.G03">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Sine, cosine and tangent</summary>
+  <div class="lesson-section-body">
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="408" viewBox="0 0 340 180" role="img" aria-label="A right-angled triangle with angle x at the left: the side next to x is adjacent, the side across from x is opposite, the longest side is the hypotenuse.">
+        <polygon points="30,150 260,150 260,30" fill="none" stroke="currentColor" stroke-width="2"/>
+        <rect x="248" y="138" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M70,150 A40,40 0 0,0 66,132" fill="none" stroke="#1a6fa8" stroke-width="2"/>
+        <text x="80" y="142" font-size="15" fill="currentColor">x</text>
+        <text x="145" y="170" font-size="14" text-anchor="middle" fill="currentColor">adjacent</text>
+        <text x="268" y="95" font-size="14" fill="currentColor">opposite</text>
+        <text x="110" y="70" font-size="14" text-anchor="middle" fill="currentColor">hypotenuse</text>
+      </svg>
+    </figure>
+    <p class="lesson-callout lesson-callout--formula">\(\sin x = \frac{\text{opposite}}{\text{hypotenuse}}\) &nbsp;·&nbsp; \(\cos x = \frac{\text{adjacent}}{\text{hypotenuse}}\) &nbsp;·&nbsp; \(\tan x = \frac{\text{opposite}}{\text{adjacent}}\)</p>
+    <div class="lesson-callout">
+      <p><strong>A length.</strong> Hypotenuse 10, x = 35°: opposite \(= 10 \sin 35° \approx 5.74\).</p>
+      <p><strong>An angle.</strong> Opposite 5, adjacent 8: \(\tan x = 0.625\), so \(x = \tan^{-1} 0.625 \approx 32.0°\).</p>
+    </div>
+    <p>Set the calculator to degrees (D) first.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>The side opposite angle x is 6 and the hypotenuse is 12. What is x?</p>
+        <button class="btn mcq-btn" data-letter="A">60°</button>
+        <button class="btn mcq-btn" data-letter="B">30°</button>
+        <button class="btn mcq-btn" data-letter="C">26.6°</button>
+        <button class="btn mcq-btn" data-letter="D">45°</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.G04 6p.s4.G03">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>tan = sin / cos; elevation and depression</summary>
+  <div class="lesson-section-body">
+    <p>\(\frac{\sin x}{\cos x} = \frac{\text{opp}/\text{hyp}}{\text{adj}/\text{hyp}} = \frac{\text{opp}}{\text{adj}} = \tan x\).</p>
+    <p>An <strong>angle of elevation</strong> is measured up from the horizontal, an <strong>angle of depression</strong> down from it. Looking from A up to B and from B down to A gives equal angles (alternate angles between two horizontals).</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 40 m from the foot of a tower, the top is at an angle of elevation of 52°. The height is \(40 \tan 52° \approx 51.2\) m.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>\(\sin x = 0.6\) and \(\cos x = 0.8\). What is \(\tan x\)?</p>
+        <button class="btn mcq-btn" data-letter="A">0.48</button>
+        <button class="btn mcq-btn" data-letter="B">1.33</button>
+        <button class="btn mcq-btn" data-letter="C">0.2</button>
+        <button class="btn mcq-btn" data-letter="D">0.75</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Pythagoras</h4>
+      <ul>
+        <li>\(a^2 + b^2 = c^2\), c the hypotenuse</li>
+        <li>Converse: right angle opposite c</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Ratios</h4>
+      <ul>
+        <li>sin = opp/hyp, cos = adj/hyp</li>
+        <li>tan = opp/adj = sin/cos</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Distance</h4>
+      <ul>
+        <li>\(\sqrt{\Delta x^2 + \Delta y^2}\)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

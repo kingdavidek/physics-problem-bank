@@ -26,11 +26,25 @@
 
 {% set subject_icons = {'maths': 'maths', 'physics': 'physics', 'cs': 'cs', 'chemistry': 'chemistry', 'science': 'science'} %}
 
+{# Every subject of each curriculum, so the sections further down are seen; the level filter shows its own row, and a
+   link scrolls to its section (u4.js). #}
+<nav class="topics-jump" aria-label="Subjects">
+    {% for row in topic_jump_rows %}
+    <div class="topics-jump-row" data-jump-level="{{ row.level }}">
+        <span class="topics-jump-level">{{ row.label }}</span>
+        {% for link in row.links %}
+        <a class="pill pill--surface topics-jump-link" href="#{{ link.id }}" data-jump-target="{{ link.id }}">{{ icon(subject_icons.get(link.subject, 'book'), size=16) }}{{ link.label }} <span class="topics-jump-count">{{ link.count }} lessons</span></a>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</nav>
+
 <div id="topics-grid">
 {% for group in topic_groups %}
-<section class="topic-group topic-group--{{ group.subject }}" data-level="{{ group.level }}" id="topics-{{ group.level }}-{{ group.subject }}">
+{% set style_subject = group.style_subject or group.subject %}
+<section class="topic-group topic-group--{{ style_subject }}" data-level="{{ group.level }}" id="topics-{{ group.level }}-{{ group.subject }}">
     <div class="topic-group-header">
-        <span class="topic-group-icon" aria-hidden="true">{{ icon(subject_icons.get(group.subject, 'book'), size=22) }}</span>
+        <span class="topic-group-icon" aria-hidden="true">{{ icon(subject_icons.get(style_subject, 'book'), size=22) }}</span>
         <div class="topic-group-heading">
             <h2 class="topic-group-title">{{ group.title }}</h2>
             <p class="topic-group-progress">{{ group.completed_count }} of {{ group.topic_count }} lessons · {{ group.ninja_count }} ninja · {{ group.master_count }} masters</p>
@@ -55,7 +69,7 @@
             <span class="topic-path-rail" aria-hidden="true">
                 <span class="topic-path-dot">{% if topic.is_complete %}✓{% else %}{{ topic.order }}{% endif %}</span>
             </span>
-            <a class="topic-card topic-card--{{ group.subject }}{% if topic.is_ibl %} topic-card--ibl{% endif %}" href="{{ topic.url }}"
+            <a class="topic-card topic-card--{{ style_subject }}{% if topic.is_ibl %} topic-card--ibl{% endif %}" href="{{ topic.url }}"
                 data-topic-order="{{ topic.order }}"
                 {% if topic.is_current %}aria-current="step"{% endif %}>
                 {% if not topic.is_ibl %}

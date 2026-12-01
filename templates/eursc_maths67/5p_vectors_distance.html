@@ -1,0 +1,486 @@
+{#- 5p_vectors_distance: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V1_Vectors_Distance_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
+
+{{ S.hero("The vector tools for coordinate geometry: components, adding vectors and multiplying them by a number, length and distance, midpoints and points part of the way along a segment, parallel vectors and points on one line.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "The vector from A to B, and equal vectors", syllabus="5p.s6.GE02 5p.s6.GE01", checks=("vector_ab",),
+               graph=("explorer", "vec_ab", "s6_m5_v1"),
+               caption="Move A and B. The components of the vector AB are end minus start: how far across and how far up you go from A to B. The faint arrow from O is the same vector drawn somewhere else.", open=True) %}
+  <ul>
+  <li>A <b>vector</b> has a length and a direction. Its two components tell you how far to go across (the top number) and how far up (the bottom number). A negative component means left or down.</li>
+  <li>If you are asked for the vector from A to B, subtract the coordinates of the start point A from the coordinates of the end point B: end minus start.</li>
+  <li>The <b>position vector</b> of a point A is the vector from the origin O to A. Its components are the coordinates of A.</li>
+  <li>Going from B to A gives the same components with the opposite signs. Going from A to B and then from B to C is the same as going straight from A to C.</li>
+  <li>Two vectors are equal when they have the same components, wherever they are drawn. If you are asked for the fourth vertex D of a parallelogram ABCD, use the fact that the vector from A to B equals the vector from D to C.</li>
+  </ul>
+  <div class="s67-key">\(\vec{AB} =\) \(\vec{b}-\vec{a} =\) \(\left( \begin{array}{c}x_B-x_A \\ y_B-y_A\end{array}\right)\)  (end minus start)<br>\(\vec{BA} = -\vec{AB}\)    \(\vec{AB}+\vec{BC} = \vec{AC}\)<br>Parallelogram ABCD: \(\vec{AB} = \vec{DC}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(A(1,1)\),</span> <span class="s67-nw">\(B(4,3)\),</span> <span class="s67-nw">\(C(3,5)\).</span></p>
+  <p>\(\vec{AB} =\) \(\left( \begin{array}{c}4-1 \\ 3-1\end{array}\right) =\) <span class="s67-nw">\(\left( \begin{array}{c}3 \\ 2\end{array}\right)\),</span> so <span class="s67-nw">\(\vec{BA} = \left( \begin{array}{c}-3 \\ -2\end{array}\right)\).</span></p>
+  <p>For the parallelogram ABCD, <span class="s67-nw">\(\vec{DC} = \vec{AB}\),</span> so</p>
+  <p>\(\vec{d} =\) \(\vec{c}-\vec{AB} =\) \(\left( \begin{array}{c}3-3 \\ 5-2\end{array}\right) =\) \(\left( \begin{array}{c}0 \\ 3\end{array}\right)\) and <span class="s67-nw">\(D(0,3)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\vec{AB}\) is B minus A, not A minus B.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the vector from \(P(4,1)\) to \(Q(1,5)\) and the vector from Q to P. 
+  <details class="s67-ans"><summary>Answer</summary>\(\vec{PQ} =\) \(\left( \begin{array}{c}1-4 \\ 5-1\end{array}\right) =\) \(\left( \begin{array}{c}-3 \\ 4\end{array}\right)\) and <span class="s67-nw">\(\vec{QP} = \left( \begin{array}{c}3 \\ -4\end{array}\right)\).</span></details></li>
+  <li><span class="s67-nw">\(A(0,0)\),</span> <span class="s67-nw">\(B(5,1)\),</span> <span class="s67-nw">\(C(6,4)\).</span> Find D so that ABCD is a parallelogram. 
+  <details class="s67-ans"><summary>Answer</summary>\(\vec{AB} =\) \(\left( \begin{array}{c}5 \\ 1\end{array}\right) =\) <span class="s67-nw">\(\vec{DC}\),</span> so \(\vec{d} = \left( \begin{array}{c}6-5 \\ 4-1\end{array}\right)\) and <span class="s67-nw">\(D(1,3)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Adding vectors and multiplying by a number", syllabus="5p.s6.GE01", checks=("combination",),
+               graph=("explorer", "vec_ops", "s6_m5_v1"),
+               caption="Choose an operation and change the vectors. Notice that u + v is a diagonal of the parallelogram on u and v, and that a negative <i>k</i> turns the arrow round.") %}
+  <ul>
+  <li>To add two vectors, add the top components and add the bottom components. To subtract, subtract them in the same way.</li>
+  <li>In a drawing, draw the second vector from the end of the first (tip to tail). The sum goes from the start of the first to the end of the second.</li>
+  <li>To multiply a vector by a number <i>k</i>, multiply both components by <i>k</i>. The new vector is parallel to the old one and <i>k</i> times as long (ignore the sign of <i>k</i>). If <i>k</i> is negative, it points the opposite way.</li>
+  <li>If you are asked to solve a vector equation such as <span class="s67-nw">2<i>w</i> + <i>u</i> = <i>v</i></span>, work as with numbers: take <i>u</i> to the other side, then divide by 2.</li>
+  </ul>
+  <div class="s67-key">\(\left( \begin{array}{c}u_1 \\ u_2\end{array}\right) +\left( \begin{array}{c}v_1 \\ v_2\end{array}\right) = \left( \begin{array}{c}u_1+v_1 \\ u_2+v_2\end{array}\right)\)    \(k\left( \begin{array}{c}u_1 \\ u_2\end{array}\right) = \left( \begin{array}{c}ku_1 \\ ku_2\end{array}\right)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(\vec{u} = \left( \begin{array}{c}3 \\ 1\end{array}\right)\),</span> <span class="s67-nw">\(\vec{v} = \left( \begin{array}{c}1 \\ 2\end{array}\right)\).</span></p>
+  <p>Then \(2\vec{u} = \left( \begin{array}{c}6 \\ 2\end{array}\right)\) and <span class="s67-nw">\(3\vec{v} = \left( \begin{array}{c}3 \\ 6\end{array}\right)\),</span></p>
+  <p>so \(2\vec{u}-3\vec{v} =\) \(\left( \begin{array}{c}6-3 \\ 2-6\end{array}\right) =\) <span class="s67-nw">\(\left( \begin{array}{c}3 \\ -4\end{array}\right)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> multiply both components: <span class="s67-nw">\(3\left( \begin{array}{c}1 \\ 2\end{array}\right) = \left( \begin{array}{c}3 \\ 6\end{array}\right)\),</span> not <span class="s67-nw">\(\left( \begin{array}{c}3 \\ 2\end{array}\right)\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(\vec{u} = \left( \begin{array}{c}1 \\ -2\end{array}\right)\),</span> <span class="s67-nw">\(\vec{v} = \left( \begin{array}{c}3 \\ 1\end{array}\right)\).</span> Find \(\vec{u}+\vec{v}\) and <span class="s67-nw">\(2\vec{u}-\vec{v}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\vec{u}+\vec{v} = \left( \begin{array}{c}4 \\ -1\end{array}\right)\) and \(2\vec{u}-\vec{v} =\) \(\left( \begin{array}{c}2-3 \\ -4-1\end{array}\right) =\) <span class="s67-nw">\(\left( \begin{array}{c}-1 \\ -5\end{array}\right)\).</span></details></li>
+  <li>Find \(\vec{w}\) such that <span class="s67-nw">\(3\vec{w}-\vec{u} = \vec{v}\),</span> with \(\vec{u} = \left( \begin{array}{c}1 \\ -2\end{array}\right)\) and <span class="s67-nw">\(\vec{v} = \left( \begin{array}{c}5 \\ 4\end{array}\right)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(3\vec{w} =\) \(\vec{v}+\vec{u} =\) <span class="s67-nw">\(\left( \begin{array}{c}6 \\ 2\end{array}\right)\),</span> so <span class="s67-nw">\(\vec{w} = \left( \begin{array}{c}2 \\ \tfrac{2}{3}\end{array}\right)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Length of a vector and distance between two points", syllabus="5p.s6.GE02", checks=("distance",),
+               graph=("explorer", "vec_length", "s6_m5_v1"),
+               caption="Move B. The steps across and up from A to B are the two short sides of a right triangle, so the distance AB comes from Pythagoras.") %}
+  <ul>
+  <li>The length of a vector <i>u</i> is written |<i>u</i>|. It comes from Pythagoras: the two components are the short sides of a right triangle.</li>
+  <li>If you are asked for the distance between A and B: Step 1: find the vector from A to B. Step 2: square both components, add them, and take the square root.</li>
+  <li>If a coordinate is unknown and the distance is given, write the distance with the unknown in it, square both sides and solve. Often there are two answers.</li>
+  <li>If you are asked for a vector of a given length in the direction of <i>u</i>, multiply <i>u</i> by a positive number <i>k</i>. Its length is <i>k</i> times the length of <i>u</i>, so choose <i>k</i> to give the length you want.</li>
+  <li>If you are asked what type of triangle ABC is, find the three side lengths. Two equal sides: isosceles. If the squares of the two shorter sides add up to the square of the longest side, it is right-angled, and its area is half the product of the two shorter sides.</li>
+  <li>A quadrilateral with four equal sides is a rhombus. A rhombus whose two diagonals have the same length is a square.</li>
+  </ul>
+  <div class="s67-key">\(|\vec{u}| = \sqrt{u_1^2+u_2^2}\)<br>\(AB = \sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\)<br>\(|k\vec{u}| = k\,|\vec{u}|\)  for \(k>0\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> <span class="s67-nw">\(A(1,1)\),</span> <span class="s67-nw">\(B(5,4)\):</span> <span class="s67-nw">\(\vec{AB} = \left( \begin{array}{c}4 \\ 3\end{array}\right)\).</span></p>
+  <p>So \(AB =\) \(\sqrt{4^2+3^2} =\) \(\sqrt{25} =\) <span class="s67-nw">\(5\).</span></p>
+  <p><b>Example 2.</b> The distance between \(P(a,1)\) and \(Q(2,5)\) is 5. Then <span class="s67-nw">\((2-a)^2+4^2 = 25\),</span> so <span class="s67-nw">\((2-a)^2 = 9\).</span></p>
+  <p>So \(2-a = 3\) or <span class="s67-nw">\(2-a = -3\):</span> \(a = -1\) or <span class="s67-nw">\(a = 5\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> square each component first. A negative component gives a positive square: <span class="s67-nw">\((-3)^2 = 9\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the distance between \(P(-1,2)\) and <span class="s67-nw">\(Q(5,-6)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\vec{PQ} = \left( \begin{array}{c}6 \\ -8\end{array}\right)\),</span> so \(PQ =\) \(\sqrt{36+64} =\) \(\sqrt{100} =\) <span class="s67-nw">\(10\).</span></details></li>
+  <li>A triangle has sides <span class="s67-nw">\(\sqrt{20}\),</span> \(\sqrt{5}\) and 5. Is it right-angled? 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(20+5 = 25 = 5^2\),</span> so yes.</details></li>
+  <li>Find a vector of length 15 in the direction of <span class="s67-nw">\(\left( \begin{array}{c}6 \\ 8\end{array}\right)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Its length is <span class="s67-nw">\(\sqrt{36+64} = 10\),</span> so <span class="s67-nw">\(k = 1.5\):</span> <span class="s67-nw">\(1.5\left( \begin{array}{c}6 \\ 8\end{array}\right) = \left( \begin{array}{c}9 \\ 12\end{array}\right)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Midpoint and a point part of the way from A to B", syllabus="5p.s6.GE02 5p.s6.GE01", checks=("midpoint_end",),
+               graph=("explorer", "vec_divide", "s6_m5_v1"),
+               caption="Move <i>t</i> from 0 to 1 and watch P travel from A to B. Notice the midpoint M at <i>t</i> = 1/2 and the point one third of the way at <i>t</i> = 1/3.") %}
+  <ul>
+  <li>If you are asked for the midpoint of [AB], take the mean of the two x-coordinates and the mean of the two y-coordinates.</li>
+  <li>If you know the midpoint M and one end A, and you are asked for the other end B, double M and subtract A.</li>
+  <li>The diagonals of a parallelogram cross at their common midpoint. So the centre of a parallelogram ABCD is the midpoint of [AC] (and of [BD]).</li>
+  <li>If you are asked for the point P a fraction <i>t</i> of the way from A to B: Step 1: find the vector from A to B. Step 2: add <i>t</i> times this vector to the position vector of A. <i>t</i> = 0 gives A, <i>t</i> = 1 gives B and <i>t</i> = ½ gives the midpoint.</li>
+  </ul>
+  <div class="s67-key">Midpoint: \(M\left( \dfrac{x_A+x_B}{2},\dfrac{y_A+y_B}{2}\right)\)<br>Missing end: \(\vec{b} = 2\vec{m}-\vec{a}\)<br><span class="s67-nw">\(\vec{p} = \vec{a}+t\,\vec{AB}\),</span>  \(0\le t\le 1\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(A(-2,-1)\),</span> <span class="s67-nw">\(B(4,3)\),</span> so <span class="s67-nw">\(\vec{AB} = \left( \begin{array}{c}6 \\ 4\end{array}\right)\).</span></p>
+  <p>Midpoint: <span class="s67-nw">\(M\left( \dfrac{-2+4}{2},\dfrac{-1+3}{2}\right) = M(1,1)\).</span></p>
+  <p>One third of the way: \(\vec{p} =\) \(\left( \begin{array}{c}-2 \\ -1\end{array}\right) +\tfrac{1}{3}\left( \begin{array}{c}6 \\ 4\end{array}\right) =\) <span class="s67-nw">\(\left( \begin{array}{c}0 \\ \tfrac{1}{3}\end{array}\right)\),</span> so <span class="s67-nw">\(P\left( 0,\tfrac{1}{3}\right)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the missing end is <span class="s67-nw">\(2\vec{m}-\vec{a}\),</span> not <span class="s67-nw">\(\vec{m}-\vec{a}\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the midpoint of [AB] with \(A(4,-3)\) and <span class="s67-nw">\(B(-2,5)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\left( \dfrac{4-2}{2},\dfrac{-3+5}{2}\right) = (1,1)\).</span></details></li>
+  <li>\(M(2,5)\) is the midpoint of [AB] and <span class="s67-nw">\(A(-1,3)\).</span> Find B. 
+  <details class="s67-ans"><summary>Answer</summary>\(\vec{b} =\) \(2\left( \begin{array}{c}2 \\ 5\end{array}\right) -\left( \begin{array}{c}-1 \\ 3\end{array}\right) =\) <span class="s67-nw">\(\left( \begin{array}{c}5 \\ 7\end{array}\right)\),</span> so <span class="s67-nw">\(B(5,7)\).</span></details></li>
+  <li><span class="s67-nw">\(A(0,0)\),</span> <span class="s67-nw">\(B(8,4)\).</span> Find the point P one quarter of the way from A to B. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(t = \tfrac{1}{4}\):</span> \(\vec{p} =\) \(\tfrac{1}{4}\left( \begin{array}{c}8 \\ 4\end{array}\right) =\) <span class="s67-nw">\(\left( \begin{array}{c}2 \\ 1\end{array}\right)\),</span> so <span class="s67-nw">\(P(2,1)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Parallel vectors and points on one line", syllabus="5p.s6.GE01 5p.s6.GE04", checks=("parallel_k",),
+               graph=("explorer", "vec_parallel", "s6_m5_v1"),
+               caption="Move C: A, B and C are on one line exactly when the test number is 0. Choose “find k” and move <i>k</i> to see when the two vectors from O become parallel.") %}
+  <ul>
+  <li>Two vectors are <b>parallel</b> when one is a multiple of the other. They may point the same way or opposite ways.</li>
+  <li>Quick test: write the two vectors with components <i>a</i>, <i>b</i> and <i>c</i>, <i>d</i> as in the box, and work out <span class="s67-nw"><i>ad</i> − <i>bc</i>.</span> The vectors are parallel when it is <span class="s67-nw">0.</span></li>
+  <li>If you are asked whether three points A, B and C are <b>collinear</b> (on one straight line): Step 1: find the vectors from A to B and from A to C. Step 2: test whether they are parallel.</li>
+  <li>If you are asked to find <i>k</i> so that two vectors are parallel, write the test with <i>k</i> in it, set it equal to 0 and solve for <i>k</i>.</li>
+  </ul>
+  <div class="s67-key">Parallel: \(\vec{v} = k\,\vec{u}\)<br>\(\left( \begin{array}{c}a \\ b\end{array}\right)\) and \(\left( \begin{array}{c}c \\ d\end{array}\right)\) are parallel when \(ad-bc = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> <span class="s67-nw">\(A(0,1)\),</span> <span class="s67-nw">\(B(2,2)\),</span> <span class="s67-nw">\(C(6,4)\).</span></p>
+  <p>\(\vec{AB} = \left( \begin{array}{c}2 \\ 1\end{array}\right)\) and <span class="s67-nw">\(\vec{AC} = \left( \begin{array}{c}6 \\ 3\end{array}\right)\).</span></p>
+  <p>Test: <span class="s67-nw">\(2\cdot 3-1\cdot 6 = 0\),</span> so A, B and C are collinear (indeed \(\vec{AC} = 3\,\vec{AB}\)).</p>
+  <p><b>Example 2.</b> Find <i>k</i> so that \(\left( \begin{array}{c}k \\ 10\end{array}\right)\) and \(\left( \begin{array}{c}3 \\ 5\end{array}\right)\) are parallel: <span class="s67-nw">\(5k-10\cdot 3 = 0\),</span> so <span class="s67-nw">\(k = 6\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\left( \begin{array}{c}2 \\ -1\end{array}\right)\) and \(\left( \begin{array}{c}-4 \\ 2\end{array}\right)\) point opposite ways, but they are still parallel.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Are \(\left( \begin{array}{c}6 \\ -4\end{array}\right)\) and \(\left( \begin{array}{c}-9 \\ 6\end{array}\right)\) parallel? 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(6\cdot 6-(-4)(-9) = 36-36 = 0\),</span> so yes.</details></li>
+  <li>Decide whether <span class="s67-nw">\(A(0,-1)\),</span> \(B(2,3)\) and \(C(3,6)\) are collinear. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\vec{AB} = \left( \begin{array}{c}2 \\ 4\end{array}\right)\),</span> <span class="s67-nw">\(\vec{AC} = \left( \begin{array}{c}3 \\ 7\end{array}\right)\):</span> <span class="s67-nw">\(2\cdot 7-4\cdot 3 = 2\ne 0\),</span> so they are not collinear.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Components", syllabus="5p.s6.GE02 5p.s6.GE01") %}
+  <p><span class="s67-nw">\(A(2,-1)\),</span> <span class="s67-nw">\(B(5,3)\),</span> <span class="s67-nw">\(C(-1,4)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(\vec{AB}\),</span> \(\vec{BC}\) and <span class="s67-nw">\(\vec{CA}\).</span></li>
+  <li><b class="pl">(b)</b>Check that <span class="s67-nw">\(\vec{AB}+\vec{BC}+\vec{CA} = \vec{0}\).</span> Explain why this must be true.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span class="s67-nw">\(\vec{AB} = \left( \begin{array}{c}3 \\ 4\end{array}\right)\),</span> <span class="s67-nw">\(\vec{BC} = \left( \begin{array}{c}-6 \\ 1\end{array}\right)\),</span> \(\vec{CA} = \left( \begin{array}{c}3 \\ -5\end{array}\right)\) (b) the sum is <span class="s67-nw">\(\vec{0}\):</span> going round A, B, C and back to A ends where it started</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">end minus start</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\vec{AB} =\) \(\left( \begin{array}{c}5-2 \\ 3-(-1)\end{array}\right) =\) \(\left( \begin{array}{c}3 \\ 4\end{array}\right)\)</div>
+  <div class="m">\(\vec{BC} =\) \(\left( \begin{array}{c}-1-5 \\ 4-3\end{array}\right) =\) \(\left( \begin{array}{c}-6 \\ 1\end{array}\right)\)</div>
+  <div class="m">\(\vec{CA} =\) \(\left( \begin{array}{c}2-(-1) \\ -1-4\end{array}\right) =\) \(\left( \begin{array}{c}3 \\ -5\end{array}\right)\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\vec{AB}+\vec{BC}+\vec{CA} =\) \(\left( \begin{array}{c}3-6+3 \\ 4+1-5\end{array}\right) =\) \(\left( \begin{array}{c}0 \\ 0\end{array}\right) =\) \(\vec{0}\)</div></li>
+  <li>
+  <p>Going from A to B, then to C and back to A ends where it started, so the total step is the zero vector.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(\vec{AB} = \left( \begin{array}{c}3 \\ 4\end{array}\right)\),</span> <span class="s67-nw">\(\vec{BC} = \left( \begin{array}{c}-6 \\ 1\end{array}\right)\),</span> \(\vec{CA} = \left( \begin{array}{c}3 \\ -5\end{array}\right)\) (b) the sum is <span class="s67-nw">\(\vec{0}\):</span> going round A, B, C and back to A ends where it started</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Operations", syllabus="5p.s6.GE01") %}
+  <p><span class="s67-nw">\(\vec{u} = \left( \begin{array}{c}2 \\ -3\end{array}\right)\),</span> <span class="s67-nw">\(\vec{v} = \left( \begin{array}{c}-1 \\ 4\end{array}\right)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(\vec{u}+\vec{v}\) and <span class="s67-nw">\(3\vec{u}-2\vec{v}\).</span></li>
+  <li><b class="pl">(b)</b>Find \(\vec{w}\) such that <span class="s67-nw">\(2\vec{w}+\vec{u} = \vec{v}\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span class="s67-nw">\(\vec{u}+\vec{v} = \left( \begin{array}{c}1 \\ 1\end{array}\right)\),</span> \(3\vec{u}-2\vec{v} = \left( \begin{array}{c}8 \\ -17\end{array}\right)\) (b) \(\vec{w} = \left( \begin{array}{c}-\tfrac{3}{2} \\ \tfrac{7}{2}\end{array}\right)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">components one by one</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\vec{u}+\vec{v} =\) \(\left( \begin{array}{c}2-1 \\ -3+4\end{array}\right) =\) \(\left( \begin{array}{c}1 \\ 1\end{array}\right)\)</div>
+  <div class="m">\(3\vec{u}-2\vec{v} =\) \(\left( \begin{array}{c}6 \\ -9\end{array}\right) -\left( \begin{array}{c}-2 \\ 8\end{array}\right) =\) \(\left( \begin{array}{c}8 \\ -17\end{array}\right)\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Take \(\vec{u}\) to the other side:</p>
+  <div class="m">\(2\vec{w} =\) \(\vec{v}-\vec{u} =\) \(\left( \begin{array}{c}-1-2 \\ 4-(-3)\end{array}\right) =\) \(\left( \begin{array}{c}-3 \\ 7\end{array}\right)\)</div></li>
+  <li>
+  <p>Divide by 2:</p>
+  <div class="m">\(\vec{w} = \left( \begin{array}{c}-\tfrac{3}{2} \\ \tfrac{7}{2}\end{array}\right)\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(\vec{u}+\vec{v} = \left( \begin{array}{c}1 \\ 1\end{array}\right)\),</span> \(3\vec{u}-2\vec{v} = \left( \begin{array}{c}8 \\ -17\end{array}\right)\) (b) \(\vec{w} = \left( \begin{array}{c}-\tfrac{3}{2} \\ \tfrac{7}{2}\end{array}\right)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in \(3\vec{u}-2\vec{v}\) the minus sign applies to both components of <span class="s67-nw">\(2\vec{v}\):</span> <span class="s67-nw">\(-9-8 = -17\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Lengths", syllabus="5p.s6.GE02") %}
+  <p>Find the length of each vector.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\left( \begin{array}{c}3 \\ 4\end{array}\right)\)</li>
+  <li><b class="pl">(b)</b>\(\left( \begin{array}{c}-5 \\ 12\end{array}\right)\)</li>
+  <li><b class="pl">(c)</b>\(\left( \begin{array}{c}2 \\ -2\end{array}\right)\)</li>
+  <li><b class="pl">(d)</b>the vector \(\vec{u}+\vec{v}\) from Problem 2</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 5 (b) 13 (c) \(2\sqrt{2}\approx 2.83\) (d) \(\sqrt{2}\approx 1.41\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Pythagoras</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\sqrt{3^2+4^2} = \sqrt{25} = 5\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\sqrt{(-5)^2+12^2} =\) \(\sqrt{169} =\) \(13\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\sqrt{2^2+(-2)^2} =\) \(\sqrt{8} =\) \(2\sqrt{2}\approx 2.83\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>From Problem 2, <span class="s67-nw">\(\vec{u}+\vec{v} = \left( \begin{array}{c}1 \\ 1\end{array}\right)\):</span></p>
+  <div class="m">\(\sqrt{1^2+1^2} = \sqrt{2}\approx 1.41\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 5 (b) 13 (c) \(2\sqrt{2}\approx 2.83\) (d) \(\sqrt{2}\approx 1.41\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Distances", syllabus="5p.s6.GE02") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the distance between \(A(-2,1)\) and <span class="s67-nw">\(B(4,9)\).</span></li>
+  <li><b class="pl">(b)</b>Find the distance between \(P(1,-3)\) and <span class="s67-nw">\(Q(4,1)\).</span></li>
+  <li><b class="pl">(c)</b>The distance between \(R(a,2)\) and \(S(1,5)\) is 5. Find all possible values of <i>a</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 10 (b) 5 (c) \(a = -3\) or \(a = 5\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance formula</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\vec{AB} =\) \(\left( \begin{array}{c}6 \\ 8\end{array}\right) ,\quad AB =\) \(\sqrt{36+64} =\) \(10\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\vec{PQ} =\) \(\left( \begin{array}{c}3 \\ 4\end{array}\right) ,\quad PQ =\) \(\sqrt{9+16} =\) \(5\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\vec{RS} =\) \(\left( \begin{array}{c}1-a \\ 3\end{array}\right) ,\quad RS^2 =\) \((1-a)^2+9\)</div></li>
+  <li>
+  <p>Square both sides of <span class="s67-nw">\(RS = 5\):</span></p>
+  <div class="m">\((1-a)^2+9 =\) \(25,\quad(1-a)^2 =\) \(16\)</div></li>
+  <li>
+  <p>So \(1-a = 4\) or <span class="s67-nw">\(1-a = -4\):</span></p>
+  <div class="m">\(a = -3~\text{ or }~a = 5\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 10 (b) 5 (c) \(a = -3\) or \(a = 5\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (c) there are two answers: do not forget <span class="s67-nw">\(1-a = -4\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Midpoints", syllabus="5p.s6.GE02") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the midpoint of [AB] with \(A(-3,5)\) and <span class="s67-nw">\(B(7,-1)\).</span></li>
+  <li><b class="pl">(b)</b>\(M(3,-1)\) is the midpoint of [AB] and <span class="s67-nw">\(A(1,4)\).</span> Find B.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \((2,2)\) (b) \(B(5,-6)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">midpoint, missing end</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(M\left( \dfrac{-3+7}{2},\dfrac{5+(-1)}{2}\right) = M(2,2)\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\vec{b} =\) \(2\vec{m}-\vec{a} =\) \(2\left( \begin{array}{c}3 \\ -1\end{array}\right) -\left( \begin{array}{c}1 \\ 4\end{array}\right) =\) \(\left( \begin{array}{c}5 \\ -6\end{array}\right)\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \((2,2)\) (b) \(B(5,-6)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the answer is <span class="s67-nw">\(2\vec{m}-\vec{a}\),</span> not the midpoint of A and M.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Parallelogram", syllabus="5p.s6.GE01 5p.s6.GE02") %}
+  <p><span class="s67-nw">\(A(1,1)\),</span> <span class="s67-nw">\(B(5,2)\),</span> <span class="s67-nw">\(C(6,5)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find D so that ABCD is a parallelogram.</li>
+  <li><b class="pl">(b)</b>Find the centre of the parallelogram (the point where its diagonals cross).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(D(2,4)\) (b) \((3.5,3)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">equal vectors, midpoint of a diagonal</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\vec{AB} =\) \(\left( \begin{array}{c}4 \\ 1\end{array}\right) =\) \(\vec{DC}\)</div></li>
+  <li>
+  <div class="m">\(\vec{d} =\) \(\vec{c}-\vec{AB} =\) \(\left( \begin{array}{c}6-4 \\ 5-1\end{array}\right) =\) \(\left( \begin{array}{c}2 \\ 4\end{array}\right)\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The diagonals cross at their common midpoint. Midpoint of [AC]:</p>
+  <div class="m">\(\left( \dfrac{1+6}{2},\dfrac{1+5}{2}\right) = (3.5,3)\)</div></li>
+  <li>
+  <p>Check with [BD]: <span class="s67-nw">\(\left( \tfrac{5+2}{2},\tfrac{2+4}{2}\right) = (3.5,3)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(D(2,4)\) (b) \((3.5,3)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the order of the letters matters: in ABCD, <span class="s67-nw">\(\vec{AB} = \vec{DC}\),</span> not <span class="s67-nw">\(\vec{CD}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Collinear?", syllabus="5p.s6.GE01") %}
+  <p><span class="s67-nw">\(A(1,2)\),</span> <span class="s67-nw">\(B(3,5)\),</span> <span class="s67-nw">\(C(7,11)\),</span> <span class="s67-nw">\(D(5,9)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Decide whether A, B and C are collinear. Justify your answer.</li>
+  <li><b class="pl">(b)</b>Decide whether A, B and D are collinear. Justify your answer.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) yes, collinear (b) no, not collinear</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parallel test</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\vec{AB} =\) \(\left( \begin{array}{c}2 \\ 3\end{array}\right) ,\quad\vec{AC} =\) \(\left( \begin{array}{c}6 \\ 9\end{array}\right)\)</div></li>
+  <li>
+  <p>Test:</p>
+  <div class="m">\(2\cdot 9-3\cdot 6 = 0\)</div></li>
+  <li>
+  <p>The vectors are parallel, so A, B and C are collinear (indeed \(\vec{AC} = 3\,\vec{AB}\)).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\vec{AD} =\) \(\left( \begin{array}{c}4 \\ 7\end{array}\right) ,\quad 2\cdot 7-3\cdot 4 =\) \(2\ne 0\)</div></li>
+  <li>
+  <p>The vectors are not parallel, so A, B and D are not collinear.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) yes, collinear (b) no, not collinear</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Parallel vectors", syllabus="5p.s6.GE01 5p.s6.GE04") %}
+  <p>Find <i>k</i> so that the two vectors are parallel.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\left( \begin{array}{c}k \\ 6\end{array}\right)\) and \(\left( \begin{array}{c}2 \\ 3\end{array}\right)\)</li>
+  <li><b class="pl">(b)</b>\(\left( \begin{array}{c}k \\ k+1\end{array}\right)\) and \(\left( \begin{array}{c}3 \\ 2\end{array}\right)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(k = 4\) (b) \(k = -3\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parallel test with k</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(k\cdot 3-6\cdot 2 =\) \(0,\quad 3k =\) \(12,\quad k =\) \(4\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(k\cdot 2-(k+1)\cdot 3 = 0\)</div></li>
+  <li>
+  <div class="m">\(2k-3k-3 = 0,\quad k = -3\)</div></li>
+  <li>
+  <p>Check: \(\left( \begin{array}{c}-3 \\ -2\end{array}\right)\) and <span class="s67-nw">\(-1\cdot\left( \begin{array}{c}3 \\ 2\end{array}\right)\),</span> so they are parallel.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(k = 4\) (b) \(k = -3\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "A vector of a given length", syllabus="5p.s6.GE02") %}
+  <p>Find a vector of length 10 in the direction of <span class="s67-nw">\(\left( \begin{array}{c}1 \\ 2\end{array}\right)\).</span></p>
+  {% call S.reveal("Answers") %}<p>\(\left( \begin{array}{c}2\sqrt{5} \\ 4\sqrt{5}\end{array}\right) \approx\left( \begin{array}{c}4.47 \\ 8.94\end{array}\right)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">multiple with a given length</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Length of the given vector:</p>
+  <div class="m">\(\left| \left( \begin{array}{c}1 \\ 2\end{array}\right) \right| =\) \(\sqrt{1+4} =\) \(\sqrt{5}\)</div></li>
+  <li>
+  <p>A positive multiple \(k\left( \begin{array}{c}1 \\ 2\end{array}\right)\) has length <span class="s67-nw">\(k\sqrt{5}\).</span> We want 10:</p>
+  <div class="m">\(k\sqrt{5} =\) \(10,\quad k =\) \(\dfrac{10}{\sqrt{5}} =\) \(2\sqrt{5}\)</div></li>
+  <li>
+  <div class="m">\(2\sqrt{5}\left( \begin{array}{c}1 \\ 2\end{array}\right) = \left( \begin{array}{c}2\sqrt{5} \\ 4\sqrt{5}\end{array}\right) \approx\left( \begin{array}{c}4.47 \\ 8.94\end{array}\right)\)</div></li>
+  <li>
+  <p>Check: <span class="s67-nw">\(\sqrt{20+80} = \sqrt{100} = 10\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\left( \begin{array}{c}2\sqrt{5} \\ 4\sqrt{5}\end{array}\right) \approx\left( \begin{array}{c}4.47 \\ 8.94\end{array}\right)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Type of triangle", syllabus="5p.s6.GE02") %}
+  <p><span class="s67-nw">\(A(1,1)\),</span> <span class="s67-nw">\(B(4,5)\),</span> <span class="s67-nw">\(C(8,2)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the lengths AB, BC and AC.</li>
+  <li><b class="pl">(b)</b>What type of triangle is ABC? Justify your answer.</li>
+  <li><b class="pl">(c)</b>Find the area of triangle ABC.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span class="s67-nw">\(AB = 5\),</span> <span class="s67-nw">\(BC = 5\),</span> \(AC = 5\sqrt{2}\approx 7.07\) (b) isosceles and right-angled at B (c) 12.5</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">side lengths, Pythagoras</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\vec{AB} =\) \(\left( \begin{array}{c}3 \\ 4\end{array}\right) ,\quad AB =\) \(5\)</div>
+  <div class="m">\(\vec{BC} =\) \(\left( \begin{array}{c}4 \\ -3\end{array}\right) ,\quad BC =\) \(5\)</div>
+  <div class="m">\(\vec{AC} =\) \(\left( \begin{array}{c}7 \\ 1\end{array}\right) ,\quad AC =\) \(\sqrt{50} =\) \(5\sqrt{2}\approx 7.07\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(AB = BC = 5\):</span> two equal sides, so it is isosceles.</p>
+  <p><span class="s67-nw">\(AB^2+BC^2 = 25+25 = 50 = AC^2\):</span> it is right-angled at B (the angle opposite the longest side AC).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The two shorter sides are at the right angle:</p>
+  <div class="m">\(\text{area} =\) \(\tfrac{1}{2}\cdot 5\cdot 5 =\) \(12.5\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(AB = 5\),</span> <span class="s67-nw">\(BC = 5\),</span> \(AC = 5\sqrt{2}\approx 7.07\) (b) isosceles and right-angled at B (c) 12.5</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Points on a segment", syllabus="5p.s6.GE01 5p.s6.GE02") %}
+  <p><span class="s67-nw">\(A(-2,3)\),</span> <span class="s67-nw">\(B(10,-3)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the point P one third of the way from A to B.</li>
+  <li><b class="pl">(b)</b>Find the point Q three quarters of the way from A to B.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(P(2,1)\) (b) \(Q(7,-1.5)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a point part of the way</p>
+  <ol class="s67-steps">
+  <li>
+  <div class="m">\(\vec{AB} = \left( \begin{array}{c}12 \\ -6\end{array}\right)\)</div></li>
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\vec{p} =\) \(\vec{a}+\tfrac{1}{3}\vec{AB} =\) \(\left( \begin{array}{c}-2 \\ 3\end{array}\right) +\left( \begin{array}{c}4 \\ -2\end{array}\right) =\) \(\left( \begin{array}{c}2 \\ 1\end{array}\right)\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\vec{q} =\) \(\vec{a}+\tfrac{3}{4}\vec{AB} =\) \(\left( \begin{array}{c}-2 \\ 3\end{array}\right) +\left( \begin{array}{c}9 \\ -4.5\end{array}\right) =\) \(\left( \begin{array}{c}7 \\ -1.5\end{array}\right)\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(P(2,1)\) (b) \(Q(7,-1.5)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> start from A: three quarters of the way is <span class="s67-nw">\(\vec{a}+\tfrac{3}{4}\vec{AB}\),</span> not <span class="s67-nw">\(\tfrac{3}{4}\vec{b}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a quadrilateral", syllabus="5p.s6.GE02 5p.s6.GE01") %}
+  <p><span class="s67-nw">\(A(-1,2)\),</span> <span class="s67-nw">\(B(3,4)\),</span> <span class="s67-nw">\(C(5,0)\),</span> <span class="s67-nw">\(D(1,-2)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that ABCD is a parallelogram.</li>
+  <li><b class="pl">(b)</b>Show that ABCD is a rhombus.</li>
+  <li><b class="pl">(c)</b>Show that its diagonals have the same length. What does this tell you about ABCD?</li>
+  <li><b class="pl">(d)</b>Find the centre of ABCD and its area.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\vec{AB} =\) \(\vec{DC} =\) \(\left( \begin{array}{c}4 \\ 2\end{array}\right)\) (b) all four sides are \(\sqrt{20}\) (c) both diagonals are <span class="s67-nw">\(\sqrt{40}\):</span> ABCD is a square (d) centre <span class="s67-nw">\((2,1)\),</span> area 20</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parallelogram, rhombus, square</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\vec{AB} =\) \(\left( \begin{array}{c}4 \\ 2\end{array}\right) ,\quad\vec{DC} =\) \(\left( \begin{array}{c}5-1 \\ 0-(-2)\end{array}\right) =\) \(\left( \begin{array}{c}4 \\ 2\end{array}\right)\)</div></li>
+  <li>
+  <p><span class="s67-nw">\(\vec{AB} = \vec{DC}\),</span> so ABCD is a parallelogram.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(AB = \sqrt{16+4} = \sqrt{20}\)</div>
+  <div class="m">\(\vec{BC} =\) \(\left( \begin{array}{c}2 \\ -4\end{array}\right) ,\quad BC =\) \(\sqrt{20}\)</div></li>
+  <li>
+  <p>Opposite sides of a parallelogram are equal, so \(CD = AB\) and <span class="s67-nw">\(DA = BC\).</span> All four sides are <span class="s67-nw">\(\sqrt{20}\),</span> so ABCD is a rhombus.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\vec{AC} =\) \(\left( \begin{array}{c}6 \\ -2\end{array}\right) ,\quad AC =\) \(\sqrt{40}\)</div>
+  <div class="m">\(\vec{BD} =\) \(\left( \begin{array}{c}-2 \\ -6\end{array}\right) ,\quad BD =\) \(\sqrt{40}\)</div></li>
+  <li>
+  <p>A rhombus whose diagonals have the same length is a square, so ABCD is a square.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>The centre is the midpoint of [AC]:</p>
+  <div class="m">\(\left( \dfrac{-1+5}{2},\dfrac{2+0}{2}\right) = (2,1)\)</div></li>
+  <li>
+  <p>Area of the square: <span class="s67-nw">\(\left( \sqrt{20}\right)^2 = 20\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\vec{AB} =\) \(\vec{DC} =\) \(\left( \begin{array}{c}4 \\ 2\end{array}\right)\) (b) all four sides are \(\sqrt{20}\) (c) both diagonals are <span class="s67-nw">\(\sqrt{40}\):</span> ABCD is a square (d) centre <span class="s67-nw">\((2,1)\),</span> area 20</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_v1",)) }}
+{% endblock %}

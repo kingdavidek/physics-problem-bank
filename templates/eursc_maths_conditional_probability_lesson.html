@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Conditional Probability – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("The laws of probability, the addition rule, the probability of A given that B happened, from tables, Venn diagrams, trees and the formula, and the test for independence.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s5.S01 6p.s5.S01">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Classical probability and its laws</summary>
+  <div class="lesson-section-body">
+    <p>When all outcomes are equally likely, \(P(A) = \frac{\text{favourable outcomes}}{\text{possible outcomes}}\). Every probability obeys:</p>
+    <p class="lesson-callout lesson-callout--formula">\(0 \le P(A) \le 1\) &nbsp;·&nbsp; \(P(\Omega) = 1\) &nbsp;·&nbsp; \(P(A') = 1 - P(A)\)</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>One letter of the word PROBABILITY is chosen at random. What is the probability that it is a B?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{1}{11}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{2}{11}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\frac{2}{9}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{1}{2}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S02 6p.s5.S01">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>The addition rule</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)</p>
+    <p>The overlap is subtracted because it was counted twice. For mutually exclusive events \(P(A \cap B) = 0\) and the probabilities just add; exhaustive events have \(P(A \cup B) = 1\).</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> One card from 52: P(heart or king) \(= \frac{13}{52} + \frac{4}{52} - \frac{1}{52} = \frac{16}{52} = \frac{4}{13}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>\(P(A) = 0.5\), \(P(B) = 0.4\) and \(P(A \cap B) = 0.2\). What is \(P(A \cup B)\)?</p>
+        <button class="btn mcq-btn" data-letter="A">0.9</button>
+        <button class="btn mcq-btn" data-letter="B">0.2</button>
+        <button class="btn mcq-btn" data-letter="C">0.7</button>
+        <button class="btn mcq-btn" data-letter="D">0.1</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S03 6p.s5.S02">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Conditional probability from a table</summary>
+  <div class="lesson-section-body">
+    <p>The probability of A <strong>given</strong> that B has happened is written \(P(A|B)\); the notation \(P_B(A)\) means the same. Knowing B shrinks the possible outcomes to those in B.</p>
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th></th><th>Glasses</th><th>No glasses</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><th>Girls</th><td>24</td><td>76</td><td>100</td></tr>
+        <tr><th>Boys</th><td>16</td><td>84</td><td>100</td></tr>
+        <tr><th>Total</th><td>40</td><td>160</td><td>200</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> P(glasses | girl) \(= \frac{24}{100} = 0.24\): only the girls' row counts. P(girl | glasses) \(= \frac{24}{40} = 0.6\): only the glasses column counts. The two are not the same.</p>
+    </div>
+    <p>A Venn diagram works the same way: \(P(A|B)\) is the part of B inside A, divided by all of B.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>Of 120 pupils, 70 are in S5, and 30 of these play an instrument; 50 pupils in all play one. A pupil chosen at random is in S5. What is P(plays | S5)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{3}{7}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{3}{5}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\frac{1}{4}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{7}{12}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S03 6p.s5.S02">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Trees and the formula</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(P(A|B) = \frac{P(A \cap B)}{P(B)}\) &nbsp;⇔&nbsp; \(P(A \cap B) = P(B) \cdot P(A|B)\)</p>
+    <p>In a tree, the branches of the second stage are conditional probabilities: each holds given the branch before it.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> P(rain) = 0.3, P(late | rain) = 0.4, P(late | no rain) = 0.1. Then P(late) \(= 0.3 \cdot 0.4 + 0.7 \cdot 0.1 = 0.19\), and P(rain | late) \(= \frac{0.12}{0.19} \approx 0.63\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>\(P(A \cap B) = 0.12\) and \(P(B) = 0.4\). What is \(P(A|B)\)?</p>
+        <button class="btn mcq-btn" data-letter="A">0.048</button>
+        <button class="btn mcq-btn" data-letter="B">0.52</button>
+        <button class="btn mcq-btn" data-letter="C">0.28</button>
+        <button class="btn mcq-btn" data-letter="D">0.3</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.S04 6p.s5.S03">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Independent events</summary>
+  <div class="lesson-section-body">
+    <p>A and B are <strong>independent</strong> when knowing B does not change the probability of A: \(P(A|B) = P(A)\). With the formula above this is the test</p>
+    <p class="lesson-callout lesson-callout--formula">\(P(A \cap B) = P(A) \cdot P(B)\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(P(A) = 0.5\), \(P(B) = 0.3\), \(P(A \cap B) = 0.15 = 0.5 \cdot 0.3\): independent. In the glasses table, P(glasses | girl) = 0.24 but P(glasses) = 0.2, so wearing glasses and being a girl are not independent there.</p>
+    </div>
+    <p class="lesson-callout lesson-callout--warning">Independent is not the same as mutually exclusive: two mutually exclusive events with positive probabilities are never independent.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>\(P(A) = 0.6\), \(P(B) = 0.5\) and \(P(A \cap B) = 0.2\). Which is true?</p>
+        <button class="btn mcq-btn" data-letter="A">independent, not mutually exclusive</button>
+        <button class="btn mcq-btn" data-letter="B">mutually exclusive, not independent</button>
+        <button class="btn mcq-btn" data-letter="C">neither independent nor mutually exclusive</button>
+        <button class="btn mcq-btn" data-letter="D">both independent and mutually exclusive</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Rules</h4>
+      <ul>
+        <li>\(P(A') = 1 - P(A)\)</li>
+        <li>\(P(A \cup B) = P(A) + P(B) - P(A \cap B)\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Conditional</h4>
+      <ul>
+        <li>\(P(A|B) = P_B(A) = \frac{P(A \cap B)}{P(B)}\)</li>
+        <li>\(P(A|B) \ne P(B|A)\) in general</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Independent</h4>
+      <ul>
+        <li>\(P(A \cap B) = P(A) \cdot P(B)\)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

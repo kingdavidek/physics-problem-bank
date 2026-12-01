@@ -1,0 +1,581 @@
+{#- 3p_derivative: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F5_Derivative_Function_v2.html, all five key ideas
+    and all twelve questions. Phase 3 pilot (plan, section 17): Quick Checks from maths67_bank.BANKS, syllabus lines on
+    every section and card, additions marked data-origin="added". Waiting for David's review. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
+
+{{ S.hero("From slopes at single points to a whole new function: the derivative f′. The power rule for xⁿ, derivatives of polynomials, reading graphs of f and f′, and motion.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "The derivative f′: the slope of the tangent at every point", syllabus="3p.s6.AN11 3p.s6.AN12", checks=("slope_x2_at_4",),
+               graph=("explorer", "derivFn", "s6_m3_f5"),
+               caption="Move <i>x</i> along the curve. The purple point shows the slope of the tangent at <i>x</i>, and as <i>x</i> moves these points draw the graph of the derivative <i>f</i>′. Notice that for <i>y</i> = <i>x</i>² they lie on the line <i>y</i> = 2<i>x</i>.", open=True) %}
+  <ul>
+  <li>The <b>derivative</b> <i>f</i>′(<i>x</i>) is the slope of the tangent to the graph at <i>x</i> (see the lesson on rates of change). The slope is also called the gradient.</li>
+  <li>Finding the slope for every <i>x</i> gives a new function, the <b>derivative function</b> <i>f</i>′. It is also written d<i>y</i>/d<i>x</i>, read “d y by d x”.</li>
+  <li>If you are asked for the slope at <i>x</i> = <i>a</i>, put <i>a</i> into <i>f</i>′(<i>x</i>). For the equation of the tangent there, use the formula in the box.</li>
+  <li>If you are asked where the slope is a given number <i>m</i>:
+  <ul class="s67-stp">
+  <li><b>Step 1:</b> solve <span class="s67-nw"><i>f</i>′(<i>x</i>) = <i>m</i></span>.</li>
+  <li><b>Step 2:</b> put each <i>x</i> into <i>f</i> to get the point.</li></ul>
+  A horizontal tangent has slope 0.</li>
+  <li>If a GDC is allowed and you need the slope at one point, use the derivative command (d/d<i>x</i> or nDeriv). The GDC can also draw the graph of <i>f</i>′.</li>
+  <li>In a word problem, the units of <i>f</i>′(<i>x</i>) are the units of <i>y</i> per unit of <i>x</i>, for example metres per second.</li>
+  </ul>
+  <div class="s67-key">\(f'(x)\) = slope of the tangent at \(x\)    \(\dfrac{dy}{dx} = f'(x)\)<br>\(f(x) = x^2\) gives \(f'(x) = 2x\)<br>Tangent at <span class="s67-nw">\(x = a\):</span> \(y = f'(a)\,(x-a)+f(a)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(f(x) = x^2\),</span> so <span class="s67-nw">\(f'(x) = 2x\).</span></p>
+  <p>Slope at <span class="s67-nw">\(x = 3\):</span> <span class="s67-nw">\(f'(3) = 2\times 3 = 6\).</span> Since <span class="s67-nw">\(f(3) = 9\),</span> the tangent is <span class="s67-nw">\(y = 6(x-3)+9\),</span> that is <span class="s67-nw">\(y = 6x-9\).</span></p>
+  <p>Where is the slope \(-4\)? Solve <span class="s67-nw">\(2x = -4\),</span> so <span class="s67-nw">\(x = -2\).</span> Then <span class="s67-nw">\(f(-2) = 4\),</span> so the point is <span class="s67-nw">\((-2,\,4)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(f'(3)\) is the slope at <span class="s67-nw">\(x = 3\),</span> not the height <span class="s67-nw">\(f(3)\).</span> The point on the graph is <span class="s67-nw">\((3,\,f(3))\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For <span class="s67-nw">\(f(x) = x^2\),</span> find \(f'(5)\) and the equation of the tangent at <span class="s67-nw">\(x = 5\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(5) = 2\times 5 = 10\) and <span class="s67-nw">\(f(5) = 25\),</span> so <span class="s67-nw">\(y = 10(x-5)+25\),</span> that is <span class="s67-nw">\(y = 10x-25\).</span></details></li>
+  <li>For <span class="s67-nw">\(f(x) = x^2\),</span> find the point where the slope of the tangent is <span class="s67-nw">\(-6\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(2x = -6\),</span> so <span class="s67-nw">\(x = -3\).</span> <span class="s67-nw">\(f(-3) = 9\),</span> so the point is <span class="s67-nw">\((-3,\,9)\).</span></details></li>
+  <li><span class="s67-calc">calc</span> Use your GDC to find \(f'(2)\) for <span class="s67-nw">\(f(x) = x^3-x\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>The GDC gives <span class="s67-nw">\(f'(2) = 11\).</span> (Check with Key idea 3: <span class="s67-nw">\(f'(x) = 3x^2-1\),</span> and <span class="s67-nw">\(3\times 4-1 = 11\).)</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Differentiating powers of x: the power rule", syllabus="3p.s6.AN13 3p.s6.AN14 3p.s6.AN15", checks=("power_m2x4",),
+               graph=("explorer", "powerRule", "s6_m3_f5"),
+               caption="Choose the power <i>n</i> and the number in front <i>a</i>, then move <i>x</i>. Compare the slope from the power rule with the slope measured on the graph: they agree.") %}
+  <ul>
+  <li>If you are asked to differentiate a power of <i>x</i>:
+  <ul class="s67-stp">
+  <li><b>Step 1:</b> bring the power down in front.</li>
+  <li><b>Step 2:</b> lower the power by 1.</li></ul></li>
+  <li>A number in front of the power stays in front: multiply it by the power.</li>
+  <li>The derivative of a constant (a number on its own) is 0, because its graph is a horizontal line with slope 0.</li>
+  <li data-origin="added">Why the rule works, for \(x^2\): the secant from \(x\) to \(x+h\) has slope \(\dfrac{(x+h)^2-x^2}{h} =\) \(\dfrac{2xh+h^2}{h} =\) <span class="s67-nw">\(2x+h\).</span> As \(h\) gets close to 0, this becomes the slope of the tangent, <span class="s67-nw">\(2x\).</span> The same working gives \(3x^2\) for <span class="s67-nw">\(x^3\),</span> and \(n\,x^{n-1}\) for <span class="s67-nw">\(x^n\).</span></li>
+  </ul>
+  <div class="s67-key">\((k)' = 0\)    \((x^n)' = n\,x^{n-1}\)    \((a\,x^n)' = a\,n\,x^{n-1}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> <span class="s67-nw">\((x^4)' = 4x^3\).</span> And <span class="s67-nw">\((x)' = 1\),</span> because \(x = x^1\) and <span class="s67-nw">\(1\cdot x^0 = 1\).</span></p>
+  <p><b>Example 2.</b> <span class="s67-nw">\((4x^3)' = 4\cdot 3x^2 = 12x^2\),</span> \(\left( \tfrac{x^4}{2}\right)' =\) \(\tfrac{1}{2}\cdot 4x^3 =\) \(2x^3\) and <span class="s67-nw">\((-2x)' = -2\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> lower the power by 1: <span class="s67-nw">\((x^3)' = 3x^2\),</span> not <span class="s67-nw">\(3x^3\).</span> And <span class="s67-nw">\((3x)' = 3\),</span> not <span class="s67-nw">\(3x\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Differentiate <span class="s67-nw">\(f(x) = -4x^5\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(f'(x) = -4\cdot 5x^4 = -20x^4\).</span></details></li>
+  <li>Differentiate <span class="s67-nw">\(y = 7\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>0, because 7 is a constant.</details></li>
+  <li>Differentiate <span class="s67-nw">\(y = \dfrac{x^6}{3}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\tfrac{1}{3}\cdot 6x^5 = 2x^5\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Differentiating a polynomial term by term", syllabus="3p.s6.AN16 3p.s6.AN15", checks=("vertex_by_derivative",),
+               graph=("explorer", "polyDeriv", "s6_m3_f5"),
+               caption="Change <i>a</i>, <i>b</i> and <i>c</i>, then move <i>x</i>. The purple line is the graph of <i>f</i>′: where it is below the <i>x</i>-axis the parabola is decreasing, and where it is above, the parabola is increasing. Notice that <i>f</i>′ = 0 exactly under the vertex.") %}
+  <ul>
+  <li>To differentiate a polynomial, differentiate each term separately and add the results. A constant term gives 0.</li>
+  <li>If the function has brackets or a number in the denominator, first write it as a sum of terms like 5<i>x</i>³:
+  <ul class="s67-stp">
+  <li><b>Step 1:</b> expand the brackets.</li>
+  <li><b>Step 2:</b> if the denominator is a number, divide each term by it.</li>
+  <li><b>Step 3:</b> differentiate each term.</li></ul></li>
+  <li>If you are asked for the vertex of a parabola, you can use the derivative, because the tangent at the vertex is horizontal:
+  <ul class="s67-stp">
+  <li><b>Step 1:</b> solve <span class="s67-nw"><i>f</i>′(<i>x</i>) = 0</span> to get the <i>x</i>-coordinate of the vertex.</li>
+  <li><b>Step 2:</b> put this <i>x</i> into <i>f</i> to get the <i>y</i>-coordinate.</li></ul></li>
+  </ul>
+  <div class="s67-key">\((ax^2+bx+c)' = 2ax+b\)<br>Vertex: \(2ax+b = 0\) gives \(x = -\frac{b}{2a}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> <span class="s67-nw">\(f(x) = 4x^3-5x^2+2x-7\),</span> so <span class="s67-nw">\(f'(x) = 12x^2-10x+2\).</span> The constant \(-7\) gives 0.</p>
+  <p><b>Example 2.</b> Expand first: <span class="s67-nw">\(x(x+5) = x^2+5x\),</span> so the derivative is <span class="s67-nw">\(2x+5\).</span> Divide first: <span class="s67-nw">\(\dfrac{x^4-2x}{2} = \tfrac{1}{2}x^4-x\),</span> so the derivative is <span class="s67-nw">\(2x^3-1\).</span></p>
+  <p><b>Example 3.</b> The vertex of <span class="s67-nw">\(f(x) = x^2-6x+5\):</span> <span class="s67-nw">\(f'(x) = 2x-6 = 0\),</span> so <span class="s67-nw">\(x = 3\).</span> Then <span class="s67-nw">\(f(3) = 9-18+5 = -4\),</span> so the vertex is <span class="s67-nw">\((3,\,-4)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \((x+1)^2\) is not <span class="s67-nw">\(x^2+1\).</span> Expand it to \(x^2+2x+1\) before you differentiate.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Differentiate <span class="s67-nw">\(f(x) = x^3-6x^2+5\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(f'(x) = 3x^2-12x\).</span> The constant 5 gives 0.</details></li>
+  <li>Use the derivative to find the vertex of <span class="s67-nw">\(y = x^2+6x+1\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(2x+6 = 0\),</span> so <span class="s67-nw">\(x = -3\).</span> Then <span class="s67-nw">\(y = 9-18+1 = -8\),</span> so the vertex is <span class="s67-nw">\((-3,\,-8)\).</span></details></li>
+  <li><span class="s67-nw">\(f(x) = ax^2+bx\),</span> with \(f'(0) = 1\) and <span class="s67-nw">\(f'(1) = 5\).</span> Find \(a\) and <span class="s67-nw">\(b\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(f'(x) = 2ax+b\).</span> <span class="s67-nw">\(f'(0) = b = 1\),</span> and <span class="s67-nw">\(f'(1) = 2a+1 = 5\),</span> so <span class="s67-nw">\(a = 2\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, first part (split at David's review, 2026-11-28) -#}
+{% call S.idea(4, "Sketching the graph of f′ from the graph of f", syllabus="3p.s6.AN17 3p.s6.AN11", checks=("fprime_negative",),
+               graph=("explorer", "fToFprime", "s6_m3_f5"),
+               caption="Pick a function and move <i>x</i>. Where <i>f</i> is increasing (green), the graph of <i>f</i>′ is above the <i>x</i>-axis; where <i>f</i> is decreasing (orange), it is below. Notice that <i>f</i>′ = 0 at the turning points of <i>f</i>.") %}
+  <p>If you are asked to sketch the graph of <i>f</i>′ from the graph of <i>f</i>:</p>
+  <ul>
+  <li><b>Step 1:</b> mark the <i>x</i> of each turning point of <i>f</i> (a maximum or a minimum of the graph). There <i>f</i>′ = 0, so these are the <i>x</i>-intercepts of the graph of <i>f</i>′ (also called its zeros).</li>
+  <li><b>Step 2:</b> use the table in the box to decide where the graph of <i>f</i>′ is above or below the <i>x</i>-axis.</li>
+  <li><b>Step 3:</b> join the points with a smooth curve. If <i>f</i> is a cubic, <i>f</i>′ is a quadratic, so its graph is a parabola. If <i>f</i> is a quadratic, the graph of <i>f</i>′ is a straight line.</li>
+  </ul>
+  <div class="s67-key">
+  <table class="s67-data" style="width:100%"><tbody>
+  <tr><th>graph of \(f\)</th><th>graph of \(f'\)</th></tr>
+  <tr><td>increasing (going up)</td><td>above the \(x\)-axis: \(f'(x)>0\)</td></tr>
+  <tr><td>decreasing (going down)</td><td>below the \(x\)-axis: \(f'(x)&lt;0\)</td></tr>
+  <tr><td>turning point (maximum or minimum)</td><td>meets the \(x\)-axis: \(f'(x) = 0\)</td></tr>
+  <tr><td>steepest going up / going down</td><td>highest point / lowest point</td></tr></tbody></table></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(f(x) = \tfrac{1}{2}(x^3-3x)\),</span> so <span class="s67-nw">\(f'(x) = \tfrac{3}{2}(x^2-1)\).</span></p>
+  <p>The turning points of \(f\) at \(x = -1\) and \(x = 1\) are the \(x\)-intercepts of the graph of <span class="s67-nw">\(f'\).</span></p>
+  <p>\(f\) decreases most steeply at <span class="s67-nw">\(x = 0\),</span> where the graph of \(f'\) has its lowest point, <span class="s67-nw">\(f'(0) = -1.5\).</span> \(f\) is a cubic, so the graph of \(f'\) is a parabola.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(f'(x) = 0\) at the turning points of <span class="s67-nw">\(f\),</span> not where the graph of \(f\) crosses the \(x\)-axis.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A cubic \(f\) has a maximum at \(x = -2\) and a minimum at <span class="s67-nw">\(x = 1\).</span> For which \(x\) is \(f'(x)&lt;0\)? 
+  <details class="s67-ans"><summary>Answer</summary>\(f\) is decreasing between the maximum and the minimum, so \(f'(x)&lt;0\) for <span class="s67-nw">\(-2&lt;x&lt;1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, second part -#}
+{% call S.idea(5, "Reading the graph of f′ to describe f", syllabus="3p.s6.AN17", checks=("fprime_sign_change",),
+               figure_name="3p_derivative_read_fprime",
+               caption="The graph of <i>f</i>′(<i>x</i>) = <i>x</i>² − <i>x</i> − 2. Where it is above the <i>x</i>-axis, <i>f</i> increases; where it is below, <i>f</i> decreases. Where it crosses the <i>x</i>-axis, <i>f</i> has a turning point.") %}
+  <ul>
+  <li>If you are given the graph of <i>f</i>′, use the table of Key idea 4 the other way round to find where <i>f</i> is increasing or decreasing. Where <i>f</i>′ changes from positive to negative, <i>f</i> has a maximum; where it changes from negative to positive, <i>f</i> has a minimum.</li>
+  <li>The graph of <i>f</i>′ does not tell you how high the graph of <i>f</i> is, because <i>f</i>(<i>x</i>), <i>f</i>(<i>x</i>) + 1 and <i>f</i>(<i>x</i>) − 3 all have the same derivative.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(f'(x)>0\): \(f\) increasing<br>\(f'(x)&lt;0\): \(f\) decreasing<br>\(f'\) changes from + to −: maximum of \(f\)<br>\(f'\) changes from − to +: minimum of \(f\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> The graph shows \(f'(x) =\) \(x^2-x-2 =\) <span class="s67-nw">\((x+1)(x-2)\).</span> Describe \(f\).</p>
+  <p>The graph of \(f'\) crosses the \(x\)-axis at \(x = -1\) and <span class="s67-nw">\(x = 2\).</span></p>
+  <p>\(f'(x)>0\) for \(x&lt;-1\) and <span class="s67-nw">\(x>2\):</span> there \(f\) is increasing. \(f'(x)&lt;0\) for <span class="s67-nw">\(-1&lt;x&lt;2\):</span> there \(f\) is decreasing.</p>
+  <p>At \(x = -1\), \(f'\) changes from + to −, so \(f\) has a maximum. At <span class="s67-nw">\(x = 2\),</span> it changes from − to +, so \(f\) has a minimum.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the turning points of \(f\) are where the graph of \(f'\) crosses the \(x\)-axis, not where the graph of \(f'\) has its own lowest or highest point. There, \(f\) is steepest.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The graph of \(f'\) is above the \(x\)-axis for \(x&lt;1\) and below it for <span class="s67-nw">\(x>1\).</span> Is \(x = 1\) a maximum or a minimum of \(f\)? 
+  <details class="s67-ans"><summary>Answer</summary>\(f'\) changes from positive to negative, so \(f\) increases and then decreases: \(x = 1\) is a maximum.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(6, "Motion on a line: velocity and acceleration from the position", syllabus="3p.s6.AN12 3p.s6.AN11", checks=("acceleration",),
+               graph=("explorer", "motion", "s6_m3_f5"),
+               caption="Pick a motion, then move <i>t</i> or press ▶ Play. Notice that the particle on the top line moves to the right while <i>v</i> is positive, stops when <i>v</i> = 0, and moves to the left while <i>v</i> is negative.") %}
+  <p>An object moves along a line. Its position at time <i>t</i> is <i>s</i>(<i>t</i>).</p>
+  <ul>
+  <li>If you are given the position <i>s</i>(<i>t</i>), differentiate once to get the velocity <i>v</i>(<i>t</i>), and again to get the acceleration <i>a</i>(<i>t</i>).</li>
+  <li>If <i>v</i> is positive, the object moves in the positive direction (to the right). If <i>v</i> is negative, it moves in the negative direction (to the left). If <i>v</i> = 0, it is at rest for an instant.</li>
+  <li>If <i>a</i> and <i>v</i> have the same sign, the object is speeding up. If they have opposite signs, it is slowing down.</li>
+  <li>If you are asked for the total distance travelled:
+  <ul class="s67-stp">
+  <li><b>Step 1:</b> find the times when <i>v</i> = 0.</li>
+  <li><b>Step 2:</b> find <i>s</i> at these times and at the start and the end.</li>
+  <li><b>Step 3:</b> add the distances of the parts.</li></ul></li>
+  </ul>
+  <div class="s67-key">velocity \(v(t) = s'(t)\)    acceleration \(a(t) = v'(t)\)    <span class="s67-nw">speed \(= |v|\)</span><br>units: \(s\) in m, \(v\) in m/s, \(a\) in m/s²</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(s(t) = t^3-9t^2+24t\),</span> in metres and seconds.</p>
+  <p>\(v(t) =\) \(3t^2-18t+24 =\) \(3(t-2)(t-4)\) m/s and \(a(t) = 6t-18\) m/s².</p>
+  <p>\(v = 0\) at \(t = 2\) and <span class="s67-nw">\(t = 4\):</span> it is at rest at \(s(2) = 20\) m and at \(s(4) = 16\) m.</p>
+  <p>\(v&lt;0\) for <span class="s67-nw">\(2&lt;t&lt;4\),</span> so it moves in the negative direction then.</p>
+  <p>Distance in the first 4 s: \(20+4 = 24\) m, although it ends 16 m from the start.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the distance travelled is not always the final position. Add the parts where the object goes back.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(s(t) = t^2-4t\).</span> Find \(v(t)\) and the time when the object is at rest. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(v(t) = 2t-4 = 0\),</span> so it is at rest at \(t = 2\) s.</details></li>
+  <li><span class="s67-nw">\(v(t) = 8-2t\).</span> When is the object at rest? Is it speeding up or slowing down at \(t = 3\)? 
+  <details class="s67-ans"><summary>Answer</summary>\(8-2t = 0\) at \(t = 4\) s. At <span class="s67-nw">\(t = 3\):</span> \(v = 2>0\) and <span class="s67-nw">\(a = -2&lt;0\).</span> The signs are opposite, so it is slowing down.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Using the rules", syllabus="3p.s6.AN13 3p.s6.AN14 3p.s6.AN16") %}
+  <p>Find the derivative of each expression.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(5x^3\)</li>
+  <li><b class="pl">(b)</b>\(-2x^4\)</li>
+  <li><b class="pl">(c)</b>\(7\)</li>
+  <li><b class="pl">(d)</b>\(x\)</li>
+  <li><b class="pl">(e)</b>\(\tfrac{1}{2}x^2\)</li>
+  <li><b class="pl">(f)</b>\(4x^2-3x+1\)</li>
+  <li><b class="pl">(g)</b>\(x^3-2x^2+5x-9\)</li>
+  <li><b class="pl">(h)</b>\(\tfrac{x^5}{10}\)</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">power rule, term by term</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(5x^3\)</li>
+  <li>
+  <p>\(5\cdot 3x^2 = 15x^2\).</p></li>
+  <li class="part">(b) \(-2x^4\)</li>
+  <li>
+  <p>\(-2\cdot 4x^3 = -8x^3\).</p></li>
+  <li class="part">(c) \(7\)</li>
+  <li>
+  <p>A constant gives 0.</p></li>
+  <li class="part">(d) \(x\)</li>
+  <li>
+  <p>\(x = x^1\), so the derivative is \(1\cdot x^0 = 1\).</p></li>
+  <li class="part">(e) \(\frac{1}{2}x^2\)</li>
+  <li>
+  <p>\(\tfrac{1}{2}\cdot 2x = x\).</p></li>
+  <li class="part">(f) \(4x^2-3x+1\)</li>
+  <li>
+  <p>\(8x-3\). The constant 1 gives 0.</p></li>
+  <li class="part">(g) \(x^3-2x^2+5x-9\)</li>
+  <li>
+  <p>\(3x^2-4x+5\).</p></li>
+  <li class="part">(h) \(\frac{x^5}{10}\)</li>
+  <li>
+  <p>\(\tfrac{1}{10}\cdot 5x^4 = \tfrac{1}{2}x^4\), that is \(\dfrac{x^4}{2}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Expand first", syllabus="3p.s6.AN16") %}
+  <p>Write each expression as a sum of powers of \(x\), then differentiate it.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\((x+2)(x-3)\)</li>
+  <li><b class="pl">(b)</b>\(x^2(x-4)\)</li>
+  <li><b class="pl">(c)</b>\((2x-1)^2\)</li>
+  <li><b class="pl">(d)</b>\(\dfrac{x^3+6x}{3}\)</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expand or divide, then differentiate</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\((x+2)(x-3) =\) \(x^2-3x+2x-6 =\) \(x^2-x-6\).</p></li>
+  <li>
+  <p>Derivative: \(2x-1\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(x^2(x-4) = x^3-4x^2\).</p></li>
+  <li>
+  <p>Derivative: \(3x^2-8x\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\((2x-1)^2 = 4x^2-4x+1\).</p></li>
+  <li>
+  <p>Derivative: \(8x-4\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Divide each term by 3: \(\dfrac{x^3+6x}{3} = \tfrac{1}{3}x^3+2x\).</p></li>
+  <li>
+  <p>Derivative: \(\tfrac{1}{3}\cdot 3x^2+2 = x^2+2\).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (c), \((2x-1)^2\) is not \(4x^2+1\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Slopes at given points", syllabus="3p.s6.AN12 3p.s6.AN16") %}
+  <p>\(f(x) = x^3-4x\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(f'(x)\), \(f'(2)\) and \(f'(-1)\).</li>
+  <li><b class="pl">(b)</b>Find the points of the graph where the slope of the tangent is 8.</li>
+  <li><b class="pl">(c)</b>Find the points where the tangent is horizontal.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solve f′(x) = m</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f'(x) = 3x^2-4\).</p></li>
+  <li>
+  <p>\(f'(2) = 12-4 = 8\) and \(f'(-1) = 3-4 = -1\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Solve \(3x^2-4 = 8\): \(3x^2 = 12\), \(x^2 = 4\), so \(x = 2\) or \(x = -2\).</p></li>
+  <li>
+  <p>\(f(2) = 8-8 = 0\) and \(f(-2) = -8+8 = 0\). The points are \((2,0)\) and \((-2,0)\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Horizontal tangent: solve \(3x^2-4 = 0\), so \(x^2 = \tfrac{4}{3}\).</p></li>
+  <li>
+  <p>\(x =\) \(\tfrac{2}{\sqrt{3}} =\) \(\tfrac{2\sqrt{3}}{3}\approx 1.155\) or \(x = -\tfrac{2\sqrt{3}}{3}\approx-1.155\).</p></li>
+  <li>
+  <p>\(f\!\left( \tfrac{2\sqrt{3}}{3}\right) = -\tfrac{16\sqrt{3}}{9}\approx-3.079\) and \(f\!\left( -\tfrac{2\sqrt{3}}{3}\right) = \tfrac{16\sqrt{3}}{9}\approx 3.079\).</p></li>
+  <li>
+  <p>The points are about \((1.155,\,-3.079)\) and \((-1.155,\,3.079)\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "dy/dx notation", syllabus="3p.s6.AN12 3p.s6.AN16") %}
+  <p>\(y = 3x^2-\dfrac{x^4}{2}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(\dfrac{dy}{dx}\) and its value when \(x = 1\).</li>
+  <li><b class="pl">(b)</b>Solve \(\dfrac{dy}{dx} = 0\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">power rule, solving dy/dx = 0</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\dfrac{dy}{dx} =\) \(6x-\tfrac{1}{2}\cdot 4x^3 =\) \(6x-2x^3\).</p></li>
+  <li>
+  <p>At \(x = 1\): \(6-2 = 4\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(6x-2x^3 = 0\). Take out the common factor: \(2x(3-x^2) = 0\).</p></li>
+  <li>
+  <p>\(x = 0\) or \(x^2 = 3\): \(x = 0\), \(x = \sqrt{3}\approx 1.73\) or \(x = -\sqrt{3}\approx-1.73\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Tangent with the derivative", syllabus="3p.s6.AN12 3p.s6.AN16") %}
+  <p>\(f(x) = x^2-4x+1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the equation of the tangent at x = 3.</li>
+  <li><b class="pl">(b)</b>Find the point where the tangent is horizontal. What is this point of the parabola called?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">equation of a tangent</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f'(x) = 2x-4\), so \(f'(3) = 2\). And \(f(3) = 9-12+1 = -2\).</p></li>
+  <li>
+  <p>\(y = 2(x-3)+(-2)\), so \(y = 2x-8\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Set \(f'(x) = 0\): \(2x-4 = 0\), so \(x = 2\). \(f(2) = 4-8+1 = -3\).</p></li>
+  <li>
+  <p>The tangent is horizontal at \((2,-3)\). This is the vertex of the parabola (its lowest point, because it opens up).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "The vertex by derivative", syllabus="3p.s6.AN16") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that for \(f(x) = ax^2+bx+c\), \(f'(x) = 0\) exactly when \(x = -\frac{b}{2a}\).</li>
+  <li><b class="pl">(b)</b>Use the derivative to find the vertex of \(y = 3x^2-12x+5\). Is it a maximum or a minimum?</li>
+  <li><b class="pl">(c)</b>Find the vertex of \(y = -2x^2+6x\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">f′(x) = 0 at the vertex</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f'(x) = 2ax+b\).</p></li>
+  <li>
+  <p>\(2ax+b = 0\) gives \(2ax = -b\), so \(x = -\dfrac{b}{2a}\) (a quadratic has \(a\ne 0\)). This is the only solution.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\dfrac{dy}{dx} = 6x-12\). Set it to 0: \(x = 2\). \(y = 12-24+5 = -7\).</p></li>
+  <li>
+  <p>The vertex is \((2,-7)\). It is a minimum: \(a = 3>0\), so the parabola opens up.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\dfrac{dy}{dx} = -4x+6\). Set it to 0: \(x = 1.5\). \(y = -2\times 2.25+9 = 4.5\).</p></li>
+  <li>
+  <p>The vertex is \((1.5,\,4.5)\), a maximum (\(a = -2&lt;0\)).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "From f to f′", syllabus="3p.s6.AN17") %}
+  <p>The graph of a function \(f\) is shown. Its turning points are at \(x = -1\) and \(x = 3\).</p>
+  <div class="s67-fig">
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/3p_derivative_q7.svg' %}</figure></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the intervals where \(f'(x)\) is positive and where it is negative, and the \(x\)-intercepts of the graph of <span class="s67-nw">\(f'\).</span></li>
+  <li><b class="pl">(b)</b>Sketch the graph of <span class="s67-nw">\(f'\).</span> At which \(x\) does it have its lowest point? Explain this using the graph of <span class="s67-nw">\(f\).</span></li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sketching f′ from f</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f\) increases for \(x&lt;-1\): \(f'(x)>0\) there.</p></li>
+  <li>
+  <p>\(f\) decreases for \(-1&lt;x&lt;3\): \(f'(x)&lt;0\) there.</p></li>
+  <li>
+  <p>\(f\) increases for \(x>3\): \(f'(x)>0\) there.</p></li>
+  <li>
+  <p>The turning points give the x-intercepts of the graph of \(f'\): \(x = -1\) and \(x = 3\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f\) is a cubic, so the graph of \(f'\) is a parabola. It is above the x-axis, meets it at \(x = -1\), goes below, meets it again at \(x = 3\) and goes above: it opens up.</p></li>
+  <li>
+  <p>A parabola is symmetric, so its lowest point is halfway between −1 and 3, at \(x = 1\).</p></li>
+  <li>
+  <p>On the graph of \(f\), \(x = 1\) is where \(f\) goes down most steeply: the slope is most negative there.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "From f′ to f", syllabus="3p.s6.AN17") %}
+  <p>The graph shows the <b>derivative</b> \(f'\) of a function \(f\).</p>
+  <div class="s67-fig">
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/3p_derivative_q8.svg' %}</figure></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>On which interval is \(f\) increasing, and on which interval is it decreasing?</li>
+  <li><b class="pl">(b)</b>At which \(x\) does \(f\) have a turning point? Is it a maximum or a minimum?</li>
+  <li><b class="pl">(c)</b>Which of these functions could be \(f\): \(x^2-4x+1\),  \(4x-x^2\),  \(x^2+4x\),  \(x^2-4x-7\)? More than one may be correct. Explain your choice.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reading f from f′</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The line meets the x-axis at \(x = 2\). It is below the axis for \(x&lt;2\) and above it for \(x>2\).</p></li>
+  <li>
+  <p>So \(f\) is decreasing for \(x&lt;2\) and increasing for \(x>2\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f'(2) = 0\) and \(f'\) changes from negative to positive: \(f\) has a minimum at \(x = 2\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The line goes through \((0,-4)\) and \((2,0)\): slope 2, so \(f'(x) = 2x-4\).</p></li>
+  <li>
+  <p>Derivatives: \((x^2-4x+1)' = 2x-4\) ✓, \((4x-x^2)' = 4-2x\) ✗, \((x^2+4x)' = 2x+4\) ✗, \((x^2-4x-7)' = 2x-4\) ✓.</p></li>
+  <li>
+  <p>So \(f\) could be \(x^2-4x+1\) or \(x^2-4x-7\). They differ only by a constant, so they have the same derivative.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Finding coefficients", syllabus="3p.s6.AN16") %}
+  <p>\(f(x) = ax^2+bx\), where \(a\) and \(b\) are numbers, with \(f'(1) = 4\) and \(f'(2) = 10\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(f'(x)\) in terms of \(a\) and \(b\).</li>
+  <li><b class="pl">(b)</b>Find \(a\) and \(b\).</li>
+  <li><b class="pl">(c)</b>Find the \(x\)-coordinate of the vertex of the graph of \(f\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">two equations for a and b</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f'(x) = 2ax+b\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f'(1) = 4\): \(2a+b = 4\). \(f'(2) = 10\): \(4a+b = 10\).</p></li>
+  <li>
+  <p>Subtract the first equation from the second: \(2a = 6\), so \(a = 3\).</p></li>
+  <li>
+  <p>Then \(6+b = 4\), so \(b = -2\). Check: \(4\times 3-2 = 10\). ✓</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(f'(x) = 6x-2 = 0\), so \(x = \tfrac{1}{3}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "A particle on a line", syllabus="3p.s6.AN12") %}
+  <p>A particle moves on a line; its position is \(s(t) = t^3-6t^2+9t\) metres at time \(t\) s, \(0\le t\le 5\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the velocity \(v(t)\) and the acceleration \(a(t)\).</li>
+  <li><b class="pl">(b)</b>Find the times when the particle is at rest, and its position at each of these times.</li>
+  <li><b class="pl">(c)</b>For which values of \(t\) is it moving in the negative direction?</li>
+  <li><b class="pl">(d)</b>Find the total distance travelled in the 5 seconds.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">velocity, acceleration, distance</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(v(t) = s'(t) = 3t^2-12t+9\) m/s.</p></li>
+  <li>
+  <p>\(a(t) = v'(t) = 6t-12\) m/s².</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>At rest: \(v = 0\). \(3t^2-12t+9 =\) \(3(t^2-4t+3) =\) \(3(t-1)(t-3) =\) \(0\), so \(t = 1\) or \(t = 3\).</p></li>
+  <li>
+  <p>\(s(1) = 1-6+9 = 4\) m and \(s(3) = 27-54+27 = 0\) m.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Negative direction: \(v&lt;0\). \(v\) is a parabola that opens up with zeros 1 and 3, so \(v&lt;0\) for \(1&lt;t&lt;3\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(s(0) = 0\), \(s(1) = 4\), \(s(3) = 0\), \(s(5) = 125-150+45 = 20\).</p></li>
+  <li>
+  <p>Parts: 0 to 1 s: 4 m; 1 to 3 s: 4 m (back); 3 to 5 s: 20 m.</p></li>
+  <li>
+  <p>Total distance: \(4+4+20 = 28\) m.</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> the distance is not \(s(5)-s(0) = 20\) m, because the particle turns back at \(t = 1\) and \(t = 3\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Velocity and acceleration", syllabus="3p.s6.AN12") %}
+  <p>The velocity of a cyclist is \(v(t) = 12t-3t^2\) m/s, \(0\le t\le 4\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the acceleration \(a(t)\).</li>
+  <li><b class="pl">(b)</b>When is the acceleration zero? What is the velocity then?</li>
+  <li><b class="pl">(c)</b>For which values of \(t\) is the cyclist slowing down? At what time does she stop?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">speeding up or slowing down</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(a(t) = v'(t) = 12-6t\) m/s².</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(12-6t = 0\), so \(t = 2\) s.</p></li>
+  <li>
+  <p>\(v(2) = 24-12 = 12\) m/s (her greatest velocity).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(v(t) = 3t(4-t)\) is positive for \(0&lt;t&lt;4\).</p></li>
+  <li>
+  <p>\(a(t)&lt;0\) for \(t>2\). Slowing down means \(a\) and \(v\) have opposite signs: for \(2&lt;t&lt;4\).</p></li>
+  <li>
+  <p>She stops when \(v = 0\): \(3t(4-t) = 0\) gives \(t = 0\) (the start) or \(t = 4\). She stops at \(t = 4\) s.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: tangents to a cubic", syllabus="3p.s6.AN16 3p.s6.AN17") %}
+  <p>\(f(x) = x^3-3x^2+2\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(f'(x)\).</li>
+  <li><b class="pl">(b)</b>Complete the table of \(f'(x)\) for \(x = -1,~0,~1,~2,~3\).</li>
+  <li><b class="pl">(c)</b>Show that the tangents at \(x = -1\) and \(x = 3\) are parallel, and find their equations.</li>
+  <li><b class="pl">(d)</b>Find the points where the tangent is horizontal.</li>
+  <li><b class="pl">(e)</b>Sketch the graph of \(f'\) and use it to state where \(f\) is increasing.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tangents, horizontal tangents, sketch of f′</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f'(x) = 3x^2-6x\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f'(-1) = 3+6 = 9\), \(f'(0) = 0\), \(f'(1) = 3-6 = -3\), \(f'(2) = 12-12 = 0\), \(f'(3) = 27-18 = 9\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(f'(-1) = f'(3) = 9\): the two tangents have the same slope, so they are parallel.</p></li>
+  <li>
+  <p>\(f(-1) = -1-3+2 = -2\): \(y = 9(x+1)-2\), so \(y = 9x+7\).</p></li>
+  <li>
+  <p>\(f(3) = 27-27+2 = 2\): \(y = 9(x-3)+2\), so \(y = 9x-25\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(3x^2-6x = 3x(x-2) = 0\), so \(x = 0\) or \(x = 2\).</p></li>
+  <li>
+  <p>\(f(0) = 2\) and \(f(2) = 8-12+2 = -2\). The points are \((0,2)\) and \((2,-2)\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>The graph of \(f'\) is a parabola that opens up, with x-intercepts 0 and 2 and lowest point \((1,-3)\). It passes through \((-1,9)\) and \((3,9)\) (the table).</p></li>
+  <li>
+  <p>\(f'(x)>0\) for \(x&lt;0\) and for \(x>2\). So \(f\) is increasing for \(x&lt;0\) and for \(x>2\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_f5",)) }}
+{% endblock %}

@@ -1,0 +1,393 @@
+{#- 5p_trig_functions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F3_Trig_Functions_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("This lesson covers exact values in radians, the graphs of the sine, cosine and tangent functions, trigonometric equations, their derivatives and the limit of sin x / x.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Exact values of sin, cos and tan in radians", syllabus="5p.s7.AN01", checks=("exact_value",),
+               graph=("explorer", "circle", "s7_m5_f3"),
+               caption="Move θ round the circle. The height of the point is sin θ, and the graph on the right plots that height against θ. At the angles of the table the readout gives the exact values.", open=True) %}
+  <ul>
+  <li>In these lessons angles are always in radians: π radians is 180°, so a full turn is 2π.</li>
+  <li>The point at angle θ on the unit circle (centre O, radius 1) has coordinates (cos θ, sin θ): cos θ is its horizontal position and sin θ is its height. Also tan θ = sin θ / cos θ.</li>
+  <li>Because sin(−θ) = −sin θ, sine is an odd function; because cos(−θ) = cos θ, cosine is an even function.</li>
+  <li>If you are asked for an exact value without a calculator:</li>
+  <li><b>Step 1:</b> write the angle as π − θ, π + θ or −θ, with θ from the table.</li>
+  <li><b>Step 2:</b> decide the sign from where the point is on the circle (left or right of O for cos, above or below O for sin), then take the value from the table.</li>
+  </ul>
+  <div class="s67-key">
+  <p>\(\pi~\text{rad} = 180^{\circ}\)</p>
+  <div class="s67-tblwrap">
+  <table class="s67-data s67-exact"><tbody>
+  <tr><th>\(\theta\)</th><th>\(0\)</th><th>\(\frac{\pi}{6}\)</th><th>\(\frac{\pi}{4}\)</th><th>\(\frac{\pi}{3}\)</th><th>\(\frac{\pi}{2}\)</th><th>\(\pi\)</th></tr>
+  <tr><td>\(\sin\theta\)</td><td>0</td><td>\(\frac{1}{2}\)</td><td>\(\frac{\sqrt{2}}{2}\)</td><td>\(\frac{\sqrt{3}}{2}\)</td><td>1</td><td>0</td></tr>
+  <tr><td>\(\cos\theta\)</td><td>1</td><td>\(\frac{\sqrt{3}}{2}\)</td><td>\(\frac{\sqrt{2}}{2}\)</td><td>\(\frac{1}{2}\)</td><td>0</td><td>−1</td></tr>
+  <tr><td>\(\tan\theta\)</td><td>0</td><td>\(\frac{\sqrt{3}}{3}\)</td><td>1</td><td>\(\sqrt{3}\)</td><td>not defined</td><td>0</td></tr></tbody></table></div>
+  <p><span style="white-space:nowrap">\(\sin(\pi-\theta) = \sin\theta\),</span>  \(\cos(\pi-\theta) = -\cos\theta\)<br><span style="white-space:nowrap">\(\sin(\pi+\theta) = -\sin\theta\),</span>  \(\cos(\pi+\theta) = -\cos\theta\)<br><span style="white-space:nowrap">\(\sin(-\theta) = -\sin\theta\),</span>  \(\cos(-\theta) = \cos\theta\)</p></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(\frac{7\pi}{6} = \pi+\frac{\pi}{6}\).</span> The point is to the left of O, so the cosine is negative:</p>
+  <p>\(\cos\left( \frac{7\pi}{6}\right) =\) \(-\cos\left( \frac{\pi}{6}\right) =\) <span style="white-space:nowrap">\(-\frac{\sqrt{3}}{2}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\sin\left( \frac{7\pi}{6}\right)\) is not <span style="white-space:nowrap">\(\frac{1}{2}\):</span> the point is below O, so the sine is negative, <span style="white-space:nowrap">\(-\frac{1}{2}\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give the exact value of <span style="white-space:nowrap">\(\sin\left( \frac{2\pi}{3}\right)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(\frac{2\pi}{3} = \pi-\frac{\pi}{3}\),</span> so \(\sin\left( \frac{2\pi}{3}\right) =\) \(\sin\left( \frac{\pi}{3}\right) =\) <span style="white-space:nowrap">\(\frac{\sqrt{3}}{2}\).</span></details></li>
+  <li>Give the exact value of <span style="white-space:nowrap">\(\cos\left( \frac{7\pi}{4}\right)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\frac{7\pi}{4} = 2\pi-\frac{\pi}{4}\) is the same point as <span style="white-space:nowrap">\(-\frac{\pi}{4}\),</span> so \(\cos\left( \frac{7\pi}{4}\right) =\) \(\cos\left( \frac{\pi}{4}\right) =\) <span style="white-space:nowrap">\(\frac{\sqrt{2}}{2}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Sine and cosine graphs: y = λ sin(ax + b) + c", syllabus="5p.s7.AN01", checks=("amplitude_period",),
+               graph=("explorer", "wave", "s7_m5_f3"),
+               caption="Change λ, <i>a</i>, <i>b</i> and <i>c</i> one at a time. The dashed curve is sin <i>x</i> (or cos <i>x</i>) and the dotted line is the midline; the dots mark the largest values.") %}
+  <ul>
+  <li>sin <i>x</i> and cos <i>x</i> are defined for every <i>x</i>, take every value from −1 to 1, and repeat every 2π.</li>
+  <li>Every sine or cosine function in this course has the form y = λ sin(ax + b) + c or y = λ cos(ax + b) + c: sin <i>x</i> or cos <i>x</i> stretched and moved. Read λ, <i>a</i>, <i>b</i> and <i>c</i> from the equation, with their signs.</li>
+  <li>The <b>midline</b> y = c is the line halfway between the highest and lowest values. The <b>amplitude</b> is how far the graph goes above and below it. The <b>period</b> is the length of one full wave.</li>
+  <li>If you are asked where <i>f</i>(<i>x</i>) = λ sin(<i>ax</i> + <i>b</i>) + <i>c</i> is largest: <b>Step 1:</b> the largest value is c + |λ|. <b>Step 2:</b> if λ &gt; 0, set the bracket ax + b equal to π/2 + 2kπ, where the sine is 1 (if λ &lt; 0, equal to −π/2 + 2kπ). <b>Step 3:</b> solve for <i>x</i>. Here <i>k</i> is any integer. (For λ cos(<i>ax</i> + <i>b</i>) + <i>c</i>, use 2<i>k</i>π if λ &gt; 0 and π + 2<i>k</i>π if λ &lt; 0.)</li>
+  <li>To change a sine into a cosine, use the two shift formulas in the box.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(y = \lambda\sin(ax+b)+c\):</span><br>amplitude <span style="white-space:nowrap">\(|\lambda|\),</span>  period <span style="white-space:nowrap">\(\frac{2\pi}{|a|}\),</span>  midline \(y = c\)<br>range \([c-|\lambda|,~c+|\lambda|]\)<br><span style="white-space:nowrap">\(\sin\left( x+\frac{\pi}{2}\right) = \cos x\),</span>  \(\sin\left( x-\frac{\pi}{2}\right) = -\cos x\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(f(x) = 2\sin\left( 2x-\frac{\pi}{3}\right) +1\):</span> here <span style="white-space:nowrap">\(\lambda= 2\),</span> <span style="white-space:nowrap">\(a = 2\),</span> <span style="white-space:nowrap">\(c = 1\).</span></p>
+  <p>Amplitude 2, period <span style="white-space:nowrap">\(\frac{2\pi}{2} = \pi\),</span> range <span style="white-space:nowrap">\([1-2,~1+2] = [-1,3]\).</span></p>
+  <p>Largest value 3 where <span style="white-space:nowrap">\(2x-\frac{\pi}{3} = \frac{\pi}{2}+2k\pi\),</span> so \(2x = \frac{5\pi}{6}+2k\pi\) and <span style="white-space:nowrap">\(x = \frac{5\pi}{12}+k\pi\),</span> <i>k</i> an integer.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> take out <i>a</i> before you read the shift: \(\sin\left( 2x-\frac{\pi}{3}\right) = \sin\left( 2\left( x-\frac{\pi}{6}\right) \right)\) moves the graph \(\frac{\pi}{6}\) to the right, not <span style="white-space:nowrap">\(\frac{\pi}{3}\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give the amplitude, the period and the range of <span style="white-space:nowrap">\(g(x) = -4\cos(3x)+2\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(\lambda= -4\),</span> <span style="white-space:nowrap">\(a = 3\),</span> <span style="white-space:nowrap">\(c = 2\):</span> amplitude 4, period <span style="white-space:nowrap">\(\frac{2\pi}{3}\),</span> range <span style="white-space:nowrap">\([2-4,~2+4] = [-2,6]\).</span></details></li>
+  <li>Find the largest value of \(h(x) = 5\sin\left( x+\frac{\pi}{4}\right) -1\) and one value of <i>x</i> where it is reached. 
+  <details class="s67-ans"><summary>Answer</summary>Largest value <span style="white-space:nowrap">\(-1+5 = 4\),</span> where <span style="white-space:nowrap">\(x+\frac{\pi}{4} = \frac{\pi}{2}\),</span> so at <span style="white-space:nowrap">\(x = \frac{\pi}{4}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "The tangent function: y = tan x", syllabus="5p.s7.AN01", checks=("tan_asymptotes",),
+               graph=("explorer", "tangent", "s7_m5_f3"),
+               caption="Move <i>x</i> towards π/2. As cos <i>x</i> gets close to 0, tan <i>x</i> becomes very large; at π/2 itself it is not defined.") %}
+  <ul>
+  <li>tan <i>x</i> is sin <i>x</i> divided by cos <i>x</i>, so it is not defined where cos <i>x</i> = 0 (see the box). At these <i>x</i>-values the graph has vertical asymptotes.</li>
+  <li>Just to the left of such an asymptote the values become very large and positive; just to the right they become very large and negative.</li>
+  <li>The graph repeats every π, not every 2π.</li>
+  <li>The graph crosses the <i>x</i>-axis where sin <i>x</i> = 0, and it is increasing between two neighbouring asymptotes. It takes every real value.</li>
+  </ul>
+  <div class="s67-key">\(\tan x = \dfrac{\sin x}{\cos x}\)<br>not defined at <span style="white-space:nowrap">\(x = \frac{\pi}{2}+k\pi\),</span> <i>k</i> an integer: vertical asymptotes<br>period <span style="white-space:nowrap">\(\pi\);</span>  <i>x</i>-intercepts \(x = k\pi\)<br><span style="white-space:nowrap">\(\lim\limits_{x\to{\frac{\pi}{2}}^{-}}\tan x = +\infty\),</span>  \(\lim\limits_{x\to{\frac{\pi}{2}}^{+}}\tan x = -\infty\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> In <span style="white-space:nowrap">\([0,2\pi]\),</span> \(\cos x = 0\) at \(x = \frac{\pi}{2}\) and <span style="white-space:nowrap">\(x = \frac{3\pi}{2}\):</span> the graph of \(y = \tan x\) has the vertical asymptotes \(x = \frac{\pi}{2}\) and <span style="white-space:nowrap">\(x = \frac{3\pi}{2}\).</span></p>
+  <p>\(\tan\left( \frac{4\pi}{3}\right) =\) \(\tan\left( \frac{\pi}{3}+\pi\right) =\) \(\tan\left( \frac{\pi}{3}\right) =\) <span style="white-space:nowrap">\(\sqrt{3}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the period of tan <i>x</i> is π, so \(\tan x = \tan\alpha\) gives <span style="white-space:nowrap">\(x = \alpha+k\pi\),</span> not <span style="white-space:nowrap">\(\alpha+2k\pi\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give the vertical asymptotes of \(y = \tan x\) for <i>x</i> in <span style="white-space:nowrap">\(]-\pi,\pi[\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\cos x = 0\) at \(x = -\frac{\pi}{2}\) and <span style="white-space:nowrap">\(x = \frac{\pi}{2}\):</span> these are the two asymptotes.</details></li>
+  <li>Solve \(\tan x = \sqrt{3}\) in <span style="white-space:nowrap">\([0,2\pi]\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(\tan\left( \frac{\pi}{3}\right) = \sqrt{3}\),</span> and the period is π: \(x = \frac{\pi}{3}\) or \(x =\) \(\frac{\pi}{3}+\pi=\) <span style="white-space:nowrap">\(\frac{4\pi}{3}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Solving trigonometric equations in an interval", syllabus="5p.s7.AN01", checks=("sin_equation",),
+               graph=("explorer", "solve", "s7_m5_f3"),
+               caption="Choose sin, cos or tan and move the line y = m. The filled dots are the solutions in [0, 2π] (shown by the green bar); the small dots are the copies one period further on.") %}
+  <ul>
+  <li>If you are asked to solve sin <i>x</i> = <i>m</i>, cos <i>x</i> = <i>m</i> or tan <i>x</i> = <i>m</i> in an interval:</li>
+  <li><b>Step 1:</b> find one solution α from the table of exact values.</li>
+  <li><b>Step 2:</b> find the second solution in the same turn with the box: π − α for sine, −α for cosine. Tangent has only one solution in each period.</li>
+  <li><b>Step 3:</b> add whole periods (2kπ for sine and cosine, kπ for tangent) and keep the solutions that lie in the interval.</li>
+  <li>If the angle is 2<i>x</i> (or <i>ax</i> + <i>b</i>), solve for 2<i>x</i> first and divide at the end: there are more solutions in [0, 2π].</li>
+  <li>If the equation is quadratic in cos <i>x</i> (or sin <i>x</i>), put X = cos <i>x</i>, solve the quadratic for X, keep only the X from −1 to 1, then solve cos <i>x</i> = X for each one.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(\sin x = \sin\alpha\):</span> \(x = \alpha+2k\pi\) or \(x = \pi-\alpha+2k\pi\)<br><span style="white-space:nowrap">\(\cos x = \cos\alpha\):</span> \(x = \alpha+2k\pi\) or \(x = -\alpha+2k\pi\)<br><span style="white-space:nowrap">\(\tan x = \tan\alpha\):</span> \(x = \alpha+k\pi\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Solve \(\sin 2x = \frac{1}{2}\) in <span style="white-space:nowrap">\([0,2\pi]\).</span> Since <span style="white-space:nowrap">\(\frac{1}{2} = \sin\frac{\pi}{6}\):</span></p>
+  <p>\(2x = \frac{\pi}{6}+2k\pi\) or <span style="white-space:nowrap">\(2x = \frac{5\pi}{6}+2k\pi\),</span> so \(x = \frac{\pi}{12}+k\pi\) or <span style="white-space:nowrap">\(x = \frac{5\pi}{12}+k\pi\).</span></p>
+  <p>In <span style="white-space:nowrap">\([0,2\pi]\):</span> <span style="white-space:nowrap">\(x = \frac{\pi}{12},~\frac{5\pi}{12},~\frac{13\pi}{12},~\frac{17\pi}{12}\).</span></p>
+  <p><b>Example 2.</b> Solve \(2\sin^2 x-3\sin x+1 = 0\) in <span style="white-space:nowrap">\([0,2\pi]\).</span> Put <span style="white-space:nowrap">\(X = \sin x\):</span> <span style="white-space:nowrap">\((2X-1)(X-1) = 0\),</span> so \(X = \frac{1}{2}\) or <span style="white-space:nowrap">\(X = 1\).</span></p>
+  <p><span style="white-space:nowrap">\(\sin x = \frac{1}{2}\):</span> \(x = \frac{\pi}{6}\) or <span style="white-space:nowrap">\(\frac{5\pi}{6}\).</span> <span style="white-space:nowrap">\(\sin x = 1\):</span> <span style="white-space:nowrap">\(x = \frac{\pi}{2}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> sin <i>x</i> = <i>m</i> and cos <i>x</i> = <i>m</i> have no solution when <i>m</i> &gt; 1 or <i>m</i> &lt; −1.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \(2\cos x = 1\) in <span style="white-space:nowrap">\([0,2\pi]\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\cos x =\) \(\frac{1}{2} =\) <span style="white-space:nowrap">\(\cos\frac{\pi}{3}\):</span> \(x = \frac{\pi}{3}\) or \(x =\) \(-\frac{\pi}{3}+2\pi=\) <span style="white-space:nowrap">\(\frac{5\pi}{3}\).</span></details></li>
+  <li>Solve \(\sin x = -\frac{1}{2}\) in <span style="white-space:nowrap">\([0,2\pi]\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(\alpha= -\frac{\pi}{6}\).</span> The second solution is <span style="white-space:nowrap">\(\pi-\alpha= \frac{7\pi}{6}\),</span> and <span style="white-space:nowrap">\(-\frac{\pi}{6}+2\pi= \frac{11\pi}{6}\).</span> So \(x = \frac{7\pi}{6}\) or <span style="white-space:nowrap">\(x = \frac{11\pi}{6}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Derivatives of sin, cos and tan", syllabus="5p.s7.AN01", checks=("trig_derivative",),
+               graph=("explorer", "slope", "s7_m5_f3"),
+               caption="Move <i>x</i> along the curve. The slope of the tangent is plotted on the same axes as a dashed curve: for sin <i>x</i> it traces cos <i>x</i>, for cos <i>x</i> it traces −sin <i>x</i>.") %}
+  <ul>
+  <li>Learn the three derivatives in the box. They hold only when <i>x</i> is in radians.</li>
+  <li>If the angle is <i>ax</i> + <i>b</i>, use the chain rule (see the lesson on composite and inverse functions): multiply by <i>a</i>.</li>
+  <li>For a product such as <i>x</i>² cos <i>x</i>, use the product rule; for a power such as sin²<i>x</i>, use the chain rule with sin <i>x</i> as the inner function.</li>
+  <li>To study a trigonometric function on an interval (see the lesson on derivatives and the study of a function): solve f′(x) = 0 with Key idea 4, use the sign of f′ for the table of variations, use the tangent formula in the box, and find the points of inflexion where f″ changes sign.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\((\sin x)' = \cos x\),</span>  \((\cos x)' = -\sin x\)<br>\((\tan x)' = \dfrac{1}{\cos^2 x}\)<br>\((\lambda\sin(ax+b)+c)' =\) \(\lambda a\cos(ax+b)\)<br>\((\lambda\cos(ax+b)+c)' =\) \(-\lambda a\sin(ax+b)\)<br>tangent at <span style="white-space:nowrap">\(x = p\):</span> \(y = f'(p)(x-p)+f(p)\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(\left( 6\sin\frac{x}{3}\right)' =\) \(6\cdot\frac{1}{3}\cos\frac{x}{3} =\) <span style="white-space:nowrap">\(2\cos\frac{x}{3}\).</span></p>
+  <p><b>Example 2.</b> \((x^2\cos x)' =\) \(2x\cos x+x^2(-\sin x) =\) <span style="white-space:nowrap">\(2x\cos x-x^2\sin x\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> <span style="white-space:nowrap">\((\cos x)' = -\sin x\):</span> do not lose the minus sign.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the derivative of <span style="white-space:nowrap">\(g(x) = 5\cos(2x-1)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(g'(x) =\) \(-5\cdot 2\sin(2x-1) =\) <span style="white-space:nowrap">\(-10\sin(2x-1)\).</span></details></li>
+  <li>Find the slope of the tangent to \(y = \sin x\) at <span style="white-space:nowrap">\(x = \frac{\pi}{3}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>The slope is <span style="white-space:nowrap">\(\cos\frac{\pi}{3} = \frac{1}{2}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(6, "A trigonometric limit: sin x / x tends to 1 as x tends to 0", syllabus="5p.s7.AN01 5p.s7.AN02", checks=("sin_limit",),
+               graph=("explorer", "limit", "s7_m5_f3"),
+               caption="Move <i>x</i> towards 0 from either side. The values of sin <i>x</i> / <i>x</i> get close to 1, but at <i>x</i> = 0 itself the fraction is not defined (open circle).") %}
+  <ul>
+  <li>At <i>x</i> = 0, sin <i>x</i> / <i>x</i> gives 0/0, so you cannot just put <i>x</i> = 0 in. You must know the limit in the box.</li>
+  <li>If you are asked for a limit with sin(<i>ax</i>) as <i>x</i> → 0:</li>
+  <li><b>Step 1:</b> rewrite the fraction so that the bottom is the same as the angle inside the sine: multiply and divide by the same number.</li>
+  <li><b>Step 2:</b> replace each sin <i>u</i> / <i>u</i> (or <i>u</i> / sin <i>u</i>) by its limit 1.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\({\displaystyle\lim_{x\to 0}\frac{\sin x}{x} = 1}\),</span> and for <span style="white-space:nowrap">\(a\ne 0\):</span> \({\displaystyle\lim_{x\to 0}\frac{\sin(ax)}{ax} = 1}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(\dfrac{\sin 6x}{2x} =\) \(3\cdot\dfrac{\sin 6x}{6x}\to 3\cdot 1 =\) \(3\) as <span style="white-space:nowrap">\(x\to 0\).</span></p>
+  <p><b>Example 2.</b> \(\dfrac{x}{\sin 2x} =\) \(\dfrac{1}{2}\cdot\dfrac{2x}{\sin 2x}\to\dfrac{1}{2}\cdot 1 =\) \(\dfrac{1}{2}\) as <span style="white-space:nowrap">\(x\to 0\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> sin <i>u</i> / <i>u</i> → 1 only as <i>u</i> → 0. As <i>x</i> → +∞, cos <i>x</i> stays between −1 and 1 while <i>x</i> grows, so cos <i>x</i> / <i>x</i> → 0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find <span style="white-space:nowrap">\({\displaystyle\lim_{x\to 0}\frac{\sin(x/2)}{x}}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(\dfrac{\sin(x/2)}{x} = \dfrac{1}{2}\cdot\dfrac{\sin(x/2)}{x/2}\to\dfrac{1}{2}\).</span></details></li>
+  <li>Find <span style="white-space:nowrap">\({\displaystyle\lim_{x\to 0}\frac{3x}{\sin x}}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{3x}{\sin x} =\) \(3\cdot\dfrac{x}{\sin x}\to 3\cdot 1 =\) <span style="white-space:nowrap">\(3\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Exact values", syllabus="5p.s7.AN01") %}
+  <p>Without a calculator, give the exact value of each expression.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\sin\left( \frac{5\pi}{6}\right)\)</li>
+  <li><b class="pl">(b)</b>\(\cos\left( \frac{4\pi}{3}\right)\)</li>
+  <li><b class="pl">(c)</b>\(\tan\left( \frac{3\pi}{4}\right)\)</li>
+  <li><b class="pl">(d)</b>\(\sin\left( -\frac{\pi}{4}\right)\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(\frac{1}{2}\)</span> <span style="white-space:nowrap">(b) \(-\frac{1}{2}\)</span> <span style="white-space:nowrap">(c) \(-1\)</span> <span style="white-space:nowrap">(d) \(-\frac{\sqrt{2}}{2}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">exact values from the unit-circle symmetries</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(\sin\left( \frac{5\pi}{6}\right)\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\sin(\pi-\theta) = \sin\theta\).</span></p>
+  <div class="m">\(\sin\left( \dfrac{5\pi}{6}\right) =\) \(\sin\left( \pi-\dfrac{\pi}{6}\right) =\) \(\sin\left( \dfrac{\pi}{6}\right) =\) \(\dfrac{1}{2}\)</div></li>
+  <li class="part">(b) \(\cos\left( \frac{4\pi}{3}\right)\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\frac{4\pi}{3} = \pi+\frac{\pi}{3}\):</span> the point is below and to the left of O, so the cosine is negative.</p>
+  <div class="m">\(\cos\left( \dfrac{4\pi}{3}\right) =\) \(-\cos\left( \dfrac{\pi}{3}\right) =\) \(-\dfrac{1}{2}\)</div></li>
+  <li class="part">(c) \(\tan\left( \frac{3\pi}{4}\right)\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\frac{3\pi}{4} = \pi-\frac{\pi}{4}\):</span> sine positive, cosine negative.</p>
+  <div class="m">\(\tan\left( \dfrac{3\pi}{4}\right) =\) \(\dfrac{\sqrt{2}/2}{-\sqrt{2}/2} =\) \(-1\)</div></li>
+  <li class="part">(d) \(\sin\left( -\frac{\pi}{4}\right)\)</li>
+  <li>
+  <p>Sine is odd: <span style="white-space:nowrap">\(\sin(-\theta) = -\sin\theta\).</span></p>
+  <div class="m">\(\sin\left( -\dfrac{\pi}{4}\right) =\) \(-\sin\left( \dfrac{\pi}{4}\right) =\) \(-\dfrac{\sqrt{2}}{2}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(\frac{1}{2}\)</span> <span style="white-space:nowrap">(b) \(-\frac{1}{2}\)</span> <span style="white-space:nowrap">(c) \(-1\)</span> <span style="white-space:nowrap">(d) \(-\frac{\sqrt{2}}{2}\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> decide the sign first from where the point is on the circle, then take the size from the table.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Reading a sine function", syllabus="5p.s7.AN01") %}
+  <p><span style="white-space:nowrap">\(f(x) = 3\sin\left( 2x-\frac{\pi}{2}\right) +1\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the amplitude, the period and the range of <i>f</i>.</li>
+  <li><b class="pl">(b)</b>Calculate <span style="white-space:nowrap">\(f(0)\).</span></li>
+  <li><b class="pl">(c)</b>Find all the values of <i>x</i> where <i>f</i> reaches its maximum value.</li>
+  <li><b class="pl">(d)</b>Show that <span style="white-space:nowrap">\(f(x) = 1-3\cos 2x\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) amplitude 3, period <span style="white-space:nowrap">\(\pi\),</span> range \([-2,4]\) <span style="white-space:nowrap">(b) \(f(0) = -2\)</span> <span style="white-space:nowrap">(c) \(x = \frac{\pi}{2}+k\pi\)</span>, <i>k</i> an integer <span style="white-space:nowrap">(d) \(\sin\left( 2x-\frac{\pi}{2}\right) = -\cos 2x\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">amplitude, period, range and maxima of λ sin(ax + b) + c</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\lambda= 3\),</span> <span style="white-space:nowrap">\(a = 2\),</span> <span style="white-space:nowrap">\(c = 1\).</span></p>
+  <div class="m"><span style="white-space:nowrap">\(\text{amplitude }3\),</span> <span style="white-space:nowrap">\(\text{period }\dfrac{2\pi}{2} = \pi\),</span> \(\text{range }[1-3,~1+3] = [-2,4]\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(f(0) =\) \(3\sin\left( -\dfrac{\pi}{2}\right) +1 =\) \(-3+1 =\) \(-2\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The maximum 4 is reached when the sine equals 1.</p>
+  <div class="m">\(2x-\dfrac{\pi}{2} = \dfrac{\pi}{2}+2k\pi\iff\) \(2x = \pi+2k\pi\iff\) <span style="white-space:nowrap">\(x = \dfrac{\pi}{2}+k\pi\),</span> <i>k</i> an integer</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(\sin\left( \theta-\frac{\pi}{2}\right) = -\cos\theta\) (a shift of \(\frac{\pi}{2}\)).</p>
+  <div class="m">\(f(x) =\) \(3(-\cos 2x)+1 =\) \(1-3\cos 2x\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) amplitude 3, period <span style="white-space:nowrap">\(\pi\),</span> range \([-2,4]\) <span style="white-space:nowrap">(b) \(f(0) = -2\)</span> <span style="white-space:nowrap">(c) \(x = \frac{\pi}{2}+k\pi\)</span>, <i>k</i> an integer <span style="white-space:nowrap">(d) \(\sin\left( 2x-\frac{\pi}{2}\right) = -\cos 2x\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the period is 2π/a = π, not 2π; check (c) with (d): 1 − 3 cos 2x is largest when cos 2x = −1.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Trigonometric equations", syllabus="5p.s7.AN01") %}
+  <p>Solve each equation for <i>x</i> in <span style="white-space:nowrap">\([0,2\pi]\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(2\sin x = \sqrt{3}\)</li>
+  <li><b class="pl">(b)</b>\(\cos 2x = 0\)</li>
+  <li><b class="pl">(c)</b>\(\tan x = -1\)</li>
+  <li><b class="pl">(d)</b>\(2\cos^2 x-\cos x-1 = 0\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(\frac{\pi}{3},~\frac{2\pi}{3}\)</span> <span style="white-space:nowrap">(b) \(\frac{\pi}{4},~\frac{3\pi}{4},~\frac{5\pi}{4},~\frac{7\pi}{4}\)</span> <span style="white-space:nowrap">(c) \(\frac{3\pi}{4},~\frac{7\pi}{4}\)</span> <span style="white-space:nowrap">(d) \(0,~\frac{2\pi}{3},~\frac{4\pi}{3},~2\pi\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solving sine, cosine, tangent and quadratic trigonometric equations in an interval</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(2\sin x = \sqrt{3}\)</li>
+  <li>
+  <p>\(\sin x =\) \(\frac{\sqrt{3}}{2} =\) <span style="white-space:nowrap">\(\sin\frac{\pi}{3}\).</span></p>
+  <div class="m">\(x =\) \(\dfrac{\pi}{3}~\text{ or }~x =\) \(\pi-\dfrac{\pi}{3} =\) \(\dfrac{2\pi}{3}\)</div></li>
+  <li class="part">(b) \(\cos 2x = 0\)</li>
+  <li>
+  <p>Solve for \(2x\) in \([0,4\pi]\) first.</p>
+  <div class="m">\(2x = \dfrac{\pi}{2}+k\pi\iff\) <span style="white-space:nowrap">\(x = \dfrac{\pi}{4}+\dfrac{k\pi}{2}\):</span> \(\dfrac{\pi}{4},~\dfrac{3\pi}{4},~\dfrac{5\pi}{4},~\dfrac{7\pi}{4}\)</div></li>
+  <li class="part">(c) \(\tan x = -1\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\tan\frac{3\pi}{4} = -1\);</span> the period is <span style="white-space:nowrap">\(\pi\).</span></p>
+  <div class="m">\(x =\) \(\dfrac{3\pi}{4}~\text{ or }~x =\) \(\dfrac{7\pi}{4}\)</div></li>
+  <li class="part">(d) \(2\cos^2 x-\cos x-1 = 0\)</li>
+  <li>
+  <p>Put \(X = \cos x\) and factorise.</p>
+  <div class="m">\(2X^2-X-1 =\) \((2X+1)(X-1) = 0\iff\) \(X = 1\) or \(X = -\dfrac{1}{2}\)</div></li>
+  <li>
+  <p><span style="white-space:nowrap">\(\cos x = 1\):</span> <span style="white-space:nowrap">\(x = 0,~2\pi\).</span> <span style="white-space:nowrap">\(\cos x = -\frac{1}{2}\):</span> \(x = \frac{2\pi}{3}\) or <span style="white-space:nowrap">\(2\pi-\frac{2\pi}{3} = \frac{4\pi}{3}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(\frac{\pi}{3},~\frac{2\pi}{3}\)</span> <span style="white-space:nowrap">(b) \(\frac{\pi}{4},~\frac{3\pi}{4},~\frac{5\pi}{4},~\frac{7\pi}{4}\)</span> <span style="white-space:nowrap">(c) \(\frac{3\pi}{4},~\frac{7\pi}{4}\)</span> <span style="white-space:nowrap">(d) \(0,~\frac{2\pi}{3},~\frac{4\pi}{3},~2\pi\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> in (b), dividing by 2 at the end gives twice as many solutions in [0, 2π]: do not stop after π/4 and 3π/4.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Derivatives", syllabus="5p.s7.AN01") %}
+  <p>Find the derivative of each function.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(4\sin 3x\)</li>
+  <li><b class="pl">(b)</b>\(\cos^2 x\)</li>
+  <li><b class="pl">(c)</b>\(x\sin x\)</li>
+  <li><b class="pl">(d)</b>\(\tan(2x+1)\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(12\cos 3x\)</span> <span style="white-space:nowrap">(b) \(-2\sin x\cos x\)</span> <span style="white-space:nowrap">(c) \(\sin x+x\cos x\)</span> <span style="white-space:nowrap">(d) \(\dfrac{2}{\cos^2(2x+1)}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">derivatives of trigonometric functions with the chain and product rules</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(4\sin 3x\)</li>
+  <li>
+  <div class="m">\((4\sin 3x)' =\) \(4\cdot 3\cos 3x =\) \(12\cos 3x\)</div></li>
+  <li class="part">(b) \(\cos^2 x\)</li>
+  <li>
+  <p>Outer function <span style="white-space:nowrap">\(u^2\),</span> inner function <span style="white-space:nowrap">\(\cos x\).</span></p>
+  <div class="m">\((\cos^2 x)' =\) \(2\cos x\cdot(-\sin x) =\) \(-2\sin x\cos x\)</div></li>
+  <li class="part">(c) \(x\sin x\)</li>
+  <li>
+  <p>Product rule.</p>
+  <div class="m">\((x\sin x)' = 1\cdot\sin x+x\cos x\)</div></li>
+  <li class="part">(d) \(\tan(2x+1)\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\((\tan u)' = \dfrac{u'}{\cos^2 u}\).</span></p>
+  <div class="m">\((\tan(2x+1))' = \dfrac{2}{\cos^2(2x+1)}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(12\cos 3x\)</span> <span style="white-space:nowrap">(b) \(-2\sin x\cos x\)</span> <span style="white-space:nowrap">(c) \(\sin x+x\cos x\)</span> <span style="white-space:nowrap">(d) \(\dfrac{2}{\cos^2(2x+1)}\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> (cos x)′ = −sin x: the minus sign is the most common slip.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Trigonometric limits", syllabus="5p.s7.AN01 5p.s7.AN02") %}
+  <p>Find each limit.</p>
+  <ul class="s67-parts s67-roomy">
+  <li><b class="pl">(a)</b>\({\displaystyle\lim_{x\to 0}\frac{\sin 3x}{x}}\)</li>
+  <li><b class="pl">(b)</b>\({\displaystyle\lim_{x\to 0}\frac{\sin 5x}{\sin 2x}}\)</li>
+  <li><b class="pl">(c)</b>\({\displaystyle\lim_{x\to 0}\frac{\tan x}{x}}\)</li>
+  <li><b class="pl">(d)</b>\({\displaystyle\lim_{x\to+\infty}\frac{\sin x}{x}}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 3 <span style="white-space:nowrap">(b) \(\frac{5}{2}\)</span> (c) 1 (d) 0</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">using sin u / u → 1</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \({\displaystyle\lim_{x\to 0}\frac{\sin 3x}{x}}\)</li>
+  <li>
+  <p>Make the denominator <span style="white-space:nowrap">\(3x\).</span></p>
+  <div class="m">\(\dfrac{\sin 3x}{x} =\) \(3\cdot\dfrac{\sin 3x}{3x}\to 3\cdot 1 =\) \(3\)</div></li>
+  <li class="part">(b) \({\displaystyle\lim_{x\to 0}\frac{\sin 5x}{\sin 2x}}\)</li>
+  <li>
+  <p>Make both pieces standard.</p>
+  <div class="m">\(\dfrac{\sin 5x}{\sin 2x} = \dfrac{\sin 5x}{5x}\cdot\dfrac{2x}{\sin 2x}\cdot\dfrac{5x}{2x}\) \(\to 1\cdot 1\cdot\dfrac{5}{2} = \dfrac{5}{2}\)</div></li>
+  <li class="part">(c) \({\displaystyle\lim_{x\to 0}\frac{\tan x}{x}}\)</li>
+  <li>
+  <div class="m">\(\dfrac{\tan x}{x} =\) \(\dfrac{\sin x}{x}\cdot\dfrac{1}{\cos x}\to 1\cdot 1 =\) \(1\)</div></li>
+  <li class="part">(d) \({\displaystyle\lim_{x\to+\infty}\frac{\sin x}{x}}\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(|\sin x|\le 1\),</span> so for \(x>0\) the quotient lies between \(-\frac{1}{x}\) and <span style="white-space:nowrap">\(\frac{1}{x}\).</span></p>
+  <div class="m">\(-\dfrac{1}{x}\le\dfrac{\sin x}{x}\le\dfrac{1}{x}\) <span style="white-space:nowrap">\((x>0)\),</span> and <span style="white-space:nowrap">\(\pm\dfrac{1}{x}\to 0\),</span> so \(\dfrac{\sin x}{x}\to 0\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 3 <span style="white-space:nowrap">(b) \(\frac{5}{2}\)</span> (c) 1 (d) 0</div>
+  <div class="s67-watch"><b>Watch out:</b> sin x / x → 1 only as x → 0; as x → ∞ the same quotient tends to 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "BAC-style: x + 2 cos x", syllabus="5p.s7.AN01") %}
+  <p>\(f(x) = x+2\cos x\) on <span style="white-space:nowrap">\([0,2\pi]\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(f'(x)\) and solve \(f'(x) = 0\) in <span style="white-space:nowrap">\([0,2\pi]\).</span></li>
+  <li><b class="pl">(b)</b>Draw the table of variations of <i>f</i>, with the exact values of the local maximum and the local minimum.</li>
+  <li><b class="pl">(c)</b>Find the equation of the tangent at <span style="white-space:nowrap">\(x = 0\).</span></li>
+  <li><b class="pl">(d)</b>Find \(f''(x)\) and the points of inflexion of the graph of <i>f</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(f'(x) = 1-2\sin x\)</span>; \(x = \frac{\pi}{6},~\frac{5\pi}{6}\) (b) local maximum <span style="white-space:nowrap">\(\frac{\pi}{6}+\sqrt{3}\),</span> local minimum \(\frac{5\pi}{6}-\sqrt{3}\) <span style="white-space:nowrap">(c) \(y = x+2\)</span> (d) points of inflexion \(\left( \frac{\pi}{2},\frac{\pi}{2}\right)\) and \(\left( \frac{3\pi}{2},\frac{3\pi}{2}\right)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a full study of a trigonometric function on an interval</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f'(x) = 1-2\sin x = 0\iff\) \(\sin x = \dfrac{1}{2}\iff\) \(x = \dfrac{\pi}{6}\) or \(\dfrac{5\pi}{6}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f'>0\) when <span style="white-space:nowrap">\(\sin x&lt;\frac{1}{2}\):</span> on \(\left[ 0,\frac{\pi}{6}\right[\) and <span style="white-space:nowrap">\(\left] \frac{5\pi}{6},2\pi\right]\);</span> \(f'&lt;0\) on <span style="white-space:nowrap">\(\left] \frac{\pi}{6},\frac{5\pi}{6}\right[\).</span></p>
+  <div class="s67-fig s67-tblwrap">
+  <table class="s67-data"><tbody>
+  <tr><th><i>x</i></th><th>0</th><th></th><th>π/6</th><th></th><th>5π/6</th><th></th><th>2π</th></tr>
+  <tr><td><i>f</i>′(<i>x</i>)</td><td></td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr>
+  <tr><td><i>f</i>(<i>x</i>)</td><td>2</td><td>↗</td><td>π/6 + √3</td><td>↘</td><td>5π/6 − √3</td><td>↗</td><td>2π + 2</td></tr></tbody></table></div></li>
+  <li>
+  <p>Local maximum \(f\left( \frac{\pi}{6}\right) =\) \(\frac{\pi}{6}+2\cdot\frac{\sqrt{3}}{2} =\) <span style="white-space:nowrap">\(\frac{\pi}{6}+\sqrt{3}\approx 2.26\);</span> local minimum <span style="white-space:nowrap">\(f\left( \frac{5\pi}{6}\right) = \frac{5\pi}{6}-\sqrt{3}\approx 0.89\).</span> (The largest value on \([0,2\pi]\) is <span style="white-space:nowrap">\(f(2\pi) = 2\pi+2\),</span> at the end point.)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(f(0) = 2\),</span> <span style="white-space:nowrap">\(f'(0) = 1\).</span></p>
+  <div class="m">\(y = 1\cdot(x-0)+2 = x+2\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(f''(x) = -2\cos x = 0\iff\) \(x = \dfrac{\pi}{2}\) or \(\dfrac{3\pi}{2}\)</div></li>
+  <li>
+  <p>\(f''\) changes sign at each of these <i>x</i>-values. Points of inflexion \(\left( \frac{\pi}{2},\frac{\pi}{2}\right)\) and \(\left( \frac{3\pi}{2},\frac{3\pi}{2}\right)\) (there <span style="white-space:nowrap">\(\cos x = 0\),</span> so \(f(x) = x\)).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(f'(x) = 1-2\sin x\)</span>; \(x = \frac{\pi}{6},~\frac{5\pi}{6}\) (b) local maximum <span style="white-space:nowrap">\(\frac{\pi}{6}+\sqrt{3}\),</span> local minimum \(\frac{5\pi}{6}-\sqrt{3}\) <span style="white-space:nowrap">(c) \(y = x+2\)</span> (d) points of inflexion \(\left( \frac{\pi}{2},\frac{\pi}{2}\right)\) and \(\left( \frac{3\pi}{2},\frac{3\pi}{2}\right)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> f′(x) &gt; 0 means sin x &lt; ½, which happens on two separate parts of [0, 2π].</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_f3",)) }}
+{% endblock %}

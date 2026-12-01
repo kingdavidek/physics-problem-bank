@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}The Unit Circle – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Oriented angles of any size, the ratios of related angles, the identity sin² x + cos² x = 1, equations such as sin x = a, and the addition and double-angle formulas.") }}
+
+<details class="lesson-section" open data-syllabus="6p.s5.G02">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Oriented angles</summary>
+  <div class="lesson-section-body">
+    <p>Angles are measured from the positive x-axis: anticlockwise is positive, clockwise negative. The point on the unit circle at angle x is (cos x, sin x) for every real x, and x and \(x + 2k\pi\) (k a whole number) give the same point.</p>
+    <p>The signs follow the quadrant: in the second quadrant sin is positive and cos negative; in the third both are negative; in the fourth cos is positive and sin negative.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Which angle gives the same point on the unit circle as \(\frac{\pi}{3}\)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(-\frac{\pi}{3}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{2\pi}{3}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\frac{7\pi}{3}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{4\pi}{3}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.G02">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Complementary, supplementary and opposite angles</summary>
+  <div class="lesson-section-body">
+    <p>Reflections of the point on the unit circle give:</p>
+    <p class="lesson-callout lesson-callout--formula">\(\sin\left(\frac{\pi}{2} - x\right) = \cos x\) &nbsp;·&nbsp; \(\cos\left(\frac{\pi}{2} - x\right) = \sin x\)</p>
+    <p class="lesson-callout lesson-callout--formula">\(\sin(\pi - x) = \sin x\) &nbsp;·&nbsp; \(\cos(\pi - x) = -\cos x\) &nbsp;·&nbsp; \(\sin(-x) = -\sin x\) &nbsp;·&nbsp; \(\cos(-x) = \cos x\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\sin 150° = \sin 30° = \frac{1}{2}\), and \(\cos 120° = -\cos 60° = -\frac{1}{2}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>What is \(\cos\left(\pi - \frac{\pi}{6}\right)\)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{\sqrt{3}}{2}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(-\frac{\sqrt{3}}{2}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\frac{1}{2}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(-\frac{1}{2}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.G03">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>The Pythagorean identity</summary>
+  <div class="lesson-section-body">
+    <p>The point (cos x, sin x) lies on the circle \(X^2 + Y^2 = 1\), so for every x:</p>
+    <p class="lesson-callout lesson-callout--formula">\(\sin^2 x + \cos^2 x = 1\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\sin x = \frac{3}{5}\) with x in the second quadrant: \(\cos^2 x = 1 - \frac{9}{25} = \frac{16}{25}\), and cos is negative there, so \(\cos x = -\frac{4}{5}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>\(\cos x = \frac{5}{13}\) and \(\sin x \gt 0\). What is \(\sin x\)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{12}{13}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{8}{13}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(-\frac{12}{13}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{144}{169}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.G04">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Equations sin x = a, cos x = a, tan x = a</summary>
+  <div class="lesson-section-body">
+    <p>The calculator gives one solution; the unit circle gives the rest.</p>
+    <ul>
+      <li>\(\sin x = a\): \(x = \alpha + 2k\pi\) or \(x = \pi - \alpha + 2k\pi\), with \(\alpha = \sin^{-1} a\).</li>
+      <li>\(\cos x = a\): \(x = \pm\alpha + 2k\pi\), with \(\alpha = \cos^{-1} a\).</li>
+      <li>\(\tan x = a\): \(x = \alpha + k\pi\), with \(\alpha = \tan^{-1} a\).</li>
+    </ul>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\sin x = \frac{1}{2}\) on \([0, 2\pi)\): \(x = \frac{\pi}{6}\) or \(x = \frac{5\pi}{6}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Which are the solutions of \(\sin x = \frac{\sqrt{2}}{2}\) on \([0, 2\pi)\)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{\pi}{4}\) only</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{\pi}{4}\) and \(\frac{7\pi}{4}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\frac{\pi}{4}\) and \(\frac{5\pi}{4}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{\pi}{4}\) and \(\frac{3\pi}{4}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.G05">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Addition and double-angle formulas</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(\sin(a \pm b) = \sin a \cos b \pm \cos a \sin b\) &nbsp;·&nbsp; \(\cos(a \pm b) = \cos a \cos b \mp \sin a \sin b\)</p>
+    <p class="lesson-callout lesson-callout--formula">\(\sin 2a = 2\sin a \cos a\) &nbsp;·&nbsp; \(\cos 2a = \cos^2 a - \sin^2 a\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\sin 75° = \sin(45° + 30°) = \frac{\sqrt{2}}{2} \cdot \frac{\sqrt{3}}{2} + \frac{\sqrt{2}}{2} \cdot \frac{1}{2} = \frac{\sqrt{6} + \sqrt{2}}{4}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Using \(15° = 45° - 30°\), what is \(\cos 15°\)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{\sqrt{6} - \sqrt{2}}{4}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{\sqrt{3} - 1}{2}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\frac{\sqrt{6} + \sqrt{2}}{4}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{\sqrt{2}}{4}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Related angles</h4>
+      <ul>
+        <li>\(\sin(\pi - x) = \sin x\), \(\cos(\pi - x) = -\cos x\)</li>
+        <li>\(\sin(\frac{\pi}{2} - x) = \cos x\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Identity</h4>
+      <ul>
+        <li>\(\sin^2 x + \cos^2 x = 1\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Double angle</h4>
+      <ul>
+        <li>\(\sin 2a = 2\sin a\cos a\)</li>
+        <li>\(\cos 2a = \cos^2 a - \sin^2 a\)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

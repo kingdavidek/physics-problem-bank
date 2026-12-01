@@ -142,7 +142,7 @@ _BIAS_QS = (
     ("Which survey question is a leading question?",
      ["Don't you agree that the new canteen is much better?", 'How often do you eat in the canteen each week?',
       'Which meal did you choose today?', 'How many pupils are in your class?'], 0),
-    ("A question asks 'How many hours of television do you watch a day? 0 to 1, 1 to 2, 3 to 4.' What is wrong with its answers?",
+    ("A question asks 'How many hours of television do you watch a day? less than 1, 1 to 2, 3 to 4.' What is wrong with its answers?",
      ['they do not cover every possible answer', 'they are too precise', 'they overlap a lot', 'nothing is wrong'], 0),
     ("A magazine asks its readers to send in their opinion of the magazine. Why are the results likely to be biased?",
      ['only readers with strong opinions are likely to reply', 'the sample is too large', 'the question is too short',
@@ -221,7 +221,7 @@ def n50_m_stratified(tier):
 # ══════════════════════════════════════════════════════════════════════════════
 
 def _sample_means():
-    mu = F(random.randint(40, 70))
+    mu = F(random.randint(150, 175))          # mean heights in cm (Phase 6 review: 40 to 70 cm)
     means = [mu + F(random.randint(-30, 30), 10) for _ in range(8)]
     return mu, means
 

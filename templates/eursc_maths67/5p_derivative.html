@@ -1,0 +1,476 @@
+{#- 5p_derivative: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F9_The_Derivative_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson">
+
+{{ S.hero("The slope of a curve at a point: finding a derivative from first principles, the equation of a tangent, reading the graph of f′, and differentiating powers, sums and multiples.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "Average rate of change and the derivative at a point", syllabus="5p.s6.AN12", checks=("avg_rate",),
+               graph=("explorer", "firstp", "s6_m5_f9"),
+               caption="Choose a function and move <i>h</i> towards 0 from either side. The line PQ turns into the tangent at P (dashed), and its slope gets closer to <span class=\"s67-nw\"><i>f</i>′(<i>a</i>)</span>.", open=True) %}
+  <ul>
+  <li>The <b>average rate of change</b> of <i>f</i> between <i>x</i> = <i>a</i> and <i>x</i> = <i>a</i> + <i>h</i> is the slope of the straight line through the two points of the graph, P and Q. The slope is also called the gradient.</li>
+  <li>As <i>h</i> gets closer and closer to 0, Q moves towards P and the slope of PQ gets closer to the slope of the tangent at P. This number is the <b>derivative</b> of <i>f</i> at <i>a</i>, written <span class="s67-nw"><i>f</i>′(<i>a</i>)</span>.</li>
+  <li>If you find the derivative at every <i>x</i>, you get a new function, the derivative <span class="s67-nw"><i>f</i>′(<i>x</i>)</span>. It is also written d<i>y</i>/d<i>x</i>.</li>
+  <li><span class="s67-nw"><i>f</i>′(<i>a</i>)</span> is the rate of change at one instant: if <i>y</i> is a height in metres and <i>x</i> a time in seconds, <span class="s67-nw"><i>f</i>′(<i>a</i>)</span> is a velocity in m/s.</li>
+  </ul>
+  <div class="s67-key">
+  <div class="s67-kl">Average rate of change from <i>a</i> to <i>b</i>: \(\dfrac{f(b)-f(a)}{b-a}\)</div>
+  <div class="s67-kl">Derivative at <i>a</i>: \(f'(a) = \lim\limits_{h\to 0}\dfrac{f(a+h)-f(a)}{h}\)</div>
+  <div class="s67-kl">Derivative function: \(f'(x) = \lim\limits_{h\to 0}\dfrac{f(x+h)-f(x)}{h}\)</div></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> For \(f(x) = x^3\), the average rate of change from 1 to 3 is <span class="s67-nw">\(\dfrac{27-1}{3-1} = 13\).</span> From 1 to 1.1 it is <span class="s67-nw">\(\dfrac{1.331-1}{0.1} = 3.31\),</span> close to the slope of the tangent at 1, which is 3.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> divide by the change in <i>x</i>, <span class="s67-nw"><i>b</i> − <i>a</i></span>: the change in <i>y</i> alone is not a rate.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the average rate of change of \(f(x) = x^2\) from <i>x</i> = 2 to <i>x</i> = 5. 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{f(5)-f(2)}{5-2} =\) \(\dfrac{25-4}{3} =\) <span class="s67-nw">\(7\).</span></details></li>
+  <li data-origin="added">Find the average rate of change of \(f(x) = 2x^2\) from <i>x</i> = 1 to <i>x</i> = 1.1. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\dfrac{2.42-2}{0.1} = 4.2\),</span> close to the slope of the tangent at 1.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "Finding a derivative from first principles", syllabus="5p.s6.AN13", checks=("first_principles",)) %}
+  <p>If you are asked to find a derivative from first principles (with the limit in the box of Key idea 1):</p>
+  <div class="s67-key">
+  <ul>
+  <li><b>Step 1:</b> write <span class="s67-nw"><i>f</i>(<i>a</i> + <i>h</i>)</span> − <span class="s67-nw"><i>f</i>(<i>a</i>)</span> and simplify it.</li>
+  <li><b>Step 2:</b> divide by <i>h</i>. Every term should now lose one <i>h</i>.</li>
+  <li><b>Step 3:</b> let <i>h</i> get closer to 0. The terms that still contain <i>h</i> disappear, and what is left is the derivative.</li>
+  </ul></div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Find \(f'(2)\) from first principles for <span class="s67-nw">\(f(x) = x^2-3x\).</span></p>
+  <p>Step 1: \(f(2) = 4-6 = -2\) and \(f(2+h) =\) \((2+h)^2-3(2+h) =\) <span class="s67-nw">\(h^2+h-2\),</span> so <span class="s67-nw">\(f(2+h)-f(2) = h^2+h\).</span></p>
+  <p>Step 2: <span class="s67-nw">\(\dfrac{h^2+h}{h} = h+1\).</span></p>
+  <p>Step 3: as <i>h</i> gets closer to 0, \(h+1\) gets closer to 1, so <span class="s67-nw">\(f'(2) = 1\).</span></p>
+  <p><b>Example 2.</b> Find \(f'(x)\) from first principles for \(f(x) = \dfrac{1}{x}\) (where \(x\ne 0\)).</p>
+  <p>Step 1: \(f(x+h)-f(x) =\) \(\dfrac{1}{x+h}-\dfrac{1}{x} =\) <span class="s67-nw">\(\dfrac{x-(x+h)}{x(x+h)} = \dfrac{-h}{x(x+h)}\).</span></p>
+  <p>Step 2: divide by <i>h</i>: <span class="s67-nw">\(\dfrac{-1}{x(x+h)}\).</span></p>
+  <p>Step 3: as <i>h</i> gets closer to 0, this gets closer to <span class="s67-nw">\(-\dfrac{1}{x^2}\),</span> so <span class="s67-nw">\(f'(x) = -\dfrac{1}{x^2}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> simplify and divide by <i>h</i> before you let <i>h</i> get closer to 0. If you put <i>h</i> = 0 in first, you get 0/0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(f'(1)\) from first principles for <span class="s67-nw">\(f(x) = x^2+4x\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(f(1+h)-f(1)\) \(= (1+h)^2+4(1+h)-5\) <span class="s67-nw">\(= h^2+6h\).</span> Divide by <i>h</i>: <span class="s67-nw">\(h+6\).</span> As <i>h</i> gets closer to 0: <span class="s67-nw">\(f'(1) = 6\).</span></details></li>
+  <li>Find \(f'(x)\) from first principles for <span class="s67-nw">\(f(x) = x^2-5x\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(f(x+h)-f(x) =\) <span class="s67-nw">\(2xh+h^2-5h\).</span> Divide by <i>h</i>: <span class="s67-nw">\(2x+h-5\).</span> As <i>h</i> gets closer to 0: <span class="s67-nw">\(f'(x) = 2x-5\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(3, "Finding the equation of a tangent", syllabus="5p.s6.AN16", checks=("tangent_equation",),
+               graph=("explorer", "tangent", "s6_m5_f9"),
+               caption="Move <i>a</i> along the curve. The readout works out <span class=\"s67-nw\"><i>f</i>(<i>a</i>)</span>, <span class=\"s67-nw\"><i>f</i>′(<i>a</i>)</span> and the equation of the tangent. The small triangle shows the slope: 1 across, then <span class=\"s67-nw\"><i>f</i>′(<i>a</i>)</span> up or down. Find where the tangent is horizontal.") %}
+  <ul>
+  <li>The tangent at <i>x</i> = <i>a</i> touches the graph at the point (<i>a</i>, <span class="s67-nw"><i>f</i>(<i>a</i>)</span>), and its slope is <span class="s67-nw"><i>f</i>′(<i>a</i>)</span>.</li>
+  <li>If you are asked for the equation of the tangent at <i>x</i> = <i>a</i>:</li>
+  <li><b>Step 1:</b> work out <span class="s67-nw"><i>f</i>(<i>a</i>)</span>, the <i>y</i>-coordinate of the point.</li>
+  <li><b>Step 2:</b> find <span class="s67-nw"><i>f</i>′(<i>x</i>)</span>, then put in <i>a</i> to get the slope <span class="s67-nw"><i>f</i>′(<i>a</i>)</span>.</li>
+  <li><b>Step 3:</b> put both numbers into the formula in the box and expand to the form <i>y</i> = <i>mx</i> + <i>p</i>.</li>
+  <li>If you are asked where the tangent is horizontal, solve <span class="s67-nw"><i>f</i>′(<i>x</i>)</span> = 0. If you are asked where it is parallel to a line <i>y</i> = <i>mx</i> + <i>p</i>, solve <span class="s67-nw"><i>f</i>′(<i>x</i>)</span> = <i>m</i>: parallel lines have the same slope. Then put each <i>x</i> you found into <i>f</i> (not into <i>f</i>′) to get the <i>y</i>-coordinate.</li>
+  </ul>
+  <div class="s67-key">Tangent at <i>x</i> = <i>a</i>: \(y = f'(a)\,(x-a)+f(a)\)<br>Horizontal tangent: \(f'(x) = 0\)<br>Parallel to <span class="s67-nw">\(y = mx+p\):</span> \(f'(x) = m\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the equation of the tangent to the graph of \(f(x) = x^3-2x\) at <span class="s67-nw">\(x = 1\).</span></p>
+  <p>Step 1: <span class="s67-nw">\(f(1) = 1-2 = -1\).</span></p>
+  <p>Step 2: <span class="s67-nw">\(f'(x) = 3x^2-2\),</span> so <span class="s67-nw">\(f'(1) = 3-2 = 1\).</span></p>
+  <p>Step 3: <span class="s67-nw">\(y = 1\cdot(x-1)+(-1)\),</span> so <span class="s67-nw">\(y = x-2\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw"><i>f</i>(<i>a</i>)</span> gives the point and <span class="s67-nw"><i>f</i>′(<i>a</i>)</span> gives the slope: they are two different numbers.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the equation of the tangent to \(y = x^2+2x\) at <i>x</i> = 1. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(f(1) = 3\),</span> <span class="s67-nw">\(f'(x) = 2x+2\),</span> <span class="s67-nw">\(f'(1) = 4\).</span> So <span class="s67-nw">\(y = 4(x-1)+3 = 4x-1\).</span></details></li>
+  <li>Find the point of the graph of \(y = x^2-6x\) where the tangent is horizontal. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(f'(x) = 2x-6 = 0\),</span> so <i>x</i> = 3 and <span class="s67-nw">\(y = 9-18 = -9\).</span> The point is <span class="s67-nw">\((3,-9)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(4, "Reading the graph of f′", syllabus="5p.s6.AN12", checks=("read_fprime",),
+               graph=("explorer", "fprime", "s6_m5_f9"),
+               caption="Move <i>x</i> along the graph of <i>f</i>. The slope of the tangent is plotted as a point of the graph of <i>f</i>′ (dashed). Notice that <i>f</i>′ is 0 where the tangent is horizontal, and that <i>f</i> is green where <i>f</i>′ is positive and orange where it is negative.") %}
+  <ul>
+  <li>The graph of <i>f</i>′ shows the slope of the tangent to <i>f</i> at each <i>x</i>.</li>
+  <li>Where <i>f</i> is increasing, the slope is positive, so the graph of <i>f</i>′ is above the <i>x</i>-axis. Where <i>f</i> is decreasing, the graph of <i>f</i>′ is below the <i>x</i>-axis.</li>
+  <li>Where the tangent to <i>f</i> is horizontal, <span class="s67-nw"><i>f</i>′(<i>x</i>)</span> = 0: the graph of <i>f</i>′ crosses or touches the <i>x</i>-axis there.</li>
+  <li>If you are given <i>f</i>′ (a formula or a graph) and asked where <i>f</i> increases or decreases:</li>
+  <li><b>Step 1:</b> find the <i>x</i>-intercepts of <i>f</i>′, where <span class="s67-nw"><i>f</i>′(<i>x</i>)</span> = 0.</li>
+  <li><b>Step 2:</b> find the sign of <i>f</i>′ between them. Where <i>f</i>′ is positive, <i>f</i> increases; where it is negative, <i>f</i> decreases.</li>
+  </ul>
+  <div class="s67-key"><span class="s67-nw">\(f'(x)>0\):</span> <i>f</i> is increasing<br><span class="s67-nw">\(f'(x)&lt;0\):</span> <i>f</i> is decreasing<br><span class="s67-nw">\(f'(x) = 0\):</span> the tangent is horizontal</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The derivative of a function <i>f</i> is <span class="s67-nw">\(f'(x) = (x+1)(x-3)\).</span> Where is <i>f</i> increasing, and where is it decreasing?</p>
+  <p>Step 1: \(f'(x) = 0\) at \(x = -1\) and <span class="s67-nw">\(x = 3\).</span> The tangent to <i>f</i> is horizontal there.</p>
+  <p>Step 2: the graph of <i>f</i>′ is a parabola that opens up, so <i>f</i>′ is positive for \(x&lt;-1\) and <span class="s67-nw">\(x>3\),</span> and negative between.</p>
+  <p>So <i>f</i> is increasing on \(]-\infty,-1]\) and on <span class="s67-nw">\([3,+\infty[\),</span> and decreasing on <span class="s67-nw">\([-1,3]\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the <i>x</i>-intercepts of <i>f</i>′ are where <i>f</i> has a horizontal tangent, not the <i>x</i>-intercepts of <i>f</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <p>The graph shows the derivative <i>f</i>′ of a function <i>f</i>, for <i>x</i> from −1 to 4.</p>
+  <div class="s67-graph s67-fig" data-fig="qc4" data-s67="s6_m5_f9"></div>
+  <ol>
+  <li>Between <i>x</i> = −1 and <i>x</i> = 4, where is <i>f</i> increasing, and where is it decreasing? 
+  <details class="s67-ans"><summary>Answer</summary>The graph of <i>f</i>′ is above the <i>x</i>-axis for <span class="s67-nw">\(0&lt;x&lt;3\),</span> so <i>f</i> increases on <span class="s67-nw">\([0,3]\).</span> It is below the axis for \(-1\le x&lt;0\) and <span class="s67-nw">\(3&lt;x\le 4\),</span> so <i>f</i> decreases on \([-1,0]\) and on <span class="s67-nw">\([3,4]\).</span></details></li>
+  <li>At which <i>x</i>-values does the graph of <i>f</i> have a horizontal tangent? 
+  <details class="s67-ans"><summary>Answer</summary>Where <span class="s67-nw">\(f'(x) = 0\),</span> the <i>x</i>-intercepts of the graph of <i>f</i>′: at <i>x</i> = 0 and <i>x</i> = 3.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(5, "Differentiating powers, sums and multiples", syllabus="5p.s6.AN13 5p.s6.AN14", checks=("power_rule",),
+               graph=("explorer", "power", "s6_m5_f9"),
+               caption="Choose the power <i>n</i> and the point <i>x</i>. The readout uses the power rule to find the slope of the tangent there. Try <i>n</i> = 0, <i>n</i> = 1 and a negative <i>n</i>.") %}
+  <ul>
+  <li>The power rule in the box works for every power <i>n</i>: whole numbers, negative numbers and fractions (for a fraction, take <i>x</i> &gt; 0).</li>
+  <li>If you are asked to differentiate fractions with <i>x</i> at the bottom, or roots:</li>
+  <li><b>Step 1:</b> rewrite each term as a power of <i>x</i> (see the box).</li>
+  <li><b>Step 2:</b> use the power rule on each term. A number on its own has derivative 0, and a number in front of a term stays in front.</li>
+  <li><b>Step 3:</b> write the answer with positive powers and roots.</li>
+  <li>If <i>f</i> is a product of brackets, expand it first (or use the product rule, see the lesson on differentiation rules).</li>
+  </ul>
+  <div class="s67-key">
+  <div class="s67-kl">Power rule: \((x^n)' = n\,x^{n-1}\)</div>
+  <div class="s67-kl">Multiples and sums: \((k\,f)' = k\,f'\)    \((f+g)' = f'+g'\)</div>
+  <div class="s67-kl">A number on its own: \((c)' = 0\)</div>
+  <div class="s67-kl">Rewrite: \(\dfrac{1}{x^2} = x^{-2}\)    \(\sqrt[3]{x} = x^{\frac{1}{3}}\)</div>
+  <div class="s67-kl">\(\dfrac{x^3+4}{x^2} = x+4x^{-2}\)</div></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Differentiate <span class="s67-nw">\(f(x) = 3x^4-\dfrac{2}{x}+4\sqrt{x}\),</span> <span class="s67-nw">\(x>0\).</span></p>
+  <p>Step 1: <span class="s67-nw">\(f(x) = 3x^4-2x^{-1}+4x^{\frac{1}{2}}\).</span></p>
+  <p>Step 2: <span class="s67-nw">\(f'(x) = 12x^3+2x^{-2}+2x^{-\frac{1}{2}}\).</span></p>
+  <p>Step 3: <span class="s67-nw">\(f'(x) = 12x^3+\dfrac{2}{x^2}+\dfrac{2}{\sqrt{x}}\).</span></p></div>
+  <div class="s67-watch s67-tall"><b>Watch out:</b> the derivative of \(\dfrac{1}{x^2}\) is not <span class="s67-nw">\(\dfrac{1}{2x}\).</span> Rewrite it as \(x^{-2}\) first: the derivative is <span class="s67-nw">\(-2x^{-3} = -\dfrac{2}{x^3}\).</span></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the power goes down by 1 also when it is negative: \(\dfrac{1}{x^2} = x^{-2}\) has derivative <span class="s67-nw">\(-2x^{-3}\),</span> not \(-2x^{-1}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Differentiate <span class="s67-nw">\(f(x) = 2x^5-\dfrac{4}{x^2}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(f(x) = 2x^5-4x^{-2}\),</span> so \(f'(x) =\) \(10x^4+8x^{-3} =\) <span class="s67-nw">\(10x^4+\dfrac{8}{x^3}\).</span></details></li>
+  <li>Differentiate <span class="s67-nw">\(g(x) = \dfrac{x^3-2}{x}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(g(x) = x^2-2x^{-1}\),</span> so \(g'(x) =\) \(2x+2x^{-2} =\) <span class="s67-nw">\(2x+\dfrac{2}{x^2}\).</span></details></li>
+  <li>Differentiate <span class="s67-nw">\(k(x) = x(x+4)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Expand first: <span class="s67-nw">\(k(x) = x^2+4x\),</span> so <span class="s67-nw">\(k'(x) = 2x+4\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Average rates of change", syllabus="5p.s6.AN12 5p.s6.AN13") %}
+  <p>\(f(x) = x^2+1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the average rate of change of \(f\) on \([1,3]\) and on \([1,\,1.1]\).</li>
+  <li><b class="pl">(b)</b>Simplify \(\dfrac{f(1+h)-f(1)}{h}\) and deduce \(f'(1)\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 4 and 2.1 <b>(b)</b> <span class="s67-nw">\(2+h\),</span> \(f'(1) = 2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">average rate of change; first principles</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\dfrac{f(3)-f(1)}{3-1} =\) \(\dfrac{10-2}{2} =\) \(4\)</div>
+  <div class="m">\(\dfrac{f(1.1)-f(1)}{0.1} =\) \(\dfrac{2.21-2}{0.1} =\) \(2.1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\dfrac{(1+h)^2+1-2}{h} =\) \(\dfrac{2h+h^2}{h} =\) \(2+h\)</div>
+  <p>As <i>h</i> gets closer to 0, \(2+h\) gets closer to 2.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 4 and 2.1 (b) <span class="s67-nw">\(2+h\);</span> \(f'(1) = 2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> simplify before letting <i>h</i> get closer to 0: you cannot divide by <i>h</i> = 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "First principles (1)", syllabus="5p.s6.AN13 5p.s6.AN12") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Use first principles to find \(f'(x)\) for \(f(x) = 3x^2\).</li>
+  <li><b class="pl">(b)</b>Find \(f'(-1)\) and say what it tells you about the graph at \(x = -1\).</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-nw">\(6x\);</span> \(-6\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">derivative from first principles</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\dfrac{3(x+h)^2-3x^2}{h} =\) \(\dfrac{6xh+3h^2}{h} =\) \(6x+3h\)</div>
+  <p>As <i>h</i> gets closer to 0, this gets closer to <span class="s67-nw">\(6x\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(f'(-1) = -6\)</div>
+  <p>The tangent at \(x = -1\) has slope <span class="s67-nw">\(-6\):</span> the function decreases there.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(f'(x) = 6x\) (b) \(-6\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw">\((x+h)^2 = x^2+2xh+h^2\),</span> not <span class="s67-nw">\(x^2+h^2\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "First principles (2)", syllabus="5p.s6.AN13") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Expand \((x+h)^3\).</li>
+  <li><b class="pl">(b)</b>Show from first principles that the derivative of \(x^3\) is \(3x^2\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> \(x^3+3x^2 h+3xh^2+h^3\) <b>(b)</b> \(3x^2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">derivative of x³ from first principles</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\((x+h)^3 = x^3+3x^2 h+3xh^2+h^3\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\dfrac{(x+h)^3-x^3}{h} = \dfrac{3x^2 h+3xh^2+h^3}{h}\)</div>
+  <div class="m">\(= 3x^2+3xh+h^2\)</div>
+  <p>As <i>h</i> gets closer to 0, this gets closer to <span class="s67-nw">\(3x^2\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \((x+h)^3 = x^3+3x^2 h+3xh^2+h^3\) (b) \((x^3)' = 3x^2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> every term after \(x^3\) contains <i>h</i>, so the \(x^3\) cancels.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "The power rule", syllabus="5p.s6.AN14 5p.s6.AN13") %}
+  <p>Differentiate:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(5x^4-3x^2+7\)</li>
+  <li><b class="pl">(b)</b>\(\dfrac{2}{x^3}\)</li>
+  <li><b class="pl">(c)</b>\(6\sqrt{x}\)</li>
+  <li><b class="pl">(d)</b>\(\dfrac{x^2+1}{x}\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-nw">\(20x^3-6x\);</span> <span class="s67-nw">\(-\frac{6}{x^4}\);</span> <span class="s67-nw">\(\frac{3}{\sqrt{x}}\);</span> \(1-\frac{1}{x^2}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">power rule with negative and fractional powers</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Use the power rule on each term. The number 7 has derivative 0:</p>
+  <div class="m">\(20x^3-6x\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Write <span class="s67-nw">\(\dfrac{2}{x^3} = 2x^{-3}\),</span> then use the power rule:</p>
+  <div class="m">\(-6x^{-4} = -\dfrac{6}{x^4}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Write <span class="s67-nw">\(6\sqrt{x} = 6x^{\frac{1}{2}}\),</span> then use the power rule:</p>
+  <div class="m">\(3x^{-\frac{1}{2}} = \dfrac{3}{\sqrt{x}}\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Split the fraction: <span class="s67-nw">\(\dfrac{x^2+1}{x} = x+x^{-1}\).</span> Then use the power rule:</p>
+  <div class="m">\(1-x^{-2} = 1-\dfrac{1}{x^2}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(20x^3-6x\) (b) \(-\frac{6}{x^4}\) (c) \(\frac{3}{\sqrt{x}}\) (d) \(1-\frac{1}{x^2}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the constant 7 disappears; −3 − 1 = −4 for the new power.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Expand first", syllabus="5p.s6.AN14") %}
+  <p>Differentiate after expanding:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\((x+2)(x-3)\)</li>
+  <li><b class="pl">(b)</b>\((2x-1)^2\)</li>
+  <li><b class="pl">(c)</b>\(x^2\left( x-\dfrac{1}{x}\right)\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-nw">\(2x-1\);</span> <span class="s67-nw">\(8x-4\);</span> \(3x^2-1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expanding before differentiating</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Expand: <span class="s67-nw">\((x+2)(x-3) = x^2-x-6\).</span> The derivative is:</p>
+  <div class="m">\(2x-1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Expand: <span class="s67-nw">\((2x-1)^2 = 4x^2-4x+1\).</span> The derivative is:</p>
+  <div class="m">\(8x-4\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Expand: <span class="s67-nw">\(x^2\left( x-\dfrac{1}{x}\right) = x^3-x\).</span> The derivative is:</p>
+  <div class="m">\(3x^2-1\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(2x-1\) (b) \(8x-4\) (c) \(3x^2-1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the derivative of a product is not the product of the derivatives.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "A tangent", syllabus="5p.s6.AN16") %}
+  <p>\(f(x) = x^2-4x+1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the equation of the tangent at \(x = 3\).</li>
+  <li><b class="pl">(b)</b>Find the point where the tangent is horizontal.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-nw">\(y = 2x-8\);</span> \((2,-3)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tangent equation; horizontal tangent</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Find the point on the graph and the slope there:</p>
+  <div class="m">\(f(3) = 9-12+1 = -2\)</div>
+  <div class="m"><span class="s67-nw">\(f'(x) = 2x-4\),</span> \(f'(3) = 2\)</div></li>
+  <li>
+  <p>Put them into <span class="s67-nw">\(y = f'(3)\,(x-3)+f(3)\):</span></p>
+  <div class="m">\(y = 2(x-3)-2 = 2x-8\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The tangent is horizontal where <span class="s67-nw">\(f'(x) = 0\).</span> Then put this <i>x</i> into <i>f</i>:</p>
+  <div class="m"><span class="s67-nw">\(2x-4 = 0\iff x = 2\),</span> \(f(2) = -3\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(y = 2x-8\) (b) \((2,-3)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> use <i>f</i>(3) for the point and <i>f</i>′(3) for the slope: two different numbers.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Tangent to a hyperbola", syllabus="5p.s6.AN16") %}
+  <p>\(f(x) = \dfrac{1}{x}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the equation of the tangent at \(x = 2\).</li>
+  <li><b class="pl">(b)</b>Find where this tangent meets the two axes.</li>
+  <li><b class="pl">(c)</b>Find the area of the triangle formed by the tangent and the axes.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-nw">\(y = -\frac{1}{4}x+1\);</span> <span class="s67-nw">\((4,0)\),</span> <span class="s67-nw">\((0,1)\);</span> 2</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tangent, intercepts, area</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m"><span class="s67-nw">\(f(2) = \dfrac{1}{2}\),</span> <span class="s67-nw">\(f'(x) = -\dfrac{1}{x^2}\),</span> \(f'(2) = -\dfrac{1}{4}\)</div></li>
+  <li>
+  <div class="m">\(y =\) \(-\dfrac{1}{4}(x-2)+\dfrac{1}{2} =\) \(-\dfrac{1}{4}x+1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(y = 0 \Rightarrow x = 4\);</span> <span class="s67-nw">\(x = 0 \Rightarrow y = 1\):</span> the points \((4,0)\) and <span class="s67-nw">\((0,1)\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\text{area} =\) \(\dfrac{1}{2}\times 4\times 1 =\) \(2\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(y = -\frac{1}{4}x+1\) (b) \((4,0)\) and \((0,1)\) (c) 2</div>
+  <div class="s67-watch"><b>Watch out:</b> the slope of 1/<i>x</i> is −1/<i>x</i>²: it is always negative.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "A given slope", syllabus="5p.s6.AN16") %}
+  <p>\(f(x) = x^3-3x\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the points of the graph where the tangent is horizontal.</li>
+  <li><b class="pl">(b)</b>Find the points where the tangent is parallel to the line \(y = 9x\).</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-nw">\((1,-2)\),</span> <span class="s67-nw">\((-1,2)\);</span> <span class="s67-nw">\((2,2)\),</span> \((-2,-2)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">points with a given slope</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The tangent is horizontal where <span class="s67-nw">\(f'(x) = 0\):</span></p>
+  <div class="m">\(f'(x) = 3x^2-3 = 0\iff x = \pm 1\)</div>
+  <p>Put each <i>x</i> into <i>f</i>: <span class="s67-nw">\(f(1) = -2\)</span> and <span class="s67-nw">\(f(-1) = 2\).</span> The points are:</p>
+  <div class="m"><span class="s67-nw">\((1,-2)\),</span> \((-1,2)\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The line \(y = 9x\) has slope 9, so solve <span class="s67-nw">\(f'(x) = 9\):</span></p>
+  <div class="m">\(3x^2-3 = 9\iff\) \(x^2 = 4\iff\) \(x = \pm 2\)</div>
+  <p>Put each <i>x</i> into <i>f</i>: <span class="s67-nw">\(f(2) = 2\)</span> and <span class="s67-nw">\(f(-2) = -2\).</span> The points are:</p>
+  <div class="m"><span class="s67-nw">\((2,2)\),</span> \((-2,-2)\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \((1,-2)\) and \((-1,2)\) (b) \((2,2)\) and \((-2,-2)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> solve <i>f</i>′(<i>x</i>) = slope, then use <i>f</i> (not <i>f</i>′) for the <i>y</i>-coordinates.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Joining two pieces", syllabus="5p.s6.AN07") %}
+  <p>\(f(x) = x^2\) for \(x\le 1\) and \(f(x) = ax+b\) for \(x>1\).</p>
+  <p>Write the condition on <i>a</i> and <i>b</i> for \(f\) to be continuous at 1 (the two pieces meet).</p>
+  {% call S.reveal("Answers") %}<p>\(a+b = 1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">continuity at a join</p>
+  <ol class="s67-steps">
+  <li>
+  <p>The two pieces must meet at <span class="s67-nw">\(x = 1\):</span></p>
+  <div class="m">\(1^2 = a+b\iff a+b = 1\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(a+b = 1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> put <i>x</i> = 1 into both formulas: the two values must be equal.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "A ball thrown upwards", syllabus="5p.s6.AN12 5p.s6.AN16") %}
+  <p>The height of a ball after \(t\) seconds is \(h(t) = 20t-5t^2\) metres.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the average velocity between \(t = 0\) and \(t = 2\).</li>
+  <li><b class="pl">(b)</b>Find \(h'(t)\) and the velocity at \(t = 1\).</li>
+  <li><b class="pl">(c)</b>When does the ball reach its highest point, and how high is it?</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 10 m/s <b>(b)</b> <i>h</i>′(<i>t</i>) = 20 − 10<i>t</i>, 10 m/s <b>(c)</b> after 2 s, at 20 m</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">rates of change in a model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\dfrac{h(2)-h(0)}{2} =\) \(\dfrac{20-0}{2} =\) \(10\) m/s</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m"><span class="s67-nw">\(h'(t) = 20-10t\),</span> \(h'(1) = 10\) m/s</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At the top the velocity is 0:</p>
+  <div class="m">\(20-10t = 0\iff t = 2\)</div>
+  <div class="m">\(h(2) = 40-20 = 20\) m</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 10 m/s (b) <i>h</i>′(<i>t</i>) = 20 − 10<i>t</i>, 10 m/s (c) after 2 s, at 20 m</div>
+  <div class="s67-watch"><b>Watch out:</b> at the highest point the ball stops for an instant: <i>v</i> = 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "BAC-style: tangents to a cubic", syllabus="5p.s6.AN16 5p.s6.AN12") %}
+  <p>\(f(x) = x^3-3x^2+2\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(f'(x)\).</li>
+  <li><b class="pl">(b)</b>Find the equation of the tangent \(T\) at \(x = 1\).</li>
+  <li><b class="pl">(c)</b>Find the points where the tangent is parallel to the line \(y = 9x\).</li>
+  <li><b class="pl">(d)</b>Show that \(T\) meets the graph only at \(x = 1\). (Hint: expand \((x-1)^3\).)</li>
+  <li><b class="pl">(e)</b>Is there a point where the tangent has slope \(-4\)? Justify.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-nw">\(3x^2-6x\);</span> <span class="s67-nw">\(y = -3x+3\);</span> <span class="s67-nw">\((3,2)\),</span> <span class="s67-nw">\((-1,-2)\);</span> <span class="s67-nw">\((x-1)^3 = 0\);</span> no</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tangents to a cubic: equation, given slope, intersection</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f'(x) = 3x^2-6x\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m"><span class="s67-nw">\(f(1) = 0\),</span> \(f'(1) = -3\)</div>
+  <div class="m">\(T:~y = -3x+3\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(3x^2-6x = 9\iff x^2-2x-3 = 0\)</div>
+  <div class="m">\(\iff(x-3)(x+1) = 0\)</div></li>
+  <li>
+  <p><span class="s67-nw">\(f(3) = 27-27+2 = 2\),</span> <span class="s67-nw">\(f(-1) = -1-3+2 = -2\):</span> the points \((3,2)\) and <span class="s67-nw">\((-1,-2)\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(x^3-3x^2+2 = -3x+3\)</div>
+  <div class="m">\(\iff\) \(x^3-3x^2+3x-1 = 0\iff\) \((x-1)^3 = 0\)</div></li>
+  <li>
+  <p>The only solution is <span class="s67-nw">\(x = 1\):</span> the tangent meets the curve only at the point of contact. Since \((x-1)^3\) changes sign at 1, the curve crosses its tangent there.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <div class="m">\(3x^2-6x =\) \(-4\iff\) \(3x^2-6x+4 =\) \(0\)</div>
+  <div class="m">\(\Delta= 36-48&lt;0\)</div></li>
+  <li>
+  <p>No solution: the smallest slope is <span class="s67-nw">\(f'(1) = -3\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(3x^2-6x\) (b) \(y = -3x+3\) (c) <span class="s67-nw">\((3,2)\),</span> \((-1,-2)\) (d) \((x-1)^3 = 0\) (e) no: \(\Delta&lt;0\)</div>
+  <div class="s67-watch"><b>Watch out:</b> “parallel to <i>y</i> = 9<i>x</i>” means slope 9: solve <i>f</i>′(<i>x</i>) = 9.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_f9",)) }}
+{% endblock %}

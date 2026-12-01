@@ -1,0 +1,350 @@
+{#- 5p_functions_review: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F1_Review_Bisection_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("This lesson applies what you learned in S6 (domain, range, even and odd functions, x-intercepts and sign) to the S7 functions.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Finding the domain from a formula", syllabus="5p.s7.AN01", checks=("ln_sqrt_domain",),
+               graph=("explorer", "domtest", "s7_m5_f1"),
+               caption="Choose a function and move <i>x</i> along the number line. The readout says whether <i>f</i>(<i>x</i>) can be calculated, and if not, which condition fails. Filled dots are included, open dots are not.", open=True) %}
+  <ul>
+  <li>If no domain is given, the <b>domain</b> is every <i>x</i> for which <i>f</i>(<i>x</i>) can be calculated.</li>
+  <li>Four things stop the calculation: the square root of a negative number, the logarithm of 0 or of a negative number, dividing by 0, and the values where tan is not defined (see the box). Exponentials, sin, cos and polynomials can always be calculated.</li>
+  <li>If you are asked for the domain of a function:</li>
+  <li>Step 1: write one condition for each square root, logarithm, denominator and tan (see the box).</li>
+  <li>Step 2: solve each condition.</li>
+  <li>Step 3: keep only the <i>x</i>-values that satisfy all the conditions, and write the answer as an interval. "Every <i>x</i> except 1" is written \(\mathbb{R}\setminus\{1\}.\)</li>
+  </ul>
+  <div class="s67-key">\(\sqrt{u}:\) \(u\ge 0\)<br>\(\ln u:\) \(u>0\)<br>\(\dfrac{1}{u}:\) \(u\ne 0\)<br>\(\tan u:\) \(u\ne\dfrac{\pi}{2}+k\pi,\) <i>k</i> an integer</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = \dfrac{\ln(4-x)}{x+1}.\)</p>
+  <p>Step 1: \(4-x>0\) and \(x+1\ne 0.\)</p>
+  <p>Step 2: \(x&lt;4\) and \(x\ne-1.\)</p>
+  <p>Step 3: the domain is \(]-\infty,-1[\,\cup\,]-1,4[.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\sqrt{0} = 0\) is allowed, but \(\ln 0\) is not. So an end point is included for a square root and excluded for a logarithm.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the domain of \(f(x) = \sqrt{6-2x}+\dfrac{1}{x}.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(6-2x\ge 0,\) so \(x\le 3;\) and \(x\ne 0.\) The domain is \(]-\infty,0[\,\cup\,]0,3].\)</details></li>
+  <li>Find the domain of \(g(x) = \tan\!\left( x-\dfrac{\pi}{4}\right) .\) 
+  <details class="s67-ans"><summary>Answer</summary>\(x-\dfrac{\pi}{4}\ne\dfrac{\pi}{2}+k\pi,\) so \(x\ne\dfrac{3\pi}{4}+k\pi,\) <i>k</i> an integer.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Finding the range", syllabus="5p.s7.AN01", checks=("cos_range",),
+               graph=("explorer", "range", "s7_m5_f1"),
+               caption="Choose a function and move the point along its graph. The bar on the <i>x</i>-axis is the domain and the bar on the <i>y</i>-axis is the range: see where each bar starts, and which value is left out.") %}
+  <ul>
+  <li>The <b>range</b> is the set of all values that <i>f</i>(<i>x</i>) takes.</li>
+  <li>If <i>f</i> is a basic function with numbers added or multiplied, start from the range of the basic function (see the box) and build up one step at a time. Multiplying by a negative number turns the inequality round.</li>
+  <li>If <i>f</i>(<i>x</i>) = (<i>ax</i> + <i>b</i>)/(<i>cx</i> + <i>d</i>), solve <i>y</i> = <i>f</i>(<i>x</i>) for <i>x</i>. The one value of <i>y</i> for which you cannot find <i>x</i> is missing from the range.</li>
+  <li>Otherwise, make the table of variations of <i>f</i> (as in S6). The range goes from the smallest value to the largest value, or to the limits at the ends of the domain.</li>
+  <li>Use a closed bracket for a value that <i>f</i> reaches, and an open bracket for a value it only gets close to.</li>
+  </ul>
+  <div class="s67-key">\(\sqrt{u}\ge 0\)<br>\(e^u>0\)<br>\(-1\le\sin u\le 1\) and \(-1\le\cos u\le 1\)<br>\(\ln u\) and \(\tan u\) take every value.</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(f(x) = 5-2\sqrt{x+4}.\)</p>
+  <p>\(\sqrt{x+4}\ge 0,\) so \(-2\sqrt{x+4}\le 0,\) so \(f(x)\le 5.\)</p>
+  <p>The range is \(]-\infty,5].\) The value 5 is reached at \(x = -4.\)</p>
+  <p><b>Example 2.</b> \(g(x) = \dfrac{3x-1}{x+2}.\)</p>
+  <p>\(y(x+2) = 3x-1,\) so \(x(y-3) = -1-2y,\) so \(x = \dfrac{-1-2y}{y-3}.\)</p>
+  <p>This works for every <i>y</i> except \(y = 3.\) The range is \(\mathbb{R}\setminus\{3\}.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(1-e^x\) never reaches 1, because \(e^x\) is never 0. Its range is \(]-\infty,1[,\) with an open bracket.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the range of \(g(x) = 1+3\sin(2x).\) 
+  <details class="s67-ans"><summary>Answer</summary>\(-1\le\sin(2x)\le 1,\) so \(-3\le 3\sin(2x)\le 3,\) so \(-2\le g(x)\le 4.\) The range is \([-2,4].\)</details></li>
+  <li>Find the range of \(h(x) = 4+e^{x-1}.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(e^{x-1}>0,\) so \(h(x)>4.\) The range is \(]4,+\infty[.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Even, odd or neither: testing f(−x)", syllabus="5p.s7.AN01", checks=("odd_even",),
+               graph=("explorer", "parity", "s7_m5_f1"),
+               caption="Choose a function and move <i>x</i>. Compare the heights at <i>x</i> and at −<i>x</i>: the same for an even function, opposite for an odd one. The open dots show where the point at −<i>x</i> would have to be.") %}
+  <ul>
+  <li>Whether a function is even or odd is called its <b>parity</b>. The graph of an even function is symmetric about the <i>y</i>-axis. The graph of an odd function is symmetric about the origin.</li>
+  <li>If you are asked whether <i>f</i> is even, odd or neither:</li>
+  <li>Step 1: check that the domain is symmetric: if <i>x</i> is in it, so is −<i>x</i>. If not, <i>f</i> is neither.</li>
+  <li>Step 2: replace every <i>x</i> by (−<i>x</i>) and simplify <i>f</i>(−<i>x</i>).</li>
+  <li>Step 3: if you get <i>f</i>(<i>x</i>), <i>f</i> is even; if you get −<i>f</i>(<i>x</i>), <i>f</i> is odd.</li>
+  <li>Step 4: if you get neither, show it with one number: find an <i>x</i> where <i>f</i>(−<i>x</i>) is not equal to <i>f</i>(<i>x</i>) and not equal to −<i>f</i>(<i>x</i>).</li>
+  </ul>
+  <div class="s67-key">Even: \(f(-x) = f(x)\)<br>Odd: \(f(-x) = -f(x)\)<br>Even functions: \(x^2,\) \(x^4,\) \(\cos x\)<br>Odd functions: \(x,\) \(x^3,\) \(\tfrac{1}{x},\) \(\sin x,\) \(\tan x\)<br>even × even = even, odd × odd = even, even × odd = odd</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(f(x) = e^x-e^{-x}:\) \(f(-x) = e^{-x}-e^x = -f(x),\) so <i>f</i> is odd.</p>
+  <p><b>Example 2.</b> \(g(x) = x^3-2x^2:\) \(g(1) = -1\) and \(g(-1) = -3.\) So <i>g</i> is neither, because \(g(-1)\ne g(1)\) and \(g(-1)\ne-g(1).\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\ln x\) and \(x^2\ln x\) are neither even nor odd, because −<i>x</i> is not in the domain \(]0,+\infty[.\)</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Decide whether \(f(x) = \dfrac{x^3}{x^2+1}\) is even, odd or neither. Justify your answer. 
+  <details class="s67-ans"><summary>Answer</summary>\(f(-x) =\) \(\dfrac{-x^3}{x^2+1} =\) \(-f(x),\) so <i>f</i> is odd.</details></li>
+  <li>Decide whether \(g(x) = x^2\cos x\) is even, odd or neither. 
+  <details class="s67-ans"><summary>Answer</summary>\(g(-x) =\) \((-x)^2\cos(-x) =\) \(x^2\cos x =\) \(g(x):\) even (even × even).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "x-intercepts and the sign table", syllabus="5p.s7.AN01", checks=("sign_quotient",),
+               graph=("explorer", "signTable", "s7_m5_f1"),
+               caption="Move <i>p</i>, <i>q</i> and <i>r</i> to change <i>f</i>(<i>x</i>) = (<i>x</i> − <i>p</i>)(<i>x</i> − <i>q</i>)/(<i>x</i> − <i>r</i>), then move the cursor <i>x</i>. The graph is green where <i>f</i>(<i>x</i>) is positive and orange where it is negative; the sign changes only at the <i>x</i>-intercepts and at <i>r</i>.") %}
+  <ul>
+  <li>The <b><i>x</i>-intercepts</b> of the graph of <i>f</i> (also called the zeros of <i>f</i>) are the solutions of <i>f</i>(<i>x</i>) = 0.</li>
+  <li>The sign of <i>f</i> can change only at an <i>x</i>-intercept or at a value where <i>f</i> is not defined. Between these values, <i>f</i> keeps one sign.</li>
+  <li>If you are asked for the sign of <i>f</i>, or to solve <i>f</i>(<i>x</i>) ≥ 0 (or &gt;, &lt;, ≤):</li>
+  <li>Step 1: factorise the top and the bottom as far as you can. Find the <i>x</i>-intercepts and the values where <i>f</i> is not defined.</li>
+  <li>Step 2: write these values in order along the top of a sign table, with one row for each factor. A factor that is never 0 (see the box) keeps one sign.</li>
+  <li>Step 3: fill in the sign of each factor, then multiply the signs in each column to get the sign of <i>f</i>(<i>x</i>).</li>
+  <li>Step 4: read off the intervals with the sign you want. For ≥ and ≤, include the <i>x</i>-intercepts.</li>
+  </ul>
+  <div class="s67-key">Never 0: \(e^u>0,\) \(x^2+1>0\)<br>\(\ln x&lt;0\) on \(]0,1[\) and \(\ln x>0\) on \(]1,+\infty[\)<br>‖: <i>f</i> is not defined here</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve \(f(x)\ge 0\) for \(f(x) = \dfrac{(x+1)(x-2)}{x-3}.\) The <i>x</i>-intercepts are −1 and 2; <i>f</i> is not defined at 3.</p>
+  <table class="s67-data s67-sign" style="width:100%"><tbody>
+  <tr><th>\(x\)</th><th></th><th>\(-1\)</th><th></th><th>\(2\)</th><th></th><th>\(3\)</th><th></th></tr>
+  <tr><td>\(x+1\)</td><td>−</td><td>0</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+  <tr><td>\(x-2\)</td><td>−</td><td>−</td><td>−</td><td>0</td><td>+</td><td>+</td><td>+</td></tr>
+  <tr><td>\(x-3\)</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>0</td><td>+</td></tr>
+  <tr><td>\(f(x)\)</td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td>‖</td><td>+</td></tr></tbody></table>
+  <p>So \(f(x)\ge 0\) on \([-1,2]\,\cup\,]3,+\infty[.\) The <i>x</i>-intercepts −1 and 2 are included, but 3 is not.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a value where <i>f</i> is not defined is never in the answer, even for ≥ or ≤.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Draw the sign table of \(g(x) = \dfrac{x-1}{x+2}\) and solve \(g(x)&lt;0.\) 
+  <details class="s67-ans"><summary>Answer</summary>The <i>x</i>-intercept is 1, and <i>g</i> is not defined at −2. The last row is +, ‖, −, 0, +. So \(g(x)&lt;0\) on \(]-2,1[.\)</details></li>
+  <li>Find the sign of \(h(x) = (x-2)e^x.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(e^x>0,\) so <i>h</i> has the sign of \(x-2:\) negative on \(]-\infty,2[,\) 0 at 2, positive on \(]2,+\infty[.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- added (syllabus 5p.s7.AN01 names the bisection method; the sheet does not teach it) -#}
+{% call S.idea(5, "The bisection method: closing in on a solution of f(x) = 0", syllabus="5p.s7.AN01", checks=("bisection_step",), origin="added") %}
+  <ul>
+  <li>If <i>f</i> is continuous on [<i>a</i>, <i>b</i>] and <i>f</i>(<i>a</i>) and <i>f</i>(<i>b</i>) have opposite signs, the equation <span class="s67-nw"><i>f</i>(<i>x</i>) = 0</span> has a solution between <i>a</i> and <i>b</i>.</li>
+  <li>If you are asked to use the <b>bisection method</b>: <b>Step 1:</b> work out the midpoint <span class="s67-nw"><i>m</i> = (<i>a</i> + <i>b</i>)/2</span> and the sign of <i>f</i>(<i>m</i>). <b>Step 2:</b> keep the half where the sign changes. <b>Step 3:</b> repeat until the interval is as short as the accuracy you need.</li>
+  <li>Each step halves the interval, so after <i>n</i> steps its length is <span class="s67-nw">\(\dfrac{b-a}{2^n}\).</span></li>
+  </ul>
+  <div class="s67-key">\(f(a)\) and \(f(b)\) of opposite signs: a solution in \(]a,\,b[\)<br>midpoint \(m = \dfrac{a+b}{2}\): keep the half with the sign change<br>length after \(n\) steps: \(\dfrac{b-a}{2^n}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve <span class="s67-nw">\(x^3+x-3 = 0\)</span> on \([1,\,2]\) by bisection.</p>
+  <p><span class="s67-nw">\(f(1) = -1&lt;0\)</span> and <span class="s67-nw">\(f(2) = 7>0\).</span> <span class="s67-nw">\(f(1.5) = 1.875>0\):</span> keep \([1,\,1.5]\). <span class="s67-nw">\(f(1.25)\approx 0.203>0\):</span> keep \([1,\,1.25]\). <span class="s67-nw">\(f(1.125)\approx-0.451&lt;0\):</span> keep \([1.125,\,1.25]\).</p>
+  <p>The solution lies between 1.125 and 1.25 (it is about 1.213).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a change of sign gives a solution only if <i>f</i> is continuous: \(\frac{1}{x}\) changes sign between −1 and 1 but is never 0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(f(x) = x^2-5\). Do two steps of the bisection method on \([2,\,3]\). 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(f(2) = -1\)</span> and <span class="s67-nw">\(f(3) = 4\).</span> <span class="s67-nw">\(f(2.5) = 1.25>0\):</span> keep \([2,\,2.5]\). <span class="s67-nw">\(f(2.25) = 0.0625>0\):</span> keep \([2,\,2.25]\). (The solution is \(\sqrt{5}\approx 2.236\).)</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Domains", syllabus="5p.s7.AN01") %}
+  <p>Find the domain of each function.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(f(x) = \ln(3-x)+\sqrt{x+2}\)</li>
+  <li><b class="pl">(b)</b>\(g(x) = \dfrac{x+1}{x^2-4}\)</li>
+  <li><b class="pl">(c)</b>\(h(x) = \dfrac{1}{\ln x}\)</li>
+  <li><b class="pl">(d)</b>\(k(x) = \tan(2x)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \([-2,3[\) (b) \(\mathbb{R}\setminus\{-2,2\}\) (c) \(]0,1[\,\cup\,]1,+\infty[\) (d) \(x\ne\tfrac{\pi}{4}+k\tfrac{\pi}{2},\) <i>k</i> an integer</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">collecting the conditions that define a domain</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(f(x) = \ln(3-x)+\sqrt{x+2}\)</li>
+  <li>
+  <p>Both conditions must hold.</p>
+  <div class="m">\(3-x>0\iff\) \(x&lt;3,\quad x+2\ge 0\iff\) \(x\ge-2\)</div>
+  <div class="m">\(\Rightarrow D = [-2,3[\)</div></li>
+  <li class="part">(b) \(g(x) = \dfrac{x+1}{x^2-4}\)</li>
+  <li>
+  <p>The denominator must not be 0.</p>
+  <div class="m">\(x^2-4 = 0\iff\) \(x = \pm 2 \Rightarrow D = \mathbb{R}\setminus\{-2,2\}\)</div></li>
+  <li class="part">(c) \(h(x) = \dfrac{1}{\ln x}\)</li>
+  <li>
+  <p>\(\ln x\) needs \(x>0,\) and the denominator \(\ln x\) must not be 0, that is \(x\ne 1.\)</p>
+  <div class="m">\(D = \,]0,1[\,\cup\,]1,+\infty[\)</div></li>
+  <li class="part">(d) \(k(x) = \tan(2x)\)</li>
+  <li>
+  <p>tan is not defined where the expression inside it is \(\dfrac{\pi}{2}+k\pi,\) <i>k</i> an integer.</p>
+  <div class="m">\(2x\ne\dfrac{\pi}{2}+k\pi\iff\) \(x\ne\dfrac{\pi}{4}+k\dfrac{\pi}{2},\) <i>k</i> an integer</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \([-2,3[\) (b) \(\mathbb{R}\setminus\{-2,2\}\) (c) \(]0,1[\,\cup\,]1,+\infty[\) (d) \(x\ne\tfrac{\pi}{4}+k\tfrac{\pi}{2},\) <i>k</i> an integer</div>
+  <div class="s67-watch"><b>Watch out:</b> in (a) the end point −2 is included (√0 = 0 is fine) but 3 is not (ln 0 is not defined).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Even, odd or neither?", syllabus="5p.s7.AN01") %}
+  <p>Decide whether each function is even, odd or neither. Justify each answer.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(f(x) = e^{2x}+e^{-2x}\)</li>
+  <li><b class="pl">(b)</b>\(g(x) = \dfrac{x}{x^2+4}\)</li>
+  <li><b class="pl">(c)</b>\(h(x) = x^3+x^2\)</li>
+  <li><b class="pl">(d)</b>\(k(x) = x\sin x\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) even (b) odd (c) neither (d) even</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">testing f(−x) against f(x) and −f(x)</p>
+  <ol class="s67-steps">
+  <li>
+  <p>All four domains are \(\mathbb{R},\) which is symmetric about 0.</p></li>
+  <li class="part">(a) \(f(x) = e^{2x}+e^{-2x}\)</li>
+  <li>
+  <div class="m">\(f(-x) =\) \(e^{-2x}+e^{2x} =\) \(f(x) \Rightarrow\) even</div></li>
+  <li class="part">(b) \(g(x) = \dfrac{x}{x^2+4}\)</li>
+  <li>
+  <div class="m">\(g(-x) =\) \(\dfrac{-x}{(-x)^2+4} =\) \(-\dfrac{x}{x^2+4} =\) \(-g(x) \Rightarrow\) odd</div></li>
+  <li class="part">(c) \(h(x) = x^3+x^2\)</li>
+  <li>
+  <p>A counter-example is enough.</p>
+  <div class="m">\(h(1) = 2,\quad h(-1) = -1+1 = 0\)</div>
+  <div class="m">\(h(-1)\ne h(1)\) and \(h(-1)\ne-h(1) \Rightarrow\) neither</div></li>
+  <li class="part">(d) \(k(x) = x\sin x\)</li>
+  <li>
+  <p><i>x</i> and sin <i>x</i> are both odd, so their product is even.</p>
+  <div class="m">\(k(-x) =\) \((-x)\sin(-x) =\) \((-x)(-\sin x) =\) \(x\sin x =\) \(k(x)\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) even (b) odd (c) neither (d) even</div>
+  <div class="s67-watch"><b>Watch out:</b> “neither” needs a numerical counter-example; checking one number is never a proof of “even” or “odd”.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Ranges", syllabus="5p.s7.AN01") %}
+  <p>Find the range of each function.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(f(x) = 2+\sqrt{x-1}\)</li>
+  <li><b class="pl">(b)</b>\(g(x) = 3-e^{-x}\)</li>
+  <li><b class="pl">(c)</b>\(h(x) = 2\cos(3x)+1\)</li>
+  <li><b class="pl">(d)</b>\(k(x) = \dfrac{2x+1}{x-1}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \([2,+\infty[\) (b) \(]-\infty,3[\) (c) \([-1,3]\) (d) \(\mathbb{R}\setminus\{2\}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">finding ranges from the basic functions</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(f(x) = 2+\sqrt{x-1}\)</li>
+  <li>
+  <p>\(\sqrt{x-1}\) takes every value \(\ge 0.\)</p>
+  <div class="m">\(f(x) = 2+\sqrt{x-1}\ge 2 \Rightarrow[2,+\infty[\)</div></li>
+  <li class="part">(b) \(g(x) = 3-e^{-x}\)</li>
+  <li>
+  <p>\(e^{-x}\) takes every value \(>0,\) so \(-e^{-x}&lt;0.\)</p>
+  <div class="m">\(g(x) = 3-e^{-x}&lt;3 \Rightarrow\,]-\infty,3[\)</div></li>
+  <li class="part">(c) \(h(x) = 2\cos(3x)+1\)</li>
+  <li>
+  <p>\(\cos(3x)\) takes every value in \([-1,1].\)</p>
+  <div class="m">\(-2\le 2\cos(3x)\le 2 \Rightarrow\) \(-1\le h(x)\le 3\)</div></li>
+  <li class="part">(d) \(k(x) = \dfrac{2x+1}{x-1}\)</li>
+  <li>
+  <p>Solve \(y = \dfrac{2x+1}{x-1}\) for <i>x</i>.</p>
+  <div class="m">\(y(x-1) = 2x+1\iff\) \(x(y-2) = y+1\iff\) \(x = \dfrac{y+1}{y-2}\)</div>
+  <p>This works for every <i>y</i> except \(y = 2\) (the horizontal asymptote).</p>
+  <div class="m">range \(= \mathbb{R}\setminus\{2\}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \([2,+\infty[\) (b) \(]-\infty,3[\) (c) \([-1,3]\) (d) \(\mathbb{R}\setminus\{2\}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the value 3 is never reached: \(e^{-x}\) is never 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Sign table", syllabus="5p.s7.AN01") %}
+  <p>\(f(x) = \dfrac{x^2-4}{x+1}.\)</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the <i>x</i>-intercepts of the graph of <i>f</i> and the value of <i>x</i> where <i>f</i> is not defined.</li>
+  <li><b class="pl">(b)</b>Draw the sign table of <i>f</i>.</li>
+  <li><b class="pl">(c)</b>Solve \(f(x)\ge 0.\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <i>x</i>-intercepts \(-2\) and \(2;\) <i>f</i> is not defined at \(-1\) (b) −, 0, +, ‖, −, 0, + (c) \([-2,-1[\,\cup\,[2,+\infty[\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sign table of a rational function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Factorise the numerator.</p>
+  <div class="m">\(f(x) = \dfrac{(x-2)(x+2)}{x+1}\)</div>
+  <p>The <i>x</i>-intercepts are −2 and 2, and <i>f</i> is not defined at <i>x</i> = −1.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Sign of each factor on each interval, then multiply.</p>
+  <div class="s67-fig">
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><th></th><th>\(-2\)</th><th></th><th>\(-1\)</th><th></th><th>\(2\)</th><th></th></tr>
+  <tr><td>\(x+2\)</td><td>−</td><td>0</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+  <tr><td>\(x-2\)</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>0</td><td>+</td></tr>
+  <tr><td>\(x+1\)</td><td>−</td><td>−</td><td>−</td><td>0</td><td>+</td><td>+</td><td>+</td></tr>
+  <tr><td>\(f(x)\)</td><td>−</td><td>0</td><td>+</td><td>‖</td><td>−</td><td>0</td><td>+</td></tr></tbody></table></div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Positive or zero: include the <i>x</i>-intercepts, exclude −1.</p>
+  <div class="m">\([-2,-1[\,\cup\,[2,+\infty[\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <i>x</i>-intercepts \(-2\) and \(2;\) <i>f</i> is not defined at \(-1\) (b) −, 0, +, ‖, −, 0, + (c) \([-2,-1[\,\cup\,[2,+\infty[\)</div>
+  <div class="s67-watch"><b>Watch out:</b> never include a value where <i>f</i> is not defined in the solution, even when the inequality is “≥”.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "BAC-style: a first study", syllabus="5p.s7.AN01") %}
+  <p>\(f(x) = x\ln x.\)</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the domain of <i>f</i>.</li>
+  <li><b class="pl">(b)</b>Find the <i>x</i>-intercept of the graph of <i>f</i> and draw the sign table of <i>f</i>.</li>
+  <li><b class="pl">(c)</b>Show that \(f'(x) = \ln x+1\) and draw the table of variations of <i>f</i>. You do not need the limits.</li>
+  <li><b class="pl">(d)</b>Deduce the minimum value of <i>f</i>. Given that \(f(x)\to+\infty\) as \(x\to+\infty,\) find the range of <i>f</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(]0,+\infty[\) (b) <i>x</i>-intercept \(x = 1;\) negative on \(]0,1[,\) positive on \(]1,+\infty[\) (c) decreasing then increasing, minimum at \(x = \tfrac{1}{e}\) (d) minimum \(-\tfrac{1}{e};\) range \(\left[ -\tfrac{1}{e},+\infty\right[\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">domain, sign, derivative and range of x ln x</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\ln x\) needs \(x>0.\)</p>
+  <div class="m">\(D = \,]0,+\infty[\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(x>0\) on the domain, so <i>f</i> has the sign of \(\ln x.\)</p>
+  <div class="m">\(x\ln x = 0\iff\ln x = 0\iff x = 1\)</div>
+  <div class="s67-fig">
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><th>0</th><th></th><th>\(1\)</th><th></th></tr>
+  <tr><td>\(x\)</td><td>0</td><td>+</td><td>+</td><td>+</td></tr>
+  <tr><td>\(\ln x\)</td><td>‖</td><td>−</td><td>0</td><td>+</td></tr>
+  <tr><td>\(f(x)\)</td><td>‖</td><td>−</td><td>0</td><td>+</td></tr></tbody></table></div>
+  <div class="m">\(f&lt;0\) on \(]0,1[,\) \(~f>0\) on \(]1,+\infty[\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Product rule.</p>
+  <div class="m">\(f'(x) =\) \(1\cdot\ln x+x\cdot\dfrac{1}{x} =\) \(\ln x+1\)</div>
+  <div class="m">\(f'(x) = 0\iff\) \(\ln x = -1\iff\) \(x = e^{-1}\)</div></li>
+  <li>
+  <p>\(f'\) is negative before \(\dfrac{1}{e}\) and positive after: <i>f</i> decreases on \(]0,\tfrac{1}{e}]\) and increases on \(\left[ \tfrac{1}{e},+\infty\right[ .\)</p>
+  <div class="s67-fig">
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><th>0</th><th></th><th>\(\dfrac{1}{e}\)</th><th></th></tr>
+  <tr><td>\(f'(x)\)</td><td>‖</td><td>−</td><td>0</td><td>+</td></tr>
+  <tr><td>\(f(x)\)</td><td>‖</td><td>↘</td><td>\(-\dfrac{1}{e}\)</td><td>↗</td></tr></tbody></table></div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(f\!\left( \dfrac{1}{e}\right) =\) \(\dfrac{1}{e}\ln\!\left( \dfrac{1}{e}\right) =\) \(-\dfrac{1}{e}\approx-0.368\)</div>
+  <p>The minimum is \(-\dfrac{1}{e}\) and the values grow without bound.</p>
+  <div class="m">range \(= \left[ -\dfrac{1}{e},+\infty\right[\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(]0,+\infty[\) (b) <i>x</i>-intercept \(x = 1;\) negative on \(]0,1[,\) positive on \(]1,+\infty[\) (c) decreasing then increasing, minimum at \(x = \tfrac{1}{e}\) (d) minimum \(-\tfrac{1}{e};\) range \(\left[ -\tfrac{1}{e},+\infty\right[\)</div>
+  <div class="s67-watch"><b>Watch out:</b> ln(1/e) = −1, so f(1/e) = −1/e. The limit of x ln x at 0⁺ (it is 0) is a question in the lesson on limits and compared growth.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_f1",)) }}
+{% endblock %}

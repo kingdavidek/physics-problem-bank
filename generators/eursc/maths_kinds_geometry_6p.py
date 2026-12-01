@@ -675,6 +675,21 @@ _PROOFS = {
                ('So a² = b² + c² + 2bc cos A.', 'In triangle AHC, x = b sin A.', 'In triangle BHC: CH² = a² + (c − x)².')),
 }
 _PROOF_FOR = {F_: 'area', I_: 'sine', D_: 'cosine'}
+# The steps a step needs first (1-based positions; a position not listed needs the one before it): two steps that do
+# not depend on each other may come in either order (Phase 6 review: the strict chain marked valid orders wrong).
+_PROOF_AFTER = {'area': {4: (1,), 5: (3, 4)}, 'sine': {3: (1,), 4: (2, 3)},
+                'cosine': {3: (1,), 4: (2, 3), 5: (1,), 6: (4, 5)}}
+
+
+def _proof_needs(proof, i):
+    """The 0-based steps that step ``i`` (0-based) of ``proof`` needs first."""
+    pos = i + 1
+    return tuple(p - 1 for p in _PROOF_AFTER[proof].get(pos, (pos - 1,) if pos > 1 else ()))
+
+
+def _proof_available(proof, i, done):
+    """True when step ``i`` can come next once the first ``done`` steps are shown."""
+    return i >= done and all(n < done for n in _proof_needs(proof, i))
 _PROOF_NOTE = ('In triangle ABC, a = BC, b = CA and c = AB, and the angles at A, B and C are called A, B and C. '
                'The angles A, B and C are acute.')
 
@@ -690,7 +705,8 @@ def n71_order(tier):
     s = 'The proof: ' + ' '.join(f'({i + 1}) {t}' for i, t in enumerate(steps))
     record('es_proof_order', proof=proof)
     extra = proof_steps_problem_extra(proof_steps_answer([f's{i + 1}' for i in range(len(steps))], bank,
-                                                         format_hint='Put the proof steps in order'))
+                                                         format_hint='Put the proof steps in order',
+                                                         after=_PROOF_AFTER[proof]))
     return {'q': q, 's': s, 'hint': 'Start with the height; then use sin or cos in the right-angled triangles.',
             'marks': 3, 'extra': extra}
 
@@ -701,7 +717,10 @@ def n71_m_next(tier):
     title, steps, wrong = _PROOFS[proof]
     done = random.randint(1, len(steps) - 2)
     key = steps[done]
-    tagged = [(steps[done + 1], 'mcq.es_proof_step_ahead'), (wrong[0], 'mcq.es_proof_false_step'),
+    # a later step only when it cannot come next yet: one that needs only the steps shown is a second right answer
+    ahead = [steps[j] for j in range(done + 1, len(steps)) if not _proof_available(proof, j, done)]
+    tagged = [(ahead[0], 'mcq.es_proof_step_ahead') if ahead else (wrong[2], 'mcq.es_proof_false_step'),
+              (wrong[0], 'mcq.es_proof_false_step'),
               (steps[done - 1], 'mcq.es_proof_step_repeated') if done >= 2 else (wrong[1], 'mcq.es_proof_false_step')]
     o, letter = sopts(key, tagged)
     so_far = ' '.join(f'({i + 1}) {t}' for i, t in enumerate(steps[:done]))
@@ -796,17 +815,26 @@ def n71b_cos_angle(tier):
 def n71b_m_area(tier):
     while True:
         a, b = random.randint(3, 12), random.randint(3, 12)
-        C = random.choice([35, 48, 55, 62, 75])
+        # foundational: sin C = ½ (30° or 150°), no calculator, as the practice kind (plan section 15)
+        C = 30 if tier == F_ else random.choice([35, 48, 55, 62, 75])
         r = math.radians(C)
-        area = F(repr(0.5 * a * b * math.sin(r)))
-        tagged = [(F(repr(a * b * math.sin(r))), 'mcq.es_area_half_missed'), (F(repr(0.5 * a * b * math.cos(r))), 'mcq.es_area_cos'),
-                  (F(a * b, 2), 'mcq.es_area_sin_missed')]
+        area = F(a * b, 4) if tier == F_ else F(repr(0.5 * a * b * math.sin(r)))
+        tagged = [(F(repr(0.5 * a * b * math.cos(r))), 'mcq.es_area_cos')]
+        if tier == F_:
+            tagged += [(F(a * b, 2), 'mcq.es_area_sin_missed'), (F(a * b), 'mcq.es_area_ab')]
+        else:
+            tagged += [(F(repr(a * b * math.sin(r))), 'mcq.es_area_half_missed'), (F(a * b, 2), 'mcq.es_area_sin_missed')]
         shown = {fixed(v, 1) for v, _ in tagged} | {fixed(area, 1)}
         if len(shown) == 4 and notes_kept(area, [v for v, _ in tagged], lambda v: fixed(v, 1)):
             break
     o, letter = opts(area, tagged, fmt=lambda v: fixed(v, 1))
     q = f"{_TRI} a = {a} cm, b = {b} cm and the angle C = {C}°. What is the area of the triangle in cm², to 1 decimal place?"
+    if tier == F_:
+        q = (f"{_TRI} a = {a} cm, b = {b} cm and the angle C = {C}°, so sin C = ½. What is the area of the triangle in "
+             f"cm², to 1 decimal place?")
     s = f"Area = ½ab sin C = ½ × {a} × {b} × sin {C}° ≈ {fixed(area, 1)} cm². Answer: <strong>{letter}</strong>"
+    if tier == F_:
+        s = f"Area = ½ab sin C = ½ × {a} × {b} × ½ = {fixed(area, 1)} cm². Answer: <strong>{letter}</strong>"
     record('es_tri_area', a=a, b=b, C=C)
     return q, s, 'The area is half of a times b times the sine of the angle between them.', 2, o, letter
 
@@ -814,10 +842,13 @@ def n71b_m_area(tier):
 @mcq_kind('N71b', 'sine_cosine_rules', 'fid')
 def n71b_m_cos_side(tier):
     while True:
-        a, b, C = random.randint(4, 15), random.randint(4, 15), random.choice([38, 52, 67, 81])
+        if tier == F_:                      # a whole-number triangle with 60° or 120°, as the practice kind
+            a, b, C, _c = random.choice(_whole_cos_cases())
+        else:
+            a, b, C = random.randint(4, 15), random.randint(4, 15), random.choice([38, 52, 67, 81])
         r = math.radians(C)
         c2 = a * a + b * b - 2 * a * b * math.cos(r)
-        c = F(repr(math.sqrt(c2)))
+        c = F(repr(math.sqrt(c2))) if tier != F_ else F(_c)
         tagged = [(F(repr(math.sqrt(a * a + b * b + 2 * a * b * math.cos(r)))), 'mcq.es_cosrule_sign'),
                   (F(repr(c2)), 'mcq.es_root_not_taken'), (F(repr(math.sqrt(a * a + b * b))), 'mcq.es_cosrule_pythagoras')]
         shown = {fixed(v, 1) for v, _ in tagged} | {fixed(c, 1)}

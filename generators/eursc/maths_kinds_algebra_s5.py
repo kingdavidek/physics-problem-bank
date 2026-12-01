@@ -60,8 +60,10 @@ def _exact2(*vals):
 # N5 SI prefixes and calculator notation (4P)
 # ══════════════════════════════════════════════════════════════════════════════
 
+# the 4P syllabus lists micro, nano, pico, femto … giga, tera, peta, exa (Phase 6 review: pico, femto, peta, exa added)
 _PREFIXES = (('micro', 'µ', -6), ('milli', 'm', -3), ('kilo', 'k', 3), ('mega', 'M', 6), ('giga', 'G', 9),
-             ('tera', 'T', 12), ('nano', 'n', -9))
+             ('tera', 'T', 12), ('nano', 'n', -9), ('pico', 'p', -12), ('femto', 'f', -15), ('peta', 'P', 15),
+             ('exa', 'E', 18))
 _PREFIX_POWER = {n: p for n, _s, p in _PREFIXES}
 _PREFIX_SYMBOL = {n: s for n, s, _p in _PREFIXES}
 _UNITS = (('metres', 'm'), ('grams', 'g'), ('seconds', 's'), ('watts', 'W'), ('joules', 'J'))
@@ -156,7 +158,7 @@ def n5_m_value(tier):
 _AP = ('accurate and precise', 'precise but not accurate', 'accurate but not precise', 'neither accurate nor precise')
 
 
-@practice_kind('N6', 'powers_scientific_notation', 'fid', concept=True)
+@practice_kind('N6', 'powers_scientific_notation', 'fid')
 def n6_accuracy(tier):
     true = random.choice([F(981, 100), F(250), F(1000), F(343)])
     case = random.randrange(4)
@@ -171,6 +173,7 @@ def n6_accuracy(tier):
          f"<strong>{', '.join(shown)}</strong>. How would you describe the measurements?")
     s = ("Precise means the measurements are close to each other; accurate means they are close to the true value "
          f"(their mean is). Here they are {_AP[case]}. Answer: {{L}}")
+    record('es_accuracy', true=str(true), shown=tuple(shown))
     return choice(q, s, 'Look at two things: how close the measurements are to each other, and to the true value.', 1,
                   list(_AP), _AP[case])
 
@@ -285,7 +288,7 @@ def n7_root_index(tier):
     q_ = rf"Write \({tex}\) as a power of x, \(x^n\). What is n?"
     s = (rf"\({tex} = x^{{{tex_frac(idx)}}}\): a root becomes a fraction index (the root is the denominator) and "
          rf"one over a power becomes a negative index. So n = {minus(frac(idx))}.")
-    record('es_root_index', derived=('root', 'power'), root=q, power=p)
+    record('es_root_index', tex=tex)
     return practice(q_, s, 'A square root is the power one half, a cube root the power one third; one over is a minus sign.',
                     1, frac(idx), 'fraction')
 
@@ -304,7 +307,7 @@ def n7_m_root_index(tier):
     o, letter = opts(idx, uniq, fmt=lambda x: minus(frac(x)))
     q_ = rf"\({tex} = x^n\). What is n?"
     s = rf"\({tex} = x^{{{tex_frac(idx)}}}\), so n = {minus(frac(idx))}. Answer: <strong>{letter}</strong>"
-    record('es_root_index', derived=('root', 'power'), root=q, power=p)
+    record('es_root_index', tex=tex)
     return q_, s, 'A root becomes a fraction index; one over a power becomes a negative index.', 1, o, letter
 
 
@@ -336,7 +339,7 @@ def n7_formula(tier):
     idx = F(p, q)
     q_ = rf"The formula for {what} is \({formula}\). Written with an index it is \({rewritten}\). What is n?"
     s = rf"So n = {minus(frac(idx))}: a root is a fraction index and one over a power is a negative index."
-    record('es_formula_index', derived=('root', 'power'), root=q, power=p)
+    record('es_formula_index', formula=formula)
     return practice(q_, s, 'A square root is the power one half; one over a power is a negative index.', 1, frac(idx),
                     'fraction')
 
@@ -348,7 +351,7 @@ def n7_m_formula(tier):
     o, letter = opts(idx, _index_slips(idx), fmt=lambda x: minus(frac(x)))
     q_ = rf"The formula \({formula}\) is written \({rewritten}\). What is n?"
     s = rf"n = {minus(frac(idx))}. Answer: <strong>{letter}</strong>"
-    record('es_formula_index', derived=('root', 'power'), root=q, power=p)
+    record('es_formula_index', formula=formula)
     return q_, s, 'A square root is the power one half; one over a power is a negative index.', 1, o, letter
 
 
@@ -361,7 +364,7 @@ def n7_unit(tier):
     unit, top, bottom, p = random.choice(_UNIT_FORMS)
     q_ = rf"Write the unit <strong>{unit}</strong> with a negative index, as \(\mathrm{{{top}}}\cdot\mathrm{{{bottom}}}^{{n}}\). What is n?"
     s = rf"Dividing by a power is multiplying by the negative power: {unit} = \(\mathrm{{{top}}}\cdot\mathrm{{{bottom}}}^{{{p}}}\), so n = {minus(p)}."
-    record('es_unit_index', derived=('power',), power=p)
+    record('es_unit_index', unit=unit)
     return practice(q_, s, 'Dividing by s is multiplying by s to the power minus one.', 1, p)
 
 
@@ -374,7 +377,7 @@ def n7_m_unit(tier):
     o, letter = opts(F(p), cands, fmt=lambda x: minus(frac(x)))
     q_ = rf"The unit {unit} is written \(\mathrm{{{top}}}\cdot\mathrm{{{bottom}}}^{{n}}\). What is n?"
     s = rf"{unit} = \(\mathrm{{{top}}}\cdot\mathrm{{{bottom}}}^{{{p}}}\). Answer: <strong>{letter}</strong>"
-    record('es_unit_index', derived=('power',), power=p)
+    record('es_unit_index', unit=unit)
     return q_, s, 'Dividing by a power is multiplying by the negative power.', 1, o, letter
 
 
@@ -524,7 +527,11 @@ def n14_m_coeff(tier):
         b = random.randint(2, 5) * (1 if tier == F_ else random.choice([1, -1]))
         k = random.choice([1, 2])
         c = math.comb(3, k) * b ** (3 - k)
-        tagged = [(math.comb(3, k), 'mcq.es_binom_powers_missed'), (math.comb(3, k) * b, 'mcq.es_binom_power_once'),
+        # for x² the "power used once" slip is the key itself (b has power 1), so the other middle term stands in
+        # (Phase 6 review: the loop only ever kept the coefficient of x)
+        slip = ((math.comb(3, k) * b, 'mcq.es_binom_power_once') if k == 1
+                else (math.comb(3, 3 - k) * b ** k, 'mcq.es_binom_other_term'))
+        tagged = [(math.comb(3, k), 'mcq.es_binom_powers_missed'), slip,
                   (math.comb(2, k) * b ** (3 - k), 'mcq.es_pascal_row_above')]
         if len({v for v, _ in tagged} | {c}) == 4:
             break
@@ -580,7 +587,7 @@ def n16_extreme(tier):
 @practice_kind('N16', 'quadratic_models', 'fi')
 def n16_axis(tier):
     a, p, q = _vertex_setup(tier)
-    q_ = rf"The axis of symmetry of the parabola \({_vertex_tex(a, p, q)}\) is the line x = c. What is c?"
+    q_ = rf"The axis of symmetry of the parabola \({_vertex_tex(a, p, q)}\) is the line x = h. What is h?"
     s = rf"The axis of symmetry goes through the vertex ({minus(p)}, {minus(q)}): it is x = {minus(p)}."
     _vrec(a, p, q, 'axis')
     return practice(q_, s, 'The axis of symmetry is the vertical line through the vertex.', 1, p)
@@ -975,7 +982,8 @@ def _first_q(start, pct, target, values, first):
             f"After how many whole years is it first worth more than €{target}?")
 
 
-@practice_kind('N22', 'exponential_models', 'id')
+# an inequality ("first worth more than") is 6P: 6p.s5.A09 (Phase 6 review)
+@practice_kind('N22', 'exponential_models', 'id', courses=('6p',))
 def n22_first_year(tier):
     start, pct, target, values, first = _first_setup()
     s = (f"After {first - 1} years it is €{fixed(values[first - 1], 2)}; after {first} years €{fixed(values[first], 2)}, "
@@ -985,7 +993,7 @@ def n22_first_year(tier):
                     'Read along the table to the first value that is more than the target.', 2, first)
 
 
-@mcq_kind('N22', 'exponential_models', 'id')
+@mcq_kind('N22', 'exponential_models', 'id', courses=('6p',))
 def n22_m_first_year(tier):
     start, pct, target, values, first = _first_setup()
     tagged = [(first - 1, 'mcq.es_first_time_before'), (first + 1, 'mcq.es_first_time_after'),

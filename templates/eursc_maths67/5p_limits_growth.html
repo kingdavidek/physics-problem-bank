@@ -1,0 +1,349 @@
+{#- 5p_limits_growth: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F5_Limits_Compared_Growth_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("How to find a limit when putting the number in gives no answer (forms such as ∞/∞, ∞ − ∞, 0/0 and 0 · ∞), and how to use the fact that eˣ grows faster than any power of x, and any power of x faster than ln x.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Known results and indeterminate forms", syllabus="5p.s7.AN02", checks=("indeterminate_or_not",),
+               graph=("explorer", "forms", "s7_m5_f5"),
+               caption="Choose an expression and move <i>x</i> to the right. The dashed curves are the two pieces, which both tend to +∞. Notice that the three ∞ − ∞ forms end at 3, +∞ and −∞.", open=True) %}
+  <ul>
+  <li>If you are asked for a limit, first find the limit of each piece (put the number in, or let <i>x</i> tend to +∞ or −∞). Then combine the pieces with the known results in the box.</li>
+  <li>Four combinations have no rule: ∞ − ∞, ∞/∞, 0/0 and 0 · ∞. They are called <b>indeterminate forms</b>.</li>
+  <li>An indeterminate form does not mean “no limit”: it means that you must rewrite the expression first (Key ideas 2 to 4). The same form can give different answers (Example 2).</li>
+  <li>If the bottom tends to 0 and the top does not, find the sign of the bottom on each side. The limit from the left and the limit from the right can be different.</li>
+  <li>With +∞ and −∞, multiply and divide the signs as with numbers.</li>
+  </ul>
+  <div class="s67-key">
+  <table class="s67-data s67-guide" style="width:100%"><tbody>
+  <tr><th>known results (<i>k</i> a number, not 0)</th><th>indeterminate forms</th></tr>
+  <tr><td>\((+\infty)+(+\infty) = +\infty\)<br>\((+\infty)\cdot(+\infty) = +\infty\), \((-\infty)\cdot(+\infty) = -\infty\)</td><td>\(\infty-\infty\)</td></tr>
+  <tr><td>\(\frac{k}{\pm\infty} = 0\), \(\frac{\pm\infty}{k} = \pm\infty\) (sign rule)</td><td>\(\frac{\infty}{\infty}\), \(\frac{0}{0}\)</td></tr>
+  <tr><td>\(\frac{k}{0^{+}}\) and \(\frac{k}{0^{-}}\): \(+\infty\) or \(-\infty\) (sign rule)</td><td>\(0\cdot\infty\)</td></tr>
+  <tr><td>\(e^x\to 0\) as \(x\to-\infty\), \(e^x\to+\infty\) as \(x\to+\infty\)<br>\(\ln x\to-\infty\) as \(x\to 0^{+}\), \(\ln x\to+\infty\) as \(x\to+\infty\)</td><td></td></tr>
+  </tbody></table></div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Find the limits of \(\dfrac{2}{x-3}\) on each side of 3. The top is 2 and the bottom tends to 0.</p>
+  <p>From the right, \(x-3\to 0^{+}\), so \(\lim\limits_{x\to 3^{+}}\dfrac{2}{x-3} = +\infty\). From the left, \(x-3\to 0^{-}\), so \(\lim\limits_{x\to 3^{-}}\dfrac{2}{x-3} = -\infty\).</p>
+  <p><b>Example 2.</b> As \(x\to+\infty\), both of these are \(\infty-\infty\) forms, but the limits are different:</p>
+  <p>\((x+3)-x = 3\to 3\), and \(x^2-x = x(x-1)\to+\infty\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> ∞ − ∞ is not 0, and ∞/∞ is not 1. Rewrite the expression first.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Say whether \(\lim\limits_{x\to 0^{+}}\dfrac{e^x}{x}\) is an indeterminate form, then find it. 
+  <details class="s67-ans"><summary>Answer</summary>The top tends to \(e^0 = 1\) and the bottom to \(0^{+}\): this is \(\dfrac{1}{0^{+}}\), not an indeterminate form. The limit is \(+\infty\).</details></li>
+  <li>Say whether \(\lim\limits_{x\to+\infty}\dfrac{x+1}{x^2}\) is an indeterminate form, then find it. 
+  <details class="s67-ans"><summary>Answer</summary>Yes, it is \(\dfrac{\infty}{\infty}\). Rewrite: \(\dfrac{x+1}{x^2} =\) \(\dfrac{1}{x}+\dfrac{1}{x^2}\to 0+0 =\) \(0\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Limits at +∞ and −∞: take out the highest power of x", syllabus="5p.s7.AN02", checks=("equal_degrees",),
+               graph=("explorer", "leading", "s7_m5_f5"),
+               caption="Choose a case and move <i>x</i> to the right. With equal degrees the curve crosses <i>y</i> = 2 at <i>x</i> = 2, then stays above it, and the gap <i>f</i>(<i>x</i>) − 2 tends to 0.") %}
+  <ul>
+  <li>If you are asked for the limit of a polynomial, or of a fraction of two polynomials, as <i>x</i> tends to +∞ or −∞, use the method of the S6 lesson on limits and asymptotes:</li>
+  <li><b>Step 1:</b> take out the highest power of <i>x</i> as a factor, on the top and on the bottom.</li>
+  <li><b>Step 2:</b> every term such as 1/<i>x</i> or 5/<i>x</i>² tends to 0. Simplify and use the known results (Example 1).</li>
+  <li>For a fraction you can check the answer quickly with the degrees (the highest powers of <i>x</i>), as in the box. The leading coefficients are the numbers in front of the highest powers.</li>
+  <li>If you get ∞ − ∞ with a square root, multiply the top and the bottom by the same expression with + instead of −. This is called the <b>conjugate</b>, and the last line of the box removes the square root (Example 2).</li>
+  </ul>
+  <div class="s67-key">\(\dfrac{k}{x^n}\to 0\) as \(x\to\pm\infty\) (<i>n</i> a positive whole number)<br>Top degree &lt; bottom degree: the limit is 0.<br>Equal degrees: the limit is the ratio of the leading coefficients.<br>Top degree &gt; bottom degree: the limit is +∞ or −∞ (find the sign).<br>Conjugate: \((\sqrt{A}-B)(\sqrt{A}+B) = A-B^2\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Find \(\lim\limits_{x\to+\infty}\dfrac{2x^2+x}{x^2+1}\).</p>
+  <p>Step 1: \(\dfrac{2x^2+x}{x^2+1} =\) \(\dfrac{x^2\left( 2+\frac{1}{x}\right) }{x^2\left( 1+\frac{1}{x^2}\right) } =\) \(\dfrac{2+\frac{1}{x}}{1+\frac{1}{x^2}}\).</p>
+  <p>Step 2: this tends to \(\dfrac{2+0}{1+0} = 2\). The horizontal asymptote is \(y = 2\).</p>
+  <p><b>Example 2.</b> Find \(\lim\limits_{x\to+\infty}\left( \sqrt{x^2+4x}-x\right)\), an \(\infty-\infty\) form. Multiply and divide by the conjugate \(\sqrt{x^2+4x}+x\):</p>
+  <p>\(\sqrt{x^2+4x}-x = \dfrac{(x^2+4x)-x^2}{\sqrt{x^2+4x}+x}\)</p>
+  <p>\(= \dfrac{4x}{x\left( \sqrt{1+\frac{4}{x}}+1\right) } =\) \(\dfrac{4}{\sqrt{1+\frac{4}{x}}+1}\)</p>
+  <p>\(\to\dfrac{4}{1+1} = 2\) as \(x\to+\infty\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> keep the signs. The leading coefficients of \(\dfrac{5x+1}{2-x}\) are 5 and −1, so its limit as <i>x</i> tends to +∞ is −5, not 5.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(\lim\limits_{x\to-\infty}\dfrac{4x^2-1}{2x^2+x}\). 
+  <details class="s67-ans"><summary>Answer</summary>Equal degrees, so the limit is the ratio of the leading coefficients: \(\dfrac{4}{2} = 2\).</details></li>
+  <li>Find \(\lim\limits_{x\to+\infty}\left( x^2-3x^3\right)\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x^2-3x^3 = x^3\left( \frac{1}{x}-3\right)\). The bracket tends to \(-3\) and \(x^3\to+\infty\), so the limit is \(-\infty\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Limits that give 0/0 at a number", syllabus="5p.s7.AN02", checks=("factor_cancel",),
+               graph=("explorer", "hole", "s7_m5_f5"),
+               caption="Make <i>h</i> smaller to bring the two points towards <i>x</i> = 2 from each side. For the first function the values get close to 4, but there is a hole at (2, 4). Then choose the second function: it gives 3/0, not 0/0, and the graph has a vertical asymptote.") %}
+  <ul>
+  <li>If you are asked for a limit as <i>x</i> tends to a number <i>a</i>, and putting <i>x</i> = <i>a</i> in gives 0/0, use one of these three methods.</li>
+  <li><b>Factorise and cancel:</b> the top and the bottom both have the factor (<i>x</i> − <i>a</i>). Cancel it, then put <i>x</i> = <i>a</i> in again (Example 1).</li>
+  <li><b>Conjugate:</b> with a square root, multiply the top and the bottom by the conjugate (Key idea 2), then cancel (Example 2).</li>
+  <li><b>Slope at a point:</b> if the fraction has the form in the box, its limit is the derivative <i>f</i>′(<i>a</i>), the slope of the graph of <i>f</i> at <i>a</i> (Example 3).</li>
+  </ul>
+  <div class="s67-key">\(\lim\limits_{x\to a}\dfrac{f(x)-f(a)}{x-a} = f'(a)\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Find \(\lim\limits_{x\to 2}\dfrac{x^2-4}{x-2}\). Putting \(x = 2\) in gives \(\dfrac{0}{0}\).</p>
+  <p>\(\dfrac{x^2-4}{x-2} =\) \(\dfrac{(x-2)(x+2)}{x-2} =\) \(x+2\) for \(x\ne 2\), so the limit is \(2+2 = 4\). The graph is the line \(y = x+2\) with a hole at \((2,\,4)\).</p>
+  <p><b>Example 2.</b> Find \(\lim\limits_{x\to 0}\dfrac{\sqrt{x+4}-2}{x}\). Multiply the top and the bottom by \(\sqrt{x+4}+2\):</p>
+  <p>\(\dfrac{(x+4)-4}{x\left( \sqrt{x+4}+2\right) } =\) \(\dfrac{1}{\sqrt{x+4}+2}\to\dfrac{1}{2+2} =\) \(\dfrac{1}{4}\).</p>
+  <p><b>Example 3.</b> Find \(\lim\limits_{x\to 0}\dfrac{e^x-1}{x}\). It is \(\dfrac{e^x-e^0}{x-0}\), the box with \(f(x) = e^x\) and \(a = 0\).</p>
+  <p>\(f'(x) = e^x\), so the limit is \(f'(0) = e^0 = 1\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> 0/0 is not an answer, and it is not 1. It tells you to rewrite first.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(\lim\limits_{x\to 1}\dfrac{x^2-1}{x^2+x-2}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{(x-1)(x+1)}{(x-1)(x+2)} = \dfrac{x+1}{x+2}\to\dfrac{2}{3}\).</details></li>
+  <li>Find \(\lim\limits_{x\to 0}\dfrac{\sqrt{x+9}-3}{x}\). 
+  <details class="s67-ans"><summary>Answer</summary>Multiply by \(\sqrt{x+9}+3\): \(\dfrac{1}{\sqrt{x+9}+3}\to\dfrac{1}{6}\).</details></li>
+  <li>Find \(\lim\limits_{x\to 1}\dfrac{\ln x}{x-1}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\ln 1 = 0\), so it is \(\dfrac{\ln x-\ln 1}{x-1}\), the slope of \(\ln\) at 1. The derivative is \(\dfrac{1}{x}\), so the limit is \(\dfrac{1}{1} = 1\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Compared growth: eˣ, powers of x and ln x", syllabus="5p.s7.AN02", checks=("compared_growth",),
+               graph=("explorer", "growth", "s7_m5_f5"),
+               caption="Choose <i>n</i> and move <i>x</i> to the right: the window shows the graphs from 0 to <i>x</i>, and the numbers are read at <i>x</i>. Notice that <i>x</i>³ is ahead for a while, but e<sup><i>x</i></sup> overtakes it and moves far ahead. Then compare ln <i>x</i> with a power of <i>x</i>.") %}
+  <ul>
+  <li>As <i>x</i> tends to +∞, ln <i>x</i>, every power of <i>x</i> and e<sup><i>x</i></sup> all tend to +∞. But e<sup><i>x</i></sup> grows faster than any power of <i>x</i>, and any power of <i>x</i> grows faster than ln <i>x</i>. Comparing them like this is called <b>compared growth</b>.</li>
+  <li>If you are asked for a limit with ∞/∞ or 0 · ∞ that mixes these functions, the one that grows faster gives the answer (box). Say which result you use.</li>
+  <li>So e<sup><i>x</i></sup> also grows faster than ln <i>x</i>: write the expression as a product of two results from the box.</li>
+  <li>If you get ∞ − ∞, take out the term that grows faster as a factor (Example 1).</li>
+  <li>As <i>x</i> tends to 0 from the right, ln <i>x</i> tends to −∞, but a power of <i>x</i> tends to 0 faster: <span style="white-space:nowrap"><i>x</i> ln <i>x</i></span> tends to 0 (last line of the box).</li>
+  <li>If <i>x</i> tends to −∞, put <i>X</i> = −<i>x</i>, so that <i>X</i> tends to +∞ (Example 2).</li>
+  </ul>
+  <div class="s67-key">For every power \(n>0\):<br>\(\lim\limits_{x\to+\infty}\dfrac{e^x}{x^n} =\) \(+\infty\qquad\lim\limits_{x\to+\infty}x^n e^{-x} =\) \(0\)<br>\(\lim\limits_{x\to+\infty}\dfrac{\ln x}{x^n} =\) \(0\qquad\lim\limits_{x\to 0^{+}}x^n\ln x =\) \(0\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Find \(\lim\limits_{x\to+\infty}(x-\ln x)\), an \(\infty-\infty\) form. Take out \(x\), which grows faster:</p>
+  <p>\(x-\ln x = x\left( 1-\dfrac{\ln x}{x}\right)\). The bracket tends to \(1-0 = 1\), so the limit is \(+\infty\).</p>
+  <p><b>Example 2.</b> Find \(\lim\limits_{x\to-\infty}xe^x\), a \(0\cdot\infty\) form. Put \(X = -x\), so \(X\to+\infty\):</p>
+  <p>\(xe^x = -Xe^{-X}\to 0\), because \(e^X\) grows faster than \(X\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> for small <i>x</i> a power can be bigger than e<sup><i>x</i></sup>: 4³ = 64 but e⁴ ≈ 54.6. The limit is about very large <i>x</i> only.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(\lim\limits_{x\to+\infty}\dfrac{x^2+\ln x}{x^2}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{x^2+\ln x}{x^2} =\) \(1+\dfrac{\ln x}{x^2}\to 1+0 =\) \(1\), because \(x^2\) grows faster than \(\ln x\).</details></li>
+  <li>Find \(\lim\limits_{x\to-\infty}x^2 e^x\). 
+  <details class="s67-ans"><summary>Answer</summary>Put \(X = -x\to+\infty\): \(x^2 e^x = X^2 e^{-X}\to 0\), because \(e^X\) grows faster than \(X^2\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Which method? Choosing how to find a limit", syllabus="5p.s7.AN02", checks=("which_method",)) %}
+  <p>If you are asked to find a limit, first put the number in (or look at what happens as <i>x</i> tends to +∞ or −∞). Then use this table.</p>
+  <div class="s67-key">
+  <table class="s67-data s67-guide" style="width:100%"><tbody>
+  <tr><th>If you get …</th><th>then …</th><th>example</th></tr>
+  <tr><td>a number, or a known result</td><td>that is the limit (Key idea 1)</td><td>\(\lim\limits_{x\to 1}\dfrac{x+3}{x+1} = 2\)</td></tr>
+  <tr><td>a number (not 0) divided by 0</td><td>the limit from each side is +∞ or −∞: find the sign of the bottom on each side (Key idea 1)</td><td>\(\lim\limits_{x\to 2^{-}}\dfrac{1}{x-2} = -\infty\)</td></tr>
+  <tr><td>∞/∞ or ∞ − ∞, with powers of <i>x</i></td><td>take out the highest power of <i>x</i>, or compare the degrees. With a square root, use the conjugate (Key idea 2)</td><td>\(\lim\limits_{x\to+\infty}\dfrac{3x+1}{x-5} =\) \(3\)</td></tr>
+  <tr><td>0/0 at a number</td><td>factorise and cancel, use the conjugate, or recognise the slope <i>f</i>′(<i>a</i>) (Key idea 3)</td><td>\(\lim\limits_{x\to 3}\dfrac{x^2-5x+6}{x-3} =\) \(1\)</td></tr>
+  <tr><td>∞/∞, 0 · ∞ or ∞ − ∞, with e<sup><i>x</i></sup> or ln <i>x</i></td><td>use compared growth (Key idea 4)</td><td>\(\lim\limits_{x\to+\infty}\dfrac{\ln x}{x^3} = 0\)</td></tr>
+  </tbody></table></div>
+  <p>Question 5 of the practice also uses a table of variations (see the lesson on derivatives and the study of a function). If the largest value of <i>f</i> is <i>M</i>, then <span style="white-space:nowrap"><i>f</i>(<i>x</i>) ≤ <i>M</i></span> for every <i>x</i> in the domain.</p>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> <span class="s67-nw">\(\lim\limits_{x\to+\infty}\dfrac{e^x}{x^3}\)</span> gives ∞/∞ with e and a power: compared growth (Key idea 4), so the limit is +∞. <span class="s67-nw">\(\lim\limits_{x\to 2}\dfrac{x^2-4}{x-2}\)</span> gives 0/0 with polynomials: factorise and cancel (Key idea 3), so the limit is 4.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> put the number in first: many limits are not indeterminate at all, such as 1/0⁺ = +∞.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Say which row of the table you use, then find \(\lim\limits_{x\to+\infty}\dfrac{\ln x}{x^2}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{\infty}{\infty}\) with \(\ln x\): the last row. \(x^2\) grows faster than \(\ln x\), so the limit is 0.</details></li>
+  <li>Say which row of the table you use, then find \(\lim\limits_{x\to-1}\dfrac{x^2-1}{x+1}\). 
+  <details class="s67-ans"><summary>Answer</summary>Putting \(x = -1\) in gives \(\dfrac{0}{0}\) (fourth row). \(\dfrac{(x-1)(x+1)}{x+1} = x-1\), so the limit is \(-2\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Limits at infinity", syllabus="5p.s7.AN02") %}
+  <p>Find each limit.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\lim\limits_{x\to+\infty}\dfrac{3x^2-5x}{1-x^2}\)</li>
+  <li><b class="pl">(b)</b>\(\lim\limits_{x\to-\infty}\left( x^3-2x^2+1\right)\)</li>
+  <li><b class="pl">(c)</b>\(\lim\limits_{x\to+\infty}\dfrac{2x+1}{x^2+3}\)</li>
+  <li><b class="pl">(d)</b>\(\lim\limits_{x\to+\infty}\left( \sqrt{x^2+x}-x\right)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(-3\) (b) \(-\infty\) (c) 0 (d) \(\frac{1}{2}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the highest power of x and the conjugate</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Same degree: ratio of leading coefficients.</p>
+  <div class="m">\(\dfrac{x^2\left( 3-\frac{5}{x}\right) }{x^2\left( \frac{1}{x^2}-1\right) }\to\dfrac{3}{-1} = -3\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Factorise \(x^3\).</p>
+  <div class="m">\(x^3\left( 1-\frac{2}{x}+\frac{1}{x^3}\right) \to(-\infty)\cdot 1 = -\infty\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Higher degree at the bottom.</p>
+  <div class="m">\(\dfrac{x\left( 2+\frac{1}{x}\right) }{x^2\left( 1+\frac{3}{x^2}\right) } =\) \(\dfrac{1}{x}\cdot\dfrac{2+\frac{1}{x}}{1+\frac{3}{x^2}}\to 0\cdot 2 =\) \(0\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(\infty-\infty\): multiply by the conjugate.</p>
+  <div class="m">\(\dfrac{(x^2+x)-x^2}{\sqrt{x^2+x}+x} =\) \(\dfrac{x}{x\left( \sqrt{1+\frac{1}{x}}+1\right) }\to\dfrac{1}{1+1} =\) \(\dfrac{1}{2}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(-3\) (b) \(-\infty\) (c) 0 (d) \(\frac{1}{2}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (d), √(<i>x</i>² + <i>x</i>) − <i>x</i> is not 0 just because both terms are “about <i>x</i>”.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "0/0 forms", syllabus="5p.s7.AN02") %}
+  <p>Find each limit.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\lim\limits_{x\to 3}\dfrac{x^2-9}{x^2-2x-3}\)</li>
+  <li><b class="pl">(b)</b>\(\lim\limits_{x\to 0}\dfrac{\sqrt{1+x}-1}{x}\)</li>
+  <li><b class="pl">(c)</b>\(\lim\limits_{x\to 0}\dfrac{e^{2x}-1}{x}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\frac{3}{2}\) (b) \(\frac{1}{2}\) (c) 2</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">cancelling, the conjugate and the slope at a point</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Both factorise with \((x-3)\).</p>
+  <div class="m">\(\dfrac{(x-3)(x+3)}{(x-3)(x+1)} =\) \(\dfrac{x+3}{x+1}\to\dfrac{6}{4} =\) \(\dfrac{3}{2}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Multiply by the conjugate.</p>
+  <div class="m">\(\dfrac{(1+x)-1}{x\left( \sqrt{1+x}+1\right) } =\) \(\dfrac{1}{\sqrt{1+x}+1}\to\dfrac{1}{2}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>This is the slope of \(y = e^{2x}\) at 0, because \(e^{2\cdot 0} = 1\). With \(f(x) = e^{2x}\), \(f'(x) = 2e^{2x}\):</p>
+  <div class="m">\(\lim\limits_{x\to 0}\dfrac{e^{2x}-e^0}{x-0} =\) \(f'(0) =\) \(2e^0 =\) \(2\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{3}{2}\) (b) \(\frac{1}{2}\) (c) 2</div>
+  <div class="s67-watch"><b>Watch out:</b> (b) can also be read as the derivative of √(1 + <i>x</i>) at 0: 1/(2√1) = ½.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Compared growth", syllabus="5p.s7.AN02") %}
+  <p>Find each limit.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\lim\limits_{x\to+\infty}x^3 e^{-x}\)</li>
+  <li><b class="pl">(b)</b>\(\lim\limits_{x\to+\infty}\left( e^x-x^2\right)\)</li>
+  <li><b class="pl">(c)</b>\(\lim\limits_{x\to+\infty}\dfrac{\ln x}{\sqrt{x}}\)</li>
+  <li><b class="pl">(d)</b>\(\lim\limits_{x\to 0^{+}}x^2\ln x\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 0 (b) \(+\infty\) (c) 0 (d) 0</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">ex grows faster than any power of x, and any power faster than ln x</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(0\cdot\infty\) form; \(e^x\) grows faster than \(x^3\).</p>
+  <div class="m">\(x^3 e^{-x} = \dfrac{x^3}{e^x}\to 0\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\infty-\infty\): factorise \(e^x\), which grows faster.</p>
+  <div class="m">\(e^x\left( 1-\dfrac{x^2}{e^x}\right) \to+\infty\cdot(1-0) = +\infty\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\sqrt{x} = x^{1/2}\), a power: it grows faster than \(\ln x\).</p>
+  <div class="m">\(\dfrac{\ln x}{x^{1/2}}\to 0\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(0\cdot(-\infty)\): near 0 the power of <i>x</i> tends to 0 faster than \(\ln x\) tends to \(-\infty\).</p>
+  <div class="m">\(x^2\ln x\to 0\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0 (b) \(+\infty\) (c) 0 (d) 0</div>
+  <div class="s67-watch"><b>Watch out:</b> say which compared-growth result you use, for example “e<sup><i>x</i></sup> grows faster than <i>x</i>³”.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Indeterminate or not?", syllabus="5p.s7.AN02") %}
+  <p>Say whether each limit is an indeterminate form, then find it.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\lim\limits_{x\to 0^{+}}\dfrac{\ln x}{x}\)</li>
+  <li><b class="pl">(b)</b>\(\lim\limits_{x\to 0^{-}}e^{1/x}\)</li>
+  <li><b class="pl">(c)</b>\(\lim\limits_{x\to 0^{+}}e^{1/x}\)</li>
+  <li><b class="pl">(d)</b>\(\lim\limits_{x\to+\infty}e^{-x}\ln x\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) not indeterminate, \(-\infty\) (b) not indeterminate, 0 (c) not indeterminate, \(+\infty\) (d) indeterminate \(0\cdot\infty\), 0</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">telling indeterminate forms from known results</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\dfrac{-\infty}{0^{+}}\): not indeterminate.</p>
+  <div class="m">\(\dfrac{\ln x}{x} =\) \(\ln x\cdot\dfrac{1}{x}\to(-\infty)\cdot(+\infty) =\) \(-\infty\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\dfrac{1}{x}\to-\infty\) as \(x\to 0^{-}\): not indeterminate.</p>
+  <div class="m">\(e^{1/x}\to 0\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\dfrac{1}{x}\to+\infty\) as \(x\to 0^{+}\): not indeterminate.</p>
+  <div class="m">\(e^{1/x}\to+\infty\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(0\cdot\infty\): indeterminate. \(e^x\) grows faster than \(x\), and \(x\) grows faster than \(\ln x\):</p>
+  <div class="m">\(e^{-x}\ln x =\) \(\dfrac{\ln x}{x}\cdot\dfrac{x}{e^x}\to 0\cdot 0 =\) \(0\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) not indeterminate, \(-\infty\) (b) not indeterminate, 0 (c) not indeterminate, \(+\infty\) (d) indeterminate \(0\cdot\infty\), 0</div>
+  <div class="s67-watch"><b>Watch out:</b> (b) and (c) show that one-sided limits at the same point can be completely different.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "BAC-style: ln x / x", syllabus="5p.s7.AN02 5p.s7.AN01") %}
+  <p>Let \(f(x) = \dfrac{\ln x}{x}\) for \(x>0\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the limits of <i>f</i> at \(0^{+}\) and at \(+\infty\), and give the equations of the asymptotes of its graph.</li>
+  <li><b class="pl">(b)</b>Show that \(f'(x) = \dfrac{1-\ln x}{x^2}\) and draw the table of variations of <i>f</i>.</li>
+  <li><b class="pl">(c)</b>Deduce that \(\ln x\le\dfrac{x}{e}\) for every \(x>0\).</li>
+  <li><b class="pl">(d)</b>Explain why \(f(\pi)&lt;f(e)\), then use it to show that \(\pi^e&lt;e^{\pi}\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(-\infty\) at \(0^{+}\), 0 at \(+\infty\); asymptotes \(x = 0\) and \(y = 0\) (b) increasing on \(]0,\,e]\), decreasing on \([e,\,+\infty[\), local maximum \(f(e) = \frac{1}{e}\) (c) from \(f(x)\le\frac{1}{e}\) (d) \(\pi^e&lt;e^{\pi}\) (≈ 22.46 &lt; 23.14)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">limits, asymptotes, variations and a classic comparison</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>At \(0^{+}\): \(\dfrac{-\infty}{0^{+}} = -\infty\) (vertical asymptote \(x = 0\)). At \(+\infty\): compared growth (horizontal asymptote \(y = 0\)).</p>
+  <div class="m">\(\lim\limits_{x\to 0^{+}}f(x) = -\infty\), \(\lim\limits_{x\to+\infty}\dfrac{\ln x}{x} = 0\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Quotient rule.</p>
+  <div class="m">\(f'(x) =\) \(\dfrac{\frac{1}{x}\cdot x-\ln x\cdot 1}{x^2} =\) \(\dfrac{1-\ln x}{x^2}\)</div></li>
+  <li>
+  <p>\(x^2>0\), so \(f'\) has the sign of \(1-\ln x\): positive for \(x&lt;e\), negative for \(x>e\).</p>
+  <div class="s67-fig">
+  <table class="s67-data"><tbody>
+  <tr><th><i>x</i></th><th>0</th><th></th><th><i>e</i></th><th></th><th>+∞</th></tr>
+  <tr><td><i>f</i>′(<i>x</i>)</td><td>‖</td><td>+</td><td>0</td><td>−</td><td></td></tr>
+  <tr><td><i>f</i>(<i>x</i>)</td><td>−∞</td><td>↗</td><td>1/<i>e</i></td><td>↘</td><td>0</td></tr></tbody></table></div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The local maximum \(f(e) = \frac{1}{e}\) is the largest value of <i>f</i>.</p>
+  <div class="m">\(\dfrac{\ln x}{x}\le\dfrac{1}{e}\) for every \(x>0\)</div></li>
+  <li>
+  <p>Multiply by \(x>0\):</p>
+  <div class="m">\(\ln x\le\dfrac{x}{e}\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(e&lt;\pi\) and <i>f</i> is decreasing on \([e,\,+\infty[\), so \(f(\pi)&lt;f(e)\).</p>
+  <div class="m">\(\dfrac{\ln\pi}{\pi}&lt;\dfrac{1}{e}\)</div></li>
+  <li>
+  <p>Multiply by \(e\pi>0\), then write both sides as one logarithm:</p>
+  <div class="m">\(e\ln\pi&lt;\pi\), so \(\ln\left( \pi^e\right) &lt;\ln\left( e^{\pi}\right)\)</div></li>
+  <li>
+  <p>ln is increasing, so \(\pi^e&lt;e^{\pi}\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(-\infty\) at \(0^{+}\), 0 at \(+\infty\); asymptotes \(x = 0\) and \(y = 0\) (b) increasing on \(]0,\,e]\), decreasing on \([e,\,+\infty[\), local maximum \(f(e) = \frac{1}{e}\) (c) from \(f(x)\le\frac{1}{e}\) (d) \(\pi^e&lt;e^{\pi}\) (≈ 22.46 &lt; 23.14)</div>
+  <div class="s67-watch"><b>Watch out:</b> the last step uses that ln is increasing: ln <i>A</i> &lt; ln <i>B</i> means <i>A</i> &lt; <i>B</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_f5",)) }}
+{% endblock %}

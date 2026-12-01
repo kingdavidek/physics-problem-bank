@@ -176,12 +176,14 @@ def test_guide_never_tour_includes_welcome():
 
 def test_registry_tracks_match_live_catalogue():
     with app.app_context():
-        from app import _welcome_tracks, WELCOME_SURPRISE, _WELCOME_LEVEL_ORDER
+        from app import _welcome_tracks, WELCOME_SURPRISE, _WELCOME_LEVEL_ORDER, _launch_paths
 
+    # the live set: GENERATOR_LAUNCH_PATHS, plus S6-S7 maths once one of its lessons is registered (2026-11-28)
+    launched = _launch_paths()
     tracks = _welcome_tracks()
     assert tracks, 'no welcome tracks computed'
     for t in tracks:
-        assert (t['level'], t['subject']) in GENERATOR_LAUNCH_PATHS
+        assert (t['level'], t['subject']) in launched
         assert not t['level'].startswith('alevel')
         assert not t['level'].startswith('myp')
 
@@ -190,7 +192,7 @@ def test_registry_tracks_match_live_catalogue():
     # future GCSE Physics) must never be silently missing from /welcome without a
     # code change here failing this assertion first.
     offered = {(t['level'], t['subject']) for t in tracks}
-    for level, subject in GENERATOR_LAUNCH_PATHS:
+    for level, subject in launched:
         if level in _WELCOME_LEVEL_ORDER:
             assert (level, subject) in offered, (
                 f'{level}/{subject} is launched but not offered on /welcome — '

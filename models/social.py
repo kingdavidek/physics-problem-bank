@@ -211,6 +211,48 @@ def set_maths_course(conn, user_id, course):
     conn.commit()
 
 
+_MATHS67_COURSES = ('3p', '5p')
+
+
+def maths67_course_state(raw_or_dict):
+    """The European School S6/S7 maths course (3p or 5p) a pupil chose, kept in guide_json, or None
+    (docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md, section 7)."""
+    if isinstance(raw_or_dict, dict):
+        data = raw_or_dict
+    else:
+        try:
+            data = json.loads(raw_or_dict or '{}')
+        except (TypeError, ValueError):
+            data = {}
+    value = data.get('maths67_course') if isinstance(data, dict) else None
+    return value if value in _MATHS67_COURSES else None
+
+
+def get_maths67_course(conn, user_id):
+    row = conn.execute('SELECT guide_json FROM user_profile_settings WHERE user_id = ?', (user_id,)).fetchone()
+    return maths67_course_state(row['guide_json'] if row else None)
+
+
+def set_maths67_course(conn, user_id, course):
+    """Targeted update of the ``maths67_course`` key in guide_json."""
+    if course not in _MATHS67_COURSES:
+        raise ValueError('maths course must be 3p or 5p')
+    ensure_user_profile(conn, user_id)
+    row = conn.execute('SELECT guide_json FROM user_profile_settings WHERE user_id = ?', (user_id,)).fetchone()
+    try:
+        base = json.loads((row['guide_json'] if row else '') or '{}')
+    except (TypeError, ValueError):
+        base = {}
+    if not isinstance(base, dict):
+        base = {}
+    base['maths67_course'] = course
+    dumped = json.dumps(base, separators=(',', ':'))
+    if len(dumped) > GUIDE_JSON_MAX:
+        raise ValueError('guide_json too large')
+    conn.execute('UPDATE user_profile_settings SET guide_json = ? WHERE user_id = ?', (dumped, user_id))
+    conn.commit()
+
+
 def set_guide_origin(conn, user_id, seen=True):
     """E10: record the Guide origin story as seen (or not) in guide_json, keeping every other key.
 

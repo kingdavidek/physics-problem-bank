@@ -1,0 +1,414 @@
+{#- 5p_exp_log_functions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F4_Exp_Log_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("The exponential function eˣ and the natural logarithm ln x: their laws, how to solve equations and inequalities with them, their derivatives, and functions such as eˣ + e⁻ˣ.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "The exponential function y = eˣ and the laws of powers", syllabus="5p.s7.AN01", checks=("power_laws",),
+               graph=("explorer", "expgraph", "s7_m5_f4"),
+               caption="Move <i>a</i> and <i>b</i> to change <i>y</i> = e<sup><i>ax</i> + <i>b</i></sup>. The graph always stays above the <i>x</i>-axis, and it crosses the <i>y</i>-axis at e<sup><i>b</i></sup>. Notice on which side the <i>x</i>-axis is an asymptote when <i>a</i> is positive and when it is negative.", open=True) %}
+  <ul>
+  <li>The number e is about 2.718. The function e<sup><i>x</i></sup> exists for every <i>x</i>, and its values are always positive: e<sup><i>x</i></sup> is never 0 or negative (range in the box).</li>
+  <li>The graph of <i>y</i> = e<sup><i>x</i></sup> passes through (0, 1) and is always increasing.</li>
+  <li>On the left the graph gets closer and closer to the <i>x</i>-axis: the <i>x</i>-axis (<i>y</i> = 0) is a horizontal asymptote as <i>x</i> tends to −∞ (limits in the box).</li>
+  <li>If you are asked to simplify an expression with powers of e, use the laws of powers in the box, from left to right or from right to left.</li>
+  </ul>
+  <div class="s67-key">\(e^{a+b} = e^a e^b\)  \(e^{a-b} = \dfrac{e^a}{e^b}\)  \(e^{-a} = \dfrac{1}{e^a}\)  \((e^a)^n = e^{na}\)  \(e^0 = 1\)<br>Range of \(e^x\): \(]0,+\infty[\)<br>\(\lim_{x\to-\infty}e^x = 0\) (horizontal asymptote \(y = 0\)),  \(\lim_{x\to+\infty}e^x = +\infty\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Simplify \(\dfrac{e^{3x}\,e^{-x}}{e^{x+1}}.\)</p>
+  <p>Step 1: the top is \(e^{3x-x} = e^{2x}.\)</p>
+  <p>Step 2: divide: \(\dfrac{e^{2x}}{e^{x+1}} =\) \(e^{2x-(x+1)} =\) \(e^{x-1}.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(e^a e^b = e^{a+b},\) not \(e^{ab}.\) And \(e^a+e^b\) cannot be simplified.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Simplify \((e^{2x})^3\,e^{-4x}.\) 
+  <details class="s67-ans"><summary>Answer</summary>\((e^{2x})^3 = e^{6x},\) so \(e^{6x}\,e^{-4x} =\) \(e^{6x-4x} =\) \(e^{2x}.\)</details></li>
+  <li>Simplify \(\dfrac{e^{x+2}}{e^{x-1}}.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(e^{(x+2)-(x-1)} = e^3.\) The <i>x</i> cancels.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "The natural logarithm ln x and the log laws", syllabus="5p.s7.AN01", checks=("log_laws",),
+               graph=("explorer", "loglaws", "s7_m5_f4"),
+               caption="Move <i>a</i> and <i>b</i>. The bars are the heights ln <i>a</i> and ln <i>b</i> on the graph of <i>y</i> = ln <i>x</i>. Choose a law to see the two heights added or subtracted, and compare with the height of the graph. Then choose ln(<i>a</i> + <i>b</i>): there is no law for it.") %}
+  <ul>
+  <li>ln <i>x</i> is the power you must raise e to, to get <i>x</i>. So <i>y</i> = ln <i>x</i> and <i>x</i> = e<sup><i>y</i></sup> say the same thing: ln undoes e<sup><i>x</i></sup>, and e<sup><i>x</i></sup> undoes ln (box).</li>
+  <li>ln <i>x</i> exists only for <i>x</i> &gt; 0: there is no ln of 0 or of a negative number. Its domain is in the box.</li>
+  <li>ln <i>x</i> is always increasing. It is negative for 0 &lt; <i>x</i> &lt; 1, zero at <i>x</i> = 1 and positive for <i>x</i> &gt; 1.</li>
+  <li>As <i>x</i> tends to 0 from the right, ln <i>x</i> tends to −∞: the <i>y</i>-axis is a vertical asymptote (limits in the box).</li>
+  <li>If you are asked to simplify, or to write an expression as a single logarithm, use the laws in the box.</li>
+  </ul>
+  <div class="s67-key">\(y = \ln x\) means \(x = e^y\)  Domain of \(\ln x\): \(]0,+\infty[\)<br>\(e^{\ln x} = x\) (for \(x>0\))  \(\ln(e^x) = x\)  \(\ln 1 = 0\)  \(\ln e = 1\)<br>\(\ln(ab) = \ln a+\ln b\)  \(\ln\dfrac{a}{b} = \ln a-\ln b\)  \(\ln(a^n) = n\ln a\)<br>\(\lim_{x\to 0^{+}}\ln x = -\infty\) (vertical asymptote \(x = 0\)),  \(\lim_{x\to+\infty}\ln x = +\infty\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> (a) Write \(3\ln 2+\ln 5\) as a single logarithm. (b) Simplify \(\ln\dfrac{1}{e^4}.\)</p>
+  <p>(a) \(3\ln 2 = \ln(2^3) = \ln 8,\) so \(\ln 8+\ln 5 =\) \(\ln(8\times 5) =\) \(\ln 40.\)</p>
+  <p>(b) \(\dfrac{1}{e^4} = e^{-4},\) so \(\ln(e^{-4}) = -4.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> there is no law for ln(<i>a</i> + <i>b</i>): it is not ln <i>a</i> + ln <i>b</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Simplify \(e^{\ln 7}\) and \(\ln\sqrt{e}.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(e^{\ln 7} = 7.\) Write \(\sqrt{e} = e^{1/2},\) so \(\ln\sqrt{e} = \frac{1}{2}.\)</details></li>
+  <li>Write \(\ln 24-3\ln 2\) as a single logarithm. 
+  <details class="s67-ans"><summary>Answer</summary>\(3\ln 2 = \ln 8,\) so \(\ln 24-\ln 8 =\) \(\ln\frac{24}{8} =\) \(\ln 3.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
+{% call S.idea(3, "Equations with e, and the substitution X = eˣ", syllabus="5p.s7.AN01", checks=("e_quadratic",)) %}
+  <ul>
+  <li>If you are asked to solve an equation with e: get the e term on its own, then take ln of both sides.</li>
+  <li>If the equation has both e<sup>2<i>x</i></sup> and e<sup><i>x</i></sup>, put <i>X</i> = e<sup><i>x</i></sup>: you get a quadratic in <i>X</i>. Keep only the positive values of <i>X</i>, because e<sup><i>x</i></sup> is always positive (see the Example).</li>
+  </ul>
+  <div class="s67-key">\(e^A = k\) (with \(k>0\)) means \(A = \ln k\)  \(\ln A = k\) means \(A = e^k\)<br>\(e^A = e^B\) means \(A = B\)  \(e^A&lt;e^B\) means \(A&lt;B\)<br>\(e^{2x} = (e^x)^2\): put \(X = e^x\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve \(e^{2x}-e^x-2 = 0.\)</p>
+  <p>Put \(X = e^x\): \(X^2-X-2 = 0,\) so \((X-2)(X+1) = 0.\)</p>
+  <p>\(X = -1\) is impossible, because \(e^x>0.\) \(X = 2\) gives \(e^x = 2,\) so \(x = \ln 2.\)</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> <i>X</i> = e<sup><i>x</i></sup> is always positive: reject a negative or zero value of <i>X</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \(e^{2x+1} = 7.\) 
+  <details class="s67-ans"><summary>Answer</summary>Take ln of both sides: \(2x+1 = \ln 7,\) so \(x = \dfrac{\ln 7-1}{2}.\)</details></li>
+  <li>Solve \(e^{2x}-4e^x+3 = 0.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(X = e^x\): \(X^2-4X+3 = 0,\) so \((X-1)(X-3) = 0.\) \(X = 1\) gives \(x = 0\), and \(X = 3\) gives \(x = \ln 3.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, second part -#}
+{% call S.idea(4, "With ln: the domain first, then equations and inequalities", syllabus="5p.s7.AN01", checks=("ln_inequality",),
+               graph=("explorer", "logdomain", "s7_m5_f4"),
+               caption="The equation is ln(<i>x</i> − <i>p</i>) + ln(<i>x</i> + <i>p</i>) = ln <i>c</i>. Choose \"after combining\" to see both solutions of ln(<i>x</i>² − <i>p</i>²) = ln <i>c</i>. Then choose \"original\": only <i>x</i> &gt; <i>p</i> is in the domain, so the negative solution is rejected.") %}
+  <ul>
+  <li>If you are asked to solve an equation or inequality with ln: <b>Step 1:</b> find the domain: the expression inside every ln must be positive. <b>Step 2:</b> use the laws to get one ln on each side, or one ln on its own. <b>Step 3:</b> raise e to the power of both sides, or set the two insides equal. <b>Step 4:</b> reject any solution outside the domain.</li>
+  <li>e<sup><i>x</i></sup> and ln <i>x</i> are always increasing. So taking ln of both sides, or raising e to the power of both sides, keeps the direction of an inequality.</li>
+  <li>If an inequality has several e terms, factorise. Then use the fact that e to any power is positive, so that factor does not change the sign.</li>
+  </ul>
+  <div class="s67-key">\(\ln A = \ln B\) means \(A = B\)  \(\ln A&lt;\ln B\) means \(0&lt;A&lt;B\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve \(\ln(x-2)+\ln(x+2) = \ln 12.\)</p>
+  <p>Step 1: the domain needs \(x-2>0\) and \(x+2>0,\) so \(x>2.\)</p>
+  <p>Step 2: \(\ln\big((x-2)(x+2)\big) = \ln 12,\) so \(x^2-4 = 12.\)</p>
+  <p>Step 3: \(x^2 = 16,\) so \(x = 4\) or \(x = -4.\)</p>
+  <p>Step 4: \(-4\) is not in the domain, so the only solution is \(x = 4.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> combining logs can bring in a solution outside the domain. Always go back to Step 1 and check.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \(\ln(3-x)\ge 0.\) 
+  <details class="s67-ans"><summary>Answer</summary>Domain: \(3-x>0,\) so \(x&lt;3.\) Then \(\ln(3-x)\ge\ln 1,\) so \(3-x\ge 1\) and \(x\le 2.\) Both together: \(]-\infty,2].\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(5, "Derivatives with e and ln", syllabus="5p.s7.AN01", checks=("exp_product_rule",),
+               graph=("explorer", "lntangent", "s7_m5_f4"),
+               caption="Move <i>x</i> along the graph. The tangent is drawn at the point, and the teal curve traces its slope: 1/<i>x</i> for <i>y</i> = ln <i>x</i>. Then choose <i>y</i> = ln(2<i>x</i> − 1): the chain rule gives the slope 2/(2<i>x</i> − 1), and there is no point for <i>x</i> ≤ 0.5.") %}
+  <ul>
+  <li>If you are asked to differentiate a function with e or ln, use the rules in the box together with the product, quotient and chain rules. In e<sup><i>u</i></sup> and ln <i>u</i>, <i>u</i> is the expression in the power or inside the ln (Example 1).</li>
+  <li>e to any power is always positive. So if <i>f</i>′(<i>x</i>) has a factor e to some power, the sign of <i>f</i>′(<i>x</i>) comes from the other factor: factorise the e term first (Example 2).</li>
+  <li>For a function with ln, <i>x</i> &gt; 0 on the domain, so a factor <i>x</i> in <i>f</i>′(<i>x</i>) is positive there.</li>
+  <li>For another base <i>a</i>, write <i>a</i><sup><i>x</i></sup> with e (last line of the box).</li>
+  <li>The sign of <i>f</i>′(<i>x</i>) gives where <i>f</i> increases or decreases, and its table of variations (see the lesson on derivatives and the study of a function). If the minimum value of <i>f</i> is <i>m</i>, then <i>f</i>(<i>x</i>) ≥ <i>m</i> for every <i>x</i> in the domain: use this when you are asked to deduce an inequality.</li>
+  </ul>
+  <div class="s67-key">\((e^x)' = e^x\)  \((e^u)' = u'e^u\)  \((\ln x)' = \dfrac{1}{x}\)  \((\ln u)' = \dfrac{u'}{u}\)<br>Tangent at \(x = a\): \(y = f'(a)(x-a)+f(a)\)<br>Other bases: \(a^x = e^{x\ln a}\), so \((a^x)' = a^x\ln a\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Differentiate (a) \(e^{x^2-3x}\) and (b) \(\ln(5-2x).\)</p>
+  <p>(a) \(u = x^2-3x,\) \(u' = 2x-3\): the derivative is \((2x-3)\,e^{x^2-3x}.\)</p>
+  <p>(b) \(u = 5-2x,\) \(u' = -2\): the derivative is \(\dfrac{-2}{5-2x}.\)</p>
+  <p><b>Example 2.</b> \(f(x) = x\,e^{2x}.\) Find \(f'(x)\) and where <i>f</i> is increasing.</p>
+  <p>Step 1: product rule: \(f'(x) = 1\cdot e^{2x}+x\cdot 2e^{2x}.\)</p>
+  <p>Step 2: factorise the e term: \(f'(x) = (1+2x)\,e^{2x}.\)</p>
+  <p>Step 3: \(e^{2x}>0,\) so \(f'(x)\) has the sign of \(1+2x\): positive for \(x>-\frac{1}{2}.\) So <i>f</i> is increasing on \([-\frac{1}{2},+\infty[.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> do not forget the derivative of the inside: \((e^{4x})' = 4e^{4x},\) not \(e^{4x}.\)</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Differentiate \(e^{1-2x}.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(u = 1-2x,\) \(u' = -2\): the derivative is \(-2e^{1-2x}.\)</details></li>
+  <li>Find the slope of the tangent to \(y = \ln(2x)\) at \(x = 3.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(y' =\) \(\dfrac{2}{2x} =\) \(\dfrac{1}{x},\) so the slope at \(x = 3\) is \(\frac{1}{3}.\)</details></li>
+  <li>\(f(x) = (x-3)\,e^x.\) Find where <i>f</i> is increasing. 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) =\) \(e^x+(x-3)e^x =\) \((x-2)\,e^x.\) Since \(e^x>0,\) the sign is that of \(x-2\): <i>f</i> is increasing on \([2,+\infty[.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(6, "Functions like eˣ + e⁻ˣ: symmetry, minimum and equations", syllabus="5p.s7.AN01", checks=("cosh_min",),
+               graph=("explorer", "exppair", "s7_m5_f4"),
+               caption="Move λ and <i>a</i>: the graph is symmetric about the <i>y</i>-axis, with its lowest point (0, 2λ). Move <i>k</i> to slide the line <i>y</i> = <i>k</i>: below 2λ there is no solution, at 2λ there is one, and above it there are two, <i>x</i> and −<i>x</i>.") %}
+  <p>These are the functions <i>f</i>(<i>x</i>) = λ(e<sup><i>ax</i></sup> + e<sup>−<i>ax</i></sup>), where λ and <i>a</i> are numbers (box). If you are asked to study one:</p>
+  <ul>
+  <li><b>Step 1:</b> show that <i>f</i> is even: replace <i>x</i> by −<i>x</i> and show that you get <i>f</i>(<i>x</i>) again. The graph is symmetric about the <i>y</i>-axis.</li>
+  <li><b>Step 2:</b> differentiate. <i>f</i>′(<i>x</i>) = 0 only where e<sup><i>ax</i></sup> = e<sup>−<i>ax</i></sup>, that is at <i>x</i> = 0.</li>
+  <li><b>Step 3:</b> use the sign of <i>f</i>′(<i>x</i>). When λ is positive, <i>f</i> decreases and then increases, so its minimum value is <i>f</i>(0) = 2λ. This also gives the range.</li>
+  <li>If you are asked to solve <i>f</i>(<i>x</i>) = <i>k</i>, multiply both sides by e<sup><i>ax</i></sup> and put <i>X</i> = e<sup><i>ax</i></sup> (as in Key idea 3). You get a quadratic in <i>X</i>. The solutions come in pairs, <i>x</i> and −<i>x</i>, because <i>f</i> is even.</li>
+  </ul>
+  <div class="s67-key">\(f(x) = \lambda\,(e^{ax}+e^{-ax})\)  \(f(-x) = f(x)\) (even)<br>\(f'(x) = \lambda a\,(e^{ax}-e^{-ax})\)  \(f(0) = 2\lambda\)<br>\(e^{ax}\cdot e^{-ax} = e^0 = 1\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(g(x) = e^{3x}+e^{-3x}.\) Show that <i>g</i> is even, find its minimum value and solve \(g(x) = \frac{10}{3}.\)</p>
+  <p>Step 1: \(g(-x) = e^{-3x}+e^{3x} = g(x),\) so <i>g</i> is even.</p>
+  <p>Step 2: \(g'(x) = 3e^{3x}-3e^{-3x} = 0\) only where \(e^{3x} = e^{-3x},\) that is \(3x = -3x,\) so \(x = 0.\)</p>
+  <p>Step 3: \(g'(x)&lt;0\) for \(x&lt;0\) and \(g'(x)>0\) for \(x>0,\) so the minimum value is \(g(0) = 1+1 = 2.\)</p>
+  <p>Equation: multiply both sides by \(3e^{3x}\): \(3e^{6x}+3 = 10e^{3x}.\) Put \(X = e^{3x}\): \(3X^2-10X+3 = 0,\) so \((3X-1)(X-3) = 0.\)</p>
+  <p>\(X = 3\) gives \(3x = \ln 3,\) so \(x = \frac{\ln 3}{3}.\) \(X = \frac{1}{3}\) gives \(x = -\frac{\ln 3}{3}.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> multiply every term by e<sup><i>ax</i></sup>, including the number on the right, and use e<sup><i>ax</i></sup> · e<sup>−<i>ax</i></sup> = 1.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the minimum value of \(3(e^x+e^{-x}).\) 
+  <details class="s67-ans"><summary>Answer</summary>The derivative \(3(e^x-e^{-x})\) is 0 only at \(x = 0,\) so the minimum value is \(3(1+1) = 6.\)</details></li>
+  <li>Solve \(4(e^x+e^{-x}) = 17.\) 
+  <details class="s67-ans"><summary>Answer</summary>Multiply by \(e^x\) and put \(X = e^x\): \(4X^2-17X+4 = 0,\) so \((4X-1)(X-4) = 0.\) \(X = 4\) or \(X = \frac{1}{4},\) so \(x = \pm\ln 4.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(7, "Which method? Choosing how to start", syllabus="5p.s7.AN01", checks=("which_row",)) %}
+  <p>If you are not sure how to start a problem with e or ln, find what you are asked to do in this table.</p>
+  <div class="s67-key">
+  <table class="s67-data s67-guide" style="width:100%"><tbody>
+  <tr><th>If you are asked to …</th><th>then …</th><th>Key idea</th></tr>
+  <tr><td>simplify an expression with e or ln</td><td>use the laws of powers and the log laws; e and ln undo each other</td><td>1, 2</td></tr>
+  <tr><td>solve an equation with e</td><td>get the e term on its own, then take ln of both sides</td><td>3</td></tr>
+  <tr><td>solve an equation with e<sup>2<i>x</i></sup> and e<sup><i>x</i></sup></td><td>put <i>X</i> = e<sup><i>x</i></sup>, and keep only the positive values of <i>X</i></td><td>3</td></tr>
+  <tr><td>solve an equation or inequality with ln</td><td>find the domain first, and check the solutions against it at the end</td><td>4</td></tr>
+  <tr><td>solve an inequality with several e terms</td><td>factorise; e to any power is positive</td><td>4</td></tr>
+  <tr><td>differentiate, or find where <i>f</i> increases</td><td>use the rules with the chain rule; factorise the e term to find the sign of <i>f</i>′(<i>x</i>)</td><td>5</td></tr>
+  <tr><td>deduce an inequality</td><td>use the minimum (or maximum) value you have just found</td><td>5</td></tr>
+  <tr><td>study λ(e<sup><i>ax</i></sup> + e<sup>−<i>ax</i></sup>)</td><td>show it is even; the minimum is at <i>x</i> = 0; for equations, multiply by e<sup><i>ax</i></sup></td><td>6</td></tr>
+  </tbody></table></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> “Solve \(\ln x+\ln(x-1) = \ln 6\)” is the row “an equation with ln”: find the domain <span class="s67-nw">\(x>1\)</span> first (Key idea 4). “Find where \(f(x) = x\,e^{-x}\) increases” is the row “differentiate”: the sign of \(f^{\prime}\) (Key idea 5).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> with ln, the domain comes first even when the question does not ask for it.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Say which row of the table you use, then solve \(e^{2x} = 3e^x.\) 
+  <details class="s67-ans"><summary>Answer</summary>The row "solve an equation with e<sup>2<i>x</i></sup> and e<sup><i>x</i></sup>": with \(X = e^x\), \(X^2 = 3X,\) so \(X = 0\) or \(X = 3.\) \(X = 0\) is impossible, so \(e^x = 3\) and \(x = \ln 3.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Simplifying", syllabus="5p.s7.AN01") %}
+  <p>Simplify without a calculator.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(e^{2\ln 3}\)</li>
+  <li><b class="pl">(b)</b>\(\ln(e^3\sqrt{e})\)</li>
+  <li><b class="pl">(c)</b>\(\ln 8-2\ln 2\)</li>
+  <li><b class="pl">(d)</b>\(e^{-\ln 5}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 9 (b) \(\frac{7}{2}\) (c) \(\ln 2\) (d) \(\frac{1}{5}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">laws of powers and log laws</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(e^{2\ln 3} =\) \(e^{\ln 3^2} =\) \(e^{\ln 9} =\) \(9\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\ln(e^3 e^{1/2}) =\) \(\ln e^{7/2} =\) \(\frac{7}{2}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\ln 8-2\ln 2 =\) \(\ln 8-\ln 4 =\) \(\ln\frac{8}{4} =\) \(\ln 2\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(e^{-\ln 5} =\) \(\frac{1}{e^{\ln 5}} =\) \(\frac{1}{5}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 9 (b) \(\frac{7}{2}\) (c) \(\ln 2\) (d) \(\frac{1}{5}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> move a coefficient inside the ln as a power before using \(e^{\ln a} = a.\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Equations", syllabus="5p.s7.AN01") %}
+  <p>Solve, giving exact answers.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(e^{3x-1} = 5\)</li>
+  <li><b class="pl">(b)</b>\(\ln(2x+1) = 3\)</li>
+  <li><b class="pl">(c)</b>\(e^{2x}-5e^x+6 = 0\)</li>
+  <li><b class="pl">(d)</b>\(\ln x+\ln(x-2) = \ln 3\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\frac{1+\ln 5}{3}\) (b) \(\frac{e^3-1}{2}\) (c) \(x = \ln 2\) or \(x = \ln 3\) (d) \(x = 3\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solving with ln and e, substitution, and checking the domain</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(3x-1 = \ln 5\iff\) \(x = \frac{1+\ln 5}{3}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Domain \(x>-\frac{1}{2}.\)</p>
+  <div class="m">\(2x+1 = e^3\iff\) \(x = \frac{e^3-1}{2}\) (≈ 9.54, valid)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(X = e^x>0.\)</p>
+  <div class="m">\(X^2-5X+6 =\) \((X-2)(X-3) = 0\iff\) \(X = 2\) or \(3\iff x = \ln 2\) or \(\ln 3\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Domain: \(x>0\) and \(x>2,\) so \(x>2.\)</p>
+  <div class="m">\(\ln\big(x(x-2)\big) = \ln 3\iff\) \(x^2-2x-3 = 0\iff\) \((x-3)(x+1) = 0\)</div></li>
+  <li>
+  <p>\(x = -1\) is outside the domain.</p>
+  <div class="m">\(x = 3\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{1+\ln 5}{3}\) (b) \(\frac{e^3-1}{2}\) (c) \(x = \ln 2\) or \(x = \ln 3\) (d) \(x = 3\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (d), <i>x</i> = −1 satisfies the combined equation but ln(−1) does not exist.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Inequalities", syllabus="5p.s7.AN01") %}
+  <p>Solve each inequality.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(e^x>4\)</li>
+  <li><b class="pl">(b)</b>\(\ln(x-1)\le 0\)</li>
+  <li><b class="pl">(c)</b>\(e^{2x}-e^x&lt;0\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(x>2\ln 2\) (b) \(]1,2]\) (c) \(]-\infty,0[\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">inequalities with increasing functions</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>ln is increasing: the inequality keeps its direction.</p>
+  <div class="m">\(x>\ln 4 = 2\ln 2\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Domain \(x>1\); \(\ln(x-1)\le 0 = \ln 1.\)</p>
+  <div class="m">\(x-1\le 1\iff x\le 2\), so \(1&lt;x\le 2\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Factorise; \(e^x>0\) always.</p>
+  <div class="m">\(e^x(e^x-1)&lt;0\iff\) \(e^x&lt;1\iff\) \(x&lt;0\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(x>2\ln 2\) (b) \(]1,2]\) (c) \(]-\infty,0[\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) do not forget the domain condition <i>x</i> &gt; 1.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Derivatives", syllabus="5p.s7.AN01") %}
+  <p>Differentiate and simplify.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(x\,e^{-x}\)</li>
+  <li><b class="pl">(b)</b>\(\ln(3x-2)\)</li>
+  <li><b class="pl">(c)</b>\(\dfrac{e^x}{x}\)</li>
+  <li><b class="pl">(d)</b>\(2^x\)</li>
+  <li><b class="pl">(e)</b>\(x^2\ln x\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \((1-x)e^{-x}\) (b) \(\frac{3}{3x-2}\) (c) \(\frac{(x-1)e^x}{x^2}\) (d) \(2^x\ln 2\) (e) \(x(2\ln x+1)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">derivatives with e and ln</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Product rule.</p>
+  <div class="m">\(e^{-x}+x\cdot(-e^{-x}) = (1-x)e^{-x}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\((\ln u)' = \frac{u'}{u}.\)</p>
+  <div class="m">\(\frac{3}{3x-2}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Quotient rule.</p>
+  <div class="m">\(\frac{e^x\cdot x-e^x\cdot 1}{x^2} = \frac{(x-1)e^x}{x^2}\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(2^x = e^{x\ln 2}.\)</p>
+  <div class="m">\((2^x)' =\) \(\ln 2\cdot e^{x\ln 2} =\) \(2^x\ln 2\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Product rule.</p>
+  <div class="m">\(2x\ln x+x^2\cdot\frac{1}{x} =\) \(2x\ln x+x =\) \(x(2\ln x+1)\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \((1-x)e^{-x}\) (b) \(\frac{3}{3x-2}\) (c) \(\frac{(x-1)e^x}{x^2}\) (d) \(2^x\ln 2\) (e) \(x(2\ln x+1)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> \((2^x)'\) is not \(x\cdot 2^{x-1}\): the power rule only applies when the exponent is constant.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "eˣ + e⁻ˣ", syllabus="5p.s7.AN01") %}
+  <p>Let \(f(x) = e^x+e^{-x}\) for every real <i>x</i>.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <i>f</i> is even.</li>
+  <li><b class="pl">(b)</b>Find \(f'(x)\) and the minimum value of <i>f</i>.</li>
+  <li><b class="pl">(c)</b>Solve \(f(x) = \frac{5}{2}.\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(f(-x) = f(x)\) (b) \(f'(x) = e^x-e^{-x}\); minimum \(f(0) = 2\) (c) \(x = \pm\ln 2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">an even exponential function: minimum and an equation by substitution</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f(-x) =\) \(e^{-x}+e^x =\) \(f(x) \Rightarrow\) even</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f'(x) = e^x-e^{-x}.\)</p>
+  <div class="m">\(f'(x)>0\iff\) \(e^x>e^{-x}\iff\) \(x>-x\iff\) \(x>0\)</div></li>
+  <li>
+  <p><i>f</i> decreases on \(]-\infty,0],\) increases on \([0,+\infty[\); min \(f(0) = 2\)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Multiply by \(2e^x\) and put \(X = e^x.\)</p>
+  <div class="m">\(2X^2-5X+2 = 0\iff\) \((2X-1)(X-2) = 0\iff\) \(X = \frac{1}{2}\) or \(2\)</div></li>
+  <li>
+  <div class="m">\(x = \ln\frac{1}{2} = -\ln 2\) or \(x = \ln 2\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(f(-x) = f(x)\) (b) \(f'(x) = e^x-e^{-x}\); minimum \(f(0) = 2\) (c) \(x = \pm\ln 2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> an even function has symmetric solutions: ±ln 2 is a good check.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "BAC-style: x − ln x", syllabus="5p.s7.AN01 5p.s7.AN02") %}
+  <p>Let \(f(x) = x-\ln x\) for \(x>0.\)</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(\lim_{x\to 0^{+}}f(x).\)</li>
+  <li><b class="pl">(b)</b>Find \(f'(x)\) and draw the table of variations of <i>f</i> on \(]0,+\infty[.\) You may use that \(\lim_{x\to+\infty}f(x) = +\infty.\)</li>
+  <li><b class="pl">(c)</b>Deduce that \(\ln x\le x-1\) for every \(x>0.\)</li>
+  <li><b class="pl">(d)</b>Find the equation of the tangent to the graph of <i>f</i> at \(x = e,\) and show that it passes through the origin.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(+\infty\) (b) decreasing on \(]0,1],\) increasing on \([1,+\infty[,\) minimum \(f(1) = 1\) (c) from \(f(x)\ge 1\) (d) \(y = \left( 1-\frac{1}{e}\right) x,\) through <i>O</i></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">table of variations, an inequality from a minimum, a tangent through O</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x\to 0\) and \(-\ln x\to+\infty\): no indeterminate form.</p>
+  <div class="m">\(\lim_{x\to 0^{+}}(x-\ln x) = +\infty\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(f'(x) =\) \(1-\frac{1}{x} =\) \(\frac{x-1}{x}\): \(&lt;0\) on \(]0,1[,\) \(>0\) on \(]1,+\infty[\)</div></li>
+  <li>
+  <div class="s67-fig">
+  <table class="s67-data"><tbody>
+  <tr><th><i>x</i></th><th>0</th><th></th><th>1</th><th></th><th>+∞</th></tr>
+  <tr><td><i>f</i>′(<i>x</i>)</td><td>‖</td><td>−</td><td>0</td><td>+</td><td></td></tr>
+  <tr><td><i>f</i>(<i>x</i>)</td><td>+∞</td><td>↘</td><td>1</td><td>↗</td><td>+∞</td></tr></tbody></table></div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The minimum value is 1, so \(f(x)\ge 1\) for all \(x>0.\)</p>
+  <div class="m">\(x-\ln x\ge 1\iff\) \(\ln x\le x-1\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(f(e) = e-1,\) \(f'(e) = 1-\frac{1}{e}.\)</p>
+  <div class="m">\(y = \left( 1-\frac{1}{e}\right) (x-e)+e-1\)</div>
+  <div class="m">\(= \left( 1-\frac{1}{e}\right) x-e+1+e-1 =\) \(\left( 1-\frac{1}{e}\right) x\)</div></li>
+  <li>
+  <p>There is no constant term, so the tangent passes through \(O(0,0).\)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(+\infty\) (b) decreasing on \(]0,1],\) increasing on \([1,+\infty[,\) minimum \(f(1) = 1\) (c) from \(f(x)\ge 1\) (d) \(y = \left( 1-\frac{1}{e}\right) x,\) through <i>O</i></div>
+  <div class="s67-watch"><b>Watch out:</b> "deduce" means: use the minimum you just found, not a new calculation.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_f4",)) }}
+{% endblock %}

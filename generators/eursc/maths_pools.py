@@ -30,7 +30,6 @@ POOLS = {
                     'trigonometry/_trig_found_exact_values',
                 ),
                 'intermediate': (
-                    'trigonometry/_trig_inter_exact_expression',
                 ),
                 'difficult': (
                     'trigonometry/_trig_diff_exact_compound',
@@ -164,6 +163,7 @@ POOLS = {
                     'bidmas/gcse_bidmas_fraction_bar_negatives',
                     'bidmas/gcse_bidmas_hard',
                     'bidmas/gcse_bidmas_insert_brackets',
+                    'bidmas/gcse_bidmas_neg_indices_division',
                     'bidmas/gcse_bidmas_proc_negative_coefficient',
                     'bidmas/gcse_bidmas_proc_nested_inner_bracket',
                     'bidmas/gcse_bidmas_proc_square_bracket_divide',
@@ -252,7 +252,6 @@ POOLS = {
                     ('bank', 'decimals', '0.3̄ (0.333…) as a fraction in its simplest form is:'),
                     ('bank', 'decimals', '7.5 ÷ 0.25 ='),
                     ('bank', 'decimals', 'Order smallest to largest: 0.4, 0.04, 0.44'),
-                    ('bank', 'fdp', '0.2 recurring (0.2̄) as a fraction is:'),
                     ('bank', 'fdp', '3/8 as a decimal and percentage is:'),
                     ('bank', 'multiples_factors', 'HCF is 6, LCM is 72 and one number is 24. The other number is:'),
                     ('bank', 'multiples_factors', 'HCF of 14 and 35 is 7 and LCM is 70. Does 7 × 70 = 14 × 35?'),
@@ -375,14 +374,12 @@ POOLS = {
                 'intermediate': (
                     'ratio_proportion/_ratio_inter_03',
                     'ratio_proportion/_ratio_inter_18',
-                    'similarity_congruence/_sc_i12_map_area',
                     'transformations/_trans_inter_describe_enlargement_full',
                     'transformations/_trans_inter_enlarge_frac_sf',
                     'transformations/_trans_inter_enlarge_not_origin',
                     'transformations/_trans_inter_find_centre_enlargement',
                 ),
                 'difficult': (
-                    'similarity_congruence/_sc_d14_scale_model_multi',
                     'transformations/_trans_diff_congruent_similar',
                 ),
             },
@@ -467,10 +464,8 @@ POOLS = {
                 ),
                 'intermediate': (
                     'algebra/algebra_practice_linear_both_sides',
-                    'algebra/algebra_practice_solve_fraction_equation',
                     'equations_inequalities/_eq_inter_both_sides',
                     'equations_inequalities/_eq_inter_expand_both_sides',
-                    'equations_inequalities/_eq_inter_frac_eq',
                     'equations_inequalities/_eq_inter_word_both_sides',
                     'functions/_fn_i_sum_two_values',
                     'graphs/_gra_inter_05',
@@ -482,8 +477,6 @@ POOLS = {
                 ),
                 'difficult': (
                     'algebra/algebra_practice_brackets_both_sides',
-                    'equations_inequalities/_eq_diff_fractional_eq',
-                    'equations_inequalities/_eq_diff_rearrange_fraction',
                     'graphs/_gra_diff_01',
                     'graphs/_gra_diff_10',
                 ),
@@ -606,7 +599,6 @@ POOLS = {
                     'trigonometry/gcse_trig_graph_read',
                 ),
                 'difficult': (
-                    'trigonometry/gcse_trig_solve_two_solutions',
                 ),
             },
             'mcq': {
@@ -788,7 +780,6 @@ POOLS = {
                     'probability/gcse_prob_three_same_colour',
                     'probability/gcse_prob_two_day_dependent',
                     'probability/gcse_prob_two_dice_product',
-                    'probability/gcse_prob_venn_conditional',
                     'probability/gcse_prob_venn_set_notation',
                 ),
             },
@@ -877,7 +868,6 @@ POOLS = {
                     'graphs/_gra_inter_06',
                 ),
                 'difficult': (
-                    'functions/_fn_d_multipart_quadratic_graph',
                     'graphical_simultaneous_equations/_gsim_d_horizontal_line_roots',
                     'graphical_simultaneous_equations/_gsim_d_read_roots_then_check',
                     'graphs/_gra_diff_02',
@@ -902,7 +892,6 @@ POOLS = {
                 'intermediate': (
                 ),
                 'difficult': (
-                    'bidmas/gcse_bidmas_neg_indices_division',
                     'number/_number_diff_find_index_n',
                     'number/_number_diff_fractional_indices',
                     'number/_number_diff_negative_indices',
@@ -974,7 +963,6 @@ POOLS = {
                     ('bank', 'pythagoras', 'A right triangle has shorter sides 6 cm and 8 cm. What is the hypotenuse?'),
                     ('bank', 'pythagoras', 'In a right-angled triangle, which side is the hypotenuse?'),
                     ('bank', 'trigonometry', 'In a right-angled triangle, \\(\\sin\\theta\\) = opposite \\(\\div\\) …'),
-                    ('bank', 'trigonometry', 'What does SOH CAH TOA help you remember?'),
                     ('proc', 'pythagoras', '_py_g_coord_distance'),
                     ('proc', 'pythagoras', '_py_g_ladder'),
                     ('proc', 'pythagoras', '_py_proc_hypotenuse'),
@@ -1088,7 +1076,6 @@ POOLS = {
                     ('bank', 'bidmas', '6 + 18 ÷ 3² ='),
                     ('bank', 'bidmas', 'Calculate \\( 2 \\times \\left(5 - 7\\right)^{2} + 1 \\)'),
                     ('bank', 'bidmas', 'What is \\( -\\left(2\\right)^{2} \\)?'),
-                    ('bank', 'surds', '1/(√5 − √3) rationalised is best written as:'),
                     ('bank', 'surds', 'Between which consecutive integers does √50 lie?'),
                     ('bank', 'surds', 'Expand (2 + √3)(2 − √3) equals:'),
                     ('bank', 'surds', '√2 × √8 + √18 simplifies to:'),
@@ -1581,6 +1568,7 @@ POOLS = {
                     'bidmas/gcse_bidmas_fraction_bar_negatives',
                     'bidmas/gcse_bidmas_hard',
                     'bidmas/gcse_bidmas_insert_brackets',
+                    'bidmas/gcse_bidmas_neg_indices_division',
                     'bidmas/gcse_bidmas_proc_negative_coefficient',
                     'bidmas/gcse_bidmas_proc_nested_inner_bracket',
                     'bidmas/gcse_bidmas_proc_square_bracket_divide',
@@ -1846,7 +1834,6 @@ POOLS = {
                 'intermediate': (
                     ('bank', 'transformations', 'A shape is translated by \\(\\begin{pmatrix}−2\\\\5\\end{pmatrix}\\). Which statement is true?'),
                     ('bank', 'transformations', 'What is the image of (0, 3) under rotation 180° about the origin?'),
-                    ('bank', 'vectors', 'The position vectors of points P and Q are \\(\\overrightarrow{OP} = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}\\) and \\(\\overrightarrow{OQ} = \\begin{pmatrix} 4 \\\\ 6 \\end{pmatrix}\\). What is the length of \\(\\overrightarrow{PQ}\\)?'),
                     ('bank', 'vectors', 'Which vector is parallel to \\(\\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix}\\)?'),
                     ('proc', 'vectors', '_vec_g_combo'),
                 ),
@@ -2222,7 +2209,6 @@ POOLS = {
                 ),
                 'intermediate': (
                     'functions/gcse_fn_i_solve_square_equals',
-                    'graphs/_gra_inter_06',
                     'graphs/_gra_inter_10',
                 ),
                 'difficult': (
@@ -2349,7 +2335,6 @@ POOLS = {
                     'probability/gcse_prob_three_same_colour',
                     'probability/gcse_prob_two_day_dependent',
                     'probability/gcse_prob_two_dice_product',
-                    'probability/gcse_prob_venn_conditional',
                     'probability/gcse_prob_venn_set_notation',
                 ),
             },
@@ -2569,7 +2554,6 @@ POOLS = {
                 'intermediate': (
                 ),
                 'difficult': (
-                    'bidmas/gcse_bidmas_neg_indices_division',
                     'number/_number_diff_find_index_n',
                     'number/_number_diff_fractional_indices',
                     'number/_number_diff_negative_indices',
@@ -2645,7 +2629,6 @@ POOLS = {
                     ('bank', 'pythagoras', 'A right triangle has shorter sides 6 cm and 8 cm. What is the hypotenuse?'),
                     ('bank', 'pythagoras', 'In a right-angled triangle, which side is the hypotenuse?'),
                     ('bank', 'trigonometry', 'In a right-angled triangle, \\(\\sin\\theta\\) = opposite \\(\\div\\) …'),
-                    ('bank', 'trigonometry', 'What does SOH CAH TOA help you remember?'),
                     ('proc', 'pythagoras', '_py_g_coord_distance'),
                     ('proc', 'pythagoras', '_py_g_ladder'),
                     ('proc', 'pythagoras', '_py_proc_hypotenuse'),
@@ -2948,8 +2931,6 @@ POOLS = {
                     'pythagoras/_py_i8_cone_slant',
                 ),
                 'difficult': (
-                    'mensuration/_mens_diff_cone_height_from_slant',
-                    'mensuration/_mens_diff_cone_slant_from_height',
                     'pythagoras/_py_d3_3d_diagonal_exact',
                     'trigonometry/_trig_diff_3d',
                 ),

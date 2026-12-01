@@ -15,7 +15,7 @@ import re
 from fractions import Fraction
 
 from . import core
-from .registry import fr, solver
+from .registry import diagram, fr, solver
 from .solvers_loci import _steps_verdicts
 from .solvers_number import eval_expression
 
@@ -757,7 +757,8 @@ def _hist_mean(lows, width, freqs):
 # S5 (Phase 3): generators/eursc/maths_kinds_algebra_s5.py, _geometry_s5.py and _stats_s5.py
 # ═════════════════════════════════════════════════════════════════════════════
 
-_SI = {'nano': -9, 'micro': -6, 'milli': -3, 'kilo': 3, 'mega': 6, 'giga': 9, 'tera': 12}
+_SI = {'femto': -15, 'pico': -12, 'nano': -9, 'micro': -6, 'milli': -3, 'kilo': 3, 'mega': 6, 'giga': 9, 'tera': 12,
+       'peta': 15, 'exa': 18}
 
 
 def _scientific(x):
@@ -803,6 +804,198 @@ def _int_root(n, q):
     return None
 
 
+@diagram('es_wave_graph')
+def _check_wave_graph(inputs, html):
+    """Read the drawn wave (Phase 6 review: the period was echoed and nothing compared it with the curve): scale the
+    curve with the axis labels, then its highest and lowest values and the distance between its first two peaks."""
+    svg = html[html.find('<svg'):html.find('</svg>') + 6]
+    texts = re.findall(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]*)</text>', svg)
+    xt = [(float(x), float(t[:-1])) for x, _y, t in texts if t.endswith('°')]
+    # a y label sits 4 px below its grid line (the text baseline)
+    yt = [(float(y) - 4, float(t.replace('−', '-'))) for _x, y, t in texts if re.fullmatch(r'[−-]?\d+(\.\d+)?', t)]
+    curve = max(re.findall(r'<path d="M([\d., L]+)"', svg), key=len, default='')
+    pts = [tuple(map(float, q.split(','))) for q in curve.replace('L', '').split()]
+    if len(xt) < 2 or len(yt) < 2 or len(pts) < 10:
+        return ['the wave, its x labels or its y labels cannot be read']
+    (x0, d0), (x1, d1) = xt[0], xt[-1]
+    (y0, v0), (y1, v1) = min(yt), max(yt)
+    deg = lambda px: d0 + (px - x0) * (d1 - d0) / (x1 - x0)           # noqa: E731
+    val = lambda py: v0 + (py - y0) * (v1 - v0) / (y1 - y0)           # noqa: E731
+    vals = [val(py) for _px, py in pts]
+    out = []
+    top, bottom = max(vals), min(vals)
+    if abs(top - fr(inputs['top'])) > 0.1 or abs(bottom - fr(inputs['bottom'])) > 0.1:
+        out.append(f'the drawn wave runs from {bottom:.2f} to {top:.2f}, the question was built for {inputs["bottom"]} to {inputs["top"]}')
+    # one crest (or trough) for each stretch of the curve above (below) its middle; a stretch cut off by the edge of the
+    # drawing is left out, since its top may not be drawn (rounded coordinates also make small wiggles at a top)
+    def extremes(above):
+        found, run = [], []
+        for i, ((px, _py), v) in enumerate(zip(pts, vals)):
+            inside = v > (top + bottom) / 2 if above else v < (top + bottom) / 2
+            if inside:
+                run.append((v if above else -v, px, i))
+            elif run:
+                if run[0][2] != 0:
+                    found.append(deg(max(run)[1]))
+                run = []
+        return found                                        # a stretch still open at the right edge is dropped
+
+    peaks, troughs = extremes(True), extremes(False)
+    period = None
+    if len(peaks) >= 2:
+        period = peaks[1] - peaks[0]
+    elif peaks and troughs:
+        period = 2 * min(abs(t - peaks[0]) for t in troughs)
+    if period is not None and abs(period - fr(inputs['period'])) > 3:
+        out.append(f'the drawn wave repeats every {period:.1f}°, the question was built with a period of {inputs["period"]}°')
+    return out
+
+
+# ── Phase 6 review kinds (generators/eursc/maths_kinds_review.py) ─────────────────────────────────────────────────
+
+def _wave_feature_x(fn, b, s):
+    """Where y = fn(b(x − s)) first crosses the x-axis going up (sin) or peaks (cos) in [0°, 360°/b), by scanning."""
+    period, step = 360 / b, 0.01
+    f = (lambda x: math.sin(_RAD(b * (x - s)))) if fn == 'sin' else (lambda x: math.cos(_RAD(b * (x - s))))
+    xs = [k * step for k in range(int(period / step))]
+    if fn == 'sin':
+        x = next(x for x in xs if f(x - step) < 0 <= f(x))
+    else:
+        x = max(xs, key=f)
+    return round(x)
+
+
+@solver('es_wave_shift')
+def _wave_shift(fn, b, s):
+    return [_wave_feature_x(fn, b, s)]
+
+
+@solver('es_wave_shift_m')
+def _wave_shift_m(fn, b, s):
+    x0 = _wave_feature_x(fn, b, s)
+    return [core.Pick(lambda t: core.norm_text(_clean(t)) == f'moved {x0}° to the right', f'moved {x0}° to the right')]
+
+
+@solver('es_tan_asymptote')
+def _tan_asymptote(b):
+    x = next(k / 100 for k in range(1, 18001) if math.cos(_RAD(b * k / 100)) <= 0)
+    return [F(round(x * 2), 2)]
+
+
+@solver('es_tan_period')
+def _tan_period(b):
+    # the smallest T > 0 with tan(b(x + T)) = tan(bx) at a few points, from whole and half degrees
+    pts = (10.0, 23.0, 37.0)
+    for twice in range(1, 721):
+        T = twice / 2
+        if all(abs(math.tan(_RAD(b * (x + T))) - math.tan(_RAD(b * x))) < 1e-6 for x in pts):
+            return [F(twice, 2)]
+    raise core.Cannot('no period found')
+
+
+_ES_VALUES = {'half': 0.5, 'r2': math.sqrt(2) / 2, 'r3': math.sqrt(3) / 2, 'mhalf': -0.5}
+
+
+def _roots_scan(g, lo, hi, step=1e-4):
+    """The sign changes of g on [lo, hi] (no tangent roots arise: the values are never ±1)."""
+    out, x, prev = [], lo, g(lo)
+    while x < hi:
+        nx = min(x + step, hi)
+        cur = g(nx)
+        if prev == 0 or prev * cur < 0:
+            out.append(nx)
+        x, prev = nx, cur
+    return out
+
+
+@solver('es_shifted_eq')
+def _shifted_eq(fn, value, c):
+    v, fun = _ES_VALUES[value], {'sin': math.sin, 'cos': math.cos}[fn]
+    roots = _roots_scan(lambda x: fun(x + c * math.pi / 12) - v, 1e-6, 2 * math.pi)
+    return [F(round(roots[0] / math.pi * 12), 12)]
+
+
+@solver('es_count_solutions')
+def _count_solutions(fn, value, lo, hi):
+    v, fun = _ES_VALUES[value], {'sin': math.sin, 'cos': math.cos}[fn]
+    return [len(_roots_scan(lambda x: fun(x) - v, lo * math.pi, hi * math.pi, step=1e-3))]
+
+
+@solver('es_trig_identity_quad')
+def _trig_identity_quad(A, B, C):
+    # A cos² x + B sin x + C = 0 with cos² x = 1 − sin² x: −A s² + B s + (A + C) = 0, s = sin x
+    a, b, c = -A, B, A + C
+    disc = b * b - 4 * a * c
+    if disc < 0:
+        return [0]
+    root = math.isqrt(disc)
+    if root * root != disc:
+        raise core.Cannot('the quadratic in sin x has no rational roots')
+    ss = {F(-b + root, 2 * a), F(-b - root, 2 * a)}
+    return [sum(2 if -1 < s_ < 1 else (1 if abs(s_) == 1 else 0) for s_ in ss)]
+
+
+_ES_PHASE_WORDS = (('Conclusion', ('answer the question', 'how sure')), ('Analysis', ('median', 'compare the two', 'box plot')),
+                   ('Data', ('collect', 'frequency table')), ('Plan', ('choose to ask', 'which measurements', 'avoid a biased')),
+                   ('Problem', ('decide on the question',)))
+_ES_PHASE_ORDER = ('Problem', 'Plan', 'Data', 'Analysis', 'Conclusion')
+
+
+@solver('es_enquiry_phase')
+def _enquiry_phase(step, ask):
+    text = step.lower()
+    phase = next(p for p, words in _ES_PHASE_WORDS if any(w in text for w in words))
+    if ask == 'next':
+        phase = _ES_PHASE_ORDER[(_ES_PHASE_ORDER.index(phase) + 1) % 5]
+    return [core.Pick(lambda t: core.norm_text(_clean(t)) == phase.lower(), phase)]
+
+
+@solver('es_event_kinds')
+def _event_kinds(a, b):
+    exhaustive, exclusive = set(a) | set(b) == {1, 2, 3, 4, 5, 6}, not set(a) & set(b)
+    want = (('exhaustive' if exhaustive else 'neither exhaustive' if not exclusive else 'mutually exclusive but not exhaustive'))
+    text = {(True, True): 'exhaustive and mutually exclusive', (True, False): 'exhaustive but not mutually exclusive',
+            (False, True): 'mutually exclusive but not exhaustive',
+            (False, False): 'neither exhaustive nor mutually exclusive'}[(exhaustive, exclusive)]
+    del want
+    return [core.Pick(lambda t: core.norm_text(_clean(t)) == text, text)]
+
+
+@solver('es_inverse_behaviour')
+def _inverse_behaviour(k, where):
+    near, far = [k / x for x in (1e-3, 1e-6)], [k / x for x in (1e3, 1e6)]
+    text = 'y gets larger and larger' if where == 'zero' and near[1] > near[0] > 1000 else (
+        'y gets closer and closer to 0' if where == 'large' and abs(far[1]) < abs(far[0]) < 1 else None)
+    if text is None:
+        raise core.Cannot('no clear behaviour')
+    return [core.Pick(lambda t: core.norm_text(_clean(t)) == text, text)]
+
+
+@solver('es_line_circle')
+def _line_circle(r, d):
+    d = F(d)
+    text = 'a tangent' if d == r else ('a secant' if d < r else 'neither: it misses the circle')
+    return [core.Pick(lambda t: core.norm_text(_clean(t)) == text, text)]
+
+
+@solver('es_enl_third_angle')
+def _enl_third_angle(p, q, k):
+    return [180 - p - q]
+
+
+@solver('es_accuracy')
+def _accuracy(true, shown):
+    """Precise: the measurements lie within 2% of the true value of each other; accurate: their mean lies within 3%
+    of it (the generator spreads them by 0.5% or 6% around a centre that is the true value or 8% away)."""
+    t, xs = F(true), [F(x) for x in shown]
+    unit = t / 100
+    precise = max(xs) - min(xs) < 2 * unit
+    accurate = abs(sum(xs) / len(xs) - t) < 3 * unit
+    want = {(True, True): 'accurate and precise', (True, False): 'precise but not accurate',
+            (False, True): 'accurate but not precise', (False, False): 'neither accurate nor precise'}[(precise, accurate)]
+    return [core.Pick(lambda text: core.norm_text(_clean(text)) == want, want)]
+
+
 @solver('es_rational_power')
 def _rational_power(base_num, base_den, p, q):
     top, bottom = _int_root(base_num, q), _int_root(base_den, q)
@@ -811,19 +1004,36 @@ def _rational_power(base_num, base_den, p, q):
     return [F(top, bottom) ** p]
 
 
+def _shown_index(tex):
+    """The index n of the form shown, read from its TeX (Phase 6 review: the solvers used to return the generator's
+    own table values): a root of order q of x^p (or of a whole bracket) is p/q; one over v^k is −k."""
+    t = tex.split('=')[-1].replace(' ', '')
+    m = re.search(r'\\sqrt(?:\[(\d+)\])?\{', t)
+    if m:
+        inner = re.match(r'x\^\{(\d+)\}\}$', t[m.end():])
+        return F(int(inner.group(1)) if inner else 1, int(m.group(1) or 2))
+    m = re.search(r'\\frac\{[^{}]*\}\{[^{}]*?([a-zA-Z])(?:\^\{(\d+)\})?\}$', t)
+    if m:
+        return F(-int(m.group(2) or 1))
+    raise core.Cannot(f'cannot read an index from {tex!r}')
+
+
 @solver('es_root_index')
-def _root_index(root, power):
-    return [F(power, root)]
+def _root_index(tex):
+    return [_shown_index(tex)]
 
 
 @solver('es_formula_index')
-def _formula_index(root, power):
-    return [F(power, root)]
+def _formula_index(formula):
+    return [_shown_index(formula)]
 
 
 @solver('es_unit_index')
-def _unit_index(power):
-    return [F(power)]
+def _unit_index(unit):
+    m = re.fullmatch(r'[A-Za-z]+/([A-Za-z]+)([²³]?)', unit)
+    if not m:
+        raise core.Cannot(f'cannot read the unit {unit!r}')
+    return [F(-{'': 1, '²': 2, '³': 3}[m.group(2)])]
 
 
 @solver('es_cube_number')
@@ -1676,15 +1886,37 @@ _PROOF_STEPS = {
 }
 
 
+# What each step of the proofs rests on, read from the mathematics (1-based positions): the area needs only the height
+# (step 1); the two expressions for h (sine rule) or for CH² (cosine rule) need only the drawn height; x = b cos A needs
+# only the height. Any other step needs the one before it.
+_PROOF_NEEDS = {
+    'area': {1: (), 2: (1,), 3: (2,), 4: (1,), 5: (3, 4)},
+    'sine': {1: (), 2: (1,), 3: (1,), 4: (2, 3), 5: (4,)},
+    'cosine': {1: (), 2: (1,), 3: (1,), 4: (2, 3), 5: (1,), 6: (4, 5)},
+}
+
+
 @solver('es_proof_order', problem=True)
 def _proof_order(proof, _p=None, _records=None):
-    return _steps_verdicts(_p, _PROOF_STEPS[proof])
+    out = [v for v in _steps_verdicts(_p, _PROOF_STEPS[proof]) if not v.ok]
+    # the orders a pupil may give: the stored prerequisites must be exactly what the mathematics needs
+    keyed = str(_p.get('correct_answer_raw') or '').split('|')[1:]
+    stored = _p.get('answer_step_prereqs') or {}
+    for pos, sid in enumerate(keyed, 1):
+        want = sorted(keyed[n - 1] for n in _PROOF_NEEDS[proof][pos])
+        if sorted(stored.get(sid) or []) != want:
+            out.append(core.Verdict(False, f'step {pos} is stored as needing {stored.get(sid)}, the proof needs {want}'))
+    return out or [core.Verdict(True)]
 
 
 @solver('es_proof_next')
 def _proof_next(proof, done):
-    pat = _PROOF_STEPS[proof][done]
-    return [core.Pick(lambda t: re.search(pat, core.norm_text(_clean(t))) is not None, f'step {done + 1} of the proof')]
+    """Every step that can come next (all it needs is shown) is a right answer: the engine reports a second option
+    that passes."""
+    needs = _PROOF_NEEDS[proof]
+    pats = [_PROOF_STEPS[proof][pos - 1] for pos in needs if pos > done and all(n <= done for n in needs[pos])]
+    return [core.Pick(lambda t: any(re.search(pat, core.norm_text(_clean(t))) for pat in pats),
+                      f'a step that can follow step {done} of the proof')]
 
 
 def _exact_trig_value(fn, deg):

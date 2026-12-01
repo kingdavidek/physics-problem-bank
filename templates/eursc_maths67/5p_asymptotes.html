@@ -1,0 +1,337 @@
+{#- 5p_asymptotes: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F6_Asymptotes_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("How to find every asymptote of a graph, including oblique (slanted) ones, by division or by limits, and how to tell on which side of it the curve lies.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Vertical asymptotes", syllabus="5p.s7.AN03", checks=("vertical_side",),
+               graph=("explorer", "vasym", "s7_m5_f6"),
+               caption="Move <i>x</i> towards 1 from each side and watch the sign of the bottom. Then choose the second function: its top is also 0 at <i>x</i> = 1, so the graph has a hole instead of an asymptote.", open=True) %}
+  <ul>
+  <li>If <i>f</i>(<i>x</i>) tends to +∞ or −∞ as <i>x</i> tends to <i>a</i> from the left or from the right, the line <i>x</i> = <i>a</i> is a <b>vertical asymptote</b>. The graph never touches the line <i>x</i> = <i>a</i>, because <i>f</i> is not defined at <i>a</i>.</li>
+  <li>For a fraction, look at the <i>x</i>-values where the bottom (the denominator) is 0 and the top (the numerator) is not 0.</li>
+  <li>For ln, look at the end of the domain: ln <i>x</i> tends to −∞ as <i>x</i> tends to 0 from the right.</li>
+  <li>If you are asked for the limits on each side of <i>x</i> = <i>a</i>:</li>
+  <li><b>Step 1:</b> find the value of the top at <i>a</i>.</li>
+  <li><b>Step 2:</b> find the sign of the bottom just to the left and just to the right of <i>a</i>.</li>
+  <li><b>Step 3:</b> combine the signs with the rules in the box.</li>
+  </ul>
+  <div class="s67-key">\(x\to a^{-}\): <i>x</i> tends to <i>a</i> from the left; \(x\to a^{+}\): from the right<br>For a number \(k>0\): \(\dfrac{k}{0^{+}}\to+\infty\) and \(\dfrac{k}{0^{-}}\to-\infty\)<br>For a number \(k&lt;0\): \(\dfrac{k}{0^{+}}\to-\infty\) and \(\dfrac{k}{0^{-}}\to+\infty\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = \dfrac{x+3}{x-1}\). Step 1: at \(x = 1\) the top is 4.</p>
+  <p>Step 2: for \(x&lt;1\) the bottom \(x-1\) is negative, for \(x>1\) it is positive.</p>
+  <p>Step 3: \({\displaystyle\lim_{x\to 1^{-}}f(x) = }\) \(\frac{4}{0^{-}} =\) \(-\infty\) and \({\displaystyle\lim_{x\to 1^{+}}f(x) = }\) \(\frac{4}{0^{+}} =\) \(+\infty\). The line \(x = 1\) is a vertical asymptote.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> if the top is also 0 at <i>a</i>, the bracket cancels and there is a hole, not an asymptote: \(\frac{x^2-4}{x-2} = x+2\) for \(x\ne 2\), so the graph has a hole at \((2,4)\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \({\displaystyle\lim_{x\to 3^{-}}\frac{1-x}{x-3}}\) and \({\displaystyle\lim_{x\to 3^{+}}\frac{1-x}{x-3}}\). 
+  <details class="s67-ans"><summary>Answer</summary>The top tends to \(-2\). From the left \(\frac{-2}{0^{-}} = +\infty\); from the right \(\frac{-2}{0^{+}} = -\infty\).</details></li>
+  <li>Give the vertical asymptotes of \(y = \dfrac{x}{x^2-9}\). 
+  <details class="s67-ans"><summary>Answer</summary>The bottom is 0 at \(x = -3\) and \(x = 3\), and the top is not 0 there: \(x = -3\) and \(x = 3\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Horizontal asymptotes and the position of the curve", syllabus="5p.s7.AN03", checks=("horizontal_position",),
+               graph=("explorer", "hasym", "s7_m5_f6"),
+               caption="Move <i>x</i> far to the right and far to the left. The bar is the gap <i>f</i>(<i>x</i>) − <i>L</i>: green when the curve is above the asymptote, orange when it is below. The first curve crosses <i>y</i> = 1 at <i>x</i> = ¼.") %}
+  <ul>
+  <li>If <i>f</i>(<i>x</i>) tends to a number <i>L</i> as <i>x</i> tends to +∞ (or −∞), the line <i>y</i> = <i>L</i> is a <b>horizontal asymptote</b>.</li>
+  <li>Check +∞ and −∞ separately: the answers can be different, or there can be an asymptote at one end only (for example <i>y</i> = 0 for e<sup><i>x</i></sup>, on the left only).</li>
+  <li>For a fraction of two polynomials (a rational function), compare the degree of the top with the degree of the bottom (box). The leading coefficients are the numbers in front of the highest powers.</li>
+  <li>If you are asked for the position of the curve relative to <i>y</i> = <i>L</i>, that is, where it is above or below the line:</li>
+  <li><b>Step 1:</b> write <span style="white-space:nowrap"><i>f</i>(<i>x</i>) − <i>L</i></span> as one fraction.</li>
+  <li><b>Step 2:</b> find its sign. Positive means the curve is above the line; negative means below.</li>
+  <li>A curve can cross a horizontal asymptote: this happens where <span style="white-space:nowrap"><i>f</i>(<i>x</i>) − <i>L</i> = 0</span>.</li>
+  </ul>
+  <div class="s67-key">Top degree &lt; bottom degree: \(y = 0\)<br>Equal degrees: \(y =\) the ratio of the leading coefficients<br>Top degree = bottom degree + 1: an oblique asymptote (Key idea 3)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = \dfrac{x^2+4x}{x^2+1}\). Equal degrees, so \(y = \frac{1}{1} = 1\) at both ends.</p>
+  <p>Step 1: \(f(x)-1 =\) \(\dfrac{x^2+4x-x^2-1}{x^2+1} =\) \(\dfrac{4x-1}{x^2+1}\).</p>
+  <p>Step 2: the bottom is always positive, so the sign is the sign of \(4x-1\). The curve is above \(y = 1\) for \(x>\frac{1}{4}\), below it for \(x&lt;\frac{1}{4}\), and crosses it at \(\left( \frac{1}{4},1\right)\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> subtract <i>L</i> first: the sign of <i>f</i>(<i>x</i>) itself does not tell you where the curve is compared with the asymptote.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the horizontal asymptote of \(y = \dfrac{2x+3}{x-1}\) and say whether the curve is above or below it for large <i>x</i>. 
+  <details class="s67-ans"><summary>Answer</summary>Equal degrees: \(y = 2\). \(f(x)-2 =\) \(\frac{2x+3-2(x-1)}{x-1} =\) \(\frac{5}{x-1}\), which is positive for \(x>1\): above.</details></li>
+  <li>Find the horizontal asymptote of \(y = \dfrac{3}{x^2+1}\). 
+  <details class="s67-ans"><summary>Answer</summary>Top degree 0 is less than bottom degree 2, so \(y = 0\) at both ends.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Oblique asymptotes of a fraction: divide", syllabus="5p.s7.AN03", checks=("divide_oblique",),
+               graph=("explorer", "oblique", "s7_m5_f6"),
+               caption="Choose a function and move <i>x</i>. The bar is the gap between the curve and the oblique asymptote: it is large near the vertical asymptote and tends to 0 far from it.") %}
+  <ul>
+  <li>An <b>oblique asymptote</b> is a slanted line <span style="white-space:nowrap"><i>y</i> = <i>ax</i> + <i>b</i></span> (<i>a</i> not 0) that the curve gets closer and closer to as <i>x</i> tends to +∞ or −∞: the gap <span style="white-space:nowrap"><i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>)</span> tends to 0 (box).</li>
+  <li>If you can write <i>f</i>(<i>x</i>) as <span style="white-space:nowrap"><i>ax</i> + <i>b</i></span> plus an extra term that tends to 0, then <span style="white-space:nowrap"><i>y</i> = <i>ax</i> + <i>b</i></span> is an oblique asymptote.</li>
+  <li>A fraction of two polynomials has one when the top degree is one more than the bottom degree. If you are asked for it:</li>
+  <li><b>Step 1:</b> divide the top by the bottom (as in the Example). You get a line <span style="white-space:nowrap"><i>ax</i> + <i>b</i></span> and a remainder <i>r</i>.</li>
+  <li><b>Step 2:</b> write <i>f</i>(<i>x</i>) as <span style="white-space:nowrap"><i>ax</i> + <i>b</i></span> plus <i>r</i>/(bottom). The last term tends to 0, so <span style="white-space:nowrap"><i>y</i> = <i>ax</i> + <i>b</i></span> is the oblique asymptote at both ends.</li>
+  <li><b>Step 3:</b> for the position, find the sign of the extra term <i>r</i>/(bottom): positive means the curve is above the line; negative means below.</li>
+  </ul>
+  <div class="s67-key">\({\displaystyle\lim_{x\to\pm\infty}\big[f(x)-(ax+b)\big] = 0}\)<br>top = bottom × \((ax+b)+r\), so \(f(x) = ax+b+\dfrac{r}{\text{bottom}}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = \dfrac{2x^2-3x+1}{x+1}\).</p>
+  <p>Step 1: \(2x^2\div x = 2x\): subtract \(2x(x+1) = 2x^2+2x\), leaving \(-5x+1\). Then \(-5x\div x = -5\): subtract \(-5(x+1) = -5x-5\), leaving 6. So \(2x^2-3x+1 = (x+1)(2x-5)+6\).</p>
+  <p>Step 2: \(f(x) = 2x-5+\dfrac{6}{x+1}\): the oblique asymptote is \(y = 2x-5\).</p>
+  <p>Step 3: \(\frac{6}{x+1}>0\) for \(x>-1\) (curve above the line) and \(\frac{6}{x+1}&lt;0\) for \(x&lt;-1\) (below). The bottom is 0 at \(x = -1\): the line \(x = -1\) is a vertical asymptote.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the extra term must tend to 0. In \(x+1+\ln x\) the extra term \(\ln x\) does not, so \(y = x+1\) is not an asymptote.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the oblique asymptote of \(y = \dfrac{x^2+1}{x-1}\) and the position of the curve. 
+  <details class="s67-ans"><summary>Answer</summary>\(x^2+1 = (x-1)(x+1)+2\), so \(f(x) = x+1+\frac{2}{x-1}\): \(y = x+1\). The curve is above it for \(x>1\) and below it for \(x&lt;1\).</details></li>
+  <li>Show that \(y = 3x+2\) is an asymptote of \(f(x) = 3x+2+\frac{1}{x}\) at +∞, and say whether the curve is above or below it. 
+  <details class="s67-ans"><summary>Answer</summary>\(f(x)-(3x+2) = \frac{1}{x}\to 0\). It is positive for \(x>0\), so the curve is above the line.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Oblique asymptotes of other functions: find a, then b", syllabus="5p.s7.AN03 5p.s7.AN02", checks=("a_then_b",),
+               graph=("explorer", "general", "s7_m5_f6"),
+               caption="Choose a function and move <i>x</i> to the right. The readout gives <i>f</i>(<i>x</i>)/<i>x</i> and <i>f</i>(<i>x</i>) − <i>x</i> at that <i>x</i>: for the first curve the gap tends to 0, for the second it keeps growing.") %}
+  <ul>
+  <li>Use this method when you cannot divide (for example with e<sup><i>x</i></sup> or ln <i>x</i>), or when a question asks for <i>a</i> and <i>b</i> as limits.</li>
+  <li>If you are asked for an oblique asymptote at +∞ (or −∞):</li>
+  <li><b>Step 1:</b> find the limit of <i>f</i>(<i>x</i>)/<i>x</i>. This is the slope <i>a</i>. It must be a number other than 0.</li>
+  <li><b>Step 2:</b> find the limit of <span style="white-space:nowrap"><i>f</i>(<i>x</i>) − <i>ax</i></span>. This is <i>b</i>. It must be a number.</li>
+  <li><b>Step 3:</b> the asymptote is <span style="white-space:nowrap"><i>y</i> = <i>ax</i> + <i>b</i></span>. For the position, find the sign of <span style="white-space:nowrap"><i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>)</span>.</li>
+  <li>If Step 1 or Step 2 does not give a number, there is no oblique asymptote at that end. Check +∞ and −∞ separately.</li>
+  </ul>
+  <div class="s67-key">\(a = {\displaystyle\lim_{x\to+\infty}\frac{f(x)}{x}}\)    \(b = {\displaystyle\lim_{x\to+\infty}\big(f(x)-ax\big)}\)<br>(the same at \(-\infty\))</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(f(x) = x+\dfrac{\ln x}{x}\) for \(x>0\), at +∞.</p>
+  <p>Step 1: \(\dfrac{f(x)}{x} = 1+\dfrac{\ln x}{x^2}\to 1\), so \(a = 1\).</p>
+  <p>Step 2: \(f(x)-x = \dfrac{\ln x}{x}\to 0\) (<i>x</i> grows faster than ln <i>x</i>), so \(b = 0\).</p>
+  <p>Step 3: the asymptote is \(y = x\). The gap \(\frac{\ln x}{x}\) is positive for \(x>1\), so there the curve is above the line.</p>
+  <p><b>Example 2.</b> \(f(x) = x-2\ln x\): \(\dfrac{f(x)}{x} = 1-\dfrac{2\ln x}{x}\to 1\), so \(a = 1\), but \(f(x)-x = -2\ln x\to-\infty\). There is no oblique asymptote: the curve moves further and further below every line of slope 1.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>b</i> is the limit of <span style="white-space:nowrap"><i>f</i>(<i>x</i>) − <i>ax</i></span>, not of <span style="white-space:nowrap"><i>f</i>(<i>x</i>)/<i>x</i> − <i>a</i></span>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find <i>a</i> and <i>b</i> for \(f(x) = \dfrac{3x^2+1}{x}\) at +∞. 
+  <details class="s67-ans"><summary>Answer</summary>\(\frac{f(x)}{x} = 3+\frac{1}{x^2}\to 3\), and \(f(x)-3x = \frac{1}{x}\to 0\): the asymptote is \(y = 3x\).</details></li>
+  <li>Does \(f(x) = 2x+\ln x\) have an oblique asymptote at +∞? 
+  <details class="s67-ans"><summary>Answer</summary>\(\frac{f(x)}{x} = 2+\frac{\ln x}{x}\to 2\), but \(f(x)-2x = \ln x\to+\infty\). So no.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Finding all the asymptotes of a graph", syllabus="5p.s7.AN03", checks=("all_asymptotes",)) %}
+  <p>If you are asked for all the asymptotes of a graph:</p>
+  <div class="s67-key">
+  <ul>
+  <li><b>Step 1:</b> find the domain. At each <i>x</i>-value where <i>f</i> is not defined (the bottom is 0, or the end of the domain of ln), find the limits from the left and from the right (Key idea 1). An infinite limit means a vertical asymptote. If the top is also 0 there, cancel the common bracket first: if the limit is then a number, there is a hole, not an asymptote.</li>
+  <li><b>Step 2:</b> find the limits at +∞ and at −∞. A number <i>L</i> means a horizontal asymptote <span style="white-space:nowrap"><i>y</i> = <i>L</i></span> (Key idea 2).</li>
+  <li><b>Step 3:</b> if the limit is +∞ or −∞, look for an oblique asymptote: for a fraction whose top degree is one more than the bottom degree, divide (Key idea 3); otherwise find <i>a</i> and <i>b</i> (Key idea 4).</li>
+  <li><b>Step 4:</b> for the position, find the sign of <span style="white-space:nowrap"><i>f</i>(<i>x</i>) − <i>L</i></span> or of <span style="white-space:nowrap"><i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>)</span>.</li>
+  </ul></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> \(f(x) = \dfrac{x^2+x}{x-2}\). Step 1: the bottom is 0 at 2 and the top is 6: the vertical asymptote is <span class="s67-nw">\(x = 2\).</span> Step 2: the limits at ±∞ are infinite (top degree 2, bottom degree 1). Step 3: <span class="s67-nw">\(x^2+x = (x-2)(x+3)+6\),</span> so <span class="s67-nw">\(f(x) = x+3+\frac{6}{x-2}\)</span> and the oblique asymptote is <span class="s67-nw">\(y = x+3\).</span> Step 4: \(\frac{6}{x-2}\) is positive for \(x>2\): the curve is above the line there, and below it for \(x&lt;2\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> always treat +∞ and −∞ separately, and the left and the right of <i>a</i> separately: the answers can differ.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find all the asymptotes of \(f(x) = \dfrac{x^2-1}{x+2}\). 
+  <details class="s67-ans"><summary>Answer</summary>The bottom is 0 at \(x = -2\) and the top is \(3\ne 0\): vertical asymptote \(x = -2\). The limits at ±∞ are infinite, so divide: \(x^2-1 = (x+2)(x-2)+3\), so \(f(x) = x-2+\frac{3}{x+2}\): oblique asymptote \(y = x-2\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Vertical and horizontal", syllabus="5p.s7.AN03") %}
+  <p>Let \(f(x) = \dfrac{3x-1}{x+2}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the vertical and horizontal asymptotes of the graph of <i>f</i>.</li>
+  <li><b class="pl">(b)</b>Find \({\displaystyle\lim_{x\to-2^{-}}f(x)}\) and \({\displaystyle\lim_{x\to-2^{+}}f(x)}\).</li>
+  <li><b class="pl">(c)</b>Find where the graph is above and where it is below the horizontal asymptote.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(x = -2\) and \(y = 3\) (b) \(+\infty\) and \(-\infty\) (c) above \(y = 3\) for \(x&lt;-2\), below for \(x>-2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">vertical and horizontal asymptotes, one-sided limits, position</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The bottom is 0 at \(-2\) (the top is \(-7\ne 0\) there); equal degrees: ratio of leading coefficients.</p>
+  <div class="m">\(x = -2\), \(y = \frac{3}{1} = 3\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The top \(\to-7\).</p>
+  <div class="m">\(x\to-2^{-}\): \(\dfrac{-7}{0^{-}} = +\infty\);   \(x\to-2^{+}\): \(\dfrac{-7}{0^{+}} = -\infty\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(f(x)-3 =\) \(\dfrac{3x-1-3(x+2)}{x+2} =\) \(\dfrac{-7}{x+2}\)</div></li>
+  <li>
+  <p>Positive for \(x&lt;-2\) (curve above \(y = 3\)), negative for \(x>-2\) (below).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(x = -2\) and \(y = 3\) (b) \(+\infty\) and \(-\infty\) (c) above \(y = 3\) for \(x&lt;-2\), below for \(x>-2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> use the sign of the bottom: −7/0⁻ is +∞, not −∞.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Hole or asymptote?", syllabus="5p.s7.AN03") %}
+  <p>Let \(g(x) = \dfrac{x^2-4}{x^2-x-2}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Factorise the top and the bottom, and give the domain.</li>
+  <li><b class="pl">(b)</b>Show that the graph has a hole at <i>x</i> = 2 and give its coordinates.</li>
+  <li><b class="pl">(c)</b>Find the equations of all the asymptotes of the graph of <i>g</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\dfrac{(x-2)(x+2)}{(x-2)(x+1)}\); domain: all real numbers except \(-1\) and 2 (b) hole at \(\left( 2,\frac{4}{3}\right)\) (c) \(x = -1\) and \(y = 1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">cancelling a common factor: hole versus asymptote</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(g(x) = \dfrac{(x-2)(x+2)}{(x-2)(x+1)}\)</div>
+  <p>The domain is all real numbers except \(-1\) and 2.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>For \(x\ne 2\) the factor cancels.</p>
+  <div class="m">\(g(x) = \dfrac{x+2}{x+1}\to\dfrac{4}{3}\) as \(x\to 2\): hole at \(\left( 2,\frac{4}{3}\right)\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At \(x = -1\) the top is 1 and the bottom is 0, so the limits are infinite: vertical asymptote. At \(\pm\infty\): equal degrees.</p>
+  <div class="m">\(x = -1\), \(y = 1\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\dfrac{(x-2)(x+2)}{(x-2)(x+1)}\); domain: all real numbers except \(-1\) and 2 (b) hole at \(\left( 2,\frac{4}{3}\right)\) (c) \(x = -1\) and \(y = 1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> x = 2 is not an asymptote: the limit there is a finite number.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Oblique by division", syllabus="5p.s7.AN03") %}
+  <p>Let \(f(x) = \dfrac{x^2+3x}{x-1}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write \(f(x)\) in the form \(ax+b+\dfrac{c}{x-1}\).</li>
+  <li><b class="pl">(b)</b>Give the equations of all the asymptotes.</li>
+  <li><b class="pl">(c)</b>Find where the graph is above and where it is below the oblique asymptote.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(x+4+\dfrac{4}{x-1}\) (b) \(x = 1\) and \(y = x+4\) (c) above the line for \(x>1\), below for \(x&lt;1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">division, asymptotes and position</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x^2\div x = x\): subtract \(x(x-1) = x^2-x\), leaving \(4x\); \(4x\div x = 4\): subtract \(4(x-1)\), leaving 4.</p>
+  <div class="m">\(x^2+3x = (x-1)(x+4)+4\), so \(f(x) = x+4+\dfrac{4}{x-1}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\frac{4}{x-1}\to 0\) at \(\pm\infty\); the bottom is 0 at 1 (the top is \(4\ne 0\)).</p>
+  <div class="m">\(y = x+4\) (oblique), \(x = 1\) (vertical)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The sign of \(f(x)-(x+4) = \frac{4}{x-1}\):</p>
+  <div class="m">\(>0\) for \(x>1\) (above), \(&lt;0\) for \(x&lt;1\) (below)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(x+4+\dfrac{4}{x-1}\) (b) \(x = 1\) and \(y = x+4\) (c) above the line for \(x>1\), below for \(x&lt;1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> check the division by expanding: (x − 1)(x + 4) + 4 = x² + 3x ✓.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Oblique by limits", syllabus="5p.s7.AN03 5p.s7.AN02") %}
+  <p>Let \(f(x) = \dfrac{2x^2-x+3}{x+1}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(a = {\displaystyle\lim_{x\to+\infty}\frac{f(x)}{x}}\).</li>
+  <li><b class="pl">(b)</b>Find \(b = {\displaystyle\lim_{x\to+\infty}\big(f(x)-ax\big)}\).</li>
+  <li><b class="pl">(c)</b>Check your asymptote by dividing \(2x^2-x+3\) by \(x+1\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(a = 2\) (b) \(b = -3\); asymptote \(y = 2x-3\) (c) \(f(x) = 2x-3+\dfrac{6}{x+1}\) ✓</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the limit method a = lim f/x, b = lim (f − ax)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\dfrac{f(x)}{x} = \dfrac{2x^2-x+3}{x^2+x}\to 2\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(f(x)-2x =\) \(\dfrac{2x^2-x+3-2x^2-2x}{x+1} =\) \(\dfrac{-3x+3}{x+1}\to-3\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\((x+1)(2x-3)+6 =\) \(2x^2-x-3+6 =\) \(2x^2-x+3\), so \(f(x) = 2x-3+\dfrac{6}{x+1}\) ✓</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(a = 2\) (b) \(b = -3\); asymptote \(y = 2x-3\) (c) \(f(x) = 2x-3+\dfrac{6}{x+1}\) ✓</div>
+  <div class="s67-watch"><b>Watch out:</b> b is the limit of f(x) − ax, not of f(x)/x − a.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "A non-rational function", syllabus="5p.s7.AN03") %}
+  <p>Let \(f(x) = 2x-1+e^{-x}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(y = 2x-1\) is an asymptote at \(+\infty\).</li>
+  <li><b class="pl">(b)</b>Find where the graph is above and where it is below this line.</li>
+  <li><b class="pl">(c)</b>Is \(y = 2x-1\) also an asymptote at \(-\infty\)? Explain your answer.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(f(x)-(2x-1) = e^{-x}\to 0\) (b) always above (c) no: the gap \(e^{-x}\to+\infty\) as \(x\to-\infty\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">an exponential gap; behaviour at −∞</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f(x)-(2x-1) = e^{-x}\to 0\) as \(x\to+\infty\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(e^{-x}>0\) for every \(x\), so the graph is always above \(y = 2x-1\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>As \(x\to-\infty\) the gap \(e^{-x}\to+\infty\), so the line is not an asymptote there. In fact \(\frac{f(x)}{x} = 2-\frac{1}{x}+\frac{e^{-x}}{x}\to-\infty\): no oblique asymptote at all at \(-\infty\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(f(x)-(2x-1) = e^{-x}\to 0\) (b) always above (c) no: the gap \(e^{-x}\to+\infty\) as \(x\to-\infty\)</div>
+  <div class="s67-watch"><b>Watch out:</b> an asymptote at +∞ says nothing about −∞; check each end separately.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "BAC-style: a rational function", syllabus="5p.s7.AN03 5p.s7.AN01") %}
+  <p>Let \(f(x) = \dfrac{x^2-3x+6}{x-1}\) for \(x\ne 1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the limits of \(f\) at \(1^{-}\) and \(1^{+}\), and say what they tell you about the graph.</li>
+  <li><b class="pl">(b)</b>Show that \(f(x) = x-2+\dfrac{4}{x-1}\). Deduce the equation of the oblique asymptote, and find where the graph is above or below it.</li>
+  <li><b class="pl">(c)</b>Show that \(f'(x) = \dfrac{(x-3)(x+1)}{(x-1)^2}\) and draw the table of variations, with the limits at \(\pm\infty\) (see the lesson on derivatives and the study of a function).</li>
+  <li><b class="pl">(d)</b>The asymptotes meet at the point \((1,-1)\). Show that this point is the midpoint of the local maximum point and the local minimum point of the graph.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(-\infty\) and \(+\infty\): asymptote \(x = 1\) (b) \(y = x-2\); above for \(x>1\), below for \(x&lt;1\) (c) local maximum \((-1,-5)\), local minimum \((3,3)\) (d) both give \((1,-1)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a complete study of a degree-2 over degree-1 rational function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The top at 1: \(1-3+6 = 4\).</p>
+  <div class="m">\({\displaystyle\lim_{x\to 1^{-}}f(x) = }\) \(\frac{4}{0^{-}} =\) \(-\infty\), \({\displaystyle\lim_{x\to 1^{+}}f(x) = }\) \(\frac{4}{0^{+}} =\) \(+\infty\): vertical asymptote \(x = 1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Check by expanding.</p>
+  <div class="m">\((x-1)(x-2)+4 =\) \(x^2-3x+2+4 =\) \(x^2-3x+6\) ✓</div></li>
+  <li>
+  <p>\(\frac{4}{x-1}\to 0\): oblique asymptote \(y = x-2\) at \(\pm\infty\); above it for \(x>1\), below for \(x&lt;1\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(f'(x) =\) \(1-\dfrac{4}{(x-1)^2} =\) \(\dfrac{(x-1)^2-4}{(x-1)^2} =\) \(\dfrac{(x-3)(x+1)}{(x-1)^2}\)</div></li>
+  <li>
+  <p>\(f(-1) = \frac{10}{-2} = -5\), \(f(3) = \frac{6}{2} = 3\). At \(\pm\infty\), \(\frac{4}{x-1}\to 0\), so \(f(x)\) behaves like \(x-2\) and tends to \(\pm\infty\).</p>
+  <div class="s67-fig" style="overflow-x:auto">
+  <table class="s67-data"><tbody>
+  <tr><th>x</th><th>−∞</th><th></th><th>−1</th><th></th><th>1</th><th></th><th>3</th><th></th><th>+∞</th></tr>
+  <tr><td>f′(x)</td><td></td><td>+</td><td>0</td><td>−</td><td>‖</td><td>−</td><td>0</td><td>+</td><td></td></tr>
+  <tr><td>f(x)</td><td>−∞</td><td>↗</td><td>−5</td><td>↘</td><td>−∞ ‖ +∞</td><td>↘</td><td>3</td><td>↗</td><td>+∞</td></tr></tbody></table></div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>The asymptotes \(x = 1\) and \(y = x-2\) meet at \((1,-1)\).</p>
+  <div class="m">midpoint of \((-1,-5)\) and \((3,3)\): \(\left( \frac{-1+3}{2},\frac{-5+3}{2}\right) = (1,-1)\) ✓</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(-\infty\) and \(+\infty\): asymptote \(x = 1\) (b) \(y = x-2\); above for \(x>1\), below for \(x&lt;1\) (c) local maximum \((-1,-5)\), local minimum \((3,3)\) (d) both give \((1,-1)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the local maximum (−5) is lower than the local minimum (3): they are on different branches.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_f6",)) }}
+{% endblock %}

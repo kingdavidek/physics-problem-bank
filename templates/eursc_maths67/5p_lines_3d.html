@@ -1,0 +1,395 @@
+{#- 5p_lines_3d: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-blue s67-alt-teal">
+
+{{ S.hero("Coordinates and vectors in space, the vector, parametric and Cartesian equations of a line, parallel vectors and lines, and the scalar product with perpendicular vectors in space.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "Coordinates in space: points, vectors and unit vectors", syllabus="5p.s7.GE01", checks=("space_coords",), origin="written",
+               graph=("explorer", "coords", "5p_lines_3d"),
+               caption="Move <i>x</i>, <i>y</i> and <i>z</i> to place P, and turn the view. The dotted path goes from O along the <i>x</i>-axis, then parallel to the <i>y</i>-axis, then up: the three coordinates of P.", open=True) %}
+  <ul>
+  <li>In space, three perpendicular axes <i>x</i>, <i>y</i> and <i>z</i> meet at the origin O. A point has three coordinates: P(<i>x</i>, <i>y</i>, <i>z</i>). The axes are drawn right-handed: turning <i>x</i> towards <i>y</i> (the short way) makes a screw go up along <i>z</i>.</li>
+  <li><span class="s67-nw">\(\vec i\),</span> \(\vec j\) and \(\vec k\) are the <b>unit vectors</b> along the axes: length 1, directions <i>x</i>, <i>y</i>, <i>z</i>. Every vector is <span class="s67-nw">\(\vec v = a\vec i+b\vec j+c\vec k\),</span> written <span class="s67-nw">\(\begin{pmatrix}a\\b\\c\end{pmatrix}\).</span> In a line of text a vector is also written in a row, <span class="s67-nw">\((a,\,b,\,c)\).</span></li>
+  <li>Everything from the plane works with a third coordinate: <span class="s67-nw">\(\overrightarrow{AB} = B-A\),</span> the sum and multiples of vectors, the midpoint, and the length (box).</li>
+  <li>If you are asked for a distance or a length in space: <b>Step 1:</b> find the vector, coordinate by coordinate. <b>Step 2:</b> use the formula with three squares.</li>
+  </ul>
+  <div class="s67-key">\(\overrightarrow{AB} = \begin{pmatrix}x_B-x_A\\y_B-y_A\\z_B-z_A\end{pmatrix}\)<br>\(\left|\begin{pmatrix}a\\b\\c\end{pmatrix}\right| = \sqrt{a^2+b^2+c^2}\)<br>midpoint of [AB]: \(\left(\frac{x_A+x_B}{2},\,\frac{y_A+y_B}{2},\,\frac{z_A+z_B}{2}\right)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A(1, −2, 3) and B(3, 2, −1). Find <span class="s67-nw">\(\overrightarrow{AB}\),</span> the distance AB and the midpoint of [AB].</p>
+  <p><span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}2\\4\\-4\end{pmatrix}\),</span> so <span class="s67-nw">\(AB = \sqrt{4+16+16} = 6\).</span></p>
+  <p>The midpoint is <span class="s67-nw">\((2,\,0,\,1)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the length uses all three coordinates: <span class="s67-nw">\(\sqrt{2^2+4^2+(-4)^2}\),</span> not <span class="s67-nw">\(\sqrt{2^2+4^2}\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the length of <span class="s67-nw">\(\vec v = 2\vec i-\vec j+2\vec k\),</span> and a unit vector in its direction. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(|\vec v| = \sqrt{4+1+4} = 3\);</span> a unit vector is <span class="s67-nw">\(\frac{1}{3}\vec v = \begin{pmatrix}2/3\\-1/3\\2/3\end{pmatrix}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "A line in space: vector and parametric equations", syllabus="5p.s7.GE02", checks=("line_param",), origin="written",
+               graph=("explorer", "line3", "5p_lines_3d"),
+               caption="Move <i>t</i>: the point M runs along the line through A with direction <i>u</i>. Turn the view to see the line in space.") %}
+  <ul>
+  <li>A line is fixed by a point A and a <b>direction vector</b> \(\vec u\) (not zero). A point M is on the line when \(\overrightarrow{AM} = t\,\vec u\) for some number <i>t</i>.</li>
+  <li>This gives the <b>vector equation</b> <span class="s67-nw">\(\vec r = \vec a+t\,\vec u\),</span> and, coordinate by coordinate, the three <b>parametric equations</b> (box).</li>
+  <li>If you are asked for the line through two points A and B: take A as the point and \(\vec u = \overrightarrow{AB}\) as the direction.</li>
+  <li>If you are asked whether a point P is on the line: put its coordinates into the parametric equations and solve each one for <i>t</i>. P is on the line only if the three values of <i>t</i> are equal.</li>
+  <li>Navigation uses the same idea: a plane flying straight at constant velocity \(\vec v\) from A is at \(\vec a+t\,\vec v\) after a time <i>t</i>.</li>
+  </ul>
+  <div class="s67-key">\(\vec r = \vec a+t\,\vec u\)<br><span class="s67-nw">\(x = x_A+ta\),</span> <span class="s67-nw">\(y = y_A+tb\),</span> <span class="s67-nw">\(z = z_A+tc\),</span> with \(\vec u = \begin{pmatrix}a\\b\\c\end{pmatrix}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the parametric equations of the line through A(1, −1, 2) and B(2, 1, 1). Is P(3, 3, 0) on it?</p>
+  <p><span class="s67-nw">\(\vec u = \overrightarrow{AB} = \begin{pmatrix}1\\2\\-1\end{pmatrix}\):</span> <span class="s67-nw">\(x = 1+t\),</span> <span class="s67-nw">\(y = -1+2t\),</span> <span class="s67-nw">\(z = 2-t\).</span></p>
+  <p>For P: <span class="s67-nw">\(1+t = 3\),</span> <span class="s67-nw">\(-1+2t = 3\),</span> \(2-t = 0\) all give <span class="s67-nw">\(t = 2\),</span> so P is on the line.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a line has many parametric equations: another point, or a multiple of <span class="s67-nw">\(\vec u\),</span> gives the same line.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Is Q(0, −3, 4) on the line <span class="s67-nw">\(x = 1+t\),</span> <span class="s67-nw">\(y = -1+2t\),</span> <span class="s67-nw">\(z = 2-t\)?</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(1+t = 0\) gives <span class="s67-nw">\(t = -1\);</span> then \(y = -3\) ✓ and <span class="s67-nw">\(z = 3\neq 4\).</span> So Q is not on the line.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "Cartesian equations of a line in space", syllabus="5p.s7.GE02", checks=("line_cartesian",), origin="written",
+               graph=("explorer", "ratios", "5p_lines_3d"),
+               caption="Move P along the line, or off it. On the line, the three ratios of the Cartesian equations are equal (they all equal <i>t</i>); off the line they are not.") %}
+  <ul>
+  <li>Solve each parametric equation for <i>t</i> and set the results equal: this gives the <b>Cartesian equations</b> of the line (box), when <i>a</i>, <i>b</i> and <i>c</i> are not 0.</li>
+  <li>If one coordinate of \(\vec u\) is 0, say <i>c</i> = 0, that coordinate is fixed: \(\frac{x-x_A}{a} = \frac{y-y_A}{b}\) and <span class="s67-nw">\(z = z_A\).</span></li>
+  <li>In space, one equation \(ax+by+cz = d\) is a plane, not a line: a line needs two equations.</li>
+  <li>If you are asked to go from Cartesian to parametric equations: read the point from the tops and the direction from the bottoms, then write <span class="s67-nw">\(x = x_A+ta\),</span> and so on.</li>
+  </ul>
+  <div class="s67-key">\(\dfrac{x-x_A}{a} = \dfrac{y-y_A}{b} = \dfrac{z-z_A}{c}\)<br>the point <span class="s67-nw">\((x_A,\,y_A,\,z_A)\),</span> the direction \(\begin{pmatrix}a\\b\\c\end{pmatrix}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Write the Cartesian equations of the line <span class="s67-nw">\(x = 1+2t\),</span> <span class="s67-nw">\(y = -1+t\),</span> <span class="s67-nw">\(z = 2-2t\),</span> and check whether P(5, 1, −2) is on it.</p>
+  <p><span class="s67-nw">\(t = \frac{x-1}{2} = \frac{y+1}{1} = \frac{z-2}{-2}\).</span></p>
+  <p>For P: <span class="s67-nw">\(\frac{4}{2} = 2\),</span> \(\frac{2}{1} = 2\) and <span class="s67-nw">\(\frac{-4}{-2} = 2\):</span> all equal, so P is on the line.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> read the point with the opposite signs: \(\frac{y+1}{1}\) means <span class="s67-nw">\(y_A = -1\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give a point and a direction vector of the line <span class="s67-nw">\(\frac{x+2}{3} = \frac{y}{-1} = \frac{z-5}{4}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>The point \((-2,\,0,\,5)\) and the direction <span class="s67-nw">\(\begin{pmatrix}3\\-1\\4\end{pmatrix}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "Parallel vectors and parallel lines", syllabus="5p.s7.GE03", checks=("parallel_lines",), origin="written",
+               graph=("explorer", "parallel", "5p_lines_3d"),
+               caption="Move <i>k</i>: the second line has direction <i>v</i> = (2, 4, <i>k</i>). Only for <i>k</i> = 4 is <i>v</i> a multiple of <i>u</i> = (1, 2, 2), and then the two lines are parallel.") %}
+  <ul>
+  <li>Two vectors are <b>parallel</b> when one is a multiple of the other: <span class="s67-nw">\(\vec v = k\,\vec u\).</span> Coordinate by coordinate, the three ratios are equal.</li>
+  <li>Three points A, B and C are on one line exactly when \(\overrightarrow{AB}\) and \(\overrightarrow{AC}\) are parallel.</li>
+  <li>Two lines are <b>parallel</b> when their direction vectors are parallel. They are then the same line if they share one point, and two different lines if they do not.</li>
+  <li>If you are asked whether two lines are parallel: <b>Step 1:</b> compare their direction vectors (equal ratios). <b>Step 2:</b> if they are parallel, test whether a point of one line is on the other.</li>
+  </ul>
+  <div class="s67-key">\(\vec u\parallel\vec v\iff\vec v = k\,\vec u\)<br>\(\iff\dfrac{a'}{a} = \dfrac{b'}{b} = \dfrac{c'}{c}\)<br>lines parallel \(\iff\) directions parallel</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Are the points A(1, 0, 2), B(3, 1, 5) and C(7, 3, 11) on one line?</p>
+  <p>\(\overrightarrow{AB} = \begin{pmatrix}2\\1\\3\end{pmatrix}\) and <span class="s67-nw">\(\overrightarrow{AC} = \begin{pmatrix}6\\3\\9\end{pmatrix} = 3\overrightarrow{AB}\).</span></p>
+  <p>The vectors are parallel and share the point A, so A, B and C are on one line.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> check all three ratios: \(\begin{pmatrix}2\\4\\5\end{pmatrix}\) is not parallel to <span class="s67-nw">\(\begin{pmatrix}1\\2\\2\end{pmatrix}\),</span> although the first two ratios are equal.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Are the lines \(\vec r = \begin{pmatrix}1\\0\\0\end{pmatrix}+t\begin{pmatrix}2\\-1\\3\end{pmatrix}\) and \(\vec r = \begin{pmatrix}0\\1\\1\end{pmatrix}+s\begin{pmatrix}-4\\2\\-6\end{pmatrix}\) parallel, or the same line? 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\begin{pmatrix}-4\\2\\-6\end{pmatrix} = -2\begin{pmatrix}2\\-1\\3\end{pmatrix}\):</span> parallel. Is (0, 1, 1) on the first line? \(1+2t = 0\) gives <span class="s67-nw">\(t = -\frac{1}{2}\),</span> then <span class="s67-nw">\(y = \frac{1}{2}\neq 1\).</span> So they are parallel, not the same line.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "The scalar product in space: perpendicular vectors", syllabus="5p.s7.GE03", checks=("perp_vectors",), origin="written",
+               graph=("explorer", "perp", "5p_lines_3d"),
+               caption="Move the last two coordinates of <i>v</i>. The scalar product <i>u</i>·<i>v</i> gives the angle between the vectors, and it is 0 exactly when they are perpendicular.") %}
+  <ul>
+  <li>The scalar product works in space as in the plane, with a third term (box). It is also <span class="s67-nw">\(|\vec u|\,|\vec v|\cos\theta\),</span> where θ is the angle between the vectors.</li>
+  <li>Two non-zero vectors are perpendicular exactly when their scalar product is 0.</li>
+  <li>If you are asked for the angle between two vectors: <span class="s67-nw">\(\cos\theta = \dfrac{\vec u\cdot\vec v}{|\vec u|\,|\vec v|}\),</span> then use <span class="s67-nw">\(\cos^{-1}\).</span></li>
+  <li>Two lines are perpendicular when their direction vectors are. In space, lines with perpendicular directions often do not meet at all; when they do meet, they are at right angles there.</li>
+  </ul>
+  <div class="s67-key">\(\vec u\cdot\vec v = aa'+bb'+cc' = |\vec u|\,|\vec v|\cos\theta\)<br>\(\vec u\perp\vec v\iff\vec u\cdot\vec v = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the angle between \(\vec u = \begin{pmatrix}2\\1\\-2\end{pmatrix}\) and <span class="s67-nw">\(\vec v = \begin{pmatrix}1\\2\\2\end{pmatrix}\),</span> and find <i>c</i> so that <span class="s67-nw">\(\begin{pmatrix}1\\1\\c\end{pmatrix}\perp\vec u\).</span></p>
+  <p><span class="s67-nw">\(\vec u\cdot\vec v = 2+2-4 = 0\):</span> the vectors are perpendicular, θ = 90°.</p>
+  <p>\(\begin{pmatrix}1\\1\\c\end{pmatrix}\cdot\vec u = 2+1-2c = 0\) gives <span class="s67-nw">\(c = \frac{3}{2}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\vec u\cdot\vec v\) is a number, not a vector: add the three products.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the angle between \(\begin{pmatrix}1\\0\\1\end{pmatrix}\) and <span class="s67-nw">\(\begin{pmatrix}0\\1\\1\end{pmatrix}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>The scalar product is 1, and both lengths are <span class="s67-nw">\(\sqrt{2}\):</span> <span class="s67-nw">\(\cos\theta = \frac{1}{2}\),</span> so θ = 60°.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "Distances and a right angle", syllabus="5p.s7.GE01 5p.s7.GE03", origin="written") %}
+  <p>A(2, −1, 3), B(0, 3, −1) and C(4, 1, 1).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(\overrightarrow{AB}\) and the distance AB.</li>
+  <li><b class="pl">(b)</b>Find the midpoint M of [AB].</li>
+  <li><b class="pl">(c)</b>Find AC and BC, and show that the triangle ABC has a right angle at C.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}-2\\4\\-4\end{pmatrix}\),</span> AB = 6</span> <span class="s67-gp">(b) M(1, 1, 1)</span> <span class="s67-gp">(c) <span class="s67-nw">\(AC = 2\sqrt{3}\),</span> <span class="s67-nw">\(BC = 2\sqrt{6}\),</span> and <span class="s67-nw">\(AC^2+BC^2 = AB^2\):</span> a right angle at C</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">coordinates in space</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \overrightarrow{AB} = \begin{pmatrix}-2\\4\\-4\end{pmatrix} \]</div>
+  <div class="m">\(AB = \sqrt{4+16+16} = 6\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>M<span class="s67-nw">\(\left(\frac{2+0}{2},\,\frac{-1+3}{2},\,\frac{3-1}{2}\right) = (1,\,1,\,1)\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AC} = \begin{pmatrix}2\\2\\-2\end{pmatrix}\):</span> <span class="s67-nw">\(AC = \sqrt{12} = 2\sqrt{3}\).</span> <span class="s67-nw">\(\overrightarrow{BC} = \begin{pmatrix}4\\-2\\2\end{pmatrix}\):</span> <span class="s67-nw">\(BC = \sqrt{24} = 2\sqrt{6}\).</span></p></li>
+  <li>
+  <p><span class="s67-nw">\(AC^2+BC^2 = 12+24 = 36 = AB^2\),</span> so by Pythagoras the angle at C is a right angle. (Check: <span class="s67-nw">\(\overrightarrow{CA}\cdot\overrightarrow{CB} = 8-4-4 = 0\).</span>)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}-2\\4\\-4\end{pmatrix}\),</span> AB = 6</span> <span class="s67-gp">(b) M(1, 1, 1)</span> <span class="s67-gp">(c) <span class="s67-nw">\(AC = 2\sqrt{3}\),</span> <span class="s67-nw">\(BC = 2\sqrt{6}\),</span> and <span class="s67-nw">\(AC^2+BC^2 = AB^2\):</span> a right angle at C</span></div>
+  <div class="s67-watch"><b>Watch out:</b> keep the order: <span class="s67-nw">\(\overrightarrow{AB} = B-A\),</span> coordinate by coordinate.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "Lengths and unit vectors", syllabus="5p.s7.GE01", origin="written") %}
+  <p><span class="s67-nw">\(\vec v = 3\vec i-6\vec j+2\vec k\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(|\vec v|\).</span></li>
+  <li><b class="pl">(b)</b>Find a unit vector in the direction of <span class="s67-nw">\(\vec v\).</span></li>
+  <li><b class="pl">(c)</b>Find a vector of length 14 in the direction of <span class="s67-nw">\(\vec v\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 7</span> <span class="s67-gp">(b) \(\frac{1}{7}\begin{pmatrix}3\\-6\\2\end{pmatrix}\)</span> <span class="s67-gp">(c) \(\begin{pmatrix}6\\-12\\4\end{pmatrix}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">unit vectors</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ |\vec v| = \sqrt{9+36+4} = 7 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Divide by the length: <span class="s67-nw">\(\frac{1}{7}\vec v = \begin{pmatrix}3/7\\-6/7\\2/7\end{pmatrix}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(14\times\frac{1}{7}\vec v = 2\vec v = \begin{pmatrix}6\\-12\\4\end{pmatrix}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) 7</span> <span class="s67-gp">(b) \(\frac{1}{7}\begin{pmatrix}3\\-6\\2\end{pmatrix}\)</span> <span class="s67-gp">(c) \(\begin{pmatrix}6\\-12\\4\end{pmatrix}\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a unit vector has length 1: divide by <span class="s67-nw">\(|\vec v|\),</span> not by the number of coordinates.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "The line through two points", syllabus="5p.s7.GE02", origin="written") %}
+  <p>A(2, 0, −1) and B(4, 3, 1).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write a vector equation and the parametric equations of the line AB.</li>
+  <li><b class="pl">(b)</b>Find the point of the line with <i>z</i> = 5.</li>
+  <li><b class="pl">(c)</b>Find where the line meets the plane <i>z</i> = 0.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(\vec r = (2,0,-1)+t(2,3,2)\):</span> <span class="s67-nw">\(x = 2+2t\),</span> <span class="s67-nw">\(y = 3t\),</span> \(z = -1+2t\)</span> <span class="s67-gp">(b) (8, 9, 5)</span> <span class="s67-gp">(c) \(\left(3,\,\frac{3}{2},\,0\right)\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the equations of a line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\vec u = \overrightarrow{AB} = \begin{pmatrix}2\\3\\2\end{pmatrix}\):</span> <span class="s67-nw">\(x = 2+2t\),</span> <span class="s67-nw">\(y = 3t\),</span> <span class="s67-nw">\(z = -1+2t\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(-1+2t = 5\) gives <span class="s67-nw">\(t = 3\):</span> the point <span class="s67-nw">\((8,\,9,\,5)\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(-1+2t = 0\) gives <span class="s67-nw">\(t = \frac{1}{2}\):</span> the point <span class="s67-nw">\(\left(3,\,\frac{3}{2},\,0\right)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(\vec r = (2,0,-1)+t(2,3,2)\):</span> <span class="s67-nw">\(x = 2+2t\),</span> <span class="s67-nw">\(y = 3t\),</span> \(z = -1+2t\)</span> <span class="s67-gp">(b) (8, 9, 5)</span> <span class="s67-gp">(c) \(\left(3,\,\frac{3}{2},\,0\right)\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> find <i>t</i> from the coordinate you know, then put it into all three equations.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "On the line or not?", syllabus="5p.s7.GE02", origin="written") %}
+  <p>The line <i>d</i>: <span class="s67-nw">\(x = 3-t\),</span> <span class="s67-nw">\(y = 1+2t\),</span> <span class="s67-nw">\(z = -2+t\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Is P(1, 5, 0) on <i>d</i>?</li>
+  <li><b class="pl">(b)</b>Is Q(4, −1, −2) on <i>d</i>?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) yes (<i>t</i> = 2)</span> <span class="s67-gp">(b) no</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a point on a line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(3-t = 1\) gives <span class="s67-nw">\(t = 2\).</span> Then \(y = 5\) ✓ and \(z = 0\) ✓: P is on <i>d</i>.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(3-t = 4\) gives <span class="s67-nw">\(t = -1\).</span> Then \(y = -1\) ✓ but <span class="s67-nw">\(z = -3\neq-2\):</span> Q is not on <i>d</i>.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) yes (<i>t</i> = 2)</span> <span class="s67-gp">(b) no</span></div>
+  <div class="s67-watch"><b>Watch out:</b> one or two matching coordinates are not enough: all three must give the same <i>t</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "From Cartesian to parametric", syllabus="5p.s7.GE02", origin="written") %}
+  <p>The line <span class="s67-nw">\(\dfrac{x-3}{2} = \dfrac{y+1}{-3} = \dfrac{z}{4}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give a point and a direction vector.</li>
+  <li><b class="pl">(b)</b>Write its parametric equations.</li>
+  <li><b class="pl">(c)</b>Find the point where <i>x</i> = 0.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) the point (3, −1, 0) and the direction \(\begin{pmatrix}2\\-3\\4\end{pmatrix}\)</span> <span class="s67-gp">(b) <span class="s67-nw">\(x = 3+2t\),</span> <span class="s67-nw">\(y = -1-3t\),</span> \(z = 4t\)</span> <span class="s67-gp">(c) \(\left(0,\,\frac{7}{2},\,-6\right)\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Cartesian equations</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The tops give the point <span class="s67-nw">\((3,\,-1,\,0)\),</span> the bottoms the direction <span class="s67-nw">\(\begin{pmatrix}2\\-3\\4\end{pmatrix}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Set each ratio equal to <i>t</i>: <span class="s67-nw">\(x = 3+2t\),</span> <span class="s67-nw">\(y = -1-3t\),</span> <span class="s67-nw">\(z = 4t\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(3+2t = 0\) gives <span class="s67-nw">\(t = -\frac{3}{2}\):</span> \(y = -1+\frac{9}{2} = \frac{7}{2}\) and <span class="s67-nw">\(z = -6\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) the point (3, −1, 0) and the direction \(\begin{pmatrix}2\\-3\\4\end{pmatrix}\)</span> <span class="s67-gp">(b) <span class="s67-nw">\(x = 3+2t\),</span> <span class="s67-nw">\(y = -1-3t\),</span> \(z = 4t\)</span> <span class="s67-gp">(c) \(\left(0,\,\frac{7}{2},\,-6\right)\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\frac{z}{4}\) means <span class="s67-nw">\(\frac{z-0}{4}\):</span> the point has <i>z</i> = 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "A drone's flight", calc=True, syllabus="5p.s7.GE02", origin="written") %}
+  <p>A drone starts at A(0, 0, 10) (in metres) and flies in a straight line with velocity \(\vec v = \begin{pmatrix}3\\4\\-1\end{pmatrix}\) m/s.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give its position after <i>t</i> seconds.</li>
+  <li><b class="pl">(b)</b>When and where does it reach the ground <i>z</i> = 0?</li>
+  <li><b class="pl">(c)</b>How far has it flown by then?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \((3t,\,4t,\,10-t)\)</span> <span class="s67-gp">(b) after 10 s, at (30, 40, 0)</span> <span class="s67-gp">(c) \(10\sqrt{26}\approx 51.0\) m</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a line as a path</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \vec r = \begin{pmatrix}0\\0\\10\end{pmatrix}+t\begin{pmatrix}3\\4\\-1\end{pmatrix} = \begin{pmatrix}3t\\4t\\10-t\end{pmatrix} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(10-t = 0\) gives <span class="s67-nw">\(t = 10\):</span> the point <span class="s67-nw">\((30,\,40,\,0)\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Speed \(|\vec v| = \sqrt{9+16+1} = \sqrt{26}\) m/s, so the distance is \(10\sqrt{26}\approx 51.0\) m.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \((3t,\,4t,\,10-t)\)</span> <span class="s67-gp">(b) after 10 s, at (30, 40, 0)</span> <span class="s67-gp">(c) \(10\sqrt{26}\approx 51.0\) m</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the distance is the speed \(|\vec v|\) times the time, not the sum of the coordinates.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "Parallel, or the same line?", syllabus="5p.s7.GE03", origin="written") %}
+  <p><span class="s67-nw">\(d_1\):</span> <span class="s67-nw">\(\vec r = \begin{pmatrix}1\\2\\0\end{pmatrix}+t\begin{pmatrix}2\\-1\\3\end{pmatrix}\),</span> <span class="s67-nw">\(d_2\):</span> <span class="s67-nw">\(\vec r = \begin{pmatrix}5\\0\\6\end{pmatrix}+s\begin{pmatrix}-4\\2\\-6\end{pmatrix}\),</span> <span class="s67-nw">\(d_3\):</span> <span class="s67-nw">\(\vec r = \begin{pmatrix}0\\0\\1\end{pmatrix}+k\begin{pmatrix}2\\-1\\2\end{pmatrix}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(d_1\) and \(d_2\) are parallel. Are they the same line?</li>
+  <li><b class="pl">(b)</b>Is \(d_3\) parallel to <span class="s67-nw">\(d_1\)?</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) parallel (the factor is −2); (5, 0, 6) is on \(d_1\) with <i>t</i> = 2, so they are the same line</span> <span class="s67-gp">(b) no</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parallel lines</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\begin{pmatrix}-4\\2\\-6\end{pmatrix} = -2\begin{pmatrix}2\\-1\\3\end{pmatrix}\):</span> parallel directions.</p></li>
+  <li>
+  <p>Is (5, 0, 6) on <span class="s67-nw">\(d_1\)?</span> \(1+2t = 5\) gives <span class="s67-nw">\(t = 2\);</span> then \(y = 0\) ✓, \(z = 6\) ✓. So \(d_1\) and \(d_2\) are the same line.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The ratios <span class="s67-nw">\(\frac{2}{2}\),</span> <span class="s67-nw">\(\frac{-1}{-1}\),</span> \(\frac{2}{3}\) are not all equal: \(d_3\) is not parallel to <span class="s67-nw">\(d_1\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) parallel (the factor is −2); (5, 0, 6) is on \(d_1\) with <i>t</i> = 2, so they are the same line</span> <span class="s67-gp">(b) no</span></div>
+  <div class="s67-watch"><b>Watch out:</b> parallel lines can be the same line: test a point.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "Three points on one line", syllabus="5p.s7.GE03", origin="written") %}
+  <p>A(1, 2, 3), B(3, 5, 4) and C(7, 11, <i>k</i>).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(\overrightarrow{AB}\) and <span class="s67-nw">\(\overrightarrow{AC}\).</span></li>
+  <li><b class="pl">(b)</b>Find <i>k</i> so that A, B and C are on one line.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}2\\3\\1\end{pmatrix}\),</span> \(\overrightarrow{AC} = \begin{pmatrix}6\\9\\k-3\end{pmatrix}\)</span> <span class="s67-gp">(b) <i>k</i> = 6</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">collinear points</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\overrightarrow{AB} = \begin{pmatrix}2\\3\\1\end{pmatrix}\) and <span class="s67-nw">\(\overrightarrow{AC} = \begin{pmatrix}6\\9\\k-3\end{pmatrix}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The first two coordinates give <span class="s67-nw">\(\overrightarrow{AC} = 3\overrightarrow{AB}\),</span> so the third must too: <span class="s67-nw">\(k-3 = 3\),</span> <span class="s67-nw">\(k = 6\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}2\\3\\1\end{pmatrix}\),</span> \(\overrightarrow{AC} = \begin{pmatrix}6\\9\\k-3\end{pmatrix}\)</span> <span class="s67-gp">(b) <i>k</i> = 6</span></div>
+  <div class="s67-watch"><b>Watch out:</b> use the factor from the known coordinates (here 3) for the unknown one.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "Perpendicular vectors", calc=True, syllabus="5p.s7.GE03", origin="written") %}
+  <p><span class="s67-nw">\(\vec u = \begin{pmatrix}1\\-2\\2\end{pmatrix}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <i>a</i> so that <span class="s67-nw">\(\begin{pmatrix}4\\a\\1\end{pmatrix}\perp\vec u\).</span></li>
+  <li><b class="pl">(b)</b>Show that \(\vec w = \begin{pmatrix}2\\2\\1\end{pmatrix}\) is perpendicular to <span class="s67-nw">\(\vec u\).</span></li>
+  <li><b class="pl">(c)</b>Find the angle between \(\vec u\) and <span class="s67-nw">\(\vec i\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <i>a</i> = 3</span> <span class="s67-gp">(b) \(\vec u\cdot\vec w = 0\)</span> <span class="s67-gp">(c) about 70.5°</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the scalar product in space</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(4-2a+2 = 0\) gives <span class="s67-nw">\(a = 3\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\vec u\cdot\vec w = 2-4+2 = 0\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\cos\theta = \frac{\vec u\cdot\vec i}{|\vec u|\,|\vec i|} = \frac{1}{3\times 1}\),</span> so <span class="s67-nw">\(\theta\approx 70.5^\circ\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <i>a</i> = 3</span> <span class="s67-gp">(b) \(\vec u\cdot\vec w = 0\)</span> <span class="s67-gp">(c) about 70.5°</span></div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw">\(|\vec u| = \sqrt{1+4+4} = 3\):</span> include all three coordinates.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "BAC-style: a right-angled triangle in space", syllabus="5p.s7.GE01 5p.s7.GE02 5p.s7.GE03", origin="written") %}
+  <p>A(1, 0, 2), B(3, 2, 1) and C(2, −1, 2).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write parametric equations of the line AB.</li>
+  <li><b class="pl">(b)</b>Show that the angle BAC is a right angle.</li>
+  <li><b class="pl">(c)</b>Find the area of the triangle ABC.</li>
+  <li><b class="pl">(d)</b>Find D such that ABDC is a rectangle.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(x = 1+2t\),</span> <span class="s67-nw">\(y = 2t\),</span> \(z = 2-t\)</span> <span class="s67-gp">(b) \(\overrightarrow{AB}\cdot\overrightarrow{AC} = 0\)</span> <span class="s67-gp">(c) \(\frac{3\sqrt{2}}{2}\approx 2.12\)</span> <span class="s67-gp">(d) D(4, 1, 1)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">lines, lengths and right angles</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}2\\2\\-1\end{pmatrix}\):</span> <span class="s67-nw">\(x = 1+2t\),</span> <span class="s67-nw">\(y = 2t\),</span> <span class="s67-nw">\(z = 2-t\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AC} = \begin{pmatrix}1\\-1\\0\end{pmatrix}\):</span> <span class="s67-nw">\(\overrightarrow{AB}\cdot\overrightarrow{AC} = 2-2+0 = 0\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(AB = 3\) and <span class="s67-nw">\(AC = \sqrt{2}\):</span> the area is <span class="s67-nw">\(\frac{1}{2}\times 3\times\sqrt{2} = \frac{3\sqrt{2}}{2}\approx 2.12\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{BD} = \overrightarrow{AC}\):</span> D <span class="s67-nw">\(= (3+1,\,2-1,\,1+0) = (4,\,1,\,1)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(x = 1+2t\),</span> <span class="s67-nw">\(y = 2t\),</span> \(z = 2-t\)</span> <span class="s67-gp">(b) \(\overrightarrow{AB}\cdot\overrightarrow{AC} = 0\)</span> <span class="s67-gp">(c) \(\frac{3\sqrt{2}}{2}\approx 2.12\)</span> <span class="s67-gp">(d) D(4, 1, 1)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> in a rectangle ABDC the sides [AB] and [CD] are opposite, so <span class="s67-nw">\(\overrightarrow{BD} = \overrightarrow{AC}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("5p_lines_3d",)) }}
+{% endblock %}

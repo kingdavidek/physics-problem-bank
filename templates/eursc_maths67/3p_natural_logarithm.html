@@ -1,0 +1,360 @@
+{#- 3p_natural_logarithm: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_F3_Natural_Logarithm_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-blue">
+
+{{ S.hero("ln x as the inverse of eˣ, solving exponential equations exactly and with the GDC, the derivative of ln x, and writing C·Aˣ with base e (doubling time and half-life).") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "The natural logarithm ln x: the inverse of eˣ", syllabus="3p.s7.AN04 3p.s7.AN03", checks=("ln_exact",),
+               graph=("explorer", "mirror", "s7_m3_f3"),
+               caption="Move <i>a</i> to slide the point along y = eˣ. Its mirror image in the line y = x lies on y = ln x: notice that e<sup><i>a</i></sup> = <i>b</i> means ln <i>b</i> = <i>a</i>.", open=True) %}
+  <ul>
+  <li>ln <i>x</i> is the power of e that gives <i>x</i>. For example, <span style="white-space:nowrap">ln 20 ≈ 3.00</span> because <span style="white-space:nowrap">e³ ≈ 20.</span></li>
+  <li>ln and e are inverse functions: each one undoes the other (see the box).</li>
+  <li>ln <i>x</i> is only defined for <i>x</i> more than 0: you cannot take ln of 0 or of a negative number. So the domain is <span style="white-space:nowrap">]0, +∞[</span> and the range is all real numbers.</li>
+  <li>ln <i>x</i> is negative for <i>x</i> between 0 and 1, equal to 0 at <i>x</i> = 1, and positive for <i>x</i> more than 1.</li>
+  <li>ln <i>x</i> is always increasing. It keeps growing, but very slowly (<span style="white-space:nowrap">ln 1000 ≈ 6.9</span>). Near <i>x</i> = 0 it takes large negative values.</li>
+  <li>If you are asked for an exact value, first write the number as a power of e (see the example).</li>
+  </ul>
+  <div class="s67-key">\(y = e^x\) means \(x = \ln y\)<br>\(e^{\ln x} = x\) for \(x>0\)    \(\ln(e^x) = x\) for every \(x\)<br>\(\ln 1 = 0\)    \(\ln e = 1\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(\ln e^5 = 5\) and \(e^{\ln 3} = 3\).</p>
+  <p>\(\dfrac{1}{e^2} = e^{-2}\), so \(\ln\dfrac{1}{e^2} = -2\). \(\sqrt[3]{e} = e^{1/3}\), so \(\ln\sqrt[3]{e} = \dfrac{1}{3}\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> ln 0 and ln(−2) do not exist: check that what is inside ln is positive.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give the exact value of \(\ln e^4\) and of \(e^{\ln 7}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\ln e^4 = 4\) and \(e^{\ln 7} = 7\).</details></li>
+  <li>Give the exact value of \(\ln\dfrac{1}{\sqrt{e}}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{1}{\sqrt{e}} = e^{-1/2}\), so the value is \(-\dfrac{1}{2}\).</details></li>
+  <li>Is ln 0.5 positive or negative? 
+  <details class="s67-ans"><summary>Answer</summary>Negative, because 0.5 is between 0 and 1.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Solving an exponential equation exactly", syllabus="3p.s7.AN04", checks=("solve_exact",),
+               graph=("explorer", "exact", "s7_m3_f3"),
+               caption="Move the line y = <i>c</i>. Where it meets the curve, the readout solves the equation in three steps. Notice that there is no solution when <i>c</i> is 0 or negative.") %}
+  <p>If you are asked to solve an equation such as <span style="white-space:nowrap">4e<sup>0.3<i>x</i></sup> = 20</span> exactly:</p>
+  <ul>
+  <li><b>Step 1:</b> divide, so that the e-power is on its own.</li>
+  <li><b>Step 2:</b> take ln of both sides: ln undoes e.</li>
+  <li><b>Step 3:</b> divide by the number in front of <i>x</i>.</li>
+  </ul>
+  <ul>
+  <li>If you are asked to solve ln <i>x</i> = <i>c</i>, use e to undo ln: <span style="white-space:nowrap"><i>x</i> = e<sup><i>c</i></sup>.</span></li>
+  <li>An exact answer keeps ln or e in it. Give a decimal as well only if the question asks for one.</li>
+  </ul>
+  <div class="s67-key">\(e^{ax} = c\) gives \(ax = \ln c\), so \(x = \dfrac{\ln c}{a}\)   (only if \(c>0\))<br>\(\ln x = c\) gives \(x = e^c\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(4e^{0.3x} = 20\).<br>Step 1: \(e^{0.3x} = 5\). Step 2: \(0.3x = \ln 5\). Step 3: \(x = \dfrac{\ln 5}{0.3}\approx 5.36\).</p>
+  <p><b>Example 2.</b> \(2\ln x+1 = 7\): \(\ln x = 3\), so \(x = e^3\approx 20.1\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(e^x = -3\) has no solution, because eˣ is always positive.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \(5e^{2x} = 40\) exactly. 
+  <details class="s67-ans"><summary>Answer</summary>\(e^{2x} = 8\), so \(2x = \ln 8\) and \(x = \dfrac{\ln 8}{2}\approx 1.04\).</details></li>
+  <li>Solve \(\ln x = 0.5\) exactly. 
+  <details class="s67-ans"><summary>Answer</summary>\(x =\) \(e^{0.5} =\) \(\sqrt{e}\approx 1.65\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Solving an equation with the GDC", syllabus="3p.s7.AN04 3p.s7.AN07", checks=("gdc_solve",),
+               graph=("explorer", "gdc", "s7_m3_f3"),
+               caption="Change <i>A</i> and <i>c</i>, as if you typed Y1 = <i>A</i>^X and Y2 = <i>c</i> into the GDC. The readout gives the intersection; notice when it is outside the window.") %}
+  <p>If the question says to use your GDC, or you cannot get <i>x</i> on its own by hand (for example <span style="white-space:nowrap">1.5<sup><i>x</i></sup> = 6</span> or <span style="white-space:nowrap">ln <i>x</i> = 4 − <i>x</i></span>):</p>
+  <ul>
+  <li><b>Step 1:</b> enter the left side as Y1 and the right side as Y2.</li>
+  <li><b>Step 2:</b> draw both graphs and use <b>intersect</b>.</li>
+  <li><b>Step 3:</b> read the <i>x</i>-value and round it as the question asks.</li>
+  </ul>
+  <ul>
+  <li>On the GDC, ln is the <b>LN</b> key (not LOG).</li>
+  </ul>
+  <div class="s67-key" data-origin="added">Y1 = the left side    Y2 = the right side<br>the solution: the <i>x</i>-coordinate of the intersection point</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve \(1.5^x = 6\) to 3 significant figures.<br>Step 1: Y1 = 1.5^X, Y2 = 6. Step 2: intersect at \(x = 4.419\ldots\) Step 3: \(x\approx 4.42\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> if you see no intersection, change the window before you say there is no solution.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \(3\cdot 1.2^x = 10\) with your GDC, to 3 significant figures. 
+  <details class="s67-ans"><summary>Answer</summary>Y1 = 3·1.2^X, Y2 = 10, intersect: \(x\approx 6.60\).</details></li>
+  <li>Solve \(\ln x = 4-x\) with your GDC, to 3 significant figures. 
+  <details class="s67-ans"><summary>Answer</summary>Y1 = ln(X), Y2 = 4 − X, intersect: \(x\approx 2.93\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "The derivative of ln x, and using it", syllabus="3p.s7.AN03", checks=("diff_ln",),
+               graph=("explorer", "slope", "s7_m3_f3"),
+               caption="Move <i>x</i>₀ along the curve. The orange curve traces the slope of the tangent: for ln <i>x</i> it is 1/<i>x</i>, always positive and smaller as <i>x</i> grows. Change <i>k</i>, <i>a</i> and <i>b</i> to check the rule <i>ka</i>/(<i>ax</i> + <i>b</i>).") %}
+  <ul>
+  <li>If you are asked to differentiate a function with ln, use the rules in the box. Differentiate a sum term by term.</li>
+  <li>The derivative 1/<i>x</i> is positive for every <i>x</i> more than 0, so ln <i>x</i> is always increasing. 1/<i>x</i> gets smaller as <i>x</i> grows, so ln <i>x</i> rises more and more slowly.</li>
+  <li>If you are asked why a quantity grows more and more slowly, show that its derivative is positive but gets smaller as <i>x</i> increases.</li>
+  <li>If you are asked what <i>h</i>′(3) means in context, say how fast <i>h</i> changes when <i>x</i> = 3, with units (for example cm per week).</li>
+  <li>In a table of variations, only <i>x</i> more than 0 goes in the table when the function contains ln <i>x</i>.</li>
+  <li>If you are asked for a tangent, find the point and the slope at that <i>x</i>, as in the review of functions and derivatives.</li>
+  </ul>
+  <div class="s67-key">\((\ln x)' = \dfrac{1}{x}\)    \(\big(k\ln(ax+b)\big)' = \dfrac{ka}{ax+b}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \((5\ln x)' = \dfrac{5}{x}\).<br>\(\big(x^3+2\ln(4x-1)\big)' =\) \(3x^2+\dfrac{2\cdot 4}{4x-1} =\) \(3x^2+\dfrac{8}{4x-1}\).</p>
+  <p><b>Example 2.</b> Tangent to \(y = \ln x\) at \(x = 1\): the point is \((1,0)\) because \(\ln 1 = 0\); the slope is \(\dfrac{1}{1} = 1\). So \(y = 1(x-1)+0 = x-1\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> do not forget the <i>a</i> on top: \(\big(\ln(4x+1)\big)' = \dfrac{4}{4x+1}\), not \(\dfrac{1}{4x+1}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Differentiate \(x^2+2\ln x\). 
+  <details class="s67-ans"><summary>Answer</summary>\(2x+\dfrac{2}{x}\).</details></li>
+  <li>Differentiate \(2\ln(5x+3)\). 
+  <details class="s67-ans"><summary>Answer</summary>\(k = 2\), \(a = 5\): \(\dfrac{2\cdot 5}{5x+3} = \dfrac{10}{5x+3}\).</details></li>
+  <li>A quantity is \(q(t) = 3\ln(t+2)\) for \(t\ge 0\). Explain why it grows more and more slowly. 
+  <details class="s67-ans"><summary>Answer</summary>\(q'(t) = \dfrac{3}{t+2}\) is positive, so <i>q</i> increases, and it gets smaller as <i>t</i> increases, so <i>q</i> grows more slowly.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Writing C·Aˣ as K·e^(ax); doubling time and half-life", syllabus="3p.s7.AN04 3p.s7.AN06", checks=("doubling_time",),
+               graph=("explorer", "doubling", "s7_m3_f3"),
+               caption="Change the growth factor <i>A</i>: <i>a</i> = ln <i>A</i> is positive for growth and negative for decay. Notice that each doubling (or halving) takes the same time <i>T</i>, whatever the starting value <i>C</i>.") %}
+  <ul>
+  <li>If you are asked to write C·A<sup><i>x</i></sup> in the form K·e<sup><i>ax</i></sup>: the starting value stays the same (<i>K</i> = <i>C</i>) and <i>a</i> = ln <i>A</i>.</li>
+  <li>If <i>A</i> is more than 1, <i>a</i> is positive: growth. If <i>A</i> is between 0 and 1, <i>a</i> is negative: decay.</li>
+  <li>The doubling time is the time it takes the amount to double; the half-life is the time it takes to halve. They do not depend on the starting value.</li>
+  <li>If you are asked for a doubling time, solve e<sup><i>aT</i></sup> = 2; for a half-life, solve e<sup><i>aT</i></sup> = ½. This gives the formulas in the box.</li>
+  </ul>
+  <div class="s67-key">\(C\cdot A^x = K\,e^{ax}\) with \(K = C\) and \(a = \ln A\)<br>doubling time \(T = \dfrac{\ln 2}{a}\) (growth, \(a>0\))<br>half-life \(T = \dfrac{\ln 2}{|a|}\) (decay, \(a&lt;0\))</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> A population is \(300\cdot 1.04^t\) after <i>t</i> years. \(300\cdot 1.04^t\approx 300\,e^{0.0392t}\), because \(a = \ln 1.04\approx 0.0392\) (growth). Doubling time: \(T = \dfrac{\ln 2}{\ln 1.04}\approx 17.7\) years.</p>
+  <p><b>Example 2.</b> A mass is \(60\cdot 0.75^t\) grams after <i>t</i> years. \(60\cdot 0.75^t\approx 60\,e^{-0.288t}\), because \(a = \ln 0.75\approx-0.288\) (decay). Half-life: \(T = \dfrac{\ln 2}{|\ln 0.75|}\approx 2.41\) years.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> work out <i>T</i> with the unrounded <i>a</i> = ln <i>A</i> (keep it in the GDC): rounding <i>a</i> first can change the last digit.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write \(20\cdot 1.5^x\) in the form \(K\,e^{ax}\) and find its doubling time. 
+  <details class="s67-ans"><summary>Answer</summary>\(a = \ln 1.5\approx 0.405\), so \(20\cdot 1.5^x\approx 20\,e^{0.405x}\). \(T = \dfrac{\ln 2}{\ln 1.5}\approx 1.71\).</details></li>
+  <li>A quantity is multiplied by 1.12 each year. Find its doubling time. 
+  <details class="s67-ans"><summary>Answer</summary>\(T = \dfrac{\ln 2}{\ln 1.12}\approx 6.12\) years.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Exact values", syllabus="3p.s7.AN04") %}
+  <p>Without a calculator, give the exact value of each expression.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\ln 1\)</li>
+  <li><b class="pl">(b)</b>\(\ln e\)</li>
+  <li><b class="pl">(c)</b>\(\ln e^3\)</li>
+  <li><b class="pl">(d)</b>\(e^{\ln 5}\)</li>
+  <li><b class="pl">(e)</b>\(\ln\dfrac{1}{e}\)</li>
+  <li><b class="pl">(f)</b>\(\ln\sqrt{e}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 0 (b) 1 (c) 3 (d) 5 (e) −1 (f) ½</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">ln and e undo each other</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\ln 1 = \ln e^0 = 0\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\ln e = \ln e^1 = 1\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\ln e^a = a\):</p>
+  <div class="m">\(\ln e^3 = 3\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(e^{\ln a} = a\):</p>
+  <div class="m">\(e^{\ln 5} = 5\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <div class="m">\(\ln\dfrac{1}{e} =\) \(\ln e^{-1} =\) \(-1\)</div></li>
+  <li class="part">(f)</li>
+  <li>
+  <div class="m">\(\ln\sqrt{e} =\) \(\ln e^{1/2} =\) \(\dfrac{1}{2}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0 (b) 1 (c) 3 (d) 5 (e) −1 (f) ½</div>
+  <div class="s67-watch"><b>Watch out:</b> write roots and fractions as powers of e first: √e = e^(1/2), 1/e = e^(−1).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Solving with ln", syllabus="3p.s7.AN04 3p.s7.AN07") %}
+  <p>Solve each equation. Give exact answers in (a) to (d). In (e), use your GDC and give <i>x</i> to 3 significant figures.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(e^x = 7\)</li>
+  <li><b class="pl">(b)</b>\(e^{2x} = 10\)</li>
+  <li><b class="pl">(c)</b>\(3e^{0.5x} = 12\)</li>
+  <li><b class="pl">(d)</b>\(\ln x = 2\)</li>
+  <li><b class="pl">(e)</b>\(2^x = 20\) <span class="s67-calc">calc</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\ln 7\) (b) \(\dfrac{\ln 10}{2}\) (c) \(2\ln 4\) (d) \(e^2\) (e) \(x\approx 4.32\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">isolating the exponential, then taking ln; the GDC in (e)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(x = \ln 7\approx 1.95\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(2x = \ln 10\), so \(x = \dfrac{\ln 10}{2}\approx 1.15\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Divide by 3 first.</p>
+  <div class="m">\(e^{0.5x} = 4\), so \(0.5x = \ln 4\), so \(x = 2\ln 4\approx 2.77\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(x = e^2\approx 7.39\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>With the GDC: Y1 = 2^X, Y2 = 20, intersect.</p>
+  <div class="m">\(x = 4.321\ldots\approx 4.32\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\ln 7\) (b) \(\dfrac{\ln 10}{2}\) (c) \(2\ln 4\) (d) \(e^2\) (e) \(x\approx 4.32\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (c), ln(3e^(0.5x)) is not 3 · 0.5x: divide by 3 before taking ln.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Derivatives", syllabus="3p.s7.AN03") %}
+  <p>Differentiate each function.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(3\ln x\)</li>
+  <li><b class="pl">(b)</b>\(\ln(2x)\)</li>
+  <li><b class="pl">(c)</b>\(x^2-4\ln x\)</li>
+  <li><b class="pl">(d)</b>\(\ln(3x+1)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\dfrac{3}{x}\) (b) \(\dfrac{1}{x}\) (c) \(2x-\dfrac{4}{x}\) (d) \(\dfrac{3}{3x+1}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">derivatives with ln</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\((3\ln x)' = \dfrac{3}{x}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(k = 1\), \(a = 2\), \(b = 0\).</p>
+  <div class="m">\(\dfrac{2}{2x} = \dfrac{1}{x}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Term by term.</p>
+  <div class="m">\(2x-\dfrac{4}{x}\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(\dfrac{3}{3x+1}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\dfrac{3}{x}\) (b) \(\dfrac{1}{x}\) (c) \(2x-\dfrac{4}{x}\) (d) \(\dfrac{3}{3x+1}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> (b) has the same derivative as ln x, because the 2 cancels: 2/(2x) = 1/x.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "A function with ln", syllabus="3p.s7.AN03") %}
+  <p>Let \(f(x) = x-2\ln x\), for \(x>0\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(f'(x) = \dfrac{x-2}{x}\).</li>
+  <li><b class="pl">(b)</b>Draw the table of variations of f and give its minimum value (exact).</li>
+  <li><b class="pl">(c)</b>Find the equation of the tangent at \(x = 1\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(1-\dfrac{2}{x} = \dfrac{x-2}{x}\) (b) decreasing on \(]0,2]\), increasing on \([2,+\infty[\); min \(2-2\ln 2\approx 0.614\) (c) \(y = -x+2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">variations and a tangent for a function with ln</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f'(x) =\) \(1-\dfrac{2}{x} =\) \(\dfrac{x-2}{x}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(x>0\), so the sign is that of \(x-2\). The table starts at 0, which is not included: f is not defined there.</p>
+  <div class="s67-fig">
+  <table class="s67-data"><tbody>
+  <tr><th>x</th><th>0</th><th></th><th>2</th><th></th></tr>
+  <tr><td>f′(x)</td><td></td><td>−</td><td>0</td><td>+</td></tr>
+  <tr><td>f(x)</td><td></td><td>↘</td><td>2 − 2 ln 2</td><td>↗</td></tr></tbody></table></div></li>
+  <li>
+  <p>Minimum value:</p>
+  <div class="m">\(f(2) = 2-2\ln 2\approx 0.614\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(f(1) = 1-0 = 1\), \(f'(1) = \dfrac{1-2}{1} = -1\).</p>
+  <div class="m">\(y = -1(x-1)+1 = -x+2\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(1-\dfrac{2}{x} = \dfrac{x-2}{x}\) (b) decreasing on \(]0,2]\), increasing on \([2,+\infty[\); min \(2-2\ln 2\approx 0.614\) (c) \(y = -x+2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> ln 1 = 0, so f(1) = 1.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Base e and doubling time", calc=True, syllabus="3p.s7.AN04 3p.s7.AN06") %}
+  <p>In this problem, <i>x</i> is the time in years. Write each function in the form \(K\,e^{ax}\), with <i>a</i> to 3 significant figures.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(500\cdot 1.03^x\)</li>
+  <li><b class="pl">(b)</b>\(80\cdot 0.9^x\)</li>
+  <li><b class="pl">(c)</b>Find the doubling time of the function in (a) and the half-life of the function in (b), to 3 significant figures. Use the unrounded values of <i>a</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(500\,e^{0.0296x}\) (b) \(80\,e^{-0.105x}\) (c) doubling time ≈ 23.4 years, half-life ≈ 6.58 years</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a = ln A; doubling time and half-life</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(a = \ln 1.03\approx 0.0296\): \(500\,e^{0.0296x}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(a = \ln 0.9\approx-0.105\): \(80\,e^{-0.105x}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Use the unrounded values \(a = \ln 1.03\) and \(a = \ln 0.9\).</p>
+  <div class="m">doubling time \(= \dfrac{\ln 2}{\ln 1.03}\approx 23.4\) years</div>
+  <div class="m">half-life \(= \dfrac{\ln 2}{|\ln 0.9|}\approx 6.58\) years</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(500\,e^{0.0296x}\) (b) \(80\,e^{-0.105x}\) (c) doubling time ≈ 23.4 years, half-life ≈ 6.58 years</div>
+  <div class="s67-watch"><b>Watch out:</b> a decay factor below 1 gives a negative a; the half-life uses |a|.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "BAC-style: plant growth", calc=True, syllabus="3p.s7.AN03 3p.s7.AN04 3p.s7.AN07") %}
+  <p>The height of a plant, in cm, <i>x</i> weeks after it is planted out is \(h(x) = 4\ln(x+1)+2\) for \(x\ge 0\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(h(0)\) and \(h(6)\).</li>
+  <li><b class="pl">(b)</b>Find \(h'(x)\) and \(h'(3)\). Say what \(h'(3)\) means for the plant.</li>
+  <li><b class="pl">(c)</b>Explain why the plant grows more and more slowly.</li>
+  <li><b class="pl">(d)</b>Find when the plant reaches 12 cm. Give the exact value and the value to 3 significant figures.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 2 cm and about 9.78 cm (b) \(h'(x) = \dfrac{4}{x+1}\); 1 cm per week (c) \(h'(x)\) is positive and decreases (d) \(x = e^{2.5}-1\approx 11.2\) weeks</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a logarithmic model: values, rate, interpretation, equation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(h(0) = 4\ln 1+2 = 2\), \(h(6) = 4\ln 7+2\approx 9.78\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(h'(x) = \dfrac{4}{x+1}\), \(h'(3) = \dfrac{4}{4} = 1\)</div></li>
+  <li>
+  <p>After 3 weeks the plant is growing at 1 cm per week.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(h'(x) = \dfrac{4}{x+1}\) is positive but gets smaller as <i>x</i> increases: the plant keeps growing, but more slowly.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(4\ln(x+1)+2 = 12\), so \(\ln(x+1) = 2.5\)</div>
+  <div class="m">\(x+1 = e^{2.5}\), so \(x = e^{2.5}-1\approx 11.2\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 2 cm and about 9.78 cm (b) \(h'(x) = \dfrac{4}{x+1}\); 1 cm per week (c) \(h'(x)\) is positive and decreases (d) \(x = e^{2.5}-1\approx 11.2\) weeks</div>
+  <div class="s67-watch"><b>Watch out:</b> h′(3) is a rate in cm per week, not a height.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m3_f3",)) }}
+{% endblock %}

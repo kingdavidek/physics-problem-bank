@@ -1,0 +1,484 @@
+{#- 5p_circles: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V3_Circles_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
+
+{{ S.hero("The equation of a circle from its centre and radius, where a circle cuts the axes, finding the centre and radius by completing the square, and where a circle meets points and lines.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Writing the equation of a circle from its centre and radius", syllabus="5p.s6.GE03", checks=("circle_equation",),
+               graph=("explorer", "circle_eq", "s6_m5_v3"),
+               caption="Set the centre (<i>a</i>, <i>b</i>) and the radius <i>r</i>, then move P round the circle. Its steps across and up from C always give across² + up² = <i>r</i>².", open=True) %}
+  <ul>
+  <li>A <b>circle</b> is the set of all points at the same distance <i>r</i>, the <b>radius</b>, from its <b>centre</b> C.</li>
+  <li>If you are given the centre (<i>a</i>, <i>b</i>) and the radius <i>r</i>, write the equation in the box. A circle centred at the origin O has the equation <span style="white-space:nowrap">x² + y² = r².</span></li>
+  <li>If you are asked for the centre and the radius of <span style="white-space:nowrap">(x − a)² + (y − b)² = r²</span>: take each number in the brackets with its sign changed to get the centre, and take the square root of the number on the right to get the radius.</li>
+  <li>If you are given the centre C and one point P of the circle, the radius is the distance CP (see the lesson on vectors and distance).</li>
+  <li>If you are given the ends A and B of a diameter, the centre is the midpoint of [AB] and the radius is half of AB.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\((x-a)^2+(y-b)^2 = r^2\):</span> centre <span style="white-space:nowrap">\((a,b)\),</span> radius \(r\)<br>Centre O: \(x^2+y^2 = r^2\)<br>Diameter [AB]: centre = midpoint of [AB], \(r^2 = \dfrac{AB^2}{4}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> <span style="white-space:nowrap">\((x+3)^2+(y-1)^2 = 10\):</span> the centre is \((-3,1)\) and the radius is <span style="white-space:nowrap">\(\sqrt{10}\).</span></p>
+  <p><b>Example 2.</b> Centre <span style="white-space:nowrap">\(C(-1,2)\),</span> through <span style="white-space:nowrap">\(P(1,5)\):</span> <span style="white-space:nowrap">\(r^2 = CP^2 = 2^2+3^2 = 13\),</span> so the equation is <span style="white-space:nowrap">\((x+1)^2+(y-2)^2 = 13\).</span></p>
+  <p><b>Example 3.</b> Diameter [AB] with \(A(0,5)\) and <span style="white-space:nowrap">\(B(4,-3)\):</span> the centre is the midpoint <span style="white-space:nowrap">\((2,1)\).</span> <span style="white-space:nowrap">\(AB^2 = 4^2+8^2 = 80\),</span> so \(r^2 = \dfrac{80}{4} = 20\) and the equation is <span style="white-space:nowrap">\((x-2)^2+(y-1)^2 = 20\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the number on the right is <span style="white-space:nowrap">\(r^2\),</span> not <span style="white-space:nowrap">\(r\):</span> a circle of radius 3 has 9 on the right. And \((x+3)^2\) means the centre has <span style="white-space:nowrap">\(x = -3\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give the centre and the radius of <span style="white-space:nowrap">\((x-4)^2+(y+5)^2 = 36\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Centre <span style="white-space:nowrap">\((4,-5)\),</span> radius <span style="white-space:nowrap">\(\sqrt{36} = 6\).</span></details></li>
+  <li>Write the equation of the circle with centre O that passes through <span style="white-space:nowrap">\((3,-1)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(r^2 = 3^2+(-1)^2 = 10\),</span> so <span style="white-space:nowrap">\(x^2+y^2 = 10\).</span></details></li>
+  <li>Write the equation of the circle with diameter [AB], where \(A(1,-1)\) and <span style="white-space:nowrap">\(B(5,3)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Centre <span style="white-space:nowrap">\((3,1)\).</span> <span style="white-space:nowrap">\(AB^2 = 4^2+4^2 = 32\),</span> so <span style="white-space:nowrap">\(r^2 = 8\):</span> <span style="white-space:nowrap">\((x-3)^2+(y-1)^2 = 8\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Where a circle cuts the axes", syllabus="5p.s6.GE03", checks=("axes",),
+               graph=("explorer", "circle_axes", "s6_m5_v3"),
+               caption="Change the centre and the radius. The readout puts <i>y</i> = 0 and <i>x</i> = 0 into the equation: notice when there are two points, one point (the circle touches the axis) or none.") %}
+  <ul>
+  <li>If you are asked where a circle cuts the <i>x</i>-axis, put <i>y</i> = 0 in its equation and solve for <i>x</i>.</li>
+  <li>If you are asked where it cuts the <i>y</i>-axis, put <i>x</i> = 0 and solve for <i>y</i>.</li>
+  <li>Taking a square root gives two signs, so there are often two points. There can be 0, 1 or 2: one point means the circle just touches the axis, and none means it does not reach the axis.</li>
+  </ul>
+  <div class="s67-key">\(x\)-axis: put \(y = 0\)    \(y\)-axis: put \(x = 0\)<br>\((x-a)^2 = k\) with <span style="white-space:nowrap">\(k>0\):</span> \(x = a+\sqrt{k}\) or \(x = a-\sqrt{k}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\((x-1)^2+(y+2)^2 = 8\).</span></p>
+  <p>\(x\)-axis: <span style="white-space:nowrap">\((x-1)^2+4 = 8\),</span> so \((x-1)^2 = 4\) and \(x-1 = 2\) or <span style="white-space:nowrap">\(x-1 = -2\).</span> The points are \((3,0)\) and <span style="white-space:nowrap">\((-1,0)\).</span></p>
+  <p>\(y\)-axis: <span style="white-space:nowrap">\(1+(y+2)^2 = 8\),</span> so \((y+2)^2 = 7\) and <span style="white-space:nowrap">\(y = -2\pm\sqrt{7}\).</span> The points are \((0,-2+\sqrt{7})\) and <span style="white-space:nowrap">\((0,-2-\sqrt{7})\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \((x-1)^2 = 4\) gives \(x-1 = 2\) <b>or</b> <span style="white-space:nowrap">\(x-1 = -2\).</span> Do not forget the negative root.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where the circle \(x^2+(y-3)^2 = 25\) cuts the \(x\)-axis. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(x^2+9 = 25\),</span> so \(x^2 = 16\) and <span style="white-space:nowrap">\(x = \pm 4\):</span> the points \((4,0)\) and <span style="white-space:nowrap">\((-4,0)\).</span></details></li>
+  <li>Does the circle \((x-5)^2+(y-1)^2 = 9\) cut the \(y\)-axis? 
+  <details class="s67-ans"><summary>Answer</summary>\(25+(y-1)^2 = 9\) gives <span style="white-space:nowrap">\((y-1)^2 = -16\),</span> which is impossible. So it does not cut the \(y\)-axis.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Finding the centre and radius by completing the square", syllabus="5p.s6.GE03", checks=("complete_square",),
+               graph=("explorer", "circle_square", "s6_m5_v3"),
+               caption="Change <i>D</i>, <i>E</i> and <i>F</i> in <span style=\"white-space:nowrap\"><i>x</i>² + <i>y</i>² + <i>Dx</i> + <i>Ey</i> + <i>F</i> = 0.</span> The readout completes the square for <i>x</i> and for <i>y</i> and gives the centre and the radius.") %}
+  <p>If the equation is written out, like <span style="white-space:nowrap">x² + y² + Dx + Ey + F = 0,</span> and you are asked for the centre and the radius:</p>
+  <ul>
+  <li><b>Step 1:</b> if the numbers in front of <i>x</i>² and <i>y</i>² are not 1, divide the whole equation by that number (they must be equal).</li>
+  <li><b>Step 2:</b> complete the square for the <i>x</i> terms and for the <i>y</i> terms, with the formula in the box.</li>
+  <li><b>Step 3:</b> move all the numbers to the right-hand side to get <span style="white-space:nowrap">(x − a)² + (y − b)² = r².</span></li>
+  <li><b>Step 4:</b> read the centre and the radius as in Key idea 1.</li>
+  </ul>
+  <div class="s67-key">\(x^2+Dx = \left( x+\dfrac{D}{2}\right)^2-\left( \dfrac{D}{2}\right)^2\)<br>The same for <span style="white-space:nowrap">\(y\):</span> \(y^2+Ey = \left( y+\dfrac{E}{2}\right)^2-\left( \dfrac{E}{2}\right)^2\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> <span style="white-space:nowrap">\(x^2+y^2-10x+4y+20 = 0\).</span> Here \(\dfrac{D}{2} = -5\) and <span style="white-space:nowrap">\(\dfrac{E}{2} = 2\).</span></p>
+  <p>\((x-5)^2-25\) \(+(y+2)^2-4+20 =\) <span class="s67-nw">\(0\),</span> so <span style="white-space:nowrap">\((x-5)^2+(y+2)^2 = 9\).</span> The centre is \((5,-2)\) and the radius is 3.</p>
+  <p><b>Example 2.</b> <span style="white-space:nowrap">\(3x^2+3y^2-6x-24 = 0\).</span> Step 1: divide by 3 to get <span style="white-space:nowrap">\(x^2+y^2-2x-8 = 0\).</span></p>
+  <p><span style="white-space:nowrap">\((x-1)^2-1+y^2-8 = 0\),</span> so <span style="white-space:nowrap">\((x-1)^2+y^2 = 9\).</span> The centre is \((1,0)\) and the radius is 3.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> take away the square you added: <span style="white-space:nowrap">\(x^2-4x = (x-2)^2-4\),</span> not <span style="white-space:nowrap">\((x-2)^2\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the centre and the radius of the circle <span style="white-space:nowrap">\(x^2+y^2+6x-4y-12 = 0\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\((x+3)^2-9\) \(+(y-2)^2-4-12 =\) <span class="s67-nw">\(0\),</span> so <span style="white-space:nowrap">\((x+3)^2+(y-2)^2 = 25\):</span> centre <span style="white-space:nowrap">\((-3,2)\),</span> radius 5.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Deciding whether an equation is a circle, a point or no points", syllabus="5p.s6.GE03", checks=("circle_or_not",),
+               graph=("explorer", "circle_k", "s6_m5_v3"),
+               caption="Change <i>F</i>. While <i>k</i> = 5 − <i>F</i> is positive you see a circle; at <i>F</i> = 5 it shrinks to one point; after that there are no points.") %}
+  <ul>
+  <li>Not every equation <span style="white-space:nowrap">x² + y² + Dx + Ey + F = 0</span> is a circle. Complete the square first (Key idea 3) and look at the number <i>k</i> on the right-hand side.</li>
+  <li>A sum of two squares is never negative, and it is 0 only when both squares are 0. So the sign of <i>k</i> decides, as in the box.</li>
+  </ul>
+  <div class="s67-key">\((x-a)^2+(y-b)^2 = k\)<br><span style="white-space:nowrap">\(k>0\):</span> a circle with radius \(\sqrt{k}\)<br><span style="white-space:nowrap">\(k = 0\):</span> only the point \((a,b)\)<br><span style="white-space:nowrap">\(k&lt;0\):</span> no points</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> <span style="white-space:nowrap">\(x^2+y^2+4x-6y+13 = 0\):</span> \((x+2)^2-4+(y-3)^2-9+13 =\) <span class="s67-nw">\(0\),</span> so <span style="white-space:nowrap">\((x+2)^2+(y-3)^2 = 0\).</span> Only the point <span style="white-space:nowrap">\((-2,3)\).</span></p>
+  <p><b>Example 2.</b> <span style="white-space:nowrap">\(x^2+y^2-2y+5 = 0\):</span> <span style="white-space:nowrap">\(x^2+(y-1)^2-1+5 = 0\),</span> so <span style="white-space:nowrap">\(x^2+(y-1)^2 = -4\).</span> No points.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a negative number on the right does not give a negative radius. It means that there are no points.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Decide whether \(x^2+y^2-6x+9 = 0\) describes a circle, a single point or no points. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\((x-3)^2-9+y^2+9 = 0\),</span> so <span style="white-space:nowrap">\((x-3)^2+y^2 = 0\):</span> only the point <span style="white-space:nowrap">\((3,0)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Deciding whether a point is inside, on or outside a circle", syllabus="5p.s6.GE03 5p.s6.GE02", checks=("inside_outside",),
+               graph=("explorer", "circle_pos", "s6_m5_v3"),
+               caption="Move P. The readout puts its coordinates into the left-hand side of the equation and compares the result with <i>r</i>² = 6.25.") %}
+  <p>If you are asked whether a point P is inside, on or outside the circle <span style="white-space:nowrap">(x − a)² + (y − b)² = r²:</span></p>
+  <ul>
+  <li><b>Step 1:</b> put the coordinates of P into the left-hand side.</li>
+  <li><b>Step 2:</b> compare the answer with <i>r</i>², using the box.</li>
+  </ul>
+  <p>This is the same as comparing the distance CP from the centre with the radius, but without square roots.</p>
+  <div class="s67-key"><span style="white-space:nowrap">\((x-a)^2+(y-b)^2&lt;r^2\):</span> P is inside \((CP&lt;r)\)<br><span style="white-space:nowrap">\((x-a)^2+(y-b)^2 = r^2\):</span> P is on the circle \((CP = r)\)<br><span style="white-space:nowrap">\((x-a)^2+(y-b)^2>r^2\):</span> P is outside \((CP>r)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The circle <span style="white-space:nowrap">\((x+1)^2+(y-2)^2 = 10\).</span></p>
+  <p><span style="white-space:nowrap">\(P(2,3)\):</span> <span style="white-space:nowrap">\(3^2+1^2 = 10\),</span> so P is on the circle.</p>
+  <p><span style="white-space:nowrap">\(Q(0,0)\):</span> <span style="white-space:nowrap">\(1^2+(-2)^2 = 5&lt;10\),</span> so Q is inside.</p>
+  <p><span style="white-space:nowrap">\(R(3,-1)\):</span> <span style="white-space:nowrap">\(4^2+(-3)^2 = 25>10\),</span> so R is outside.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> compare with <span style="white-space:nowrap">\(r^2\),</span> not with <span style="white-space:nowrap">\(r\).</span> For a radius of 5, compare with 25.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Decide whether the point \(A(4,1)\) is inside, on or outside the circle <span style="white-space:nowrap">\(x^2+(y+2)^2 = 20\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(4^2+3^2 = 25>20\),</span> so A is outside.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(6, "Where a line meets a circle; tangents", syllabus="5p.s6.GE03", checks=("line_circle",),
+               graph=("explorer", "circle_line", "s6_m5_v3"),
+               caption="Slide the line <span style=\"white-space:nowrap\"><i>x</i> + 2<i>y</i> = <i>c</i>.</span> The readout puts <span style=\"white-space:nowrap\"><i>x</i> = <i>c</i> − 2<i>y</i></span> into the circle's equation: two solutions, one solution (a tangent, at <i>c</i> = 5 and <i>c</i> = −5) or none.") %}
+  <p>If you are asked where a line meets a circle:</p>
+  <ul>
+  <li><b>Step 1:</b> make <i>x</i> or <i>y</i> the subject of the line's equation.</li>
+  <li><b>Step 2:</b> put it into the circle's equation.</li>
+  <li><b>Step 3:</b> solve the quadratic equation.</li>
+  <li><b>Step 4:</b> put each answer into the line's equation to get the other coordinate.</li>
+  </ul>
+  <p>The number of solutions tells you how the line and the circle meet (see the box). A line that touches the circle at exactly one point is a <b>tangent</b>, and that point is the <b>point of contact</b>.</p>
+  <div class="s67-key">Two solutions: two points, the line cuts the circle<br>One solution: one point, the line is a tangent<br>No solution: the line and the circle do not meet</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(x^2+y^2 = 10\) and <span style="white-space:nowrap">\(y = x+2\).</span></p>
+  <p>Step 2: <span style="white-space:nowrap">\(x^2+(x+2)^2 = 10\).</span> Step 3: <span style="white-space:nowrap">\(2x^2+4x-6 = 0\),</span> so \(x^2+2x-3 = 0\) and <span style="white-space:nowrap">\((x+3)(x-1) = 0\):</span> \(x = 1\) or <span style="white-space:nowrap">\(x = -3\).</span></p>
+  <p>Step 4: the points are \((1,3)\) and <span style="white-space:nowrap">\((-3,-1)\).</span></p>
+  <p><b>Example 2 (a tangent).</b> \(x+2y = 5\) and <span style="white-space:nowrap">\(x^2+y^2 = 5\).</span> Step 1: <span style="white-space:nowrap">\(x = 5-2y\).</span></p>
+  <p>Steps 2 and 3: <span style="white-space:nowrap">\((5-2y)^2+y^2 = 5\),</span> so <span style="white-space:nowrap">\(5y^2-20y+20 = 0\),</span> \(y^2-4y+4 = 0\) and <span style="white-space:nowrap">\((y-2)^2 = 0\).</span> There is one solution, <span style="white-space:nowrap">\(y = 2\).</span></p>
+  <p>Step 4: <span style="white-space:nowrap">\(x = 5-4 = 1\).</span> The line is a tangent, and the point of contact is <span style="white-space:nowrap">\((1,2)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> put each answer into the line's equation, not the circle's. The circle's equation gives extra points that are not on the line.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where the line \(y = 2x\) meets the circle <span style="white-space:nowrap">\(x^2+y^2 = 20\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(x^2+4x^2 = 20\),</span> so \(x^2 = 4\) and <span style="white-space:nowrap">\(x = \pm 2\):</span> the points \((2,4)\) and <span style="white-space:nowrap">\((-2,-4)\).</span></details></li>
+  <li>How many points do the line \(y = 5\) and the circle \(x^2+y^2 = 16\) have in common? 
+  <details class="s67-ans"><summary>Answer</summary>\(x^2+25 = 16\) gives <span style="white-space:nowrap">\(x^2 = -9\):</span> no solution, so none.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Writing equations", syllabus="5p.s6.GE03") %}
+  <p>Write the equation of the circle with</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>centre <span style="white-space:nowrap">\((3,-2)\),</span> radius 4;</li>
+  <li><b class="pl">(b)</b>centre O, radius <span style="white-space:nowrap">\(\sqrt{7}\);</span></li>
+  <li><b class="pl">(c)</b>centre <span style="white-space:nowrap">\((-1,0)\),</span> radius <span style="white-space:nowrap">\(\frac{1}{2}\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \((x-3)^2+(y+2)^2 = 16\) (b) \(x^2+y^2 = 7\) (c) \((x+1)^2+y^2 = \frac{1}{4}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">equation from the centre and the radius</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(a = 3\),</span> <span style="white-space:nowrap">\(b = -2\),</span> <span style="white-space:nowrap">\(r^2 = 16\):</span> <span style="white-space:nowrap">\((x-3)^2+(y+2)^2 = 16\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Centre O and <span style="white-space:nowrap">\(r^2 = (\sqrt{7})^2 = 7\):</span> <span style="white-space:nowrap">\(x^2+y^2 = 7\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(a = -1\),</span> <span style="white-space:nowrap">\(b = 0\),</span> \(r^2 =\) \(\left( \frac{1}{2}\right)^2 =\) \(\frac{1}{4}\): <span style="white-space:nowrap">\((x+1)^2+y^2 = \frac{1}{4}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \((x-3)^2+(y+2)^2 = 16\) (b) \(x^2+y^2 = 7\) (c) \((x+1)^2+y^2 = \frac{1}{4}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the right-hand side is <span style="white-space:nowrap">\(r^2\):</span> 16 in (a), not 4.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Reading centre and radius", syllabus="5p.s6.GE03") %}
+  <p>Give the centre and the radius of each circle.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\((x+1)^2+(y-4)^2 = 9\)</li>
+  <li><b class="pl">(b)</b>\(x^2+(y+2)^2 = 5\)</li>
+  <li><b class="pl">(c)</b>\(\left( x-\frac{1}{2}\right)^2+y^2 = 1\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) centre <span style="white-space:nowrap">\((-1,4)\),</span> radius 3 (b) centre <span style="white-space:nowrap">\((0,-2)\),</span> radius \(\sqrt{5}\) (c) centre <span style="white-space:nowrap">\(\left( \frac{1}{2},0\right)\),</span> radius 1</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">centre and radius from the equation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Change the signs of the numbers in the brackets: centre <span style="white-space:nowrap">\((-1,4)\).</span> Radius <span style="white-space:nowrap">\(\sqrt{9} = 3\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(x^2 = (x-0)^2\):</span> centre <span style="white-space:nowrap">\((0,-2)\).</span> Radius <span style="white-space:nowrap">\(\sqrt{5}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Centre <span style="white-space:nowrap">\(\left( \frac{1}{2},0\right)\).</span> Radius <span style="white-space:nowrap">\(\sqrt{1} = 1\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) centre <span style="white-space:nowrap">\((-1,4)\),</span> radius 3 (b) centre <span style="white-space:nowrap">\((0,-2)\),</span> radius \(\sqrt{5}\) (c) centre <span style="white-space:nowrap">\(\left( \frac{1}{2},0\right)\),</span> radius 1</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Completing the square", syllabus="5p.s6.GE03") %}
+  <p>Find the centre and the radius of each circle.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(x^2+y^2-6x+2y-15 = 0\)</li>
+  <li><b class="pl">(b)</b>\(x^2+y^2+8x-4y+11 = 0\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) centre <span style="white-space:nowrap">\((3,-1)\),</span> radius 5 (b) centre <span style="white-space:nowrap">\((-4,2)\),</span> radius 3</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">centre and radius from the written-out equation</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(x^2+y^2-6x+2y-15 = 0\)</li>
+  <li>
+  <p>\(x^2-6x = (x-3)^2-9\) and <span style="white-space:nowrap">\(y^2+2y = (y+1)^2-1\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\((x-3)^2-9+(y+1)^2-1-15 = 0\),</span> so <span style="white-space:nowrap">\((x-3)^2+(y+1)^2 = 25\).</span></p></li>
+  <li>
+  <p>Centre <span style="white-space:nowrap">\((3,-1)\),</span> radius <span style="white-space:nowrap">\(\sqrt{25} = 5\).</span></p></li>
+  <li class="part">(b) \(x^2+y^2+8x-4y+11 = 0\)</li>
+  <li>
+  <p>\(x^2+8x = (x+4)^2-16\) and <span style="white-space:nowrap">\(y^2-4y = (y-2)^2-4\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\((x+4)^2-16+(y-2)^2-4+11 = 0\),</span> so <span style="white-space:nowrap">\((x+4)^2+(y-2)^2 = 9\).</span></p></li>
+  <li>
+  <p>Centre <span style="white-space:nowrap">\((-4,2)\),</span> radius <span style="white-space:nowrap">\(\sqrt{9} = 3\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) centre <span style="white-space:nowrap">\((3,-1)\),</span> radius 5 (b) centre <span style="white-space:nowrap">\((-4,2)\),</span> radius 3</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "A circle with 2x² + 2y²", syllabus="5p.s6.GE03") %}
+  <p>Find the centre and the radius of the circle <span style="white-space:nowrap">\(2x^2+2y^2-8x+12y-6 = 0\).</span></p>
+  {% call S.reveal("Answers") %}<p>centre <span style="white-space:nowrap">\((2,-3)\),</span> radius 4</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">divide first, then complete the square</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Divide the whole equation by 2: <span style="white-space:nowrap">\(x^2+y^2-4x+6y-3 = 0\).</span></p></li>
+  <li>
+  <p>\(x^2-4x = (x-2)^2-4\) and <span style="white-space:nowrap">\(y^2+6y = (y+3)^2-9\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\((x-2)^2-4+(y+3)^2-9-3 = 0\),</span> so <span style="white-space:nowrap">\((x-2)^2+(y+3)^2 = 16\).</span></p></li>
+  <li>
+  <p>Centre <span style="white-space:nowrap">\((2,-3)\),</span> radius <span style="white-space:nowrap">\(\sqrt{16} = 4\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> centre <span style="white-space:nowrap">\((2,-3)\),</span> radius 4</div>
+  <div class="s67-watch"><b>Watch out:</b> divide every term by 2, including the number <span style="white-space:nowrap">\(-6\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Circle or not?", syllabus="5p.s6.GE03") %}
+  <p>Decide whether each equation describes a circle, a single point or no points. For a circle, give its centre and radius.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(x^2+y^2-2x+4y+5 = 0\)</li>
+  <li><b class="pl">(b)</b>\(x^2+y^2+6x+10 = 0\)</li>
+  <li><b class="pl">(c)</b>\(x^2+y^2-4x = 0\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) only the point \((1,-2)\) (b) no points (c) a circle, centre <span style="white-space:nowrap">\((2,0)\),</span> radius 2</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the sign of the number on the right</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(x^2+y^2-2x+4y+5 = 0\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\((x-1)^2-1+(y+2)^2-4+5 = 0\),</span> so <span style="white-space:nowrap">\((x-1)^2+(y+2)^2 = 0\).</span></p></li>
+  <li>
+  <p>The number on the right is 0: only the point <span style="white-space:nowrap">\((1,-2)\).</span></p></li>
+  <li class="part">(b) \(x^2+y^2+6x+10 = 0\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\((x+3)^2-9+y^2+10 = 0\),</span> so <span style="white-space:nowrap">\((x+3)^2+y^2 = -1\).</span></p></li>
+  <li>
+  <p>A sum of squares is never negative: no points.</p></li>
+  <li class="part">(c) \(x^2+y^2-4x = 0\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\((x-2)^2-4+y^2 = 0\),</span> so <span style="white-space:nowrap">\((x-2)^2+y^2 = 4\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(4>0\):</span> a circle with centre \((2,0)\) and radius <span style="white-space:nowrap">\(\sqrt{4} = 2\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) only the point \((1,-2)\) (b) no points (c) a circle, centre <span style="white-space:nowrap">\((2,0)\),</span> radius 2</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Through a point", syllabus="5p.s6.GE03 5p.s6.GE02") %}
+  <p>Find the equation of the circle with centre \((1,2)\) that passes through <span style="white-space:nowrap">\((4,6)\).</span></p>
+  {% call S.reveal("Answers") %}<p>\((x-1)^2+(y-2)^2 = 25\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">radius as a distance</p>
+  <ol class="s67-steps">
+  <li>
+  <p>The radius is the distance from the centre \((1,2)\) to <span style="white-space:nowrap">\((4,6)\):</span> \(r^2 =\) \((4-1)^2+(6-2)^2 =\) \(9+16 =\) <span class="s67-nw">\(25\).</span></p></li>
+  <li>
+  <p>So the equation is <span style="white-space:nowrap">\((x-1)^2+(y-2)^2 = 25\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \((x-1)^2+(y-2)^2 = 25\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "From a diameter", syllabus="5p.s6.GE03 5p.s6.GE02") %}
+  <p>\(A(-1,3)\) and \(B(5,-5)\) are the ends of a diameter. Find the equation of the circle.</p>
+  {% call S.reveal("Answers") %}<p>\((x-2)^2+(y+1)^2 = 25\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">midpoint and half the length</p>
+  <ol class="s67-steps">
+  <li>
+  <p>The centre is the midpoint of [AB]: \(\left( \frac{-1+5}{2},\frac{3+(-5)}{2}\right) = (2,-1)\).</p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(AB^2 = 6^2+(-8)^2 = 100\),</span> so \(AB = 10\) and <span style="white-space:nowrap">\(r = 5\).</span></p></li>
+  <li>
+  <p>So the equation is <span style="white-space:nowrap">\((x-2)^2+(y+1)^2 = 25\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \((x-2)^2+(y+1)^2 = 25\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the radius is half of AB: 5, not 10.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Position of points", syllabus="5p.s6.GE03") %}
+  <p>Decide whether each point is inside, on or outside the circle <span style="white-space:nowrap">\((x-2)^2+(y+1)^2 = 25\).</span></p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(P(5,3)\)</li>
+  <li><b class="pl">(b)</b>\(Q(0,0)\)</li>
+  <li><b class="pl">(c)</b>\(R(8,2)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) on the circle (b) inside (c) outside</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">compare with r²</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Put each point into \((x-2)^2+(y+1)^2\) and compare with <span style="white-space:nowrap">\(r^2 = 25\).</span></p></li>
+  <li class="part">(a) \(P(5,3)\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(3^2+4^2 = 25\):</span> P is on the circle.</p></li>
+  <li class="part">(b) \(Q(0,0)\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\((-2)^2+1^2 = 5&lt;25\):</span> Q is inside.</p></li>
+  <li class="part">(c) \(R(8,2)\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(6^2+3^2 = 45>25\):</span> R is outside.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) on the circle (b) inside (c) outside</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Meeting the axes", syllabus="5p.s6.GE03") %}
+  <p>The circle \((x-3)^2+(y-2)^2 = 13\) is given.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find where it cuts the <i>x</i>-axis.</li>
+  <li><b class="pl">(b)</b>Find where it cuts the <i>y</i>-axis.</li>
+  <li><b class="pl">(c)</b>Which point is in both of your answers? Show that it lies on the circle.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \((0,0)\) and \((6,0)\) (b) \((0,0)\) and \((0,4)\) (c) the origin <span style="white-space:nowrap">\(O(0,0)\),</span> which lies on the circle</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">put y = 0 or x = 0</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Put <span style="white-space:nowrap">\(y = 0\):</span> <span style="white-space:nowrap">\((x-3)^2+4 = 13\),</span> so <span style="white-space:nowrap">\((x-3)^2 = 9\).</span></p></li>
+  <li>
+  <p>\(x-3 = 3\) or <span style="white-space:nowrap">\(x-3 = -3\),</span> so \(x = 6\) or <span style="white-space:nowrap">\(x = 0\):</span> the points \((0,0)\) and <span style="white-space:nowrap">\((6,0)\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Put <span style="white-space:nowrap">\(x = 0\):</span> <span style="white-space:nowrap">\(9+(y-2)^2 = 13\),</span> so <span style="white-space:nowrap">\((y-2)^2 = 4\).</span></p></li>
+  <li>
+  <p>\(y-2 = 2\) or <span style="white-space:nowrap">\(y-2 = -2\),</span> so \(y = 4\) or <span style="white-space:nowrap">\(y = 0\):</span> the points \((0,0)\) and <span style="white-space:nowrap">\((0,4)\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The origin \(O(0,0)\) is in both answers.</p></li>
+  <li>
+  <p>Check: <span style="white-space:nowrap">\((0-3)^2+(0-2)^2 = 9+4 = 13\),</span> so O lies on the circle.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \((0,0)\) and \((6,0)\) (b) \((0,0)\) and \((0,4)\) (c) the origin <span style="white-space:nowrap">\(O(0,0)\),</span> which lies on the circle</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Line meets circle", syllabus="5p.s6.GE03") %}
+  <p>Find the points where the line \(y = x+1\) meets the circle <span style="white-space:nowrap">\(x^2+y^2 = 25\).</span></p>
+  {% call S.reveal("Answers") %}<p>\((3,4)\) and \((-4,-3)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">substitute and solve</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Put \(y = x+1\) into the circle: <span style="white-space:nowrap">\(x^2+(x+1)^2 = 25\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(2x^2+2x-24 = 0\),</span> so \(x^2+x-12 = 0\) and <span style="white-space:nowrap">\((x+4)(x-3) = 0\).</span></p></li>
+  <li>
+  <p>\(x = 3\) or <span style="white-space:nowrap">\(x = -4\).</span></p></li>
+  <li>
+  <p>In the line's equation: \(x = 3\) gives <span style="white-space:nowrap">\(y = 4\),</span> and \(x = -4\) gives <span style="white-space:nowrap">\(y = -3\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \((3,4)\) and \((-4,-3)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "A tangent", syllabus="5p.s6.GE03") %}
+  <p>Show that the line \(3x+4y = 25\) is a tangent to the circle <span style="white-space:nowrap">\(x^2+y^2 = 25\),</span> and find the point of contact.</p>
+  {% call S.reveal("Answers") %}<p>one solution, so a tangent; point of contact \((3,4)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">exactly one solution</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Make \(y\) the subject: <span style="white-space:nowrap">\(y = \dfrac{25-3x}{4}\).</span></p></li>
+  <li>
+  <p>Put it into the circle: <span style="white-space:nowrap">\(x^2+\dfrac{(25-3x)^2}{16} = 25\).</span></p></li>
+  <li>
+  <p>Multiply by 16: <span style="white-space:nowrap">\(16x^2+625-150x+9x^2 = 400\),</span> so <span style="white-space:nowrap">\(25x^2-150x+225 = 0\).</span></p></li>
+  <li>
+  <p>Divide by 25: <span style="white-space:nowrap">\(x^2-6x+9 = 0\),</span> so <span style="white-space:nowrap">\((x-3)^2 = 0\).</span></p></li>
+  <li>
+  <p>There is exactly one solution, <span style="white-space:nowrap">\(x = 3\),</span> so the line is a tangent.</p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(y = \dfrac{25-9}{4} = 4\):</span> the point of contact is <span style="white-space:nowrap">\((3,4)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> one solution, so a tangent; point of contact \((3,4)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a circle through three points", syllabus="5p.s6.GE03 5p.s6.GE02") %}
+  <p>The points <span style="white-space:nowrap">\(A(1,1)\),</span> \(B(5,1)\) and \(C(1,7)\) are given.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that triangle ABC is right-angled at A.</li>
+  <li><b class="pl">(b)</b>M is the midpoint of [BC]. Show that M is the same distance from A, B and C, and find the equation of the circle through A, B and C.</li>
+  <li><b class="pl">(c)</b>Find where this circle cuts the <i>y</i>-axis.</li>
+  <li><b class="pl">(d)</b>Show that \(D(5,7)\) also lies on the circle. What type of quadrilateral is ABDC? Justify your answer.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(AB^2+AC^2 = BC^2\) (b) <span style="white-space:nowrap">\(MA^2 = MB^2 = MC^2 = 13\);</span> \((x-3)^2+(y-4)^2 = 13\) (c) \((0,2)\) and \((0,6)\) (d) D is on the circle; ABDC is a rectangle</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distances, equation, axes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(AB^2 = 4^2+0^2 = 16\),</span> \(AC^2 = 0^2+6^2 = 36\) and <span style="white-space:nowrap">\(BC^2 = (-4)^2+6^2 = 52\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(16+36 = 52\),</span> so <span style="white-space:nowrap">\(AB^2+AC^2 = BC^2\).</span> By Pythagoras, the angle at A is a right angle.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(M =\) \(\left( \frac{5+1}{2},\frac{1+7}{2}\right) =\) \((3,4)\).</p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(MA^2 = (-2)^2+(-3)^2 = 13\),</span> \(MB^2 = 2^2+(-3)^2 = 13\) and <span style="white-space:nowrap">\(MC^2 = (-2)^2+3^2 = 13\).</span></p></li>
+  <li>
+  <p>M is the same distance \(\sqrt{13}\) from A, B and C, so the circle has centre M and <span style="white-space:nowrap">\(r^2 = 13\):</span> <span style="white-space:nowrap">\((x-3)^2+(y-4)^2 = 13\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Put <span style="white-space:nowrap">\(x = 0\):</span> <span style="white-space:nowrap">\(9+(y-4)^2 = 13\),</span> so <span style="white-space:nowrap">\((y-4)^2 = 4\).</span></p></li>
+  <li>
+  <p>\(y-4 = 2\) or <span style="white-space:nowrap">\(y-4 = -2\):</span> the points \((0,2)\) and <span style="white-space:nowrap">\((0,6)\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span style="white-space:nowrap">\((5-3)^2+(7-4)^2 = 4+9 = 13\),</span> so D lies on the circle.</p></li>
+  <li>
+  <p>\(\vec{AB} = \left( \begin{array}{c}4 \\ 0\end{array}\right)\) and \(\vec{CD} = \left( \begin{array}{c}4 \\ 0\end{array}\right)\) are equal, so ABDC is a parallelogram.</p></li>
+  <li>
+  <p>It has a right angle at A (part (a)), so ABDC is a rectangle.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(AB^2+AC^2 = BC^2\) (b) <span style="white-space:nowrap">\(MA^2 = MB^2 = MC^2 = 13\);</span> \((x-3)^2+(y-4)^2 = 13\) (c) \((0,2)\) and \((0,6)\) (d) D is on the circle; ABDC is a rectangle</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_v3",)) }}
+{% endblock %}

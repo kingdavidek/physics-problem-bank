@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Polynomials – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Terms, coefficients and like terms; adding, subtracting and multiplying polynomials; factorising; and the special products (a ± b)² and (a + b)(a − b).") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.A18 4p.s4.A20 6p.s4.A19">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Terms, coefficients and like terms</summary>
+  <div class="lesson-section-body">
+    <p>In \(4x^3 - 2x + 7\) the <strong>terms</strong> are \(4x^3\), \(-2x\) and 7. The <strong>coefficient</strong> of x is −2, the constant term is 7, and the highest power, 3, is the <strong>degree</strong>.</p>
+    <p><strong>Like terms</strong> have the same letters with the same powers: \(3x^2\) and \(-5x^2\) are like terms and add to \(-2x^2\); \(3x^2\) and \(3x\) are not. Expressions are <strong>equivalent</strong> when they give the same value for every x.</p>
+    <p>A polynomial can have more than one variable, such as \(2a^2b + ab - 3b\); the same rules for like terms apply.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Simplify \(3x^2 + 5x - x^2 + 2x\).</p>
+        <button class="btn mcq-btn" data-letter="A">\(9x^2\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(2x^2 + 7x\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(4x^2 + 7x\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(2x^4 + 7x\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A19 6p.s4.A19">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Adding, subtracting and multiplying</summary>
+  <div class="lesson-section-body">
+    <p>Collect like terms and write the result from the highest power down. A minus sign in front of a bracket changes every sign inside it. To multiply, multiply every term of the first bracket by every term of the second.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \((2x^2 - 3x + 1) - (x^2 + x - 4) = x^2 - 4x + 5\).</p>
+      <p><strong>Example.</strong> \((x + 2)(x^2 - x + 3) = x^3 - x^2 + 3x + 2x^2 - 2x + 6 = x^3 + x^2 + x + 6\).</p>
+    </div>
+    <p>A CAS (GeoGebra's <code>Expand</code>, for instance) checks an expansion: it should print the same polynomial.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Expand \((2x - 1)(x + 3)\).</p>
+        <button class="btn mcq-btn" data-letter="A">\(2x^2 - 3\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(2x^2 + 5x + 3\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(2x^2 + 5x - 3\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(2x^2 + 7x - 3\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A21 6p.s4.A19">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Factorising by a common factor</summary>
+  <div class="lesson-section-body">
+    <p>Factorising is expanding backwards. Take out the largest factor that every term shares, numbers and letters together.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(6x^2 + 9x = 3x(2x + 3)\), \(4x^2 + 12x = 4x(x + 3)\) and \(10x^2 + 5x = 5x(2x + 1)\). Expanding each answer gives back the start.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Which is \(8x^2 - 12x\) factorised fully?</p>
+        <button class="btn mcq-btn" data-letter="A">\(4(2x^2 - 3x)\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(2x(4x - 6)\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(x(8x - 12)\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(4x(2x - 3)\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A22 6p.s4.A19">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Factorising x² + (a + b)x + ab</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(x^2 + ax + bx + ab = x(x + a) + b(x + a) = (x + a)(x + b)\)</p>
+    <p>So to factorise \(x^2 + sx + t\), look for two numbers with product t and sum s.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(x^2 + 7x + 12\): 3 and 4 have product 12 and sum 7, so it is \((x + 3)(x + 4)\). \(x^2 - x - 6\): −3 and 2 have product −6 and sum −1, so it is \((x - 3)(x + 2)\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>Factorise \(x^2 + 2x - 15\).</p>
+        <button class="btn mcq-btn" data-letter="A">\((x + 5)(x - 3)\)</button>
+        <button class="btn mcq-btn" data-letter="B">\((x - 5)(x + 3)\)</button>
+        <button class="btn mcq-btn" data-letter="C">\((x + 15)(x - 1)\)</button>
+        <button class="btn mcq-btn" data-letter="D">\((x - 5)(x - 3)\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A23 6p.s4.A19">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Special products</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\((a + b)^2 = a^2 + 2ab + b^2\) &nbsp;·&nbsp; \((a - b)^2 = a^2 - 2ab + b^2\) &nbsp;·&nbsp; \((a + b)(a - b) = a^2 - b^2\)</p>
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="312" viewBox="0 0 260 250" role="img" aria-label="A square of side a + b cut into a square a², two rectangles ab and a square b².">
+        <rect x="30" y="20" width="140" height="140" fill="#1a6fa8" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="170" y="20" width="60" height="140" fill="#a13544" fill-opacity="0.15" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="30" y="160" width="140" height="60" fill="#a13544" fill-opacity="0.15" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="170" y="160" width="60" height="60" fill="#059669" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/>
+        <text x="100" y="95" font-size="18" text-anchor="middle" fill="currentColor">a²</text>
+        <text x="200" y="95" font-size="16" text-anchor="middle" fill="currentColor">ab</text>
+        <text x="100" y="195" font-size="16" text-anchor="middle" fill="currentColor">ab</text>
+        <text x="200" y="195" font-size="16" text-anchor="middle" fill="currentColor">b²</text>
+        <text x="100" y="14" font-size="14" text-anchor="middle" fill="currentColor">a</text>
+        <text x="200" y="14" font-size="14" text-anchor="middle" fill="currentColor">b</text>
+        <text x="20" y="95" font-size="14" text-anchor="middle" fill="currentColor">a</text>
+        <text x="20" y="195" font-size="14" text-anchor="middle" fill="currentColor">b</text>
+        <text x="130" y="242" font-size="13" text-anchor="middle" fill="currentColor">(a + b)² = a² + 2ab + b²</text>
+      </svg>
+    </figure>
+    <p>They make mental products quick: \(19 \times 21 = (20 - 1)(20 + 1) = 400 - 1 = 399\), and \(51^2 = 2500 + 100 + 1 = 2601\). A common slip: \((a + b)^2\) is not \(a^2 + b^2\).</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>What is \(49 \times 51\)?</p>
+        <button class="btn mcq-btn" data-letter="A">2401</button>
+        <button class="btn mcq-btn" data-letter="B">2499</button>
+        <button class="btn mcq-btn" data-letter="C">2501</button>
+        <button class="btn mcq-btn" data-letter="D">2599</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Words</h4>
+      <ul>
+        <li>Term, coefficient, constant, degree</li>
+        <li>Like terms: same letters, same powers</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Factorising</h4>
+      <ul>
+        <li>Common factor first</li>
+        <li>\(x^2 + sx + t\): product t, sum s</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Special products</h4>
+      <ul>
+        <li>\((a \pm b)^2 = a^2 \pm 2ab + b^2\)</li>
+        <li>\((a + b)(a - b) = a^2 - b^2\)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

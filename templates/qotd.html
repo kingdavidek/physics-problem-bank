@@ -8,7 +8,7 @@
 <div class="page-shell">
 <div class="lesson-hero qotd-hero">
     <h1>Question of the day</h1>
-    <p class="hero-sub">{{ daily.topic_name }} — one difficult MCQ, same for everyone today</p>
+    <p class="hero-sub">{{ daily.topic_name }} — one difficult MCQ{% if daily.track_label %} from {{ daily.track_label }}{% endif %}</p>
     <nav class="segmented-control segmented-control--links" aria-label="QOTD board">
         <a href="{{ url_for('qotd_page', board='today') }}"
            class="{% if board != 'week' %}is-active{% endif %}">Today</a>
@@ -25,6 +25,17 @@
             <strong>{{ daily.day_key }}</strong>
             <span class="profile-list-meta">Resets at midnight UTC</span>
         </div>
+        {# Each course has its own question (docs/EURSC_MATHS_S4_S5_PLAN.md, section 18). #}
+        <form method="POST" action="{{ url_for('qotd_track') }}" class="qotd-track-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="qotd-track">Course</label>
+            <select name="track" id="qotd-track">
+                {% for key, label in track_choices %}
+                <option value="{{ key }}"{% if key == track %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-secondary btn-sm">Change</button>
+        </form>
         {% if attempt %}
         <span class="qotd-result-badge" aria-label="{% if attempt.correct %}Correct{% else %}Incorrect{% endif %}">{% if attempt.correct %}✓{% else %}✗{% endif %}</span>
         {% endif %}
@@ -37,6 +48,11 @@
             <button type="button" class="btn mcq-btn{% if opt[0] == problem.correct_answer %} is-correct{% elif opt[0] == attempt.answer %} is-wrong{% endif %}" disabled>{{ opt | safe }}</button>
             {% endfor %}
         </div>
+        {% if daily.track != track %}
+        {% for key, label in track_choices if key == track %}
+        <p class="profile-list-meta">From tomorrow your question comes from {{ label }}.</p>
+        {% endfor %}
+        {% endif %}
         <p class="{% if attempt.correct %}flash-success{% else %}error{% endif %}">
             You answered <strong>{{ attempt.answer }}</strong>
             {% if attempt.correct %}— correct!{% else %}— not quite. The answer is {{ problem.correct_answer }}.{% endif %}
@@ -62,6 +78,7 @@
         {% else %}
         <form method="POST" class="auth-form">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="track" value="{{ daily.track }}">
             <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
                 {% for opt in problem.options %}
                 <label class="privacy-radio">
@@ -122,6 +139,7 @@
     <div class="section-panel-header">Friends — today</div>
     <div class="section-panel-body">
         {% if leaderboard %}
+        <p class="profile-list-meta">Each friend answers the question of their own course.</p>
         <ol class="leaderboard-list">
             {% for item in leaderboard %}
             <li class="leaderboard-item list-row{% if item.rank == 1 %} leaderboard-item--gold{% elif item.rank == 2 %} leaderboard-item--silver{% elif item.rank == 3 %} leaderboard-item--bronze{% endif %}{% if item.is_viewer %} is-viewer{% endif %}">

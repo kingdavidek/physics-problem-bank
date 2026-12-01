@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Organising Data – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Absolute, relative and cumulative frequencies, frequency tables by hand and with a spreadsheet, comparing data sets of different sizes, and stem-and-leaf diagrams.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.S02 6p.s4.S03">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Absolute, relative and cumulative frequency</summary>
+  <div class="lesson-section-body">
+    <ul>
+      <li>The <strong>absolute frequency</strong> is the count.</li>
+      <li>The <strong>relative frequency</strong> is the count divided by the total, as a decimal or a percentage; together they add up to 1 (100%).</li>
+      <li>The <strong>cumulative frequency</strong> is the running total: how many values are at most this one.</li>
+    </ul>
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th>Shoe size</th><th>36</th><th>37</th><th>38</th><th>39</th><th>40</th></tr></thead>
+      <tbody>
+        <tr><th>Frequency</th><td>3</td><td>5</td><td>8</td><td>6</td><td>3</td></tr>
+        <tr><th>Relative</th><td>12%</td><td>20%</td><td>32%</td><td>24%</td><td>12%</td></tr>
+        <tr><th>Cumulative</th><td>3</td><td>8</td><td>16</td><td>22</td><td>25</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>In a class of 25, 6 pupils walk to school. What is the relative frequency of walking?</p>
+        <button class="btn mcq-btn" data-letter="A">6%</button>
+        <button class="btn mcq-btn" data-letter="B">0.06</button>
+        <button class="btn mcq-btn" data-letter="C">24%</button>
+        <button class="btn mcq-btn" data-letter="D">0.6</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S03 6p.s4.S04">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Frequency tables by hand and with software</summary>
+  <div class="lesson-section-body">
+    <p>By hand: tally each value, then count. Many different values are grouped into classes of equal width such as \(150 \le h \lt 160\), so that every value falls in exactly one class.</p>
+    <p>In a spreadsheet, <code>=COUNTIF(A2:A31, 38)</code> counts the cells equal to 38 (some spreadsheets separate with a semicolon), and a running total in the next column gives the cumulative frequencies.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>Four classes have frequencies 4, 7, 9 and 5. What is the cumulative frequency of the third class?</p>
+        <button class="btn mcq-btn" data-letter="A">20</button>
+        <button class="btn mcq-btn" data-letter="B">9</button>
+        <button class="btn mcq-btn" data-letter="C">11</button>
+        <button class="btn mcq-btn" data-letter="D">25</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S02 6p.s4.S03">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Comparing data sets</summary>
+  <div class="lesson-section-body">
+    <p>When two groups have different totals, compare relative frequencies, not counts.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> In school P, 12 of 30 teachers cycle to work (40%); in school Q, 15 of 50 (30%). More teachers cycle in Q, but a larger share cycles in P.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Club P: 18 of its 45 members are under 16. Club Q: 20 of its 64. Which club has the larger share under 16?</p>
+        <button class="btn mcq-btn" data-letter="A">Q, because 20 is more than 18</button>
+        <button class="btn mcq-btn" data-letter="B">the shares are equal</button>
+        <button class="btn mcq-btn" data-letter="C">they cannot be compared</button>
+        <button class="btn mcq-btn" data-letter="D">P: 40% against about 31%</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S04 6p.s4.S05">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Stem-and-leaf diagrams</summary>
+  <div class="lesson-section-body">
+    <p>For a small data set, the tens form the <strong>stem</strong> and the units the <strong>leaves</strong>, written in order. Every value stays visible, the shape shows at a glance, and a key gives the unit.</p>
+    <div class="lesson-callout">
+      <pre>2 | 4 7 9
+3 | 0 2 2 5 8
+4 | 1 3 6
+Key: 3 | 2 means 32</pre>
+      <p>These are the 11 values 24, 27, 29, 30, 32, 32, 35, 38, 41, 43, 46; the median, the 6th value, is 32.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>With the key 4 | 2 = 42, which values does the row 5 | 0 3 3 8 hold?</p>
+        <button class="btn mcq-btn" data-letter="A">5, 0, 3, 3, 8</button>
+        <button class="btn mcq-btn" data-letter="B">50, 53, 53, 58</button>
+        <button class="btn mcq-btn" data-letter="C">50, 53, 58</button>
+        <button class="btn mcq-btn" data-letter="D">0.5, 0.3, 0.3, 0.8</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Frequencies</h4>
+      <ul>
+        <li>Relative = count ÷ total</li>
+        <li>Cumulative = running total</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Comparing</h4>
+      <ul>
+        <li>Different totals: use percentages</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Stem and leaf</h4>
+      <ul>
+        <li>Ordered leaves, always a key</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

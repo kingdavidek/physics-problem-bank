@@ -1,0 +1,435 @@
+{#- 3p_area_approximation: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-teal">
+
+{{ S.hero("Why the area under a graph matters, how rectangles and trapezia estimate it, how narrower strips make the estimate better, and how the exact area is written as an integral.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "Why areas matter: the distance from a velocity graph", syllabus="3p.s7.AN09", checks=("vt_area",), origin="written",
+               graph=("explorer", "vt", "3p_area_approximation"),
+               caption="Move the start speed, the change per second and the time <i>T</i>. The shaded region under the velocity–time graph is a rectangle, a triangle or a trapezium, and its area is the distance travelled.", open=True) %}
+  <ul>
+  <li>On a velocity–time graph, the area between the graph and the time axis is the <b>distance travelled</b>. At a constant 20 m/s for 5 s, the region is a rectangle of area 20 × 5 = 100: the distance is 100 m.</li>
+  <li>The units of an area on a graph are the units of the <i>y</i>-axis times those of the <i>x</i>-axis: (m/s) × s = m.</li>
+  <li>When the speed changes steadily, the graph is a straight line and the region is a triangle or a trapezium, so the area is exact (box).</li>
+  <li>When the graph is curved, the area is still the distance, but there is no simple formula for it. The next key ideas estimate it with rectangles and trapezia, and the last one gives its exact value.</li>
+  <li>If you are asked for a distance from a velocity–time graph: <b>Step 1:</b> cut the region into rectangles, triangles and trapezia. <b>Step 2:</b> work out each area. <b>Step 3:</b> add them, and give the unit.</li>
+  </ul>
+  <div class="s67-key">distance = area under the velocity–time graph<br>triangle: \(\frac{1}{2}\times\text{base}\times\text{height}\)   trapezium: \(\frac{a+b}{2}\times\text{width}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A cyclist’s speed rises steadily from 4 m/s to 10 m/s in 6 s. How far does she travel?</p>
+  <p>The region is a trapezium with parallel sides 4 and 10 and width 6: area <span class="s67-nw">\(= \frac{4+10}{2}\times 6 = 42\).</span></p>
+  <p>She travels 42 m.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the area gives metres only if the speed is in m/s and the time in s. With km/h and minutes, change the units first.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A train moves at 30 m/s for 40 s, then slows down steadily to rest in 20 s. How far does it travel? 
+  <details class="s67-ans"><summary>Answer</summary>Rectangle 30 × 40 = 1200 and triangle <span class="s67-nw">\(\frac{1}{2}\times 20\times 30 = 300\):</span> 1500 m.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "The left-rectangle sum with strips of width 1", syllabus="3p.s7.AN09", checks=("left_sum",), origin="written",
+               graph=("explorer", "left3", "3p_area_approximation"),
+               caption="Choose an increasing or a decreasing function and move the start <i>a</i>. The three left rectangles of width 1 are compared with the shaded area under the curve: they stay under an increasing curve and stick out above a decreasing one.") %}
+  <ul>
+  <li>To estimate the area under the graph of a non-negative function <i>f</i> from <i>x</i> = <i>a</i> to <i>x</i> = <i>a</i> + 3, cut the interval into three strips of width 1.</li>
+  <li>On each strip, draw a rectangle whose height is the value of <i>f</i> at the <b>left end</b> of the strip: <span class="s67-nw">\(f(a)\),</span> \(f(a+1)\) and <span class="s67-nw">\(f(a+2)\).</span> The sum of their areas is the <b>left-rectangle sum</b> <i>L</i>.</li>
+  <li>If you are asked for the left-rectangle sum: <b>Step 1:</b> list the left ends <i>a</i>, <i>a</i> + 1, <i>a</i> + 2. <b>Step 2:</b> work out <i>f</i> at each one (the GDC table helps). <b>Step 3:</b> add the areas: each is height × 1 (box).</li>
+  <li>If <i>f</i> is increasing, each left rectangle lies under the graph, so <i>L</i> is too small. If <i>f</i> is decreasing, each one sticks out above it, so <i>L</i> is too big.</li>
+  </ul>
+  <div class="s67-key">\(L = 1\times f(a)+1\times f(a+1)\) \(+1\times f(a+2)\)<br><i>f</i> increasing: <i>L</i> too small   <i>f</i> decreasing: <i>L</i> too big</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Estimate the area under \(f(x) = x^2+1\) from <i>x</i> = 0 to <i>x</i> = 3.</p>
+  <p>Left ends 0, 1, 2: the heights are <span class="s67-nw">\(f(0) = 1\),</span> \(f(1) = 2\) and <span class="s67-nw">\(f(2) = 5\).</span></p>
+  <p><span class="s67-nw">\(L = 1+2+5 = 8\).</span> <i>f</i> is increasing, so the true area is more than 8 (it is 12).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the last strip starts at <i>a</i> + 2. The value \(f(a+3)\) is at a right end: left rectangles do not use it.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Estimate the area under \(f(x) = 10-x^2\) from 0 to 3 with left rectangles of width 1. Too big or too small? 
+  <details class="s67-ans"><summary>Answer</summary>\(f(0)+f(1)+f(2)\) <span class="s67-nw">\(= 10+9+6 = 25\).</span> <i>f</i> is decreasing on [0, 3], so 25 is too big (the area is 21).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "Narrower strips: how the width h changes the estimate", syllabus="3p.s7.AN10", checks=("width_h",), origin="written",
+               graph=("explorer", "width", "3p_area_approximation"),
+               caption="Choose a function and the number of strips <i>n</i> on [0, 6] (width <i>h</i> = 6/<i>n</i>: 6, 3, 2 or 1). The filled rectangles give the left sum <i>L</i> and the dashed ones the right sum <i>R</i>: the area lies between them, and the gap shrinks as <i>h</i> gets smaller.") %}
+  <ul>
+  <li>From <i>x</i> = <i>a</i> to <i>x</i> = <i>a</i> + 6, strips of width <i>h</i> make <i>n</i> = 6/<i>h</i> rectangles: <i>h</i> = 3 gives 2 strips, <i>h</i> = 2 gives 3, <i>h</i> = 1 gives 6.</li>
+  <li>Each rectangle now has area <i>h</i> × height, so the left sum is <i>h</i> times the sum of the left heights (box). The <b>right sum</b> <i>R</i> uses the height at the right end of each strip.</li>
+  <li>If <i>f</i> is increasing, <i>L</i> is too small and <i>R</i> too big, so the area lies between them; if <i>f</i> is decreasing, it is the other way round. Narrower strips bring <i>L</i> and <i>R</i> closer together, so the estimate gets better.</li>
+  <li>If you are asked how the width changes the estimate: <b>Step 1:</b> make a table of <i>f</i> with step <i>h</i> (GDC table). <b>Step 2:</b> work out <i>L</i> and <i>R</i> for each <i>h</i>. <b>Step 3:</b> compare them with each other, and with the exact area if you know it.</li>
+  </ul>
+  <div class="s67-key">\(n = \dfrac{6}{h}\) strips from <i>a</i> to <i>a</i> + 6<br>\(L = h\,[f(a)+f(a+h)\) \(+\dots+f(a+(n-1)h)]\)<br>\(R = h\,[f(a+h)+f(a+2h)\) \(+\dots+f(a+nh)]\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = \frac{x^2}{2}\) from 0 to 6 (the area is 36).</p>
+  <p><i>h</i> = 3: \(L = 3[f(0)+f(3)]\) \(= 3(0+4.5) = 13.5\) and <span class="s67-nw">\(R = 3[f(3)+f(6)] = 67.5\).</span></p>
+  <p><i>h</i> = 2: \(L = 2(0+2+8) = 20\) and <span class="s67-nw">\(R = 2(2+8+18) = 56\).</span></p>
+  <p><i>h</i> = 1: \(L = 27.5\) and <span class="s67-nw">\(R = 45.5\).</span> The area 36 always lies between them, and the gap shrinks as <i>h</i> gets smaller.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> multiply the sum of the heights by <i>h</i>: with <i>h</i> = 2, each rectangle is 2 wide.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For \(f(x) = 12-x\) from 0 to 6, work out <i>L</i> and <i>R</i> with <i>h</i> = 2. The area is 54: which sum is too big? 
+  <details class="s67-ans"><summary>Answer</summary>Heights 12, 10, 8, 6: \(L = 2(12+10+8) = 60\) and <span class="s67-nw">\(R = 2(10+8+6) = 48\).</span> <i>f</i> is decreasing, so <i>L</i> = 60 is too big and <i>R</i> = 48 too small.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "Other shapes: centred rectangles and trapezia", syllabus="3p.s7.AN11", checks=("trapezium_sum",), origin="written",
+               graph=("explorer", "shapes", "3p_area_approximation"),
+               caption="Choose the shape and the number of strips. Under <i>y</i> = <i>x</i>²/2 from 0 to 6 (exact area 36), the centred rectangles and the trapezia are much closer than the left and right rectangles.") %}
+  <ul>
+  <li>A rectangle can take its height at the left end, at the right end or at the <b>middle</b> of its strip. A <b>trapezium</b> joins the two end points of the graph with a straight line, so it follows the graph more closely.</li>
+  <li>The centred sum <i>M</i> uses the heights at the middles of the strips. Each trapezium has area <span class="s67-nw">\(h\times\frac{\text{left height}+\text{right height}}{2}\),</span> so the trapezium sum <i>T</i> is the mean of <i>L</i> and <i>R</i> (box).</li>
+  <li>Under a straight line, the trapezia are exact: the region is itself a trapezium, or a triangle if the line meets the axis.</li>
+  <li>Compare the estimates with the exact value that the GDC (or a CAS) gives: for a curved graph, <i>M</i> and <i>T</i> are usually much closer than <i>L</i> and <i>R</i>.</li>
+  </ul>
+  <div class="s67-key">centred: <span class="s67-nw">\(M = h\,[f(m_1)+f(m_2)+\dots]\),</span> where <span class="s67-nw">\(m_1\),</span> <span class="s67-nw">\(m_2\),</span> … are the middles of the strips<br>trapezia: \(T = \dfrac{L+R}{2}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = \frac{x^2}{2}\) from 0 to 6 with <i>h</i> = 2 (the area is 36).</p>
+  <p>Centred: the middles are 1, 3, 5, so <span class="s67-nw">\(M = 2(0.5+4.5+12.5) = 35\).</span></p>
+  <p>Trapezia: <span class="s67-nw">\(T = \frac{20+56}{2} = 38\).</span> Both are much closer to 36 than <i>L</i> = 20 and <i>R</i> = 56.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> in the trapezium sum the first and the last height count once and the others twice: \(T = \frac{h}{2}[f(a)+2f(a+h)\) \(+\dots+2f(a+(n-1)h)\) <span class="s67-nw">\(+f(a+nh)]\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For \(f(x) = 12-x\) from 0 to 6 with <i>h</i> = 2, work out the trapezium sum. Why is it exact? 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(T = \frac{60+48}{2} = 54\),</span> the exact area: the graph is a straight line, so each strip is exactly a trapezium.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "The exact area is an integral", syllabus="3p.s7.AN12", checks=("integral_area",), origin="written",
+               graph=("explorer", "limit", "3p_area_approximation"),
+               caption="Move the number of strips up to 60. The left and right sums under <i>y</i> = <i>x</i>² + 1 from 0 to 3 close in on 12, the exact area, written as an integral.") %}
+  <ul>
+  <li>As the strips get narrower (<i>h</i> → 0), the left, right, centred and trapezium sums all get closer to one number: the exact area under the graph.</li>
+  <li>This number is written \(\int_a^b f(x)\,dx\) and read “the integral of <i>f</i> from <i>a</i> to <i>b</i>”. The sign ∫ is a long S, for “sum”; <i>f</i>(<i>x</i>) <i>dx</i> recalls a rectangle of height <i>f</i>(<i>x</i>) and a tiny width <i>dx</i>; <i>a</i> and <i>b</i> are the ends.</li>
+  <li>For a non-negative <i>f</i>, \(\int_a^b f(x)\,dx\) is the area between the graph, the <i>x</i>-axis and the lines <i>x</i> = <i>a</i> and <i>x</i> = <i>b</i> (box).</li>
+  <li>If you are asked for an area as an integral: <b>Step 1:</b> check that <i>f</i> is not negative between <i>a</i> and <i>b</i>. <b>Step 2:</b> write the integral with the right ends. <b>Step 3:</b> calculate it with the GDC (its ∫ function). The lesson on primitives and the definite integral finds the exact value by hand.</li>
+  </ul>
+  <div class="s67-key">for \(f(x)\ge 0\) from <i>a</i> to <i>b</i>: area \(= \int_a^b f(x)\,dx\)<br><i>L</i>, <i>R</i>, <i>M</i> and <i>T</i> tend to \(\int_a^b f(x)\,dx\) as <i>h</i> → 0</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Write the area under \(f(x) = x^2+1\) from 0 to 3 as an integral and find it with the GDC.</p>
+  <p>Area <span class="s67-nw">\(= \int_0^3(x^2+1)\,dx = 12\).</span></p>
+  <p>The left sum was 8 with <i>h</i> = 1; it is 11.555 with <i>h</i> = 0.1 and 11.955 with <i>h</i> = 0.01: the sums close in on 12.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> this is for a non-negative <i>f</i>. Where the graph is below the <i>x</i>-axis, the integral counts the area as negative (see the lesson on primitives and the definite integral).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A car’s speed is \(v(t) = 0.3t^2\) m/s for 0 ≤ <i>t</i> ≤ 10. Write the distance travelled as an integral and find it with the GDC. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\int_0^{10}0.3t^2\,dt = 100\),</span> so the car travels 100 m.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "A journey in three parts", syllabus="3p.s7.AN09", origin="written") %}
+  <p>A car speeds up steadily from rest to 15 m/s in 5 s, keeps this speed for 10 s, then slows down steadily to rest in 6 s.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Sketch the velocity–time graph.</li>
+  <li><b class="pl">(b)</b>Find the total distance travelled.</li>
+  <li><b class="pl">(c)</b>Find the average speed for the whole journey.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) a trapezium-shaped graph (b) 232.5 m (c) about 11.1 m/s</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance as an area</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Straight lines from (0, 0) to (5, 15), then to (15, 15), then down to (21, 0).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Triangle: <span class="s67-nw">\(\tfrac{1}{2}\times 5\times 15 = 37.5\).</span> Rectangle: <span class="s67-nw">\(10\times 15 = 150\).</span> Triangle: <span class="s67-nw">\(\tfrac{1}{2}\times 6\times 15 = 45\).</span></p>
+  <div class="m">\[ 37.5+150+45 = 232.5\ \text{m} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \frac{232.5}{21}\approx 11.1\ \text{m/s} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) a trapezium-shaped graph (b) 232.5 m (c) about 11.1 m/s</div>
+  <div class="s67-watch"><b>Watch out:</b> the total time is 5 + 10 + 6 = 21 s: the average speed is not the mean of 0, 15 and 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "Left rectangles under a root", calc=True, syllabus="3p.s7.AN09", origin="written") %}
+  <p><span class="s67-nw">\(f(x) = \sqrt{x}+1\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Estimate the area under the graph of <i>f</i> from <i>x</i> = 1 to <i>x</i> = 4 with left rectangles of width 1.</li>
+  <li><b class="pl">(b)</b>Is your estimate too big or too small? Why?</li>
+  <li><b class="pl">(c)</b>The exact area is <span class="s67-nw">\(\frac{23}{3}\).</span> Find the error.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(L\approx 7.146\) (b) too small: <i>f</i> is increasing (c) about 0.52</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the left-rectangle sum</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Left ends 1, 2, 3:</p>
+  <div class="m">\[ L = f(1)+f(2)+f(3) \]</div>
+  <div class="m">\[ = 2+(\sqrt{2}+1)+(\sqrt{3}+1)\approx 7.146 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>f</i> is increasing, so each left rectangle lies under the graph: <i>L</i> is too small.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \tfrac{23}{3}-7.146\approx 7.667-7.146\approx 0.52 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(L\approx 7.146\) (b) too small (c) about 0.52</div>
+  <div class="s67-watch"><b>Watch out:</b> the rectangles start at 1, 2 and 3; the value at 4 is not used.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "A rate from a table", syllabus="3p.s7.AN09", origin="written") %}
+  <p>Water flows into a tank. The rate <i>r</i> (litres per minute) is measured every minute:</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b><span class="s67-nw">\(t\):</span> 0, 1, 2, 3 minutes; <span class="s67-nw">\(r\):</span> 12, 15, 17, 18 L/min. Estimate the water that flows in during the first 3 minutes with left rectangles.</li>
+  <li><b class="pl">(b)</b>The rate increases all the time. Is the estimate too big or too small?</li>
+  <li><b class="pl">(c)</b>Estimate the same amount with right rectangles.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 44 L (b) too small (c) 50 L</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a total from a table</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Strips of width 1 minute, heights at the left ends:</p>
+  <div class="m">\[ L = 1\times(12+15+17) = 44\ \text{L} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The rate is increasing, so the left heights are the smallest in each strip: 44 L is too small.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ R = 1\times(15+17+18) = 50\ \text{L} \]</div></li>
+  <li>
+  <p>The true amount lies between 44 L and 50 L.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 44 L (b) too small (c) 50 L</div>
+  <div class="s67-watch"><b>Watch out:</b> the area under a rate graph is an amount: L/min × min = L.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "A decreasing function", calc=True, syllabus="3p.s7.AN09 3p.s7.AN10", origin="written") %}
+  <p>\(f(x) = \frac{8}{x+1}\) from <i>x</i> = 0 to <i>x</i> = 3.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Work out the left sum <i>L</i> and the right sum <i>R</i> with strips of width 1.</li>
+  <li><b class="pl">(b)</b>Which one is too big? Explain.</li>
+  <li><b class="pl">(c)</b>Find the exact area with the GDC and check that it lies between <i>L</i> and <i>R</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span class="s67-nw">\(L\approx 14.67\),</span> \(R\approx 8.67\) (b) <i>L</i>, because <i>f</i> is decreasing (c) about 11.09</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">left and right sums</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ L = f(0)+f(1)+f(2) \]</div>
+  <div class="m">\[ = 8+4+\tfrac{8}{3}\approx 14.67 \]</div></li>
+  <li>
+  <div class="m">\[ R = f(1)+f(2)+f(3) \]</div>
+  <div class="m">\[ = 4+\tfrac{8}{3}+2\approx 8.67 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>f</i> is decreasing, so the left end of each strip is its highest point: the left rectangles stick out above the graph and <i>L</i> is too big.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\int_0^3\frac{8}{x+1}\,dx\approx 11.09\),</span> which lies between 8.67 and 14.67.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(L\approx 14.67\),</span> \(R\approx 8.67\) (b) <i>L</i> (c) about 11.09</div>
+  <div class="s67-watch"><b>Watch out:</b> for a decreasing function the left sum is the bigger one; it is the other way round for an increasing function.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "Halving the width", syllabus="3p.s7.AN10", origin="written") %}
+  <p>\(f(x) = \frac{x^2}{2}+1\) from <i>x</i> = 0 to <i>x</i> = 6. The exact area is 42.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Work out the left sum <i>L</i> with <i>h</i> = 3, <i>h</i> = 2 and <i>h</i> = 1.</li>
+  <li><b class="pl">(b)</b>Work out the right sum <i>R</i> with <i>h</i> = 1.</li>
+  <li><b class="pl">(c)</b>Describe what happens to <i>L</i> as <i>h</i> gets smaller, and explain why the area lies between <i>L</i> and <i>R</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 19.5, 26 and 33.5 (b) 51.5 (c) <i>L</i> gets closer to 42; the area lies between <i>L</i> and <i>R</i> because <i>f</i> is increasing</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">how the width changes the estimate</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Values: <span class="s67-nw">\(f(0) = 1\),</span> <span class="s67-nw">\(f(1) = 1.5\),</span> <span class="s67-nw">\(f(2) = 3\),</span> <span class="s67-nw">\(f(3) = 5.5\),</span> <span class="s67-nw">\(f(4) = 9\),</span> <span class="s67-nw">\(f(5) = 13.5\),</span> <span class="s67-nw">\(f(6) = 19\).</span></p></li>
+  <li>
+  <div class="m">\[ h = 3:\ L = 3(1+5.5) = 19.5 \]</div>
+  <div class="m">\[ h = 2:\ L = 2(1+3+9) = 26 \]</div></li>
+  <li>
+  <p><i>h</i> = 1: the left heights are 1, 1.5, 3, 5.5, 9 and 13.5, so <span class="s67-nw">\(L = 33.5\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The right heights are 1.5, 3, 5.5, 9, 13.5 and 19, so <span class="s67-nw">\(R = 51.5\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><i>L</i> increases towards 42 as <i>h</i> gets smaller. <i>f</i> is increasing, so the left rectangles are under the graph and the right ones above it: <span class="s67-nw">\(L&lt;42&lt;R\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 19.5; 26; 33.5 (b) 51.5 (c) <i>L</i> gets closer to 42 from below</div>
+  <div class="s67-watch"><b>Watch out:</b> with <i>h</i> = 2 the left ends are 0, 2 and 4: three strips, not six.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "Centred rectangles and trapezia", syllabus="3p.s7.AN11", origin="written") %}
+  <p>\(f(x) = 6x-x^2\) from <i>x</i> = 0 to <i>x</i> = 6. The GDC gives the exact area 36.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>With <i>h</i> = 2, work out the centred sum <i>M</i>.</li>
+  <li><b class="pl">(b)</b>With <i>h</i> = 2, work out <i>L</i>, <i>R</i> and the trapezium sum <i>T</i>.</li>
+  <li><b class="pl">(c)</b>Which estimate is closer to 36?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(M = 38\) (b) \(L = R = T = 32\) (c) <i>M</i> (error 2, against 4)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">other shapes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Middles 1, 3, 5: <span class="s67-nw">\(f(1) = 5\),</span> <span class="s67-nw">\(f(3) = 9\),</span> <span class="s67-nw">\(f(5) = 5\).</span></p>
+  <div class="m">\[ M = 2(5+9+5) = 38 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Ends 0, 2, 4, 6: <span class="s67-nw">\(f = 0, 8, 8, 0\).</span></p>
+  <div class="m">\[ L = 2(0+8+8) = 32 \]</div>
+  <div class="m">\[ R = 2(8+8+0) = 32 \]</div>
+  <div class="m">\[ T = \frac{32+32}{2} = 32 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><i>M</i> is 2 away from 36, and <i>T</i> is 4 away: here the centred rectangles are closer.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 38 (b) \(L = R = T = 32\) (c) the centred sum</div>
+  <div class="s67-watch"><b>Watch out:</b> <i>L</i> = <i>R</i> does not mean the estimate is exact: the graph goes up and then down.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "Exact under a straight line", syllabus="3p.s7.AN11", origin="written") %}
+  <p>\(f(x) = 2x+1\) from <i>x</i> = 0 to <i>x</i> = 6, with <i>h</i> = 3.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Work out <i>L</i> and <i>R</i>.</li>
+  <li><b class="pl">(b)</b>Work out the trapezium sum <i>T</i> and the centred sum <i>M</i>.</li>
+  <li><b class="pl">(c)</b>Explain why <i>T</i> is the exact area.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span class="s67-nw">\(L = 24\),</span> \(R = 60\) (b) <span class="s67-nw">\(T = 42\),</span> \(M = 42\) (c) the region is a trapezium</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">shapes under a line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ L = 3[f(0)+f(3)] = 3(1+7) = 24 \]</div>
+  <div class="m">\[ R = 3[f(3)+f(6)] = 3(7+13) = 60 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ T = \frac{24+60}{2} = 42 \]</div>
+  <div class="m">\[ M = 3[f(1.5)+f(4.5)] \]</div>
+  <div class="m">\[ = 3(4+10) = 42 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The region under a straight line is a trapezium: <span class="s67-nw">\(\frac{1+13}{2}\times 6 = 42\).</span> The trapezia fit it exactly.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(L = 24\),</span> \(R = 60\) (b) \(T = M = 42\) (c) the region is itself a trapezium</div>
+  <div class="s67-watch"><b>Watch out:</b> under a straight line the centred rectangles are exact too: each one gains as much as it loses.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "Areas as integrals", calc=True, syllabus="3p.s7.AN12", origin="written") %}
+  <p>Write each area as an integral, then find it with the GDC.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>The area under \(y = e^{0.5x}\) from <i>x</i> = 0 to <i>x</i> = 2.</li>
+  <li><b class="pl">(b)</b>The area under \(y = \frac{1}{x}\) from <i>x</i> = 1 to <i>x</i> = 5.</li>
+  <li><b class="pl">(c)</b>A runner’s speed is <i>v</i>(<i>t</i>) m/s. What does \(\int_0^{60}v(t)\,dt\) mean?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\int_0^2 e^{0.5x}\,dx\approx 3.437\) (b) \(\int_1^5\frac{1}{x}\,dx\approx 1.609\) (c) the distance run in the first 60 s, in m</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the integral as an area</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(e^{0.5x}>0\),</span> so the area is</p>
+  <div class="m">\[ \int_0^2 e^{0.5x}\,dx\approx 3.437 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\frac{1}{x}>0\) from 1 to 5:</p>
+  <div class="m">\[ \int_1^5\frac{1}{x}\,dx\approx 1.609 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>It is the area under the velocity–time graph from 0 to 60 s: the distance run in the first minute, in metres.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) about 3.437 (b) about 1.609 (c) the distance in metres in the first 60 s</div>
+  <div class="s67-watch"><b>Watch out:</b> write <i>dx</i> (or <i>dt</i>) at the end: it tells which letter the ends belong to.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "Distance from speed data", syllabus="3p.s7.AN09 3p.s7.AN11", origin="written") %}
+  <p>A car’s speed is recorded every 10 s:</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(t\) (s): 0, 10, 20, 30, 40, 50, 60; \(v\) (m/s): 0, 8, 14, 18, 20, 20, 18. Estimate the distance with left rectangles and with right rectangles.</li>
+  <li><b class="pl">(b)</b>Estimate it with trapezia.</li>
+  <li><b class="pl">(c)</b>Why is the trapezium estimate the best of the three here?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 800 m and 980 m (b) 890 m (c) the trapezia follow the graph more closely</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a distance from data</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Width 10 s:</p>
+  <div class="m">\[ L = 10(0+8+14+18+20+20) \]</div>
+  <div class="m">\[ = 10\times 80 = 800 \]</div>
+  <div class="m">\[ R = 10(8+14+18+20+20+18) \]</div>
+  <div class="m">\[ = 10\times 98 = 980 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ T = \frac{800+980}{2} = 890\ \text{m} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The speed first rises and then falls, so neither <i>L</i> nor <i>R</i> is always too small or too big; the trapezia join the data points with straight lines, which follow the graph more closely.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 800 m and 980 m (b) 890 m (c) the trapezia follow the graph more closely</div>
+  <div class="s67-watch"><b>Watch out:</b> the width of each strip is 10 s, not 1: multiply the sum of the heights by 10.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "BAC-style: estimates and the exact area", calc=True, syllabus="3p.s7.AN10 3p.s7.AN11 3p.s7.AN12", origin="written") %}
+  <p><span class="s67-nw">\(f(x) = 10-0.25x^2\),</span> from <i>x</i> = 0 to <i>x</i> = 6.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <i>f</i> is positive and decreasing on [0, 6].</li>
+  <li><b class="pl">(b)</b>Work out <i>L</i> and <i>R</i> with <i>h</i> = 2, then with <i>h</i> = 1.</li>
+  <li><b class="pl">(c)</b>Work out the trapezium sum with <i>h</i> = 1.</li>
+  <li><b class="pl">(d)</b>Find \(\int_0^6 f(x)\,dx\) with the GDC, and say which estimate is closest.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span class="s67-nw">\(f(6) = 1>0\)</span> and \(f'(x) = -0.5x\le 0\) (b) <i>h</i> = 2: 50 and 32; <i>h</i> = 1: 46.25 and 37.25 (c) 41.75 (d) 42; the trapezium sum is closest</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">comparing the estimates</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f'(x) = -0.5x\le 0\) on [0, 6], so <i>f</i> is decreasing, and its smallest value is <span class="s67-nw">\(f(6) = 1>0\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ h = 2:\ L = 2(10+9+6) = 50 \]</div>
+  <div class="m">\[ R = 2(9+6+1) = 32 \]</div></li>
+  <li>
+  <p>Values 10, 9.75, 9, 7.75, 6, 3.75, 1:</p>
+  <div class="m">\[ h = 1:\ L = 46.25,\quad R = 37.25 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ T = \frac{46.25+37.25}{2} = 41.75 \]</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span class="s67-nw">\(\int_0^6(10-0.25x^2)\,dx = 42\).</span> The trapezium sum, 41.75, is the closest.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <i>f</i> is positive and decreasing (b) 50 and 32; 46.25 and 37.25 (c) 41.75 (d) 42; the trapezium sum is closest</div>
+  <div class="s67-watch"><b>Watch out:</b> <i>f</i> is decreasing, so <i>L</i> is the larger sum: 42 lies between <i>R</i> and <i>L</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("3p_area_approximation",)) }}
+{% endblock %}

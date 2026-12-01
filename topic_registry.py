@@ -1071,6 +1071,15 @@ from generators.eursc.maths import registry_entries as _eursc_maths_entries  # n
 
 TOPICS["eursc"]["maths"] = _eursc_maths_entries()
 
+# European School mathematics S6 and S7 (docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md): a lesson is a topic once its page and
+# its bank exist; the subject is registered only when at least one lesson is.
+from generators.eursc.maths67 import registry_entries as _eursc_maths67_entries  # noqa: E402
+
+_maths67_entries = _eursc_maths67_entries()
+if _maths67_entries:
+    TOPICS["eursc"]["maths67"] = _maths67_entries
+del _maths67_entries
+
 _VALID_YEARS = frozenset({"s1", "s2", "s3"})
 
 # Optional product-level overrides live in one place. EURSC advanced capability

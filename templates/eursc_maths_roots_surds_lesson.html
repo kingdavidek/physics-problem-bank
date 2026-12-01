@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Squares, Roots and Surds – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero('Square numbers and square roots, why √2 cannot be a fraction, the rules for radicals, and how to clear a root from a denominator.') }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.A05 4p.s4.A06 6p.s4.A06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Squares and square roots</summary>
+  <div class="lesson-section-body">
+    <p>Squaring and taking the square root undo each other: \(9^2 = 81\) and \(\sqrt{81} = 9\). Know the first twenty squares by heart.</p>
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <tbody>
+        <tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+        <tr><th>n²</th><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td><td>100</td></tr>
+        <tr><th>n</th><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+        <tr><th>n²</th><td>121</td><td>144</td><td>169</td><td>196</td><td>225</td><td>256</td><td>289</td><td>324</td><td>361</td><td>400</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>\(\sqrt{x}\) means the root that is not negative. The equation \(x^2 = 49\) has two solutions, \(x = 7\) and \(x = -7\), but \(\sqrt{49} = 7\) only.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Between which two whole numbers does \(\sqrt{300}\) lie?</p>
+        <button class="btn mcq-btn" data-letter="A">16 and 17</button>
+        <button class="btn mcq-btn" data-letter="B">17 and 18</button>
+        <button class="btn mcq-btn" data-letter="C">18 and 19</button>
+        <button class="btn mcq-btn" data-letter="D">149 and 151</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A04" data-course="4p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>The rules for powers <span class="lesson-tag">4P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('4p') }}
+    <p class="lesson-callout lesson-callout--formula">\(a^m \times a^n = a^{m+n}\) &nbsp;·&nbsp; \(a^m \div a^n = a^{m-n}\) &nbsp;·&nbsp; \((a^m)^n = a^{mn}\) &nbsp;·&nbsp; \((ab)^n = a^n b^n\) &nbsp;·&nbsp; \(a^0 = 1\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\frac{2^5 \times 2^3}{2^4} = 2^{5 + 3 - 4} = 2^4 = 16\), and \((3x^2)^3 = 27x^6\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Simplify \(a^5 \times a^3 \div a^2\).</p>
+        <button class="btn mcq-btn" data-letter="A">\(a^{13}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(a^{4}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(a^{7.5}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(a^{6}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A07 6p.s4.A06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>√2 is irrational: exact and approximate values</summary>
+  <div class="lesson-section-body">
+    <p>\(\sqrt{2} \approx 1.414\) but no fraction is exactly \(\sqrt{2}\). The proof is by contradiction: suppose \(\sqrt{2} = \frac{a}{b}\) in lowest terms. Then \(a^2 = 2b^2\), so \(a^2\) is even, so a is even: a = 2k. Then \(4k^2 = 2b^2\), so \(b^2 = 2k^2\) and b is even too. Both even contradicts lowest terms, so no such fraction exists.</p>
+    <p>The same holds for \(\sqrt{n}\) whenever n is not a square number. Such roots are <strong>surds</strong>. An answer "in exact form" keeps the root (\(3\sqrt{5}\)); a decimal such as 6.708 is an approximation.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Which number is irrational?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\sqrt{49}\)</button>
+        <button class="btn mcq-btn" data-letter="B">0.25</button>
+        <button class="btn mcq-btn" data-letter="C">\(\sqrt{12}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{22}{7}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A08 6p.s4.A07">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>The rules for radicals</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(\sqrt{a}\sqrt{b} = \sqrt{ab}\) &nbsp;·&nbsp; \(\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}\) &nbsp;·&nbsp; \(\sqrt{a^2 b} = a\sqrt{b}\) for \(a \ge 0\) &nbsp;·&nbsp; \(\sqrt{a^2} = |a|\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\sqrt{72} = \sqrt{36 \times 2} = 6\sqrt{2}\), and \(\sqrt{8} + \sqrt{18} = 2\sqrt{2} + 3\sqrt{2} = 5\sqrt{2}\).</p>
+    </div>
+    <p>The rules need \(a, b \ge 0\). The last one surprises: \(\sqrt{(-3)^2} = \sqrt{9} = 3\), not \(-3\), so \(\sqrt{a^2}\) is the absolute value \(|a|\). There is no rule for sums: \(\sqrt{9 + 16} = 5\), not \(3 + 4\).</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>What is \(\sqrt{(-5)^2}\)?</p>
+        <button class="btn mcq-btn" data-letter="A">5</button>
+        <button class="btn mcq-btn" data-letter="B">−5</button>
+        <button class="btn mcq-btn" data-letter="C">25</button>
+        <button class="btn mcq-btn" data-letter="D">it has no value</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A09 6p.s4.A08">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Rationalising a denominator √a</summary>
+  <div class="lesson-section-body">
+    <p>To clear a root from a denominator, multiply the top and the bottom by that root: \(\sqrt{a} \times \sqrt{a} = a\).</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\frac{10}{\sqrt{5}} = \frac{10\sqrt{5}}{5} = 2\sqrt{5}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Write \(\frac{6}{\sqrt{3}}\) with a whole-number denominator.</p>
+        <button class="btn mcq-btn" data-letter="A">\(6\sqrt{3}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(2\sqrt{3}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\frac{\sqrt{3}}{2}\)</button>
+        <button class="btn mcq-btn" data-letter="D">2</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.A08" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">6</span>Denominators b ± √a and √a ± √b <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>Multiply by the <strong>conjugate</strong>, the same two terms with the other sign: \((b + \sqrt{a})(b - \sqrt{a}) = b^2 - a\), a whole number.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\frac{4}{3 - \sqrt{5}} = \frac{4(3 + \sqrt{5})}{9 - 5} = 3 + \sqrt{5}\), and \(\frac{1}{\sqrt{7} + \sqrt{3}} = \frac{\sqrt{7} - \sqrt{3}}{7 - 3} = \frac{\sqrt{7} - \sqrt{3}}{4}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>What is \(\frac{1}{3 + \sqrt{2}}\) with a whole-number denominator?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{3 + \sqrt{2}}{7}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{3 - \sqrt{2}}{11}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(3 - \sqrt{2}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{3 - \sqrt{2}}{7}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Radicals</h4>
+      <ul>
+        <li>\(\sqrt{ab} = \sqrt{a}\sqrt{b}\), \(\sqrt{a^2 b} = a\sqrt{b}\)</li>
+        <li>\(\sqrt{a^2} = |a|\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Rationalising</h4>
+      <ul>
+        <li>\(\frac{k}{\sqrt{a}}\): multiply by \(\frac{\sqrt{a}}{\sqrt{a}}\)</li>
+        <li>\(\frac{k}{b + \sqrt{a}}\): multiply by the conjugate</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Exact or approximate</h4>
+      <ul>
+        <li>Exact keeps the root</li>
+        <li>Round only at the end</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

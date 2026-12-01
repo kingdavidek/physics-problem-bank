@@ -12,6 +12,7 @@ STATUS_TIERS = (5, 10, 20)
 
 _SUBJECT_LABELS = {
     'maths': 'Maths',
+    'maths67': 'Maths S6–S7',   # European School S6-S7 (docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md)
     'physics': 'Physics',
     'cs': 'Computer Science',
     'chemistry': 'Chemistry',

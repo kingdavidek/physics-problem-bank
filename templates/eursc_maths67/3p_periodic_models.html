@@ -1,0 +1,581 @@
+{#- 3p_periodic_models: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F7_Periodic_Models_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
+
+{{ S.hero("Many things that repeat, such as tides, daylight or a Ferris wheel, can be modelled by a sine wave. What each parameter a, b, c and d does, how to build a model from data, and how to use it to predict.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "The graph of y = sin x and its key values", syllabus="3p.s6.AN23", checks=("degrees_to_radians",),
+               graph=("explorer", "unitCircle", "s6_m3_f7"),
+               caption="Move <i>x</i>, the angle in radians. The height of the point on the circle of radius 1 is sin <i>x</i>; notice that it draws the sine graph, which repeats after 2π.", open=True) %}
+  <ul>
+  <li>In this topic, angles are measured in <b>radians</b>: π radians is 180°. To change between degrees and radians, use the formulas in the box.</li>
+  <li>The graph of <span style="white-space:nowrap">y = sin x</span> is a wave that goes up to 1 and down to −1.</li>
+  <li>The <b>period</b> is the length of one full wave. For sin <i>x</i> it is 2π: after 2π the graph repeats.</li>
+  <li>Learn the key values in the box: you need them without a GDC.</li>
+  </ul>
+  <div class="s67-key">\(\pi~\text{rad} = 180^{\circ}\)<br>\(\text{degrees} = \text{radians}\times\frac{180}{\pi}\)    \(\text{radians} = \text{degrees}\times\frac{\pi}{180}\)<br>\(\sin 0 = 0\),  \(\sin\frac{\pi}{6} = \frac{1}{2}\),  \(\sin\frac{\pi}{2} = 1\),  \(\sin\pi= 0\),  \(\sin\frac{3\pi}{2} = -1\),  \(\sin 2\pi= 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(\frac{2\pi}{3}\) rad \(= \frac{2\pi}{3}\times\frac{180}{\pi} =\) \(120^{\circ}\).<br>\(30^{\circ} =\) \(30\times\frac{\pi}{180} =\) \(\frac{\pi}{6}\) rad.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> put your GDC in radian mode for this whole topic. In degree mode, \(\sin\frac{\pi}{2}\) gives 0.027, not 1.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Convert 270° to radians, and give the exact value of its sine. 
+  <details class="s67-ans"><summary>Answer</summary>\(270\times\frac{\pi}{180} = \frac{3\pi}{2}\) rad, and \(\sin\frac{3\pi}{2} = -1\).</details></li>
+  <li>Convert 1 radian to degrees. 
+  <details class="s67-ans"><summary>Answer</summary>\(1\times\frac{180}{\pi}\approx 57.3^{\circ}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Amplitude and midline: y = a sin x + d", syllabus="3p.s6.AN23 3p.s6.AN25", checks=("range_of_wave",),
+               graph=("explorer", "ampMid", "s6_m3_f7"),
+               caption="Change <i>a</i> and <i>d</i>. The grey dashed lines show the maximum and the minimum, and the purple dashed line is the midline <i>y</i> = <i>d</i>. Notice that <i>d</i> moves the midline and <i>a</i> sets the distance from the midline to the top.") %}
+  <ul>
+  <li>The number <i>a</i> in front of sin <i>x</i> stretches the wave vertically by the factor <i>a</i>. If <i>a</i> is negative, the wave is also flipped: it starts by going down from the midline.</li>
+  <li>The number <i>d</i> at the end moves the whole wave up or down.</li>
+  <li>The <b>midline</b> is the horizontal line halfway between the top and the bottom of the wave. The <b>amplitude</b> is the distance from the midline to the top: it is <i>a</i> without its sign.</li>
+  <li>If you are asked for the range, it goes from the minimum to the maximum.</li>
+  </ul>
+  <div class="s67-key">\(y = a\sin x+d\):  amplitude \(|a|\),  midline \(y = d\)<br>maximum \(d+|a|\),  minimum \(d-|a|\),  range \([d-|a|,~d+|a|]\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(y = 2\sin x+1.5\): here \(a = 2\) and \(d = 1.5\).<br>Maximum \(1.5+2 = 3.5\), minimum \(1.5-2 = -0.5\), so the range is \([-0.5,~3.5]\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the amplitude is never negative. For \(y = -2\sin x\) it is 2, not −2.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the amplitude, the midline and the range of \(y = -3\sin x+4\). 
+  <details class="s67-ans"><summary>Answer</summary>Amplitude \(|-3| = 3\), midline \(y = 4\), range \([4-3,~4+3] = [1,~7]\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "The period of y = sin(bx)", syllabus="3p.s6.AN24 3p.s6.AN23", checks=("period_of_wave",),
+               graph=("explorer", "period", "s6_m3_f7"),
+               caption="Change <i>b</i>. The purple bar shows one period. Notice that <i>b</i> = 2 gives two full waves between 0 and 2π, so the period is π.") %}
+  <ul>
+  <li>The period <i>p</i> is the length of one full wave, for example the distance from one maximum to the next.</li>
+  <li>If <i>b</i> is bigger than 1, the wave is squeezed horizontally and the period is shorter than 2π. If <i>b</i> is between 0 and 1, the wave is stretched and the period is longer.</li>
+  <li>If you know <i>b</i>, find the period with the formula in the box. If you know the period, find <i>b</i>.</li>
+  <li>In a word problem, the period usually comes from the context, for example 12 hours for a tide, 24 hours for a day or 365 days for a year.</li>
+  <li>To find the number of full waves (also called oscillations) in a given time, divide the time by the period.</li>
+  </ul>
+  <div class="s67-key">\(p = \frac{2\pi}{b}\)     \(b = \frac{2\pi}{p}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(y = \sin(2x)\): here \(b = 2\), so \(p = \frac{2\pi}{2} = \pi\).</p>
+  <p><b>Example 2.</b> A cycle repeats every 10 minutes, so \(p = 10\) and \(b =\) \(\frac{2\pi}{10} =\) \(\frac{\pi}{5}\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(y = \sin(\frac{x}{2})\) has \(b = \frac{1}{2}\), so the period is \(\frac{2\pi}{1/2} = 4\pi\): longer, not shorter.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the period of \(y = \sin(4x)\). 
+  <details class="s67-ans"><summary>Answer</summary>\(p =\) \(\frac{2\pi}{4} =\) \(\frac{\pi}{2}\).</details></li>
+  <li>Find <i>b</i> so that \(y = \sin(bx)\) has period 6. 
+  <details class="s67-ans"><summary>Answer</summary>\(b =\) \(\frac{2\pi}{6} =\) \(\frac{\pi}{3}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "The phase shift: y = sin(b(x − c))", syllabus="3p.s6.AN23 3p.s6.AN25", checks=("phase_shift",),
+               graph=("explorer", "phase", "s6_m3_f7"),
+               caption="Change <i>c</i>, and switch between <i>b</i> = 1 and <i>b</i> = 2. The purple dot marks where the wave crosses its midline going up; notice that it moves to <i>x</i> = <i>c</i>, and the maximum comes a quarter of a period later.") %}
+  <ul>
+  <li>The number <i>c</i> moves the wave sideways: <span style="white-space:nowrap">x − c</span> moves it <i>c</i> to the right, and <span style="white-space:nowrap">x + c</span> moves it <i>c</i> to the left. This horizontal shift is also called the <b>phase shift</b>.</li>
+  <li>If <i>a</i> &gt; 0, the wave crosses its midline going up at <span style="white-space:nowrap">x = c</span>, and its maximum comes a quarter of a period later.</li>
+  <li>If <i>a</i> &lt; 0, the wave is flipped: it crosses its midline going down at <span style="white-space:nowrap">x = c</span>, and its maximum comes three quarters of a period later.</li>
+  <li>If you are asked how the graph of <span style="white-space:nowrap">y = sin x</span> is transformed into <span style="white-space:nowrap">y = a sin(b(x − c)) + d</span>, give a vertical stretch by the factor <i>a</i>, a horizontal stretch by the factor 1/<i>b</i>, a shift of <i>c</i> to the right and a shift of <i>d</i> up.</li>
+  </ul>
+  <div class="s67-key">\(y = a\sin\big(b(x-c)\big)+d\)<br>If \(a>0\): maximum at \(x = c+\frac{p}{4}\),  minimum at \(x = c+\frac{3p}{4}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(y =\) \(\sin(x+\frac{\pi}{4}) =\) \(\sin\big(x-(-\frac{\pi}{4})\big)\): here \(c = -\frac{\pi}{4}\), so the wave is moved \(\frac{\pi}{4}\) to the left.</p>
+  <p><b>Example 2.</b> \(y = \sin\big(2(x-\frac{\pi}{6})\big)\): here \(p = \frac{2\pi}{2} = \pi\). It crosses the midline going up at \(x = \frac{\pi}{6}\), and its maximum is at \(x =\) \(\frac{\pi}{6}+\frac{\pi}{4} =\) \(\frac{5\pi}{12}\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> in \(y = \sin(2x-\pi)\), factorise first: \(\sin\big(2(x-\frac{\pi}{2})\big)\). The shift is \(\frac{\pi}{2}\), not \(\pi\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give the phase shift of \(y = \sin(3x+\pi)\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\sin\big(3(x+\frac{\pi}{3})\big)\), so the wave is moved \(\frac{\pi}{3}\) to the left.</details></li>
+  <li>Find the first maximum of \(y = 2\sin(x-1)\) for \(x>0\). 
+  <details class="s67-ans"><summary>Answer</summary>\(p = 2\pi\), so the maximum is at \(x =\) \(1+\frac{2\pi}{4} =\) \(1+\frac{\pi}{2}\approx 2.57\), where \(y = 2\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Finding a sine model from data or a graph", syllabus="3p.s6.AN25", checks=("model_from_extremes",),
+               graph=("explorer", "fitModel", "s6_m3_f7"),
+               caption="The purple dots are the depths in the example, measured every hour. Change <i>a</i>, <i>d</i>, <i>p</i> and <i>c</i> until the curve passes through them; the readout tells you which numbers already match the data.") %}
+  <p>If you are asked to find a model <span style="white-space:nowrap">y = a sin(b(x − c)) + d</span> from data or a graph:</p>
+  <ul>
+  <li><b>Step 1:</b> find <i>a</i> and <i>d</i> from the maximum and the minimum, with the formulas in the box. Use a positive <i>a</i> unless the question says otherwise.</li>
+  <li><b>Step 2:</b> find the period <i>p</i>, the time from one maximum to the next, then find <i>b</i> as in Key idea 3.</li>
+  <li><b>Step 3:</b> <i>c</i> is a time when the curve crosses the midline going up. If you only know the time of a maximum, subtract a quarter of the period.</li>
+  <li><b>Step 4:</b> check your model with one data point.</li>
+  </ul>
+  <div class="s67-key">\(a = \frac{\max-\min}{2}\)     \(d = \frac{\max+\min}{2}\)<br>\(c = \text{time of a maximum}-\frac{p}{4}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> In a harbour, high tide is 5.6 m at 2:00, low tide is 1.4 m at 8:00 and the next high tide is at 14:00.</p>
+  <p>Step 1: \(a = \frac{5.6-1.4}{2} = 2.1\), \(d = \frac{5.6+1.4}{2} = 3.5\).</p>
+  <p>Step 2: \(p = 14-2 = 12\), so \(b =\) \(\frac{2\pi}{12} =\) \(\frac{\pi}{6}\).</p>
+  <p>Step 3: high tide is at 2, so \(c = 2-\frac{12}{4} = -1\), and \(t-(-1) = t+1\).</p>
+  <p>The model is \(D(t) = 2.1\sin\big(\frac{\pi}{6}(t+1)\big)+3.5\).</p>
+  <p>Step 4: \(D(8) =\) \(2.1\sin\frac{3\pi}{2}+3.5 =\) \(-2.1+3.5 =\) \(1.4\), the low tide.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>p</i> is the time from one maximum to the next, not from a maximum to a minimum (that is half a period).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A wave has a maximum 8 at <span style="white-space:nowrap">x = 3</span> and the next minimum 2 at <span style="white-space:nowrap">x = 7</span>. Find <i>a</i>, <i>b</i>, <i>c</i> and <i>d</i>. 
+  <details class="s67-ans"><summary>Answer</summary>\(a = \frac{8-2}{2} = 3\), \(d = \frac{8+2}{2} = 5\). Half a period is \(7-3 = 4\), so \(p = 8\) and \(b =\) \(\frac{2\pi}{8} =\) \(\frac{\pi}{4}\). Then \(c = 3-\frac{8}{4} = 1\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6, first part (split, rubric: over 260 words) -#}
+{% call S.idea(6, "Using a model: values, largest and smallest, levels", syllabus="3p.s6.AN26", checks=("wheel_height",)) %}
+  <p>In a word problem, if you are asked to:</p>
+  <ul>
+  <li>find the value at a given time, put the time into the model;</li>
+  <li>find the largest or smallest value and when it happens, use Key idea 2 for the value and Key idea 4 for the time, then add or subtract whole periods to find the time you want;</li>
+  <li>find when the quantity reaches a level <i>k</i>, solve <span style="white-space:nowrap">f(x) = k</span> with the GDC (intersect). If <i>k</i> is between the minimum and the maximum, there are two solutions in each period: one going up and one going down;</li>
+  <li>give a time in hours and minutes, multiply the decimal part of the hours by 60.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">value at time \(t\): put \(t\) into the model<br>level \(k\) between the minimum and the maximum: two solutions in each period, one going up and one going down</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> The day length in a city in northern Europe is \(L(t) = 6\sin\big(\frac{2\pi}{365}(t-80)\big)+12.5\) hours on day <i>t</i>.</p>
+  <p>Day 172: \(L(172) =\) \(6\sin\big(\frac{2\pi}{365}\cdot 92\big)+12.5\approx\) \(18.5\text{ h}\).</p>
+  <p>\(L(t) = 16\) at \(t\approx 116.2\) (going up) and \(t\approx 226.3\) (going down).</p>
+  <p><b>Example 2.</b> A time of 10.38 hours after midnight: \(0.38\times 60\approx 23\) min, so the time is 10:23.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the GDC gives one intersection at a time: look for the second one in the same period.</div>
+{% endcall %}
+
+{#- sheet key idea 6, second part -#}
+{% call S.idea(7, "How long above a level, and the limits of a model", syllabus="3p.s6.AN26 3p.s6.AN27", checks=("time_above_level",),
+               graph=("explorer", "levelK", "s6_m3_f7"),
+               caption="Move the level <i>k</i> and the day <i>t</i>. The shaded part shows the days with more than <i>k</i> hours of daylight; for <i>k</i> = 16 it runs from about day 116 to day 226.") %}
+  <p>If you are asked how long the quantity stays above <i>k</i>:</p>
+  <ul>
+  <li><b>Step 1:</b> find a time when the curve goes up through <i>k</i>, and the next time, when it comes down through <i>k</i>.</li>
+  <li><b>Step 2:</b> subtract them.</li>
+  </ul>
+  <p>A model is only an approximation: real tides and temperatures vary from one cycle to the next. Not every periodic situation is a sine wave: a traffic light repeats, but it switches suddenly with nothing in between, so a sine model does not fit. Such a model still has a period (the time for one cycle), an amplitude (half the distance from the lowest to the highest value) and a phase (where a cycle starts).</p>
+  <div class="s67-key">\(\text{time above }k = t_{\text{down}}-t_{\text{up}}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> For the day length \(L(t)\) above, \(L(t) = 16\) at \(t\approx 116.2\) (going up) and \(t\approx 226.3\) (going down).</p>
+  <p>\(226.3-116.2 = 110.1\): more than 16 hours of daylight for about 110 days.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> subtract a time going up from the next time going down. Two times that both go up are a whole period apart.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(h(t) = 3\sin(\frac{\pi}{6}t)+5\), with <i>t</i> in hours. For how long in each period is \(h>6.5\)? 
+  <details class="s67-ans"><summary>Answer</summary>\(3\sin(\frac{\pi}{6}t)+5 = 6.5\) gives \(\sin(\frac{\pi}{6}t) = \frac{1}{2}\), so \(t = 1\) (going up) and \(t = 5\) (going down). \(5-1 = 4\) hours.</details></li>
+  <li>True or false: every periodic situation can be modelled by a sine function. Give a reason. 
+  <details class="s67-ans"><summary>Answer</summary>False. A traffic light or a heartbeat repeats, but its graph is not a smooth wave: a traffic light switches suddenly and a heartbeat has sharp spikes.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Reading the parameters", syllabus="3p.s6.AN23 3p.s6.AN24 3p.s6.AN25") %}
+  <p>For each function give the amplitude, the period, the phase shift, the midline, and the maximum and minimum values.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(y = 3\sin(2x)+1\)</li>
+  <li><b class="pl">(b)</b>\(y = -2\sin\left( x-\frac{\pi}{4}\right)\)</li>
+  <li><b class="pl">(c)</b>\(y = 0.5\sin\left( \frac{\pi}{6}(x+1)\right) -2\)</li>
+  <li><b class="pl">(d)</b>\(y = \sin\big(4(x-1)\big)+3\)</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a, b, c and d</p>
+  <ol class="s67-steps">
+  <li>
+  <p>In \(y = a\sin(b(x-c))+d\): amplitude \(|a|\), period \(p = \dfrac{2\pi}{b}\), phase shift \(c\), midline \(y = d\), maximum \(d+|a|\), minimum \(d-|a|\).</p></li>
+  <li class="part">(a) \(y = 3\sin(2x)+1\)</li>
+  <li>
+  <p>\(a = 3\), \(b = 2\), \(c = 0\), \(d = 1\).</p></li>
+  <li>
+  <p>Amplitude 3, period \(\dfrac{2\pi}{2} = \pi\), no phase shift, midline \(y = 1\), maximum \(1+3 = 4\), minimum \(1-3 = -2\).</p></li>
+  <li class="part">(b) \(y = -2\sin\left( x-\frac{\pi}{4}\right)\)</li>
+  <li>
+  <p>\(a = -2\), \(b = 1\), \(c = \frac{\pi}{4}\), \(d = 0\).</p></li>
+  <li>
+  <p>Amplitude \(|-2| = 2\), period \(2\pi\), phase shift \(\frac{\pi}{4}\) to the right, midline \(y = 0\), maximum 2, minimum \(-2\). (The wave is also flipped.)</p></li>
+  <li class="part">(c) \(y = 0.5\sin\left( \frac{\pi}{6}(x+1)\right) -2\)</li>
+  <li>
+  <p>\(a = 0.5\), \(b = \frac{\pi}{6}\), \(x+1 = x-(-1)\) so \(c = -1\), \(d = -2\).</p></li>
+  <li>
+  <p>Amplitude 0.5, period \(\dfrac{2\pi}{\pi/6} = 12\), phase shift 1 to the left, midline \(y = -2\), maximum \(-1.5\), minimum \(-2.5\).</p></li>
+  <li class="part">(d) \(y = \sin(4(x-1))+3\)</li>
+  <li>
+  <p>\(a = 1\), \(b = 4\), \(c = 1\), \(d = 3\).</p></li>
+  <li>
+  <p>Amplitude 1, period \(\dfrac{2\pi}{4} = \dfrac{\pi}{2}\), phase shift 1 to the right, midline \(y = 3\), maximum 4, minimum 2.</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (c), \(x+1\) means a shift of 1 to the left.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Key values", syllabus="3p.s6.AN23") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the exact values of \(\sin\frac{\pi}{2}\), \(\sin\pi\), \(\sin\frac{3\pi}{2}\), \(\sin\frac{\pi}{6}\) and \(\sin\left( -\frac{\pi}{2}\right)\).</li>
+  <li><b class="pl">(b)</b>Solve \(\sin x = 0\) and \(\sin x = 1\) for \(0\le x\le 2\pi\).</li>
+  <li><b class="pl">(c)</b>Convert \(\frac{\pi}{3}\) rad and \(\frac{5\pi}{6}\) rad to degrees, and \(45^{\circ}\) to radians.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">exact values, radians</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\sin\frac{\pi}{2} = 1\), \(\sin\pi= 0\), \(\sin\frac{3\pi}{2} = -1\), \(\sin\frac{\pi}{6} = \frac{1}{2}\).</p></li>
+  <li>
+  <p>\(-\frac{\pi}{2}\) is one period (\(2\pi\)) before \(\frac{3\pi}{2}\), so \(\sin\left( -\frac{\pi}{2}\right) =\) \(\sin\frac{3\pi}{2} =\) \(-1\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\sin x = 0\) for \(x = 0\), \(x = \pi\) and \(x = 2\pi\).</p></li>
+  <li>
+  <p>\(\sin x = 1\) for \(x = \frac{\pi}{2}\) only.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\frac{\pi}{3}\times\frac{180}{\pi} = 60^{\circ}\) and \(\frac{5\pi}{6}\times\frac{180}{\pi} = 150^{\circ}\).</p></li>
+  <li>
+  <p>\(45\times\frac{\pi}{180} = \frac{\pi}{4}\) rad.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Sketching a wave", syllabus="3p.s6.AN23") %}
+  <p>\(f(x) = 2\sin x+1\), \(0\le x\le 2\pi\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Complete a table for \(x = 0,\frac{\pi}{2},\pi,\frac{3\pi}{2},2\pi\).</li>
+  <li><b class="pl">(b)</b>Sketch the graph and draw its midline.</li>
+  <li><b class="pl">(c)</b>Give the range of f.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">table, midline, range</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Use the key values of \(\sin x\), then \(f(x) = 2\sin x+1\):</p>
+  <table class="s67-data"><tbody>
+  <tr><th>\(x\)</th><td>\(0\)</td><td>\(\frac{\pi}{2}\)</td><td>\(\pi\)</td><td>\(\frac{3\pi}{2}\)</td><td>\(2\pi\)</td></tr>
+  <tr><th>\(\sin x\)</th><td>\(0\)</td><td>\(1\)</td><td>\(0\)</td><td>\(-1\)</td><td>\(0\)</td></tr>
+  <tr><th>\(f(x)\)</th><td>\(1\)</td><td>\(3\)</td><td>\(1\)</td><td>\(-1\)</td><td>\(1\)</td></tr></tbody></table></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Plot the five points and join them with a smooth wave: it starts at \((0,\,1)\) going up, reaches its maximum at \(\left( \frac{\pi}{2},\,3\right)\), crosses back at \((\pi,\,1)\), reaches its minimum at \(\left( \frac{3\pi}{2},\,-1\right)\) and ends at \((2\pi,\,1)\).</p></li>
+  <li>
+  <p>The midline is the horizontal line \(y = 1\) (draw it dashed).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Minimum \(1-2 = -1\), maximum \(1+2 = 3\): the range is \([-1,\,3]\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Period and b", syllabus="3p.s6.AN24") %}
+  <p>Find \(b>0\) so that \(y = \sin(bx)\) has the given period.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(4\)</li>
+  <li><b class="pl">(b)</b>\(\pi\)</li>
+  <li><b class="pl">(c)</b>\(24\) (hours)</li>
+  <li><b class="pl">(d)</b>\(365\) (days)</li></ul>
+  <p>Then give the period of \(y = \sin(3x)\) and of \(y = \sin\left( \frac{\pi x}{10}\right)\).</p>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">b = 2π/p</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Use \(b = \dfrac{2\pi}{p}\).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>\(b =\) \(\dfrac{2\pi}{4} =\) \(\dfrac{\pi}{2}\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(b = \dfrac{2\pi}{\pi} = 2\)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(b =\) \(\dfrac{2\pi}{24} =\) \(\dfrac{\pi}{12}\)</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(b = \dfrac{2\pi}{365}\)</p></li>
+  <li class="part">The two periods</li>
+  <li>
+  <p>\(y = \sin(3x)\): \(b = 3\), so \(p = \dfrac{2\pi}{3}\).</p></li>
+  <li>
+  <p>\(y = \sin\left( \frac{\pi x}{10}\right)\): \(b = \frac{\pi}{10}\), so \(p = \dfrac{2\pi}{\pi/10} = 20\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Writing the equation", syllabus="3p.s6.AN25") %}
+  <p>Write the equation \(y = a\sin\big(b(x-c)\big)+d\) of a wave with:</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>amplitude 3, period \(\pi\), midline \(y = 2\), crossing the midline going up at \(x = 0\);</li>
+  <li><b class="pl">(b)</b>maximum 10, minimum 2, period 12, crossing the midline going up at \(x = 3\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">find a, b, c, d</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(a = 3\), \(d = 2\), \(b = \dfrac{2\pi}{\pi} = 2\).</p></li>
+  <li>
+  <p>It crosses the midline going up at \(x = 0\), so \(c = 0\).</p></li>
+  <li>
+  <p>\(y = 3\sin(2x)+2\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(a = \dfrac{10-2}{2} = 4\) and \(d = \dfrac{10+2}{2} = 6\).</p></li>
+  <li>
+  <p>\(b =\) \(\dfrac{2\pi}{12} =\) \(\dfrac{\pi}{6}\), and \(c = 3\).</p></li>
+  <li>
+  <p>\(y = 4\sin\left( \frac{\pi}{6}(x-3)\right) +6\).</p></li>
+  <li>
+  <p>Check: the maximum is a quarter period later, at \(x = 3+3 = 6\): \(y = 4\sin\frac{\pi}{2}+6 = 10\). ✓</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Equation from a graph", syllabus="3p.s6.AN25") %}
+  <p>Find \(a\), \(b\), \(c\) and \(d\) for this wave, with \(a>0\).</p>
+  <div class="s67-fig">
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/3p_periodic_models_q6.svg' %}</figure></div>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">model from a graph</p>
+  <ol class="s67-steps">
+  <li>
+  <p>From the graph: maximum 3.5 at \(x = 2\), minimum 0.5 at \(x = 4\).</p></li>
+  <li>
+  <p>\(a = \dfrac{3.5-0.5}{2} = 1.5\) and \(d = \dfrac{3.5+0.5}{2} = 2\).</p></li>
+  <li>
+  <p>From the maximum to the minimum is half a period: \(4-2 = 2\), so \(p = 4\) and \(b =\) \(\dfrac{2\pi}{4} =\) \(\dfrac{\pi}{2}\).</p></li>
+  <li>
+  <p>The wave crosses its midline \(y = 2\) going up at \(x = 1\), so \(c = 1\) (also \(c = 2-\frac{4}{4} = 1\)).</p></li>
+  <li>
+  <p>\(a = 1.5\), \(b = \frac{\pi}{2}\), \(c = 1\), \(d = 2\): \(y = 1.5\sin\left( \frac{\pi}{2}(x-1)\right) +2\).</p></li>
+  <li>
+  <p>Check: \(x = 4\) gives \(1.5\sin\frac{3\pi}{2}+2 = 0.5\). ✓</p></li>
+  <li>
+  <p>\(c = 5\) or \(c = -3\) (one period later or earlier) give the same wave and are also correct.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Describing transformations", syllabus="3p.s6.AN23 3p.s6.AN24") %}
+  <p>\(g(x) = 2\sin\left( 3\left( x-\frac{\pi}{6}\right) \right) +1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Describe how the graph of \(y = \sin x\) is transformed to give the graph of \(g\).</li>
+  <li><b class="pl">(b)</b>Give the period and the range of g.</li>
+  <li><b class="pl">(c)</b>Find the first \(x>0\) where \(g\) crosses its midline going up, and the first maximum.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">stretches and shifts</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(a = 2\), \(b = 3\), \(c = \frac{\pi}{6}\), \(d = 1\).</p></li>
+  <li>
+  <p>A vertical stretch by the factor 2, a horizontal stretch by the factor \(\frac{1}{3}\), a shift of \(\frac{\pi}{6}\) to the right and a shift of 1 up.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Period \(\dfrac{2\pi}{3}\). Range \([1-2,\,1+2] = [-1,\,3]\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(a>0\), so \(g\) crosses its midline going up at \(x = c = \frac{\pi}{6}\).</p></li>
+  <li>
+  <p>The maximum is a quarter period later: \(x = \frac{\pi}{6}+\frac{1}{4}\cdot\frac{2\pi}{3}\)</p>
+  <p>\(= \frac{\pi}{6}+\frac{\pi}{6} =\) \(\frac{\pi}{3}\).</p></li>
+  <li>
+  <p>The first maximum is \(\left( \frac{\pi}{3},\,3\right)\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "A Ferris wheel", calc=True, syllabus="3p.s6.AN26 3p.s6.AN25") %}
+  <p>A Ferris wheel has diameter 40 m and its centre is 25 m above the ground. It turns once every 8 minutes. You get on at the lowest point at \(t = 0\). Your height is \(h(t) = 20\sin\left( \frac{\pi}{4}(t-2)\right) +25\) metres.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Check that the model gives the right height at t = 0 and at t = 4. Explain the numbers 20, 25 and π/4.</li>
+  <li><b class="pl">(b)</b>Find \(h(1)\).</li>
+  <li><b class="pl">(c)</b>When are you first 35 m above the ground?</li>
+  <li><b class="pl">(d)</b>For how long in each turn are you higher than 35 m?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">using a model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(h(0) =\) \(20\sin\left( -\frac{\pi}{2}\right) +25 =\) \(-20+25 =\) \(5\) m: the lowest point, \(25-20\). ✓</p></li>
+  <li>
+  <p>\(h(4) =\) \(20\sin\frac{\pi}{2}+25 =\) \(45\) m: the top, after half a turn. ✓</p></li>
+  <li>
+  <p>20 m is the radius (half of 40 m), the amplitude. 25 m is the height of the centre, the midline. \(\frac{\pi}{4} = \frac{2\pi}{8}\) because the period is 8 minutes.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(h(1) = 20\sin\left( -\frac{\pi}{4}\right) +25\approx 10.9\) m (radian mode).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Solve \(h(t) = 35\): \(\sin\left( \frac{\pi}{4}(t-2)\right) = \frac{1}{2}\).</p></li>
+  <li>
+  <p>\(\frac{\pi}{4}(t-2) = \frac{\pi}{6}\), so \(t-2 = \frac{2}{3}\) and \(t = \frac{8}{3}\approx 2.67\) (GDC intersect gives the same).</p></li>
+  <li>
+  <p>You are first 35 m high after about 2.67 min, that is 2 min 40 s.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>The next solution, where the curve comes down through 35: GDC \(t = \frac{16}{3}\approx 5.33\).</p></li>
+  <li>
+  <p>\(5.33-2.67 = 2.67\) min (exactly \(\frac{8}{3}\) min).</p></li>
+  <li>
+  <p>In each turn you are higher than 35 m for about 2 min 40 s.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Tides", calc=True, syllabus="3p.s6.AN26") %}
+  <p>The depth of water in a harbour is \(D(t) = 1.8\sin\left( \frac{\pi}{6}(t-4)\right) +5\) metres, \(t\) hours after midnight.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the depths at high and low tide, and the times of the first high and low tides after midnight.</li>
+  <li><b class="pl">(b)</b>Give the period and explain what it means for the tides.</li>
+  <li><b class="pl">(c)</b>A ship needs at least 6 m of water. Between which times in the morning can it enter the harbour?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">max, min, level k</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>High tide \(5+1.8 = 6.8\) m, low tide \(5-1.8 = 3.2\) m.</p></li>
+  <li>
+  <p>\(p = \dfrac{2\pi}{\pi/6} = 12\) h, \(c = 4\), \(a>0\).</p></li>
+  <li>
+  <p>Maximum at \(c+\frac{p}{4} = 4+3 = 7\): high tide at 07:00.</p></li>
+  <li>
+  <p>Minimum at \(c+\frac{3p}{4} = 4+9 = 13\); one period earlier is \(13-12 = 1\): the first low tide is at 01:00.</p></li>
+  <li>
+  <p>Check: \(D(1) =\) \(1.8\sin\left( -\frac{\pi}{2}\right) +5 =\) \(3.2\). ✓</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The period is 12 hours: the time from one high tide to the next. There are two high tides and two low tides each day.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Solve \(D(t) = 6\) with the GDC (intersect): \(t\approx 5.125\) (going up) and \(t\approx 8.875\) (going down).</p></li>
+  <li>
+  <p>\(0.125\times 60\approx 7\) min and \(0.875\times 60\approx 53\) min.</p></li>
+  <li>
+  <p>The ship can enter between about 05:07 and 08:53.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "A spring", calc=True, syllabus="3p.s6.AN24 3p.s6.AN26") %}
+  <p>A mass on a spring moves up and down; its position is \(y(t) = 4\sin\left( \frac{2\pi t}{1.5}\right)\) cm from its rest position after \(t\) seconds.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the amplitude and the period.</li>
+  <li><b class="pl">(b)</b>How many full oscillations does it make in one minute?</li>
+  <li><b class="pl">(c)</b>Find \(y(0.2)\).</li>
+  <li><b class="pl">(d)</b>When does it first reach its lowest point?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">amplitude, period</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Amplitude 4 cm. \(b = \dfrac{2\pi}{1.5}\), so \(p = 1.5\) s.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\dfrac{60}{1.5} = 40\) full oscillations.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(y(0.2) =\) \(4\sin\left( \frac{2\pi\cdot 0.2}{1.5}\right) \approx\) \(4\sin(0.838)\approx\) \(2.97\) cm (radian mode).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(a>0\) and \(c = 0\): the minimum is at \(t =\) \(\frac{3p}{4} =\) \(\frac{3\cdot 1.5}{4} =\) \(1.125\).</p></li>
+  <li>
+  <p>It first reaches its lowest point (\(-4\) cm) after 1.125 s.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Daylight in Brussels", calc=True, syllabus="3p.s6.AN26 3p.s6.AN25") %}
+  <p>The number of hours of daylight on day \(t\) of the year is modelled by \(L(t) = 4.3\sin\left( \frac{2\pi}{365}(t-80)\right) +12.2\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the longest and the shortest day lengths and on which days they happen.</li>
+  <li><b class="pl">(b)</b>Find \(L(80)\). What is special about day 80 (21 March)?</li>
+  <li><b class="pl">(c)</b>For how many days of the year are there more than 14 hours of daylight?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">using a model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Longest day \(12.2+4.3 = 16.5\) h, shortest day \(12.2-4.3 = 7.9\) h.</p></li>
+  <li>
+  <p>\(p = 365\), \(c = 80\). Maximum at \(80+\frac{365}{4} = 171.25\): day 171 (about 20 June).</p></li>
+  <li>
+  <p>Minimum at \(80+\frac{3\cdot 365}{4} = 353.75\): day 354 (about 20 December).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(L(80) = 4.3\sin 0+12.2 = 12.2\) h.</p></li>
+  <li>
+  <p>On day 80 the curve crosses its midline going up: the day length is the average, 12.2 h, and the days are getting longer (the spring equinox: day and night are about the same length).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Solve \(L(t) = 14\) with the GDC: \(t\approx 105.1\) (going up) and \(t\approx 237.4\) (going down).</p></li>
+  <li>
+  <p>\(237.4-105.1 = 132.3\): about 132 days have more than 14 hours of daylight.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: temperature over a day", calc=True, syllabus="3p.s6.AN25 3p.s6.AN26") %}
+  <p>On a summer day the temperature reaches a maximum of 24 °C at 15:00 and a minimum of 10 °C at 03:00. It is modelled by \(T(t) = a\sin\big(b(t-c)\big)+d\), \(t\) in hours after midnight, with \(a>0\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find a and d.</li>
+  <li><b class="pl">(b)</b>Explain why the period is 24 hours, and find b.</li>
+  <li><b class="pl">(c)</b>Find c and write the model.</li>
+  <li><b class="pl">(d)</b>Find the temperature at 09:00 and at 20:00.</li>
+  <li><b class="pl">(e)</b>During which hours is the temperature above 21 °C? Give the times to the nearest minute.</li>
+  <li><b class="pl">(f)</b>Give one reason why the model may not be accurate on another day.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">build and use a model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(a = \dfrac{24-10}{2} = 7\) and \(d = \dfrac{24+10}{2} = 17\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>From the minimum (03:00) to the maximum (15:00) is 12 h, half a period, so \(p = 24\) h: the pattern repeats every day.</p></li>
+  <li>
+  <p>\(b =\) \(\dfrac{2\pi}{24} =\) \(\dfrac{\pi}{12}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(c\) is the time of a maximum minus a quarter period: \(c = 15-\frac{24}{4} = 9\).</p></li>
+  <li>
+  <p>\(T(t) = 7\sin\left( \frac{\pi}{12}(t-9)\right) +17\).</p></li>
+  <li>
+  <p>Check: \(T(3) =\) \(7\sin\left( -\frac{\pi}{2}\right) +17 =\) \(10\). ✓</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(T(9) = 7\sin 0+17 = 17\) °C.</p></li>
+  <li>
+  <p>\(T(20) = 7\sin\frac{11\pi}{12}+17\approx 18.8\) °C.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Solve \(T(t) = 21\) with the GDC: \(t\approx 11.323\) (going up) and \(t\approx 18.677\) (going down).</p></li>
+  <li>
+  <p>\(0.323\times 60\approx 19\) min and \(0.677\times 60\approx 41\) min.</p></li>
+  <li>
+  <p>The temperature is above 21 °C from about 11:19 to 18:41.</p></li>
+  <li class="part">(f)</li>
+  <li>
+  <p>For example: the weather changes from day to day (clouds, rain, wind), so the maximum, the minimum and their times change. Also, a real day is not exactly a sine wave.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_f7",)) }}
+{% endblock %}

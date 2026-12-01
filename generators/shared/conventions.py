@@ -49,6 +49,14 @@ _GLOBAL = (
     # both syllabuses draw a cumulative frequency polygon; the GCSE drawing already joins its points with straight lines
     (re.compile(r'\b([Cc])umulative frequency curve \(ogive\)'), r'\1umulative frequency polygon'),
     (re.compile(r'\b([Cc])umulative frequency curve\b'), r'\1umulative frequency polygon'),
+    (re.compile(r'\b([Cc])umulative frequency graph\b'), r'\1umulative frequency polygon'),
+    # the European School syllabuses say contingency table and vertex (Phase 6 review)
+    (re.compile(r'\bTwo-way table'), 'Contingency table'),
+    (re.compile(r'\btwo-way table'), 'contingency table'),
+    (re.compile(r'\bTurning point'), 'Vertex'),
+    (re.compile(r'\bturning point'), 'vertex'),
+    # numbers are not flavours: a categorical context with numbered values (levels of measurement, 6p.s4.S01)
+    (re.compile(r'favourite ice[-\u2011]cream flavours voted by a class'), 'goals a team scored in its matches'),
 ) + _BIDMAS
 _LONE_C = re.compile(r'(?<![\\\w#(])c(?!\w)')
 _AFTER_OPERATOR = re.compile(r'[+\-−=×]\s*$')
@@ -65,14 +73,15 @@ def _line_p(text):
 
 _SLOT_RULES = {
     'line_p': _line_p,
-    'pence': lambda text: re.sub(r'(?<![-+−×=(\w.])(\d+)p\b', r'\1 cents', text),
+    'pence': lambda text: re.sub(r'(\\\))\s?p\b', r'\1 cents',
+                                 re.sub(r'(?<![-+−×=(\w.])(\d+)p\b', r'\1 cents', text)),
 }
 SLOT_RULE_NAMES = frozenset(_SLOT_RULES)
 
 # What a European School question must never show (decision M2): the scan of the European School maths smoke.
 SCAN = re.compile(
     r'£|\bpence\b|\bpenny\b|\bpounds?\b(?! \(lb\))|standard form|mx ?\+ ?c\b|\bmiles?\b|\bmph\b|\bBI[DM]MAS\b|\bBODMAS\b'
-    r'|\bGCSE\b|\bYear 1[01]\b',
+    r'|\bGCSE\b|\bYear 1[01]\b|\by ?= ?[−-]?\d*x ?[+−-] ?c\b|\\\) ?p each\b|\bturning point\b',
     re.I,
 )
 

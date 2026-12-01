@@ -1,0 +1,563 @@
+{#- 5p_derivative_applications: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F11_Applications_of_the_Derivative_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson">
+
+{{ S.hero("What the derivatives tell you about a function and how to use them: where the function increases or decreases, its local maximum and minimum values, how its graph bends, the best possible values in real problems, and motion.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "Where f increases and decreases: the sign of f′", syllabus="5p.s6.AN17", checks=("sign_fprime",),
+               graph=("explorer", "incdec", "s6_m5_f11"),
+               caption="Choose a function and move <i>x</i> along the graph. The graph is green where <i>f</i>′ is positive (<i>f</i> increases) and orange where <i>f</i>′ is negative (<i>f</i> decreases). The table of variations under the graph fills in as you go.", open=True) %}
+  <ul>
+  <li>If <i>f</i>′(<i>x</i>) is positive for every <i>x</i> in an interval, <i>f</i> increases there. If <i>f</i>′(<i>x</i>) is negative, <i>f</i> decreases there.</li>
+  <li>A point where <i>f</i>′(<i>x</i>) = 0 is a <b>stationary point</b>: the tangent there is horizontal.</li>
+  <li data-origin="added">Where <i>f</i> changes from increasing to decreasing it has a <b>local maximum</b>; from decreasing to increasing, a <b>local minimum</b> (Key idea 3).</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(f'(x)>0\):</span> <i>f</i> increases<br><span style="white-space:nowrap">\(f'(x)&lt;0\):</span> <i>f</i> decreases<br><span style="white-space:nowrap">\(f'(x) = 0\):</span> stationary point</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> \(f(x) = x^2-4x\) gives <span class="s67-nw">\(f'(x) = 2x-4\).</span> \(f'(x)&lt;0\) for \(x&lt;2\) and \(f'(x)>0\) for <span class="s67-nw">\(x>2\).</span></p>
+  <p>So <i>f</i> decreases on \(]-\infty,2]\) and increases on <span class="s67-nw">\([2,+\infty[\);</span> \(x = 2\) is a stationary point, with <span class="s67-nw">\(f(2) = -4\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> <span class="s67-nw"><i>f</i>′(<i>x</i>) = 0</span> at one point does not mean that <i>f</i> is constant: only the tangent at that point is horizontal.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span style="white-space:nowrap">\(f'(x) = (x-4)(x+1)\).</span> Find where <i>f</i> decreases. 
+  <details class="s67-ans"><summary>Answer</summary><i>f</i>′(<i>x</i>) is negative between −1 and 4, so <i>f</i> decreases on <span style="white-space:nowrap">\([-1,4]\).</span></details></li>
+  <li data-origin="added">\(f(x) = 5-3x\). Does <i>f</i> increase or decrease? 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(f'(x) = -3&lt;0\)</span> for every <i>x</i>: <i>f</i> decreases everywhere.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "The table of variations", syllabus="5p.s6.AN17", checks=("variation_table",)) %}
+  <ul>
+  <li>A <b>table of variations</b> is a table showing where <i>f</i> increases (↗) and decreases (↘), with the values of <i>f</i> at the stationary points.</li>
+  <li>If you are asked where <i>f</i> increases and decreases, or for its table of variations: <b>Step 1:</b> find <i>f</i>′(<i>x</i>) and factorise it. <b>Step 2:</b> solve <i>f</i>′(<i>x</i>) = 0. <b>Step 3:</b> make a sign table of <i>f</i>′(<i>x</i>). <b>Step 4:</b> draw ↗ where <i>f</i>′ is positive and ↘ where it is negative, and work out <i>f</i> at each <i>x</i> from Step 2.</li>
+  <li>If <i>f</i> is not defined at some <i>x</i> (for example at a vertical asymptote), give that <i>x</i> its own column in the table, marked with a double bar ‖. If the question asks for limits, write them at the two ends of the table.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">top row: the <i>x</i>-values where <i>f</i>′ is 0 (and ‖ where <i>f</i> is not defined)<br>middle row: the sign of <i>f</i>′<br>bottom row: ↗ or ↘, and the values of <i>f</i></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Make the table of variations of <span style="white-space:nowrap">\(f(x) = x^3-3x^2-9x+5\).</span></p>
+  <p>Step 1: \(f'(x) =\) \(3x^2-6x-9 =\) \(3(x^2-2x-3) =\) \(3(x+1)(x-3)\).</p>
+  <p>Step 2: \(f'(x) = 0\) at \(x = -1\) and <span style="white-space:nowrap">\(x = 3\).</span></p>
+  <p>Step 3: <i>f</i>′(<i>x</i>) is positive for <i>x</i> &lt; −1, negative between −1 and 3, and positive for <i>x</i> &gt; 3.</p>
+  <p>Step 4: \(f(-1) = -1-3+9+5 = 10\) and <span style="white-space:nowrap">\(f(3) = 27-27-27+5 = -22\).</span></p>
+  <table class="s67-data s67-vt"><tbody>
+  <tr><th><i>x</i></th><td>−∞</td><td></td><td>−1</td><td></td><td>3</td><td></td><td>+∞</td></tr>
+  <tr><th><i>f</i>′(<i>x</i>)</th><td></td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr>
+  <tr><th><i>f</i></th><td></td><td>↗</td><td>10</td><td>↘</td><td>−22</td><td>↗</td><td></td></tr></tbody></table>
+  <p><i>f</i> increases on <span style="white-space:nowrap">\(]-\infty,-1]\),</span> decreases on \([-1,3]\) and increases on <span style="white-space:nowrap">\([3,+\infty[\).</span> The local maximum is \(f(-1) = 10\) and the local minimum is <span style="white-space:nowrap">\(f(3) = -22\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the sign table is for <i>f</i>′, but the numbers in the table of variations are values of <i>f</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where \(f(x) = x^3-27x\) increases and where it decreases, and give its local maximum and minimum. 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) = 3x^2-27 =\) <span class="s67-nw">\(3(x-3)(x+3)\).</span> <i>f</i> increases on <span style="white-space:nowrap">\(]-\infty,-3]\),</span> decreases on \([-3,3]\) and increases on <span style="white-space:nowrap">\([3,+\infty[\).</span> Local maximum <span style="white-space:nowrap">\(f(-3) = 54\),</span> local minimum <span style="white-space:nowrap">\(f(3) = -54\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(3, "Stationary points: local maximum, local minimum or neither?", syllabus="5p.s6.AN17", checks=("classify",),
+               graph=("explorer", "stat", "s6_m5_f11"),
+               caption="Choose a function and move <i>x</i> to each dot, where the tangent is horizontal. Look at the colour on each side (green: <i>f</i>′ positive, orange: <i>f</i>′ negative) to decide whether it is a local maximum, a local minimum or neither.") %}
+  <ul>
+  <li>If you are asked to classify a stationary point, look at the sign of <i>f</i>′ just before and just after it, and use the box.</li>
+  <li>If <i>f</i>′ has the same sign on both sides, the point is neither a maximum nor a minimum: the graph only flattens out, as <i>y</i> = <i>x</i>³ does at 0.</li>
+  <li>A quicker test with <i>f</i>″: if <i>f</i>′(<i>c</i>) = 0 and <i>f</i>″(<i>c</i>) is positive, there is a local minimum at <i>c</i>; if <i>f</i>″(<i>c</i>) is negative, a local maximum. If <i>f</i>″(<i>c</i>) = 0, this test tells you nothing: use the sign table.</li>
+  </ul>
+  <div class="s67-key">signs of <i>f</i>′: + 0 −: local maximum; − 0 +: local minimum; same sign on both sides: neither<br>\(f'(c) = 0\) and <span style="white-space:nowrap">\(f''(c)>0\):</span> local minimum<br>\(f'(c) = 0\) and <span style="white-space:nowrap">\(f''(c)&lt;0\):</span> local maximum</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find and classify the stationary points of <span style="white-space:nowrap">\(f(x) = 3x^4-4x^3\).</span></p>
+  <p>\(f'(x) =\) \(12x^3-12x^2 =\) <span class="s67-nw">\(12x^2(x-1)\),</span> so \(f'(x) = 0\) at \(x = 0\) and <span style="white-space:nowrap">\(x = 1\).</span></p>
+  <p>\(12x^2\) is never negative, so <i>f</i>′(<i>x</i>) has the same sign as <i>x</i> − 1: negative for <i>x</i> &lt; 1 (on both sides of 0), positive for <i>x</i> &gt; 1.</p>
+  <p>At <i>x</i> = 0 the signs are − 0 −: neither a maximum nor a minimum. At <i>x</i> = 1 they are − 0 +: a local minimum, <span style="white-space:nowrap">\(f(1) = 3-4 = -1\).</span></p>
+  <p>Check with <i>f</i>″: <span style="white-space:nowrap">\(f''(x) = 36x^2-24x\),</span> and \(f''(1) = 12>0\) ✓. \(f''(0) = 0\) gives no conclusion.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>f</i>′(<i>c</i>) = 0 alone does not give a maximum or a minimum: check that <i>f</i>′ changes sign at <i>c</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find and classify the stationary points of <span style="white-space:nowrap">\(f(x) = x^3-3x^2+3x\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) =\) \(3x^2-6x+3 =\) <span class="s67-nw">\(3(x-1)^2\),</span> which is 0 only at <span style="white-space:nowrap">\(x = 1\).</span> The signs are + 0 +, so \((1,1)\) is neither a maximum nor a minimum.</details></li>
+  <li>Use <i>f</i>″ to classify the stationary points of <span style="white-space:nowrap">\(f(x) = 2x^3-3x^2\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) = 6x(x-1)\) and <span style="white-space:nowrap">\(f''(x) = 12x-6\).</span> <span style="white-space:nowrap">\(f''(0) = -6&lt;0\):</span> local maximum <span style="white-space:nowrap">\(f(0) = 0\).</span> <span style="white-space:nowrap">\(f''(1) = 6>0\):</span> local minimum <span style="white-space:nowrap">\(f(1) = -1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
+{% call S.idea(4, "Where the graph is convex or concave, and points of inflexion", syllabus="5p.s6.AN17", checks=("convexity",),
+               graph=("explorer", "bend", "s6_m5_f11"),
+               caption="Choose a function and move <i>x</i>. The graph is blue where it is convex (the tangent lies below it) and purple and dashed where it is concave (the tangent lies above it). At a point of inflexion the tangent crosses the graph.") %}
+  <ul>
+  <li>The sign of <i>f</i>″ tells you how the graph bends. Where <i>f</i>″(<i>x</i>) is positive, the graph is <b>convex</b>: it bends upwards, like ∪. Where <i>f</i>″(<i>x</i>) is negative, it is <b>concave</b>: it bends downwards, like ∩.</li>
+  <li>A <b>point of inflexion</b> is a point where the graph changes from convex to concave, or back.</li>
+  <li>If you are asked where <i>f</i> is convex or concave, or for the points of inflexion: <b>Step 1:</b> find <i>f</i>″(<i>x</i>). <b>Step 2:</b> solve <i>f</i>″(<i>x</i>) = 0. <b>Step 3:</b> make a sign table of <i>f</i>″(<i>x</i>). <b>Step 4:</b> each <i>x</i> where the sign changes gives a point of inflexion; work out its <i>y</i>-coordinate with <i>f</i>.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(f''(x)>0\):</span> convex ∪<br><span style="white-space:nowrap">\(f''(x)&lt;0\):</span> concave ∩<br>point of inflexion: <i>f</i>″ changes sign</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(f(x) = x^3-6x^2+9x+1\).</span> Find where <i>f</i> is concave and where it is convex, and find its point of inflexion.</p>
+  <p>Step 1: \(f'(x) = 3x^2-12x+9\) and <span style="white-space:nowrap">\(f''(x) = 6x-12\).</span></p>
+  <p>Step 2: \(f''(x) = 0\) at <span style="white-space:nowrap">\(x = 2\).</span></p>
+  <p>Step 3: \(f''(x)&lt;0\) for \(x&lt;2\) and \(f''(x)>0\) for <span style="white-space:nowrap">\(x>2\).</span></p>
+  <p>Step 4: <i>f</i> is concave on \(]-\infty,2]\) and convex on <span style="white-space:nowrap">\([2,+\infty[\).</span> The sign changes at 2, so the point of inflexion is <span style="white-space:nowrap">\((2,f(2)) = (2,3)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>f</i>″(<i>x</i>) = 0 is not enough. For <i>y</i> = <i>x</i>⁴, <i>f</i>″(0) = 0, but the graph is convex on both sides, so there is no point of inflexion.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where \(f(x) = x^3+3x^2-1\) is concave and where it is convex, and give its point of inflexion. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(f''(x) = 6x+6\),</span> which is 0 at \(x = -1\) and changes sign there. <i>f</i> is concave on \(]-\infty,-1]\) and convex on <span style="white-space:nowrap">\([-1,+\infty[\).</span> The point of inflexion is <span style="white-space:nowrap">\((-1,f(-1)) = (-1,1)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, second part -#}
+{% call S.idea(5, "Reading a function from the graph of its derivative", syllabus="5p.s6.AN18", checks=("fprime_graph",)) %}
+  <ul>
+  <li>If you are given the graph of <i>f</i>′ instead of <i>f</i>: <i>f</i> increases where the graph of <i>f</i>′ is above the <i>x</i>-axis and decreases where it is below. <i>f</i> is convex where <i>f</i>′ increases and concave where <i>f</i>′ decreases, so <i>f</i> has a point of inflexion where <i>f</i>′ has a local maximum or minimum.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">graph of <i>f</i>′ above the <i>x</i>-axis: <i>f</i> increases<br>graph of <i>f</i>′ below the <i>x</i>-axis: <i>f</i> decreases<br><i>f</i>′ has a local maximum or minimum: <i>f</i> has a point of inflexion</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> <span class="s67-nw">\(f'(x) = x^2-4\).</span> The graph of <i>f</i>′ is below the <i>x</i>-axis for \(-2&lt;x&lt;2\) and above it outside, so <i>f</i> decreases on \([-2,2]\): a local maximum at −2 and a local minimum at 2.</p>
+  <p>The parabola \(f'\) has its minimum at \(x = 0\), so <i>f</i> has a point of inflexion at \(x = 0\).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the <i>x</i>-intercepts of <i>f</i>′ give the stationary points of <i>f</i>; the turning points of <i>f</i>′ give the points of inflexion of <i>f</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The graph of <i>f</i>′ is shown below. Find where <i>f</i> increases and where it decreases, give the <i>x</i>-values of the local maximum and the local minimum of <i>f</i>, and find where <i>f</i> is convex.
+  <div class="s67-graph s67-fig" data-fig="fprime" data-s67="s6_m5_f11"></div>
+  <details class="s67-ans"><summary>Answer</summary>The graph of <i>f</i>′ is above the <i>x</i>-axis for <i>x</i> &lt; −1 and <i>x</i> &gt; 3, so <i>f</i> increases on \(]-\infty,-1]\) and on <span style="white-space:nowrap">\([3,+\infty[\),</span> and decreases on <span style="white-space:nowrap">\([-1,3]\).</span> The signs of <i>f</i>′ are + 0 − at −1 and − 0 + at 3: local maximum at <i>x</i> = −1, local minimum at <i>x</i> = 3. <i>f</i>′ decreases until its lowest point at <i>x</i> = 1, then increases, so <i>f</i> is concave on <span style="white-space:nowrap">\(]-\infty,1]\),</span> convex on <span style="white-space:nowrap">\([1,+\infty[\),</span> with a point of inflexion at <i>x</i> = 1.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(6, "Optimisation: the largest or smallest value in a problem", syllabus="5p.s6.AN17", checks=("optimisation",),
+               graph=("explorer", "boxopt", "s6_m5_f11"),
+               caption="Squares of side <i>x</i> are cut from the corners of a 12 cm square sheet, which is folded into an open box. Move the cut <i>x</i> and watch the sheet, the box and its volume. The volume is largest at <i>x</i> = 2, where <i>V</i>′(<i>x</i>) = 0.") %}
+  <p>If you are asked for the largest or smallest value of a quantity in a problem:</p>
+  <ul>
+  <li><b>Step 1:</b> draw a diagram and choose the variable <i>x</i>.</li>
+  <li><b>Step 2:</b> write the quantity using <i>x</i> only. Use the condition given in the problem (for example the length of fence) to remove the other letter.</li>
+  <li><b>Step 3:</b> give the values of <i>x</i> that make sense in the problem (the domain).</li>
+  <li><b>Step 4:</b> find the derivative, solve <i>f</i>′(<i>x</i>) = 0, and use a sign table to show that it gives a maximum (or a minimum).</li>
+  <li><b>Step 5:</b> answer the question in words, with units. Often both the best <i>x</i> and the largest (or smallest) value are asked.</li>
+  </ul>
+  <div class="s67-key">Rectangle: area <span style="white-space:nowrap">\(A = xy\),</span> perimeter \(2x+2y\)<br>Closed cylinder: volume <span style="white-space:nowrap">\(V = \pi r^2 h\),</span> surface area \(S = 2\pi r^2+2\pi rh\)<br>Distance: \(AM^2 = (x_M-x_A)^2+(y_M-y_A)^2\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A farmer has 100 m of fence to enclose a rectangular field along a straight river (no fence is needed along the river). Find the largest area.</p>
+  <p>Steps 1–2: let <i>x</i> be the two sides perpendicular to the river. The side along the river is <span style="white-space:nowrap">\(100-2x\),</span> so the area is <span style="white-space:nowrap">\(A(x) = x(100-2x)\).</span></p>
+  <p>Step 3: <span style="white-space:nowrap">\(0&lt;x&lt;50\).</span></p>
+  <p>Step 4: \(A'(x) = 100-4x = 0\) at <span style="white-space:nowrap">\(x = 25\).</span> <i>A</i>′ is positive before 25 and negative after, so this is a maximum.</p>
+  <p>Step 5: <span style="white-space:nowrap">\(A(25) = 25\times 50 = 1250\).</span> The largest area is 1250 m², with sides 25 m, 50 m and 25 m.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> reject solutions of <i>f</i>′(<i>x</i>) = 0 that are outside the domain, such as <i>x</i> = 0 or a negative length.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A rectangle has perimeter 40 cm. Find its largest possible area. 
+  <details class="s67-ans"><summary>Answer</summary>The sides are <i>x</i> and 20 − <i>x</i>, so \(A(x) = x(20-x)\) with <span style="white-space:nowrap">\(0&lt;x&lt;20\).</span> \(A'(x) = 20-2x = 0\) at <span style="white-space:nowrap">\(x = 10\),</span> with signs + 0 −: a maximum. The largest area is \(10\times 10 = 100\) cm² (a square).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(7, "Motion on a line: velocity, acceleration and distance", syllabus="5p.s6.AN17 5p.s6.AN15", checks=("motion",),
+               graph=("explorer", "motion", "s6_m5_f11"),
+               caption="Move <i>t</i>. The dot on the track at the top shows where the object is, and the dashed graph of <i>v</i> shows its velocity. Where <i>v</i> is below the axis the object moves back; at <i>t</i> = 1 and <i>t</i> = 3 it is at rest and turns round.") %}
+  <p>If <i>s</i>(<i>t</i>) is the position of an object moving on a line at time <i>t</i>:</p>
+  <ul>
+  <li>If <i>v</i>(<i>t</i>) is positive, the object moves forward (in the positive direction); if <i>v</i>(<i>t</i>) is negative, it moves back.</li>
+  <li>When <i>v</i>(<i>t</i>) = 0 the object is at rest for an instant. If <i>v</i> changes sign there, it turns round.</li>
+  <li>If you are asked for the total distance travelled: <b>Step 1:</b> solve <i>v</i>(<i>t</i>) = 0 to find when the object turns round. <b>Step 2:</b> work out <i>s</i> at the start, at each of these times and at the end. <b>Step 3:</b> add the distances of each stage, all counted as positive.</li>
+  </ul>
+  <div class="s67-key">velocity \(v(t) = s'(t)\)<br>acceleration \(a(t) = v'(t) = s''(t)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(s(t) = t^3-6t^2+9t\) (metres, seconds), <span style="white-space:nowrap">\(0\le t\le 4\).</span> Find when the object is at rest, and the total distance travelled.</p>
+  <p>Step 1: \(v(t) = 3t^2-12t+9 =\) <span class="s67-nw">\(3(t-1)(t-3)\),</span> so the object is at rest at \(t = 1\) and <span style="white-space:nowrap">\(t = 3\).</span></p>
+  <p>Step 2: <span style="white-space:nowrap">\(s(0) = 0\),</span> <span style="white-space:nowrap">\(s(1) = 4\),</span> <span style="white-space:nowrap">\(s(3) = 0\),</span> <span style="white-space:nowrap">\(s(4) = 4\).</span></p>
+  <p>Step 3: the object goes from 0 to 4 m, back to 0, then to 4 m again: \(4+4+4 = 12\) m.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> if the object turns round, the distance travelled is not <span style="white-space:nowrap">\(s(\text{end})-s(\text{start})\).</span> Here that would give \(s(4)-s(0) = 4\) m, not 12 m.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(s(t) = t^2-6t\) (metres, seconds), <span style="white-space:nowrap">\(0\le t\le 5\).</span> Find when the object is at rest and the total distance travelled. 
+  <details class="s67-ans"><summary>Answer</summary>\(v(t) = 2t-6 = 0\) at <span style="white-space:nowrap">\(t = 3\).</span> <span style="white-space:nowrap">\(s(0) = 0\),</span> <span style="white-space:nowrap">\(s(3) = -9\),</span> <span style="white-space:nowrap">\(s(5) = -5\),</span> so the distance is \(9+4 = 13\) m.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(8, "How many solutions does f(x) = k have?", syllabus="5p.s6.AN17", checks=("count_solutions",),
+               graph=("explorer", "count", "s6_m5_f11"),
+               caption="Move <i>k</i> to slide the line <i>y</i> = <i>k</i> up and down. Count the points where it meets the graph of <i>f</i>(<i>x</i>) = <i>x</i>³ − 3<i>x</i>, and compare <i>k</i> with the local maximum 2 and the local minimum −2.") %}
+  <ul>
+  <li>If you are asked how many solutions <i>f</i>(<i>x</i>) = <i>k</i> has: <b>Step 1:</b> make the table of variations of <i>f</i>. <b>Step 2:</b> in each part where <i>f</i> only increases or only decreases, check whether <i>k</i> is between the values of <i>f</i> at the two ends of that part. <b>Step 3:</b> each such part gives exactly one solution. <b>Step 4:</b> if asked, find each solution with the GDC (graph or table).</li>
+  <li>If the equation is not in this form, first move the number to one side: <span style="white-space:nowrap"><i>x</i>³ − 3<i>x</i> − 2 = 0</span> becomes <span style="white-space:nowrap"><i>x</i>³ − 3<i>x</i> = 2</span>.</li>
+  <li>The values at the ends can be limits, such as −∞ and +∞.</li>
+  </ul>
+  <div class="s67-key">If <i>f</i> only increases (or only decreases) on an interval and has no gaps:<br><i>f</i>(<i>x</i>) = <i>k</i> has exactly one solution there if <i>k</i> is between the end values, and none otherwise.</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Show that \(x^3-3x+1 = 0\) has exactly three solutions.</p>
+  <p>Step 1: \(f(x) = x^3-3x+1\) and <span style="white-space:nowrap">\(f'(x) = 3(x-1)(x+1)\).</span> <i>f</i> increases up to <span style="white-space:nowrap">\(f(-1) = 3\),</span> decreases to <span style="white-space:nowrap">\(f(1) = -1\),</span> then increases again. Its limits are −∞ on the left and +∞ on the right.</p>
+  <p>Steps 2–3: 0 is between −∞ and 3, between 3 and −1, and between −1 and +∞, so each of the three parts gives one solution: three solutions.</p>
+  <p>Step 4: with the GDC, <span style="white-space:nowrap">\(x\approx-1.88\),</span> \(0.35\) and <span style="white-space:nowrap">\(1.53\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> if <i>k</i> is equal to a local maximum or minimum value, the line <i>y</i> = <i>k</i> only touches the graph there: that point is one solution, not two.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>How many solutions does \(x^3-27x = 60\) have? 
+  <details class="s67-ans"><summary>Answer</summary>\(f(x) = x^3-27x\) has a local maximum \(f(-3) = 54\) and a local minimum \(f(3) = -54\) (the first Try it of Key idea 2). 60 is larger than 54, so only the last part, from −54 to +∞, reaches 60: one solution (\(x\approx 6.07\)).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Table of variations of a cubic", syllabus="5p.s6.AN17") %}
+  <p><span style="white-space:nowrap">\(f(x) = 2x^3-3x^2-12x+1\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find and factorise <span style="white-space:nowrap">\(f'(x)\).</span></li>
+  <li><b class="pl">(b)</b>Make a table of variations.</li>
+  <li><b class="pl">(c)</b>Give the local maximum and minimum.</li></ul>
+  {% call S.reveal("Answers") %}<p>\(6(x-2)(x+1)\); max 8, min \(-19\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">table of variations of a cubic</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f'(x) =\) \(6x^2-6x-12 =\) \(6(x^2-x-2) =\) \(6(x-2)(x+1)\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(+\) on <span style="white-space:nowrap">\(]-\infty,-1[\),</span> \(-\) on <span style="white-space:nowrap">\(]-1,2[\),</span> \(+\) on <span style="white-space:nowrap">\(]2,+\infty[\):</span> <i>f</i> increases, decreases, increases.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(f(-1) = -2-3+12+1 = 8\) (max),</div>
+  <div class="m">\(f(2) = 16-12-24+1 = -19\) (min)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(f'(x) = 6(x-2)(x+1)\) (c) local max 8 at <span style="white-space:nowrap">\(x = -1\),</span> local min \(-19\) at \(x = 2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> factorise f′ completely: the sign table is then easy.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "A function with an asymptote", syllabus="5p.s6.AN17") %}
+  <p><span style="white-space:nowrap">\(f(x) = x+\frac{4}{x}\),</span> <span style="white-space:nowrap">\(x\ne 0\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <span style="white-space:nowrap">\(f'(x) = \frac{x^2-4}{x^2}\).</span></li>
+  <li><b class="pl">(b)</b>Make a table of variations (include \(x = 0\)).</li>
+  <li><b class="pl">(c)</b>Give the local maximum and the local minimum.</li></ul>
+  {% call S.reveal("Answers") %}<p>max \(-4\) at <span style="white-space:nowrap">\(-2\),</span> min 4 at 2</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">table of variations with a vertical asymptote</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f'(x) =\) \(1-\frac{4}{x^2} =\) \(\frac{x^2-4}{x^2}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(x^2>0\),</span> so the sign is that of <span style="white-space:nowrap">\((x-2)(x+2)\):</span> \(+\) on <span style="white-space:nowrap">\(]-\infty,-2[\),</span> \(-\) on <span style="white-space:nowrap">\(]-2,0[\),</span> then, after the double bar at 0, \(-\) on \(]0,2[\) and \(+\) on <span style="white-space:nowrap">\(]2,+\infty[\).</span></p></li>
+  <li>
+  <p><i>f</i> increases on <span style="white-space:nowrap">\(]-\infty,-2]\),</span> decreases on \([-2,0[\) and on <span style="white-space:nowrap">\(]0,2]\),</span> increases on <span style="white-space:nowrap">\([2,+\infty[\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(f(-2) = -4\) (local max), \(f(2) = 4\) (local min)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (c) local max \(-4\) at <span style="white-space:nowrap">\(x = -2\),</span> local min 4 at \(x = 2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the local maximum (−4) is smaller than the local minimum (4): they are on the two separate parts of the graph, either side of the asymptote <i>x</i> = 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "A quartic", syllabus="5p.s6.AN17") %}
+  <p><span style="white-space:nowrap">\(f(x) = x^4-2x^2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the stationary points.</li>
+  <li><b class="pl">(b)</b>Classify them with a sign table.</li>
+  <li><b class="pl">(c)</b>Find the points of inflexion.</li>
+  <li><b class="pl">(d)</b>Sketch the graph.</li></ul>
+  {% call S.reveal("Answers") %}<p>\(x = -1,0,1\); min <span style="white-space:nowrap">\(-1\),</span> max 0, min \(-1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">stationary points of a quartic</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f'(x) = 4x^3-4x = 4x(x-1)(x+1)\)</div>
+  <p>\(f'(x) = 0\) at <span style="white-space:nowrap">\(x = -1\),</span> 0 and 1.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Signs: \(-\) on <span style="white-space:nowrap">\(]-\infty,-1[\),</span> \(+\) on <span style="white-space:nowrap">\(]-1,0[\),</span> \(-\) on <span style="white-space:nowrap">\(]0,1[\),</span> \(+\) on <span style="white-space:nowrap">\(]1,+\infty[\).</span></p>
+  <div class="m">\(f(-1) = -1\) min, \(f(0) = 0\) max, \(f(1) = -1\) min</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(f''(x) = 12x^2-4\),</span> zero at <span style="white-space:nowrap">\(x = \pm\frac{1}{\sqrt{3}}\),</span> with a change of sign at each:</p>
+  <div class="m">\(\left( \pm\frac{1}{\sqrt{3}},~\frac{1}{9}-\frac{2}{3}\right) = \left( \pm\frac{1}{\sqrt{3}},~-\frac{5}{9}\right)\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>A “W” shape, symmetric about the \(y\)-axis, through \((0,0)\) and <span style="white-space:nowrap">\((\pm\sqrt{2},0)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) local minima \(-1\) at <span style="white-space:nowrap">\(x = \pm 1\),</span> local maximum 0 at \(x = 0\) (c) inflexions \(\left( \pm\frac{1}{\sqrt{3}},-\frac{5}{9}\right)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <span style="white-space:nowrap">\(f(-x) = f(x)\),</span> so the graph is symmetric about the <i>y</i>-axis: a useful check.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Second derivative", syllabus="5p.s6.AN17 5p.s6.AN15") %}
+  <p><span style="white-space:nowrap">\(f(x) = x^3-2x^2-4x+1\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the stationary points.</li>
+  <li><b class="pl">(b)</b>Use \(f''\) to classify them.</li>
+  <li><b class="pl">(c)</b>Find where <i>f</i> is convex and where it is concave, and give the point of inflexion.</li></ul>
+  {% call S.reveal("Answers") %}<p>max \(\left( -\frac{2}{3},\frac{67}{27}\right)\), min \((2,-7)\); inflexion \(\left( \frac{2}{3},-\frac{61}{27}\right)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">second-derivative test; convex and concave</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f'(x) =\) \(3x^2-4x-4 =\) \((3x+2)(x-2)\)</div>
+  <p>\(f'(x) = 0\) at \(x = -\frac{2}{3}\) or 2.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m"><span style="white-space:nowrap">\(f''(x) = 6x-4\):</span> \(f''\left( -\frac{2}{3}\right) = -8&lt;0\), \(f''(2) = 8>0\)</div>
+  <div class="m">max \(f\left( -\frac{2}{3}\right) = \frac{67}{27}\approx 2.48\), min \(f(2) = -7\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(f''&lt;0\) for \(x&lt;\frac{2}{3}\) (concave), \(f''>0\) for \(x>\frac{2}{3}\) (convex).</p>
+  <div class="m">inflexion \(\left( \frac{2}{3},~f\left( \frac{2}{3}\right) \right) = \left( \frac{2}{3},~-\frac{61}{27}\right)\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) local max \(\frac{67}{27}\) at <span style="white-space:nowrap">\(-\frac{2}{3}\),</span> local min \(-7\) at 2 (c) concave then convex, inflexion \(\left( \frac{2}{3},-\frac{61}{27}\right)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> f″ &lt; 0 means the graph bends down: at a stationary point, a maximum.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Reading f′", syllabus="5p.s6.AN18 5p.s6.AN17") %}
+  <p>The derivative of a function \(f\) is <span style="white-space:nowrap">\(f'(x) = (x+2)(x-1)^2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Make a sign table of <span style="white-space:nowrap">\(f'(x)\).</span></li>
+  <li><b class="pl">(b)</b>Where does \(f\) increase and decrease?</li>
+  <li><b class="pl">(c)</b>Say whether \(f\) has a local maximum, a local minimum or neither at \(x = -2\) and at <span style="white-space:nowrap">\(x = 1\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p>min at \(-2\); at \(x = 1\) neither max nor min</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">where f increases and decreases, from the sign of f′</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\((x-1)^2\ge 0\),</span> so \(f'\) has the sign of <span style="white-space:nowrap">\(x+2\),</span> with an extra zero at <span style="white-space:nowrap">\(x = 1\):</span> \(-\) for <span style="white-space:nowrap">\(x&lt;-2\),</span> \(+\) for \(x>-2\) (0 at \(x = 1\)).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>f</i> decreases on \(]-\infty,-2]\) and increases on <span style="white-space:nowrap">\([-2,+\infty[\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At <span style="white-space:nowrap">\(x = -2\):</span> − 0 +, a local minimum. At <span style="white-space:nowrap">\(x = 1\):</span> + 0 +, a horizontal tangent but neither a maximum nor a minimum.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) decreasing then increasing (c) local minimum at \(x = -2\); horizontal tangent at <span style="white-space:nowrap">\(x = 1\),</span> but neither a maximum nor a minimum</div>
+  <div class="s67-watch"><b>Watch out:</b> a squared factor does not change sign.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "A rational function", syllabus="5p.s6.AN17") %}
+  <p><span style="white-space:nowrap">\(f(x) = \frac{x^2+3}{x-1}\),</span> <span style="white-space:nowrap">\(x\ne 1\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <span style="white-space:nowrap">\(f'(x) = \frac{(x-3)(x+1)}{(x-1)^2}\).</span></li>
+  <li><b class="pl">(b)</b>Make a table of variations and give the local maximum and minimum.</li></ul>
+  {% call S.reveal("Answers") %}<p>max \(-2\) at <span style="white-space:nowrap">\(-1\),</span> min 6 at 3</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">table of variations of a rational function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f'(x) =\) \(\frac{2x(x-1)-(x^2+3)}{(x-1)^2} =\) \(\frac{x^2-2x-3}{(x-1)^2} =\) \(\frac{(x-3)(x+1)}{(x-1)^2}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Signs: \(+\) on <span style="white-space:nowrap">\(]-\infty,-1[\),</span> \(-\) on \(]-1,1[\) and <span style="white-space:nowrap">\(]1,3[\),</span> \(+\) on <span style="white-space:nowrap">\(]3,+\infty[\).</span></p>
+  <div class="m">\(f(-1) = \frac{4}{-2} = -2\) (local max), \(f(3) = \frac{12}{2} = 6\) (local min)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) local max \(-2\) at <span style="white-space:nowrap">\(x = -1\),</span> local min 6 at \(x = 3\)</div>
+  <div class="s67-watch"><b>Watch out:</b> x = 1 is excluded: put a double bar in the table there.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Largest product", syllabus="5p.s6.AN17") %}
+  <p>Two positive numbers \(x\) and \(y\) have sum 20.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Express \(P = x^2 y\) as a function of \(x\) and give its domain.</li>
+  <li><b class="pl">(b)</b>Find the value of \(x\) that makes \(P\) as large as possible, and the largest value.</li></ul>
+  {% call S.reveal("Answers") %}<p>\(P(x) = 20x^2-x^3\); \(x = \frac{40}{3}\); \(P = \frac{32\,000}{27}\approx 1185\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">optimisation with a condition</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(y = 20-x\):</span></p>
+  <div class="m"><span style="white-space:nowrap">\(P(x) = x^2(20-x) = 20x^2-x^3\),</span> \(0&lt;x&lt;20\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(P'(x) = 40x-3x^2 = x(40-3x)\)</div>
+  <p>\(P'(x) = 0\) at \(x = \frac{40}{3}\) in the domain.</p></li>
+  <li>
+  <p>\(P'>0\) on <span style="white-space:nowrap">\(]0,\frac{40}{3}[\),</span> \(P'&lt;0\) after: maximum.</p></li>
+  <li>
+  <div class="m"><span style="white-space:nowrap">\(y = \frac{20}{3}\),</span> \(P =\) \(\left( \frac{40}{3}\right)^2\cdot\frac{20}{3} =\) \(\frac{32\,000}{27}\approx 1185\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(P(x) = 20x^2-x^3\), \(0&lt;x&lt;20\) (b) <span style="white-space:nowrap">\(x = \frac{40}{3}\),</span> <span style="white-space:nowrap">\(y = \frac{20}{3}\),</span> largest \(P = \frac{32\,000}{27}\approx 1185\)</div>
+  <div class="s67-watch"><b>Watch out:</b> x = 0 also makes P′ = 0, but it is outside the domain (and gives P = 0).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "A drinks can", calc=True, syllabus="5p.s6.AN17") %}
+  <p>A closed cylindrical can has volume 500 cm³, radius \(r\) and height <span style="white-space:nowrap">\(h\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that its surface area is <span style="white-space:nowrap">\(S(r) = 2\pi r^2+\frac{1000}{r}\).</span></li>
+  <li><b class="pl">(b)</b>Find the radius that makes \(S\) smallest and the corresponding height.</li>
+  <li><b class="pl">(c)</b>Find the smallest surface area.</li></ul>
+  {% call S.reveal("Answers") %}<p>\(r\approx 4.30\) cm, \(h\approx 8.60\) cm; \(S\approx 349\) cm²</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">minimising a surface area</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\pi r^2 h = 500\),</span> so <span style="white-space:nowrap">\(h = \frac{500}{\pi r^2}\).</span></p>
+  <div class="m">\(S =\) \(2\pi r^2+2\pi rh =\) \(2\pi r^2+\frac{1000}{r}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(S'(r) =\) \(4\pi r-\frac{1000}{r^2} =\) \(0\) gives <span style="white-space:nowrap">\(r^3 = \frac{250}{\pi}\),</span> so \(r\approx 4.30\) cm</div></li>
+  <li>
+  <p>\(S'&lt;0\) before, \(S'>0\) after: minimum.</p></li>
+  <li>
+  <div class="m">\(h = \frac{500}{\pi r^2} = 2r\) exactly, so \(h\approx 8.60\) cm</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(S\approx 348.7\) cm²</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) r ≈ 4.30 cm, h ≈ 8.60 cm (the height equals the diameter) (c) about 349 cm²</div>
+  <div class="s67-watch"><b>Watch out:</b> use the volume to remove h before differentiating.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Closest point", calc=True, syllabus="5p.s6.AN17") %}
+  <p>\(M(x,\sqrt{x})\) is a point on the graph of <span style="white-space:nowrap">\(y = \sqrt{x}\),</span> and <span style="white-space:nowrap">\(A(3,0)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <span style="white-space:nowrap">\(AM^2 = x^2-5x+9\).</span></li>
+  <li><b class="pl">(b)</b>Find the point \(M\) closest to \(A\) and the shortest distance.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> \(M(2.5,~\sqrt{2.5})\) <b>(b)</b> \(\approx 1.66\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">shortest distance (minimise the square)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(AM^2 =\) \((x-3)^2+(\sqrt{x})^2 =\) \(x^2-6x+9+x =\) \(x^2-5x+9\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(AM\) is smallest when \(AM^2\) is smallest:</p>
+  <div class="m">\((x^2-5x+9)' = 2x-5 = 0\) at \(x = 2.5\)</div></li>
+  <li>
+  <div class="m">\(M(2.5,~\sqrt{2.5})\approx(2.5,~1.58)\), \(AM = \sqrt{2.75}\approx 1.66\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) \(M(2.5,\sqrt{2.5})\approx(2.5,1.58)\); shortest distance \(\sqrt{2.75}\approx 1.66\)</div>
+  <div class="s67-watch"><b>Watch out:</b> minimising the square avoids differentiating a square root.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "A particle", syllabus="5p.s6.AN17 5p.s6.AN15") %}
+  <p>A particle moves on a line with position \(s(t) = t^3-9t^2+24t\) (metres) for \(0\le t\le 5\) (seconds).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the velocity and the acceleration.</li>
+  <li><b class="pl">(b)</b>When is the particle at rest? Where is it then?</li>
+  <li><b class="pl">(c)</b>Find the velocity when the acceleration is zero.</li>
+  <li><b class="pl">(d)</b>Find the total distance travelled.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> \(v(t) = 3t^2-18t+24\), \(a(t) = 6t-18\) <b>(b)</b> rest at \(t = 2\) (20 m), \(t = 4\) (16 m) <b>(c)</b> \(-3\) m/s <b>(d)</b> 28 m</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">motion: velocity, acceleration, distance</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(v(t) =\) \(3t^2-18t+24 =\) <span class="s67-nw">\(3(t-2)(t-4)\),</span> \(a(t) = 6t-18\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(v = 0\) at \(t = 2\) (\(s = 20\) m) or \(t = 4\) (\(s = 16\) m)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(a = 0\) at <span style="white-space:nowrap">\(t = 3\),</span> \(v(3) = 27-54+24 = -3\) m/s</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(s(0) = 0\),</span> <span style="white-space:nowrap">\(s(2) = 20\),</span> <span style="white-space:nowrap">\(s(4) = 16\),</span> <span style="white-space:nowrap">\(s(5) = 20\):</span></p>
+  <div class="m">\(20+4+4 = 28\) m</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(v(t) = 3t^2-18t+24\), \(a(t) = 6t-18\) (b) t = 2 s at 20 m, t = 4 s at 16 m (c) −3 m/s (d) 28 m</div>
+  <div class="s67-watch"><b>Watch out:</b> split the distance at each time the particle turns round.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "How many solutions?", syllabus="5p.s6.AN17") %}
+  <p><span style="white-space:nowrap">\(f(x) = x^3-12x\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Make a table of variations of <span style="white-space:nowrap">\(f\),</span> with limits.</li>
+  <li><b class="pl">(b)</b>For which values of \(k\) does \(x^3-12x+k = 0\) have three solutions?</li>
+  <li><b class="pl">(c)</b>How many solutions are there when \(k = 20\)?</li></ul>
+  {% call S.reveal("Answers") %}<p>\(-16&lt;k&lt;16\); one solution for \(k = 20\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">number of solutions from a table of variations</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(f'(x) = 3x^2-12 = 3(x-2)(x+2)\):</span> <i>f</i> increases from \(-\infty\) to <span style="white-space:nowrap">\(f(-2) = 16\),</span> decreases to <span style="white-space:nowrap">\(f(2) = -16\),</span> then increases to <span style="white-space:nowrap">\(+\infty\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(x^3-12x+k = 0\) is the same as <span style="white-space:nowrap">\(f(x) = -k\).</span> Three solutions when the horizontal line \(y = -k\) cuts all three parts:</p>
+  <div class="m"><span style="white-space:nowrap">\(-16&lt;-k&lt;16\),</span> so \(-16&lt;k&lt;16\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(k = 20\):</span> <span style="white-space:nowrap">\(f(x) = -20&lt;-16\),</span> reached only on the first increasing part:</p>
+  <div class="m">one solution</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) \(-16&lt;k&lt;16\) (c) one solution</div>
+  <div class="s67-watch"><b>Watch out:</b> rewrite the equation as f(x) = constant before reading the table.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a rectangle under a parabola", calc=True, syllabus="5p.s6.AN17") %}
+  <p>A rectangle has two vertices on the \(x\)-axis at \((-x,0)\) and <span style="white-space:nowrap">\((x,0)\),</span> and two on the parabola <span style="white-space:nowrap">\(y = 12-x^2\),</span> with <span style="white-space:nowrap">\(x>0\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the possible values of <span style="white-space:nowrap">\(x\).</span></li>
+  <li><b class="pl">(b)</b>Show that the area of the rectangle is <span style="white-space:nowrap">\(A(x) = 24x-2x^3\).</span></li>
+  <li><b class="pl">(c)</b>Find where \(A\) increases and where it decreases.</li>
+  <li><b class="pl">(d)</b>Find the largest area and the dimensions of that rectangle.</li>
+  <li><b class="pl">(e)</b>Explain whether there is a rectangle of area 40, and find how many rectangles have area 20.</li></ul>
+  {% call S.reveal("Answers") %}<p>\(0&lt;x&lt;\sqrt{12}\); max 32 at \(x = 2\) (4 by 8); no; two</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">an optimisation problem from start to finish</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The top vertices must be above the axis: <span style="white-space:nowrap">\(12-x^2>0\).</span></p>
+  <div class="m">\(0&lt;x&lt;\sqrt{12}\approx 3.46\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Width <span style="white-space:nowrap">\(2x\),</span> height <span style="white-space:nowrap">\(12-x^2\):</span></p>
+  <div class="m">\(A(x) = 2x(12-x^2) = 24x-2x^3\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(A'(x) = 24-6x^2 = 6(2-x)(2+x)\)</div>
+  <p>On the domain, \(A'>0\) for \(x&lt;2\) and \(A'&lt;0\) for <span style="white-space:nowrap">\(x>2\):</span> <i>A</i> increases from 0 to <span style="white-space:nowrap">\(A(2)\),</span> then decreases to 0.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m"><span style="white-space:nowrap">\(A(2) = 48-16 = 32\),</span> width 4, height 8</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>40 &gt; 32, the largest possible area: no. <span style="white-space:nowrap">\(0&lt;20&lt;32\):</span> one rectangle on each side of <span style="white-space:nowrap">\(x = 2\),</span> so two rectangles: \(x\approx 0.89\) and <span style="white-space:nowrap">\(x\approx 2.93\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0 &lt; x &lt; √12 (c) increasing on <span style="white-space:nowrap">\(]0,2]\),</span> decreasing on \([2,\sqrt{12}[\) (d) 32, a 4 by 8 rectangle (e) no; two</div>
+  <div class="s67-watch"><b>Watch out:</b> the width is 2x, not x: the rectangle is symmetric about the y-axis.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_f11",)) }}
+{% endblock %}

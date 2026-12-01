@@ -1,0 +1,348 @@
+{#- 3p_exponential_function: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_F2_Exponential_Function_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-blue">
+
+{{ S.hero("Exponential functions Aˣ, the function eˣ and its derivative, how to read a growth factor from K·e^(ax+b), and how to solve an exponential equation with the GDC.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Exponential functions y = Aˣ: growth or decay", syllabus="3p.s7.AN02", checks=("decay_percent",),
+               graph=("explorer", "expoA", "s7_m3_f2"),
+               caption="Move <i>A</i>. The graph grows when <i>A</i> is more than 1 and decreases when <i>A</i> is between 0 and 1. Notice that every graph passes through (0, 1) and stays above the <i>x</i>-axis.", open=True) %}
+  <ul>
+  <li>In <i>y</i> = <i>A</i><sup><i>x</i></sup> (with <i>A</i> positive), <i>y</i> is multiplied by the same factor <i>A</i> each time <i>x</i> increases by 1.</li>
+  <li>If <i>A</i> is more than 1, <i>y</i> grows (growth). If <i>A</i> is between 0 and 1, <i>y</i> decreases (decay).</li>
+  <li>If you are asked for the percentage change per step, use the formula in the box. A positive answer is an increase, a negative answer a decrease.</li>
+  <li>Every graph <i>y</i> = <i>A</i><sup><i>x</i></sup> passes through (0, 1) and stays above the <i>x</i>-axis. On one side it gets closer and closer to the <i>x</i>-axis without touching it.</li>
+  <li>The laws of exponents in the box hold for every positive number <i>A</i>, and also for e (Key idea 2).</li>
+  </ul>
+  <div class="s67-key">\(A>1\): growth   \(0&lt;A&lt;1\): decay   \(A^0 = 1\)<br>percentage change per step \(= (A-1)\times 100\,\%\)<br>\(A^m\cdot A^n = A^{m+n}\)   \(\dfrac{A^m}{A^n} = A^{m-n}\)<br>\((A^m)^n = A^{mn}\)   \(A^{-n} = \dfrac{1}{A^n}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(y = 0.9^x\): here \(A = 0.9\), between 0 and 1, so this is decay.</p>
+  <p>The change per step is \((0.9-1)\times 100\,\% = -10\,\%\): <i>y</i> goes down by 10 % for each step of 1.</p>
+  <p><b>Example 2.</b> \(5^6\cdot 5^{-2} = 5^4\) (add the exponents) and \((3^2)^4 = 3^8\) (multiply the exponents).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(0.95^x\) is a decrease of 5 % per step, not 95 %: subtract 1 from <i>A</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Is \(y = 0.75^x\) growth or decay? Give the percentage change per step. 
+  <details class="s67-ans"><summary>Answer</summary>\(A = 0.75\) is between 0 and 1, so decay. \((0.75-1)\times 100\,\% = -25\,\%\) per step.</details></li>
+  <li>Simplify \(2^5\cdot 2^{-3}\). 
+  <details class="s67-ans"><summary>Answer</summary>Add the exponents: \(2^{5-3} = 2^2 = 4\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "The function eˣ and its derivative", syllabus="3p.s7.AN01", checks=("tangent_e",),
+               graph=("explorer", "eslope", "s7_m3_f2"),
+               caption="Move the point along <i>y</i> = e<sup><i>x</i></sup>. The orange height and the slope of the tangent are always the same number.") %}
+  <ul>
+  <li>e ≈ 2.718 is a number, like π. On the GDC use the e<sup>□</sup> key and put the whole exponent in brackets: <code>e^(0.4*3)</code>, not <code>e^0.4*3</code>.</li>
+  <li>e<sup><i>x</i></sup> is always positive and always increasing. For large negative <i>x</i> it is close to 0 (the graph gets close to the <i>x</i>-axis). For large positive <i>x</i> it grows very fast.</li>
+  <li>Because e<sup>0</sup> = 1, e<sup><i>x</i></sup> is less than 1 when <i>x</i> is negative and more than 1 when <i>x</i> is positive.</li>
+  <li>The derivative of e<sup><i>x</i></sup> is e<sup><i>x</i></sup>: at every point, the slope of the tangent (also called the gradient) equals the height of the graph.</li>
+  <li>If you are asked for the equation of the tangent to the graph of <i>f</i> at <i>x</i> = <i>a</i>:</li>
+  <li><b>Step 1:</b> find <i>f</i>(<i>a</i>), the height.</li>
+  <li><b>Step 2:</b> find <i>f</i>′(<i>a</i>), the slope.</li>
+  <li><b>Step 3:</b> put both into the tangent formula in the box and simplify.</li>
+  </ul>
+  <div class="s67-key">\((e^x)' = e^x\)   \(e^0 = 1\)   \(e^1 = e\approx 2.718\)<br>domain: all real numbers   range: \(]0,+\infty[\)<br>tangent at \(x = a\): \(y = f'(a)(x-a)+f(a)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the tangent to \(y = e^x\) at \(x = 2\).</p>
+  <p>\(f(2) = e^2\) and \(f'(2) = e^2\).</p>
+  <p>So \(y = e^2(x-2)+e^2 = e^2 x-e^2\), about \(y = 7.39x-7.39\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the derivative of \(e^x\) is \(e^x\), not \(x\,e^{x-1}\): the power rule is only for \(x^n\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the equation of the tangent to \(y = e^x\) at \(x = -1\). 
+  <details class="s67-ans"><summary>Answer</summary>\(f(-1) = f'(-1) = e^{-1}\). So \(y =\) \(e^{-1}(x+1)+e^{-1} =\) \(e^{-1}x+2e^{-1}\), about \(y = 0.368x+0.736\).</details></li>
+  <li>Does the equation \(e^x = -2\) have a solution? Explain. 
+  <details class="s67-ans"><summary>Answer</summary>No: \(e^x\) is always positive, so it is never equal to −2.</details></li>
+  <li>Is \(e^{-0.3}\) more or less than 1? 
+  <details class="s67-ans"><summary>Answer</summary>Less than 1, because −0.3 is negative: \(e^{-0.3}\approx 0.741\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Differentiating K·e^(ax+b)", syllabus="3p.s7.AN01", checks=("diff_kexp",),
+               graph=("explorer", "kexp", "s7_m3_f2"),
+               caption="Change <i>K</i> and <i>a</i>, then move the point. The slope of the tangent is always <i>a</i> times the height, so the derivative of <i>K</i>·e<sup><i>ax</i></sup> is <i>a</i>·<i>K</i>·e<sup><i>ax</i></sup>.") %}
+  <ul>
+  <li>If you are asked to differentiate <i>K</i>·e<sup><i>ax</i>+<i>b</i></sup>, multiply by <i>a</i>, the number in front of <i>x</i>. The exponent does not change.</li>
+  <li>So the slope of <i>y</i> = <i>K</i>·e<sup><i>ax</i></sup> is <i>a</i> times the height. With <i>K</i> positive, the function increases if <i>a</i> is positive and decreases if <i>a</i> is negative.</li>
+  <li>In a sum, differentiate term by term.</li>
+  <li>In a model <i>N</i>(<i>t</i>), <i>N</i>′(<i>t</i>) is how fast <i>N</i> changes at time <i>t</i> (the rate of change). Its unit is the unit of <i>N</i> per unit of <i>t</i>, for example bacteria per hour.</li>
+  <li>If you are asked to show that <i>f</i>(<i>x</i>) &gt; 0 for every <i>x</i>, find the minimum value of <i>f</i> (solve <i>f</i>′(<i>x</i>) = 0 and make a table of variations). If the minimum value is positive, then <i>f</i>(<i>x</i>) &gt; 0 for every <i>x</i>.</li>
+  <li>You can check a derivative at a point with the <i>dy</i>/<i>dx</i> tool of the GDC.</li>
+  </ul>
+  <div class="s67-key">\((Ke^{ax+b})' = a\,Ke^{ax+b}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \((4e^{-0.5x+1})' =\) \(-0.5\times 4e^{-0.5x+1} =\) \(-2e^{-0.5x+1}\). Here \(a = -0.5\).</p>
+  <p><b>Example 2.</b> \(N(t) = 50e^{0.2t}\) bacteria after <i>t</i> hours. \(N'(t) =\) \(0.2\times 50e^{0.2t} =\) \(10e^{0.2t}\).</p>
+  <p>\(N'(3) = 10e^{0.6}\approx 18.2\): after 3 hours the number of bacteria is increasing by about 18.2 bacteria per hour.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \((e^{5x+2})' = 5e^{5x+2}\), not \(5e^{5x+1}\): the exponent stays the same.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Differentiate \(6e^{-3x+2}\). 
+  <details class="s67-ans"><summary>Answer</summary>Here \(a = -3\): \(-3\times 6e^{-3x+2} = -18e^{-3x+2}\).</details></li>
+  <li>Differentiate \(x^3-e^{0.5x}\). 
+  <details class="s67-ans"><summary>Answer</summary>Term by term: \(3x^2-0.5e^{0.5x}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Writing K·e^(ax+b) as C·Aˣ: the growth factor and the percentage change", syllabus="3p.s7.AN02", checks=("growth_percent",),
+               graph=("explorer", "convert", "s7_m3_f2"),
+               caption="Change <i>K</i>, <i>a</i> and <i>b</i>. Each bar is <i>A</i> = e<sup><i>a</i></sup> times the one before: <i>C</i> is the starting value and <i>A</i> the growth factor per unit.") %}
+  <ul>
+  <li>The form <i>C</i>·<i>A</i><sup><i>x</i></sup> shows the starting value <i>C</i> (the value at <i>x</i> = 0) and the growth factor <i>A</i> per unit of <i>x</i>.</li>
+  <li>If you are asked for the growth factor or the percentage change per unit of <i>K</i>·e<sup><i>ax</i>+<i>b</i></sup>:</li>
+  <li><b>Step 1:</b> split the exponent with the laws of Key idea 1, as in the box.</li>
+  <li><b>Step 2:</b> read off the starting value <i>C</i> and the growth factor <i>A</i>, as in the box.</li>
+  <li><b>Step 3:</b> the percentage change per unit is (<i>A</i> − 1) × 100 %, as in Key idea 1. Use the unrounded <i>A</i> (keep it in the GDC), then round.</li>
+  <li><i>A</i> is more than 1 when <i>a</i> is positive (growth), and between 0 and 1 when <i>a</i> is negative (decay).</li>
+  </ul>
+  <div class="s67-key">\(Ke^{ax+b} =\) \(Ke^b\cdot(e^a)^x =\) \(C\cdot A^x\)<br>\(C = Ke^b\)   \(A = e^a\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(3e^{0.3x+1} =\) \(3e\cdot(e^{0.3})^x\approx\) \(8.15\cdot 1.350^x\).</p>
+  <p>The change per unit is \((1.3499-1)\times 100\,\%\approx+35.0\,\%\).</p>
+  <p><b>Example 2.</b> \(100e^{-0.1x} = 100\cdot(e^{-0.1})^x\) <span class="s67-nw">\(\approx 100\cdot 0.905^x\).</span></p>
+  <p><i>A</i> is less than 1, so this is a decrease: \((0.9048-1)\times 100\,\%\approx-9.5\,\%\) per unit.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(A\approx 0.905\) is a decrease of 9.5 %, not 90.5 %: subtract 1 from <i>A</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write \(50e^{-0.2x}\) in the form \(C\cdot A^x\) and give the percentage change per unit. 
+  <details class="s67-ans"><summary>Answer</summary>\(50\cdot(e^{-0.2})^x\approx 50\cdot 0.819^x\). \((0.8187-1)\times 100\,\%\approx\) \(-18.1\,\%\) per unit.</details></li>
+  <li>Write \(2e^{0.1x+3}\) in the form \(C\cdot A^x\). 
+  <details class="s67-ans"><summary>Answer</summary>\(2e^3\cdot(e^{0.1})^x\approx 40.2\cdot 1.105^x\): \(+10.5\,\%\) per unit.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Solving an exponential equation with the GDC", syllabus="3p.s7.AN01 3p.s7.AN07", checks=("gdc_time",),
+               graph=("explorer", "solveG", "s7_m3_f2"),
+               caption="Change the model and the target <i>c</i>. The solution of <i>K</i>·e<sup><i>at</i></sup> = <i>c</i> is where the curve meets the line. When they do not meet, there is no solution.") %}
+  <ul>
+  <li>If you are asked when a model reaches a value, for example when <i>K</i>·e<sup><i>at</i></sup> = <i>c</i>:</li>
+  <li><b>Step 1:</b> enter the model as Y1 and the value as Y2. The GDC uses <i>x</i> for <i>t</i>.</li>
+  <li><b>Step 2:</b> choose a window that shows both graphs, and use <b>intersect</b>.</li>
+  <li><b>Step 3:</b> read the <i>x</i>-coordinate of the intersection point and answer in context, with units.</li>
+  <li>If the graphs do not meet, the equation has no solution. For example, an increasing model never goes down to a value below its starting value.</li>
+  </ul>
+  <div class="s67-key">\(Y_1 = Ke^{ax}\)   \(Y_2 = c\)<br>the solution \(t\) is the \(x\)-coordinate of the intersection point</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(N(t) = 50e^{0.2t}\) bacteria after <i>t</i> hours. When does <i>N</i> reach 400?</p>
+  <p>Y1 = \(50e^{0.2x}\), Y2 = \(400\). Intersect: \(x\approx 10.40\).</p>
+  <p>The number of bacteria reaches 400 after about 10.4 hours.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> if the intersection point is not on the screen, the GDC cannot find it. Make Xmax and Ymax large enough.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A car is worth \(V(t) = 20\,000e^{-0.15t}\) euros after <i>t</i> years. Use the GDC to find when its value falls to 5000 euros. 
+  <details class="s67-ans"><summary>Answer</summary>Y1 = \(20\,000e^{-0.15x}\), Y2 = \(5000\). Intersect: \(x\approx 9.24\). After about 9.24 years.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Laws of exponents", syllabus="3p.s7.AN01 3p.s7.AN02") %}
+  <p>Simplify (a)–(d). For (e), use a calculator and give the answer to 3 significant figures.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(e^2\cdot e^3\)</li>
+  <li><b class="pl">(b)</b>\((e^2)^3\)</li>
+  <li><b class="pl">(c)</b>\(\dfrac{e^5}{e^2}\)</li>
+  <li><b class="pl">(d)</b>\(e^x\cdot e^{-x}\)</li>
+  <li><b class="pl">(e)</b>\(e^{1.5}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(e^5\) (b) \(e^6\) (c) \(e^3\) (d) 1 (e) 4.48</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">laws of exponents with e</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Add the exponents.</p>
+  <div class="m">\(e^2\cdot e^3 = e^5\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Multiply the exponents.</p>
+  <div class="m">\((e^2)^3 = e^6\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Subtract the exponents.</p>
+  <div class="m">\(\dfrac{e^5}{e^2} = e^3\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(e^x\cdot e^{-x} = e^0 = 1\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <div class="m">\(e^{1.5}\approx 4.48\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(e^5\) (b) \(e^6\) (c) \(e^3\) (d) 1 (e) 4.48</div>
+  <div class="s67-watch"><b>Watch out:</b> \((e^2)^3\) is \(e^6\), not \(e^8\): a power of a power multiplies the exponents.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Derivatives", syllabus="3p.s7.AN01") %}
+  <p>Differentiate each function.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(3e^x\)</li>
+  <li><b class="pl">(b)</b>\(e^{2x}\)</li>
+  <li><b class="pl">(c)</b>\(5e^{-0.4x}\)</li>
+  <li><b class="pl">(d)</b>\(x^2+e^{3x-1}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(3e^x\) (b) \(2e^{2x}\) (c) \(-2e^{-0.4x}\) (d) \(2x+3e^{3x-1}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">derivatives of K·e^(ax+b)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\((3e^x)' = 3e^x\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(a = 2\).</p>
+  <div class="m">\((e^{2x})' = 2e^{2x}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(a = -0.4\).</p>
+  <div class="m">\((5e^{-0.4x})' =\) \(-0.4\times 5e^{-0.4x} =\) \(-2e^{-0.4x}\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Term by term.</p>
+  <div class="m">\(2x+3e^{3x-1}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(3e^x\) (b) \(2e^{2x}\) (c) \(-2e^{-0.4x}\) (d) \(2x+3e^{3x-1}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the exponent does not change when you differentiate e^(ax+b); only the factor <i>a</i> appears in front.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Tangents to eˣ", syllabus="3p.s7.AN01") %}
+  <p>Let \(f(x) = e^x\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the equation of the tangent at \(x = 0\).</li>
+  <li><b class="pl">(b)</b>Find the equation of the tangent at \(x = 1\).</li>
+  <li><b class="pl">(c)</b>Show that the tangent at <i>x</i> = 1 passes through the origin.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(y = x+1\) (b) \(y = ex\) (c) at \(x = 0\), \(y = e\cdot 0 = 0\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tangents to the exponential graph</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f(0) = 1\), \(f'(0) = e^0 = 1\).</p>
+  <div class="m">\(y = 1\cdot(x-0)+1 = x+1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f(1) = e\), \(f'(1) = e\).</p>
+  <div class="m">\(y = e(x-1)+e = ex\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(y = ex\) has no constant term: at \(x = 0\), \(y = 0\). It passes through the origin.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(y = x+1\) (b) \(y = ex\) (c) at \(x = 0\), \(y = e\cdot 0 = 0\)</div>
+  <div class="s67-watch"><b>Watch out:</b> for eˣ, the slope at <i>x</i> = <i>a</i> and the height at <i>x</i> = <i>a</i> are the same number, eᵃ.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Growth factors", calc=True, syllabus="3p.s7.AN02") %}
+  <p>Write each function in the form \(C\cdot A^x\), with <i>C</i> and <i>A</i> to 3 significant figures. Give the percentage change per unit of <i>x</i> to 3 significant figures, using the unrounded <i>A</i>.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(4e^{0.2x}\)</li>
+  <li><b class="pl">(b)</b>\(10e^{-0.5x+2}\)</li>
+  <li><b class="pl">(c)</b>\(e^{0.07x}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(4\cdot 1.22^x\), +22.1 % (b) \(73.9\cdot 0.607^x\), −39.3 % (c) \(1.07^x\) (\(A\approx 1.0725\)), +7.25 %</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">converting K·e^(ax+b) into C·Aˣ</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(4e^{0.2x} = 4(e^{0.2})^x\approx 4\cdot 1.2214^x\): \(+22.1\,\%\) per unit</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(e^{-0.5x+2} = e^2\cdot e^{-0.5x}\).</p>
+  <div class="m">\(10e^2(e^{-0.5})^x\approx 73.9\cdot 0.6065^x\): \(-39.3\,\%\) per unit</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\((e^{0.07})^x\approx 1.0725^x\): \(+7.25\,\%\) per unit</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(4\cdot 1.22^x\), +22.1 % (b) \(73.9\cdot 0.607^x\), −39.3 % (c) \(1.07^x\) (\(A\approx 1.0725\)), +7.25 %</div>
+  <div class="s67-watch"><b>Watch out:</b> \(e^{0.07x}\) grows by slightly more than 7 % per unit, because \(e^{0.07}\approx 1.0725\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "eˣ compared with x", syllabus="3p.s7.AN01") %}
+  <p>Let \(f(x) = e^x-x\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(f'(x)\) and solve \(f'(x) = 0\).</li>
+  <li><b class="pl">(b)</b>Draw the table of variations of <i>f</i> and give its minimum value.</li>
+  <li><b class="pl">(c)</b>Deduce that \(e^x>x\) for every <i>x</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(f'(x) = e^x-1\); \(x = 0\) (b) decreasing then increasing, minimum \(f(0) = 1\) (c) \(e^x-x\ge 1>0\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a minimum value and an inequality</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f'(x) = e^x-1 = 0\), so \(e^x = 1\), so \(x = 0\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(e^x\) is increasing: \(e^x&lt;1\) for \(x&lt;0\) and \(e^x>1\) for \(x>0\).</p>
+  <div class="s67-fig">
+  <table class="s67-data"><tbody>
+  <tr><th>x</th><th></th><th>0</th><th></th></tr>
+  <tr><td>f′(x)</td><td>−</td><td>0</td><td>+</td></tr>
+  <tr><td>f(x)</td><td>↘</td><td>1</td><td>↗</td></tr></tbody></table></div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The minimum value is \(f(0) = 1\), so \(f(x)\ge 1>0\) for all \(x\).</p>
+  <div class="m">\(e^x-x>0\), so \(e^x>x\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(f'(x) = e^x-1\); \(x = 0\) (b) decreasing then increasing, minimum \(f(0) = 1\) (c) \(e^x-x\ge 1>0\)</div>
+  <div class="s67-watch"><b>Watch out:</b> "deduce" means use the minimum just found; no new calculation is needed.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "BAC-style: bacteria", calc=True, syllabus="3p.s7.AN01 3p.s7.AN02 3p.s7.AN07") %}
+  <p>The number of bacteria after <i>t</i> hours is \(N(t) = 200e^{0.35t}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(N(0)\) and \(N(5)\).</li>
+  <li><b class="pl">(b)</b>Find \(N'(t)\) and the rate of change of <i>N</i> at \(t = 5\), and say what this number means.</li>
+  <li><b class="pl">(c)</b>Write \(N(t)\) in the form \(C\cdot A^t\) and give the percentage increase per hour.</li>
+  <li><b class="pl">(d)</b>Using your GDC, find when the number of bacteria reaches 10 000.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 200 and about 1151 (b) \(N'(t) = 70e^{0.35t}\); about 403 bacteria per hour (c) \(200\cdot 1.419^t\): +41.9 % per hour (d) after about 11.2 hours</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">an exponential growth model: values, rate, growth factor, GDC</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(N(0) = 200e^0 = 200\), \(N(5) = 200e^{1.75}\approx 1151\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(N'(t) =\) \(0.35\times 200e^{0.35t} =\) \(70e^{0.35t}\), \(N'(5) = 70e^{1.75}\approx 403\)</div></li>
+  <li>
+  <p>After 5 hours the population is growing at about 403 bacteria per hour.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(N(t) = 200(e^{0.35})^t\approx 200\cdot 1.419^t\): \(+41.9\,\%\) per hour</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Graph \(y = 200e^{0.35x}\) and \(y = 10\,000\) and use intersect (the GDC uses <i>x</i> for <i>t</i>).</p>
+  <div class="m">\(t\approx 11.2\) hours</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 200 and about 1151 (b) \(N'(t) = 70e^{0.35t}\); about 403 bacteria per hour (c) \(200\cdot 1.419^t\): +41.9 % per hour (d) after about 11.2 hours</div>
+  <div class="s67-watch"><b>Watch out:</b> N′(5) is a rate (bacteria per hour), not a number of bacteria.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m3_f2",)) }}
+{% endblock %}

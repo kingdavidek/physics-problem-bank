@@ -142,6 +142,8 @@ NEW_KINDS = {
     # Phase 4: the GCSE slots that serve "use in triangles" are higher tier only, so the foundational band of the
     # sine and cosine rules has its own one-step uses
     'N71b': ('The cosine rule, the sine rule and the area formula used once in a labelled triangle', ('6p',)),
+    # Phase 6: the review found "exhaustive" in no question although both S4 syllabuses name it
+    'N72': ('Exhaustive and mutually exclusive events on a sample space', ('4p', '6p')),
 }
 
 # What each wording flag of the reuse list means for a European School question. Since Phase 1 the GCSE text is
@@ -166,6 +168,8 @@ SLOT_RULES = {
     'graphs/gcse_gra_perpendicular_line': ('line_p',),
     'simultaneous_equations/_sim_d_apples_oranges': ('pence',),
     'decimals/gcse_dec_practice_word_total': ('pence',),
+    'graphical_simultaneous_equations/_gsim_d_find_second_constant': ('line_p',),
+    'changing_the_subject/_cts_f_two_step_y_mx_c': ('line_p',),
 }
 
 # GCSE slots and bank items a line names but no European School pool may serve (same reference syntax as a
@@ -174,6 +178,7 @@ EXCLUDED = {
     'simultaneous_equations/gcse_sim_equal_cost': 'a taxi fare per mile (imperial units)',
     'ratio_proportion/_ratio_diff_02': 'an exchange rate from pounds to euros, which rewording cannot fix',
     "bidmas~stand for": 'asks what a letter of BIDMAS stands for',
+    'trigonometry~SOH CAH TOA': 'asks what a mnemonic the syllabus does not use helps to remember',
 }
 
 # Pupil-facing topic names (Phase 1 registers the topics whose year is built).
@@ -233,7 +238,7 @@ _CALC = ('bidmas:arith', 'bidmas:num_directed', 'bidmas:product', 'bidmas:quotie
          'bidmas:bidmas_sub_neg', 'bidmas:bidmas_fraction_bar', 'bidmas:bidmas_fraction_bar_neg',
          'fdp:frac_add_sub', 'fdp:frac_mul_div', 'fdp:frac_mixed_add_sub', 'fdp:frac_mixed_mul_div',
          'decimals:arith', 'decimals:product', 'decimals:quotient', 'number:num_directed',
-         '-bidmas/gcse_bidmas_neg_indices_division', 'bidmas~.', 'decimals~[0-9] ?[-+×÷] ?[0-9]|=$')
+         'bidmas/gcse_bidmas_neg_indices_division', 'bidmas~.', 'decimals~[0-9] ?[-+×÷] ?[0-9]|=$')
 _RULES = ('bidmas:bidmas_missing', 'bidmas:bidmas_inverse_check', 'bidmas:bidmas_root_mix', 'algebra:alg:simplify',
           'algebra:alg:substitute', 'algebra/algebra_practice_expand_single',
           'algebra/algebra_practice_expand_two_brackets', 'algebra~^simplify|^expand: 3')
@@ -267,8 +272,7 @@ _INDEX_LAWS = ('number:num_index_mult', 'number:num_index_div', 'number:num_inde
 _SCI = ('number:num_to_standard_form', 'number:num_from_standard_form', 'number:num_sf_product', 'number:num_sf_quotient',
         'number:num_sf_total', 'number:num_sf_difference', 'number:num_sf_mixed', 'number:num_compare_sf',
         'number:num_round_sf', 'number:num_product_sf', 'number:num_scale_pow10', 'decimals:num_scale_pow10')
-_NEG_FRAC_INDEX = ('number:num_neg_index', 'number:num_frac_index', 'number:num_zero_neg_index', 'number:num_find_index',
-                   'bidmas/gcse_bidmas_neg_indices_division')
+_NEG_FRAC_INDEX = ('number:num_neg_index', 'number:num_frac_index', 'number:num_zero_neg_index', 'number:num_find_index')
 _DIRECT = ('ratio_proportion:prop_direct', 'ratio_proportion:prop_scale', 'ratio_proportion:ratio_unitary',
            'ratio_proportion:ratio_holiday', 'ratio_proportion:num_best_value')
 _INVERSE = ('ratio_proportion:prop_inverse', 'ratio_proportion:prop_plumbers', 'changing_the_subject/_cts_d_inverse_proportion')
@@ -431,7 +435,8 @@ LINES = (
     _l('4p.s4.A01', 'calculations', 'Basic calculations (+, −, ×, ÷) over ℚ', _CALC),
     _l('4p.s4.A02', 'calculations', 'Calculation rules and properties, verified and used in simple algebraic expressions', _RULES),
     _l('4p.s4.A03', 'calculations', 'Fractions and decimals, exact and approximate mode, LCM and HCF, simplifying and factorising, checked with technology',
-       _FDP + _HCF_LCM + ('multiples_factors:num_prime_factors', 'number:num_prime_factors'), ('N1',),
+       _FDP + _HCF_LCM + ('multiples_factors:num_prime_factors', 'number:num_prime_factors',
+                          '-fdp~recurring'), ('N1',),
        tech='the calculator result is given in exact and in approximate form; the pupil chooses or checks'),
     _l('4p.s4.A04', 'roots_surds', 'Powers: the calculation rules from years 1 to 3', _INDEX_LAWS),
     _l('4p.s4.A05', 'roots_surds', 'The first 20 square numbers', ('number/_number_found_square_cube', 'bidmas:bidmas_root_mix', 'surds~√36')),
@@ -439,7 +444,8 @@ LINES = (
        ('bidmas:bidmas_root_mix', 'number:num_between_sqrt', 'surds/gcse_surds_practice_between_which_integers', 'surds~between which')),
     _l('4p.s4.A07', 'roots_surds', '√2 is not rational; other surds; exact against approximate calculation',
        ('surds:surds_irrational', 'surds~irrational'), ('N1',)),
-    _l('4p.s4.A08', 'roots_surds', 'Properties of radicals: √a·√b, √a/√b, √(a²b) = a√b, √(a²) = |a|', _SURD_BASIC, ('N4',)),
+    _l('4p.s4.A08', 'roots_surds', 'Properties of radicals: √a·√b, √a/√b, √(a²b) = a√b, √(a²) = |a|',
+       _SURD_BASIC + ('-surds~1/\\(√5 - √3\\)',), ('N4',)),
     _l('4p.s4.A09', 'roots_surds', 'Rationalising a denominator √a', _RATIONALISE_A, limit='division by √a only (no conjugates)'),
     _l('4p.s4.A10', 'proportionality', 'Direct proportion y = k·x; shared structure (s = v·t); exchange rates', _DIRECT, ('N8',)),
     _l('4p.s4.A11', 'proportionality', 'Inverse proportion y = k/x; behaviour near x = 0 and for large x; tables of values', _INVERSE, ('N8',)),
@@ -449,7 +455,9 @@ LINES = (
     _l('4p.s4.A14', 'linear_models', 'Linear equations as ax + by + c = 0 and y = mx + p, and converting between them',
        ('changing_the_subject/_cts_f_ax_plus_by', 'changing_the_subject/_cts_f_two_step_y_mx_c', 'graphs:alg:gr_equation_from'), ('N9',)),
     _l('4p.s4.A15', 'linear_models', 'Variables and parameters', (), ('N11',)),
-    _l('4p.s4.A16', 'linear_models', 'Linear graphs: the effect of the gradient, the axis intercepts, related equations', _LINE_BASICS + _LINE_RELATED,
+    _l('4p.s4.A16', 'linear_models', 'Linear graphs: the effect of the gradient, the axis intercepts, related equations',
+       _LINE_BASICS + _LINE_RELATED + ('-algebra/algebra_practice_solve_fraction_equation', '-equations_inequalities/_eq_diff_fractional_eq',
+                                       '-equations_inequalities/_eq_diff_rearrange_fraction', '-equations_inequalities/_eq_inter_frac_eq'),
        tech='graphs of the family are drawn; the pupil reads the effect of the parameter'),
     _l('4p.s4.A17', 'simultaneous_equations', 'Two linear equations: graphical and algebraic (substitution, elimination) solution; limits of each method', _SIM_LINEAR),
     _l('4p.s4.A18', 'polynomials', 'Polynomial expressions: like terms, equivalent expressions, variables and coefficients', _POLY_SIMPLIFY, ('N12',)),
@@ -467,7 +475,8 @@ LINES = (
     _l('4p.s4.G03', 'right_angled_triangles', 'sin, cos and tan in a right-angled triangle: lengths and angles', _TRIG_RIGHT),
     _l('4p.s4.G04', 'right_angled_triangles', 'Angles of elevation and depression; tan x = sin x / cos x', _ELEV, ('N57',)),
     _l('4p.s4.G05', 'enlargement', 'Enlargements and reductions with a rational scale factor and a centre', _ENLARGE),
-    _l('4p.s4.G06', 'enlargement', 'The scale factor of an enlargement (models, maps)', _SCALE),
+    _l('4p.s4.G06', 'enlargement', 'The scale factor of an enlargement (models, maps)',
+       _SCALE + ('-similarity_congruence:sim_map_area', '-similarity_congruence/_sc_d14_scale_model_multi')),
     _l('4p.s4.G07', 'enlargement', 'Invariants of an enlargement: angles, parallel lines, ratios', ('transformations:trans_cs', 'transformations~not preserve lengths'), ('N58',)),
     _l('4p.s4.G08', 'similar_triangles', 'Congruent and similar triangles', _CONGRUENT_SIMILAR),
     _l('4p.s4.G09', 'similar_triangles', 'The intercept theorem, including enlargements and proving lines parallel', _INTERCEPT, ('N32',)),
@@ -491,9 +500,9 @@ LINES = (
     _l('4p.s4.S14', 'statistical_charts', 'Comparing two data sets with graphs: centre and spread', ('statistics:stats_compare', 'statistics:stats_cf_multi')),
     _l('4p.s4.S15', 'probability', 'The sample space of a random experiment; systematic listing', _PROB_BASIC),
     _l('4p.s4.S16', 'probability', 'An event as a set of outcomes', ('probability:prob_die', 'probability:prob_die_or', 'probability:prob_bag', 'probability:prob_coins')),
-    _l('4p.s4.S17', 'probability', 'Venn diagrams of outcomes and events', _VENN),
+    _l('4p.s4.S17', 'probability', 'Venn diagrams of outcomes and events', _VENN + ('-probability/gcse_prob_venn_conditional',)),
     _l('4p.s4.S18', 'probability', 'Tree diagrams of outcomes and events', _TREE, limit='at most three sets of branches'),
-    _l('4p.s4.S19', 'probability', 'Complementary, independent, mutually exclusive and exhaustive events; relative frequency; experimental and theoretical probability', _EVENTS),
+    _l('4p.s4.S19', 'probability', 'Complementary, independent, mutually exclusive and exhaustive events; relative frequency; experimental and theoretical probability', _EVENTS, ('N72',)),
 
     # ---------------------------------------------------------------- 4P S5
     _l('4p.s5.A01', 'rational_indices', 'Negative and rational powers; √x = x^½; science formulae rewritten; m/s = m·s⁻¹', _NEG_FRAC_INDEX, ('N7',),
@@ -504,7 +513,8 @@ LINES = (
     _l('4p.s5.A04', 'quadratic_models', 'Graphs of y = a(x − p)² + q by varying a, p, q; y = a·f(x), f(x − p), f(x) + q; equivalence with ax² + bx + c',
        ('graphs:gr_transform_point', 'completing_the_square/gcse_cts_f_read_min_value', 'completing_the_square/_cts_f_expand_check'), ('N16',),
        tech='the graphs for several parameter values are drawn'),
-    _l('4p.s5.A05', 'quadratic_models', 'Quadratic functions: solutions with technology; intercepts, vertex, axis of symmetry; problems such as trajectories', _QUAD_GRAPH,
+    _l('4p.s5.A05', 'quadratic_models', 'Quadratic functions: solutions with technology; intercepts, vertex, axis of symmetry; problems such as trajectories',
+       _QUAD_GRAPH + ('-functions/_fn_d_multipart_quadratic_graph',),
        tech='the graph or a table is given; no formula, no completing the square in 4P'),
     _l('4p.s5.A06', 'pascal_binomial', 'Polynomial expressions with powers from the sciences: recognising them and calculating values',
        ('algebra:alg:substitute', 'functions/gcse_fn_f_three_values_quadratic', 'functions/_fn_i_quadratic_eval', 'graphs/_gra_inter_10', 'algebra~if x = 4')),
@@ -522,11 +532,12 @@ LINES = (
     _l('4p.s5.A14', 'exponential_models', 'Exponential equations solved numerically or graphically', ('probability/gcse_prob_trials_needed',), ('N22',),
        tech='trial and improvement, a spreadsheet column or a graph is shown'),
     _l('4p.s5.A15', 'periodic_models', 'sin and cos on the unit circle; sketching sin x, cos x, tan x over a period; periodicity; parameters of y = a·sin(b(x + c)) + d',
-       _TRIG_GRAPH + ('trigonometry:trig_solve_k',), ('N26', 'N27'),
+       _TRIG_GRAPH, ('N26', 'N27'),
        tech='graphs for several parameter values are given (the printed objective: "with an appropriate technological tool")'),
     _l('4p.s5.A16', 'algorithms', 'Simple programs: sub-problems, flowcharts, variables, conditions and loops', (), ('N28', 'N29'),
        tech="the program or flowchart is printed; the pupil traces it (Heron's algorithm, a suggested context, is one of the programs)"),
-    _l('4p.s5.G01', 'angles_radians', 'Degrees and radians on the unit circle; converting; exact ratios of 0°, 30°, 45°, 60°, 90°', _EXACT, ('N34', 'N35')),
+    _l('4p.s5.G01', 'angles_radians', 'Degrees and radians on the unit circle; converting; exact ratios of 0°, 30°, 45°, 60°, 90°',
+       _EXACT + ('-trigonometry:trig_sin2_cos2_30',), ('N34', 'N35')),
     _l('4p.s5.G02', 'solid_geometry', "Lengths in solids from plane sections: Pythagoras, trigonometry, the intercept theorem (cuboid diagonal, pyramid edges, cone height)",
        _SPACE, ('N64',)),
     _l('4p.s5.G03', 'solid_geometry', 'Surface areas of prisms, cylinders, pyramids, cones and spheres', _SURFACE, ('N64',)),
@@ -580,7 +591,7 @@ LINES = (
     _l('6p.s4.A21', 'power_equations', 'Power functions y = axⁿ (n = 1, 2, 3, …): models, graphs, tables',
        ('ratio_proportion:prop_power', 'ratio_proportion:prop_square', 'graphs/_gra_inter_10'), ('N15',)),
     _l('6p.s4.A22', 'power_equations', 'Simple quadratics ax² = b and ax² + bx = 0, graphically or with technology',
-       ('functions/gcse_fn_i_solve_square_equals', 'graphical_simultaneous_equations/_gsim_d_horizontal_line_roots', 'graphs/_gra_inter_06', 'algebra~solve x² = 16|solve: x² = 2x'),
+       ('functions/gcse_fn_i_solve_square_equals', 'graphical_simultaneous_equations/_gsim_d_horizontal_line_roots', 'algebra~solve x² = 16|solve: x² = 2x'),
        ('N15',), tech='a graph is given for the graphical route'),
     _l('6p.s4.G01', 'right_angled_triangles', 'Properties of the right-angled triangle (half a rectangle, the circumcircle, the median, complementary angles); constructing an equal angle',
        ('circle_theorems:circ_semicircle_90', 'circle_theorems:circ_semi_third', 'geometry_angles:circ_semicircle', 'geometry_angles/_geom_found_complementary'),
@@ -595,9 +606,10 @@ LINES = (
     _l('6p.s4.G06', 'similar_triangles', 'Congruent and similar triangles; the intercept theorem; all circles are similar', _CONGRUENT_SIMILAR + _INTERCEPT, ('N32',)),
     _l('6p.s4.G07', 'coordinates_vectors', 'Coordinates of a point in a frame (O, I, J); OM = x·OI + y·OJ', ('vectors:vec_position', 'graphs:alg:gr_quadrant'), ('N33',)),
     _l('6p.s4.G08', 'coordinates_vectors', 'Free vectors: sum, difference, zero and opposite vectors, multiples, linear combinations; AB = CD ⇔ AC = BD; collinear vectors and parallel lines',
-       _VEC_FREE, ('N69',)),
+       _VEC_FREE + ('-vectors~position vectors of points P and Q',), ('N69',)),
     _l('6p.s4.G09', 'coordinates_vectors', 'Parallel projections, translations, enlargements and half turns keep equal vectors equal; isometries', _VEC_TRANSFORM, ('N70',)),
-    _l('6p.s4.S01', 'data_collection', "Types of data (nominal, ordinal, interval, ratio); misleading representations; Simpson's paradox", (), ('N43', 'N44', 'N45')),
+    # Simpson's paradox is the printed example of a misleading representation (final column, a suggestion): served by N45
+    _l('6p.s4.S01', 'data_collection', "Types of data (nominal, ordinal, interval, ratio); misleading representations, such as Simpson's paradox", (), ('N43', 'N44', 'N45')),
     _l('6p.s4.S02', 'data_collection', 'A critical attitude to data and to the misuse of statistics', (), ('N44',)),
     _l('6p.s4.S03', 'organising_data', 'Absolute, relative and cumulative frequencies as proportions and percentages; comparing data sets',
        ('probability:prob_relative', 'statistics:stats_two_way_percent', 'statistics:stats_two_way_complete'), ('N46',), limit='not too many data points'),
@@ -616,9 +628,9 @@ LINES = (
     _l('6p.s4.S13', 'statistical_charts', 'Comparing distributions: means, medians, IQRs, histograms and box plots together',
        ('statistics:stats_compare', 'statistics:stats_cf_multi', 'statistics:stats_hist_multi')),
     _l('6p.s4.S14', 'probability', 'Sample space (possibly infinite); events as subsets', _PROB_BASIC),
-    _l('6p.s4.S15', 'probability', 'Venn diagrams', _VENN),
+    _l('6p.s4.S15', 'probability', 'Venn diagrams', _VENN + ('-probability/gcse_prob_venn_conditional',)),
     _l('6p.s4.S16', 'probability', 'Tree diagrams', _TREE, limit='at most three sets of branches'),
-    _l('6p.s4.S17', 'probability', 'Complementary, independent, mutually exclusive and exhaustive events; experimental and theoretical probability', _EVENTS),
+    _l('6p.s4.S17', 'probability', 'Complementary, independent, mutually exclusive and exhaustive events; experimental and theoretical probability', _EVENTS, ('N72',)),
 
     # ---------------------------------------------------------------- 6P S5
     _l('6p.s5.A01', 'rational_indices', 'Negative and rational indices; their link to radicals; science formulae; scientific notation with technology', _NEG_FRAC_INDEX, ('N7',)),
@@ -649,7 +661,8 @@ LINES = (
        ('vectors:vec_parallel_k', 'vectors:vec_parallel_t', 'vectors:vec_parallel_yn', 'vectors:vec_sim', 'vectors:vec_equation'), ('N40',)),
     _l('6p.s5.G08', 'vectors_2d', 'The scalar product; magnitude; orthogonality; the cosine formula; orthonormal bases; the distance AB', _VEC_LENGTH, ('N41', 'N42')),
     _l('6p.s5.G09', 'solid_geometry', 'Lengths and distances in 3D from plane sections: Pythagoras and the intercept theorem (cuboid diagonals, pyramid edges, cone heights)',
-       _SPACE, ('N64',), limit='no surface areas or volumes in 6P'),
+       _SPACE + ('-mensuration/_mens_diff_cone_height_from_slant', '-mensuration/_mens_diff_cone_slant_from_height'), ('N64',),
+       limit='no surface areas or volumes in 6P'),
     _l('6p.s5.S01', 'conditional_probability', 'Probability laws: 0 ≤ P(A) ≤ 1, the complement, the addition rule, mutually exclusive events', _LAWS),
     _l('6p.s5.S02', 'conditional_probability', 'Conditional probability P_B(A) = P(A|B) from Venn diagrams, trees, contingency tables and the formula', _COND,
        limit='the syllabus uses both P(A|B) and P_B(A); questions write P(A|B), the lesson shows both'),

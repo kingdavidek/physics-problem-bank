@@ -24,12 +24,14 @@ Run: python scripts/test_eursc_maths_smoke.py [--runs N]
 7. The checker takes euros and cents in a European School money question and refuses pounds and pence.
 """
 import argparse
+import json
 import os
 import re
 import sys
 import tempfile
 import uuid
 from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -407,9 +409,337 @@ def _csrf(html):
     return m.group(1) if m else ''
 
 
+def _without_svg_ids(problem):
+    """A problem as text with the drawing kit's element ids (a process-wide counter: sk-arrow-666) made equal."""
+    return re.sub(r'\b(sk-[a-z]+)-\d+', r'\1-N', json.dumps(problem, sort_keys=True, default=str))
+
+
+# Content one course studies that the Phase 6 review found in the other course's pools (or in the wrong year): each
+# (course, topic, pattern over practice slot keys, MCQ locators and native kind names) must match nothing.
+LEAKS = (
+    ('4p', 'roots_surds', r'1/\(√5 [-−] √3\)', 'conjugate denominators are 6P (4p.s4.A09)'),
+    ('4p', 'calculations', r'recurring', 'recurring decimals are 6P (6p.s4.A05)'),
+    ('4p', 'linear_models', r'_eq_diff_fractional_eq|_eq_diff_rearrange_fraction|_eq_inter_frac_eq|solve_fraction_equation',
+     'equations with algebraic fractions are 6P (6p.s4.A13)'),
+    ('4p', 'enlargement', r'_sc_i12_map_area|_sc_d14_scale_model_multi', 'area and volume factors are 4P S5'),
+    ('4p', 'periodic_models', r'trig_solve', 'solving sin x = a is 6P (6p.s5.G04)'),
+    ('4p', 'angles_radians', r'sin2_cos2', 'sin² x + cos² x = 1 is 6P (6p.s5.G03)'),
+    ('4p', 'exponential_models', r'n22_first_year|n22_m_first_year', 'exponential inequalities are 6P (6p.s5.A09)'),
+    ('4p', 'quadratic_models', r'_fn_d_multipart_quadratic_graph', 'completing the square is 6P'),
+    ('6p', 'solid_geometry', r'_mens_diff_cone_(height_from_slant|slant_from_height)', 'no surface areas or volumes in 6P'),
+    ('6p', 'power_equations', r'_gra_inter_06', 'zeros of a factored quadratic are 6P S5'),
+    ('6p', 'coordinates_vectors', r'position vectors of points P and Q', 'the length of a vector is 6P S5'),
+    ('4p', 'probability', r'gcse_prob_venn_conditional', 'conditional probability is S5'),
+    ('6p', 'probability', r'gcse_prob_venn_conditional', 'conditional probability is S5'),
+)
+
+
+def check_leaks():
+    for course, slug, pattern, why in LEAKS:
+        pools = EM.POOLS[course][slug]
+        names = [key for tier in pools['practice'].values() for key in tier]
+        names += [f'{gslug} {loc}' for tier in pools['mcq'].values() for _kind, gslug, loc in tier]
+        names += [k.name for tier in EH.TIERS for mode in ('practice', 'mcq') for k in MK.kinds_for(course, slug, tier, mode)]
+        for name in names:
+            if re.search(pattern, name):
+                issue('leak', f'{course}/{slug}', f'{name[:80]}: {why}')
+
+
+DAILY_TRACKS = ('gcse_maths', 'gcse_cs', 'alevel_physics', 'eursc_maths_s4_4p', 'eursc_maths_s4_6p',
+                'eursc_maths_s5_4p', 'eursc_maths_s5_6p')
+
+
+def check_daily_question():
+    """Section 18: each pupil's question of the day comes from their own course (a track). A European School maths
+    track holds its course's topics of its year and the earlier year, an S5 track drawing mostly S5; European School science has no track; friend
+    challenges and the old site-wide question keep the GCSE and A-level pool."""
+    from models import qotd as Q
+
+    if any(level == 'eursc' for level, _subject, _slug, _cfg in Q.list_mcq_topic_paths()):
+        issue('app', 'qotd', 'the friend-challenge pool includes a European School topic')
+    tracks = Q.daily_tracks()
+    if tuple(tracks) != DAILY_TRACKS:
+        issue('app', 'qotd', f'the tracks are {list(tracks)}')
+    if [key for key, _label in Q.track_choices()] != list(tracks):
+        issue('app', 'qotd', 'the Daily switch does not list every track')
+    for key, info in tracks.items():
+        if (info['level'], info['subject']) == ('eursc', 'science') or not info['label']:
+            issue('app', f'qotd {key}', 'a European School science track, or no label')
+        if not info['course']:
+            if any((level, subject) != (info['level'], info['subject']) for level, subject, *_rest in info['paths']):
+                issue('app', f'qotd {key}', 'a topic of another subject')
+            continue
+        year, course = info['year'], info['course']
+        want = {slug for slug, cfg in EH.topics().items() if course in cfg['courses'] and cfg['placement'][course] <= year}
+        got = {slug for _level, _subject, slug, _cfg in info['paths']}
+        if got != want:
+            issue('app', f'qotd {key}', f'missing {sorted(want - got)}, extra {sorted(got - want)}')
+        if f'{year.upper()} Mathematics ({MC.LABELS[course]})' not in info['label']:
+            issue('app', f'qotd {key}', f'the label {info["label"]!r}')
+    start, resolver = date.fromisoformat('2026-11-16'), MC._resolver
+    for key in ('eursc_maths_s4_4p', 'eursc_maths_s5_4p', 'eursc_maths_s4_6p', 'eursc_maths_s5_6p'):
+        info, years = tracks[key], Counter()
+        for offset in range(40):
+            day = (start + timedelta(days=offset)).isoformat()
+            shown = {}
+            for viewer in (None, '4p', '6p'):
+                MC.set_resolver(lambda viewer=viewer: viewer)
+                shown[viewer] = Q.track_question(day, key)
+            MC.set_resolver(resolver)
+            daily = shown[None]
+            if len({_without_svg_ids(other['problem']) for other in shown.values()}) != 1:
+                issue('app', f'qotd {key} {day}', 'the question depends on the viewer\'s course')
+            if (daily['level'], daily['subject'], daily['course'], daily['track']) != ('eursc', 'maths', info['course'], key) \
+                    or daily['track_label'] != info['label'] or daily['problem'].get('course') not in (None, info['course']):
+                issue('app', f'qotd {key} {day}', f'{daily["topic"]} for {daily["course"]} ({daily["track_label"]!r})')
+            cfg = EH.topics().get(daily['topic'])
+            if not cfg or info['course'] not in cfg['courses']:
+                issue('app', f'qotd {key} {day}', f'{daily["topic"]} is not a {info["course"]} topic')
+                continue
+            years[cfg['placement'][info['course']]] += 1
+            for where, hit in conventions.scan(daily['problem']):
+                issue('wording', f'qotd {key} {day} {where}', f'GCSE wording {hit!r}')
+        expect = {'s4'} if info['year'] == 's4' else {'s4', 's5'}
+        if set(years) != expect:
+            issue('app', f'qotd {key}', f'40 days drew on {dict(years)}, not {sorted(expect)}')
+        if info['year'] == 's5':
+            # most days an S5 topic (Q.OWN_YEAR_SHARE); only the topic is drawn here, not the question
+            days = [(start + timedelta(days=offset)).isoformat() for offset in range(365)]
+            firsts = [Q._ordered_paths(info, day, Q._day_seed(f'{day}|{key}'))[0] for day in days]
+            share = sum(cfg['placement'][info['course']] == 's5' for *_path, cfg in firsts) / len(days)
+            if abs(share - Q.OWN_YEAR_SHARE) > 0.08:
+                issue('app', f'qotd {key}', f'S5 topics on {share:.0%} of days, not about {Q.OWN_YEAR_SHARE:.0%}')
+    for offset in range(20):
+        day = (start + timedelta(days=offset)).isoformat()
+        legacy = Q.get_daily_question(day_key=day)
+        if legacy['level'] == 'eursc' or legacy['track'] != Q.LEGACY_TRACK:
+            issue('app', f'qotd {day}', f'the old site-wide question is {legacy["level"]}/{legacy["topic"]}')
+        if Q.track_question(day, 'gcse_maths')['level'] != 'gcse':
+            issue('app', f'qotd {day}', 'the GCSE Mathematics track gave another level')
+
+
+def _qotd_day(A, day):
+    real = A.current_day_key
+    A.current_day_key = lambda today=None: day
+    return real
+
+
+def _welcome(client, track):
+    page = client.get('/welcome?step=level').get_data(as_text=True)
+    client.post('/welcome/step', data={'csrf_token': _csrf(page), 'step': 'level', 'level': track})
+
+
+def _switch(client, track):
+    page = client.get('/qotd').get_data(as_text=True)
+    return client.post('/qotd/track', data={'csrf_token': _csrf(page), 'track': track}, follow_redirects=True)
+
+
+def _uid(A, handle):
+    with A.get_db() as conn:
+        return conn.execute('SELECT id FROM users WHERE handle = ?', (handle,)).fetchone()[0]
+
+
+def _practised(A, uid, *topics):
+    """Activity rows as practice writes them: (level, subject, topic), newest last."""
+    from models.social import ACTIVITY_QUESTION_GENERATED
+    from models.user import utc_now_iso
+
+    with A.get_db() as conn:
+        for level, subject, topic in topics:
+            conn.execute('INSERT INTO user_activity_events (user_id, event_type, payload_json, created_at) '
+                         'VALUES (?, ?, ?, ?)', (uid, ACTIVITY_QUESTION_GENERATED,
+                                                 json.dumps({'level': level, 'subject': subject, 'topic': topic}),
+                                                 utc_now_iso()))
+        conn.commit()
+
+
+def check_daily_page(A):
+    """Section 18 in the app: the welcome track decides (a maths track follows the course), then recent practice,
+    then GCSE Mathematics; the Daily switch overrides; an answered day keeps its question; an answer saved before
+    tracks keeps the old site-wide question; friends on other courses share one board."""
+    from models import qotd as Q
+    from topic_registry import TOPICS
+
+    welcome = {t['key'] for t in A._welcome_tracks()}
+    for key in DAILY_TRACKS:
+        if key not in welcome and key != 'alevel_physics':
+            issue('app', 'qotd', f'the track {key} is not a welcome track')
+    day = '2026-11-18'
+    real = _qotd_day(A, day)
+    try:
+        # a 4P S4 pupil from the welcome: an S4 4P question; the 6P course moves it to S4 6P
+        client = A.app.test_client()
+        first = 'qa' + uuid.uuid4().hex[:8]
+        _register(client, first)
+        _welcome(client, 'eursc_maths_s4_4p')
+        uid = _uid(A, first)
+        api = client.get('/api/v1/qotd/today').get_json() or {}
+        with A.get_db() as conn:
+            daily = Q.daily_question(conn, day_key=day, track='eursc_maths_s4_4p')
+            stored = conn.execute('SELECT COUNT(*) FROM qotd_track_questions WHERE day_key = ? AND track = ?',
+                                  (day, 'eursc_maths_s4_4p')).fetchone()[0]
+        if api.get('track') != 'eursc_maths_s4_4p' or api.get('question_html') != daily['problem'].get('question') \
+                or stored != 1:
+            issue('app', 'qotd welcome', f'track {api.get("track")}, {stored} stored')
+        html = client.get('/qotd').get_data(as_text=True).replace('&#39;', "'")
+        if daily['topic_name'] not in html or 'European School S4 Mathematics (4 periods)' not in html \
+                or '<option value="eursc_maths_s4_4p" selected>' not in html:
+            issue('app', 'qotd page', 'the topic, the track label or the selected track is not shown')
+        _choose(client, '6p')
+        with A.get_db() as conn:
+            if Q.daily_track_for(conn, uid) != 'eursc_maths_s4_6p':
+                issue('app', 'qotd course', f'after choosing 6P the track is {Q.daily_track_for(conn, uid)}')
+        # the switch: refused for a track without a daily question (smokes skip CSRF); else kept, and the question
+        # follows
+        _switch(client, 'eursc_s3')
+        with A.get_db() as conn:
+            if Q.daily_track_for(conn, uid) != 'eursc_maths_s4_6p':
+                issue('app', 'qotd switch', 'a switch to a science track was saved')
+        _switch(client, 'eursc_maths_s5_6p')
+        api = client.get('/api/v1/qotd/today').get_json() or {}
+        if api.get('track') != 'eursc_maths_s5_6p':
+            issue('app', 'qotd switch', f'after the switch the question is from {api.get("track")}')
+        # answered on the form's track, even after a switch in another tab; then the day keeps that question
+        page = client.get('/qotd').get_data(as_text=True)
+        _switch(client, 'gcse_maths')
+        with A.get_db() as conn:
+            shown = Q.daily_question(conn, day_key=day, track='eursc_maths_s5_6p')
+        client.post('/qotd', data={'csrf_token': _csrf(page), 'track': 'eursc_maths_s5_6p',
+                                   'answer': shown['problem']['correct_answer']})
+        api = client.get('/api/v1/qotd/today').get_json() or {}
+        if not (api.get('answered') and api.get('correct')) or api.get('track') != 'eursc_maths_s5_6p':
+            issue('app', 'qotd answer', f'{api.get("answered")}, {api.get("correct")}, {api.get("track")}')
+        done = _switch(client, 'gcse_cs').get_data(as_text=True)
+        api = client.get('/api/v1/qotd/today').get_json() or {}
+        if api.get('track') != 'eursc_maths_s5_6p' or 'From tomorrow' not in done:
+            issue('app', 'qotd answered', f'an answered day now shows {api.get("track")}')
+        # a European School science pupil: GCSE Mathematics, then the subject practised most, in its course and year
+        other = A.app.test_client()
+        second = 'qb' + uuid.uuid4().hex[:8]
+        _register(other, second)
+        _welcome(other, 'eursc_s3')
+        uid2 = _uid(A, second)
+        with A.get_db() as conn:
+            if Q.daily_track_for(conn, uid2) != 'gcse_maths':
+                issue('app', 'qotd science', f'a science pupil with no practice gets {Q.daily_track_for(conn, uid2)}')
+        science = next(iter(TOPICS['eursc']['science']))
+        s5_4p = next(s for s, cfg in EH.topics().items() if '4p' in cfg['courses'] and cfg['placement']['4p'] == 's5')
+        s4_4p = next(s for s, cfg in EH.topics().items() if '4p' in cfg['courses'] and cfg['placement']['4p'] == 's4')
+        _practised(A, uid2, *[('eursc', 'science', science)] * 5)
+        with A.get_db() as conn:
+            if Q.daily_track_for(conn, uid2) != 'gcse_maths':
+                issue('app', 'qotd science', f'science practice gives {Q.daily_track_for(conn, uid2)}')
+        _choose(other, '4p')
+        _practised(A, uid2, ('eursc', 'maths', s4_4p), ('eursc', 'maths', s5_4p), ('gcse', 'cs', 'algorithms'))
+        with A.get_db() as conn:
+            if Q.daily_track_for(conn, uid2) != 'eursc_maths_s5_4p':
+                issue('app', 'qotd recent', f'maths practice in S4 and S5 4P gives {Q.daily_track_for(conn, uid2)}')
+        _practised(A, uid2, *[('gcse', 'cs', 'algorithms')] * 3)
+        with A.get_db() as conn:
+            if Q.daily_track_for(conn, uid2) != 'gcse_cs':
+                issue('app', 'qotd recent', f'more computer science practice gives {Q.daily_track_for(conn, uid2)}')
+        # one board: the friend on another course is on it
+        with A.get_db() as conn:
+            conn.execute("INSERT INTO follows (follower_id, following_id, created_at) VALUES (?, ?, '2026-11-18T00:00:00')",
+                         (uid2, uid))
+            conn.commit()
+        api = other.get('/api/v1/qotd/today').get_json() or {}
+        page = other.get('/qotd').get_data(as_text=True)
+        with A.get_db() as conn:
+            mine = Q.daily_question(conn, day_key=day, track=api.get('track') or 'gcse_cs')
+        other.post('/qotd', data={'csrf_token': _csrf(page), 'track': api.get('track'),
+                                  'answer': mine['problem']['correct_answer']})
+        with A.get_db() as conn:
+            board = {row['handle'] for row in Q.friend_qotd_leaderboard(conn, uid2, day)}
+            tracks = {row[0] for row in conn.execute('SELECT track FROM qotd_attempts WHERE day_key = ? AND user_id IN (?, ?)',
+                                                     (day, uid, uid2))}
+        if board != {first, second} or tracks != {'eursc_maths_s5_6p', api.get('track')}:
+            issue('app', 'qotd board', f'board {sorted(board)}, tracks {sorted(map(str, tracks))}')
+        # an answer saved before tracks (no track): the old site-wide question, and the page still works
+        third = 'qc' + uuid.uuid4().hex[:8]
+        old = A.app.test_client()
+        _register(old, third)
+        with A.get_db() as conn:
+            conn.execute("INSERT INTO qotd_attempts (user_id, day_key, correct, answer, answered_at) "
+                         "VALUES (?, ?, 0, 'A', '2026-11-18T00:00:00')", (_uid(A, third), day))
+            conn.commit()
+            legacy = Q.get_daily_question(day_key=day)
+        api = old.get('/api/v1/qotd/today').get_json() or {}
+        if api.get('track') != Q.LEGACY_TRACK or api.get('topic') != legacy['topic'] or old.get('/qotd').status_code != 200:
+            issue('app', 'qotd legacy', f'an answer saved before tracks shows {api.get("track")}/{api.get("topic")}')
+    finally:
+        A.current_day_key = real
+
+
+def _register(client, handle):
+    page = client.get('/register').get_data(as_text=True)
+    client.post('/register', data={'csrf_token': _csrf(page), 'email': f'{handle}@example.com', 'handle': handle,
+                                   'password': 'password123', 'confirm_password': 'password123', 'age_confirm': '1'},
+                follow_redirects=True)
+
+
+def _choose(client, course):
+    page = client.get('/topics').get_data(as_text=True)
+    client.post('/eursc/maths/course', data={'csrf_token': _csrf(page), 'course': course, 'next': '/topics'})
+
+
+def _shown_course(client):
+    group = client.get('/topics').get_data(as_text=True)
+    return '4p' if '(4 periods)' in group else '6p' if '(6 periods)' in group else None
+
+
+def check_course_accounts(A):
+    """Phase 6 review: a signed-in pupil's own course decides, a visitor's choice is kept for a new account, nothing is
+    handed to the next pupil on a shared browser, and the course switch cannot redirect off the site."""
+    from models.social import get_maths_course
+    from models.user import User
+
+    with A.app.test_request_context('/'):
+        for bad in ('/\t/evil.example', '//evil.example', '/\\evil', 'https://evil.example', '/a\nb'):
+            if A._safe_redirect_target(bad, 'topics_index') != '/topics':
+                issue('app', 'redirect', f'{bad!r} is accepted as a redirect target')
+    client = A.app.test_client()
+    _choose(client, '4p')                                  # a visitor chooses 4P, then registers
+    first = 'ca' + uuid.uuid4().hex[:8]
+    _register(client, first)
+    with A.get_db() as conn:
+        uid = User.get_by_handle(conn, first).id if hasattr(User, 'get_by_handle') else conn.execute(
+            'SELECT id FROM users WHERE handle = ?', (first,)).fetchone()[0]
+        if get_maths_course(conn, uid) != '4p':
+            issue('app', 'course', f'a visitor\'s 4P choice was not kept for the new account: {get_maths_course(conn, uid)}')
+    _choose(client, '6p')
+    client.post('/logout', data={'csrf_token': _csrf(client.get('/').get_data(as_text=True))})
+    with client.session_transaction() as sess:
+        if 'eursc_maths_course' in sess:
+            issue('app', 'course', 'the course stays in the session after logout')
+    second = 'cb' + uuid.uuid4().hex[:8]
+    other = A.app.test_client()
+    _register(other, second)
+    _choose(other, '4p')
+    page = client.get('/login').get_data(as_text=True)
+    client.post('/login', data={'csrf_token': _csrf(page), 'email': f'{second}@example.com', 'password': 'password123'},
+                follow_redirects=True)
+    if _shown_course(client) != '4p':
+        issue('app', 'course', f'a shared browser shows {_shown_course(client)} to a 4P pupil after a 6P pupil')
+
+
+def check_topics_jump(html):
+    """/topics lists each curriculum's subjects at the top, one link per section, the European School row with both
+    of its subjects; u4.js scrolls to the section and shows only the filtered curriculum's row."""
+    sections = re.findall(r'<section class="topic-group[^"]*" data-level="([a-z]+)" id="(topics-[a-z]+-[a-z0-9]+)"', html)
+    links = re.findall(r'<a class="pill pill--surface topics-jump-link" href="#(topics-[a-z]+-[a-z0-9]+)"', html)
+    if not sections or links != [section_id for _level, section_id in sections]:
+        issue('app', '/topics', f'subject links {links} do not match the sections {[i for _l, i in sections]}')
+    row = re.search(r'data-jump-level="eursc">(.*?)</div>', html, re.S)
+    if not row or 'Integrated Science' not in row.group(1) or 'Mathematics' not in row.group(1):
+        issue('app', '/topics', 'the European School row does not list science and maths')
+    js = (ROOT / 'static/js/u4.js').read_text(encoding='utf-8')
+    if '.topics-jump-link[data-jump-target]' not in js or 'row.dataset.jumpLevel === level' not in js:
+        issue('app', '/topics', 'u4.js does not scroll the subject links or filter their rows')
+
+
 def check_app():
     import app as A
-    from models.qotd import list_mcq_topic_paths
     from models.social import get_maths_course, merge_guide_json, set_maths_course
     from models.user import User
 
@@ -419,6 +749,7 @@ def check_app():
     html = client.get('/topics').get_data(as_text=True)
     if 'European School Mathematics (6 periods)' not in html or 'Which maths course do you take?' not in html:
         issue('app', '/topics', 'no 6P group with the course question before a choice')
+    check_topics_jump(html)
     token = _csrf(html)
     r = client.post('/eursc/maths/course', data={'csrf_token': token, 'course': '4p', 'next': '/topics'})
     if r.status_code != 302:
@@ -495,8 +826,9 @@ def check_app():
             issue('app', 'set work catalogue', f'{slug}: {[c for s, c in catalogue if s == slug]}')
     if ('eursc', 'maths') not in A.GENERATOR_LAUNCH_PATHS:
         issue('app', 'launch', 'eursc/maths is not a launch path')
-    if any(level == 'eursc' for level, _subject, _slug, _cfg in list_mcq_topic_paths()):
-        issue('app', 'qotd', 'the question of the day includes a European School topic (decision M6)')
+    check_daily_question()
+    check_daily_page(A)
+    check_course_accounts(A)
     # a pupil's choice is kept in guide_json and survives a Guide merge
     with A.get_db() as conn:
         handle = 'em' + uuid.uuid4().hex[:8]
@@ -531,6 +863,7 @@ def main():
     check_checker()
     check_course_default()
     check_floors()
+    check_leaks()
     check_practice(args.runs)
     check_mcq(max(2, args.runs - 1))
     check_app()

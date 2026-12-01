@@ -1,0 +1,522 @@
+{#- 3p_hypothesis_testing: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_S3_Hypothesis_Testing_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-teal">
+
+{{ S.hero("How to decide whether data give real evidence against a claim, or could just be chance: hypotheses, p-values, critical regions, one- and two-tailed tests.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Setting up a test: H₀, H₁ and the test statistic", syllabus="3p.s7.SP15 3p.s7.SP18", checks=("hypotheses_words",),
+               graph=("explorer", "test_setup", "s7_m3_s3"),
+               caption="Choose what the claim says, then move <i>n</i> and <i>p</i>₀. H₁ decides which values of <i>X</i> count as evidence against H₀: the large ones, the small ones, or both.", open=True) %}
+  <ul>
+  <li>A hypothesis test uses data from a sample to check a claim about a probability <i>p</i>, for example the probability that a coin lands heads.</li>
+  <li>The <b>null hypothesis</b> H₀ says that nothing has changed: <span style="white-space:nowrap"><i>p</i> = <i>p</i>₀</span>. The <b>alternative hypothesis</b> H₁ says what the question suspects.</li>
+  <li>The <b>test statistic</b> <i>X</i> is the number of successes in the sample. If H₀ is true (we also say “under H₀”), <i>X</i> follows the binomial distribution B(<i>n</i>, <i>p</i>₀).</li>
+  <li>The <b>significance level</b>, usually 5 % or 1 %, is the largest probability you allow of rejecting H₀ when it is true.</li>
+  </ul>
+  <div class="s67-key">“more often”, “has increased”: <span style="white-space:nowrap">\(H_1:p>p_0\)</span> (one-tailed)<br>“less often”, “has fallen”: <span style="white-space:nowrap">\(H_1:p&lt;p_0\)</span> (one-tailed)<br>“is different”, “has changed”, “is biased”: <span style="white-space:nowrap">\(H_1:p\ne p_0\)</span> (two-tailed)<br>always <span style="white-space:nowrap">\(H_0:p = p_0\);</span> if H₀ is true, <span style="white-space:nowrap">\(X\sim B(n,\,p_0)\)</span></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Lucas thinks his coin lands heads more often than tails. He tosses it 18 times. Set up a test at the 5 % level.</p>
+  <p>Step 1: <i>p</i> is the probability that the coin lands heads.</p>
+  <p>Step 2: <span style="white-space:nowrap">\(H_0:p = 0.5\)</span> (the coin is fair); <span style="white-space:nowrap">\(H_1:p>0.5\)</span> (one-tailed: he claims “more often”).</p>
+  <p>Step 3: <i>X</i> = number of heads in 18 tosses. If H₀ is true, <span style="white-space:nowrap">\(X\sim B(18,\,0.5)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> H₀ always has the equals sign, <span style="white-space:nowrap"><i>p</i> = <i>p</i>₀</span>. H₁ comes from the words of the question, not from the data.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A shop says 20 % of its customers pay by card. The manager thinks it is more. Write H₀ and H₁ and say whether the test is one- or two-tailed. 
+  <details class="s67-ans"><summary>Answer</summary><i>p</i> = probability that a customer pays by card. <span style="white-space:nowrap">\(H_0:p = 0.2\),</span> <span style="white-space:nowrap">\(H_1:p>0.2\):</span> one-tailed (“more”).</details></li>
+  <li>A school says 30 % of its pupils walk to school. A survey checks whether this has changed. Write H₀ and H₁. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(H_0:p = 0.3\),</span> <span style="white-space:nowrap">\(H_1:p\ne 0.3\):</span> “changed” has no direction, so the test is two-tailed.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Finding the p-value and deciding", syllabus="3p.s7.SP15 3p.s7.SP18", checks=("p_value_decide",),
+               graph=("explorer", "p_value", "s7_m3_s3"),
+               caption="Move the observed number <i>k</i> and choose H₁. The shaded bars add up to the p-value; the readout compares it with 0.05 and with 0.01.") %}
+  <ul>
+  <li>The <b>p-value</b> is the probability, if H₀ is true, of getting the observed result or one even further in the direction of H₁.</li>
+  <li>A small p-value means the data would be surprising if H₀ were true, so it is evidence against H₀.</li>
+  <li>If the p-value is at most the significance level, <b>reject H₀</b>. The result is then called <b>significant</b> at that level.</li>
+  <li>If the p-value is larger than the significance level, <b>accept H₀</b>: the data do not give enough evidence against it. This does not prove that H₀ is true.</li>
+  <li>To find <span style="white-space:nowrap">P(<i>X</i> ≥ <i>k</i>)</span> on the GDC, use <span style="white-space:nowrap">1 − (binomial cdf at <i>k</i> − 1)</span>.</li>
+  </ul>
+  <div class="s67-key">observed value <i>k</i>, <span style="white-space:nowrap">\(H_1:p>p_0\):</span> p-value <span style="white-space:nowrap">\(= P(X\ge k) = 1-P(X\le k-1)\)</span><br>observed value <i>k</i>, <span style="white-space:nowrap">\(H_1:p&lt;p_0\):</span> p-value <span style="white-space:nowrap">\(= P(X\le k)\)</span><br>p-value <span style="white-space:nowrap">\(\le\)</span> significance level: reject H₀; otherwise accept H₀</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Lucas gets 14 heads in 18 tosses. Test <span style="white-space:nowrap">\(H_0:p = 0.5\)</span> against <span style="white-space:nowrap">\(H_1:p>0.5\)</span> at the 5 % and at the 1 % level.</p>
+  <p>If H₀ is true, <span style="white-space:nowrap">\(X\sim B(18,\,0.5)\).</span> p-value <span style="white-space:nowrap">\(= P(X\ge 14)\)</span> <span style="white-space:nowrap">\(= 1-P(X\le 13)\)</span> <span style="white-space:nowrap">\(\approx 0.0154\).</span></p>
+  <p>At 5 %: <span style="white-space:nowrap">\(0.0154\le 0.05\),</span> so reject H₀. There is enough evidence at the 5 % level that the coin favours heads.</p>
+  <p>At 1 %: <span style="white-space:nowrap">\(0.0154>0.01\),</span> so accept H₀. At this stricter level the evidence is not strong enough.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the p-value includes the observed value: <span style="white-space:nowrap">P(<i>X</i> ≥ 14)</span>, not <span style="white-space:nowrap">P(<i>X</i> &gt; 14)</span>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>If H₀ is true, <span style="white-space:nowrap">\(X\sim B(10,\,0.5)\),</span> and <span style="white-space:nowrap">\(H_1:p>0.5\).</span> There are 9 successes. Find the p-value and decide at the 5 % level. 
+  <details class="s67-ans"><summary>Answer</summary>p-value <span style="white-space:nowrap">\(= P(X\ge 9)\)</span> <span style="white-space:nowrap">\(= 1-P(X\le 8)\)</span> <span style="white-space:nowrap">\(\approx 0.0107\le 0.05\):</span> reject H₀.</details></li>
+  <li>A test gives a p-value of 0.03. Is the result significant at the 5 % level? At the 1 % level? 
+  <details class="s67-ans"><summary>Answer</summary>At 5 %: yes, <span style="white-space:nowrap">\(0.03\le 0.05\).</span> At 1 %: no, <span style="white-space:nowrap">\(0.03>0.01\),</span> so H₀ is accepted at that level.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
+{% call S.idea(3, "The critical region and the critical value", syllabus="3p.s7.SP17 3p.s7.SP18", checks=("upper_region",),
+               graph=("explorer", "critical_region", "s7_m3_s3"),
+               caption="Choose H₁ and move the level. The shaded bars are the critical region: it is as large as possible while its probability stays at most the level.") %}
+  <ul>
+  <li>Instead of a p-value, you can find in advance which results lead to rejecting H₀: the <b>critical region</b>. Its boundary value is the <b>critical value</b>.</li>
+  <li>If you are asked for the critical region of a test with H₁: <span style="white-space:nowrap"><i>p</i> &gt; <i>p</i>₀</span>: <b>Step 1:</b> on the GDC, make a table of <span style="white-space:nowrap">P(<i>X</i> ≥ <i>c</i>)</span> = 1 − <span style="white-space:nowrap">P(<i>X</i> ≤ <i>c</i> − 1)</span> for values of <i>c</i> above the expected value <i>np</i>₀. <b>Step 2:</b> find the first <i>c</i> with <span style="white-space:nowrap">P(<i>X</i> ≥ <i>c</i>)</span> at most the significance level. The critical region is <span style="white-space:nowrap"><i>X</i> ≥ <i>c</i></span>. <b>Step 3:</b> write down <span style="white-space:nowrap">P(<i>X</i> ≥ <i>c</i> − 1)</span> as well, to show that it is above the level.</li>
+  <li>For H₁: <span style="white-space:nowrap"><i>p</i> &lt; <i>p</i>₀</span>, do the same with <span style="white-space:nowrap">P(<i>X</i> ≤ <i>a</i>)</span> and find the largest <i>a</i>.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(H_1:p>p_0\):</span> critical region <span style="white-space:nowrap">\(X\ge c\),</span> <i>c</i> the smallest number with <span style="white-space:nowrap">\(P(X\ge c)\le\)</span> level<br><span style="white-space:nowrap">\(H_1:p&lt;p_0\):</span> critical region <span style="white-space:nowrap">\(X\le a\),</span> <i>a</i> the largest number with <span style="white-space:nowrap">\(P(X\le a)\le\)</span> level</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the critical region for Lucas’s test <span style="white-space:nowrap">(\(X\sim B(18,\,0.5)\),</span> <span style="white-space:nowrap">\(H_1:p>0.5\))</span> at the 5 % and at the 1 % level.</p>
+  <p>At 5 %: <span style="white-space:nowrap">\(P(X\ge 12)\approx 0.1189>0.05\)</span> and <span style="white-space:nowrap">\(P(X\ge 13)\approx 0.0481\le 0.05\).</span> The critical region is <span style="white-space:nowrap">\(X\ge 13\),</span> the critical value is 13 and the actual level is 0.0481.</p>
+  <p>At 1 %: <span style="white-space:nowrap">\(P(X\ge 14)\approx 0.0154>0.01\)</span> and <span style="white-space:nowrap">\(P(X\ge 15)\approx 0.0038\le 0.01\).</span> The critical region is <span style="white-space:nowrap">\(X\ge 15\),</span> and the actual level is 0.0038.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> write the probabilities on both sides of the boundary, so that it is clear why the region stops there.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A test has <span style="white-space:nowrap">\(H_0:p = 0.3\),</span> <span style="white-space:nowrap">\(H_1:p>0.3\)</span> and <span style="white-space:nowrap">\(n = 20\).</span> Find the critical region at the 5 % level and the actual significance level. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(P(X\ge 9)\approx 0.1133>0.05\),</span> <span style="white-space:nowrap">\(P(X\ge 10)\approx 0.0480\le 0.05\):</span> the critical region is <span style="white-space:nowrap">\(X\ge 10\),</span> actual level 0.0480.</details></li>
+  <li>A test has <span style="white-space:nowrap">\(H_0:p = 0.5\),</span> <span style="white-space:nowrap">\(H_1:p&lt;0.5\)</span> and <span style="white-space:nowrap">\(n = 18\).</span> Find the critical region at the 5 % level. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(P(X\le 5)\approx 0.0481\le 0.05\),</span> <span style="white-space:nowrap">\(P(X\le 6)\approx 0.1189>0.05\):</span> the critical region is <span style="white-space:nowrap">\(X\le 5\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, second part -#}
+{% call S.idea(4, "The actual significance level, and deciding with the region", syllabus="3p.s7.SP17 3p.s7.SP15", checks=("actual_level",)) %}
+  <ul>
+  <li>The <b>actual significance level</b> is the probability of the critical region if H₀ is true. Because <i>X</i> only takes whole numbers, it is usually smaller than the level you chose.</li>
+  <li>Reject H₀ if the observed value is in the critical region. This always gives the same decision as the p-value.</li>
+  </ul>
+  <div class="s67-key">actual significance level = probability of the critical region if H₀ is true<br><span data-origin="added">observed value in the critical region: reject H₀</span></div>
+  <div class="s67-ex" data-origin="added">
+  <p data-origin="added"><b>Example.</b> For Lucas’s test (Key idea 3), the 5 % region <span class="s67-nw">\(X\ge 13\)</span> has the actual level <span class="s67-nw">\(P(X\ge 13)\approx 0.0481\),</span> and the 1 % region <span class="s67-nw">\(X\ge 15\)</span> has the actual level about 0.0038.</p>
+  <p>14 heads is in the 5 % region but not in the 1 % region: the same decisions as with the p-value in Key idea 2.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the actual level is the probability of the region you found, such as 0.0481, not the level you chose, 0.05.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li data-origin="added">A test has the critical region <span class="s67-nw">\(X\ge 9\)</span>, and <span class="s67-nw">\(P(X\ge 9)\approx 0.0386\)</span> if H₀ is true. Give the actual significance level, and decide for an observed value of 8. 
+  <details class="s67-ans"><summary>Answer</summary>The actual level is about 0.0386. 8 is not in the critical region, so H₀ is accepted.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(5, "Two-tailed tests", syllabus="3p.s7.SP16 3p.s7.SP15 3p.s7.SP18", checks=("two_tailed_p",),
+               graph=("explorer", "two_tailed", "s7_m3_s3"),
+               caption="Move <i>n</i>, <i>p</i>₀ and the observed number <i>k</i>. Each tail may hold at most half the level; the readout adds the two parts and doubles the smaller tail to get the p-value.") %}
+  <ul>
+  <li>When H₁ is <span style="white-space:nowrap"><i>p</i> ≠ <i>p</i>₀</span>, very small and very large values of <i>X</i> are both evidence against H₀.</li>
+  <li>If you are asked for a two-tailed critical region at the 5 % level: <b>Step 1:</b> find the lower part <span style="white-space:nowrap"><i>X</i> ≤ <i>a</i></span> as in Key idea 3, using 2.5 % instead of 5 %. <b>Step 2:</b> find the upper part <span style="white-space:nowrap"><i>X</i> ≥ <i>b</i></span> in the same way, using 2.5 %.</li>
+  <li>The actual significance level is the sum of the probabilities of the two parts.</li>
+  <li>If you are asked for a two-tailed test with a p-value: <b>Step 1:</b> find the tail probability on the side of the observation (the smaller tail). <b>Step 2:</b> double it to get the p-value. <b>Step 3:</b> compare the p-value with the significance level.</li>
+  </ul>
+  <div class="s67-key">at 5 %: at most 0.025 in each tail<br>critical region <span style="white-space:nowrap">\(X\le a\)</span> or <span style="white-space:nowrap">\(X\ge b\);</span> actual level <span style="white-space:nowrap">\(= P(X\le a)+P(X\ge b)\)</span><br>p-value = 2 × (the smaller tail)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A die is thrown 90 times to test, at the 5 % level, whether it shows a six more often or less often than it should. Find the critical region.</p>
+  <p><span style="white-space:nowrap">\(H_0:p = \tfrac{1}{6}\),</span> <span style="white-space:nowrap">\(H_1:p\ne\tfrac{1}{6}\).</span> If H₀ is true, <span style="white-space:nowrap">\(X\sim B(90,\,\tfrac{1}{6})\),</span> with expected value <span style="white-space:nowrap">\(90\times\tfrac{1}{6} = 15\)</span> sixes.</p>
+  <p>Lower part: <span style="white-space:nowrap">\(P(X\le 7)\approx 0.0116\le 0.025\)</span> and <span style="white-space:nowrap">\(P(X\le 8)\approx 0.0264>0.025\),</span> so <span style="white-space:nowrap">\(X\le 7\).</span></p>
+  <p>Upper part: <span style="white-space:nowrap">\(P(X\ge 23)\approx 0.0210\le 0.025\)</span> and <span style="white-space:nowrap">\(P(X\ge 22)\approx 0.0377>0.025\),</span> so <span style="white-space:nowrap">\(X\ge 23\).</span></p>
+  <p>The critical region is <span style="white-space:nowrap">\(X\le 7\)</span> or <span style="white-space:nowrap">\(X\ge 23\);</span> the actual level is <span style="white-space:nowrap">\(0.0116+0.0210 = 0.0326\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> in a two-tailed test at 5 %, compare each tail with 2.5 % (or the doubled tail with 5 %), never one tail with 5 %.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A coin is tossed 30 times to test, at the 5 % level, whether it is biased. Find the critical region. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(P(X\le 9)\approx 0.0214\le 0.025\),</span> <span style="white-space:nowrap">\(P(X\le 10)\approx 0.0494>0.025\).</span> By symmetry the critical region is <span style="white-space:nowrap">\(X\le 9\)</span> or <span style="white-space:nowrap">\(X\ge 21\).</span></details></li>
+  <li>The coin gives 20 heads in 30 tosses. Find the p-value and decide at the 5 % level. 
+  <details class="s67-ans"><summary>Answer</summary>The smaller tail is <span style="white-space:nowrap">\(P(X\ge 20)\approx 0.04937\).</span> p-value <span style="white-space:nowrap">\(= 2\times 0.04937\approx 0.0987>0.05\):</span> accept H₀.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(6, "Writing a complete test (five steps)", syllabus="3p.s7.SP19 3p.s7.SP15", checks=("conclusion_words",),
+               graph=("explorer", "full_test", "s7_m3_s3"),
+               caption="Choose H₁ and move <i>n</i>, <i>p</i>₀ and the observed number <i>k</i>. The readout writes the five steps of the test at the 5 % level.") %}
+  <p>If you are asked to test a claim:</p>
+  <div class="s67-key">
+  <ul>
+  <li><b>Step 1:</b> say what <i>p</i> is, and write H₀ and H₁.</li>
+  <li><b>Step 2:</b> give the distribution of the test statistic <i>X</i> if H₀ is true, for example <span style="white-space:nowrap"><i>X</i> ~ B(25, 0.8).</span></li>
+  <li><b>Step 3:</b> find the p-value (or the critical region) with the GDC.</li>
+  <li><b>Step 4:</b> compare with the significance level: reject H₀ or accept H₀.</li>
+  <li><b>Step 5:</b> write the conclusion in the words of the question: “There is enough evidence at the 5 % level that …” or “There is not enough evidence at the 5 % level that …”.</li>
+  </ul></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A medicine is said to cure 80 % of patients. A doctor suspects it is less effective: of 25 patients, 16 are cured. Test at the 5 % level.</p>
+  <p>Step 1: <i>p</i> is the probability that a patient is cured. <span style="white-space:nowrap">\(H_0:p = 0.8\),</span> <span style="white-space:nowrap">\(H_1:p&lt;0.8\).</span></p>
+  <p>Step 2: if H₀ is true, <span style="white-space:nowrap">\(X\sim B(25,\,0.8)\)</span> (expected value 20).</p>
+  <p>Step 3: p-value <span style="white-space:nowrap">\(= P(X\le 16)\approx 0.0468\).</span></p>
+  <p>Step 4: <span style="white-space:nowrap">\(0.0468\le 0.05\),</span> so reject H₀.</p>
+  <p>Step 5: there is enough evidence at the 5 % level that the medicine cures fewer than 80 % of patients. (At the 1 % level, H₀ would be accepted.)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> never write “H₀ is true” or “this proves …”: a test gives evidence, not proof.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A bus company says 60 % of its buses are on time. A passenger suspects that fewer are: 8 of 20 buses are on time. Carry out the test at the 5 % level. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(H_0:p = 0.6\),</span> <span style="white-space:nowrap">\(H_1:p&lt;0.6\);</span> if H₀ is true, <span style="white-space:nowrap">\(X\sim B(20,\,0.6)\).</span> p-value <span style="white-space:nowrap">\(= P(X\le 8)\approx 0.0565>0.05\):</span> accept H₀. There is not enough evidence at the 5 % level that fewer than 60 % of the buses are on time.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Writing hypotheses", syllabus="3p.s7.SP15") %}
+  <p>Write H₀ and H₁, define <i>p</i>, and say whether the test is one-tailed or two-tailed.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>A coin is suspected of landing heads more often than tails.</li>
+  <li><b class="pl">(b)</b>A die is suspected of showing a six less often than it should.</li>
+  <li><b class="pl">(c)</b>A treatment is known to work for 60 % of patients. A new method may change this rate.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> one-tailed, <span style="white-space:nowrap">\(p>0.5\)</span> <b>(b)</b> one-tailed, <span style="white-space:nowrap">\(p&lt;\tfrac{1}{6}\)</span> <b>(c)</b> two-tailed, <span style="white-space:nowrap">\(p\ne 0.6\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><i>p</i> = probability of heads.</p>
+  <p><span style="white-space:nowrap">\(H_0:p = 0.5\)</span>, <span style="white-space:nowrap">\(H_1:p>0.5\)</span> (one-tailed)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>p</i> = probability of a six.</p>
+  <p><span style="white-space:nowrap">\(H_0:p = \tfrac{1}{6}\)</span>, <span style="white-space:nowrap">\(H_1:p&lt;\tfrac{1}{6}\)</span> (one-tailed)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><i>p</i> = probability that the new method works; “change” has no direction.</p>
+  <p><span style="white-space:nowrap">\(H_0:p = 0.6\)</span>, <span style="white-space:nowrap">\(H_1:p\ne 0.6\)</span> (two-tailed)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) one-tailed, <span style="white-space:nowrap">\(p>0.5\)</span> (b) one-tailed, <span style="white-space:nowrap">\(p&lt;\tfrac{1}{6}\)</span> (c) two-tailed, <span style="white-space:nowrap">\(p\ne 0.6\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> H₀ always contains the equals sign; the direction of H₁ comes from the words of the question.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "A p-value", calc=True, syllabus="3p.s7.SP15 3p.s7.SP18") %}
+  <p>Nina claims she can taste the difference between tap water and bottled water. In 12 blind trials she is right 10 times.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>State H₀ and H₁.</li>
+  <li><b class="pl">(b)</b>Find the p-value.</li>
+  <li><b class="pl">(c)</b>What do you conclude at the 5 % level? At the 1 % level?</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span style="white-space:nowrap">\(H_0:p = 0.5\)</span>, <span style="white-space:nowrap">\(H_1:p>0.5\)</span> <b>(b)</b> 0.0193 <b>(c)</b> reject H₀ at 5 %, accept H₀ at 1 %</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a p-value for an upper-tailed test</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><i>p</i> = probability Nina is right. If she is guessing, <span style="white-space:nowrap">\(p = 0.5\).</span></p>
+  <p><span style="white-space:nowrap">\(H_0:p = 0.5\)</span>, <span style="white-space:nowrap">\(H_1:p>0.5\)</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Under H₀, <span style="white-space:nowrap">\(X\sim B(12,\,0.5)\):</span></p>
+  <p>\(P(X\ge 10) = 1-P(X\le 9)\) <span class="s67-nw">\(\approx 0.0193\)</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At 5 %: <span style="white-space:nowrap">\(0.0193\le 0.05\),</span> reject H₀: there is evidence that she can taste the difference.</p>
+  <p>At 1 %: <span style="white-space:nowrap">\(0.0193>0.01\),</span> accept H₀: the evidence is not strong enough at this level.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(H_0:p = 0.5\)</span>, <span style="white-space:nowrap">\(H_1:p>0.5\)</span> (b) 0.0193 (c) reject H₀ at 5 %, accept H₀ at 1 %</div>
+  <div class="s67-watch"><b>Watch out:</b> the p-value includes the observed value: P(<i>X</i> ≥ 10), not P(<i>X</i> &gt; 10).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "An upper critical region", calc=True, syllabus="3p.s7.SP17 3p.s7.SP18") %}
+  <p>30 % of a restaurant’s customers usually order a dessert. After a change of menu, the owner checks 25 customers to see if this proportion has increased.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>State H₀ and H₁.</li>
+  <li><b class="pl">(b)</b>Find the critical region at the 5 % level and the actual significance level.</li>
+  <li><b class="pl">(c)</b>11 of the 25 customers order a dessert. Accept or reject H₀, and give your conclusion in context.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span style="white-space:nowrap">\(H_0:p = 0.3\)</span>, <span style="white-space:nowrap">\(H_1:p>0.3\)</span> <b>(b)</b> <span style="white-space:nowrap">\(X\ge 12\),</span> actual level 0.0442 <b>(c)</b> accept H₀</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(H_0:p = 0.3\)</span>, <span style="white-space:nowrap">\(H_1:p>0.3\)</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Under H₀, <span style="white-space:nowrap">\(X\sim B(25,\,0.3)\):</span></p>
+  <p><span style="white-space:nowrap">\(P(X\ge 11)\approx 0.0978>0.05\),</span> <span style="white-space:nowrap">\(P(X\ge 12)\approx 0.0442\le 0.05\)</span></p></li>
+  <li>
+  <p>Critical region <span style="white-space:nowrap">\(X\ge 12\);</span> actual significance level 0.0442.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>11 is not in the critical region: accept H₀. There is not enough evidence at the 5 % level that more customers order a dessert.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(H_0:p = 0.3\)</span>, <span style="white-space:nowrap">\(H_1:p>0.3\)</span> (b) <span style="white-space:nowrap">\(X\ge 12\),</span> actual level 0.0442 (c) accept H₀</div>
+  <div class="s67-watch"><b>Watch out:</b> show the probabilities on both sides of the boundary.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "A lower critical region", calc=True, syllabus="3p.s7.SP17 3p.s7.SP18") %}
+  <p>A website says 40 % of its visitors buy something. A manager suspects the rate has fallen and looks at 30 visitors.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>State H₀ and H₁.</li>
+  <li><b class="pl">(b)</b>Find the critical region at the 5 % level.</li>
+  <li><b class="pl">(c)</b>7 of the 30 visitors buy something. Accept or reject H₀, and give your conclusion in context.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span style="white-space:nowrap">\(H_0:p = 0.4\)</span>, <span style="white-space:nowrap">\(H_1:p&lt;0.4\)</span> <b>(b)</b> <span style="white-space:nowrap">\(X\le 7\)</span> <b>(c)</b> reject H₀: the rate seems to have fallen</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(H_0:p = 0.4\)</span>, <span style="white-space:nowrap">\(H_1:p&lt;0.4\)</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Under H₀, <span style="white-space:nowrap">\(X\sim B(30,\,0.4)\):</span></p>
+  <p><span style="white-space:nowrap">\(P(X\le 7)\approx 0.0435\le 0.05\),</span> <span style="white-space:nowrap">\(P(X\le 8)\approx 0.0940>0.05\)</span></p></li>
+  <li>
+  <p>Critical region <span style="white-space:nowrap">\(X\le 7\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>7 is in the critical region: reject H₀. There is evidence at the 5 % level that fewer than 40 % of visitors now buy something.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(H_0:p = 0.4\)</span>, <span style="white-space:nowrap">\(H_1:p&lt;0.4\)</span> (b) <span style="white-space:nowrap">\(X\le 7\)</span> (c) reject H₀: the rate seems to have fallen</div>
+  <div class="s67-watch"><b>Watch out:</b> for a lower tail, look for the largest <i>a</i> with P(<i>X</i> ≤ <i>a</i>) ≤ 0.05.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "A two-tailed region", calc=True, syllabus="3p.s7.SP16 3p.s7.SP17") %}
+  <p>A coin is tossed 20 times to test whether it is biased, at the 5 % level.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the critical region.</li>
+  <li><b class="pl">(b)</b>Give the actual significance level.</li>
+  <li><b class="pl">(c)</b>Accept or reject H₀ after 16 heads, and after 6 heads.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span style="white-space:nowrap">\(X\le 5\)</span> or <span style="white-space:nowrap">\(X\ge 15\)</span> <b>(b)</b> 0.0414 <b>(c)</b> 16: reject H₀, 6: accept H₀</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(H_0:p = 0.5\)</span>, <span style="white-space:nowrap">\(H_1:p\ne 0.5\)</span>; <span style="white-space:nowrap">\(X\sim B(20,\,0.5)\),</span> at most 0.025 in each tail:</p>
+  <p><span style="white-space:nowrap">\(P(X\le 5)\approx 0.0207\),</span> <span style="white-space:nowrap">\(P(X\le 6)\approx 0.0577\)</span></p></li>
+  <li>
+  <p>By symmetry <span style="white-space:nowrap">\(P(X\ge 15)\approx 0.0207\).</span> Critical region:</p>
+  <p><span style="white-space:nowrap">\(X\le 5\)</span> or <span style="white-space:nowrap">\(X\ge 15\)</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(0.0207+0.0207 = 0.0414\)</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>16 heads: in the region, reject H₀ (the coin seems biased). 6 heads: not in the region, accept H₀.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(X\le 5\)</span> or <span style="white-space:nowrap">\(X\ge 15\)</span> (b) 0.0414 (c) 16: reject H₀, 6: accept H₀</div>
+  <div class="s67-watch"><b>Watch out:</b> a two-tailed test at 5 % uses 2.5 % in each tail.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "A spinner", calc=True, syllabus="3p.s7.SP16 3p.s7.SP18") %}
+  <p>A spinner has four equal sectors. To test whether the red sector comes up with probability <span style="white-space:nowrap">\(\tfrac{1}{4}\),</span> it is spun 40 times: red comes up 16 times.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>State H₀ and H₁ for a test of whether the spinner is biased.</li>
+  <li><b class="pl">(b)</b>Find the tail probability on the side of the observation.</li>
+  <li><b class="pl">(c)</b>Accept or reject H₀ at the 5 % level, and give your conclusion in context.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span style="white-space:nowrap">\(H_0:p = \tfrac{1}{4}\)</span>, <span style="white-space:nowrap">\(H_1:p\ne\tfrac{1}{4}\)</span> <b>(b)</b> 0.0262 <b>(c)</b> p-value 0.0525: accept H₀, no evidence of bias at 5 %</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a two-tailed test with a p-value</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><i>p</i> = probability of red.</p>
+  <p><span style="white-space:nowrap">\(H_0:p = \tfrac{1}{4}\)</span>, <span style="white-space:nowrap">\(H_1:p\ne\tfrac{1}{4}\)</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Expected <span style="white-space:nowrap">\(40\times\tfrac{1}{4} = 10\);</span> 16 is above, so use the upper tail. Under H₀, <span style="white-space:nowrap">\(X\sim B(40,\,0.25)\):</span></p>
+  <p>\(P(X\ge 16) = 1-P(X\le 15)\) <span class="s67-nw">\(\approx 0.0262\)</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Two-tailed: double the tail. p-value <span style="white-space:nowrap">\(= 2\times 0.02624\approx 0.0525>0.05\):</span> accept H₀.</p></li>
+  <li>
+  <p>There is not enough evidence at the 5 % level that the spinner is biased.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(H_0:p = \tfrac{1}{4}\)</span>, <span style="white-space:nowrap">\(H_1:p\ne\tfrac{1}{4}\)</span> (b) 0.0262 (c) p-value 0.0525: accept H₀, no evidence of bias at 5 %</div>
+  <div class="s67-watch"><b>Watch out:</b> a one-tailed test would have rejected H₀ here: decide the type of test before looking at the data.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Seeds", calc=True, syllabus="3p.s7.SP19 3p.s7.SP18") %}
+  <p>A seed company claims that 90 % of its seeds germinate. A gardener plants 50 seeds and 40 germinate.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Test the claim at the 5 % level.</li>
+  <li><b class="pl">(b)</b>Would the conclusion be the same at the 1 % level?</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> p-value 0.0245: reject the claim <b>(b)</b> no: H₀ is accepted at 1 %</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a lower-tailed test with a p-value</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(H_0:p = 0.9\)</span>, <span style="white-space:nowrap">\(H_1:p&lt;0.9\)</span>. Under H₀, <span style="white-space:nowrap">\(X\sim B(50,\,0.9)\),</span> expected 45.</p>
+  <p><span style="white-space:nowrap">\(P(X\le 40)\approx 0.0245\le 0.05\)</span></p></li>
+  <li>
+  <p>Reject H₀: there is evidence at the 5 % level that fewer than 90 % of the seeds germinate.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(0.0245>0.01\):</span> at the 1 % level H₀ is accepted. The conclusion changes.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) p-value 0.0245: reject the claim (b) no: H₀ is accepted at 1 %</div>
+  <div class="s67-watch"><b>Watch out:</b> the p-value does not change with the level; only the comparison does.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "What a test means", syllabus="3p.s7.SP15") %}
+  <p>True or false? Explain each answer.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>A p-value of 0.03 means there is a 3 % probability that H₀ is true.</li>
+  <li><b class="pl">(b)</b>If H₀ is not rejected, we have proved that H₀ is true.</li>
+  <li><b class="pl">(c)</b>A result significant at the 1 % level is also significant at the 5 % level.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> false <b>(b)</b> false <b>(c)</b> true</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">interpreting tests</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>False. The p-value is calculated assuming H₀ is true: it is the probability of a result this extreme <b>if</b> H₀ is true, not the probability that H₀ is true.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>False. We only say there is not enough evidence against H₀; a larger sample might give enough.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>True. If the p-value is at most 0.01, it is also at most 0.05.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) false (b) false (c) true</div>
+  <div class="s67-watch"><b>Watch out:</b> accepting H₀ (not rejecting it) does not prove that H₀ is true.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Changing the level", calc=True, syllabus="3p.s7.SP17") %}
+  <p>A test has <span style="white-space:nowrap">\(H_0:p = 0.5\)</span> and <span style="white-space:nowrap">\(H_1:p>0.5\),</span> with <span style="white-space:nowrap">\(n = 15\)</span> trials.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the critical region at the 5 % level.</li>
+  <li><b class="pl">(b)</b>Find the critical region at the 1 % level.</li>
+  <li><b class="pl">(c)</b>For which observed values do the two levels give different decisions?</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span style="white-space:nowrap">\(X\ge 12\)</span> <b>(b)</b> <span style="white-space:nowrap">\(X\ge 13\)</span> <b>(c)</b> <span style="white-space:nowrap">\(X = 12\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">critical regions at two levels</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(X\sim B(15,\,0.5)\):</span></p>
+  <p><span style="white-space:nowrap">\(P(X\ge 11)\approx 0.0592>0.05\),</span> <span style="white-space:nowrap">\(P(X\ge 12)\approx 0.0176\le 0.05\),</span> so <span style="white-space:nowrap">\(X\ge 12\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(P(X\ge 12)\approx 0.0176>0.01\),</span> <span style="white-space:nowrap">\(P(X\ge 13)\approx 0.0037\le 0.01\),</span> so <span style="white-space:nowrap">\(X\ge 13\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Only for <span style="white-space:nowrap">\(X = 12\):</span> rejected at 5 % but not at 1 %.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(X\ge 12\)</span> (b) <span style="white-space:nowrap">\(X\ge 13\)</span> (c) <span style="white-space:nowrap">\(X = 12\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a smaller level gives a smaller critical region.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Guessing cards", calc=True, syllabus="3p.s7.SP19 3p.s7.SP18") %}
+  <p>In a test of “mind reading”, Tom guesses which of 5 symbols is on a hidden card. He is right 11 times in 30 cards.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>What is <i>p</i> if Tom is only guessing? State H₀ and H₁.</li>
+  <li><b class="pl">(b)</b>Find the p-value.</li>
+  <li><b class="pl">(c)</b>Accept or reject H₀ at the 5 % level. Does this prove that Tom can read minds?</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">\(p = 0.2\),</span> <span style="white-space:nowrap">\(H_0:p = 0.2\)</span>, <span style="white-space:nowrap">\(H_1:p>0.2\)</span>; 0.0256; reject H₀; not a proof</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a test in an unusual context</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Guessing one of 5 symbols:</p>
+  <p><span style="white-space:nowrap">\(p = 0.2\);</span> <span style="white-space:nowrap">\(H_0:p = 0.2\)</span>, <span style="white-space:nowrap">\(H_1:p>0.2\)</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Under H₀, <span style="white-space:nowrap">\(X\sim B(30,\,0.2)\),</span> expected 6:</p>
+  <p>\(P(X\ge 11) = 1-P(X\le 10)\) <span class="s67-nw">\(\approx 0.0256\)</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(0.0256\le 0.05\):</span> reject H₀. There is evidence that Tom does better than guessing.</p>
+  <p>It does not prove he can read minds: with a 5 % level, about 1 guesser in 40 gets a significant result by chance (the actual level here is 0.0256). He may also have seen clues. Repeat the test under strict conditions.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(p = 0.2\),</span> <span style="white-space:nowrap">\(H_0:p = 0.2\)</span>, <span style="white-space:nowrap">\(H_1:p>0.2\)</span> (b) 0.0256 (c) reject H₀; not a proof</div>
+  <div class="s67-watch"><b>Watch out:</b> a significant result is evidence, not proof, and says nothing about the cause.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Using a critical region", syllabus="3p.s7.SP16 3p.s7.SP17") %}
+  <p>For a two-tailed test at the 5 % level of whether a die is biased, the critical region for the number of sixes in 60 throws is <span style="white-space:nowrap">\(X\le 4\)</span> or <span style="white-space:nowrap">\(X\ge 17\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>A die gives 3 sixes in 60 throws. Accept or reject H₀, and give your conclusion.</li>
+  <li><b class="pl">(b)</b>Another die gives 15 sixes. Accept or reject H₀, and give your conclusion.</li>
+  <li><b class="pl">(c)</b>Why is the actual level 0.0366 and not exactly 0.05?</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> reject H₀ <b>(b)</b> accept H₀ <b>(c)</b> <i>X</i> only takes whole numbers</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">using a two-tailed critical region</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>3 is in the region <span style="white-space:nowrap">\(X\le 4\):</span> reject H₀. There is evidence that the die is biased (fewer sixes than expected).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>15 is in neither tail: accept H₀. No evidence of bias.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><i>X</i> only takes whole values: adding the next value to either tail would make that tail larger than 2.5 %, so the level cannot be exactly 5 %.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) reject H₀ (b) accept H₀ (c) <i>X</i> only takes whole numbers</div>
+  <div class="s67-watch"><b>Watch out:</b> 15 is above the expected value 10 but not far enough: the upper tail starts at 17.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: faulty components", calc=True, syllabus="3p.s7.SP15 3p.s7.SP17 3p.s7.SP19") %}
+  <p>A machine is known to produce 10 % faulty components. After a repair, the manager fears the proportion has increased. She checks a random sample of 60 components; <i>X</i> is the number of faulty ones.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>State H₀ and H₁. Under H₀, give the distribution of <i>X</i> and its expected value.</li>
+  <li><b class="pl">(b)</b>11 components are faulty. Find the p-value and conclude at the 5 % level.</li>
+  <li><b class="pl">(c)</b>Find the critical region at the 5 % level and the actual significance level. Check that it gives the same decision.</li>
+  <li><b class="pl">(d)</b>Find the critical region at the 1 % level. What is the decision now?</li>
+  <li><b class="pl">(e)</b>Explain in context what the significance level of 5 % means for the manager.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span style="white-space:nowrap">\(H_0:p = 0.1\)</span>, <span style="white-space:nowrap">\(H_1:p>0.1\)</span>, <span style="white-space:nowrap">\(X\sim B(60,\,0.1)\),</span> <span style="white-space:nowrap">\(E(X) = 6\)</span> <b>(b)</b> 0.0342, reject H₀ <b>(c)</b> <span style="white-space:nowrap">\(X\ge 11\),</span> actual level 0.0342 <b>(d)</b> <span style="white-space:nowrap">\(X\ge 13\),</span> accept H₀ <b>(e)</b> if <i>p</i> is still 0.1, the probability of wrongly concluding an increase is at most 5 % (here 0.0342)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a complete binomial test</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><i>p</i> = proportion of faulty components.</p>
+  <p><span style="white-space:nowrap">\(H_0:p = 0.1\)</span>, <span style="white-space:nowrap">\(H_1:p>0.1\)</span></p></li>
+  <li>
+  <p>Under H₀:</p>
+  <p><span style="white-space:nowrap">\(X\sim B(60,\,0.1)\),</span> <span style="white-space:nowrap">\(E(X) = 60\times 0.1 = 6\)</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X\ge 11) = 1-P(X\le 10)\) <span class="s67-nw">\(\approx 0.0342\)</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(0.0342\le 0.05\):</span> reject H₀. There is evidence at the 5 % level that the proportion of faulty components has increased.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(P(X\ge 10)\approx 0.0731>0.05\),</span> <span style="white-space:nowrap">\(P(X\ge 11)\approx 0.0342\le 0.05\)</span></p></li>
+  <li>
+  <p>Critical region <span style="white-space:nowrap">\(X\ge 11\),</span> actual level 0.0342. 11 is in the region: reject H₀, the same decision.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(P(X\ge 12)\approx 0.0146>0.01\),</span> <span style="white-space:nowrap">\(P(X\ge 13)\approx 0.0057\le 0.01\)</span></p></li>
+  <li>
+  <p>Critical region <span style="white-space:nowrap">\(X\ge 13\).</span> 11 is not in it: at the 1 % level H₀ is accepted.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>If the machine still makes 10 % faulty components, there is at most a 5 % probability (here 3.4 %) that the test wrongly concludes that the proportion has increased.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(H_0:p = 0.1\)</span>, <span style="white-space:nowrap">\(H_1:p>0.1\)</span>, <span style="white-space:nowrap">\(X\sim B(60,\,0.1)\),</span> <span style="white-space:nowrap">\(E(X) = 6\)</span> (b) 0.0342, reject H₀ (c) <span style="white-space:nowrap">\(X\ge 11\),</span> actual level 0.0342 (d) <span style="white-space:nowrap">\(X\ge 13\),</span> accept H₀ (e) if <i>p</i> is still 0.1, the probability of wrongly concluding an increase is at most 5 % (here 0.0342)</div>
+  <div class="s67-watch"><b>Watch out:</b> write the probabilities on both sides of every boundary: the examiner wants to see why the region stops there.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m3_s3",)) }}
+{% endblock %}

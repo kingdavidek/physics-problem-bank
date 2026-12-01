@@ -1,0 +1,457 @@
+{#- 5p_sequences: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_Q1_Sequences_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-teal s67-alt-red">
+
+{{ S.hero("Lists of numbers that follow a rule: how to find their terms, how to show that they increase or decrease, and what happens to them in the long run.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Finding terms: explicit and recursive rules", syllabus="5p.s6.AL05 5p.s6.AL06 5p.s6.AL07", checks=("next_term",),
+               graph=("explorer", "seqdef", "s6_m5_q1"),
+               caption="Choose a definition and move <i>n</i>. An explicit formula gives any term at once; a recursive rule needs all the terms before it.", open=True) %}
+  <ul>
+  <li>A <b>sequence</b> is a list of numbers <i>u</i><sub>0</sub>, <i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, … The first term may be <i>u</i><sub>0</sub> or <i>u</i><sub>1</sub>: read which one the question gives.</li>
+  <li>An <b>explicit</b> formula gives <i>u</i><sub><i>n</i></sub> straight from <i>n</i>. If you are asked for a term, put the value of <i>n</i> into the formula.</li>
+  <li>A <b>recursive</b> rule gives the first term and a rule that makes each term from the one before. If you are asked for a term:</li>
+  <li><b>Step 1:</b> start from the first term.</li>
+  <li><b>Step 2:</b> put it into the rule to get the next term, and repeat until you reach the term you need.</li>
+  <li>To find <i>u</i><sub><i>n</i>+1</sub> from an explicit formula, replace every <i>n</i> by (<i>n</i> + 1) and simplify.</li>
+  <li data-origin="added">If you are given the first terms, look for a pattern: the same number added each time, the same number multiplied each time, or squares and other powers of <i>n</i>. Then write the rule, and check it on every term you are given.</li>
+  </ul>
+  <div class="s67-key">explicit: \(u_n = f(n)\)<br>recursive: the first term, and a rule that gives \(u_{n+1}\) from \(u_n\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> (a) \(u_n = n^2-3n\). Find \(u_1\), \(u_5\) and \(u_{n+1}\).</p>
+  <p>\(u_1 = 1-3 = -2\) and \(u_5 = 25-15 = 10\).</p>
+  <p>\(u_{n+1} = (n+1)^2-3(n+1)\) \(= n^2+2n+1-3n-3\) \(= n^2-n-2\).</p>
+  <p>(b) \(v_0 = 2\) and \(v_{n+1} = 3v_n-1\). Find \(v_1\), \(v_2\) and \(v_3\).</p>
+  <p>\(v_1 = 3\times 2-1 = 5\), \(v_2 = 3\times 5-1 = 14\), \(v_3 = 3\times 14-1 = 41\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(u_{n+1}\) is the next term, but \(u_n+1\) is the term plus 1.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(u_n = 2n+5\). Find \(u_3\) and \(u_{n+1}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(u_3 = 2\times 3+5 = 11\). \(u_{n+1} = 2(n+1)+5 = 2n+7\).</details></li>
+  <li>\(u_1 = 4\) and \(u_{n+1} = 2u_n-3\). Find \(u_2\) and \(u_3\). 
+  <details class="s67-ans"><summary>Answer</summary>\(u_2 = 2\times 4-3 = 5\), then \(u_3 = 2\times 5-3 = 7\).</details></li>
+  <li data-origin="added">Find an explicit formula and a recursive rule for 3, 7, 11, 15, …, with first term <span class="s67-nw">\(u_0\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Each term is 4 more than the one before: <span class="s67-nw">\(u_n = 3+4n\);</span> or <span class="s67-nw">\(u_0 = 3\)</span> and <span class="s67-nw">\(u_{n+1} = u_n+4\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Showing that a sequence is increasing or decreasing", syllabus="5p.s6.AL09 5p.s6.AL08", checks=("difference_sign",),
+               graph=("explorer", "mono", "s6_m5_q1"),
+               caption="Move <i>a</i> and <i>b</i>, then move <i>k</i> to look at one step. The sign of <i>u</i><sub><i>n</i>+1</sub> − <i>u</i><sub><i>n</i></sub> is the same for every <i>n</i>, so it decides whether the sequence is increasing or decreasing.") %}
+  <ul>
+  <li>A sequence is <b>increasing</b> if each term is greater than or equal to the one before, and <b>decreasing</b> if each term is less than or equal to the one before. A sequence that is increasing or decreasing is called <b>monotonic</b>.</li>
+  <li>On a graph of the points (<i>n</i>, <i>u</i><sub><i>n</i></sub>), the points of an increasing sequence go up, and those of a decreasing sequence go down.</li>
+  <li>If you are asked to show that a sequence given by a formula is increasing or decreasing:</li>
+  <li><b>Step 1:</b> work out <i>u</i><sub><i>n</i>+1</sub> − <i>u</i><sub><i>n</i></sub> and simplify it.</li>
+  <li><b>Step 2:</b> decide its sign for every <i>n</i>. If it is positive or 0, the sequence is increasing; if it is negative or 0, it is decreasing.</li>
+  <li>If all the terms are positive, you can compare the ratio of two terms with 1 instead (see the box).</li>
+  <li>If the formula is a number minus a fraction whose bottom grows with <i>n</i>, the fraction gets smaller as <i>n</i> grows, so the terms increase (see the example).</li>
+  </ul>
+  <div class="s67-key">\(u_{n+1}-u_n\ge 0\) for every \(n\): increasing<br>\(u_{n+1}-u_n\le 0\) for every \(n\): decreasing<br>all terms positive and \(\dfrac{u_{n+1}}{u_n}\ge 1\): increasing<br>all terms positive and \(\dfrac{u_{n+1}}{u_n}\le 1\): decreasing</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Show that \(u_n = \dfrac{2n+1}{n+1}\), \(n\ge 0\), is increasing.</p>
+  <p><span class="s67-nw">\(u_{n+1}-u_n = \dfrac{2n+3}{n+2}-\dfrac{2n+1}{n+1}\).</span> Put both fractions over the common bottom <span class="s67-nw">\((n+1)(n+2)\).</span></p>
+  <p>The top is \((2n+3)(n+1)-\) \((2n+1)(n+2) =\) \((2n^2+5n+3)-(2n^2+5n+2) =\) <span class="s67-nw">\(1\),</span> so \(u_{n+1}-u_n = \dfrac{1}{(n+1)(n+2)}>0\): increasing.</p>
+  <p>Another way: \(u_n = 2-\dfrac{1}{n+1}\). As \(n\) grows, \(\dfrac{1}{n+1}\) gets smaller, so \(u_n\) gets bigger.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> show the sign for every <i>n</i>, not only for the first few terms.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Show that \(u_n = \dfrac{n+3}{2n+1}\), \(n\ge 0\), is decreasing. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(u_{n+1}-u_n = \dfrac{n+4}{2n+3}-\dfrac{n+3}{2n+1}\).</span> Over the common bottom <span class="s67-nw">\((2n+3)(2n+1)\),</span> the top is \((n+4)(2n+1)\) minus <span class="s67-nw">\((n+3)(2n+3)\),</span> that is \(2n^2+9n+4\) minus <span class="s67-nw">\(2n^2+9n+9\),</span> which is <span class="s67-nw">\(-5\).</span> So \(u_{n+1}-u_n =\) <span class="s67-nw">\(\dfrac{-5}{(2n+3)(2n+1)}\),</span> which is negative: decreasing.</details></li>
+  <li>Show that \(u_n = 5-\dfrac{2}{n+1}\), \(n\ge 0\), is increasing. 
+  <details class="s67-ans"><summary>Answer</summary>As \(n\) grows, \(\dfrac{2}{n+1}\) gets smaller, so \(u_n\) gets bigger. Or: \(u_{n+1}-u_n =\) \(\dfrac{2}{n+1}-\dfrac{2}{n+2} =\) \(\dfrac{2}{(n+1)(n+2)}>0\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Finding the limit of a sequence given by a formula", syllabus="5p.s6.AL10", checks=("limit_fraction",),
+               graph=("explorer", "lim", "s6_m5_q1"),
+               caption="Choose a type and move the numbers. For a fraction, divide by the highest power of <i>n</i>; for <i>q</i><sup><i>n</i></sup>, look at the size of <i>q</i>.") %}
+  <ul>
+  <li>If the terms get closer and closer to one number <i>L</i>, then <i>L</i> is the <b>limit</b> of the sequence; we say the sequence <b>converges</b> to <i>L</i>.</li>
+  <li>If not, the sequence has no limit; we say it <b>diverges</b>. For example, the terms can grow without bound (they tend to +∞).</li>
+  <li>If you are asked for the limit of a fraction in <i>n</i>:</li>
+  <li><b>Step 1:</b> divide the top and the bottom by the highest power of <i>n</i> in the bottom.</li>
+  <li><b>Step 2:</b> let <i>n</i> grow: every term such as 1/<i>n</i> or 4/<i>n</i>² tends to 0.</li>
+  <li>For a power <i>q</i><sup><i>n</i></sup>: if <i>q</i> is between −1 and 1, the terms tend to 0; if <i>q</i> is greater than 1, they grow without bound.</li>
+  <li data-origin="added">A sequence can have no limit without growing: \((-1)^n\) takes the values 1, −1, 1, −1, … and has no limit. But <span class="s67-nw">\(\dfrac{(-1)^n}{n}\to 0\):</span> its terms get closer and closer to 0, from both sides.</li>
+  </ul>
+  <div class="s67-key">\(\lim\limits_{n\to+\infty}u_n = L\): the terms get closer and closer to \(L\)<br>\(\dfrac{1}{n}\to 0\), \(\dfrac{1}{n^2}\to 0\), …<br>\(q^n\to 0\) if \(-1&lt;q&lt;1\); \(q^n\to+\infty\) if \(q>1\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> (a) Find \(\lim\dfrac{3n^2-n}{n^2+4}\).</p>
+  <p>Divide the top and the bottom by \(n^2\): \(\dfrac{3-\frac{1}{n}}{1+\frac{4}{n^2}}\to\dfrac{3}{1} = 3\).</p>
+  <p>(b) Find \(\lim\left( 4-0.8^n\right)\).</p>
+  <p>\(-1&lt;0.8&lt;1\), so \(0.8^n\to 0\) and the limit is \(4\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> divide by the highest power in the <i>bottom</i>: \(\dfrac{2n^2}{n+5}\) tends to \(+\infty\), not to 2.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(\lim\dfrac{2n^2+1}{5n^2-n}\). 
+  <details class="s67-ans"><summary>Answer</summary>Divide by \(n^2\): \(\dfrac{2+\frac{1}{n^2}}{5-\frac{1}{n}}\to\dfrac{2}{5}\).</details></li>
+  <li>Find \(\lim\dfrac{n+2}{n^2}\). 
+  <details class="s67-ans"><summary>Answer</summary>Divide by \(n^2\): \(\dfrac{\frac{1}{n}+\frac{2}{n^2}}{1}\to 0\). The limit is 0.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Exploring a recursive rule with the GDC", syllabus="5p.s6.AL07 5p.s6.AL10 5p.s6.AL05 5p.s6.AL08", checks=("recursive_limit",),
+               graph=("explorer", "recur", "s6_m5_q1"),
+               caption="The rule is <i>u</i><sub><i>n</i>+1</sub> = <i>r</i><i>u</i><sub><i>n</i></sub> + <i>d</i>. Move the first term and the numbers in the rule, and read the terms like a GDC table: do they increase or decrease, and which number do they seem to approach?") %}
+  <ul>
+  <li>For a recursive rule there is usually no quick formula, so you compute the terms with the GDC (sequence mode, or the Ans key).</li>
+  <li>If you are asked to explore a recursive rule:</li>
+  <li><b>Step 1:</b> enter the first term and the rule in the GDC and make a table of the terms.</li>
+  <li><b>Step 2:</b> from the table and the graph, say whether the terms increase or decrease, and which number they seem to approach. This is a <b>conjecture</b>: a statement you think is true but have not proved.</li>
+  <li><b>Step 3:</b> check that number <i>L</i>: put it into the rule. If the terms approach <i>L</i>, you get <i>L</i> again.</li>
+  <li>The behaviour can depend on the first term: the same rule may give an increasing or a decreasing sequence.</li>
+  <li>If you are asked for the first <i>n</i> for which <i>u</i><sub><i>n</i></sub> is above a value, look down the GDC table for the first term above it. For an explicit formula, you can also solve the inequality.</li>
+  </ul>
+  <div class="s67-key">recursive rule: \(u_{n+1} = f(u_n)\)<br>if the terms approach \(L\), then \(f(L) = L\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(u_{n+1} = 0.5u_n+3\). Use the GDC to explore the sequence for \(u_0 = 0\) and for \(u_0 = 10\).</p>
+  <p>\(u_0 = 0\): the terms are \(0,~3,~4.5,~5.25,~5.625,~5.8125,~\ldots\) They increase.</p>
+  <p>\(u_0 = 10\): the terms are \(10,~8,~7,~6.5,~6.25,~6.125,~\ldots\) They decrease.</p>
+  <p>Both seem to approach 6. Check: \(0.5\times 6+3 = 6\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a table only suggests a limit. Write “the terms seem to approach 6”, then check with \(f(L) = L\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(u_0 = 0\) and \(u_{n+1} = 0.8u_n+1\). Use the GDC to make a conjecture about the limit, then check it. 
+  <details class="s67-ans"><summary>Answer</summary>The terms \(0,~1,~1.8,~2.44,~2.952,~\ldots\) increase and seem to approach 5. Check: \(0.8\times 5+1 = 5\).</details></li>
+  <li>For the same sequence, find the first <i>n</i> for which \(u_n>4\). 
+  <details class="s67-ans"><summary>Answer</summary>In the table, \(u_7\approx 3.951\) and \(u_8\approx 4.161\). So \(n = 8\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "A recursive rule", syllabus="5p.s6.AL06 5p.s6.AL07 5p.s6.AL05") %}
+  <p>\(u_1 = 1\) and \(u_{n+1} = u_n+2n\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(u_2,\ldots,u_5\).</li>
+  <li><b class="pl">(b)</b>Check that \(u_n = n^2-n+1\) gives the same five terms \(u_1,\ldots,u_5\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 3, 7, 13, 21 (b) the formula gives 1, 3, 7, 13, 21: the same terms</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">terms one after the other</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(u_2 = u_1+2\times 1 = 1+2 = 3\)</p></li>
+  <li>
+  <p>\(u_3 = u_2+2\times 2 = 3+4 = 7\)</p></li>
+  <li>
+  <p>\(u_4 = u_3+2\times 3 = 7+6 = 13\)</p></li>
+  <li>
+  <p>\(u_5 = u_4+2\times 4 = 13+8 = 21\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(n^2-n+1\) gives \(1-1+1 = 1\), \(4-2+1 = 3\), \(9-3+1 = 7\), \(16-4+1 = 13\) and \(25-5+1 = 21\): the same five terms.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 3, 7, 13, 21 (b) the formula gives 1, 3, 7, 13, 21: the same terms</div>
+  <div class="s67-watch"><b>Watch out:</b> to get \(u_2\), use the rule with \(n = 1\): add \(2\times 1\), not \(2\times 2\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Using the difference", syllabus="5p.s6.AL09 5p.s6.AL07") %}
+  <p>\(u_n = n^2-6n\), \(n\ge 0\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(u_{n+1}-u_n = 2n-5\).</li>
+  <li><b class="pl">(b)</b>From which term on is the sequence increasing?</li>
+  <li><b class="pl">(c)</b>Find the smallest term.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) shown (b) from \(u_3\) on (c) \(u_3 = -9\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sign of the difference</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(u_{n+1}-u_n =\) \((n+1)^2-6(n+1)-(n^2-6n)\)</p></li>
+  <li>
+  <p>\(=\) \(n^2+2n+1-6n-6-n^2+6n =\) \(2n-5\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(2n-5>0\) when \(n>2.5\), so \(u_{n+1}>u_n\) for every \(n\ge 3\).</p></li>
+  <li>
+  <p>For \(n = 0,1,2\) the difference is negative: \(u_0>u_1>u_2>u_3\).</p></li>
+  <li>
+  <p>So the sequence is increasing from \(u_3\) on.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The terms go down until \(u_3\) and then go up, so the smallest term is \(u_3 = 9-18 = -9\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) shown (b) from \(u_3\) on (c) \(u_3 = -9\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Using the ratio", calc=True, syllabus="5p.s6.AL09 5p.s6.AL10 5p.s6.AL07") %}
+  <p>\(u_n = \dfrac{n}{2^n}\), \(n\ge 1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(\dfrac{u_{n+1}}{u_n} = \dfrac{n+1}{2n}\).</li>
+  <li><b class="pl">(b)</b>Deduce that \(u_{n+1}\le u_n\) for every \(n\ge 1\), so that the sequence is decreasing.</li>
+  <li><b class="pl">(c)</b>Use your GDC to make a conjecture about its limit.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) shown (b) the ratio is at most 1 for every \(n\ge 1\), so decreasing (c) the terms seem to approach 0</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">compare the ratio with 1</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\dfrac{u_{n+1}}{u_n} =\) \(\dfrac{n+1}{2^{n+1}}\times\dfrac{2^n}{n} =\) \(\dfrac{n+1}{2n}\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>All the terms are positive. \(\dfrac{n+1}{2n}\le 1\) when \(n+1\le 2n\), that is when \(n\ge 1\).</p></li>
+  <li>
+  <p>So \(u_{n+1}\le u_n\) for every \(n\ge 1\): the sequence is decreasing. (The ratio is exactly 1 only for \(n = 1\): \(u_1 = u_2 = \frac{1}{2}\).)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>GDC table: \(u_1 = 0.5\), \(u_2 = 0.5\), \(u_3 = 0.375\), \(u_4 = 0.25\), \(u_{10}\approx 0.0098\), \(u_{20}\approx 0.00002\).</p></li>
+  <li>
+  <p>Conjecture: the terms approach 0, so the limit is 0.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) shown (b) the ratio is at most 1 for every \(n\ge 1\), so decreasing (c) the terms seem to approach 0</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) do not claim \(u_{n+1}&lt;u_n\) for every \(n\): \(u_2 = u_1\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Rewrite, then conclude", syllabus="5p.s6.AL09 5p.s6.AL10") %}
+  <p>\(u_n = \dfrac{3n-1}{n+2}\), \(n\ge 0\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(u_n = 3-\dfrac{7}{n+2}\).</li>
+  <li><b class="pl">(b)</b>Deduce that the sequence is increasing.</li>
+  <li><b class="pl">(c)</b>Find its limit.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) shown (b) increasing (c) 3</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a number minus a shrinking fraction</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(3-\dfrac{7}{n+2} =\) \(\dfrac{3(n+2)-7}{n+2} =\) \(\dfrac{3n-1}{n+2} =\) \(u_n\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>As \(n\) grows, \(n+2\) grows, so \(\dfrac{7}{n+2}\) gets smaller.</p></li>
+  <li>
+  <p>Taking a smaller number away from 3 gives a bigger result, so \(u_n\) increases. (Check: \(u_{n+1}-u_n = \dfrac{7}{(n+2)(n+3)}>0\).)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\dfrac{7}{n+2}\to 0\), so \(u_n\to 3\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) shown (b) increasing (c) 3</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Limits", syllabus="5p.s6.AL10") %}
+  <p>Find the limit, if it exists. In (c), first multiply and divide by \(\sqrt{n+1}+\sqrt{n}\).</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\dfrac{5n^3-n}{2n^3+1}\)</li>
+  <li><b class="pl">(b)</b>\(\dfrac{n^2+1}{n+3}\)</li>
+  <li><b class="pl">(c)</b>\(\sqrt{n+1}-\sqrt{n}\)</li>
+  <li><b class="pl">(d)</b>\(0.9^n\)</li>
+  <li><b class="pl">(e)</b>\(\dfrac{2^n+3^n}{3^n}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\frac{5}{2}\) (b) no limit (\(+\infty\)) (c) 0 (d) 0 (e) 1</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">divide by the highest power</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Divide by \(n^3\): \(\dfrac{5-\frac{1}{n^2}}{2+\frac{1}{n^3}}\to\dfrac{5}{2}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Divide by \(n\): \(\dfrac{n+\frac{1}{n}}{1+\frac{3}{n}}\). The top grows without bound and the bottom tends to 1, so the terms tend to \(+\infty\): no limit.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\left( \sqrt{n+1}-\sqrt{n}\right) \times\dfrac{\sqrt{n+1}+\sqrt{n}}{\sqrt{n+1}+\sqrt{n}}\) \(= \dfrac{(n+1)-n}{\sqrt{n+1}+\sqrt{n}}\) \(= \dfrac{1}{\sqrt{n+1}+\sqrt{n}}\)</p></li>
+  <li>
+  <p>The bottom grows without bound, so the limit is 0.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(-1&lt;0.9&lt;1\), so \(0.9^n\to 0\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>\(\dfrac{2^n+3^n}{3^n} = \left( \dfrac{2}{3}\right)^n+1\). Since \(-1&lt;\frac{2}{3}&lt;1\), \(\left( \frac{2}{3}\right)^n\to 0\), so the limit is 1.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{5}{2}\) (b) no limit (\(+\infty\)) (c) 0 (d) 0 (e) 1</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the highest power in the bottom is \(n\), not \(n^2\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Graphical behaviour", syllabus="5p.s6.AL08 5p.s6.AL09 5p.s6.AL10") %}
+  <p>For \(n\ge 1\), plot the first terms and describe the behaviour of each sequence: increasing, decreasing or neither, and its limit if it has one.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(u_n = 2+\dfrac{1}{n}\)</li>
+  <li><b class="pl">(b)</b>\(v_n = n^2-10n\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) decreasing, limit 2 (b) neither (smallest term \(v_5 = -25\)), no limit (\(+\infty\))</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reading a plot of the terms</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(u_1 = 3\), \(u_2 = 2.5\), \(u_3\approx 2.33\), \(u_4 = 2.25\): the points go down.</p></li>
+  <li>
+  <p>\(\dfrac{1}{n}\) gets smaller as \(n\) grows, so \(u_n\) is decreasing. \(\dfrac{1}{n}\to 0\), so the limit is 2.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(v_1 = -9\), \(v_2 = -16\), \(v_3 = -21\), \(v_4 = -24\), \(v_5 = -25\), \(v_6 = -24\), \(v_7 = -21\)</p></li>
+  <li>
+  <p>The points go down until \(v_5 = -25\) and then go up: neither increasing nor decreasing.</p></li>
+  <li>
+  <p>\(v_n = n(n-10)\) grows without bound: no limit (\(+\infty\)).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) decreasing, limit 2 (b) neither (smallest term \(v_5 = -25\)), no limit (\(+\infty\))</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "A square-root rule", calc=True, syllabus="5p.s6.AL07 5p.s6.AL10") %}
+  <p>\(u_0 = 1\) and \(u_{n+1} = \sqrt{u_n+2}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(u_1,\ldots,u_4\) to 3 decimal places.</li>
+  <li><b class="pl">(b)</b>Make a conjecture: is the sequence increasing or decreasing, and what is its limit?</li>
+  <li><b class="pl">(c)</b>Check that the rule leaves your limit unchanged.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 1.732, 1.932, 1.983, 1.996 (b) increasing, limit 2 (c) \(\sqrt{2+2} = 2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">GDC table and the check f(L) = L</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(u_1 = \sqrt{3}\approx 1.732\), \(u_2\approx 1.932\), \(u_3\approx 1.983\), \(u_4\approx 1.996\) (keep the full GDC values from one term to the next).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The terms increase and seem to approach 2. Conjecture: the sequence is increasing, with limit 2.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\sqrt{2+2} = \sqrt{4} = 2\): the rule leaves 2 unchanged.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 1.732, 1.932, 1.983, 1.996 (b) increasing, limit 2 (c) \(\sqrt{2+2} = 2\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "A daily medicine", calc=True, syllabus="5p.s6.AL05 5p.s6.AL07") %}
+  <p>A patient takes 50 mg of a medicine each morning. During each day the body removes 40 % of the medicine in it. \(u_n\) is the amount, in mg, just after the \(n\)-th dose, so \(u_1 = 50\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Explain why \(u_{n+1} = 0.6u_n+50\).</li>
+  <li><b class="pl">(b)</b>Find \(u_2\), \(u_3\) and \(u_4\).</li>
+  <li><b class="pl">(c)</b>Use your GDC to make a conjecture about the amount just after a dose in the long run. Check it with the rule.</li>
+  <li><b class="pl">(d)</b>After which dose does the amount first exceed 120 mg?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 60 % is left, then 50 mg is added (b) 80 mg, 98 mg, 108.8 mg (c) about 125 mg (d) after the 7th dose</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a recursive rule in context</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>During the day 40 % is removed, so 60 % is left: \(0.6u_n\).</p></li>
+  <li>
+  <p>The next morning 50 mg is added: \(u_{n+1} = 0.6u_n+50\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(u_2 = 0.6\times 50+50 = 80\)</p></li>
+  <li>
+  <p>\(u_3 = 0.6\times 80+50 = 98\)</p></li>
+  <li>
+  <p>\(u_4 = 0.6\times 98+50 = 108.8\)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>GDC table: \(u_{10}\approx 124.24\), \(u_{20}\approx 124.995\). The amount seems to approach 125 mg.</p></li>
+  <li>
+  <p>Check: \(0.6\times 125+50 = 125\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(u_6\approx 119.2\) and \(u_7\approx 121.5\): the amount first exceeds 120 mg just after the 7th dose.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 60 % is left, then 50 mg is added (b) 80 mg, 98 mg, 108.8 mg (c) about 125 mg (d) after the 7th dose</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Limit or no limit?", syllabus="5p.s6.AL10") %}
+  <p>For each sequence, give its limit, or say that it has no limit.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(n^2-100n\)</li>
+  <li><b class="pl">(b)</b>\(\dfrac{n}{n+1}\)</li>
+  <li><b class="pl">(c)</b>\(1.01^n\)</li>
+  <li><b class="pl">(d)</b>\((-0.5)^n\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) no limit (\(+\infty\)) (b) 1 (c) no limit (\(+\infty\)) (d) 0</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">limits of fractions and powers</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(n^2-100n = n(n-100)\) grows without bound: no limit (\(+\infty\)).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Divide by \(n\): \(\dfrac{1}{1+\frac{1}{n}}\to 1\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(1.01>1\), so \(1.01^n\) grows without bound: no limit (\(+\infty\)).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(-1&lt;-0.5&lt;1\), so \((-0.5)^n\to 0\). The sign changes at each step, but the size of the terms shrinks.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) no limit (\(+\infty\)) (b) 1 (c) no limit (\(+\infty\)) (d) 0</div>
+  <div class="s67-watch"><b>Watch out:</b> in (a) the first terms are negative, but \(n^2\) wins in the long run.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "BAC-style: two sequences", calc=True, syllabus="5p.s6.AL06 5p.s6.AL07 5p.s6.AL09 5p.s6.AL10") %}
+  <p>\(u_n = \dfrac{4n+1}{n+2}\) for \(n\ge 0\), and \(w_0 = 0\), \(w_{n+1} = 0.5w_n+2\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(u_0,\ldots,u_3\).</li>
+  <li><b class="pl">(b)</b>Show that \(u_n = 4-\dfrac{7}{n+2}\).</li>
+  <li><b class="pl">(c)</b>Show that \((u_n)\) is increasing.</li>
+  <li><b class="pl">(d)</b>Find the limit of \((u_n)\).</li>
+  <li><b class="pl">(e)</b>Find the smallest \(n\) such that \(u_n>3.99\).</li>
+  <li><b class="pl">(f)</b>Use your GDC to compute \(w_1,\ldots,w_6\). Make a conjecture about the behaviour and the limit of \((w_n)\), and compare with \((u_n)\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\frac{1}{2}\), \(\frac{5}{3}\), \(\frac{9}{4}\), \(\frac{13}{5}\) (b) shown (c) increasing (d) 4 (e) \(n = 699\) (f) 2, 3, 3.5, 3.75, 3.875, 3.9375; increasing, limit 4, the same limit as \((u_n)\) but reached much faster</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">explicit and recursive together</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(u_0 = \frac{1}{2}\), \(u_1 = \frac{5}{3}\), \(u_2 = \frac{9}{4}\), \(u_3 = \frac{13}{5}\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(4-\dfrac{7}{n+2} =\) \(\dfrac{4(n+2)-7}{n+2} =\) \(\dfrac{4n+1}{n+2} =\) \(u_n\)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(u_{n+1}-u_n =\) \(\left( 4-\dfrac{7}{n+3}\right) -\left( 4-\dfrac{7}{n+2}\right)\) \(= \dfrac{7}{n+2}-\dfrac{7}{n+3}\)</p></li>
+  <li>
+  <p>\(= \dfrac{7(n+3)-7(n+2)}{(n+2)(n+3)} =\) \(\dfrac{7}{(n+2)(n+3)}>0\), so \((u_n)\) is increasing.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(\dfrac{7}{n+2}\to 0\), so the limit is 4.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>\(4-\dfrac{7}{n+2}>3.99\) means \(\dfrac{7}{n+2}&lt;0.01\), so \(n+2>700\) and \(n>698\).</p></li>
+  <li>
+  <p>The smallest \(n\) is 699. (\(u_{698} = 3.99\) exactly, which is not more than 3.99.)</p></li>
+  <li class="part">(f)</li>
+  <li>
+  <p>GDC: \(w_1 = 2\), \(w_2 = 3\), \(w_3 = 3.5\), \(w_4 = 3.75\), \(w_5 = 3.875\), \(w_6 = 3.9375\).</p></li>
+  <li>
+  <p>Conjecture: \((w_n)\) is increasing, with limit 4. Check: \(0.5\times 4+2 = 4\).</p></li>
+  <li>
+  <p>Both sequences increase towards 4, but \((w_n)\) gets close much faster: \(w_6\approx 3.94\), while \(u_6 = 3.125\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{1}{2}\), \(\frac{5}{3}\), \(\frac{9}{4}\), \(\frac{13}{5}\) (b) shown (c) increasing (d) 4 (e) \(n = 699\) (f) 2, 3, 3.5, 3.75, 3.875, 3.9375; increasing, limit 4, the same limit as \((u_n)\) but reached much faster</div>
+  <div class="s67-watch"><b>Watch out:</b> in (e) \(n = 698\) gives exactly 3.99, so the answer is 699, not 698.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_q1",)) }}
+{% endblock %}

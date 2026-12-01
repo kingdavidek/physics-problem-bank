@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Powers and Scientific Notation – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Very large and very small numbers written as a × 10ⁿ, calculating with them, the calculator's notation and SI prefixes, and rounding to significant figures.") }}
+
+<details class="lesson-section" open data-syllabus="6p.s4.A10" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Integer indices and their laws <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>The laws for powers hold for every whole-number index, zero and negative ones included.</p>
+    <p class="lesson-callout lesson-callout--formula">\(a^m a^n = a^{m+n}\) &nbsp;·&nbsp; \(\frac{a^m}{a^n} = a^{m-n}\) &nbsp;·&nbsp; \((a^m)^n = a^{mn}\) &nbsp;·&nbsp; \(a^0 = 1\) &nbsp;·&nbsp; \(a^{-n} = \frac{1}{a^n}\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\frac{a^3}{a^3} = a^0 = 1\), and \(\frac{a^2}{a^5} = a^{-3} = \frac{1}{a^3}\). So \(2^{-3} = \frac{1}{8}\) and \((x^{-2})^3 = x^{-6}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>What is \(5^{-2}\)?</p>
+        <button class="btn mcq-btn" data-letter="A">−25</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{1}{25}\)</button>
+        <button class="btn mcq-btn" data-letter="C">−10</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{1}{10}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A02 6p.s4.A10">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Scientific notation</summary>
+  <div class="lesson-section-body">
+    <p>A number in scientific notation is \(a \times 10^n\) with \(1 \le a \lt 10\) and n a whole number. A positive n is for large numbers, a negative n for numbers between 0 and 1.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(345\,000 = 3.45 \times 10^5\) and \(0.000\,72 = 7.2 \times 10^{-4}\).</p>
+      <p><strong>Example.</strong> \((3 \times 10^4) \times (5 \times 10^{-7}) = 15 \times 10^{-3} = 1.5 \times 10^{-2}\). Multiply the numbers, add the powers, then move the point so that a is between 1 and 10 again.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Which is 0.000 38 in scientific notation?</p>
+        <button class="btn mcq-btn" data-letter="A">\(38 \times 10^{-5}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(3.8 \times 10^{4}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(3.8 \times 10^{-4}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(3.8 \times 10^{-3}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A02" data-course="4p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Calculator notation and SI prefixes <span class="lesson-tag">4P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('4p') }}
+    <p>A calculator shows \(3.8 \times 10^{-4}\) as <code>3.8E-4</code> or with a small \(\times 10^{-4}\). Type the power with the ×10ˣ (or EXP) key, not as × 10 ^.</p>
+    <p>The sciences give powers of ten a name:</p>
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th>Prefix</th><th>exa E</th><th>peta P</th><th>tera T</th><th>giga G</th><th>mega M</th><th>kilo k</th></tr></thead>
+      <tbody><tr><th>Factor</th><td>\(10^{18}\)</td><td>\(10^{15}\)</td><td>\(10^{12}\)</td><td>\(10^{9}\)</td><td>\(10^{6}\)</td><td>\(10^{3}\)</td></tr></tbody>
+    </table>
+    </div>
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th>Prefix</th><th>milli m</th><th>micro μ</th><th>nano n</th><th>pico p</th><th>femto f</th></tr></thead>
+      <tbody><tr><th>Factor</th><td>\(10^{-3}\)</td><td>\(10^{-6}\)</td><td>\(10^{-9}\)</td><td>\(10^{-12}\)</td><td>\(10^{-15}\)</td></tr></tbody>
+    </table>
+    </div>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(4.7\ \mu\text{F} = 4.7 \times 10^{-6}\ \text{F}\), and \(36\ \text{MW} = 3.6 \times 10^{7}\ \text{W}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>A wavelength is 250 nm. How many metres is that?</p>
+        <button class="btn mcq-btn" data-letter="A">\(2.5 \times 10^{-7}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(2.5 \times 10^{-11}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(2.5 \times 10^{-6}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(2.5 \times 10^{11}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A02 6p.s4.A10">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Significant figures</summary>
+  <div class="lesson-section-body">
+    <p>Significant figures are counted from the first digit that is not 0. Zeros in front only place the point; zeros between other digits count.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 0.004 507 to 3 significant figures is 0.004 51; 63 849 to 2 significant figures is 64 000; \(6.0 \times 10^3\) has 2 significant figures, \(6 \times 10^3\) has one.</p>
+    </div>
+    <p>An answer should not claim more significant figures than the data it comes from.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Round 0.030 96 to 2 significant figures.</p>
+        <button class="btn mcq-btn" data-letter="A">0.03</button>
+        <button class="btn mcq-btn" data-letter="B">0.031</button>
+        <button class="btn mcq-btn" data-letter="C">0.0310</button>
+        <button class="btn mcq-btn" data-letter="D">0.030</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A02" data-course="4p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Accuracy and precision <span class="lesson-tag">4P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('4p') }}
+    <p>A measurement is <strong>accurate</strong> when it is close to the true value, and <strong>precise</strong> when repeated measurements agree closely with each other (or the scale is fine). A balance that is not set to zero can be precise without being accurate.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>A mass of exactly 20.0 g is weighed four times: 21.3 g, 21.2 g, 21.3 g, 21.2 g. The readings are…</p>
+        <button class="btn mcq-btn" data-letter="A">accurate but not precise</button>
+        <button class="btn mcq-btn" data-letter="B">accurate and precise</button>
+        <button class="btn mcq-btn" data-letter="C">precise but not accurate</button>
+        <button class="btn mcq-btn" data-letter="D">neither accurate nor precise</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Scientific notation</h4>
+      <ul>
+        <li>\(a \times 10^n\), \(1 \le a \lt 10\)</li>
+        <li>Multiply: numbers times, powers add</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Indices</h4>
+      <ul>
+        <li>\(a^0 = 1\), \(a^{-n} = \frac{1}{a^n}\)</li>
+        <li>\(10^{-3} = 0.001\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Significant figures</h4>
+      <ul>
+        <li>Start at the first digit that is not 0</li>
+        <li>Round once, at the end</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

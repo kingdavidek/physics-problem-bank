@@ -1,0 +1,398 @@
+{#- 5p_projection_distances: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V6_Projection_Distances_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
+
+{{ S.hero("The perpendicular projection of a point on a line, the distance from a point to a line and between parallel lines, which side of a line a point is on, and reflections and areas.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "Projection on a line given by a vector equation", syllabus="5p.s6.GE07", checks=("proj_vector",),
+               graph=("explorer", "projSlide", "s6_m5_v6"),
+               caption="Slide Q along the line <i>d</i>. PQ is shortest, and the scalar product of the vector PQ with <i>u</i> is 0, exactly when Q is the projection H.", open=True) %}
+  <ul>
+  <li>The <b>perpendicular projection</b> of a point P on a line is the point H of the line where the perpendicular from P meets it. It is also called the foot of the perpendicular.</li>
+  <li>H is the point of the line closest to P, so the distance from P to the line is the length PH.</li>
+  <li>If the line is given by a vector equation, with a point A and a direction vector <i>u</i>, Step 1: write the coordinates of H with an unknown <i>t</i> (see the box). Step 2: set the scalar product of the vector PH and <i>u</i> equal to 0 and solve for <i>t</i>. Step 3: put <i>t</i> back in to get H.</li>
+  </ul>
+  <div class="s67-key">Vector equation: \(H = A+t\,\vec{u}\) and \(\vec{PH}\cdot\vec{u} = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(d:~\vec{r} = \binom{0}{2}+t\binom{1}{-2}\) and <span style="white-space:nowrap">\(P(3,1)\).</span><br>Step 1: <span style="white-space:nowrap">\(H = (t,~2-2t)\),</span> so <span style="white-space:nowrap">\(\vec{PH} = \binom{t-3}{1-2t}\).</span><br>Step 2: \((t-3)\cdot 1+(1-2t)\cdot(-2) =\) \(5t-\) \(5 =\) <span class="s67-nw">\(0\),</span> so <span style="white-space:nowrap">\(t = 1\).</span><br>Step 3: <span style="white-space:nowrap">\(H(1,0)\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> in the scalar product use the direction vector <i>u</i> of the line: the vector PH is perpendicular to the line, not to OP.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the projection H of \(P(5,0)\) on the line <span style="white-space:nowrap">\(\vec{r} = \binom{0}{1}+t\binom{1}{1}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(H = (t,~1+t)\) and <span style="white-space:nowrap">\(\vec{PH} = \binom{t-5}{1+t}\).</span> Then <span style="white-space:nowrap">\((t-5)+(1+t) = 2t-4 = 0\),</span> so \(t = 2\) and <span style="white-space:nowrap">\(H(2,3)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "Projection on a line given by a Cartesian equation, and the distance PH", syllabus="5p.s6.GE07 5p.s6.GE08", checks=("proj_cartesian",)) %}
+  <ul>
+  <li>If the line is given by a Cartesian equation <span style="white-space:nowrap"><i>ax</i> + <i>by</i> = <i>c</i></span>, its normal vector (<i>a</i>, <i>b</i>) is the direction of the perpendicular from P. Step 1: write the parametric equations of the perpendicular (in the box). Step 2: put them into <span style="white-space:nowrap"><i>ax</i> + <i>by</i> = <i>c</i></span> and solve for <i>t</i>. Step 3: put <i>t</i> back in to get H.</li>
+  </ul>
+  <div class="s67-key">Cartesian equation <span style="white-space:nowrap">\(ax+by = c\),</span> normal vector <span style="white-space:nowrap">\(\vec{n} = \binom{a}{b}\):</span><br>perpendicular from P: \(x = x_P+ta,~y = y_P+tb\)<br>distance \(PH = |t|\,|\vec{n}|\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(P(3,1)\) and the line of the example in Key idea 1, written as <span style="white-space:nowrap">\(2x+y = 2\),</span> with normal vector <span style="white-space:nowrap">\(\binom{2}{1}\).</span><br>Step 1: <span style="white-space:nowrap">\(x = 3+2t,~y = 1+t\).</span><br>Step 2: <span style="white-space:nowrap">\(2(3+2t)+(1+t) = 2\),</span> so \(7+5t = 2\) and <span style="white-space:nowrap">\(t = -1\).</span><br>Step 3: <span style="white-space:nowrap">\(H(1,0)\).</span><br>The distance is \(PH =\) \(|-1|\cdot\sqrt{5} =\) <span class="s67-nw">\(\sqrt{5}\approx 2.24\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the distance is |<i>t</i>| times the length of the normal vector, not |<i>t</i>|. Here <span style="white-space:nowrap"><i>t</i> = −1</span>, but <span style="white-space:nowrap">PH = √5.</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the projection H of \(P(1,6)\) on the line <span style="white-space:nowrap">\(x-y = 1\),</span> and the distance PH. 
+  <details class="s67-ans"><summary>Answer</summary>Perpendicular: <span style="white-space:nowrap">\(x = 1+t,~y = 6-t\).</span> Then <span style="white-space:nowrap">\((1+t)-(6-t) = 1\),</span> so \(2t = 6\) and <span style="white-space:nowrap">\(t = 3\):</span> <span style="white-space:nowrap">\(H(4,3)\).</span> <span style="white-space:nowrap">\(PH = 3\sqrt{2}\approx 4.24\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(3, "The distance from a point to a line, and which side of the line a point is on", syllabus="5p.s6.GE08", checks=("point_line_distance",),
+               graph=("explorer", "sideDist", "s6_m5_v6"),
+               caption="Move P across the line. The sign of 2<i>x</i> + <i>y</i> − 2 tells you the side (positive on the shaded side), and its size divided by √5 is the distance.") %}
+  <ul>
+  <li>If a question asks only for the distance from a point to a line, use the formula in the box: you do not need H. If later parts also need H (for example for a reflection), find H first with Key idea 1 or 2; the distance is then PH.</li>
+  <li>First write the equation of the line in the form <span style="white-space:nowrap"><i>ax</i> + <i>by</i> = <i>c</i>.</span></li>
+  <li>If you are asked on which side of a line a point is, put its coordinates into <span style="white-space:nowrap"><i>ax</i> + <i>by</i> − <i>c</i>.</span> Points that give the same sign are on the same side, points that give opposite signs are on opposite sides, and 0 means the point is on the line.</li>
+  <li>The positive side is the side the normal vector (<i>a</i>, <i>b</i>) points to.</li>
+  <li>For a vertical line <span style="white-space:nowrap"><i>x</i> = <i>k</i></span> or a horizontal line <span style="white-space:nowrap"><i>y</i> = <i>k</i></span>, the distance is the difference of the coordinates (see the box).</li>
+  </ul>
+  <div class="s67-key">distance from P to <span style="white-space:nowrap">\(ax+by = c\):</span><br>\(\dfrac{|ax_P+by_P-c|}{\sqrt{a^2+b^2}}\)<br>distance from P to <span style="white-space:nowrap">\(x = k\):</span> \(|x_P-k|\)<br>distance from P to <span style="white-space:nowrap">\(y = k\):</span> \(|y_P-k|\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(P(3,1)\) and the line <span style="white-space:nowrap">\(2x+y = 2\):</span></p>
+  <div class="m">\(\dfrac{|2\cdot 3+1-2|}{\sqrt{2^2+1^2}} =\) \(\dfrac{5}{\sqrt{5}} =\) \(\sqrt{5},\)</div>
+  <p>the same as PH in Key idea 2. The origin gives \(0+0-2 = -2\) and P gives <span style="white-space:nowrap">\(+5\),</span> so P and the origin are on opposite sides of the line.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> rewrite the line first. For \(y = 3x-2\) use <span style="white-space:nowrap">\(3x-y = 2\),</span> so <span style="white-space:nowrap">\(a = 3\),</span> <span style="white-space:nowrap">\(b = -1\),</span> <span style="white-space:nowrap">\(c = 2\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the distance from \((1,1)\) to the line <span style="white-space:nowrap">\(5x-12y = 6\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{|5-12-6|}{\sqrt{25+144}} =\) \(\dfrac{13}{13} =\) <span class="s67-nw">\(1\).</span></details></li>
+  <li>Are \((0,0)\) and \((3,0)\) on the same side of the line \(x-y = 1\)? 
+  <details class="s67-ans"><summary>Answer</summary>\(0-0-1 = -1\) and <span style="white-space:nowrap">\(3-0-1 = 2\):</span> the signs are opposite, so the points are on opposite sides.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(4, "The distance between two parallel lines", syllabus="5p.s6.GE08", checks=("parallel_distance",),
+               graph=("explorer", "parallelGap", "s6_m5_v6"),
+               caption="Change <i>c</i> to move the second line, and move A along the first line: the green gap does not change. With the second button the second line is written as 4<i>x</i> + 2<i>y</i> = 2<i>c</i>: divide it by 2 first so that <i>a</i> and <i>b</i> are the same.") %}
+  <ul>
+  <li>Parallel lines are the same distance apart everywhere, so you can also take any point of one line and use the formula of Key idea 3.</li>
+  <li>If you are asked for the distance between two parallel lines, Step 1: write both equations with the same <i>a</i> and <i>b</i> (multiply or divide one equation if needed). Step 2: use the formula in the box.</li>
+  <li>If you are asked for the lines parallel to <span style="white-space:nowrap"><i>ax</i> + <i>by</i> = <i>c</i></span> at a given distance, Step 1: write them as <span style="white-space:nowrap"><i>ax</i> + <i>by</i> = <i>k</i>.</span> Step 2: set the formula equal to the distance and solve for <i>k</i>. There are two answers, one line on each side.</li>
+  <li>If you are asked for the points of an axis at a given distance from a line, write the point as (<i>x</i>, 0) or (0, <i>y</i>), put it into the formula of Key idea 3 and solve. The absolute value gives two answers.</li>
+  </ul>
+  <div class="s67-key">lines \(ax+by = c_1\) and <span style="white-space:nowrap">\(ax+by = c_2\):</span><br>distance \(= \dfrac{|c_1-c_2|}{\sqrt{a^2+b^2}}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(2x+y = 2\) and <span style="white-space:nowrap">\(4x+2y = 14\).</span><br>Step 1: divide the second by 2: <span style="white-space:nowrap">\(2x+y = 7\).</span><br>Step 2: the distance is <span style="white-space:nowrap">\(\dfrac{|7-2|}{\sqrt{5}} = \sqrt{5}\).</span></p>
+  <p><b>Example 2.</b> The lines parallel to \(3x+4y = 2\) at distance 2.<br>Step 1: <span style="white-space:nowrap">\(3x+4y = k\).</span><br>Step 2: <span style="white-space:nowrap">\(\dfrac{|k-2|}{5} = 2\),</span> so \(k-2 = 10\) or <span style="white-space:nowrap">\(k-2 = -10\).</span><br>The lines are \(3x+4y = 12\) and <span style="white-space:nowrap">\(3x+4y = -8\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(2x+6y = 9\) and \(x+3y = 2\) do not have the same <i>a</i> and <i>b</i>. Divide the first by 2 before you use the formula.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the distance between the lines \(3x-4y = 1\) and <span style="white-space:nowrap">\(3x-4y = 11\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{|11-1|}{\sqrt{9+16}} =\) \(\dfrac{10}{5} =\) <span class="s67-nw">\(2\).</span></details></li>
+  <li>Find the points of the <i>y</i>-axis at distance 2 from the line <span style="white-space:nowrap">\(3x+4y = 2\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>The point is <span style="white-space:nowrap">\((0,y)\):</span> <span style="white-space:nowrap">\(\dfrac{|4y-2|}{5} = 2\),</span> so \(4y-2 = 10\) or <span style="white-space:nowrap">\(4y-2 = -10\).</span> The points are \((0,3)\) and <span style="white-space:nowrap">\((0,-2)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(5, "Reflections and areas with the projection and the distance", syllabus="5p.s6.GE07 5p.s6.GE08", checks=("reflection",),
+               graph=("explorer", "reflect", "s6_m5_v6"),
+               caption="Move P. H is the midpoint of P and its reflection P′, so P′ = 2H − P. When P is on the line, P′ = P.") %}
+  <p>In a problem, if you are asked to:</p>
+  <ul>
+  <li>reflect a point P in a line: Step 1: find the projection H of P (Key idea 1 or 2). Step 2: H is the midpoint of P and its reflection P′, so use the formula in the box;</li>
+  <li>find the area of a triangle: Step 1: take one side as the base, and find the equation of the line through it and its length. Step 2: the height is the distance from the third vertex to that line (Key idea 3). Step 3: area = ½ × base × height.</li>
+  </ul>
+  <div class="s67-key">reflection: <span style="white-space:nowrap">\(P' = 2H-P\),</span> that is<br>\(x_{P'} = 2x_H-x_P\) and \(y_{P'} = 2y_H-y_P\)<br>area \(= \tfrac{1}{2}\times \text{base}\times \text{height}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Reflect \(P(3,1)\) in the line <span style="white-space:nowrap">\(2x+y = 2\).</span><br>From Key idea 1, <span style="white-space:nowrap">\(H(1,0)\).</span><br>Then \(P' =\) \((2\cdot 1-3,~2\cdot 0-1) =\) <span class="s67-nw">\((-1,-1)\).</span><br>Check: the midpoint of P and P′ is <span style="white-space:nowrap">\((1,0) = H\).</span></p>
+  <p><b>Example 2.</b> <span style="white-space:nowrap">\(A(0,1)\),</span> <span style="white-space:nowrap">\(B(4,3)\),</span> <span style="white-space:nowrap">\(C(1,5)\).</span><br>The line AB has direction vector <span style="white-space:nowrap">\(\binom{4}{2}\),</span> so normal vector <span style="white-space:nowrap">\(\binom{1}{-2}\):</span> <span style="white-space:nowrap">\(x-2y = -2\).</span><br>The base is <span style="white-space:nowrap">\(AB = \sqrt{16+4} = 2\sqrt{5}\).</span><br>The height is <span style="white-space:nowrap">\(\dfrac{|1-10+2|}{\sqrt{5}} = \dfrac{7}{\sqrt{5}}\).</span><br>The area is <span style="white-space:nowrap">\(\tfrac{1}{2}\cdot 2\sqrt{5}\cdot\dfrac{7}{\sqrt{5}} = 7\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the height is the distance from the third vertex to the line through the base, not the length of another side.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the reflection of \(P(0,5)\) in the line <span style="white-space:nowrap">\(x-y = 1\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Perpendicular: <span style="white-space:nowrap">\(x = t,~y = 5-t\).</span> Then <span style="white-space:nowrap">\(t-(5-t) = 1\),</span> so \(t = 3\) and <span style="white-space:nowrap">\(H(3,2)\).</span><br>\(P' =\) \((2\cdot 3-0,~2\cdot 2-5) =\) <span class="s67-nw">\((6,-1)\).</span></details></li>
+  <li>Find the area of the triangle <span style="white-space:nowrap">\(A(0,0)\),</span> <span style="white-space:nowrap">\(B(3,4)\),</span> <span style="white-space:nowrap">\(C(5,0)\),</span> taking AB as the base. 
+  <details class="s67-ans"><summary>Answer</summary>AB: \(4x-3y = 0\) and <span style="white-space:nowrap">\(AB = 5\).</span> Height <span style="white-space:nowrap">\(\dfrac{|4\cdot 5-3\cdot 0|}{5} = 4\).</span> Area <span style="white-space:nowrap">\(\tfrac{1}{2}\cdot 5\cdot 4 = 10\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Projection with a parameter", syllabus="5p.s6.GE07 5p.s6.GE08") %}
+  <p>\(L:~\vec{r} = t\left( \begin{array}{c}2 \\ 1\end{array}\right)\) and \(P(5,1)\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the projection \(H\) of \(P\) on \(L\).</li>
+  <li><b class="pl">(b)</b>Find the distance from \(P\) to \(L\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(H\left( \frac{22}{5},\frac{11}{5}\right)\) (b) \(\frac{3\sqrt{5}}{5}\approx\) \(1.34\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">projection, vector equation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>H is on L, so \(H = (2t,~t)\) and <span style="white-space:nowrap">\(\vec{PH} = \binom{2t-5}{t-1}\).</span></p></li>
+  <li>
+  <p>Set the scalar product with the direction vector \(\binom{2}{1}\) equal to 0: <span style="white-space:nowrap">\((2t-5)\cdot 2+(t-1)\cdot 1 = 0\),</span> so \(5t-11 = 0\) and <span style="white-space:nowrap">\(t = \frac{11}{5}\).</span></p></li>
+  <li>
+  <p>\(H =\) \(\left( \frac{22}{5},\frac{11}{5}\right) =\) <span class="s67-nw">\((4.4,~2.2)\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\vec{PH} =\) \(\binom{4.4-5}{2.2-1} =\) <span class="s67-nw">\(\binom{-0.6}{1.2}\).</span></p></li>
+  <li>
+  <p>\(PH =\) \(\sqrt{0.36+1.44} =\) \(\sqrt{1.8} =\) \(\frac{3\sqrt{5}}{5}\approx\) <span class="s67-nw">\(1.34\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(H\left( \frac{22}{5},\frac{11}{5}\right)\) (b) \(\frac{3\sqrt{5}}{5}\approx\) \(1.34\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Projection with a normal", syllabus="5p.s6.GE07 5p.s6.GE08") %}
+  <p>\(d:~3x+y = 5\) and \(P(1,7)\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write parametric equations of the perpendicular from P to d.</li>
+  <li><b class="pl">(b)</b>Find the projection H of P on d and the distance PH.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(x = 1+3t,~y = 7+t\) (b) <span style="white-space:nowrap">\(H\left( -\frac{1}{2},\frac{13}{2}\right)\),</span> \(PH = \frac{\sqrt{10}}{2}\approx 1.58\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">projection, Cartesian equation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The normal vector of d is <span style="white-space:nowrap">\(\binom{3}{1}\);</span> it is the direction of the perpendicular. From <span style="white-space:nowrap">\(P(1,7)\):</span> <span style="white-space:nowrap">\(x = 1+3t,~y = 7+t\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Put them into d: <span style="white-space:nowrap">\(3(1+3t)+(7+t) = 5\),</span> so \(10+10t = 5\) and <span style="white-space:nowrap">\(t = -\frac{1}{2}\).</span></p></li>
+  <li>
+  <p>\(H =\) \(\left( 1-\frac{3}{2},~7-\frac{1}{2}\right) =\) <span class="s67-nw">\(\left( -\frac{1}{2},\frac{13}{2}\right)\).</span> Check: <span style="white-space:nowrap">\(-\frac{3}{2}+\frac{13}{2} = 5\).</span></p></li>
+  <li>
+  <p>\(PH =\) \(|t|\,|\vec{n}| =\) <span class="s67-nw">\(\frac{1}{2}\sqrt{10}\approx 1.58\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(x = 1+3t,~y = 7+t\) (b) <span style="white-space:nowrap">\(H\left( -\frac{1}{2},\frac{13}{2}\right)\),</span> \(PH = \frac{\sqrt{10}}{2}\approx 1.58\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "The distance formula", syllabus="5p.s6.GE08") %}
+  <p>Find the distance from the point to the line.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(P(2,-1)\) to \(3x-4y = 5\)</li>
+  <li><b class="pl">(b)</b>\(O\) to \(x+y = 4\)</li>
+  <li><b class="pl">(c)</b>\(P(-1,3)\) to \(y = 2x+1\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 1 (b) \(2\sqrt{2}\approx 2.83\) (c) \(\frac{4\sqrt{5}}{5}\approx 1.79\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance from a point to a line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\dfrac{|3\cdot 2-4\cdot(-1)-5|}{\sqrt{9+16}} =\) \(\dfrac{5}{5} =\) <span class="s67-nw">\(1\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\dfrac{|0+0-4|}{\sqrt{1+1}} =\) \(\dfrac{4}{\sqrt{2}} =\) <span class="s67-nw">\(2\sqrt{2}\approx 2.83\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Write the line as <span style="white-space:nowrap">\(2x-y = -1\),</span> so <span style="white-space:nowrap">\(a = 2\),</span> <span style="white-space:nowrap">\(b = -1\),</span> <span style="white-space:nowrap">\(c = -1\).</span></p></li>
+  <li>
+  <p>\(\dfrac{|2\cdot(-1)-3+1|}{\sqrt{4+1}} =\) \(\dfrac{4}{\sqrt{5}} =\) \(\dfrac{4\sqrt{5}}{5}\approx\) <span class="s67-nw">\(1.79\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 1 (b) \(2\sqrt{2}\approx 2.83\) (c) \(\frac{4\sqrt{5}}{5}\approx 1.79\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (c), rewrite \(y = 2x+1\) before you use the formula.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Vertical and horizontal lines", syllabus="5p.s6.GE08") %}
+  <p>Find the distance from \(P(3,-2)\) to</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(x = -1\)</li>
+  <li><b class="pl">(b)</b>\(y = 5\)</li>
+  <li><b class="pl">(c)</b>the \(x\)-axis</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 4 (b) 7 (c) 2</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">difference of coordinates</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(|x_P-(-1)| = |3+1| = 4\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(|y_P-5| = |-2-5| = 7\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The <i>x</i>-axis is <span style="white-space:nowrap">\(y = 0\):</span> <span style="white-space:nowrap">\(|-2-0| = 2\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 4 (b) 7 (c) 2</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Which side?", syllabus="5p.s6.GE08") %}
+  <p>Line \(2x-y = 3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the sign of \(2x-y-3\) at \(A(1,0)\), \(B(3,1)\), \(C(0,-3)\).</li>
+  <li><b class="pl">(b)</b>Which points are on opposite sides? Which is on the line?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) A: <span style="white-space:nowrap">\(-1\),</span> negative; B: 2, positive; C: 0 (b) A and B are on opposite sides; C is on the line</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the sign of ax + by − c</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A: <span style="white-space:nowrap">\(2\cdot 1-0-3 = -1\),</span> negative.</p></li>
+  <li>
+  <p>B: <span style="white-space:nowrap">\(2\cdot 3-1-3 = 2\),</span> positive.</p></li>
+  <li>
+  <p>C: <span style="white-space:nowrap">\(2\cdot 0-(-3)-3 = 0\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>A and B give opposite signs, so they are on opposite sides. C gives 0, so C is on the line.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) A: <span style="white-space:nowrap">\(-1\),</span> negative; B: 2, positive; C: 0 (b) A and B are on opposite sides; C is on the line</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Parallel lines", syllabus="5p.s6.GE08") %}
+  <p>Find the distance between</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(2x+y = 1\) and \(2x+y = 6\)</li>
+  <li><b class="pl">(b)</b>\(4x-2y = 3\) and \(2x-y = 4\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\sqrt{5}\approx 2.24\) (b) \(\frac{\sqrt{5}}{2}\approx 1.12\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance between parallel lines</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Same <span style="white-space:nowrap">\(a = 2\),</span> <span style="white-space:nowrap">\(b = 1\):</span> \(\dfrac{|6-1|}{\sqrt{5}} =\) \(\dfrac{5}{\sqrt{5}} =\) <span class="s67-nw">\(\sqrt{5}\approx 2.24\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Divide the first equation by 2: <span style="white-space:nowrap">\(2x-y = 1.5\).</span> Now both lines have <span style="white-space:nowrap">\(a = 2\),</span> <span style="white-space:nowrap">\(b = -1\).</span></p></li>
+  <li>
+  <p>\(\dfrac{|4-1.5|}{\sqrt{4+1}} =\) \(\dfrac{2.5}{\sqrt{5}} =\) <span class="s67-nw">\(\dfrac{\sqrt{5}}{2}\approx 1.12\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\sqrt{5}\approx 2.24\) (b) \(\frac{\sqrt{5}}{2}\approx 1.12\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Reflection", syllabus="5p.s6.GE07") %}
+  <p>Find the reflection of \(P(4,4)\) in the line \(x+2y = 2\).</p>
+  {% call S.reveal("Answers") %}<p>\(P'(0,-4)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">projection, then P′ = 2H − P</p>
+  <ol class="s67-steps">
+  <li>
+  <p>The normal vector \(\binom{1}{2}\) gives the perpendicular from P: <span style="white-space:nowrap">\(x = 4+t,~y = 4+2t\).</span></p></li>
+  <li>
+  <p>Put it into the line: <span style="white-space:nowrap">\((4+t)+2(4+2t) = 2\),</span> so \(12+5t = 2\) and <span style="white-space:nowrap">\(t = -2\).</span> Then <span style="white-space:nowrap">\(H(2,0)\).</span></p></li>
+  <li>
+  <p>\(P' =\) \((2\cdot 2-4,~2\cdot 0-4) =\) <span class="s67-nw">\((0,-4)\).</span> Check: the midpoint of P and P′ is <span style="white-space:nowrap">\((2,0) = H\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(P'(0,-4)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Points at a distance", syllabus="5p.s6.GE08") %}
+  <p>Find the points of the \(x\)-axis at distance 3 from the line \(3x+4y = 12\).</p>
+  {% call S.reveal("Answers") %}<p>\((9,0)\) and \((-1,0)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance formula with an unknown</p>
+  <ol class="s67-steps">
+  <li>
+  <p>A point of the <i>x</i>-axis is <span style="white-space:nowrap">\((x,0)\).</span> Its distance to the line is <span style="white-space:nowrap">\(\dfrac{|3x+0-12|}{\sqrt{9+16}} = \dfrac{|3x-12|}{5}\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(\dfrac{|3x-12|}{5} = 3\),</span> so \(3x-12 = 15\) or <span style="white-space:nowrap">\(3x-12 = -15\).</span></p></li>
+  <li>
+  <p>\(x = 9\) or <span style="white-space:nowrap">\(x = -1\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \((9,0)\) and \((-1,0)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Lines at a distance", syllabus="5p.s6.GE08") %}
+  <p>Find the lines parallel to \(x-2y = 1\) at distance \(\sqrt{5}\) from it.</p>
+  {% call S.reveal("Answers") %}<p>\(x-2y = 6\) and \(x-2y = -4\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parallel lines at a given distance</p>
+  <ol class="s67-steps">
+  <li>
+  <p>A parallel line has the same <i>a</i> and <i>b</i>: <span style="white-space:nowrap">\(x-2y = k\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(\dfrac{|k-1|}{\sqrt{1+4}} = \sqrt{5}\),</span> so <span style="white-space:nowrap">\(|k-1| = 5\):</span> \(k = 6\) or <span style="white-space:nowrap">\(k = -4\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(x-2y = 6\) and \(x-2y = -4\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Area by base × height", syllabus="5p.s6.GE08") %}
+  <p>\(A(1,1)\), \(B(5,3)\), \(C(2,6)\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the equation of AB and the length AB.</li>
+  <li><b class="pl">(b)</b>Find the distance from C to AB and the area of the triangle.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\(x-2y = -1\),</span> \(AB = 2\sqrt{5}\) (b) <span style="white-space:nowrap">\(\frac{9\sqrt{5}}{5}\approx 4.02\);</span> area 9</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">height = distance to a line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\vec{AB} = \binom{4}{2}\),</span> so a normal vector is \(\binom{1}{-2}\) and AB is <span style="white-space:nowrap">\(x-2y = c\).</span></p></li>
+  <li>
+  <p>A gives <span style="white-space:nowrap">\(c = 1-2 = -1\):</span> <span style="white-space:nowrap">\(x-2y = -1\).</span> Check with B: <span style="white-space:nowrap">\(5-6 = -1\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(AB = \sqrt{16+4} = 2\sqrt{5}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Distance from C: \(\dfrac{|2-12+1|}{\sqrt{5}} =\) \(\dfrac{9}{\sqrt{5}} =\) <span class="s67-nw">\(\dfrac{9\sqrt{5}}{5}\approx 4.02\).</span></p></li>
+  <li>
+  <p>Area \(= \tfrac{1}{2}\cdot 2\sqrt{5}\cdot\dfrac{9}{\sqrt{5}} =\) <span class="s67-nw">\(9\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(x-2y = -1\),</span> \(AB = 2\sqrt{5}\) (b) <span style="white-space:nowrap">\(\frac{9\sqrt{5}}{5}\approx 4.02\);</span> area 9</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "BAC-style: projection, distance, reflection", syllabus="5p.s6.GE07 5p.s6.GE08") %}
+  <p>\(P(6,5)\) and \(d:~x+y = 3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write parametric equations of the perpendicular from P to d and find the projection H of P on d.</li>
+  <li><b class="pl">(b)</b>Find the distance from P to d in two ways: as the length PH, and with the distance formula.</li>
+  <li><b class="pl">(c)</b>Find the reflection \(P'\) of \(P\) in \(d\).</li>
+  <li><b class="pl">(d)</b>Are P and the origin on the same side of d?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\(x = 6+t,~y = 5+t\);</span> \(H(2,1)\) (b) \(4\sqrt{2}\approx 5.66\) (c) \(P'(-2,-3)\) (d) no, they are on opposite sides</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">all the ideas together</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The normal vector of d is <span style="white-space:nowrap">\(\binom{1}{1}\).</span> The perpendicular from P: <span style="white-space:nowrap">\(x = 6+t,~y = 5+t\).</span></p></li>
+  <li>
+  <p>Put it into d: <span style="white-space:nowrap">\((6+t)+(5+t) = 3\),</span> so \(11+2t = 3\) and <span style="white-space:nowrap">\(t = -4\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(H(2,1)\).</span> Check: <span style="white-space:nowrap">\(2+1 = 3\).</span></p></li>
+  <li class="part">(b)</li>
+  <li class="alt">
+  <p>Way 1: <span style="white-space:nowrap">\(PH = |t|\,|\vec{n}| = 4\sqrt{2}\).</span></p></li>
+  <li class="alt">
+  <p>Way 2: \(\dfrac{|6+5-3|}{\sqrt{2}} =\) \(\dfrac{8}{\sqrt{2}} =\) <span class="s67-nw">\(4\sqrt{2}\approx 5.66\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P' =\) \(2H-P =\) \((4-6,~2-5) =\) <span class="s67-nw">\((-2,-3)\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>P gives <span style="white-space:nowrap">\(6+5-3 = 8>0\);</span> the origin gives <span style="white-space:nowrap">\(0+0-3 = -3&lt;0\).</span> The signs are opposite, so P and the origin are on opposite sides of d.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(x = 6+t,~y = 5+t\);</span> \(H(2,1)\) (b) \(4\sqrt{2}\approx 5.66\) (c) \(P'(-2,-3)\) (d) no, they are on opposite sides</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_v6",)) }}
+{% endblock %}

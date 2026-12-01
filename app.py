@@ -136,6 +136,7 @@ from generators.shared.whole_pool import generate_from_pool, uses_whole_pool
 from generators.eursc import maths as eursc_maths
 from generators.eursc import maths_course as eursc_maths_course
 from generators.eursc import maths_syllabus as eursc_maths_syllabus
+from generators.eursc import maths67 as eursc_maths67
 from generators.shared.conventions import eursc_value
 from models.user import (
     User,
@@ -148,7 +149,9 @@ from models.user import (
 )
 from models.social import (
     get_maths_course,
+    get_maths67_course,
     set_maths_course,
+    set_maths67_course,
     VISIBILITY_CHOICES,
     VISIBILITY_FOLLOWERS,
     VISIBILITY_PRIVATE,
@@ -397,13 +400,19 @@ from models.study_pairs import (
     serialize_study_pair,
 )
 from models.qotd import (
+    LEGACY_TRACK,
     current_day_key,
+    daily_question,
+    daily_track_for,
+    daily_tracks,
     friend_qotd_leaderboard,
     friend_qotd_week_leaderboard,
-    get_daily_question,
     get_user_attempt,
     qotd_window_day_keys,
     record_qotd_answer,
+    set_daily_track,
+    track_choices,
+    viewer_daily,
     viewer_week_dots,
 )
 from models.bot import (
@@ -716,9 +725,16 @@ def _safe_redirect_target(candidate, default_endpoint='profile'):
     if not candidate or not isinstance(candidate, str):
         return url_for(default_endpoint)
     target = candidate.strip()
+    # Control characters and inner whitespace first: browsers and Werkzeug drop a tab or a newline, so "/\t/evil"
+    # would become "//evil" (Phase 6 review).
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7f or ch.isspace() for ch in target):
+        return url_for(default_endpoint)
     if not target.startswith('/') or target.startswith('//') or '\\' in target:
         return url_for(default_endpoint)
     if ':' in target.split('?', 1)[0]:
+        return url_for(default_endpoint)
+    parts = urlparse(target)
+    if parts.scheme or parts.netloc:
         return url_for(default_endpoint)
     return target
 
@@ -1098,6 +1114,28 @@ def _clear_pending_on_login(_sender, user=None, **_extra):
 @user_logged_out.connect_via(app)
 def _clear_pending_on_logout(_sender, user=None, **_extra):
     _clear_pending_celebrations()
+    session.pop('eursc_maths_course', None)
+    session.pop('eursc_maths67_course', None)
+
+
+@user_logged_in.connect_via(app)
+def _maths_course_on_login(_sender, user=None, **_extra):
+    """A course chosen before signing in is kept for an account that has none; otherwise the account's own choice
+    wins and the visitor's is dropped (docs/EURSC_MATHS_S4_S5_PLAN.md, section 17)."""
+    chosen = eursc_maths_course.normalize(session.pop('eursc_maths_course', None))
+    chosen67 = eursc_maths67.normalize(session.pop('eursc_maths67_course', None))
+    g.pop('eursc_maths_course', None)
+    g.pop('eursc_maths67_course', None)
+    if user is None or (chosen is None and chosen67 is None):
+        return
+    try:
+        with get_db() as conn:
+            if chosen and not get_maths_course(conn, user.id):
+                set_maths_course(conn, user.id, chosen)
+            if chosen67 and not get_maths67_course(conn, user.id):
+                set_maths67_course(conn, user.id, chosen67)
+    except Exception:  # noqa: BLE001 - a lost choice only means the course question is asked again
+        app.logger.exception('could not keep the European School maths course at login')
 
 
 BADGE_STAGE_FIELDS = ('key', 'title', 'blurb', 'family', 'emoji', 'tier', 'next_title', 'next_how')
@@ -2338,6 +2376,20 @@ with get_db() as conn:
             FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
         )
     """)
+    # the track (course) of the question answered; NULL for the site-wide question of the days before tracks
+    qotd_cols = {row[1] for row in conn.execute('PRAGMA table_info(qotd_attempts)').fetchall()}
+    if 'track' not in qotd_cols:
+        conn.execute('ALTER TABLE qotd_attempts ADD COLUMN track TEXT')
+    # Each track's question of the day, frozen on first use (models.qotd.daily_question): not personal data.
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS qotd_track_questions (
+            day_key TEXT NOT NULL,
+            track TEXT NOT NULL,
+            payload TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            PRIMARY KEY (day_key, track)
+        )
+    """)
     conn.execute("""
         CREATE TABLE IF NOT EXISTS password_reset_tokens (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2939,7 +2991,13 @@ def _reroll_current_problem(topic_config, level, subject, topic, mode, difficult
     _queue, _idx, variant_name = _load_queue_state(user_id, queue_key)
     if not variant_name or not topic_config.get('variants_func'):
         return None
-    return _reroll_variant_problem(topic_config, mode, difficulty, variant_name)
+    try:
+        return _reroll_variant_problem(topic_config, mode, difficulty, variant_name)
+    except ValueError as exc:
+        # a stale queue entry (a renamed variant, or a European School maths course switch): the caller says so
+        if 'Unknown variant' not in str(exc):
+            raise
+        return None
 
 
 def _can_reroll_current_variant(topic_config, level, subject, topic, mode, difficulty, user_id=None):
@@ -2970,15 +3028,24 @@ GENERATOR_LAUNCH_PATHS = frozenset({
 })
 
 
+def _launch_paths():
+    """GENERATOR_LAUNCH_PATHS, plus European School S6-S7 maths once one of its lessons is registered
+    (docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md, section 14)."""
+    if 'maths67' in (TOPICS.get('eursc') or {}):
+        return GENERATOR_LAUNCH_PATHS | {('eursc', 'maths67')}
+    return GENERATOR_LAUNCH_PATHS
+
+
 # --- European School maths: the pupil's course (docs/EURSC_MATHS_S4_S5_PLAN.md, section 6 and decision M3) ---
 def _request_maths_course():
-    """The course the pupil chose (session first, then their settings), or None; read once per request."""
+    """The course the pupil chose, or None; read once per request. A signed-in pupil's settings decide (the session
+    copy is only a cache of them, so a shared browser cannot hand one pupil's course to the next); a visitor's choice
+    lives in the session and is moved to the account at login (``_maths_course_on_login``)."""
     if not has_request_context():
         return None
     if 'eursc_maths_course' in g:
         return g.eursc_maths_course
-    value = eursc_maths_course.normalize(session.get('eursc_maths_course'))
-    if value is None and current_user.is_authenticated:
+    if current_user.is_authenticated:
         try:
             with get_db() as conn:
                 value = get_maths_course(conn, current_user.id)
@@ -2986,6 +3053,10 @@ def _request_maths_course():
             value = None
         if value:
             session['eursc_maths_course'] = value
+        else:
+            session.pop('eursc_maths_course', None)
+    else:
+        value = eursc_maths_course.normalize(session.get('eursc_maths_course'))
     g.eursc_maths_course = value
     return value
 
@@ -3002,6 +3073,8 @@ def _maths_course_view(next_url=None):
         'current': current,
         'label': eursc_maths_course.LABELS[current],
         'next': next_url or (request.full_path.rstrip('?') if has_request_context() else '/'),
+        'action': '/eursc/maths/course',
+        'default_note': 'Until you choose, you see the 6-period course.',
         'options': [
             {'id': c, 'short': eursc_maths_course.SHORT[c], 'label': eursc_maths_course.LABELS[c],
              'blurb': eursc_maths_course.BLURBS[c], 'active': c == current}
@@ -3012,6 +3085,50 @@ def _maths_course_view(next_url=None):
 
 def _is_eursc_maths(level, subject):
     return level == 'eursc' and subject == 'maths'
+
+
+# --- European School maths S6-S7: the pupil's course (docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md, section 7) ---
+def _request_maths67_course():
+    """The S6/S7 course (3p or 5p) the pupil chose, or None; read once per request, as for S4/S5: a signed-in pupil's
+    settings decide, a visitor's choice lives in the session and is moved to the account at login. It only decides
+    which course's lessons the Learn page shows (each lesson belongs to one course)."""
+    if not has_request_context():
+        return None
+    if 'eursc_maths67_course' in g:
+        return g.eursc_maths67_course
+    if current_user.is_authenticated:
+        try:
+            with get_db() as conn:
+                value = get_maths67_course(conn, current_user.id)
+        except Exception:  # noqa: BLE001 - no course is a valid state (5P is shown)
+            value = None
+    else:
+        value = eursc_maths67.normalize(session.get('eursc_maths67_course'))
+    g.eursc_maths67_course = value
+    return value
+
+
+def _maths67_course_view(next_url=None):
+    """The S6/S7 course question or switch, in the shape of ``_maths_course_view`` (partials/maths_course.html)."""
+    chosen = _request_maths67_course()
+    current = chosen or eursc_maths67.DEFAULT_COURSE
+    return {
+        'chosen': chosen,
+        'current': current,
+        'label': eursc_maths67.LABELS[current],
+        'next': next_url or (request.full_path.rstrip('?') if has_request_context() else '/'),
+        'action': '/eursc/maths67/course',
+        'default_note': 'Until you choose, you see the 5-period course.',
+        'options': [
+            {'id': c, 'short': eursc_maths67.SHORT[c], 'label': eursc_maths67.LABELS[c],
+             'blurb': eursc_maths67.BLURBS[c], 'active': c == current}
+            for c in eursc_maths67.COURSES
+        ],
+    }
+
+
+def _is_eursc_maths67(level, subject):
+    return level == 'eursc' and subject == 'maths67'
 GENERATOR_DEFAULT_LEVEL = 'eursc'
 GENERATOR_DEFAULT_SUBJECT = 'science'
 GENERATOR_DEFAULT_TOPIC = 'what_is_science'
@@ -3021,7 +3138,7 @@ _GENERATOR_PICKER_KEYS = ('level', 'subject', 'topic', 'mode', 'difficulty')
 
 
 def _generator_path_allowed(level, subject):
-    return (level, subject) in GENERATOR_LAUNCH_PATHS
+    return (level, subject) in _launch_paths()
 
 
 def _normalize_generator_mode(level, subject, topic, mode, difficulty=None):
@@ -3054,11 +3171,11 @@ def _normalize_generator_mode(level, subject, topic, mode, difficulty=None):
 
 def _generator_launch_restricted():
     live = {(lv, sub) for lv, subjects in TOPICS.items() for sub in subjects}
-    return frozenset(live) != GENERATOR_LAUNCH_PATHS
+    return frozenset(live) != _launch_paths()
 
 
 def _generator_launch_level_ids():
-    allowed = {lv for lv, _sub in GENERATOR_LAUNCH_PATHS}
+    allowed = {lv for lv, _sub in _launch_paths()}
     return [lv for lv in ('gcse', 'alevel', 'myp', 'eursc') if lv in allowed]
 
 
@@ -3111,7 +3228,7 @@ def _freeze_problem_payload(problem):
 
 def _live_catalogue_topics():
     out = []
-    for level, subject in sorted(GENERATOR_LAUNCH_PATHS):
+    for level, subject in sorted(_launch_paths()):
         topics = (TOPICS.get(level) or {}).get(subject) or {}
         for slug, cfg in iter_topics(topics):
             if slug == 'es0_fixture' or not cfg.get('func'):
@@ -3130,11 +3247,15 @@ def _live_catalogue_topics():
                         'modes': modes,
                     })
                 continue
+            label = cfg.get('name', slug.replace('_', ' ').title())
+            if _is_eursc_maths67(level, subject):
+                course = cfg['courses'][0]
+                label = f"{label} ({YEAR_LABELS.get(cfg['placement'][course])} {eursc_maths67.SHORT[course]})"
             out.append({
                 'level': level,
                 'subject': subject,
                 'topic': slug,
-                'label': cfg.get('name', slug.replace('_', ' ').title()),
+                'label': label,
                 'modes': topic_mode_capabilities(level, subject, slug),
             })
     return out
@@ -3358,7 +3479,7 @@ def _welcome_level_subjects(level):
     """Live subjects for a welcome-eligible level: the actual GENERATOR_LAUNCH_PATHS
     entries under this level, preferred ones first, any others appended (sorted) —
     so a newly-launched subject is never silently missing from /welcome."""
-    live = {subject for lvl, subject in GENERATOR_LAUNCH_PATHS if lvl == level}
+    live = {subject for lvl, subject in _launch_paths() if lvl == level}
     preferred = [s for s in _WELCOME_SUBJECT_DISPLAY_ORDER.get(level, ()) if s in live]
     extra = sorted(live - set(preferred))
     return preferred + extra
@@ -3370,14 +3491,15 @@ def _welcome_tracks():
     for level in _WELCOME_LEVEL_ORDER:
         for subject in _welcome_level_subjects(level):
             topics = (TOPICS.get(level) or {}).get(subject) or {}
-            if _is_eursc_maths(level, subject):
-                # one track per (year, course): eursc_maths_s4_6p (the science keys eursc_s1 ... stay as they are)
+            if _is_eursc_maths(level, subject) or _is_eursc_maths67(level, subject):
+                # one track per (year, course): eursc_maths_s4_6p, eursc_maths67_s6_3p (the science keys eursc_s1 ... stay)
+                labels = eursc_maths67.LABELS if _is_eursc_maths67(level, subject) else eursc_maths_course.LABELS
                 pairs = sorted({(cfg['placement'][c], c) for cfg in topics.values() for c in cfg.get('courses', ())})
                 for year, course in pairs:
                     tracks.append({
                         'key': f'{level}_{subject}_{year}_{course}',
                         'label': (f"{LEVEL_LABELS.get(level, level.title())} {YEAR_LABELS.get(year, year.upper())} "
-                                  f"{SUBJECT_LABELS.get(subject, subject.title())} ({eursc_maths_course.LABELS[course]})"),
+                                  f"{SUBJECT_LABELS.get(subject, subject.title())} ({labels[course]})"),
                         'level': level,
                         'subject': subject,
                         'year': year,
@@ -3538,7 +3660,10 @@ def welcome_step():
             new_topic = existing_topic if existing_topic in _welcome_topic_slugs(track) else None
             set_welcome_state(conn, current_user.id, level=track['key'], topic=new_topic)
             set_guide_origin(conn, current_user.id, True)
-            if track.get('course'):
+            if track.get('course') and track['subject'] == 'maths67':
+                set_maths67_course(conn, current_user.id, track['course'])
+                session['eursc_maths67_course'] = track['course']
+            elif track.get('course'):
                 set_maths_course(conn, current_user.id, track['course'])
                 session['eursc_maths_course'] = track['course']
         return redirect(url_for('welcome', step='topic'))
@@ -3746,12 +3871,29 @@ def index():
 
 
 
+@app.post('/eursc/maths67/course')
+def eursc_maths67_course_choose():
+    """Remember the S6/S7 maths course (3P or 5P): which course's lessons the Learn page shows."""
+    if not _validate_csrf(request.form.get('csrf_token')):
+        return redirect(url_for('topics_index'))
+    target = _safe_redirect_target(request.form.get('next'), 'topics_index')
+    value = eursc_maths67.normalize(request.form.get('course'))
+    if value is None:
+        abort(400)
+    session['eursc_maths67_course'] = value
+    g.pop('eursc_maths67_course', None)
+    if current_user.is_authenticated:
+        with get_db() as conn:
+            set_maths67_course(conn, current_user.id, value)
+    return redirect(target)
+
+
 @app.post('/eursc/maths/course')
 def eursc_maths_course_choose():
     """Remember the European School maths course (decision M3: asked once, changeable from the same switch)."""
-    target = _safe_redirect_target(request.form.get('next'), 'topics_index')
     if not _validate_csrf(request.form.get('csrf_token')):
-        return redirect(target)
+        return redirect(url_for('topics_index'))
+    target = _safe_redirect_target(request.form.get('next'), 'topics_index')
     value = eursc_maths_course.normalize(request.form.get('course'))
     if value is None:
         abort(400)
@@ -3795,9 +3937,12 @@ YEAR_LABELS = {
     's3': 'S3',
     's4': 'S4',
     's5': 'S5',
+    's6': 'S6',
+    's7': 'S7',
 }
 SUBJECT_LABELS = {
     'maths': 'Mathematics',
+    'maths67': 'Mathematics',
     'physics': 'Physics',
     'cs': 'Computer Science',
     'chemistry': 'Chemistry',
@@ -5355,10 +5500,23 @@ def _lesson_render_spec(level, subject, topic):
             },
         )
 
+    if _is_eursc_maths67(level, subject):
+        # European School S6-S7 maths (docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md): every topic is a lesson
+        name = eursc_maths67.template_name(topic)
+        try:
+            app.jinja_env.get_template(name)
+        except TemplateNotFound:
+            return None
+        return name, _maths67_topic_context(topic, topic_data)
+
     custom = f'{level}_{subject}_{topic}_lesson.html'
     try:
         app.jinja_env.get_template(custom)
         extra = {}
+        if _is_eursc_maths(level, subject):
+            # European School maths lessons (docs/EURSC_MATHS_S4_S5_PLAN.md, Phase 5): the pupil's course decides which
+            # sections are marked as the other course's, so the lesson gets the topic page's course context
+            extra.update(_eursc_maths_topic_context(topic, topic_data))
         if level == 'eursc' and subject == 'science' and topic == 'measurement':
             extra['ruler_fig'] = ruler_scale(4.7)
             extra['accuracy_fig'] = accuracy_targets()
@@ -5449,13 +5607,16 @@ def _lesson_render_spec(level, subject, topic):
 
 
 def _eursc_maths_topic_context(topic, cfg):
-    """The European School maths topic page (Phase 1; Phase 5 writes the lessons): what the syllabus asks in the
-    pupil's course, and the ways to practise it."""
+    """The European School maths topic context: the pupil's course, what the syllabus asks in it, and the ways to
+    practise it. The lessons (Phase 5) use it for the course switch and the other course's sections;
+    ``eursc_maths_topic.html`` (Phase 1) shows it for a topic that has no lesson."""
     view = _maths_course_view(f'/topic/eursc/maths/{topic}')
     courses = cfg.get('courses', ())
     course = view['current'] if view['current'] in courses else courses[0]
     lines = [ln['text'] for ln in eursc_maths.syllabus_lines(topic, course)]
     year = cfg['placement'][course]
+    lesson_courses = [{'id': c, 'short': eursc_maths_course.SHORT[c], 'label': eursc_maths_course.LABELS[c],
+                       'year': YEAR_LABELS.get(cfg['placement'][c], cfg['placement'][c].upper())} for c in courses]
     return {
         'topic_cfg': cfg,
         'level': 'eursc',
@@ -5467,7 +5628,28 @@ def _eursc_maths_topic_context(topic, cfg):
         'year_label': YEAR_LABELS.get(year, year.upper()),
         'syllabus_lines': lines,
         'maths_course': view,
+        'lesson_courses': lesson_courses,
         'supports_lesson_quiz': _lesson_quiz_available('eursc', 'maths', topic),
+    }
+
+
+def _maths67_topic_context(topic, cfg):
+    """An S6-S7 lesson's context: its course and year, its syllabus lines and its practice (partials/eursc_maths67_lesson
+    .html reads it)."""
+    course = cfg['courses'][0]
+    year = cfg['placement'][course]
+    return {
+        'topic_cfg': cfg,
+        'level': 'eursc',
+        'subject': 'maths67',
+        'topic': topic,
+        'course': course,
+        'course_short': eursc_maths67.SHORT[course],
+        'course_label': eursc_maths67.LABELS[course],
+        'year_label': YEAR_LABELS.get(year, year.upper()),
+        'syllabus_lines': [line.text for line in eursc_maths67.syllabus_lines(topic)],
+        'supports_lesson_quiz': _lesson_quiz_available('eursc', 'maths67', topic),
+        'quick_check': lambda item_id: eursc_maths67.bank.quick_check(topic, item_id),
     }
 
 
@@ -5932,7 +6114,7 @@ _TOPIC_SUBJECT_ORDER = {
     'gcse': ('maths', 'physics', 'cs'),
     'alevel': ('physics',),
     'myp': ('chemistry',),
-    'eursc': ('science', 'maths'),
+    'eursc': ('science', 'maths', 'maths67'),
 }
 
 
@@ -5973,6 +6155,43 @@ def _eursc_maths_topic_group(topics):
     }
 
 
+def _eursc_maths67_topic_group(topics):
+    """The European School S6-S7 maths group of /topics for the pupil's course: its lessons by year (S6, then S7) in
+    syllabus order; the other course's lessons are hidden (docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md, section 7)."""
+    view = _maths67_course_view('/topics#topics-eursc-maths67')
+    course = view['current']
+    items = []
+    for slug, cfg in iter_topics(topics):
+        if course not in cfg.get('courses', ()):
+            continue
+        year = cfg['placement'][course]
+        items.append({
+            'slug': slug,
+            'name': cfg['name'],
+            'level': 'eursc',
+            'subject': 'maths67',
+            'url': f'/topic/eursc/maths67/{slug}',
+            'order': cfg.get('order'),
+            'prereqs': [],
+            'year': year,
+            'year_label': YEAR_LABELS.get(year, year.upper()),
+            'unit_code': '',
+            'unit_name': cfg.get('unit_name'),
+            'syllabus_ref': None,
+        })
+    items.sort(key=lambda t: (t['year'], t['order']))
+    for position, item in enumerate(items, start=1):
+        item['order'] = position
+    return {
+        'title': f"{LEVEL_LABELS['eursc']} {SUBJECT_LABELS['maths67']} S6–S7 ({view['label']})",
+        'level': 'eursc',
+        'subject': 'maths67',
+        'style_subject': 'maths',
+        'topics': items,
+        'maths_course': view,
+    }
+
+
 def _eursc_ibl_path_topics():
     items = []
     for slug, page in IBL_PAGES.items():
@@ -6007,6 +6226,9 @@ def _build_topic_groups():
                 continue
             if _is_eursc_maths(level, subject):
                 groups.append(_eursc_maths_topic_group(topics))
+                continue
+            if _is_eursc_maths67(level, subject):
+                groups.append(_eursc_maths67_topic_group(topics))
                 continue
             items = [
                 {
@@ -6142,6 +6364,8 @@ def _generator_topic_options():
                 continue
             topics = subjects.get(subject) or {}
             course = eursc_maths_course.current_course() if _is_eursc_maths(level, subject) else None
+            if _is_eursc_maths67(level, subject):
+                course = _request_maths67_course() or eursc_maths67.DEFAULT_COURSE
             for slug, cfg in iter_topics(topics):
                 if slug == 'es0_fixture':
                     continue
@@ -6177,6 +6401,7 @@ def _get_topic_index():
             group = (
                 f"{LEVEL_LABELS.get(level, level.title())} "
                 f"{SUBJECT_LABELS.get(subject, subject.title())}"
+                f"{' S6–S7' if subject == 'maths67' else ''}"
             )
             for slug, cfg in iter_topics(topics):
                 items.append({
@@ -6234,6 +6459,25 @@ def _search_topics(query, limit=8):
     return ranked
 
 
+def _topic_jump_rows(groups):
+    """The subject links at the top of /topics: one row per curriculum, its subjects in page order, so the sections
+    further down the page are seen (a link scrolls to its section; u4.js)."""
+    rows = []
+    for group in groups:
+        level_label = LEVEL_LABELS.get(group['level'], group['level'].upper())
+        title = group['title']
+        label = title[len(level_label) + 1:] if title.startswith(level_label + ' ') else title
+        if not rows or rows[-1]['level'] != group['level']:
+            rows.append({'level': group['level'], 'label': level_label, 'links': []})
+        rows[-1]['links'].append({
+            'id': f"topics-{group['level']}-{group['subject']}",
+            'label': label,
+            'subject': group.get('style_subject') or group['subject'],
+            'count': group.get('topic_count', len(group['topics'])),
+        })
+    return rows
+
+
 @app.route('/topics')
 def topics_index():
     groups = _build_topic_groups()
@@ -6242,7 +6486,7 @@ def topics_index():
         with get_db() as conn:
             statuses = topic_status_map(conn, current_user.id)
     _annotate_topic_path_groups(groups, statuses)
-    return render_template('topics.html', topic_groups=groups)
+    return render_template('topics.html', topic_groups=groups, topic_jump_rows=_topic_jump_rows(groups))
 
 
 # Sandbox review page for Plan A/B/C auto-grade variants.
@@ -12672,23 +12916,24 @@ def study_pair_end():
 @login_required
 def qotd_page():
     day_key = current_day_key()
-    try:
-        daily = get_daily_question(day_key=day_key)
-    except ValueError:
-        return 'No daily question available', 503
-
-    problem = daily['problem']
-    correct_answer = (problem.get('correct_answer') or '').strip().upper()[:1]
-
     if request.method == 'POST':
         if not _validate_csrf(request.form.get('csrf_token')):
             flash_for('qotd_page', 'Your session expired.', 'error')
             return redirect(url_for('qotd_page'))
         letter = (request.form.get('answer') or '').strip().upper()[:1]
-        correct = letter == correct_answer
         with get_db() as conn:
+            # Marked against the question the form showed, even if the pupil switched course since. A form with no
+            # track was shown before tracks, with the old site-wide question (saved with no track).
+            posted = request.form.get('track')
+            track = LEGACY_TRACK if posted is None else _qotd_answer_track(conn, posted)
             try:
-                record_qotd_answer(conn, current_user.id, day_key, letter, correct)
+                daily = daily_question(conn, day_key=day_key, track=track)
+            except ValueError:
+                return 'No daily question available', 503
+            correct = letter == (daily['problem'].get('correct_answer') or '').strip().upper()[:1]
+            try:
+                record_qotd_answer(conn, current_user.id, day_key, letter, correct,
+                                   track=None if track == LEGACY_TRACK else track)
             except ValueError:
                 flash_for('qotd_page', 'You already answered today.', 'error')
             else:
@@ -12701,7 +12946,11 @@ def qotd_page():
 
     popped = session.pop('qotd_pop', None) == day_key
     with get_db() as conn:
-        attempt = get_user_attempt(conn, current_user.id, day_key)
+        try:
+            daily, attempt = viewer_daily(conn, current_user.id, day_key=day_key)
+        except ValueError:
+            return 'No daily question available', 503
+        track = daily_track_for(conn, current_user.id)
         week_dots = viewer_week_dots(conn, current_user.id)
         board = (request.args.get('board') or 'today').strip().lower()
         if board not in ('today', 'week'):
@@ -12718,12 +12967,42 @@ def qotd_page():
         daily=daily,
         attempt=attempt,
         leaderboard=leaderboard,
-        problem=problem,
+        problem=daily['problem'],
+        track=track,
+        track_choices=track_choices(),
         board=board,
         week_day_keys=week_day_keys,
         week_dots=week_dots,
         pop_today=bool(popped and attempt),
     )
+
+
+def _qotd_answer_track(conn, posted):
+    """The track an answer is marked on: the one the question was shown for, else the pupil's track now."""
+    posted = (posted or '').strip()
+    return posted if posted in daily_tracks() else daily_track_for(conn, current_user.id)
+
+
+@app.post('/qotd/track')
+@login_required
+def qotd_track():
+    """The Daily page's course switch (docs/EURSC_MATHS_S4_S5_PLAN.md, section 18)."""
+    if not _validate_csrf(request.form.get('csrf_token')):
+        flash_for('qotd_page', 'Your session expired.', 'error')
+        return redirect(url_for('qotd_page'))
+    track = (request.form.get('track') or '').strip()
+    if track not in daily_tracks():
+        flash_for('qotd_page', 'Choose a course from the list.', 'error')
+        return redirect(url_for('qotd_page'))
+    with get_db() as conn:
+        set_daily_track(conn, current_user.id, track)
+        answered = get_user_attempt(conn, current_user.id, current_day_key()) is not None
+    label = daily_tracks()[track]['label']
+    if answered:
+        flash_for('qotd_page', f'From tomorrow your question comes from {label}.', 'success')
+    else:
+        flash_for('qotd_page', f'Your question now comes from {label}.', 'success')
+    return redirect(url_for('qotd_page'))
 
 
 @app.get('/api/v1/challenges')
@@ -12948,6 +13227,8 @@ def _qotd_json(daily, attempt):
     body = {
         'ok': True,
         'day_key': daily['day_key'],
+        'track': daily.get('track'),
+        'track_label': daily.get('track_label') or '',
         'level': daily['level'],
         'subject': daily['subject'],
         'topic': daily['topic'],
@@ -12973,11 +13254,10 @@ def _qotd_json(daily, attempt):
 def api_v1_qotd_today():
     day_key = current_day_key()
     try:
-        daily = get_daily_question(day_key=day_key)
+        with get_db() as conn:
+            daily, attempt = viewer_daily(conn, current_user.id, day_key=day_key)
     except ValueError:
         return _api_error('No question today', 503, 'unavailable')
-    with get_db() as conn:
-        attempt = get_user_attempt(conn, current_user.id, day_key)
     return jsonify(_qotd_json(daily, attempt))
 
 
@@ -12991,8 +13271,12 @@ def api_v1_qotd_answer():
     if not letter:
         return _api_error('answer is required', 400, 'invalid_field')
     day_key = current_day_key()
+    posted_track = payload.get('track')
     try:
-        daily = get_daily_question(day_key=day_key)
+        with get_db() as conn:
+            # optional 'track': the one /api/v1/qotd/today gave, so a course switch in between changes nothing
+            track = _qotd_answer_track(conn, posted_track if isinstance(posted_track, str) else None)
+            daily = daily_question(conn, day_key=day_key, track=track)
     except ValueError:
         return _api_error('No question today', 503, 'unavailable')
     problem = daily['problem']
@@ -13000,7 +13284,7 @@ def api_v1_qotd_answer():
     correct = letter == correct_answer
     with get_db() as conn:
         try:
-            record_qotd_answer(conn, current_user.id, day_key, letter, correct)
+            record_qotd_answer(conn, current_user.id, day_key, letter, correct, track=track)
         except ValueError:
             return _api_error('Already answered today', 409, 'already_answered')
     _record_study_activity(current_user.id)

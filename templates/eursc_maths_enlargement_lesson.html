@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Enlargement – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Enlarging and reducing a figure from a centre with a scale factor, finding the scale factor of models and maps, and what an enlargement keeps the same.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.G05 6p.s4.G05">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Centre and scale factor</summary>
+  <div class="lesson-section-body">
+    <p>An enlargement with centre O and scale factor k sends each point P to the point P′ on the line OP with \(OP' = k \cdot OP\).</p>
+    <ul>
+      <li>k &gt; 1 makes the figure larger; 0 &lt; k &lt; 1 makes it smaller (a reduction).</li>
+      <li>A negative k puts the image on the other side of O.</li>
+    </ul>
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="384" viewBox="0 0 320 200" role="img" aria-label="A small triangle and its image after an enlargement with scale factor 2 from the centre O; lines from O pass through matching vertices.">
+        <circle cx="30" cy="170" r="4" fill="currentColor"/>
+        <text x="16" y="190" font-size="13" fill="currentColor">O</text>
+        <polygon points="90,140 150,140 110,100" fill="#1a6fa8" fill-opacity="0.25" stroke="#1a6fa8" stroke-width="2"/>
+        <polygon points="150,110 270,110 190,30" fill="#a13544" fill-opacity="0.15" stroke="#a13544" stroke-width="2"/>
+        <line x1="30" y1="170" x2="270" y2="110" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="30" y1="170" x2="190" y2="30" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="30" y1="170" x2="150" y2="110" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="85" y="105" font-size="13" text-anchor="end" fill="currentColor">original</text>
+        <text x="232" y="64" font-size="13" fill="currentColor">image, k = 2</text>
+      </svg>
+    </figure>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> Centre C(1, 1), k = 2, P(3, 2). From C to P is 2 right and 1 up; doubled, 4 right and 2 up, so P′ = (5, 3). With centre (0, 0) just multiply the coordinates: (2, 1) goes to (6, 3) for k = 3.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Centre (0, 0), scale factor \(\frac{1}{2}\). What is the image of (8, −6)?</p>
+        <button class="btn mcq-btn" data-letter="A">(16, −12)</button>
+        <button class="btn mcq-btn" data-letter="B">(4, −3)</button>
+        <button class="btn mcq-btn" data-letter="C">(8.5, −5.5)</button>
+        <button class="btn mcq-btn" data-letter="D">(4, 3)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.G06 6p.s4.G05">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>The scale factor of models and maps</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(k = \frac{\text{image length}}{\text{original length}}\) (both in the same unit)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> A map at 1 : 25 000 has \(k = \frac{1}{25\,000}\). 4 cm on the map is \(4 \times 25\,000 = 100\,000\) cm = 1 km on the ground.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>A model car is 12 cm long; the real car is 4.2 m long. What is the scale of the model?</p>
+        <button class="btn mcq-btn" data-letter="A">1 : 350</button>
+        <button class="btn mcq-btn" data-letter="B">1 : 3.5</button>
+        <button class="btn mcq-btn" data-letter="C">1 : 42</button>
+        <button class="btn mcq-btn" data-letter="D">1 : 35</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.G07 6p.s4.G05">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>What an enlargement keeps</summary>
+  <div class="lesson-section-body">
+    <ul>
+      <li>Angles stay the same size, so the image has the same shape.</li>
+      <li>A line goes to a parallel line; parallel lines stay parallel.</li>
+      <li>Ratios of lengths stay the same: a midpoint goes to the midpoint of the image.</li>
+      <li>Every length is multiplied by \(|k|\).</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Triangle ABC is enlarged with scale factor 3. Angle A is 40°. How large is the matching angle A′?</p>
+        <button class="btn mcq-btn" data-letter="A">120°</button>
+        <button class="btn mcq-btn" data-letter="B">13.3°</button>
+        <button class="btn mcq-btn" data-letter="C">40°</button>
+        <button class="btn mcq-btn" data-letter="D">43°</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.G05" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Areas and volumes <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>Lengths are multiplied by k, areas by \(k^2\) and volumes by \(k^3\).</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> A photo enlarged with k = 2 needs 4 times the paper. A box with every edge doubled holds 8 times as much.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>A solid of volume 10 cm³ is enlarged with scale factor 3. What is the new volume?</p>
+        <button class="btn mcq-btn" data-letter="A">270 cm³</button>
+        <button class="btn mcq-btn" data-letter="B">90 cm³</button>
+        <button class="btn mcq-btn" data-letter="C">30 cm³</button>
+        <button class="btn mcq-btn" data-letter="D">1000 cm³</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Enlargement</h4>
+      <ul>
+        <li>\(OP' = k \cdot OP\)</li>
+        <li>\(k = \) image ÷ original</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kept</h4>
+      <ul>
+        <li>Angles, parallel lines, ratios</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Changed</h4>
+      <ul>
+        <li>Lengths × k, areas × k², volumes × k³</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

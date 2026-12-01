@@ -63,10 +63,14 @@ def _seed(label, run):
 
 
 def _call(fn, seed, run, *args, **kwargs):
+    """``run`` walks hard-coded tables row by row (a reused slot and its GCSE twin must draw the same row); ``None``
+    keeps the real ``random.choice``, seeded, so the European School's own kinds see every row of their tables over the
+    runs (Phase 6 review: with 3 runs they only ever saw rows 0 to 2)."""
     state = {'row': run}
     original, choice = harness._make_choice(state)
     random.seed(seed)
-    random.choice = choice
+    if run is not None:
+        random.choice = choice
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             with verify_hook.recording() as sink:
@@ -78,8 +82,9 @@ def _call(fn, seed, run, *args, **kwargs):
 
 def generate(slot, run=0):
     """(problem, records) for a European School slot, generated for its course."""
+    native = slot.mode != 'mcq' and slot.name in EM._slots_by_name(slot.course, slot.slug) and is_native(slot)
     with maths_course.course(slot.course):
-        return _call(topics()[slot.slug]['func'], _seed(slot.label, run), run, slot.tier, slot.mode,
+        return _call(topics()[slot.slug]['func'], _seed(slot.label, run), None if native else run, slot.tier, slot.mode,
                      variant_name=slot.name)
 
 

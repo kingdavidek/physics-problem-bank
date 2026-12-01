@@ -1,0 +1,449 @@
+{#- 5p_graph_transformations: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F6_Graph_Transformations_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson">
+
+{{ S.hero("How f(x) + k, f(x + k), k · f(x) and f(k · x) move, stretch and reflect a graph, starting from completing the square; how to combine transformations; and how to use them for rational and trigonometric functions.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Vertex form as a transformation of y = x²", syllabus="5p.s6.AN09 5p.s6.AN08", checks=("vertex_form",),
+               graph=("explorer", "vertexT", "s6_m5_f6"),
+               caption="Change <i>a</i>, <i>h</i> and <i>k</i>. The vertex moves <i>h</i> to the right and <i>k</i> up; <i>a</i> stretches the parabola, and a negative <i>a</i> turns it upside down.", open=True) %}
+  <ul>
+  <li>If you are asked how the graph of a quadratic is obtained from <span style="white-space:nowrap"><i>y</i> = <i>x</i>²</span>, first write it in vertex form by completing the square.</li>
+  <li>If the number in front of <span style="white-space:nowrap"><i>x</i>²</span> is not 1, take it out of the <span style="white-space:nowrap"><i>x</i></span>-terms first (see the example).</li>
+  <li>Then read the transformations from the vertex form: a vertical stretch by factor <span style="white-space:nowrap"><i>a</i></span>, a move <span style="white-space:nowrap"><i>h</i></span> to the right and a move <span style="white-space:nowrap"><i>k</i></span> up.</li>
+  <li>A negative <span style="white-space:nowrap"><i>h</i></span> means a move to the left, and a negative <span style="white-space:nowrap"><i>k</i></span> a move down. A negative <span style="white-space:nowrap"><i>a</i></span> also turns the parabola upside down (a reflection, Key idea 4).</li>
+  <li>The vertex form also gives the vertex, the axis of symmetry and the range (see the box).</li>
+  </ul>
+  <div class="s67-key">\(y = a(x-h)^2+k\): vertex \((h,k)\)<br>axis of symmetry \(x = h\)<br>\(a>0\): range \([k,+\infty[\)    \(a&lt;0\): range \(]-\infty,k]\)<br>Completing the square: \(x^2+bx+c = \left( x+\frac{b}{2}\right)^2-\left( \frac{b}{2}\right)^2+c\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(3x^2+12x+5 = 3(x^2+4x)+5\)<br>\(= 3\big((x+2)^2-4\big)+5 =\) \(3(x+2)^2-7.\)</p>
+  <p>This is \(y = x^2\) stretched vertically by factor 3, moved 2 to the left and 7 down. Vertex \((-2,-7)\), axis of symmetry \(x = -2\), range \([-7,+\infty[.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> in \((x+2)^2\) the move is 2 to the <b>left</b>: here \(h = -2.\)</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write \(x^2+6x+4\) in vertex form and describe how its graph is obtained from \(y = x^2.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(x^2+6x+4 =\) \((x+3)^2-9+4 =\) \((x+3)^2-5\): move 3 to the left and 5 down. The vertex is \((-3,-5).\)</details></li>
+  <li>Write \(-x^2+4x+1\) in vertex form. Give the vertex and the range. 
+  <details class="s67-ans"><summary>Answer</summary>\(-(x^2-4x)+1 =\) \(-\big((x-2)^2-4\big)+1 =\) \(-(x-2)^2+5.\) Vertex \((2,5)\), a maximum; range \(]-\infty,5].\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Moving a graph: f(x) + k and f(x + k)", syllabus="5p.s6.AN09", checks=("translation",),
+               graph=("explorer", "moveT", "s6_m5_f6"),
+               caption="Change <i>k</i> and choose outside or inside. Follow M and N: outside moves them up or down, inside moves them left or right, the opposite way to the sign of <i>k</i>.") %}
+  <ul>
+  <li>A number added outside the bracket, <span style="white-space:nowrap"><i>f</i>(<i>x</i>) + <i>k</i></span>, moves the graph up by <span style="white-space:nowrap"><i>k</i></span> (down if <span style="white-space:nowrap"><i>k</i></span> is negative).</li>
+  <li>A number added to <span style="white-space:nowrap"><i>x</i></span> inside the bracket, <span style="white-space:nowrap"><i>f</i>(<i>x</i> + <i>k</i>)</span>, moves the graph to the left by <span style="white-space:nowrap"><i>k</i></span> (to the right if <span style="white-space:nowrap"><i>k</i></span> is negative). A move is also called a translation.</li>
+  <li>This is the rule for the whole lesson: a number outside the bracket acts on <span style="white-space:nowrap"><i>y</i></span> as it is written; a number inside the bracket acts on <span style="white-space:nowrap"><i>x</i></span> the opposite way.</li>
+  <li>If you are asked where a point goes, apply the rule in the box to its coordinates.</li>
+  </ul>
+  <div class="s67-key">Each point \((x,y)\) of the graph moves to:<br>\(y = f(x)+k\): up <i>k</i>,  \((x,y)\to(x,\,y+k)\)<br>\(y = f(x+k)\): <b>left</b> <i>k</i>,  \((x,y)\to(x-k,\,y)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The graph of f has a maximum at \((1,4).\)</p>
+  <p>On \(y = f(x+3)\) it moves 3 to the left, to \((-2,4).\) On \(y = f(x)-1\) it moves 1 down, to \((1,3).\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(f(x-2)\) moves the graph 2 to the <b>right</b>, not to the left.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Describe the transformation from \(y = f(x)\) to \(y = f(x+5)-1.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(+5\) inside: move 5 to the left. \(-1\) outside: move 1 down.</details></li>
+  <li>The point \((4,-1)\) is on the graph of f. Give the new point on the graph of \(y = f(x-3)+2.\) 
+  <details class="s67-ans"><summary>Answer</summary>3 to the right and 2 up: \((4+3,\,-1+2) = (7,1).\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Stretching a graph: k · f(x) and f(k · x)", syllabus="5p.s6.AN09", checks=("stretch",),
+               graph=("explorer", "stretchT", "s6_m5_f6"),
+               caption="Change <i>k</i> and choose outside or inside. Outside makes the graph taller or flatter; inside makes it narrower or wider. Watch which points do not move.") %}
+  <ul>
+  <li>A number multiplying outside the bracket, <span style="white-space:nowrap"><i>k</i> · <i>f</i>(<i>x</i>)</span>, stretches the graph vertically by factor <span style="white-space:nowrap"><i>k</i></span>: every <span style="white-space:nowrap"><i>y</i></span>-value is multiplied by <span style="white-space:nowrap"><i>k</i></span>.</li>
+  <li>A number multiplying <span style="white-space:nowrap"><i>x</i></span> inside the bracket, <span style="white-space:nowrap"><i>f</i>(<i>k</i> · <i>x</i>)</span>, stretches the graph horizontally by factor 1/<span style="white-space:nowrap"><i>k</i></span>: every <span style="white-space:nowrap"><i>x</i></span>-value is divided by <span style="white-space:nowrap"><i>k</i></span>.</li>
+  <li>A factor bigger than 1 makes the graph taller (outside) or narrower (inside). A factor between 0 and 1 makes it flatter or wider.</li>
+  </ul>
+  <div class="s67-key">\(y = k\cdot f(x)\): vertical stretch, factor \(k\),  \((x,y)\to(x,\,ky)\)<br>\(y = f(k\cdot x)\): horizontal stretch, factor \(\frac{1}{k}\),  \((x,y)\to\left( \frac{x}{k},\,y\right)\)<br>(here \(k\ne 0\))</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The graph of f passes through \((4,-2).\)</p>
+  <p>On \(y = 3f(x)\) the \(y\)-value is multiplied by 3: \((4,-6).\) On \(y = f\left( \frac{1}{2}x\right)\) the \(x\)-value is divided by \(\frac{1}{2}\), so it doubles: \((8,-2).\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(f(2x)\) makes the graph <b>narrower</b>, not wider. Its \(x\)-intercepts (also called zeros) are those of f divided by 2.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The graph of f has \(x\)-intercepts \(-4\) and \(6.\) Give the \(x\)-intercepts of \(y = f(2x)\) and of \(y = 5f(x).\) 
+  <details class="s67-ans"><summary>Answer</summary>\(f(2x)\): \(-4\div 2 = -2\) and \(6\div 2 = 3.\) \(5f(x)\): still \(-4\) and \(6\) (a vertical stretch does not move them).</details></li>
+  <li>The point \((6,3)\) is on the graph of f. Give the new point on \(y = f(3x)\) and on \(y = \frac{1}{2}f(x).\) 
+  <details class="s67-ans"><summary>Answer</summary>\(\left( \frac{6}{3},\,3\right) = (2,3)\) and \(\left( 6,\,\frac{3}{2}\right) .\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Reflecting a graph: −f(x) and f(−x)", syllabus="5p.s6.AN09 5p.s6.AN08", checks=("reflection",),
+               graph=("explorer", "reflectT", "s6_m5_f6"),
+               caption="Choose outside or inside and make <i>k</i> negative. Outside reflects the graph in the <i>x</i>-axis, inside in the <i>y</i>-axis. Watch what happens to the maximum M.") %}
+  <ul>
+  <li>A minus sign outside the bracket, <span style="white-space:nowrap">−<i>f</i>(<i>x</i>)</span>, reflects the graph in the <span style="white-space:nowrap"><i>x</i></span>-axis: every <span style="white-space:nowrap"><i>y</i></span>-value changes sign.</li>
+  <li>A minus sign in front of <span style="white-space:nowrap"><i>x</i></span>, <span style="white-space:nowrap"><i>f</i>(−<i>x</i>)</span>, reflects the graph in the <span style="white-space:nowrap"><i>y</i></span>-axis: every <span style="white-space:nowrap"><i>x</i></span>-value changes sign.</li>
+  <li>If <span style="white-space:nowrap"><i>k</i></span> is negative, <span style="white-space:nowrap"><i>k</i> · <i>f</i>(<i>x</i>)</span> is a vertical stretch by the size of <span style="white-space:nowrap"><i>k</i></span> and a reflection in the <span style="white-space:nowrap"><i>x</i></span>-axis. In the same way, <span style="white-space:nowrap"><i>f</i>(<i>k</i> · <i>x</i>)</span> is a horizontal stretch and a reflection in the <span style="white-space:nowrap"><i>y</i></span>-axis.</li>
+  <li data-origin="added">A reflection in the line \(y = x\) swaps the coordinates, <span class="s67-nw">\((x,y)\to(y,x)\):</span> it gives the graph of the inverse function (see the lesson on inverse functions).</li>
+  </ul>
+  <div class="s67-key">\(y = -f(x)\): reflection in the \(x\)-axis,  \((x,y)\to(x,\,-y)\)<br>\(y = f(-x)\): reflection in the \(y\)-axis,  \((x,y)\to(-x,\,y)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The graph of f passes through \((3,1).\)</p>
+  <p>On \(y = -3f(x)\): \((3,-3)\), three times as far from the \(x\)-axis and on the other side. On \(y = f(-x)\): \((-3,1).\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a reflection in the \(x\)-axis turns a maximum into a minimum, and a minimum into a maximum.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The graph of f has a minimum at \((-1,-4).\) Where is this point on \(y = -f(x)\), and what kind of point is it there? 
+  <details class="s67-ans"><summary>Answer</summary>\((x,y)\to(x,-y)\): \((-1,4).\) It is a maximum.</details></li>
+  <li>Give the point that \((2,-5)\) goes to on \(y = f(-x).\) 
+  <details class="s67-ans"><summary>Answer</summary>\((x,y)\to(-x,y)\): \((-2,-5).\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Combining transformations: take b out of the bracket first", syllabus="5p.s6.AN09", checks=("combined",),
+               graph=("explorer", "combineT", "s6_m5_f6"),
+               caption="Change <i>b</i> and <i>c</i>, and choose step 1 or step 2. Step 1 stretches the graph; step 2 moves it by <i>c</i>/<i>b</i>, not by <i>c</i>. The dashed orange graph shows the wrong move.") %}
+  <ul>
+  <li>If you are asked to describe <span style="white-space:nowrap"><i>y</i> = <i>a</i> · <i>f</i>(<i>bx</i> + <i>c</i>) + <i>d</i></span> as transformations of <span style="white-space:nowrap"><i>y</i> = <i>f</i>(<i>x</i>)</span>, in order:</li>
+  <li><b>Step 1:</b> take <span style="white-space:nowrap"><i>b</i></span> out of the bracket (first formula in the box).</li>
+  <li><b>Step 2:</b> inside the bracket, first stretch horizontally by factor 1/<span style="white-space:nowrap"><i>b</i></span>, then move left or right as in Key idea 2.</li>
+  <li><b>Step 3:</b> outside the bracket, first stretch vertically by factor <span style="white-space:nowrap"><i>a</i></span>, then move up or down.</li>
+  <li>If you are given the transformations and asked for the equation, build it the same way, in the form of the second formula.</li>
+  <li>To check, follow one point with the formula in the box.</li>
+  </ul>
+  <div class="s67-key">\(f(bx+c) = f\left( b\left( x+\frac{c}{b}\right) \right)\)<br>\(y = a\,f\big(b(x-h)\big)+k\):  \((x_0,y_0)\to\left( \frac{x_0}{b}+h,~ay_0+k\right)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(y =\) \(f(3x+6) =\) \(f\big(3(x+2)\big).\)</p>
+  <p>First a horizontal stretch by factor \(\frac{1}{3}\), then a move 2 to the left (not 6). The point \((3,1)\) goes to \(\left( \frac{3}{3}-2,~1\right) = (-1,1).\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> take <i>b</i> out first: \(f(3x+6)\) is a move of 2, not 6.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Describe \(y = f(2x+2)-3\) as transformations of \(y = f(x)\), in order. 
+  <details class="s67-ans"><summary>Answer</summary>\(y = f\big(2(x+1)\big)-3\): a horizontal stretch by factor \(\frac{1}{2}\), a move 1 to the left, then a move 3 down.</details></li>
+  <li>The point \((4,1)\) is on the graph of f. Give the new point on \(y = 2f\big(2(x+1)\big)-3.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(b = 2\), \(h = -1\), \(a = 2\), \(k = -3\): \(\left( \frac{4}{2}-1,~2\cdot 1-3\right) = (1,-1).\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(6, "Rational functions: y = 1/x moved and stretched", syllabus="5p.s6.AN08 5p.s6.AN09", checks=("rational_transform",),
+               graph=("explorer", "hyperT", "s6_m5_f6"),
+               caption="Change <i>m</i>, <i>h</i> and <i>k</i>. The asymptotes (dashed) move with the hyperbola; the readout gives their equations, the domain and the range.") %}
+  <ul>
+  <li>Every function <span style="white-space:nowrap"><i>y</i> = (<i>ax</i> + <i>b</i>)/(<i>cx</i> + <i>d</i>)</span> with <span style="white-space:nowrap"><i>c</i> ≠ 0</span> is the graph of <span style="white-space:nowrap"><i>y</i> = 1/<i>x</i></span> stretched and moved. (If the top is a multiple of the bottom, it is only a horizontal line.)</li>
+  <li>If you are asked how its graph is obtained from <span style="white-space:nowrap"><i>y</i> = 1/<i>x</i></span>:</li>
+  <li><b>Step 1:</b> write the top as a number times the bottom, plus a remainder (see the example).</li>
+  <li><b>Step 2:</b> split the fraction to get the form in the box.</li>
+  <li><b>Step 3:</b> stretch vertically by factor <span style="white-space:nowrap"><i>m</i></span>, move <span style="white-space:nowrap"><i>h</i></span> to the right and <span style="white-space:nowrap"><i>k</i></span> up.</li>
+  <li>The asymptotes move with the graph. The domain is every <span style="white-space:nowrap"><i>x</i></span> except <span style="white-space:nowrap"><i>h</i></span>; the range is every <span style="white-space:nowrap"><i>y</i></span> except <span style="white-space:nowrap"><i>k</i></span>.</li>
+  </ul>
+  <div class="s67-key">\(y = \frac{m}{x-h}+k\): asymptotes \(x = h\) and \(y = k\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(\frac{2x+5}{x+1} =\) \(\frac{2(x+1)+3}{x+1} =\) \(2+\frac{3}{x+1}.\)</p>
+  <p>This is \(y = \frac{1}{x}\) stretched vertically by factor 3, moved 1 to the left and 2 up. The asymptotes are \(x = -1\) and \(y = 2.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the horizontal asymptote is \(y = k\), the number added, not the number on top of the fraction.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write \(\frac{4x-5}{x-2}\) in the form \(\frac{m}{x-h}+k\) and give its asymptotes. 
+  <details class="s67-ans"><summary>Answer</summary>\(\frac{4(x-2)+3}{x-2} = 4+\frac{3}{x-2}.\) Asymptotes \(x = 2\) and \(y = 4.\)</details></li>
+  <li>Give the domain and the range of \(y = \frac{5}{x+3}-1.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(h = -3\), \(k = -1.\) Domain: every \(x\) except \(-3.\) Range: every \(y\) except \(-1.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 7 -#}
+{% call S.idea(7, "Sine and cosine graphs: amplitude, period, move and range", syllabus="5p.s6.AN08 5p.s6.AN09", checks=("trig_transform",),
+               graph=("explorer", "trigT", "s6_m5_f6"),
+               caption="Change λ, <i>a</i>, <i>b</i> and <i>c</i>, and choose sin or cos. The dashed line is the midline; the readout gives the amplitude, the period, the move and the range.") %}
+  <ul>
+  <li><span style="white-space:nowrap"><i>y</i> = λ sin(<i>ax</i> + <i>b</i>) + <i>c</i></span> and <span style="white-space:nowrap"><i>y</i> = λ cos(<i>ax</i> + <i>b</i>) + <i>c</i></span> are the graphs of sin <span style="white-space:nowrap"><i>x</i></span> and cos <span style="white-space:nowrap"><i>x</i></span> transformed, as in Key idea 5.</li>
+  <li>If you are asked for the amplitude, the period, the horizontal move or the range:</li>
+  <li><b>Step 1:</b> take <span style="white-space:nowrap"><i>a</i></span> out of the bracket.</li>
+  <li><b>Step 2:</b> read the values from the box.</li>
+  <li>The midline <span style="white-space:nowrap"><i>y</i> = <i>c</i></span> is the horizontal line halfway between the highest and the lowest values. The amplitude is the height of the wave above the midline. The period is the length of one full wave.</li>
+  <li>A negative <span style="white-space:nowrap">λ</span> also reflects the graph in the <span style="white-space:nowrap"><i>x</i></span>-axis.</li>
+  </ul>
+  <div class="s67-key">\(\lambda\sin(ax+b)+c =\) \(\lambda\sin\left( a\left( x+\frac{b}{a}\right) \right) +c\) (the same for cos)<br>amplitude \(|\lambda|\)    period \(\frac{2\pi}{|a|}\)    move \(\frac{b}{a}\) to the left<br>midline \(y = c\)    range \([c-|\lambda|,~c+|\lambda|]\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(y =\) \(2\sin(3x+\pi)-1 =\) \(2\sin\left( 3\left( x+\frac{\pi}{3}\right) \right) -1.\)</p>
+  <p>Amplitude 2, period \(\frac{2\pi}{3}\), a move \(\frac{\pi}{3}\) to the left, midline \(y = -1\), range \([-3,1].\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> if \(\frac{b}{a}\) is negative, the move is to the <b>right</b>: \(\sin(3x-\pi) = \sin\left( 3\left( x-\frac{\pi}{3}\right) \right)\) is \(\frac{\pi}{3}\) to the right, not π.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give the period and the range of \(y = 4\sin\left( \frac{x}{3}\right) -2.\) 
+  <details class="s67-ans"><summary>Answer</summary>Period \(\frac{2\pi}{1/3} = 6\pi.\) Range \([-2-4,\,-2+4] = [-6,2].\)</details></li>
+  <li>Give the amplitude and the horizontal move of \(y = -\cos\left( 2x+\frac{\pi}{2}\right) .\) 
+  <details class="s67-ans"><summary>Answer</summary>\(-\cos\left( 2\left( x+\frac{\pi}{4}\right) \right)\): amplitude \(|-1| = 1\), with a reflection in the \(x\)-axis; a move \(\frac{\pi}{4}\) to the left.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Describe the transformation", syllabus="5p.s6.AN09") %}
+  <p>Describe how the graph of \(y = f(x)\) is transformed to give:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(f(x)+3\)</li>
+  <li><b class="pl">(b)</b>\(f(x-4)\)</li>
+  <li><b class="pl">(c)</b>\(2f(x)\)</li>
+  <li><b class="pl">(d)</b>\(f(2x)\)</li>
+  <li><b class="pl">(e)</b>\(f(\tfrac{x}{3})\)</li>
+  <li><b class="pl">(f)</b>\(-2f(x)\)</li>
+  <li><b class="pl">(g)</b>\(f(-x)\)</li>
+  <li><b class="pl">(h)</b>\(f(x+1)-2\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) a move 3 up (b) a move 4 to the right (c) a vertical stretch by factor 2 (d) a horizontal stretch by factor \(\frac{1}{2}\) (e) a horizontal stretch by factor 3 (f) a vertical stretch by factor 2 and a reflection in the \(x\)-axis (g) a reflection in the \(y\)-axis (h) a move 1 to the left and 2 down</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">inside or outside the bracket</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Outside the bracket acts on \(y\) as written; inside acts on \(x\) the opposite way (Key ideas 2 to 4).</p></li>
+  <li class="part">(a) \(f(x)+3\)</li>
+  <li>
+  <p>A move 3 up.</p></li>
+  <li class="part">(b) \(f(x-4)\)</li>
+  <li>
+  <p>A move 4 to the right.</p></li>
+  <li class="part">(c) \(2f(x)\)</li>
+  <li>
+  <p>A vertical stretch by factor 2: every \(y\) is doubled.</p></li>
+  <li class="part">(d) \(f(2x)\)</li>
+  <li>
+  <p>A horizontal stretch by factor \(\frac{1}{2}\): every \(x\) is halved, so the graph is half as wide.</p></li>
+  <li class="part">(e) \(f\left( \frac{x}{3}\right)\)</li>
+  <li>
+  <p>\(\frac{x}{3} = \frac{1}{3}x\), so a horizontal stretch by factor 3: the graph is three times as wide.</p></li>
+  <li class="part">(f) \(-2f(x)\)</li>
+  <li>
+  <p>A vertical stretch by factor 2 and a reflection in the \(x\)-axis.</p></li>
+  <li class="part">(g) \(f(-x)\)</li>
+  <li>
+  <p>A reflection in the \(y\)-axis.</p></li>
+  <li class="part">(h) \(f(x+1)-2\)</li>
+  <li>
+  <p>A move 1 to the left and 2 down.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Follow the points", syllabus="5p.s6.AN09") %}
+  <p>The graph of \(f\) has a maximum at \((2,5)\) and passes through \((0,1)\). Give the new coordinates of both points on the graph of:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(f(x)-3\)</li>
+  <li><b class="pl">(b)</b>\(f(x+2)\)</li>
+  <li><b class="pl">(c)</b>\(3f(x)\)</li>
+  <li><b class="pl">(d)</b>\(f(2x)\)</li>
+  <li><b class="pl">(e)</b>\(-f(x)\)</li>
+  <li><b class="pl">(f)</b>\(2f(x-1)+3\)</li></ul>
+  <p style="margin-top:3px">In (e), what kind of point does the maximum become?</p>
+  {% call S.reveal("Answers") %}<p>(a) \((2,2)\) and \((0,-2)\) (b) \((0,5)\) and \((-2,1)\) (c) \((2,15)\) and \((0,3)\) (d) \((1,5)\) and \((0,1)\) (e) \((2,-5)\) and <span class="s67-nw">\((0,-1)\);</span> the maximum becomes a minimum (f) \((3,13)\) and \((1,5)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">new coordinates of points</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Apply the rule from the box to the maximum \((2,5)\) and to the point \((0,1).\)</p></li>
+  <li class="part">(a) \(f(x)-3\)</li>
+  <li>
+  <p>\((x,y)\to(x,\,y-3)\): \((2,2)\) and \((0,-2).\)</p></li>
+  <li class="part">(b) \(f(x+2)\)</li>
+  <li>
+  <p>\((x,y)\to(x-2,\,y)\): \((0,5)\) and \((-2,1).\)</p></li>
+  <li class="part">(c) \(3f(x)\)</li>
+  <li>
+  <p>\((x,y)\to(x,\,3y)\): \((2,15)\) and \((0,3).\)</p></li>
+  <li class="part">(d) \(f(2x)\)</li>
+  <li>
+  <p>\((x,y)\to\left( \frac{x}{2},\,y\right)\): \((1,5)\) and \((0,1).\) The point on the \(y\)-axis does not move.</p></li>
+  <li class="part">(e) \(-f(x)\)</li>
+  <li>
+  <p>\((x,y)\to(x,\,-y)\): \((2,-5)\) and \((0,-1).\)</p></li>
+  <li class="part">(f) \(2f(x-1)+3\)</li>
+  <li>
+  <p>Move 1 to the right, then stretch vertically by factor 2 and move 3 up: \((x,y)\to(x+1,\,2y+3).\)</p>
+  <p>\((2,5)\to(3,\,2\cdot 5+3) = (3,13)\) and \((0,1)\to(1,\,2\cdot 1+3) = (1,5).\)</p></li>
+  <li class="part">The maximum in (e)</li>
+  <li>
+  <p>The reflection in the \(x\)-axis turns the graph upside down, so \((2,-5)\) is a <b>minimum</b>.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Sketching transformed graphs", syllabus="5p.s6.AN09") %}
+  <p>The graph of \(f\) is made of straight segments through \((-2,0)\), \((0,2)\), \((2,-2)\) and \((3,0)\), for \(-2\le x\le 3.\)</p>
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/5p_graph_transformations_q3.svg' %}</figure>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Sketch \(g(x) = f(x-1)+2\).</li>
+  <li><b class="pl">(b)</b>Sketch \(h(x) = -f(x)\).</li>
+  <li><b class="pl">(c)</b>Sketch \(p(x) = f(2x)\) and give its \(x\)-intercepts.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) join <span class="s67-nw">\((-1,2)\),</span> <span class="s67-nw">\((1,4)\),</span> \((3,0)\) and \((4,2)\) (b) join <span class="s67-nw">\((-2,0)\),</span> <span class="s67-nw">\((0,-2)\),</span> \((2,2)\) and \((3,0)\) (c) join <span class="s67-nw">\((-1,0)\),</span> <span class="s67-nw">\((0,2)\),</span> \((1,-2)\) and <span class="s67-nw">\((1.5,0)\);</span> \(x\)-intercepts <span class="s67-nw">\(-1\),</span> \(\frac{1}{2}\) and \(\frac{3}{2}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">move the corner points</p>
+  <ol class="s67-steps">
+  <li>
+  <p>The graph is made of straight segments, so move the four corner points and join them with straight segments.</p></li>
+  <li class="part">(a) \(g(x) = f(x-1)+2\)</li>
+  <li>
+  <p>1 to the right and 2 up: \((x,y)\to(x+1,\,y+2).\)</p>
+  <p>Join \((-1,2)\), \((1,4)\), \((3,0)\) and \((4,2)\), for \(-1\le x\le 4.\)</p></li>
+  <li class="part">(b) \(h(x) = -f(x)\)</li>
+  <li>
+  <p>Reflection in the \(x\)-axis: \((x,y)\to(x,\,-y).\)</p>
+  <p>Join \((-2,0)\), \((0,-2)\), \((2,2)\) and \((3,0)\), for \(-2\le x\le 3.\)</p></li>
+  <li class="part">(c) \(p(x) = f(2x)\)</li>
+  <li>
+  <p>Horizontal stretch by factor \(\frac{1}{2}\): \((x,y)\to\left( \frac{x}{2},\,y\right) .\)</p>
+  <p>Join \((-1,0)\), \((0,2)\), \((1,-2)\) and \((1.5,0)\), for \(-1\le x\le 1.5.\)</p></li>
+  <li>
+  <p>The \(x\)-intercepts of f are \(-2\), \(1\) (halfway between \((0,2)\) and \((2,-2)\)) and \(3.\)</p>
+  <p>Divide them by 2: the \(x\)-intercepts of p are \(-1\), \(\frac{1}{2}\) and \(\frac{3}{2}.\)</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Order matters", syllabus="5p.s6.AN09") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Describe \(y = f(2x-4)\) as two transformations of \(y = f(x)\), in order. Give the new coordinates of the maximum \((2,5)\).</li>
+  <li><b class="pl">(b)</b>The graph of \(y = x^2\) is stretched horizontally by factor \(\tfrac{1}{2}\), then moved 3 to the right. Find its equation.</li>
+  <li><b class="pl">(c)</b>Show that \(\sqrt{4x+8} = 2\sqrt{x+2}\) and describe two different ways to obtain \(y = \sqrt{4x+8}\) from \(y = \sqrt{x}\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) a horizontal stretch by factor <span class="s67-nw">\(\frac{1}{2}\),</span> then a move 2 to the right; the maximum goes to \((3,5)\) (b) \(y = 4(x-3)^2\) (c) shown; move 2 to the left then stretch vertically by factor 2, or stretch horizontally by factor \(\frac{1}{4}\) then move 2 to the left</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">take b out of the bracket</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(y = f(2x-4)\)</li>
+  <li>
+  <p>Take 2 out: \(f(2x-4) = f\big(2(x-2)\big).\)</p></li>
+  <li>
+  <p>First a horizontal stretch by factor \(\frac{1}{2}\), then a move 2 to the right (not 4).</p></li>
+  <li>
+  <p>The maximum: \((2,5)\to(1,5)\to(3,5).\) Check: \(2\cdot 3-4 = 2\), so \(f(2\cdot 3-4) = f(2) = 5.\) ✓</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Horizontal stretch by factor \(\frac{1}{2}\): \(x\) is replaced by \(2x\), so \(y = (2x)^2.\)</p></li>
+  <li>
+  <p>Move 3 to the right: \(x\) is replaced by \(x-3.\)</p>
+  <div class="m">\(y =\) \(\big(2(x-3)\big)^2 =\) \(4(x-3)^2 =\) \(4x^2-24x+36\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\sqrt{4x+8} =\) \(\sqrt{4(x+2)} =\) \(\sqrt{4}\,\sqrt{x+2} =\) \(2\sqrt{x+2}\)</div>
+  <p>(for \(x\ge-2\), where both sides exist).</p></li>
+  <li>
+  <p>Way 1, from \(2\sqrt{x+2}\): move \(y = \sqrt{x}\) 2 to the left, then stretch vertically by factor 2.</p></li>
+  <li>
+  <p>Way 2, from \(\sqrt{4(x+2)}\): stretch \(y = \sqrt{x}\) horizontally by factor \(\frac{1}{4}\) (this gives \(\sqrt{4x}\)), then move 2 to the left.</p></li>
+  <li>
+  <p>Also correct: move 8 to the left (\(\sqrt{x+8}\)), then stretch horizontally by factor \(\frac{1}{4}\) (\(\sqrt{4x+8}\)).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Completing the square", syllabus="5p.s6.AN09 5p.s6.AN08") %}
+  <p>\(f(x) = 2x^2-12x+13\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write \(f(x)\) in the form \(a(x-h)^2+k\).</li>
+  <li><b class="pl">(b)</b>Describe how the graph of \(f\) is obtained from \(y = x^2\).</li>
+  <li><b class="pl">(c)</b>Give the vertex, the axis of symmetry and the range of f.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(2(x-3)^2-5\) (b) a vertical stretch by factor 2, then a move 3 to the right and 5 down (c) vertex <span class="s67-nw">\((3,-5)\),</span> axis of symmetry <span class="s67-nw">\(x = 3\),</span> range \([-5,+\infty[\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">vertex form</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Take 2 out of the \(x\)-terms first:</p>
+  <div class="m">\(2x^2-12x+13 = 2(x^2-6x)+13\)</div>
+  <div class="m">\(= 2\big((x-3)^2-9\big)+13\)</div>
+  <div class="m">\(=\) \(2(x-3)^2-18+13 =\) \(2(x-3)^2-5\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(a = 2\), \(h = 3\), \(k = -5\): stretch \(y = x^2\) vertically by factor 2, then move it 3 to the right and 5 down.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Vertex \((3,-5).\) Axis of symmetry \(x = 3.\)</p></li>
+  <li>
+  <p>\(a = 2>0\), so the vertex is a minimum. Range \([-5,+\infty[.\)</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "A transformed hyperbola", syllabus="5p.s6.AN08 5p.s6.AN09") %}
+  <p>\(f(x) = \dfrac{3x-1}{x-1}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(f(x) = 3+\dfrac{2}{x-1}\).</li>
+  <li><b class="pl">(b)</b>Describe how the graph of \(f\) is obtained from \(y = \dfrac{1}{x}\).</li>
+  <li><b class="pl">(c)</b>Give the asymptotes, the domain and the range of f.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) shown (b) a vertical stretch by factor 2, then a move 1 to the right and 3 up (c) asymptotes \(x = 1\) and <span class="s67-nw">\(y = 3\);</span> domain: every real \(x\) except 1; range: every real \(y\) except 3</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">write as m/(x − h) + k</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Write the top as 3 times the bottom plus a remainder: \(3x-1 = 3(x-1)+2.\)</p>
+  <div class="m">\(f(x) =\) \(\frac{3(x-1)+2}{x-1} =\) \(3+\frac{2}{x-1}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(m = 2\), \(h = 1\), \(k = 3\): stretch \(y = \frac{1}{x}\) vertically by factor 2, then move it 1 to the right and 3 up.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The asymptotes of \(y = \frac{1}{x}\) are \(x = 0\) and \(y = 0\); they move with the graph. Asymptotes: \(x = 1\) (vertical) and \(y = 3\) (horizontal).</p></li>
+  <li>
+  <p>Domain: every real \(x\) except 1. Range: every real \(y\) except 3.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Transformed trigonometric functions", syllabus="5p.s6.AN08 5p.s6.AN09") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>For \(y = 3\sin(2x-\pi)+1\), give the amplitude, the period, the horizontal move and the range.</li>
+  <li><b class="pl">(b)</b>Give the period and the range of \(y = -2\cos\big(\tfrac{x}{2}\big)+1\), and its value at \(x = 0\).</li>
+  <li><b class="pl">(c)</b>Describe, in order, the transformations that take \(y = \sin x\) to \(y = \sin\big(\tfrac{x}{2}+\tfrac{\pi}{4}\big)\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) amplitude 3, period <span class="s67-nw">\(\pi\),</span> a move \(\frac{\pi}{2}\) to the right, range \([-2,4]\) (b) period <span class="s67-nw">\(4\pi\),</span> range <span class="s67-nw">\([-1,3]\),</span> value \(-1\) at \(x = 0\) (c) a horizontal stretch by factor 2, then a move \(\frac{\pi}{2}\) to the left</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">amplitude, period, move, range</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(y = 3\sin(2x-\pi)+1\)</li>
+  <li>
+  <p>Take 2 out: \(3\sin\left( 2\left( x-\frac{\pi}{2}\right) \right) +1.\)</p></li>
+  <li>
+  <p>Amplitude 3. Period \(\frac{2\pi}{2} = \pi.\) Horizontal move \(\frac{\pi}{2}\) to the right.</p></li>
+  <li>
+  <p>Range \([1-3,~1+3] = [-2,4].\)</p></li>
+  <li class="part">(b) \(y = -2\cos\left( \frac{x}{2}\right) +1\)</li>
+  <li>
+  <p>\(a = \frac{1}{2}\): period \(\frac{2\pi}{1/2} = 4\pi.\)</p></li>
+  <li>
+  <p>\(|\lambda| = 2\), \(c = 1\): range \([1-2,~1+2] = [-1,3].\)</p></li>
+  <li>
+  <p>At \(x = 0\): \(y = -2\cos 0+1 = -2+1 = -1\) (the lowest value).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Take \(\frac{1}{2}\) out: \(\sin\left( \frac{x}{2}+\frac{\pi}{4}\right) = \sin\left( \frac{1}{2}\left( x+\frac{\pi}{2}\right) \right) .\)</p></li>
+  <li>
+  <p>First a horizontal stretch by factor 2, then a move \(\frac{\pi}{2}\) to the left.</p></li>
+  <li>
+  <p>Also correct, in the other order: first a move \(\frac{\pi}{4}\) to the left (\(\sin\left( x+\frac{\pi}{4}\right)\)), then a horizontal stretch by factor 2.</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (a) the move is \(\frac{\pi}{2}\), not \(\pi\): take 2 out of the bracket first.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_f6",)) }}
+{% endblock %}

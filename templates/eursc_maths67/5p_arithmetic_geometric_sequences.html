@@ -1,0 +1,561 @@
+{#- 5p_arithmetic_geometric_sequences: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_Q1_Arithmetic_Geometric_Sequences_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-teal s67-alt-red">
+
+{{ S.hero("The two most important families of sequences, adding the same number or multiplying by the same number: the formula for the nth term, what happens in the long run, and how they model interest, growth and decay.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Arithmetic sequences: finding d and any term", syllabus="5p.s7.AL05", checks=("arith_from_two",),
+               graph=("explorer", "arith", "s7_m5_q1"),
+               caption="Move <i>u</i><sub>0</sub> and <i>d</i>: the points (<i>n</i>, <i>u</i><sub><i>n</i></sub>) always lie on a straight line, and <i>d</i> is the step from one point to the next. Move <i>n</i> to see the formula with the numbers in it. Choose “from two terms” to find <i>d</i> from <i>u</i><sub><i>p</i></sub> and <i>u</i><sub><i>n</i></sub>.", open=True) %}
+  <ul>
+  <li>A sequence is <b>arithmetic</b> if you add the same number <i>d</i>, the <b>common difference</b>, to get from each term to the next.</li>
+  <li>The first term may be <i>u</i><sub>0</sub> or <i>u</i><sub>1</sub>: read which one the question gives, and use the matching formula in the box.</li>
+  <li>If you are asked to prove that a sequence is arithmetic: <b>Step 1:</b> work out <i>u</i><sub><i>n</i>+1</sub> − <i>u</i><sub><i>n</i></sub> and simplify it. <b>Step 2:</b> if the result does not depend on <i>n</i>, the sequence is arithmetic and the result is <i>d</i>.</li>
+  <li>If you are given two terms: <b>Step 1:</b> count the steps between them (from <i>u</i><sub>3</sub> to <i>u</i><sub>8</sub> there are 8 − 3 = 5). <b>Step 2:</b> divide the difference of the two terms by the number of steps to get <i>d</i>. <b>Step 3:</b> go back to the first term, or forward to the term you need.</li>
+  <li>If you are asked which term is equal to a number, set <i>u</i><sub><i>n</i></sub> equal to that number and solve for <i>n</i>. The number is a term only if <i>n</i> comes out as a whole number.</li>
+  </ul>
+  <div class="s67-key">\(u_{n+1} = u_n+d\)<br>first term \(u_0\): \(u_n = u_0+nd\)<br>first term \(u_1\): \(u_n = u_1+(n-1)d\)<br>from a known term \(u_p\): \(u_n = u_p+(n-p)d\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> An arithmetic sequence has \(u_3 = 11\) and \(u_8 = 26\). Find \(d\), \(u_0\) and \(u_{20}\).</p>
+  <p>Step 1: from \(u_3\) to \(u_8\) there are 5 steps.</p>
+  <p>Step 2: \(5d = 26-11 = 15\), so \(d = 3\).</p>
+  <p>Step 3: \(u_0 = u_3-3d = 11-9 = 2\), and \(u_{20} = 2+20\times 3 = 62\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> count the steps, not the terms: from <i>u</i><sub>3</sub> to <i>u</i><sub>8</sub> there are 5 steps, not 6.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>An arithmetic sequence has \(u_2 = 9\) and \(u_7 = 29\). Find \(d\) and \(u_0\). 
+  <details class="s67-ans"><summary>Answer</summary>5 steps: \(5d = 29-9 = 20\), so \(d = 4\). Then \(u_0 = u_2-2d = 9-8 = 1\).</details></li>
+  <li>Prove that \(u_n = 4n-7\) is arithmetic and give \(d\). 
+  <details class="s67-ans"><summary>Answer</summary>\(u_{n+1}-u_n =\) \(4(n+1)-7-(4n-7) =\) \(4\). This does not depend on <i>n</i>, so the sequence is arithmetic with \(d = 4\).</details></li>
+  <li>Is 60 a term of the sequence \(u_n = 3n-1\)? 
+  <details class="s67-ans"><summary>Answer</summary>\(3n-1 = 60\) gives \(n = \frac{61}{3}\approx 20.3\). This is not a whole number, so 60 is not a term.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Geometric sequences: finding q and any term", syllabus="5p.s7.AL05", checks=("geom_from_two",),
+               graph=("explorer", "geom", "s7_m5_q1"),
+               caption="Move <i>u</i><sub>0</sub> and <i>q</i>, then move <i>n</i>: each point is <i>q</i> times the one before. When <i>q</i> is positive the points lie on an exponential curve; when <i>q</i> is negative they change sign at each step.") %}
+  <ul>
+  <li>A sequence is <b>geometric</b> if you multiply by the same number <i>q</i>, the <b>common ratio</b>, to get from each term to the next.</li>
+  <li>If you are asked to prove that a sequence is geometric: <b>Step 1:</b> work out <i>u</i><sub><i>n</i>+1</sub> ÷ <i>u</i><sub><i>n</i></sub> (the terms must not be 0) and simplify it. <b>Step 2:</b> if the result does not depend on <i>n</i>, the sequence is geometric and the result is <i>q</i>.</li>
+  <li>If you are given two terms: <b>Step 1:</b> count the steps between them. <b>Step 2:</b> divide the later term by the earlier one: this is <i>q</i> to the power of the number of steps. <b>Step 3:</b> take the root to find <i>q</i> (if the terms are positive, take the positive root).</li>
+  <li>If <i>q</i> is positive, the points (<i>n</i>, <i>u</i><sub><i>n</i></sub>) lie on an exponential curve, the graph of <i>y</i> = <i>u</i><sub>0</sub> <i>q</i><sup><i>x</i></sup>.</li>
+  </ul>
+  <div class="s67-key">\(u_{n+1} = q\,u_n\)<br>first term \(u_0\): \(u_n = u_0\,q^n\)<br>first term \(u_1\): \(u_n = u_1\,q^{n-1}\)<br>from a known term \(u_p\): \(u_n = u_p\,q^{n-p}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A geometric sequence of positive terms has \(u_2 = 12\) and \(u_5 = 96\). Find \(q\), \(u_0\) and \(u_{10}\).</p>
+  <p>Step 1: from \(u_2\) to \(u_5\) there are 3 steps.</p>
+  <p>Step 2: \(q^3 = \frac{96}{12} = 8\), so \(q = 2\).</p>
+  <p>Step 3: \(u_0 =\) \(\frac{u_2}{q^2} =\) \(\frac{12}{4} =\) \(3\), and \(u_{10} = 3\times 2^{10} = 3072\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> from <i>u</i><sub>2</sub> to <i>u</i><sub>5</sub> there are 3 steps, so 96 ÷ 12 = 8 is <i>q</i>³, not <i>q</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A geometric sequence of positive terms has \(u_2 = 50\) and \(u_4 = 2\). Find \(q\) and \(u_0\). 
+  <details class="s67-ans"><summary>Answer</summary>2 steps: \(q^2 =\) \(\frac{2}{50} =\) \(\frac{1}{25}\), so \(q = \frac{1}{5}\). Then \(u_0 =\) \(\frac{u_2}{q^2} =\) \(50\times 25 =\) \(1250\).</details></li>
+  <li>Prove that \(v_n = 5\times 3^n\) is geometric and give \(q\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\frac{v_{n+1}}{v_n} =\) \(\frac{5\times 3^{n+1}}{5\times 3^n} =\) \(3\). This does not depend on <i>n</i>, so the sequence is geometric with \(q = 3\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
+{% call S.idea(3, "The limit of an arithmetic or geometric sequence", syllabus="5p.s7.AL06", checks=("geom_limit",),
+               graph=("explorer", "limits", "s7_m5_q1"),
+               caption="Choose arithmetic or geometric and move the numbers. Watch what the terms do when <i>n</i> is large: the readout gives the limit, or says why there is none. Try <i>q</i> = 1, <i>q</i> = −1 and <i>b</i> = 0.") %}
+  <ul>
+  <li>If the terms get closer and closer to one number <i>L</i>, then <i>L</i> is the <b>limit</b> of the sequence.</li>
+  <li>If the terms grow without bound, the sequence has no finite limit; we say it <b>tends to +∞</b> (or to −∞). If the terms jump between positive and negative values that get bigger in size, the sequence has <b>no limit</b>.</li>
+  <li>An arithmetic sequence with <i>d</i> not 0 always tends to +∞ or −∞: the sign of <i>d</i> decides (box).</li>
+  <li>If you are asked for the limit of <i>u</i><sub><i>n</i></sub> = <i>u</i><sub>0</sub> <i>q</i><sup><i>n</i></sup>: <b>Step 1:</b> find what <i>q</i><sup><i>n</i></sup> does, from the box. <b>Step 2:</b> multiply by <i>u</i><sub>0</sub>. If <i>u</i><sub>0</sub> is negative, +∞ becomes −∞.</li>
+  <li>If <i>u</i><sub><i>n</i></sub> is a number <i>a</i> plus <i>b</i> <i>q</i><sup><i>n</i></sup>, and <i>q</i> is between −1 and 1, then <i>b</i> <i>q</i><sup><i>n</i></sup> tends to 0, so <i>u</i><sub><i>n</i></sub> tends to <i>a</i>.</li>
+  </ul>
+  <div class="s67-key">\(\lim\limits_{n\to+\infty}u_n = L\): the terms get closer and closer to \(L\)<br>arithmetic, \(d>0\): \(u_n\to+\infty\)  \(d&lt;0\): \(u_n\to-\infty\)  \(d = 0\): every term is \(u_0\)<br>\(q>1\): \(q^n\to+\infty\)  \(-1&lt;q&lt;1\): \(q^n\to 0\)<br>\(q = 1\): \(q^n = 1\)  \(q\le-1\): \(q^n\) has no limit</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the limit, or say that the sequence tends to +∞ or −∞, or has no limit: \(u_n = 1-4n\), \(v_n = 2+3\times 0.9^n\), \(w_n = (-1.1)^n\).</p>
+  <p>\(u_n\) is arithmetic with \(d = -4&lt;0\), so \(u_n\to-\infty\).</p>
+  <p>\(-1&lt;0.9&lt;1\), so \(0.9^n\to 0\) and \(v_n\to 2+3\times 0 = 2\).</p>
+  <p>\(q = -1.1\le-1\): the terms change sign and grow in size, so \(w_n\) has no limit.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the sign of <i>u</i><sub>0</sub> matters: −5 × 1.2<sup><i>n</i></sup> tends to −∞, not +∞.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the limit, or say that the sequence tends to +∞ or −∞, or has no limit: \(u_n = 6-2\times 0.5^n\), \(v_n = -3\times 2^n\), \(w_n = (-0.9)^n\). 
+  <details class="s67-ans"><summary>Answer</summary>\(0.5^n\to 0\), so \(u_n\to 6\).<br>\(2^n\to+\infty\) and \(-3&lt;0\), so \(v_n\to-\infty\).<br>\(-1&lt;-0.9&lt;1\), so \(w_n\to 0\) (the terms change sign).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, second part -#}
+{% call S.idea(4, "Compared growth: a geometric sequence overtakes an arithmetic one", syllabus="5p.s7.AL06", checks=("overtake",)) %}
+  <ul>
+  <li>If <i>q</i> &gt; 1, a geometric sequence of positive terms grows faster than any arithmetic sequence (compared growth, see the lesson on limits and compared growth): in the end it is larger, and arithmetic ÷ geometric tends to 0.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(q>1\): \(q^n\) grows faster than any arithmetic sequence<br>so <span class="s67-nw">\(\dfrac{an+b}{q^n}\to 0\)</span></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> Compare <span class="s67-nw">\(u_n = 100n\)</span> and <span class="s67-nw">\(v_n = 1.5^n\)</span>. <span class="s67-nw">\(v_{10}\approx 57.7\)</span> is far below <span class="s67-nw">\(u_{10} = 1000\),</span> but <span class="s67-nw">\(v_{19}\approx 2217\)</span> is above <span class="s67-nw">\(u_{19} = 1900\),</span> and from then on <span class="s67-nw">\(v_n\)</span> stays ahead.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a geometric sequence can start far below and still overtake: decide with the long-run behaviour, not with the first terms.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>What happens to \(\frac{3n+5}{1.1^n}\) as <i>n</i> grows? 
+  <details class="s67-ans"><summary>Answer</summary>The top is arithmetic and the bottom is geometric with \(q = 1.1>1\). The bottom grows faster, so the fraction tends to 0.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(5, "Simple and compound interest: the capital after n years", syllabus="5p.s7.AL08 5p.s7.AL05", checks=("compound_years",),
+               graph=("explorer", "interest", "s7_m5_q1"),
+               caption="Move <i>C</i><sub>0</sub>, the rate <i>t</i> and the year <i>n</i>. The simple capital grows by the same amount each year (the points lie on a line); the compound capital is multiplied by <i>q</i> each year and bends upwards. The ringed points show when each capital has doubled.") %}
+  <ul>
+  <li>A capital <i>C</i><sub>0</sub> is invested at <i>t</i> % a year. <i>C</i><sub><i>n</i></sub> is the capital after <i>n</i> years.</li>
+  <li><b>Simple interest</b> is always calculated on the starting capital, so the same amount <i>d</i> is added each year: the capitals form an arithmetic sequence.</li>
+  <li><b>Compound interest</b> is added to the capital and earns interest itself, so the capital is multiplied by the same number <i>q</i> each year: the capitals form a geometric sequence.</li>
+  <li>If you are asked when a geometric sequence passes a level <i>L</i>: <b>Step 1:</b> write the inequality, for example <i>C</i><sub>0</sub> <i>q</i><sup><i>n</i></sup> ≥ <i>L</i>, and divide by the first term. <b>Step 2:</b> take ln of both sides. <b>Step 3:</b> divide by ln <i>q</i>. If <i>q</i> is less than 1, ln <i>q</i> is negative, so the inequality reverses. <b>Step 4:</b> <i>n</i> must be a whole number, so take the next whole number.</li>
+  <li>For simple interest there is no power: solve the inequality directly.</li>
+  </ul>
+  <div class="s67-key">simple interest: \(C_n = C_0\left( 1+n\times\frac{t}{100}\right)\), arithmetic, \(d = C_0\times\frac{t}{100}\)<br>compound interest: \(C_n = C_0\,q^n\), geometric, \(q = 1+\frac{t}{100}\)<br>a level \(L\): \(q^n\ge\frac{L}{C_0}\), so \(n\ge\frac{\ln(L/C_0)}{\ln q}\) (for \(q>1\))</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> 5000 € is invested at 5 % a year. Find the capital after 10 years with simple interest and with compound interest, and find when each capital has doubled.</p>
+  <p>Simple: \(C_{10} =\) \(5000(1+10\times 0.05) =\) \(7500\) €.</p>
+  <p>Compound: \(q = 1.05\), so \(C_{10} = 5000\times 1.05^{10}\approx 8144.47\) €.</p>
+  <p>Simple doubles: \(5000(1+0.05n)\ge 10\,000\), so \(0.05n\ge 1\) and \(n\ge 20\): after 20 years.</p>
+  <p>Compound doubles: \(1.05^n\ge 2\), so \(n\ge\frac{\ln 2}{\ln 1.05}\approx 14.2\). Round up: after 15 years.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> always round up: after 14 years the compound capital has not doubled yet.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>1000 € is invested at 2 % compound interest a year. Find the capital after 5 years, and the number of years it takes to double. 
+  <details class="s67-ans"><summary>Answer</summary>\(C_5 = 1000\times 1.02^5\approx 1104.08\) €.<br>\(1.02^n\ge 2\), so \(n\ge\frac{\ln 2}{\ln 1.02}\approx 35.003\). Round up: 36 years, even though 35.003 is only just above 35.</details></li>
+  <li>1500 € is invested at 4 % simple interest a year. How much is added each year, and what is the capital after 3 years? 
+  <details class="s67-ans"><summary>Answer</summary>\(d = 1500\times 0.04 = 60\) € a year, so \(C_3 = 1500+3\times 60 = 1680\) €.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(6, "Growth and decay: a percentage change each period", syllabus="5p.s7.AL08 5p.s7.AL06", checks=("decay_level",),
+               graph=("explorer", "decay", "s7_m5_q1"),
+               caption="Choose an increase or a decrease and move <i>t</i> and the level <i>L</i>. The readout solves the inequality with logarithms and gives the first whole <i>n</i>. For a decrease it also gives the half-life, and for an increase the doubling time.") %}
+  <ul>
+  <li>A quantity that changes by the same percentage each period (a population, a price, the value of a car, a radioactive mass) is a geometric sequence.</li>
+  <li>For an increase of <i>t</i> %, <i>q</i> is the same as for compound interest (Key idea 5). For a decrease of <i>t</i> %, <i>q</i> is less than 1 (box).</li>
+  <li>If <i>q</i> is between 0 and 1, the quantity decreases and tends to 0.</li>
+  <li>The <b>half-life</b> is the time it takes to halve. It does not depend on the starting amount, and it need not be a whole number of periods.</li>
+  <li>If you are asked when the quantity passes a level, use the steps of Key idea 5. For a decrease, ln <i>q</i> is negative, so dividing by it reverses the inequality.</li>
+  <li>If you are asked when a geometric sequence passes an arithmetic one, logarithms do not help: make a table of values of both on the calculator and find the first <i>n</i>.</li>
+  </ul>
+  <div class="s67-key">decrease of \(t\,\%\): \(q = 1-\frac{t}{100}\)<br>half-life: \(q^n = \frac{1}{2}\), so \(n = \frac{\ln 0.5}{\ln q}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A town has 12 000 inhabitants and loses 2.5 % of its population each year. Find the population in 10 years and when it falls below 8000.</p>
+  <p>\(q = 1-0.025 = 0.975\), so \(P_n = 12\,000\times 0.975^n\).</p>
+  <p>\(P_{10} = 12\,000\times 0.975^{10}\approx 9316\) inhabitants.</p>
+  <p>Below 8000: \(0.975^n&lt;\frac{8000}{12\,000} = \frac{2}{3}\).</p>
+  <p>Take ln: \(n\ln 0.975&lt;\ln\frac{2}{3}\).</p>
+  <p>\(\ln 0.975&lt;0\), so dividing reverses the inequality: \(n>\frac{\ln(2/3)}{\ln 0.975}\approx 16.02\).</p>
+  <p>Round up: the population falls below 8000 after 17 years.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a decrease of 20 % means <i>q</i> = 0.8, not 0.2.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>There are 200 mg of a medicine in the blood, and the amount falls by 20 % each hour. After how many whole hours is it below 50 mg? 
+  <details class="s67-ans"><summary>Answer</summary>\(200\times 0.8^n&lt;50\), so \(0.8^n&lt;0.25\).<br>\(\ln 0.8&lt;0\), so \(n>\frac{\ln 0.25}{\ln 0.8}\approx 6.2\): after 7 hours.</details></li>
+  <li>A quantity loses 10 % each year. Find its half-life. 
+  <details class="s67-ans"><summary>Answer</summary>\(0.9^n = \frac{1}{2}\), so \(n = \frac{\ln 0.5}{\ln 0.9}\approx 6.58\) years.</details></li>
+  <li>Village B has 1000 inhabitants and grows by 10 % a year. Village A has 2000 and gains 100 a year. After how many years is B larger than A? 
+  <details class="s67-ans"><summary>Answer</summary>Table of values of \(B_n = 1000\times 1.1^n\) and \(A_n = 2000+100n\): \(B_{12}\approx 3138&lt;A_{12} = 3200\), and \(B_{13}\approx 3452>A_{13} = 3300\). After 13 years.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Which type?", syllabus="5p.s7.AL05") %}
+  <p>Say whether each sequence is arithmetic, geometric or neither, and give the next term.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>5, 9, 13, 17, …</li>
+  <li><b class="pl">(b)</b>2, 6, 18, 54, …</li>
+  <li><b class="pl">(c)</b>1, 4, 9, 16, …</li>
+  <li><b class="pl">(d)</b>81, −27, 9, −3, …</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) arithmetic,</span> 21 <span style="white-space:nowrap">(b) geometric,</span> 162 <span style="white-space:nowrap">(c) neither,</span> 25 <span style="white-space:nowrap">(d) geometric,</span> 1</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">recognising arithmetic and geometric sequences</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Difference 4 each time: arithmetic, next 21.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Ratio 3: geometric, next 162.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Differences 3, 5, 7 and ratios 4, 2.25: neither (squares); next 25.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Ratio \(-\frac{1}{3}\): geometric, next 1.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) arithmetic,</span> 21 <span style="white-space:nowrap">(b) geometric,</span> 162 <span style="white-space:nowrap">(c) neither,</span> 25 <span style="white-space:nowrap">(d) geometric,</span> 1</div>
+  <div class="s67-watch"><b>Watch out:</b> check at least two differences or two ratios.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "An arithmetic sequence", syllabus="5p.s7.AL05") %}
+  <p>An arithmetic sequence has first term \(u_1 = 7\) and common difference \(d = -3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(u_{10}\).</li>
+  <li><b class="pl">(b)</b>Which term is equal to \(-53\)?</li>
+  <li><b class="pl">(c)</b>Find the limit of \(u_n\), or say that it tends to +∞ or −∞.</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(-20\)</span> <span style="white-space:nowrap">(b) \(u_{21}\)</span> <span style="white-space:nowrap">(c) \(u_n\to-\infty\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the nth term and the limit of an arithmetic sequence</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(u_{10} = 7+9\times(-3) = -20\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(7-3(n-1) = -53\), so \(3(n-1) = 60\) and \(n = 21\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(d = -3&lt;0\):</p>
+  <div class="m">\(u_n\to-\infty\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(-20\)</span> <span style="white-space:nowrap">(b) \(u_{21}\)</span> <span style="white-space:nowrap">(c) \(u_n\to-\infty\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> from <i>u</i><sub>1</sub> to <i>u</i><sub>10</sub> there are 9 steps, not 10.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "From two terms (arithmetic)", syllabus="5p.s7.AL05") %}
+  <p>An arithmetic sequence has \(u_4 = 10\) and \(u_{10} = 28\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(d\) and \(u_1\).</li>
+  <li><b class="pl">(b)</b>Express \(u_n\) in terms of <i>n</i>.</li>
+  <li><b class="pl">(c)</b>Is 100 a term of the sequence? If so, which one?</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(d = 3\)</span>, \(u_1 = 1\) <span style="white-space:nowrap">(b) \(u_n = 3n-2\)</span> <span style="white-space:nowrap">(c) yes,</span> \(u_{34}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">arithmetic sequence from two terms</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>6 steps from \(u_4\) to \(u_{10}\):</p>
+  <div class="m">\(6d = 18\), so \(d = 3\) and \(u_1 = u_4-3d = 1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(u_n = 1+3(n-1) = 3n-2\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(3n-2 = 100\), so \(n = 34\)</div></li>
+  <li>
+  <p>\(n = 34\) is a whole number, so 100 is the term \(u_{34}\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(d = 3\)</span>, \(u_1 = 1\) <span style="white-space:nowrap">(b) \(u_n = 3n-2\)</span> <span style="white-space:nowrap">(c) yes,</span> \(u_{34}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> a number is a term only if <i>n</i> comes out as a whole number.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Prove the type", syllabus="5p.s7.AL05") %}
+  <p>Decide whether each sequence is arithmetic, geometric or neither, and prove it. If it is arithmetic or geometric, give \(d\) or \(q\) and the first term (\(u_0\), \(v_0\) or \(w_0\)).</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(u_n = 5-2n\)</li>
+  <li><b class="pl">(b)</b>\(v_n = 3\times 2^{n+1}\)</li>
+  <li><b class="pl">(c)</b>\(w_n = n^2+1\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) arithmetic,</span> \(d = -2\), \(u_0 = 5\) <span style="white-space:nowrap">(b) geometric,</span> \(q = 2\), \(v_0 = 6\) <span style="white-space:nowrap">(c) neither</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">proving that a sequence is arithmetic or geometric</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(u_{n+1}-u_n =\) \(5-2(n+1)-(5-2n) =\) \(-2\)</div></li>
+  <li>
+  <p>Constant: arithmetic, \(d = -2\), \(u_0 = 5\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\frac{v_{n+1}}{v_n} =\) \(\frac{3\times 2^{n+2}}{3\times 2^{n+1}} =\) \(2\)</div></li>
+  <li>
+  <p>Constant: geometric, \(q = 2\), \(v_0 = 3\times 2 = 6\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(w_{n+1}-w_n = 2n+1\)</div></li>
+  <li>
+  <p>The difference depends on <i>n</i>, and \(\frac{w_1}{w_0} = 2\) but \(\frac{w_2}{w_1} = 2.5\): neither.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) arithmetic,</span> \(d = -2\), \(u_0 = 5\) <span style="white-space:nowrap">(b) geometric,</span> \(q = 2\), \(v_0 = 6\) <span style="white-space:nowrap">(c) neither</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a proof needs the general difference or ratio, not just the first few terms.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "A geometric sequence", calc=True, syllabus="5p.s7.AL05 5p.s7.AL08") %}
+  <p>A geometric sequence has first term \(u_0 = 5\) and common ratio \(q = 1.2\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(u_6\).</li>
+  <li><b class="pl">(b)</b>Find the smallest <i>n</i> for which \(u_n>100\).</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) about</span> 14.93 <span style="white-space:nowrap">(b) \(n = 17\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">geometric growth; first term above a level</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(u_6 = 5\times 1.2^6\approx 14.93\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(5\times 1.2^n>100\), so \(1.2^n>20\)</div></li>
+  <li>
+  <div class="m">\(n>\frac{\ln 20}{\ln 1.2}\approx 16.4\)</div></li>
+  <li>
+  <p>So \(n = 17\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) about</span> 14.93 <span style="white-space:nowrap">(b) \(n = 17\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> ln 1.2 &gt; 0, so the inequality keeps its direction.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "From two terms (geometric)", syllabus="5p.s7.AL05 5p.s7.AL06") %}
+  <p>A geometric sequence has \(u_1 = 6\) and \(u_4 = 162\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(q\) and \(u_0\).</li>
+  <li><b class="pl">(b)</b>Express \(u_n\) in terms of <i>n</i>.</li>
+  <li><b class="pl">(c)</b>Find the limit of \(u_n\), or say that it tends to +∞ or −∞.</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(q = 3\)</span>, \(u_0 = 2\) <span style="white-space:nowrap">(b) \(u_n = 2\times 3^n\)</span> <span style="white-space:nowrap">(c) \(u_n\to+\infty\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">geometric sequence from two terms</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(q^3 = \frac{162}{6} = 27\), so \(q = 3\) and \(u_0 = \frac{u_1}{q} = 2\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(u_n = 2\times 3^n\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(q = 3>1\) and \(u_0>0\):</p>
+  <div class="m">\(u_n\to+\infty\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(q = 3\)</span>, \(u_0 = 2\) <span style="white-space:nowrap">(b) \(u_n = 2\times 3^n\)</span> <span style="white-space:nowrap">(c) \(u_n\to+\infty\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> from <i>u</i><sub>1</sub> to <i>u</i><sub>4</sub> there are 3 steps, so <i>q</i>³ appears.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Long-term behaviour", syllabus="5p.s7.AL06") %}
+  <p>A geometric sequence is given by \(u_n = 4q^n\). Describe what happens to \(u_n\) as <i>n</i> grows when:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(q = 1.5\)</li>
+  <li><b class="pl">(b)</b>\(q = 0.5\)</li>
+  <li><b class="pl">(c)</b>\(q = -0.5\)</li>
+  <li><b class="pl">(d)</b>\(q = -2\)</li>
+  <li><b class="pl">(e)</b>\(q = 1\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(u_n\to+\infty\)</span> <span style="white-space:nowrap">(b) 0</span> <span style="white-space:nowrap">(c) 0</span> <span style="white-space:nowrap">(d) no</span> limit <span style="white-space:nowrap">(e) 4</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">limits of geometric sequences</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(q>1\): \(u_n\to+\infty\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(0&lt;q&lt;1\): decreases to 0.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(-1&lt;q&lt;0\): alternates in sign, tends to 0.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(q&lt;-1\): alternates with growing size; no limit.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>\(q = 1\): constant 4.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(u_n\to+\infty\)</span> <span style="white-space:nowrap">(b) 0</span> <span style="white-space:nowrap">(c) 0</span> <span style="white-space:nowrap">(d) no</span> limit <span style="white-space:nowrap">(e) 4</span></div>
+  <div class="s67-watch"><b>Watch out:</b> what matters is whether <i>q</i> is between −1 and 1, and the sign of <i>q</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Limits", syllabus="5p.s7.AL06") %}
+  <p>Find the limit, or say that the sequence tends to +∞ or −∞, or has no limit.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(u_n = 7-3n\)</li>
+  <li><b class="pl">(b)</b>\(u_n = 2+5\times 0.8^n\)</li>
+  <li><b class="pl">(c)</b>\(u_n = (-1.5)^n\)</li>
+  <li><b class="pl">(d)</b>\(u_n = 3\left( \frac{2}{3}\right)^n-1\)</li>
+  <li><b class="pl">(e)</b>\(u_n = 10-4\times(-0.5)^n\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(u_n\to-\infty\)</span> <span style="white-space:nowrap">(b) 2</span> <span style="white-space:nowrap">(c) no</span> limit <span style="white-space:nowrap">(d) \(-1\)</span> <span style="white-space:nowrap">(e) 10</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">limits of sequences built from arithmetic and geometric ones</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Arithmetic with \(d = -3&lt;0\):</p>
+  <div class="m">\(u_n\to-\infty\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(0.8^n\to 0\):</p>
+  <div class="m">\(u_n\to 2+5\times 0 = 2\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(q = -1.5&lt;-1\): alternating and growing in size, no limit.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(\left( \frac{2}{3}\right)^n\to 0\):</p>
+  <div class="m">\(u_n\to 3\times 0-1 = -1\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>\(-1&lt;-0.5&lt;1\), so \((-0.5)^n\to 0\):</p>
+  <div class="m">\(u_n\to 10\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(u_n\to-\infty\)</span> <span style="white-space:nowrap">(b) 2</span> <span style="white-space:nowrap">(c) no</span> limit <span style="white-space:nowrap">(d) \(-1\)</span> <span style="white-space:nowrap">(e) 10</span></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>a</i> + <i>b</i> <i>q</i><sup><i>n</i></sup> with <i>q</i> between −1 and 1 tends to <i>a</i>, whatever <i>b</i> is.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Simple or compound?", calc=True, syllabus="5p.s7.AL08") %}
+  <p>2000 € is invested at 3 % a year.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the capital after 8 years with simple interest and with compound interest.</li>
+  <li><b class="pl">(b)</b>How many years does each capital take to double?</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) 2480</span> € and about 2533.54 € <span style="white-space:nowrap">(b) 34</span> years and 24 years</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">simple and compound interest</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Simple:</p>
+  <div class="m">\(2000(1+8\times 0.03) = 2480\) €</div></li>
+  <li>
+  <p>Compound:</p>
+  <div class="m">\(2000\times 1.03^8\approx 2533.54\) €</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Simple:</p>
+  <div class="m">\(2000(1+0.03n)\ge 4000\), so \(n\ge\frac{1}{0.03}\approx 33.3\)</div>
+  <p>Round up: 34 years.</p></li>
+  <li>
+  <p>Compound:</p>
+  <div class="m">\(1.03^n\ge 2\), so \(n\ge\frac{\ln 2}{\ln 1.03}\approx 23.4\)</div>
+  <p>Round up: 24 years.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) 2480</span> € and about 2533.54 € <span style="white-space:nowrap">(b) 34</span> years and 24 years</div>
+  <div class="s67-watch"><b>Watch out:</b> round up: after 23 years the capital has not doubled yet.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Depreciation", calc=True, syllabus="5p.s7.AL08 5p.s7.AL06") %}
+  <p>A car bought for 24 000 € loses 15 % of its value each year.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Express its value \(V_n\) after <i>n</i> years in terms of <i>n</i>.</li>
+  <li><b class="pl">(b)</b>Find its value after 5 years.</li>
+  <li><b class="pl">(c)</b>After how many years is it worth less than 5000 €?</li>
+  <li><b class="pl">(d)</b>Find the limit of \(V_n\) and say what it means for the car.</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(V_n = 24\,000\times 0.85^n\)</span> <span style="white-space:nowrap">(b) about</span> 10 648.93 € <span style="white-space:nowrap">(c) after</span> 10 years <span style="white-space:nowrap">(d) 0</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">depreciation as a geometric sequence</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Losing 15 % means multiplying by 0.85:</p>
+  <div class="m">\(V_n = 24\,000\times 0.85^n\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(V_5 = 24\,000\times 0.85^5\approx 10\,648.93\) €</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(0.85^n&lt;\frac{5000}{24\,000}\), so \(n>\frac{\ln(5/24)}{\ln 0.85}\approx 9.65\)</div></li>
+  <li>
+  <p>\(\ln 0.85&lt;0\) reverses the inequality. Worth less than 5000 € after 10 years.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(0&lt;0.85&lt;1\):</p>
+  <div class="m">\(V_n\to 0\)</div></li>
+  <li>
+  <p>The model says the car ends up worth almost nothing; in reality a car keeps some scrap or collector value.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(V_n = 24\,000\times 0.85^n\)</span> <span style="white-space:nowrap">(b) about</span> 10 648.93 € <span style="white-space:nowrap">(c) after</span> 10 years <span style="white-space:nowrap">(d) 0</span></div>
+  <div class="s67-watch"><b>Watch out:</b> 15 % off means × 0.85, not × 0.15.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Radioactive decay", calc=True, syllabus="5p.s7.AL08 5p.s7.AL06") %}
+  <p>A sample of 80 g of a radioactive substance loses 6 % of its mass each day.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the mass left after 10 days.</li>
+  <li><b class="pl">(b)</b>Find the half-life, to the nearest tenth of a day.</li>
+  <li><b class="pl">(c)</b>What happens to the mass in the long run?</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) about</span> 43.09 g <span style="white-space:nowrap">(b) about</span> 11.2 days <span style="white-space:nowrap">(c) it</span> tends to 0</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">decay and half-life</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(m_{10} = 80\times 0.94^{10}\approx 43.09\) g</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(0.94^n = \frac{1}{2}\), so \(n = \frac{\ln 0.5}{\ln 0.94}\approx 11.2\) days</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(0&lt;0.94&lt;1\): the mass decreases and tends to 0 g; it halves every 11.2 days.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) about</span> 43.09 g <span style="white-space:nowrap">(b) about</span> 11.2 days <span style="white-space:nowrap">(c) it</span> tends to 0</div>
+  <div class="s67-watch"><b>Watch out:</b> the half-life does not depend on the starting mass.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: two towns", calc=True, syllabus="5p.s7.AL05 5p.s7.AL08 5p.s7.AL06") %}
+  <p>Town A has 20 000 inhabitants and gains 500 each year. Town B has 15 000 inhabitants and grows by 4 % each year. \(A_n\) and \(B_n\) are the populations <i>n</i> years from now.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Express \(A_n\) and \(B_n\) in terms of <i>n</i>. Name the type of each sequence.</li>
+  <li><b class="pl">(b)</b>Find both populations in 10 years.</li>
+  <li><b class="pl">(c)</b>After how many years will town B be larger than town A?</li>
+  <li><b class="pl">(d)</b>After how many years will the population of each town have doubled?</li>
+  <li><b class="pl">(e)</b>What happens to \(\frac{A_n}{B_n}\) in the long run? Explain.</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">(a) \(A_n = 20\,000+500n\)</span>, arithmetic; \(B_n = 15\,000\times 1.04^n\), geometric <span style="white-space:nowrap">(b) 25</span> 000 and about 22 204 <span style="white-space:nowrap">(c) after</span> 16 years <span style="white-space:nowrap">(d) B:</span> 18 years, A: 40 years <span style="white-space:nowrap">(e) the</span> ratio tends to 0</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">arithmetic and geometric growth: terms, a crossing point, doubling, a long-term ratio</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(A_n = 20\,000+500n\) (arithmetic)</div>
+  <div class="m">\(B_n = 15\,000\times 1.04^n\) (geometric)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(A_{10} = 25\,000\), \(B_{10} = 15\,000\times 1.04^{10}\approx 22\,204\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Table of values: \(A_{15} = 27\,500\), \(B_{15}\approx 27\,014\); \(A_{16} = 28\,000\), \(B_{16}\approx 28\,095\).</p></li>
+  <li>
+  <p>Town B is larger after 16 years.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>B:</p>
+  <div class="m">\(1.04^n\ge 2\), so \(n\ge\frac{\ln 2}{\ln 1.04}\approx 17.7\)</div>
+  <p>Round up: 18 years.</p></li>
+  <li>
+  <p>A:</p>
+  <div class="m">\(20\,000+500n\ge 40\,000\), so \(n\ge 40\): 40 years</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <div class="m">\(\frac{A_n}{B_n} = \frac{20\,000+500n}{15\,000\times 1.04^n}\to 0\)</div></li>
+  <li>
+  <p>A geometric sequence with ratio above 1 grows faster than any arithmetic sequence: in the long run town A becomes tiny compared with town B.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">(a) \(A_n = 20\,000+500n\)</span>, arithmetic; \(B_n = 15\,000\times 1.04^n\), geometric <span style="white-space:nowrap">(b) 25</span> 000 and about 22 204 <span style="white-space:nowrap">(c) after</span> 16 years <span style="white-space:nowrap">(d) B:</span> 18 years, A: 40 years <span style="white-space:nowrap">(e) the</span> ratio tends to 0</div>
+  <div class="s67-watch"><b>Watch out:</b> doubling for A means gaining 20 000 people: 40 years at 500 a year.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_q1",)) }}
+{% endblock %}

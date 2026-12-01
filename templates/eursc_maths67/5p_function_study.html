@@ -1,0 +1,393 @@
+{#- 5p_function_study: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F7_Derivatives_Function_Study_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("Derivatives of the S7 functions, tangents, where a function increases and decreases, its local maximum and minimum, where it is convex or concave and its points of inflexion, and how to put it all together in a BAC-style study.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Finding derivatives and the equation of a tangent", syllabus="5p.s7.AN01", checks=("tangent_exp",),
+               graph=("explorer", "tangent", "s7_m5_f7"),
+               caption="Move <i>a</i> along the graph of <i>x</i> ln <i>x</i> and read the slope and the equation of the tangent. Find the value of <i>a</i> where the tangent is horizontal.", open=True) %}
+  <ul>
+  <li>Use the table for the basic functions. Use the <b>product rule</b> when <i>f</i> is a product, such as <i>x</i> ln <i>x</i>, the <b>quotient rule</b> when <i>f</i> is a fraction, and the <b>chain rule</b> when one function is inside another, such as <span class="s67-nw">e<sup>3<i>x</i></sup></span> or <span class="s67-nw">ln(2<i>x</i> + 1)</span>.</li>
+  <li>When the inside function is <i>ax</i> + <i>b</i>, the chain rule only multiplies by <i>a</i>: see the last line of the box.</li>
+  <li>Always simplify and factorise <span class="s67-nw"><i>f</i>′(<i>x</i>):</span> you need its sign in Key idea 2.</li>
+  <li>If you are asked for the equation of the tangent at <span class="s67-nw"><i>x</i> = <i>a</i>:</span> <b>Step 1:</b> work out <span class="s67-nw"><i>f</i>(<i>a</i>).</span> <b>Step 2:</b> find <span class="s67-nw"><i>f</i>′(<i>x</i>),</span> then work out <span class="s67-nw"><i>f</i>′(<i>a</i>);</span> this is the <b>slope</b> of the tangent (also called the gradient). <b>Step 3:</b> put both numbers into the tangent formula in the box.</li>
+  <li>The tangent is horizontal where the slope is 0: solve <span class="s67-nw"><i>f</i>′(<i>x</i>) = 0.</span></li>
+  </ul>
+  <table class="s67-data"><tbody>
+  <tr><th>\(f(x)\)</th><th>\(x^n\)</th><th>\(\sqrt{x}\)</th><th>\(\frac{1}{x}\)</th><th>\(e^x\)</th></tr>
+  <tr><th>\(f'(x)\)</th><td>\(nx^{n-1}\)</td><td>\(\frac{1}{2\sqrt{x}}\)</td><td>\(-\frac{1}{x^2}\)</td><td>\(e^x\)</td></tr>
+  <tr><th>\(f(x)\)</th><th>\(\ln x\)</th><th>\(\sin x\)</th><th>\(\cos x\)</th><th>\(\tan x\)</th></tr>
+  <tr><th>\(f'(x)\)</th><td>\(\frac{1}{x}\)</td><td>\(\cos x\)</td><td>\(-\sin x\)</td><td>\(\frac{1}{\cos^2 x}\)</td></tr></tbody></table>
+  <div class="s67-key">product rule: \((uv)' = u'v+uv'\)<br>quotient rule: \(\left( \frac{u}{v}\right)' = \frac{u'v-uv'}{v^2}\)<br>chain rule: \(\big(f(g(x))\big)' = f'(g(x))\,g'(x)\)<br>tangent at <span style="white-space:nowrap">\(x = a\):</span> \(y = f'(a)(x-a)+f(a)\)<br>with \(ax+b\) inside: <span style="white-space:nowrap">\(\left( e^{ax+b}\right)' = a\,e^{ax+b}\),</span> <span style="white-space:nowrap">\(\big(\ln(ax+b)\big)' = \frac{a}{ax+b}\),</span> <span style="white-space:nowrap">\(\big(\sin(ax+b)\big)' = a\cos(ax+b)\),</span> \(\big(\cos(ax+b)\big)' = -a\sin(ax+b)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(f(x) = x\ln x\).</span> By the product rule, \(f'(x) =\) \(1\cdot\ln x+x\cdot\frac{1}{x} =\) <span class="s67-nw">\(\ln x+1\).</span></p>
+  <p>Tangent at <span style="white-space:nowrap">\(x = 1\).</span> Step 1: <span style="white-space:nowrap">\(f(1) = 1\cdot\ln 1 = 0\).</span> Step 2: <span style="white-space:nowrap">\(f'(1) = \ln 1+1 = 1\).</span> Step 3: <span style="white-space:nowrap">\(y = 1\cdot(x-1)+0\),</span> so <span style="white-space:nowrap">\(y = x-1\).</span></p>
+  <p>Horizontal tangent: <span style="white-space:nowrap">\(\ln x+1 = 0\),</span> so \(\ln x = -1\) and <span style="white-space:nowrap">\(x = e^{-1} = \frac{1}{e}\).</span></p>
+  <p>Chain rule: <span style="white-space:nowrap">\(\left( e^{-2x}\right)' = -2e^{-2x}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the slope is the number <span class="s67-nw"><i>f</i>′(<i>a</i>),</span> not the expression <span class="s67-nw"><i>f</i>′(<i>x</i>):</span> put <i>a</i> into <i>f</i>′ before you use the tangent formula.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the derivative of \(f(x) = x\,e^{2x}\) and factorise it. 
+  <details class="s67-ans"><summary>Answer</summary>Product rule: \(f'(x) =\) \(e^{2x}+x\cdot 2e^{2x} =\) <span class="s67-nw">\((1+2x)\,e^{2x}\).</span></details></li>
+  <li>Find the equation of the tangent to \(y = e^{-x}\) at <span style="white-space:nowrap">\(x = 0\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(f(0) = 1\),</span> <span style="white-space:nowrap">\(f'(x) = -e^{-x}\),</span> so <span style="white-space:nowrap">\(f'(0) = -1\).</span> The tangent is <span style="white-space:nowrap">\(y = -1\cdot(x-0)+1\),</span> so <span style="white-space:nowrap">\(y = -x+1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
+{% call S.idea(2, "Where f increases and decreases: the table of variations", syllabus="5p.s7.AN01", checks=("local_extremes",),
+               graph=("explorer", "vary", "s7_m5_f7"),
+               caption="Choose a function and move <i>x</i>. The graph is green where <i>f</i>′ is positive (<i>f</i> increases) and orange where <i>f</i>′ is negative (<i>f</i> decreases). The dashed graph is <i>y</i> = <span class=\"s67-nw\"><i>f</i>′(<i>x</i>):</span> notice where it meets the <i>x</i>-axis.") %}
+  <ul>
+  <li>If <span class="s67-nw"><i>f</i>′(<i>x</i>)</span> is positive for every <i>x</i> in an interval, <i>f</i> increases there. If <span class="s67-nw"><i>f</i>′(<i>x</i>)</span> is negative, <i>f</i> decreases there.</li>
+  <li>If you are asked where <i>f</i> increases and decreases, or for its table of variations: <b>Step 1:</b> find <span class="s67-nw"><i>f</i>′(<i>x</i>)</span> and factorise it; say which factors are always positive (e to any power, <span class="s67-nw"><i>x</i>² + 1</span>, or <i>x</i> when the domain is <i>x</i> &gt; 0). <b>Step 2:</b> solve <span class="s67-nw"><i>f</i>′(<i>x</i>) = 0.</span> <b>Step 3:</b> make a sign table of <span class="s67-nw"><i>f</i>′(<i>x</i>).</span> <b>Step 4:</b> draw ↗ where <i>f</i>′ is positive and ↘ where it is negative, and work out <i>f</i> at each <i>x</i> from Step 2.</li>
+  <li>A table of variations has three rows: <i>x</i> (with the ends of the domain and the <i>x</i>-values where <span class="s67-nw"><i>f</i>′(<i>x</i>) = 0</span>), the sign of <i>f</i>′, and the arrows of <i>f</i> with exact values and limits. Give an <i>x</i>-value where <i>f</i> is not defined its own column, marked ‖.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(f'(x)>0\):</span> <i>f</i> increases<br><span style="white-space:nowrap">\(f'(x)&lt;0\):</span> <i>f</i> decreases<br>signs of <i>f</i>′: + 0 −: local maximum; − 0 +: local minimum</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Make the table of variations of <span style="white-space:nowrap">\(f(x) = x^3-3x\).</span></p>
+  <p>Step 1: <span style="white-space:nowrap">\(f'(x) = 3x^2-3 = 3(x-1)(x+1)\).</span></p>
+  <p>Step 2: \(f'(x) = 0\) at \(x = -1\) and <span style="white-space:nowrap">\(x = 1\).</span></p>
+  <p>Steps 3–4: \(f(-1) = -1+3 = 2\) and <span style="white-space:nowrap">\(f(1) = 1-3 = -2\).</span></p>
+  <table class="s67-data s67-vt"><tbody>
+  <tr><th><i>x</i></th><td>−∞</td><td></td><td>−1</td><td></td><td>1</td><td></td><td>+∞</td></tr>
+  <tr><th><span class="s67-nw"><i>f</i>′(<i>x</i>)</span></th><td></td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr>
+  <tr><th><i>f</i></th><td>−∞</td><td>↗</td><td>2</td><td>↘</td><td>−2</td><td>↗</td><td>+∞</td></tr></tbody></table>
+  <p>Local maximum <span style="white-space:nowrap">\(f(-1) = 2\),</span> local minimum <span style="white-space:nowrap">\(f(1) = -2\).</span> There is no largest or smallest value: the limits are \(-\infty\) and <span style="white-space:nowrap">\(+\infty\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw"><i>f</i>′(<i>a</i>) = 0</span> alone does not give a maximum or a minimum. For <i>y</i> = <i>x</i>³, <i>f</i>′(0) = 0, but <i>f</i>′ is positive on both sides, so there is neither.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where \(f(x) = x^3+3x^2-9x\) increases and decreases, and give its local maximum and minimum. 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) =\) \(3x^2+6x-9 =\) <span class="s67-nw">\(3(x+3)(x-1)\).</span> <i>f</i> increases on <span style="white-space:nowrap">\(]-\infty,-3]\),</span> decreases on \([-3,1]\) and increases on <span style="white-space:nowrap">\([1,+\infty[\).</span> Local maximum <span style="white-space:nowrap">\(f(-3) = 27\),</span> local minimum <span style="white-space:nowrap">\(f(1) = -5\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, second part -#}
+{% call S.idea(3, "Local maximum and minimum, and the largest and smallest value", syllabus="5p.s7.AN01", checks=("largest_value",)) %}
+  <ul>
+  <li>If the signs of <i>f</i>′ change from + to −, <i>f</i> has a <b>local maximum</b> there; from − to +, a <b>local minimum</b>.</li>
+  <li>If you are asked for the largest or smallest value of <i>f</i>, look at the local maximum and minimum <b>and</b> at the values or limits at the ends of the table.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">largest or smallest value: compare the local maximum and minimum with the values (or limits) at the ends of the table</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> <span class="s67-nw">\(f(x) = x\,e^{-x}\)</span> on \([0,\,3]\): <span class="s67-nw">\(f^{\prime}(x) = (1-x)\,e^{-x}\)</span> is 0 at \(x = 1\), with signs \(+~0~-\).</p>
+  <p>Local maximum <span class="s67-nw">\(f(1) = e^{-1}\approx 0.368\);</span> ends <span class="s67-nw">\(f(0) = 0\)</span> and <span class="s67-nw">\(f(3) = 3e^{-3}\approx 0.149\).</span> Largest value \(e^{-1}\), smallest value 0.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a limit that is never reached (such as 0 at +∞) is not a smallest value: say that <i>f</i> has none.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the smallest value of \(f(x) = x-\ln x\) for <span style="white-space:nowrap">\(x>0\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) =\) \(1-\frac{1}{x} =\) <span class="s67-nw">\(\frac{x-1}{x}\).</span> Since <span style="white-space:nowrap">\(x>0\),</span> the sign is that of <span style="white-space:nowrap">\(x-1\):</span> − then +. So <i>f</i> decreases, then increases, and the smallest value is <span style="white-space:nowrap">\(f(1) = 1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(4, "Where f is convex or concave, and points of inflexion", syllabus="5p.s7.AN01", checks=("inflexion_point",),
+               graph=("explorer", "bend", "s7_m5_f7"),
+               caption="Move <i>x</i> along the graph of <i>x</i> e<sup>−<i>x</i></sup>. Before <span class=\"s67-nw\"><i>x</i> = 2</span> the graph is concave (purple, dashed) and the tangent lies above it; after <span class=\"s67-nw\"><i>x</i> = 2</span> it is convex (blue) and the tangent lies below it. At the point of inflexion the tangent crosses the graph.") %}
+  <ul>
+  <li>The sign of <i>f</i>″ tells you how the graph bends. Where <span class="s67-nw"><i>f</i>″(<i>x</i>)</span> is positive, the graph is <b>convex</b>: it bends upwards, like ∪. Where <span class="s67-nw"><i>f</i>″(<i>x</i>)</span> is negative, it is <b>concave</b>: it bends downwards, like ∩.</li>
+  <li>A <b>point of inflexion</b> is a point where the graph changes from convex to concave, or back. There the tangent crosses the graph.</li>
+  <li>If you are asked where <i>f</i> is convex or concave, or for the points of inflexion: <b>Step 1:</b> find <span class="s67-nw"><i>f</i>″(<i>x</i>).</span> <b>Step 2:</b> solve <span class="s67-nw"><i>f</i>″(<i>x</i>) = 0.</span> <b>Step 3:</b> make a sign table of <span class="s67-nw"><i>f</i>″(<i>x</i>).</span> <b>Step 4:</b> each <i>x</i> where the sign changes gives a point of inflexion; work out its <i>y</i>-coordinate with <i>f</i>.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(f''(x)>0\):</span> convex ∪<br><span style="white-space:nowrap">\(f''(x)&lt;0\):</span> concave ∩<br>point of inflexion: <i>f</i>″ changes sign</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(f(x) = x\,e^{-x}\).</span> Find where <i>f</i> is concave and where it is convex, and find its point of inflexion.</p>
+  <p>Step 1: \(f'(x) =\) \(e^{-x}-x\,e^{-x} =\) <span class="s67-nw">\((1-x)\,e^{-x}\),</span> and again by the product rule \(f''(x) =\) \(-e^{-x}-(1-x)\,e^{-x} =\) <span class="s67-nw">\((x-2)\,e^{-x}\).</span></p>
+  <p>Step 2: <span style="white-space:nowrap">\(e^{-x}>0\),</span> so \(f''(x) = 0\) only at <span style="white-space:nowrap">\(x = 2\).</span></p>
+  <p>Step 3: \(f''(x)\) has the sign of <span style="white-space:nowrap">\(x-2\):</span> negative for <span style="white-space:nowrap">\(x&lt;2\),</span> positive for <span style="white-space:nowrap">\(x>2\).</span></p>
+  <p>Step 4: <i>f</i> is concave on \(]-\infty,2]\) and convex on <span style="white-space:nowrap">\([2,+\infty[\).</span> <span style="white-space:nowrap">\(f(2) = 2e^{-2}\),</span> so the point of inflexion is <span style="white-space:nowrap">\(\left( 2,\frac{2}{e^2}\right)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw"><i>f</i>″(<i>x</i>) = 0</span> is not enough. For <i>y</i> = <i>x</i>⁴, <i>f</i>″(0) = 0, but the graph is convex on both sides, so there is no point of inflexion.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where \(f(x) = x^3+3x^2-2\) is concave and where it is convex, and give its point of inflexion. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(f'(x) = 3x^2+6x\),</span> <span style="white-space:nowrap">\(f''(x) = 6x+6\),</span> which is 0 at \(x = -1\) and changes sign there. <i>f</i> is concave on \(]-\infty,-1]\) and convex on <span style="white-space:nowrap">\([-1,+\infty[\).</span> <span style="white-space:nowrap">\(f(-1) = -1+3-2 = 0\):</span> the point of inflexion is <span style="white-space:nowrap">\((-1,0)\).</span></details></li>
+  <li>Show that \(f(x) = x^2+e^x\) is convex for every <i>x</i>. 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) = 2x+e^x\) and <span style="white-space:nowrap">\(f''(x) = 2+e^x\).</span> Since <span style="white-space:nowrap">\(e^x>0\),</span> \(f''(x)>0\) for every <i>x</i>, so <i>f</i> is convex everywhere.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, first part (split, rubric: over 260 words) -#}
+{% call S.idea(5, "Studying a function: limits, variations and extreme values", syllabus="5p.s7.AN01", checks=("study_min",),
+               graph=("explorer", "study", "s7_m5_f7"),
+               caption="Move the step slider through the study of <i>x</i>² ln <i>x</i>. Each step adds one feature of the graph: the domain, the limits, the sign of <i>f</i>′, the local minimum, the <i>x</i>-intercept, the point of inflexion and finally the graph.") %}
+  <p>If you are asked to study a function <i>f</i> or to sketch its graph:</p>
+  <ul>
+  <li><b>Step 1:</b> find the domain.</li>
+  <li><b>Step 2:</b> find the limits at the ends of the domain. Name the rule you used (for example compared growth), then say what the limit means for the graph, for example “so the line <span class="s67-nw"><i>x</i> = 1</span> is a vertical asymptote”.</li>
+  <li><b>Step 3:</b> find <span class="s67-nw"><i>f</i>′(<i>x</i>),</span> factorise it, make its sign table and the table of variations (Key idea 2).</li>
+  <li><b>Step 4:</b> work out <i>f</i> at each local maximum and minimum.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(\lim\limits_{x\to a}f(x) = \pm\infty\):</span> vertical asymptote \(x = a\)<br><span style="white-space:nowrap">\(\lim\limits_{x\to\pm\infty}f(x) = b\):</span> horizontal asymptote \(y = b\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Study <span style="white-space:nowrap">\(f(x) = x^2\ln x\).</span></p>
+  <p>Step 1: the domain is \(]0,+\infty[\) because of <span style="white-space:nowrap">\(\ln x\).</span></p>
+  <p>Step 2: \(\lim\limits_{x\to 0^{+}}x^2\ln x = 0\) by compared growth, and <span style="white-space:nowrap">\(\lim\limits_{x\to+\infty}x^2\ln x = +\infty\).</span> No asymptote.</p>
+  <p>Step 3: <span style="white-space:nowrap">\(f'(x) = 2x\ln x+x = x(2\ln x+1)\).</span> Since <span style="white-space:nowrap">\(x>0\),</span> \(f'(x)\) has the sign of <span style="white-space:nowrap">\(2\ln x+1\),</span> which is 0 at <span style="white-space:nowrap">\(x = e^{-1/2}\):</span> negative before, positive after.</p>
+  <p>Step 4: local minimum \(f\left( e^{-1/2}\right) =\) \(e^{-1}\cdot\left( -\frac{1}{2}\right) =\) <span class="s67-nw">\(-\frac{1}{2e}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> give exact values, such as \(-\frac{1}{2e}\) rather than −0.18, unless the question asks for a decimal.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span style="white-space:nowrap">\(f(x) = e^x-x\).</span> Find the limits of <i>f</i> at \(-\infty\) and <span style="white-space:nowrap">\(+\infty\),</span> make its table of variations and give its smallest value. 
+  <details class="s67-ans"><summary>Answer</summary>At <span style="white-space:nowrap">\(-\infty\):</span> \(e^x\to 0\) and <span style="white-space:nowrap">\(-x\to+\infty\),</span> so <span style="white-space:nowrap">\(f(x)\to+\infty\).</span> At <span style="white-space:nowrap">\(+\infty\):</span> \(e^x\) grows faster than <span style="white-space:nowrap">\(x\),</span> so <span style="white-space:nowrap">\(f(x)\to+\infty\).</span> \(f'(x) = e^x-1\) is negative for \(x&lt;0\) and positive for <span style="white-space:nowrap">\(x>0\):</span> <i>f</i> decreases from \(+\infty\) to <span style="white-space:nowrap">\(f(0) = 1\),</span> then increases to <span style="white-space:nowrap">\(+\infty\).</span> The smallest value is <span style="white-space:nowrap">\(f(0) = 1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, second part -#}
+{% call S.idea(6, "Finishing the study: zeros, sign and points of inflexion", syllabus="5p.s7.AN01", checks=("zeros_sign",)) %}
+  <p data-origin="added">Then, for the rest of the study:</p>
+  <ul>
+  <li><b>Step 5:</b> find the <i>x</i>-intercepts (also called the zeros of <i>f</i>: solve <span class="s67-nw"><i>f</i>(<i>x</i>) = 0</span>), the <i>y</i>-intercept and the sign of <i>f</i>.</li>
+  <li><b>Step 6:</b> only if the question asks, find <span class="s67-nw"><i>f</i>″(<i>x</i>),</span> where <i>f</i> is convex or concave, and the points of inflexion (Key idea 4).</li>
+  <li><b>Step 7:</b> draw the tangents you are asked for, then sketch the graph. When a calculator is allowed, draw the graph on it to check the shape, the asymptotes and the local maximum and minimum.</li>
+  </ul>
+  <div class="s67-key" data-origin="added"><i>x</i>-intercepts: solve <span class="s67-nw"><i>f</i>(<i>x</i>) = 0</span><br>sign of <i>f</i>: from its <i>x</i>-intercepts and its table of variations<br>point of inflexion: <i>f</i>″ changes sign</div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example.</b> Finish the study of <span class="s67-nw">\(f(x) = x^2\ln x\)</span> of Key idea 5.</p>
+  <p>Step 5: \(x^2\ln x = 0\) gives <span style="white-space:nowrap">\(\ln x = 0\),</span> so the only <i>x</i>-intercept is <span style="white-space:nowrap">\(x = 1\).</span> \(f(x)&lt;0\) on \(]0,1[\) and \(f(x)>0\) on <span style="white-space:nowrap">\(]1,+\infty[\).</span></p>
+  <p>Step 6: <span style="white-space:nowrap">\(f''(x) = 2\ln x+3\),</span> which changes sign at <span style="white-space:nowrap">\(x = e^{-3/2}\):</span> point of inflexion.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> an <i>x</i>-value where <span class="s67-nw"><i>f</i>″(<i>x</i>) = 0</span> gives a point of inflexion only if <i>f</i>″ changes sign there.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li data-origin="added">Find the <i>x</i>-intercept and the sign of <span class="s67-nw">\(f(x) = (x-2)\,e^x\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(e^x>0\),</span> so <i>f</i> has the sign of <span class="s67-nw">\(x-2\):</span> the <i>x</i>-intercept is 2, <i>f</i> is negative on \(]-\infty,\,2[\) and positive on <span class="s67-nw">\(]2,\,+\infty[\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(7, "Using the study: how many solutions does f(x) = k have?", syllabus="5p.s7.AN01", checks=("count_solutions",),
+               graph=("explorer", "count", "s7_m5_f7"),
+               caption="Move the line <span class=\"s67-nw\"><i>y</i> = <i>k</i>.</span> Count how many times it cuts the graph of <i>x</i> ln <i>x</i>, and compare with the table in the example. Look at <i>k</i> = −1/e and at <i>k</i> = 0.") %}
+  <ul>
+  <li>The number of solutions of <span class="s67-nw"><i>f</i>(<i>x</i>) = <i>k</i></span> is the number of times the horizontal line <span class="s67-nw"><i>y</i> = <i>k</i></span> cuts the graph of <i>f</i>.</li>
+  <li>If you are asked how many solutions <span class="s67-nw"><i>f</i>(<i>x</i>) = <i>k</i></span> has: <b>Step 1:</b> make the table of variations of <i>f</i>. <b>Step 2:</b> in each part of the table where <i>f</i> only increases or only decreases, check whether <i>k</i> is between the values (or limits) at the two ends of that part. <b>Step 3:</b> each such part gives exactly one solution; add them up. If the question gives no value of <i>k</i>, give the number of solutions for each range of <i>k</i>.</li>
+  <li>A limit that <i>f</i> never reaches is not a value of <i>f</i>: it gives no solution.</li>
+  <li>If you are asked for the range of <i>f</i>, read it from the same table: from the smallest value (or limit) to the largest.</li>
+  <li>“Deduce” means use the answer to the previous part, for example the largest value of <i>f</i> to prove an inequality, or the table of variations to count solutions.</li>
+  </ul>
+  <div class="s67-key">largest value <i>M</i>: \(f(x)\le M\) for every <i>x</i><br>smallest value <i>m</i>: \(f(x)\ge m\) for every <i>x</i></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = x\ln x\) on \(]0,+\infty[\) (Key idea 1). <i>f</i> decreases from 0 (a limit at <span style="white-space:nowrap">\(0^{+}\),</span> not reached) to \(-\frac{1}{e}\) on <span style="white-space:nowrap">\(]0,\frac{1}{e}]\),</span> then increases to \(+\infty\) on <span style="white-space:nowrap">\(\left[ \frac{1}{e},+\infty\right[\).</span></p>
+  <table class="s67-data"><tbody>
+  <tr><th><i>k</i></th><td>\(k&lt;-\frac{1}{e}\)</td><td>\(k = -\frac{1}{e}\)</td><td>\(-\frac{1}{e}&lt;\) \(k&lt;\) \(0\)</td><td>\(k\ge\) \(0\)</td></tr>
+  <tr><th>solutions</th><td>0</td><td>1</td><td>2</td><td>1</td></tr></tbody></table>
+  <p>The range is <span style="white-space:nowrap">\(\left[ -\frac{1}{e},+\infty\right[\),</span> so \(x\ln x\ge-\frac{1}{e}\) for every <span style="white-space:nowrap">\(x>0\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> if <i>k</i> is equal to a local maximum or minimum, the line <span class="s67-nw"><i>y</i> = <i>k</i></span> only touches the graph there: that is one solution, not two.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use the table of variations of \(x^3-3x\) in Key idea 2 to find how many solutions \(x^3-3x = k\) has for \(k = 1\) and for <span style="white-space:nowrap">\(k = 2\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(k = 1\):</span> 1 is between the end values of each of the three parts (\(-\infty\) to 2, 2 to <span style="white-space:nowrap">\(-2\),</span> \(-2\) to <span style="white-space:nowrap">\(+\infty\))</span>, so there are 3 solutions. \(k = 2\) is the local maximum: the line touches the graph at \(x = -1\) and crosses it once more, so there are 2 solutions.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Derivatives", syllabus="5p.s7.AN01") %}
+  <p>Find \(f'(x)\) for each function. In (a), <span class="s67-nw">(b) and</span> (d), factorise <span style="white-space:nowrap">\(f'(x)\).</span> In (c), solve <span style="white-space:nowrap">\(f'(x) = 0\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(f(x) = x^2 e^{3x}\)</li>
+  <li><b class="pl">(b)</b>\(f(x) = \frac{\ln x}{x^2}\)</li>
+  <li><b class="pl">(c)</b>\(f(x) = \frac{x^2+1}{x-1}\)</li>
+  <li><b class="pl">(d)</b>\(f(x) = e^{-x}\sin x\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(x(3x+2)\,e^{3x}\) <span class="s67-nw">(b) \(\frac{1-2\ln x}{x^3}\)</span> <span class="s67-nw">(c) \(f'(x) = \frac{x^2-2x-1}{(x-1)^2}\)</span>; \(x = 1-\sqrt{2}\) or \(x = 1+\sqrt{2}\) <span class="s67-nw">(d) \(e^{-x}(\cos x-\sin x)\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">product, quotient and chain rules, then factorising</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(f'(x) = 2x\,e^{3x}+x^2\cdot 3e^{3x}\)</div>
+  <div class="m">\(= x(3x+2)\,e^{3x}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(f'(x) =\) \(\frac{\frac{1}{x}\cdot x^2-\ln x\cdot 2x}{x^4} =\) \(\frac{x-2x\ln x}{x^4}\)</div>
+  <div class="m">\(= \frac{1-2\ln x}{x^3}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(f'(x) =\) \(\frac{2x(x-1)-\left( x^2+1\right) }{(x-1)^2} =\) \(\frac{x^2-2x-1}{(x-1)^2}\)</div></li>
+  <li>
+  <p>\(f'(x) = 0\) when <span style="white-space:nowrap">\(x^2-2x-1 = 0\):</span> <span style="white-space:nowrap">\(\Delta= 4+4 = 8\),</span> so \(x =\) \(\frac{2\pm\sqrt{8}}{2} =\) <span class="s67-nw">\(1\pm\sqrt{2}\).</span> Neither is 1, so both are in the domain.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(f'(x) = -e^{-x}\sin x+e^{-x}\cos x\)</div>
+  <div class="m">\(= e^{-x}(\cos x-\sin x)\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-nw">(a) \(x(3x+2)\,e^{3x}\)</span> <span class="s67-nw">(b) \(\frac{1-2\ln x}{x^3}\)</span> <span class="s67-nw">(c) \(f'(x) = \frac{x^2-2x-1}{(x-1)^2}\)</span>; \(x = 1-\sqrt{2}\) or \(x = 1+\sqrt{2}\) <span class="s67-nw">(d) \(e^{-x}(\cos x-\sin x)\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> in <span class="s67-nw">(b) cancel</span> the common factor <i>x</i> before stopping: (<i>x</i> − 2<i>x</i> ln <i>x</i>)/<i>x</i>⁴ = (1 − 2 ln <i>x</i>)/<i>x</i>³.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Tangents", syllabus="5p.s7.AN01") %}
+  <p>Let <span style="white-space:nowrap">\(f(x) = e^{2x}-x\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the equation of the tangent at <span style="white-space:nowrap">\(x = 0\).</span></li>
+  <li><b class="pl">(b)</b>Find the exact <i>x</i>-coordinate of the point of the graph of <i>f</i> where the tangent is horizontal.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(y = x+1\) (b) \(x = -\frac{\ln 2}{2}\approx-0.35\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tangent line and horizontal tangent</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(f(0) = 1\),</span> <span style="white-space:nowrap">\(f'(x) = 2e^{2x}-1\),</span> <span style="white-space:nowrap">\(f'(0) = 1\),</span> so <span style="white-space:nowrap">\(y = 1\cdot(x-0)+1\),</span> that is <span style="white-space:nowrap">\(y = x+1\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(2e^{2x}-1 = 0\),</span> so <span style="white-space:nowrap">\(e^{2x} = \frac{1}{2}\).</span></p></li>
+  <li>
+  <p>Take ln of both sides: <span style="white-space:nowrap">\(2x = \ln\frac{1}{2} = -\ln 2\),</span> so <span style="white-space:nowrap">\(x = -\frac{\ln 2}{2}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-nw">(a) \(y = x+1\)</span> (b) \(x = -\frac{\ln 2}{2}\approx-0.35\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the tangent is horizontal where <span class="s67-nw"><i>f</i>′(<i>x</i>) = 0,</span> not where <span class="s67-nw"><i>f</i>(<i>x</i>) = 0.</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Variations and range", syllabus="5p.s7.AN01") %}
+  <p>Let <span style="white-space:nowrap">\(f(x) = x\,e^{-x/2}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the limits of <i>f</i> at \(-\infty\) and <span style="white-space:nowrap">\(+\infty\).</span></li>
+  <li><b class="pl">(b)</b>Show that \(f'(x) = \left( 1-\frac{x}{2}\right) e^{-x/2}\) and draw the table of variations.</li>
+  <li><b class="pl">(c)</b>Give the range of <i>f</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(-\infty\) and 0 <span class="s67-nw">(b) increasing</span> on <span style="white-space:nowrap">\(]-\infty,2]\),</span> decreasing on <span style="white-space:nowrap">\([2,+\infty[\),</span> max \(f(2) = \frac{2}{e}\) <span class="s67-nw">(c) \(]-\infty,\frac{2}{e}]\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">limits with compared growth, variations, range</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>At <span style="white-space:nowrap">\(-\infty\):</span> \(x\to-\infty\) and <span style="white-space:nowrap">\(e^{-x/2}\to+\infty\),</span> so <span style="white-space:nowrap">\(f(x)\to-\infty\).</span></p></li>
+  <li>
+  <p>At <span style="white-space:nowrap">\(+\infty\):</span> write <span style="white-space:nowrap">\(f(x) = \frac{x}{e^{x/2}}\);</span> by compared growth this tends to 0.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Product rule: \(f'(x) =\) \(e^{-x/2}+x\cdot\left( -\frac{1}{2}e^{-x/2}\right) =\) <span class="s67-nw">\(\left( 1-\frac{x}{2}\right) e^{-x/2}\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(e^{-x/2}>0\):</span> the sign is that of <span style="white-space:nowrap">\(1-\frac{x}{2}\),</span> positive for <span style="white-space:nowrap">\(x&lt;2\),</span> negative after.</p>
+  <div class="s67-fig">
+  <table class="s67-data s67-vt"><tbody>
+  <tr><th><i>x</i></th><td>−∞</td><td></td><td>2</td><td></td><td>+∞</td></tr>
+  <tr><th><span class="s67-nw"><i>f</i>′(<i>x</i>)</span></th><td></td><td>+</td><td>0</td><td>−</td><td></td></tr>
+  <tr><th><i>f</i></th><td>−∞</td><td>↗</td><td>2/e</td><td>↘</td><td>0</td></tr></tbody></table></div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The maximum is <span style="white-space:nowrap">\(f(2) = 2e^{-1} = \frac{2}{e}\).</span> On <span style="white-space:nowrap">\(]-\infty,2]\),</span> <i>f</i> takes every value from \(-\infty\) up to <span style="white-space:nowrap">\(\frac{2}{e}\),</span> so the range is <span style="white-space:nowrap">\(]-\infty,\frac{2}{e}]\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-nw">(a) \(-\infty\)</span> and 0 <span class="s67-nw">(b) increasing</span> on <span style="white-space:nowrap">\(]-\infty,2]\),</span> decreasing on <span style="white-space:nowrap">\([2,+\infty[\),</span> max \(f(2) = \frac{2}{e}\) <span class="s67-nw">(c) \(]-\infty,\frac{2}{e}]\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the limit 0 at +∞ is never reached, but 0 is in the range anyway (<i>f</i>(0) = 0).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Convexity", syllabus="5p.s7.AN01") %}
+  <p>Let <span style="white-space:nowrap">\(f(x) = x^3-6x^2+9x+1\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(f''(x)\) and the intervals where <i>f</i> is convex or concave.</li>
+  <li><b class="pl">(b)</b>Find the point of inflexion.</li>
+  <li><b class="pl">(c)</b>Find the equation of the tangent at the point of inflexion.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\(f''(x) = 6x-12\);</span> concave on <span style="white-space:nowrap">\(]-\infty,2]\),</span> convex on \([2,+\infty[\) <span class="s67-nw">(b) \((2,3)\)</span> <span class="s67-nw">(c) \(y = -3x+9\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">second derivative, point of inflexion, tangent there</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f'(x) = 3x^2-12x+9\) and <span style="white-space:nowrap">\(f''(x) = 6x-12\).</span></p></li>
+  <li>
+  <p>\(f''(x)&lt;0\) for <span style="white-space:nowrap">\(x&lt;2\):</span> concave on <span style="white-space:nowrap">\(]-\infty,2]\);</span> \(f''(x)>0\) for <span style="white-space:nowrap">\(x>2\):</span> convex on <span style="white-space:nowrap">\([2,+\infty[\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f''\) changes sign at 2, and <span style="white-space:nowrap">\(f(2) = 8-24+18+1 = 3\):</span> the point of inflexion is <span style="white-space:nowrap">\((2,3)\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(f'(2) = 12-24+9 = -3\),</span> so <span style="white-space:nowrap">\(y = -3(x-2)+3\),</span> that is <span style="white-space:nowrap">\(y = -3x+9\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-nw">(a) <span style="white-space:nowrap">\(f''(x) = 6x-12\);</span></span> concave on <span style="white-space:nowrap">\(]-\infty,2]\),</span> convex on \([2,+\infty[\) <span class="s67-nw">(b) \((2,3)\)</span> <span class="s67-nw">(c) \(y = -3x+9\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a point of inflexion needs <i>f</i>″ to change sign, not just <i>f</i>″ = 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Optimisation", syllabus="5p.s7.AN01") %}
+  <p>A rectangle has vertices the origin <i>O</i>, <span style="white-space:nowrap">\((x,0)\),</span> \(\left( x,4-x^2\right)\) and <span style="white-space:nowrap">\(\left( 0,4-x^2\right)\),</span> where <span style="white-space:nowrap">\(0&lt;x&lt;2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that its area is <span style="white-space:nowrap">\(A(x) = 4x-x^3\).</span></li>
+  <li><b class="pl">(b)</b>Find the value of <i>x</i> that gives the largest area, and give the largest area as an exact value.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(A(x) = 4x-x^3\) (b) <span style="white-space:nowrap">\(x = \frac{2\sqrt{3}}{3}\approx 1.15\);</span> largest area \(\frac{16\sqrt{3}}{9}\approx 3.08\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">optimisation with a derivative</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Width <span style="white-space:nowrap">\(x\),</span> height <span style="white-space:nowrap">\(4-x^2\),</span> so \(A(x) =\) \(x\left( 4-x^2\right) =\) <span class="s67-nw">\(4x-x^3\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(A'(x) = 4-3x^2 = 0\) gives <span style="white-space:nowrap">\(x^2 = \frac{4}{3}\),</span> so \(x =\) \(\frac{2}{\sqrt{3}} =\) \(\frac{2\sqrt{3}}{3}\) (we need <span style="white-space:nowrap">\(x>0\))</span>.</p></li>
+  <li>
+  <p><i>A</i>′ is positive before \(\frac{2}{\sqrt{3}}\) and negative after, so <i>A</i> has a maximum there.</p></li>
+  <li>
+  <div class="m">\(A\left( \frac{2}{\sqrt{3}}\right) =\) \(\frac{2}{\sqrt{3}}\left( 4-\frac{4}{3}\right) =\) \(\frac{2}{\sqrt{3}}\cdot\frac{8}{3}\)</div>
+  <div class="m">\(= \frac{16}{3\sqrt{3}} =\) \(\frac{16\sqrt{3}}{9}\approx 3.08\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-nw">(a) \(A(x) = 4x-x^3\)</span> (b) <span style="white-space:nowrap">\(x = \frac{2\sqrt{3}}{3}\approx 1.15\);</span> largest area \(\frac{16\sqrt{3}}{9}\approx 3.08\)</div>
+  <div class="s67-watch"><b>Watch out:</b> justify that it is a maximum (sign change of <i>A</i>′), not just a point where <i>A</i>′ = 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "BAC-style: a complete study", syllabus="5p.s7.AN01 5p.s7.AN02") %}
+  <p>Let \(f(x) = (x+1)\,e^{-x}\) for every real number <i>x</i>.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the limits of <i>f</i> at \(-\infty\) and <span style="white-space:nowrap">\(+\infty\),</span> and give the equation of any asymptote.</li>
+  <li><b class="pl">(b)</b>Show that \(f'(x) = -x\,e^{-x}\) and draw the table of variations of <i>f</i>.</li>
+  <li><b class="pl">(c)</b>Show that \(f''(x) = (x-1)\,e^{-x}\) and find the point of inflexion.</li>
+  <li><b class="pl">(d)</b>Use the table of variations to give the number of solutions of \(f(x) = k\) for each real number <i>k</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(-\infty\) at <span style="white-space:nowrap">\(-\infty\);</span> 0 at <span style="white-space:nowrap">\(+\infty\),</span> asymptote \(y = 0\) <span class="s67-nw">(b) increasing</span> on <span style="white-space:nowrap">\(]-\infty,0]\),</span> decreasing on <span style="white-space:nowrap">\([0,+\infty[\),</span> max \(f(0) = 1\) <span class="s67-nw">(c) \(\left( 1,\frac{2}{e}\right)\)</span> <span class="s67-nw">(d) none</span> if <span style="white-space:nowrap">\(k>1\);</span> one if \(k = 1\) or <span style="white-space:nowrap">\(k\le 0\);</span> two if \(0&lt;k&lt;1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a complete BAC-style study and the number of solutions of f(x) = k</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>At <span style="white-space:nowrap">\(-\infty\):</span> \(x+1\to-\infty\) and <span style="white-space:nowrap">\(e^{-x}\to+\infty\),</span> so the product tends to <span style="white-space:nowrap">\(-\infty\).</span></p></li>
+  <li>
+  <p>At <span style="white-space:nowrap">\(+\infty\):</span> \(f(x) = \frac{x+1}{e^x}\to 0\) (compared growth): horizontal asymptote \(y = 0\) at <span style="white-space:nowrap">\(+\infty\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Product rule: \(f'(x) =\) \(e^{-x}-(x+1)\,e^{-x} =\) <span class="s67-nw">\(-x\,e^{-x}\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(e^{-x}>0\):</span> \(f'(x)\) has the sign of <span style="white-space:nowrap">\(-x\).</span></p>
+  <div class="s67-fig">
+  <table class="s67-data s67-vt"><tbody>
+  <tr><th><i>x</i></th><td>−∞</td><td></td><td>0</td><td></td><td>+∞</td></tr>
+  <tr><th><span class="s67-nw"><i>f</i>′(<i>x</i>)</span></th><td></td><td>+</td><td>0</td><td>−</td><td></td></tr>
+  <tr><th><i>f</i></th><td>−∞</td><td>↗</td><td>1</td><td>↘</td><td>0</td></tr></tbody></table></div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(f''(x) =\) \(-e^{-x}+x\,e^{-x} =\) <span class="s67-nw">\((x-1)\,e^{-x}\):</span> it changes sign at 1, and <span style="white-space:nowrap">\(f(1) = 2e^{-1} = \frac{2}{e}\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>On <span style="white-space:nowrap">\(]-\infty,0]\),</span> <i>f</i> takes each value of \(]-\infty,1]\) once; on <span style="white-space:nowrap">\([0,+\infty[\),</span> each value of \(]0,1]\) once (\(f(x)>0\) there since <span style="white-space:nowrap">\(x+1>0\))</span>.</p>
+  <div class="s67-fig">
+  <table class="s67-data"><tbody>
+  <tr><th><i>k</i></th><td><i>k</i> &gt; 1</td><td><i>k</i> = 1</td><td>0 &lt; <i>k</i> &lt; 1</td><td><i>k</i> ≤ 0</td></tr>
+  <tr><th>solutions</th><td>0</td><td>1</td><td>2</td><td>1</td></tr></tbody></table></div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-nw">(a) \(-\infty\)</span> at <span style="white-space:nowrap">\(-\infty\);</span> 0 at <span style="white-space:nowrap">\(+\infty\),</span> asymptote \(y = 0\) <span class="s67-nw">(b) increasing</span> on <span style="white-space:nowrap">\(]-\infty,0]\),</span> decreasing on <span style="white-space:nowrap">\([0,+\infty[\),</span> max \(f(0) = 1\) <span class="s67-nw">(c) \(\left( 1,\frac{2}{e}\right)\)</span> <span class="s67-nw">(d) none</span> if <span style="white-space:nowrap">\(k>1\);</span> one if \(k = 1\) or <span style="white-space:nowrap">\(k\le 0\);</span> two if \(0&lt;k&lt;1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <i>k</i> = 0 gives one solution (<span class="s67-nw"><i>x</i> = −1</span>): the right branch only approaches 0 and never reaches it.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_f7",)) }}
+{% endblock %}

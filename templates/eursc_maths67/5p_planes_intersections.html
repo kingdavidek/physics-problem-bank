@@ -1,0 +1,409 @@
+{#- 5p_planes_intersections: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-blue s67-alt-teal">
+
+{{ S.hero("Planes in space from a point and two vectors, three points or two lines, their Cartesian equation and normal vector, how lines and planes meet, and the orthogonal projection of a point on a plane.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "A plane: vector and parametric equations", syllabus="5p.s7.GE06", checks=("plane_param",), origin="written",
+               graph=("explorer", "plane3pts", "5p_planes_intersections"),
+               caption="Move C and turn the view. The plane through A, B and C is fixed by the point A and the two directions <i>AB</i> and <i>AC</i>.", open=True) %}
+  <ul>
+  <li>A plane is fixed by a point A and two non-parallel direction vectors \(\vec u\) and <span class="s67-nw">\(\vec v\):</span> M is in the plane when <span class="s67-nw">\(\overrightarrow{AM} = s\,\vec u+t\,\vec v\).</span> This gives the <b>vector equation</b> <span class="s67-nw">\(\vec r = \vec a+s\,\vec u+t\,\vec v\),</span> and three parametric equations with two parameters <i>s</i> and <i>t</i> (box).</li>
+  <li>The other ways to fix a plane come back to this one: three points A, B, C not on one line (take <span class="s67-nw">\(\vec u = \overrightarrow{AB}\),</span> \(\vec v = \overrightarrow{AC}\)); two lines that meet (the meeting point and both directions); two parallel lines (a point of each gives the second vector).</li>
+  <li>If you are asked whether a point P is in the plane: <b>Step 1:</b> solve two of the parametric equations for <i>s</i> and <i>t</i>. <b>Step 2:</b> check the third equation with these values.</li>
+  </ul>
+  <div class="s67-key">\(\vec r = \vec a+s\,\vec u+t\,\vec v\)<br>three points: <span class="s67-nw">\(\vec u = \overrightarrow{AB}\),</span> \(\vec v = \overrightarrow{AC}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Write a vector equation of the plane through A(1, 0, 0), B(0, 2, 0) and C(0, 0, 3). Is P(0, 1, 1.5) in it?</p>
+  <p><span class="s67-nw">\(\vec r = \begin{pmatrix}1\\0\\0\end{pmatrix}+s\begin{pmatrix}-1\\2\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\3\end{pmatrix}\).</span></p>
+  <p>For P: \(2s = 1\) and \(3t = 1.5\) give <span class="s67-nw">\(s = t = \frac{1}{2}\);</span> then \(x = 1-\frac{1}{2}-\frac{1}{2} = 0\) ✓. So P is in the plane.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the two direction vectors must not be parallel: two parallel vectors only give a line.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Is Q(1, 1, 1) in the same plane? 
+  <details class="s67-ans"><summary>Answer</summary>\(2s = 1\) gives <span class="s67-nw">\(s = \frac{1}{2}\),</span> and \(3t = 1\) gives <span class="s67-nw">\(t = \frac{1}{3}\).</span> Then <span class="s67-nw">\(x = 1-\frac{1}{2}-\frac{1}{3} = \frac{1}{6}\neq 1\):</span> Q is not in the plane.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "The Cartesian equation ax + by + cz = d", syllabus="5p.s7.GE06", checks=("plane_cart",), origin="written",
+               graph=("explorer", "cartplane", "5p_planes_intersections"),
+               caption="Move <i>d</i>: the plane <i>x</i> + 2<i>y</i> + 2<i>z</i> = <i>d</i> moves parallel to itself, and its normal vector (1, 2, 2) stays the same.") %}
+  <ul>
+  <li>A plane has a <b>Cartesian equation</b> <span class="s67-nw">\(ax+by+cz = d\).</span> The vector \(\vec n = \begin{pmatrix}a\\b\\c\end{pmatrix}\) is a <b>normal vector</b>: it is perpendicular to every vector of the plane (box).</li>
+  <li>If you are asked for the equation from a point A and a normal <span class="s67-nw">\(\vec n\):</span> write \(ax+by+cz = d\) and find <i>d</i> by putting in A.</li>
+  <li>If you are asked for the equation from three points: <b>Step 1:</b> \(\vec n = \overrightarrow{AB}\times\overrightarrow{AC}\) (see the lesson on the vector product). <b>Step 2:</b> use A to find <i>d</i>. From a vector equation, take <span class="s67-nw">\(\vec n = \vec u\times\vec v\).</span></li>
+  <li>A point is in the plane when its coordinates satisfy the equation.</li>
+  </ul>
+  <div class="s67-key"><span class="s67-nw">\(ax+by+cz = d\),</span> normal vector \(\vec n = \begin{pmatrix}a\\b\\c\end{pmatrix}\)<br>\(\vec n = \overrightarrow{AB}\times\overrightarrow{AC}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find a Cartesian equation of the plane through A(1, 0, 0), B(0, 2, 0) and C(0, 0, 3).</p>
+  <p>\(\overrightarrow{AB}\times\overrightarrow{AC} = \begin{pmatrix}-1\\2\\0\end{pmatrix}\times\begin{pmatrix}-1\\0\\3\end{pmatrix}\) <span class="s67-nw">\(= \begin{pmatrix}6\\3\\2\end{pmatrix}\).</span></p>
+  <p><span class="s67-nw">\(6x+3y+2z = d\),</span> and A gives <span class="s67-nw">\(d = 6\):</span> the plane is <span class="s67-nw">\(6x+3y+2z = 6\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the normal vector is read from the coefficients of <i>x</i>, <i>y</i> and <i>z</i>; it is not a point of the plane.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the plane through A(2, −1, 3) with normal vector <span class="s67-nw">\(\begin{pmatrix}1\\4\\-2\end{pmatrix}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(x+4y-2z = d\),</span> with <span class="s67-nw">\(d = 2-4-6 = -8\):</span> <span class="s67-nw">\(x+4y-2z = -8\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "A line as two planes meeting", syllabus="5p.s7.GE06", checks=("plane_line",), origin="written",
+               graph=("explorer", "twoplanes", "5p_planes_intersections"),
+               caption="Move <i>d</i> and turn the view. Two planes that are not parallel meet in a line, whose direction is the vector product of their normals.") %}
+  <ul>
+  <li>Two planes that are not parallel meet in a line. Its direction is perpendicular to both normal vectors, so it is <span class="s67-nw">\(\vec n_1\times\vec n_2\).</span></li>
+  <li>If you are asked for this line: <b>Step 1:</b> <span class="s67-nw">\(\vec u = \vec n_1\times\vec n_2\).</span> <b>Step 2:</b> find one point: give one coordinate a value (often <i>z</i> = 0) and solve the two equations for the other two. <b>Step 3:</b> write <span class="s67-nw">\(\vec r = \vec p+t\,\vec u\).</span></li>
+  <li>The other way round: the Cartesian equations of a line, <span class="s67-nw">\(\frac{x-x_A}{a} = \frac{y-y_A}{b} = \frac{z-z_A}{c}\),</span> are two equations of planes.</li>
+  </ul>
+  <div class="s67-key">direction \(\vec u = \vec n_1\times\vec n_2\)<br>a point: set <i>z</i> = 0 (or another coordinate) and solve</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the line where \(x+y+z = 2\) and \(x-y+2z = 0\) meet.</p>
+  <p><span class="s67-nw">\(\vec u = \begin{pmatrix}1\\1\\1\end{pmatrix}\times\begin{pmatrix}1\\-1\\2\end{pmatrix} = \begin{pmatrix}3\\-1\\-2\end{pmatrix}\).</span> With <i>z</i> = 0: \(x+y = 2\) and \(x-y = 0\) give (1, 1, 0).</p>
+  <p>The line is <span class="s67-nw">\(\vec r = \begin{pmatrix}1\\1\\0\end{pmatrix}+t\begin{pmatrix}3\\-1\\-2\end{pmatrix}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> check that your point satisfies both plane equations before you use it.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the line where the planes \(z = 1\) and \(x+y = 3\) meet. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\vec u = \begin{pmatrix}0\\0\\1\end{pmatrix}\times\begin{pmatrix}1\\1\\0\end{pmatrix} = \begin{pmatrix}-1\\1\\0\end{pmatrix}\),</span> and (3, 0, 1) is in both planes: <span class="s67-nw">\(\vec r = \begin{pmatrix}3\\0\\1\end{pmatrix}+t\begin{pmatrix}-1\\1\\0\end{pmatrix}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "Two lines in space: intersecting, parallel or skew", syllabus="5p.s7.GE07", checks=("two_lines",), origin="written",
+               graph=("explorer", "twolines", "5p_planes_intersections"),
+               caption="Move <i>h</i>: the second line moves up and down. Only for <i>h</i> = −2 do the two lines meet; for any other value they are skew.") %}
+  <ul>
+  <li>In space, two lines can be the same line, parallel, intersecting (one common point) or <b>skew</b>: not parallel and not meeting, because they do not lie in one plane.</li>
+  <li>If you are asked how two lines lie: <b>Step 1:</b> compare their directions: parallel or not. <b>Step 2:</b> if they are not parallel, write the parametric equations with two different parameters, <i>t</i> and <i>s</i>, set them equal, and solve two of the three equations. <b>Step 3:</b> check the third equation: if it holds, the lines meet at that point; if not, they are skew.</li>
+  </ul>
+  <div class="s67-key">not parallel, and the system has a solution: they intersect<br>not parallel, and no solution: they are skew</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(d_1\):</span> \(\vec r = (1,0,2)+t(1,-1,1)\) and <span class="s67-nw">\(d_2\):</span> <span class="s67-nw">\(\vec r = (2,-3,2)+s(0,2,1)\).</span> How do they lie?</p>
+  <p>The directions are not parallel. <i>x</i>: <span class="s67-nw">\(1+t = 2\),</span> so <span class="s67-nw">\(t = 1\);</span> <i>y</i>: <span class="s67-nw">\(-1 = -3+2s\),</span> so <span class="s67-nw">\(s = 1\).</span></p>
+  <p><i>z</i>: \(2+1 = 3\) and \(2+1 = 3\) ✓. The lines meet at (2, −1, 3).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> use two different letters for the parameters: the two lines do not reach the meeting point for the same value.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>How do \(\vec r = (0,0,0)+t(1,2,0)\) and \(\vec r = (1,0,1)+s(0,1,0)\) lie? 
+  <details class="s67-ans"><summary>Answer</summary>Not parallel. <i>x</i>: <span class="s67-nw">\(t = 1\);</span> <i>y</i>: <span class="s67-nw">\(2 = s\);</span> <i>z</i>: <span class="s67-nw">\(0 = 1\),</span> impossible. The lines are skew.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "A line and a plane; two planes", syllabus="5p.s7.GE07", checks=("line_plane",), origin="written",
+               graph=("explorer", "lineplane", "5p_planes_intersections"),
+               caption="Move <i>k</i>: the line (0, 0, −1) + <i>t</i>(1, 1, <i>k</i>) meets the plane <i>x</i> + <i>y</i> + <i>z</i> = 3 at one point, except for <i>k</i> = −2, when it is parallel to the plane.") %}
+  <ul>
+  <li>If you are asked where a line \(\vec r = \vec a+t\,\vec u\) meets a plane <span class="s67-nw">\(ax+by+cz = d\):</span> put the parametric <i>x</i>, <i>y</i> and <i>z</i> into the plane equation and solve for <i>t</i>.</li>
+  <li>One solution: the line meets the plane at one point. No solution (an equation like 0<i>t</i> = 5): the line is parallel to the plane. Every <i>t</i> works (0<i>t</i> = 0): the line lies in the plane. The last two happen exactly when <span class="s67-nw">\(\vec u\cdot\vec n = 0\).</span></li>
+  <li>Two planes are parallel when their normal vectors are parallel; they are the same plane when their equations are multiples of each other. Otherwise they meet in a line (Key idea 3).</li>
+  </ul>
+  <div class="s67-key"><span class="s67-nw">\(\vec u\cdot\vec n\neq 0\):</span> one point<br><span class="s67-nw">\(\vec u\cdot\vec n = 0\):</span> parallel to the plane, or in it<br><span class="s67-nw">\(\vec n_1\parallel\vec n_2\):</span> parallel planes</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Where does \(\vec r = (1,2,0)+t(1,0,2)\) meet the plane <span class="s67-nw">\(x+y+z = 9\)?</span></p>
+  <p><span class="s67-nw">\((1+t)+2+2t = 9\),</span> so \(3t = 6\) and <span class="s67-nw">\(t = 2\).</span></p>
+  <p>The point is (3, 2, 4).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> 0<i>t</i> = 5 means the line is parallel to the plane and never meets it; 0<i>t</i> = 0 means the line lies in it.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Does the line \(\vec r = (0,0,1)+t(1,1,-2)\) meet the plane <span class="s67-nw">\(x+y+z = 4\)?</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(t+t+1-2t = 4\) gives <span class="s67-nw">\(1 = 4\),</span> impossible: the line is parallel to the plane and does not meet it.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 6 -#}
+{% call S.idea(6, "The orthogonal projection of a point on a plane", syllabus="5p.s7.GE08", checks=("projection",), origin="written",
+               graph=("explorer", "project", "5p_planes_intersections"),
+               caption="Move P up and down. H is the foot of the perpendicular from P to the plane: the line PH has the direction of the normal vector.") %}
+  <ul>
+  <li>The <b>orthogonal projection</b> H of a point P on a plane is the foot of the perpendicular from P: \(\overrightarrow{PH}\) is parallel to the normal vector <span class="s67-nw">\(\vec n\).</span></li>
+  <li>If you are asked for H: <b>Step 1:</b> write the line through P with direction <span class="s67-nw">\(\vec n\):</span> <span class="s67-nw">\(\vec r = \vec p+t\,\vec n\).</span> <b>Step 2:</b> put it into the plane equation and solve for <i>t</i>. <b>Step 3:</b> H is the point of the line for this <i>t</i>.</li>
+  <li>PH is then the distance from P to the plane: \(|t|\,|\vec n|\) (see the lesson on distances and angles in space). The reflection of P in the plane is <span class="s67-nw">\(P' = 2H-P\).</span></li>
+  </ul>
+  <div class="s67-key">line <span class="s67-nw">\(\vec p+t\,\vec n\),</span> meet the plane: \(H\)<br>\(PH = |t|\,|\vec n|\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Project P(3, 5, 5) on the plane <span class="s67-nw">\(x+2y+2z = 5\).</span></p>
+  <p>The line: <span class="s67-nw">\((3+t,\ 5+2t,\ 5+2t)\).</span> Into the plane: <span class="s67-nw">\(3+t+10+4t+10+4t = 5\),</span> so \(9t = -18\) and <span class="s67-nw">\(t = -2\).</span></p>
+  <p>H = (1, 1, 1), and <span class="s67-nw">\(PH = 2\times 3 = 6\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> check H in the plane equation: here \(1+2+2 = 5\) ✓.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Project P(3, −1, 2) on the plane <span class="s67-nw">\(x-y+z = 0\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\((3+t)-(-1-t)+(2+t)\) <span class="s67-nw">\(= 6+3t = 0\),</span> so \(t = -2\) and H = (1, 1, 0).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "The plane through three points", syllabus="5p.s7.GE06", origin="written") %}
+  <p>A(1, 1, 0), B(2, 0, 1) and C(0, 2, 2).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(\overrightarrow{AB}\times\overrightarrow{AC}\).</span></li>
+  <li><b class="pl">(b)</b>Find a Cartesian equation of the plane ABC.</li>
+  <li><b class="pl">(c)</b>Check with B and C.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\begin{pmatrix}-3\\-3\\0\end{pmatrix}\)</span> <span class="s67-gp">(b) <span class="s67-nw">\(x+y = 2\),</span> a plane parallel to the <i>z</i>-axis</span> <span class="s67-gp">(c) B: \(2+0 = 2\) and C: \(0+2 = 2\) ✓</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the equation of a plane</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}1\\-1\\1\end{pmatrix}\),</span> <span class="s67-nw">\(\overrightarrow{AC} = \begin{pmatrix}-1\\1\\2\end{pmatrix}\):</span></p>
+  <div class="m">\[ \overrightarrow{AB}\times\overrightarrow{AC} = \begin{pmatrix}-3\\-3\\0\end{pmatrix} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Take <span class="s67-nw">\(\vec n = \begin{pmatrix}1\\1\\0\end{pmatrix}\):</span> <span class="s67-nw">\(x+y = d\),</span> and A gives <span class="s67-nw">\(d = 2\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>B: \(2+0 = 2\) ✓; C: \(0+2 = 2\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\begin{pmatrix}-3\\-3\\0\end{pmatrix}\)</span> <span class="s67-gp">(b) <span class="s67-nw">\(x+y = 2\),</span> a plane parallel to the <i>z</i>-axis</span> <span class="s67-gp">(c) B: \(2+0 = 2\) and C: \(0+2 = 2\) ✓</span></div>
+  <div class="s67-watch"><b>Watch out:</b> any multiple of the normal vector works: \(\begin{pmatrix}-3\\-3\\0\end{pmatrix}\) and \(\begin{pmatrix}1\\1\\0\end{pmatrix}\) give the same plane.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "From parametric to Cartesian", syllabus="5p.s7.GE06", origin="written") %}
+  <p>The plane <span class="s67-nw">\(\vec r = \begin{pmatrix}1\\0\\2\end{pmatrix}+s\begin{pmatrix}1\\1\\0\end{pmatrix}+t\begin{pmatrix}0\\1\\-1\end{pmatrix}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find a normal vector.</li>
+  <li><b class="pl">(b)</b>Find a Cartesian equation.</li>
+  <li><b class="pl">(c)</b>Is (2, 3, 0) in the plane?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\begin{pmatrix}-1\\1\\1\end{pmatrix}\)</span> <span class="s67-gp">(b) \(-x+y+z = 1\)</span> <span class="s67-gp">(c) <span class="s67-nw">yes: \(-2+3+0 = 1\)</span></span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">normal vectors</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \begin{pmatrix}1\\1\\0\end{pmatrix}\times\begin{pmatrix}0\\1\\-1\end{pmatrix} = \begin{pmatrix}-1\\1\\1\end{pmatrix} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(-x+y+z = d\) with (1, 0, 2): <span class="s67-nw">\(d = 1\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(-2+3+0 = 1\) ✓: yes.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\begin{pmatrix}-1\\1\\1\end{pmatrix}\)</span> <span class="s67-gp">(b) \(-x+y+z = 1\)</span> <span class="s67-gp">(c) <span class="s67-nw">yes: \(-2+3+0 = 1\)</span></span></div>
+  <div class="s67-watch"><b>Watch out:</b> the normal is perpendicular to both direction vectors: check both scalar products.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "Reading a Cartesian equation", syllabus="5p.s7.GE06", origin="written") %}
+  <p>The plane <span class="s67-nw">\(2x-y+3z = 6\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give a normal vector.</li>
+  <li><b class="pl">(b)</b>Find where the plane meets the three axes.</li>
+  <li><b class="pl">(c)</b>Is (1, 2, 2) in the plane?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\begin{pmatrix}2\\-1\\3\end{pmatrix}\)</span> <span class="s67-gp">(b) (3, 0, 0), (0, −6, 0) and (0, 0, 2)</span> <span class="s67-gp">(c) yes</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Cartesian equations</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The coefficients: <span class="s67-nw">\(\begin{pmatrix}2\\-1\\3\end{pmatrix}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>On the <i>x</i>-axis <span class="s67-nw">\(y = z = 0\):</span> <span class="s67-nw">\(x = 3\).</span> On the <i>y</i>-axis: <span class="s67-nw">\(y = -6\).</span> On the <i>z</i>-axis: <span class="s67-nw">\(z = 2\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(2-2+6 = 6\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\begin{pmatrix}2\\-1\\3\end{pmatrix}\)</span> <span class="s67-gp">(b) (3, 0, 0), (0, −6, 0) and (0, 0, 2)</span> <span class="s67-gp">(c) yes</span></div>
+  <div class="s67-watch"><b>Watch out:</b> on an axis, the other two coordinates are 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "The line where two planes meet", syllabus="5p.s7.GE06", origin="written") %}
+  <p><span class="s67-nw">\(P_1\):</span> \(x+2y-z = 1\) and <span class="s67-nw">\(P_2\):</span> <span class="s67-nw">\(2x-y+z = 4\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find a direction vector of the line where they meet.</li>
+  <li><b class="pl">(b)</b>Find a point of this line with <span class="s67-nw">\(x = 0\).</span></li>
+  <li><b class="pl">(c)</b>Write a vector equation of the line.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\begin{pmatrix}1\\-3\\-5\end{pmatrix}\)</span> <span class="s67-gp">(b) (0, 5, 9)</span> <span class="s67-gp">(c) \(\vec r = (0,5,9)+t(1,-3,-5)\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">two planes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \begin{pmatrix}1\\2\\-1\end{pmatrix}\times\begin{pmatrix}2\\-1\\1\end{pmatrix} = \begin{pmatrix}2\cdot 1-(-1)(-1)\\ (-1)\cdot 2-1\cdot 1\\1\cdot(-1)-2\cdot 2\end{pmatrix} \]</div>
+  <div class="m">\[ = \begin{pmatrix}1\\-3\\-5\end{pmatrix} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(x = 0\):</span> \(2y-z = 1\) and <span class="s67-nw">\(-y+z = 4\).</span> Adding: <span class="s67-nw">\(y = 5\),</span> then <span class="s67-nw">\(z = 9\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\vec r = \begin{pmatrix}0\\5\\9\end{pmatrix}+t\begin{pmatrix}1\\-3\\-5\end{pmatrix}\).</span> Check (0, 5, 9): \(0+10-9 = 1\) ✓ and \(0-5+9 = 4\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\begin{pmatrix}1\\-3\\-5\end{pmatrix}\)</span> <span class="s67-gp">(b) (0, 5, 9)</span> <span class="s67-gp">(c) \(\vec r = \begin{pmatrix}0\\5\\9\end{pmatrix}+t\begin{pmatrix}1\\-3\\-5\end{pmatrix}\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> choose the coordinate to fix so that the two equations are easy to solve.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "Intersecting or parallel lines", syllabus="5p.s7.GE07", origin="written") %}
+  <p><span class="s67-nw">\(d_1\):</span> <span class="s67-nw">\(\vec r = (1,2,3)+t(1,0,-1)\),</span> <span class="s67-nw">\(d_2\):</span> <span class="s67-nw">\(\vec r = (2,0,0)+s(0,1,1)\),</span> <span class="s67-nw">\(d_3\):</span> <span class="s67-nw">\(\vec r = (0,0,1)+k(1,0,-1)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(d_1\) and \(d_2\) meet, and find the point.</li>
+  <li><b class="pl">(b)</b>How do \(d_1\) and \(d_3\) lie?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) they meet at (2, 2, 2)</span> <span class="s67-gp">(b) parallel and different</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">two lines in space</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><i>x</i>: <span class="s67-nw">\(1+t = 2\),</span> <span class="s67-nw">\(t = 1\).</span> <i>y</i>: <span class="s67-nw">\(2 = s\).</span> <i>z</i>: \(3-1 = 2\) and \(0+2 = 2\) ✓: they meet at (2, 2, 2).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Same direction: parallel. Is (0, 0, 1) on <span class="s67-nw">\(d_1\)?</span> \(1+t = 0\) gives <span class="s67-nw">\(t = -1\),</span> then <span class="s67-nw">\(y = 2\neq 0\):</span> no. Parallel and different.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) they meet at (2, 2, 2)</span> <span class="s67-gp">(b) parallel and different</span></div>
+  <div class="s67-watch"><b>Watch out:</b> for parallel directions, one point decides between “the same line” and “parallel”.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "Skew lines", syllabus="5p.s7.GE07", origin="written") %}
+  <p><span class="s67-nw">\(d_1\):</span> \(\vec r = (0,0,0)+t(1,1,0)\) and <span class="s67-nw">\(d_2\):</span> <span class="s67-nw">\(\vec r = (0,1,1)+s(1,-1,0)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that the directions are not parallel.</li>
+  <li><b class="pl">(b)</b>Show that the lines do not meet.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) the ratios 1 and −1 differ: not parallel</span> <span class="s67-gp">(b) the <i>z</i>-equation \(0 = 1\) is impossible: the lines do not meet, so they are skew</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">skew lines</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\begin{pmatrix}1\\-1\\0\end{pmatrix}\) is not a multiple of <span class="s67-nw">\(\begin{pmatrix}1\\1\\0\end{pmatrix}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>x</i>: <span class="s67-nw">\(t = s\).</span> <i>y</i>: <span class="s67-nw">\(t = 1-s\),</span> so <span class="s67-nw">\(t = s = \frac{1}{2}\).</span> <i>z</i>: <span class="s67-nw">\(0 = 1\),</span> impossible: the lines are skew.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) the ratios 1 and −1 differ: not parallel</span> <span class="s67-gp">(b) the <i>z</i>-equation \(0 = 1\) is impossible: the lines do not meet, so they are skew</span></div>
+  <div class="s67-watch"><b>Watch out:</b> skew lines exist only in space: in the plane, two lines that are not parallel always meet.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "A line and three planes", syllabus="5p.s7.GE07", origin="written") %}
+  <p>The line <span class="s67-nw">\(\vec r = (2,-1,1)+t(1,2,-1)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Where does it meet the plane <span class="s67-nw">\(x-y+z = 6\)?</span></li>
+  <li><b class="pl">(b)</b>Show that it is parallel to the plane <span class="s67-nw">\(x+y+3z = 10\).</span></li>
+  <li><b class="pl">(c)</b>Show that it lies in the plane <span class="s67-nw">\(x+y+3z = 4\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) (1, −3, 2)</span> <span class="s67-gp">(b) <span class="s67-nw">\(4 = 10\)</span> is impossible: parallel, no common point</span> <span class="s67-gp">(c) <span class="s67-nw">\(4 = 4\)</span> for every <i>t</i>: the line lies in the plane</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a line and a plane</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\((2+t)-(-1+2t)+(1-t)\) <span class="s67-nw">\(= 4-2t = 6\),</span> so <span class="s67-nw">\(t = -1\):</span> the point (1, −3, 2).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\((2+t)+(-1+2t)+3(1-t) = 4\) for every <i>t</i>, and \(4 = 10\) is false: no point, the line is parallel to the plane.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The same left side gives <span class="s67-nw">\(4 = 4\),</span> true for every <i>t</i>: the line lies in the plane.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) (1, −3, 2)</span> <span class="s67-gp">(b) <span class="s67-nw">\(4 = 10\)</span> is impossible: parallel, no common point</span> <span class="s67-gp">(c) <span class="s67-nw">\(4 = 4\)</span> for every <i>t</i>: the line lies in the plane</span></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\vec u\cdot\vec n = 1+2-3 = 0\) tells you in advance that cases (b) and (c) have no single point.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "Two planes", syllabus="5p.s7.GE07", origin="written") %}
+  <p><span class="s67-nw">\(P_1\):</span> <span class="s67-nw">\(x-2y+3z = 4\),</span> <span class="s67-nw">\(P_2\):</span> <span class="s67-nw">\(-2x+4y-6z = 1\),</span> <span class="s67-nw">\(P_3\):</span> <span class="s67-nw">\(2x-4y+6z = 8\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(P_1\) and \(P_2\) are parallel and different.</li>
+  <li><b class="pl">(b)</b>How are \(P_1\) and \(P_3\) related?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(\vec n_2 = -2\vec n_1\),</span> but <span class="s67-nw">\(1\neq-8\):</span> parallel and different</span> <span class="s67-gp">(b) the same plane</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parallel planes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\vec n_2 = \begin{pmatrix}-2\\4\\-6\end{pmatrix} = -2\vec n_1\):</span> parallel. Multiplying \(P_1\) by −2 gives <span class="s67-nw">\(-2x+4y-6z = -8\),</span> not 1: different planes.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P_3\) is \(P_1\) multiplied by 2: the same plane.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(\vec n_2 = -2\vec n_1\),</span> but <span class="s67-nw">\(1\neq-8\):</span> parallel and different</span> <span class="s67-gp">(b) the same plane</span></div>
+  <div class="s67-watch"><b>Watch out:</b> compare the whole equations, not only the normal vectors.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "Projection and reflection", syllabus="5p.s7.GE08", origin="written") %}
+  <p>P(3, 5, 5) and the plane <span class="s67-nw">\(x+2y+2z = 5\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the orthogonal projection H of P on the plane.</li>
+  <li><b class="pl">(b)</b>Find the distance PH.</li>
+  <li><b class="pl">(c)</b>Find the reflection P′ of P in the plane.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) H(1, 1, 1)</span> <span class="s67-gp">(b) 6</span> <span class="s67-gp">(c) P′(−1, −3, −3)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the orthogonal projection</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Line <span class="s67-nw">\((3+t,\ 5+2t,\ 5+2t)\):</span> <span class="s67-nw">\(23+9t = 5\),</span> so \(t = -2\) and H = (1, 1, 1).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{PH} = \begin{pmatrix}-2\\-4\\-4\end{pmatrix}\),</span> of length 6.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>H is the midpoint of [PP′]: <span class="s67-nw">\(P' = 2H-P = (-1,\,-3,\,-3)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) H(1, 1, 1)</span> <span class="s67-gp">(b) 6</span> <span class="s67-gp">(c) P′(−1, −3, −3)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the reflection goes as far beyond the plane as P is in front of it: <span class="s67-nw">\(P' = 2H-P\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "BAC-style: a plane, a perpendicular and a volume", calc=True, syllabus="5p.s7.GE06 5p.s7.GE08", origin="written") %}
+  <p>A(2, 0, 0), B(0, 4, 0) and C(0, 0, 4).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find a Cartesian equation of the plane ABC.</li>
+  <li><b class="pl">(b)</b>Find the orthogonal projection H of O on the plane.</li>
+  <li><b class="pl">(c)</b>Find the distance OH.</li>
+  <li><b class="pl">(d)</b>Find the volume of the tetrahedron OABC, and check it with ⅓ × area of ABC × OH.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(2x+y+z = 4\)</span> <span class="s67-gp">(b) \(H\left(\frac{4}{3},\frac{2}{3},\frac{2}{3}\right)\)</span> <span class="s67-gp">(c) \(\frac{2\sqrt{6}}{3}\approx 1.63\)</span> <span class="s67-gp">(d) \(\frac{16}{3}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">planes, projections and volumes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\overrightarrow{AB}\times\overrightarrow{AC} = \begin{pmatrix}-2\\4\\0\end{pmatrix}\times\begin{pmatrix}-2\\0\\4\end{pmatrix}\) <span class="s67-nw">\(= \begin{pmatrix}16\\8\\8\end{pmatrix}\),</span> so \(\vec n = \begin{pmatrix}2\\1\\1\end{pmatrix}\) and <span class="s67-nw">\(2x+y+z = 4\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The line <span class="s67-nw">\(\vec r = t(2,1,1)\):</span> <span class="s67-nw">\(4t+t+t = 4\),</span> so \(t = \frac{2}{3}\) and <span class="s67-nw">\(H\left(\frac{4}{3},\,\frac{2}{3},\,\frac{2}{3}\right)\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(OH = \frac{2}{3}\sqrt{6} = \frac{2\sqrt{6}}{3}\approx 1.63\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span class="s67-nw">\(V = \frac{1}{6}\times 2\times 4\times 4 = \frac{16}{3}\).</span> The area of ABC is <span class="s67-nw">\(\frac{1}{2}\sqrt{16^2+8^2+8^2} = 4\sqrt{6}\),</span> and \(\frac{1}{3}\times 4\sqrt{6}\times\frac{2\sqrt{6}}{3} = \frac{16}{3}\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(2x+y+z = 4\)</span> <span class="s67-gp">(b) \(H\left(\frac{4}{3},\frac{2}{3},\frac{2}{3}\right)\)</span> <span class="s67-gp">(c) \(\frac{2\sqrt{6}}{3}\approx 1.63\)</span> <span class="s67-gp">(d) \(\frac{16}{3}\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> OABC has three right angles at O, so its volume is <span class="s67-nw">\(\frac{1}{6}\times 2\times 4\times 4\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("5p_planes_intersections",)) }}
+{% endblock %}

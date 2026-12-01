@@ -1,0 +1,493 @@
+{#- 5p_scalar_product: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V5_Scalar_Product_Angles_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
+
+{{ S.hero("The scalar product, perpendicular and normal vectors, the angle between two vectors and between two lines, and how to recognise and construct parallel and perpendicular lines.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Calculating the scalar product and reading its sign", syllabus="5p.s6.GE05", checks=("scalar_value",),
+               graph=("explorer", "dotSign", "s6_m5_v5"),
+               caption="Change <i>v</i> with the sliders; <i>u</i> = (3, 1) stays fixed. Watch the sign of the scalar product: positive while the angle is acute, 0 at a right angle, negative when the angle is obtuse.", open=True) %}
+  <ul>
+  <li>The <b>scalar product</b> of two vectors is a number, not a vector.</li>
+  <li>If you know the components of both vectors: multiply the first components, multiply the second components, and add the two results.</li>
+  <li>The sign of the scalar product tells you the type of angle between the two vectors: positive when the angle is less than 90° (acute), negative when it is more than 90° (obtuse). If it is 0, the vectors are perpendicular (Key idea 2).</li>
+  <li>The scalar product of a vector with itself is its length squared.</li>
+  </ul>
+  <div class="s67-key">\(\vec{u}\cdot\vec{v} = u_1 v_1+u_2 v_2\)<br>\(\vec{u}\cdot\vec{u} = |\vec{u}|^2\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(\left( \begin{array}{c}2 \\ -3\end{array}\right) \cdot\left( \begin{array}{c}5 \\ 1\end{array}\right) =\) \(2\cdot 5+(-3)\cdot 1 =\) \(10-3 =\) <span class="s67-nw">\(7\).</span></p>
+  <p>It is positive, so the angle between the two vectors is acute.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the answer is a number. Do not write it as a vector such as <span style="white-space:nowrap">\(\left( \begin{array}{c}10 \\ -3\end{array}\right)\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Calculate <span style="white-space:nowrap">\(\left( \begin{array}{c}-1 \\ 4\end{array}\right) \cdot\left( \begin{array}{c}3 \\ 2\end{array}\right)\).</span> Is the angle between the two vectors acute or obtuse? 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\((-1)\cdot 3+4\cdot 2 = -3+8 = 5\).</span> It is positive, so the angle is acute.</details></li>
+  <li>Find \(\vec{u}\cdot\vec{u}\) for <span style="white-space:nowrap">\(\vec{u} = \left( \begin{array}{c}3 \\ -1\end{array}\right)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(3^2+(-1)^2 = 9+1 = 10\),</span> which is <span style="white-space:nowrap">\(|\vec{u}|^2\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Perpendicular vectors and the normal vector of a line", syllabus="5p.s6.GE05 5p.s6.GE06", checks=("perpendicular_k",),
+               graph=("explorer", "normalLine", "s6_m5_v5"),
+               caption="Change the normal vector <i>n</i> with <i>a</i> and <i>b</i>, and move P along the line with <i>s</i>. Notice that the vector AP always makes a right angle with <i>n</i>, so their scalar product is 0.") %}
+  <ul>
+  <li>Two vectors are <b>perpendicular</b> (also called orthogonal) when their scalar product is 0.</li>
+  <li>If you are asked to find <i>k</i> so that two vectors are perpendicular: <b>Step 1:</b> write their scalar product, with <i>k</i> in it. <b>Step 2:</b> set it equal to 0 and solve for <i>k</i>.</li>
+  <li>To write down a vector perpendicular to a given vector, swap its two components and change the sign of one of them.</li>
+  <li>A <b>normal vector</b> of a line is a vector perpendicular to the line. In the equation <i>ax</i> + <i>by</i> = <i>c</i>, the numbers <i>a</i> and <i>b</i> in front of <i>x</i> and <i>y</i> give a normal vector.</li>
+  <li>If you are asked for the line through a point A with a given normal vector: <b>Step 1:</b> write <i>ax</i> + <i>by</i> = <i>c</i> with the numbers of the normal vector as <i>a</i> and <i>b</i>. <b>Step 2:</b> put the coordinates of A into the left side to find <i>c</i>.</li>
+  </ul>
+  <div class="s67-key">perpendicular: \(\vec{u}\cdot\vec{v} = 0\)<br>\(\left( \begin{array}{c}-b \\ a\end{array}\right)\) is perpendicular to \(\left( \begin{array}{c}a \\ b\end{array}\right)\)<br>line <span style="white-space:nowrap">\(ax+by = c\):</span> normal vector <span style="white-space:nowrap">\(\left( \begin{array}{c}a \\ b\end{array}\right)\),</span> direction vector \(\left( \begin{array}{c}-b \\ a\end{array}\right)\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(\left( \begin{array}{c}2 \\ 5\end{array}\right) \cdot\left( \begin{array}{c}-5 \\ 2\end{array}\right) =\) \(-10+10 =\) <span class="s67-nw">\(0\),</span> so these two vectors are perpendicular.</p>
+  <p><b>Example 2.</b> Find the line through \(A(1,3)\) with normal vector <span style="white-space:nowrap">\(\left( \begin{array}{c}2 \\ -5\end{array}\right)\).</span></p>
+  <p>Step 1: <span style="white-space:nowrap">\(2x-5y = c\).</span> Step 2: <span style="white-space:nowrap">\(c = 2\cdot 1-5\cdot 3 = -13\).</span> The line is <span style="white-space:nowrap">\(2x-5y = -13\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the normal vector is perpendicular to the line, not along it. A direction vector of \(2x-5y = -13\) is <span style="white-space:nowrap">\(\left( \begin{array}{c}5 \\ 2\end{array}\right)\),</span> not <span style="white-space:nowrap">\(\left( \begin{array}{c}2 \\ -5\end{array}\right)\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find <i>k</i> so that \(\left( \begin{array}{c}k \\ 2\end{array}\right)\) and \(\left( \begin{array}{c}3 \\ -6\end{array}\right)\) are perpendicular. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(3k+2\cdot(-6) = 0\),</span> so \(3k = 12\) and <span style="white-space:nowrap">\(k = 4\).</span></details></li>
+  <li>Find the line through \(B(-1,2)\) with normal vector <span style="white-space:nowrap">\(\left( \begin{array}{c}4 \\ 1\end{array}\right)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(4x+y = c\) with <span style="white-space:nowrap">\(c = 4\cdot(-1)+2 = -2\).</span> The line is <span style="white-space:nowrap">\(4x+y = -2\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Finding the angle between two vectors", syllabus="5p.s6.GE05", checks=("vector_angle",),
+               graph=("explorer", "angleVec", "s6_m5_v5"),
+               caption="Change the two vectors. The readout shows the scalar product, the two lengths and the angle; notice that the angle is obtuse exactly when the scalar product is negative.") %}
+  <ul>
+  <li>If you are asked for the angle between two vectors: <b>Step 1:</b> calculate their scalar product. <b>Step 2:</b> calculate the length of each vector. <b>Step 3:</b> put the three numbers into the formula in the box, and use cos⁻¹ on your calculator.</li>
+  <li>The answer is always between 0° and 180°. A negative scalar product gives an obtuse angle.</li>
+  <li>If you are asked for the angle at the corner A of a triangle ABC, use the two vectors that start at A: the vectors AB and AC.</li>
+  <li>Check your answers: the three angles of a triangle add up to 180°.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(\cos\theta= \dfrac{\vec{u}\cdot\vec{v}}{|\vec{u}|\,|\vec{v}|}\),</span> \(0^{\circ}\le\theta\le 180^{\circ}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(\vec{u} = \left( \begin{array}{c}3 \\ 1\end{array}\right)\) and <span style="white-space:nowrap">\(\vec{v} = \left( \begin{array}{c}-1 \\ 2\end{array}\right)\).</span></p>
+  <p>Step 1: \(\vec{u}\cdot\vec{v} =\) \(3\cdot(-1)+1\cdot 2 =\) <span class="s67-nw">\(-1\).</span> Step 2: \(|\vec{u}| = \sqrt{10}\) and <span style="white-space:nowrap">\(|\vec{v}| = \sqrt{5}\).</span></p>
+  <p>Step 3: \(\cos\theta=\) \(\dfrac{-1}{\sqrt{10}\,\sqrt{5}} =\) <span class="s67-nw">\(\dfrac{-1}{\sqrt{50}}\),</span> so \(\theta\approx 98.1^{\circ}\) (obtuse, as the negative sign says).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> for the angle at A use \(\vec{AB}\) and <span style="white-space:nowrap">\(\vec{AC}\),</span> both starting at A. If you use \(\vec{BA}\) instead of <span style="white-space:nowrap">\(\vec{AB}\),</span> you get 180° minus the angle.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the angle between \(\left( \begin{array}{c}4 \\ 0\end{array}\right)\) and <span style="white-space:nowrap">\(\left( \begin{array}{c}1 \\ 1\end{array}\right)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\cos\theta=\) \(\dfrac{4}{4\sqrt{2}} =\) <span class="s67-nw">\(\dfrac{1}{\sqrt{2}}\),</span> so <span style="white-space:nowrap">\(\theta= 45^{\circ}\).</span></details></li>
+  <li><span style="white-space:nowrap">\(A(0,0)\),</span> \(B(3,0)\) and <span style="white-space:nowrap">\(C(0,4)\).</span> Find the angle at B in triangle ABC. 
+  <details class="s67-ans"><summary>Answer</summary>\(\vec{BA} = \left( \begin{array}{c}-3 \\ 0\end{array}\right)\) and <span style="white-space:nowrap">\(\vec{BC} = \left( \begin{array}{c}-3 \\ 4\end{array}\right)\).</span> \(\cos B =\) \(\dfrac{9}{3\cdot 5} =\) <span class="s67-nw">\(0.6\),</span> so the angle at B is about <span style="white-space:nowrap">\(53.1^{\circ}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Finding the angle between two lines", syllabus="5p.s6.GE05", checks=("line_angle",),
+               graph=("explorer", "lineAngle", "s6_m5_v5"),
+               caption="Turn L₂ by changing its normal vector (<i>a</i>, <i>b</i>). Notice that the two angles always add up to 180°, and that the angle between the lines is the one that is at most 90°.") %}
+  <ul>
+  <li>Two crossing lines make two angles that add up to 180°. The <b>angle between the lines</b> is the smaller one, between 0° and 90°.</li>
+  <li>If you are asked for the angle between two lines: <b>Step 1:</b> take a direction vector of each line, or a normal vector of each line. <b>Step 2:</b> put them into the formula in the box. The absolute value makes the answer 90° or less.</li>
+  <li>Normal vectors are quickest when both lines are given as <i>ax</i> + <i>by</i> = <i>c</i>. For a line <i>y</i> = <i>mx</i> + <i>p</i>, a direction vector is in the box.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(\cos\theta= \dfrac{|\vec{u}\cdot\vec{v}|}{|\vec{u}|\,|\vec{v}|}\),</span> \(0^{\circ}\le\theta\le 90^{\circ}\)<br><span style="white-space:nowrap">\(\vec{u},~\vec{v}\):</span> two direction vectors, or two normal vectors<br>line <span style="white-space:nowrap">\(y = mx+p\):</span> direction vector \(\left( \begin{array}{c}1 \\ m\end{array}\right)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the angle between the lines \(x+y = 3\) and <span style="white-space:nowrap">\(x-3y = 1\).</span></p>
+  <p>Step 1: normal vectors \(\left( \begin{array}{c}1 \\ 1\end{array}\right)\) and <span style="white-space:nowrap">\(\left( \begin{array}{c}1 \\ -3\end{array}\right)\).</span></p>
+  <p>Step 2: <span style="white-space:nowrap">\(|1\cdot 1+1\cdot(-3)| = 2\),</span> so <span style="white-space:nowrap">\(\cos\theta= \dfrac{2}{\sqrt{2}\,\sqrt{10}}\approx 0.447\),</span> and <span style="white-space:nowrap">\(\theta\approx 63.4^{\circ}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> use two direction vectors or two normal vectors, not one of each. Mixing them gives 90° minus the angle.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the angle between the lines \(y = 2x\) and <span style="white-space:nowrap">\(y = -x+4\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Direction vectors \(\left( \begin{array}{c}1 \\ 2\end{array}\right)\) and <span style="white-space:nowrap">\(\left( \begin{array}{c}1 \\ -1\end{array}\right)\):</span> <span style="white-space:nowrap">\(|1-2| = 1\),</span> so \(\cos\theta=\) \(\dfrac{1}{\sqrt{5}\,\sqrt{2}} =\) \(\dfrac{1}{\sqrt{10}}\) and <span style="white-space:nowrap">\(\theta\approx 71.6^{\circ}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
+{% call S.idea(5, "Recognising parallel and perpendicular lines", syllabus="5p.s6.GE06", checks=("recognise",)) %}
+  <ul>
+  <li>Two lines are <b>parallel</b> when their normal vectors are multiples of each other, or when their slopes are equal. If one whole equation is a multiple of the other, it is the same line (coincident lines).</li>
+  <li>Two lines are <b>perpendicular</b> when the scalar product of their normal vectors is 0, or when the product of their slopes is −1 (the slope is also called the gradient). A vertical line has no slope: use normal vectors.</li>
+  </ul>
+  <div class="s67-key">parallel: <span style="white-space:nowrap">\(\left( \begin{array}{c}a_1 \\ b_1\end{array}\right) = k\left( \begin{array}{c}a_2 \\ b_2\end{array}\right)\),</span> or \(m_1 = m_2\)<br>perpendicular: <span style="white-space:nowrap">\(a_1 a_2+b_1 b_2 = 0\),</span> or \(m_1 m_2 = -1\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> \(6x+4y = 1\) and <span class="s67-nw">\(3x+2y = 5\):</span> \(\left(\begin{array}{c}6 \\ 4\end{array}\right) = 2\left(\begin{array}{c}3 \\ 2\end{array}\right)\), so they are parallel (and not the same line, because <span class="s67-nw">\(2\cdot 5\ne 1\)).</span></p>
+  <p>\(2x-5y = 1\) and <span class="s67-nw">\(5x+2y = 3\):</span> <span class="s67-nw">\(2\cdot 5+(-5)\cdot 2 = 0\),</span> so they are perpendicular.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> opposite slopes do not mean perpendicular: <span class="s67-nw"><i>y</i> = 3<i>x</i></span> and <span class="s67-nw"><i>y</i> = −3<i>x</i></span> give <span class="s67-nw">3 × (−3) = −9</span>, not −1, so they are neither.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Are \(4x+2y = 1\) and \(2x+y = 7\) parallel, perpendicular or neither? 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(\left( \begin{array}{c}4 \\ 2\end{array}\right) = 2\,\left( \begin{array}{c}2 \\ 1\end{array}\right)\):</span> the normal vectors are multiples, so the lines are parallel (not the same line, because \(2\cdot 7\ne 1\)).</details></li>
+  <li data-origin="added">Are \(y = \tfrac{1}{2}x+1\) and \(y = -2x\) perpendicular? 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\tfrac{1}{2}\cdot(-2) = -1\),</span> so yes.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, second part -#}
+{% call S.idea(6, "The line through a point, parallel or perpendicular to a line", syllabus="5p.s6.GE06", checks=("through_point",),
+               graph=("explorer", "parPerp", "s6_m5_v5"),
+               caption="Move P and switch between parallel and perpendicular. The parallel keeps <i>x</i> − 2<i>y</i>; the perpendicular uses 2<i>x</i> + <i>y</i>, and its slope −2 times the slope ½ of d gives −1.") %}
+  <ul>
+  <li>If you are asked for the line through a point P parallel to <i>ax</i> + <i>by</i> = <i>c</i>: <b>Step 1:</b> keep the left side <i>ax</i> + <i>by</i>. <b>Step 2:</b> put the coordinates of P into it to find the new number on the right.</li>
+  <li>If you are asked for the line through P perpendicular to <i>ax</i> + <i>by</i> = <i>c</i>: <b>Step 1:</b> swap <i>a</i> and <i>b</i> and change the sign of one of them (a direction vector of the old line is a normal vector of the new one). <b>Step 2:</b> put P in to find the number on the right.</li>
+  <li>If you are asked for the perpendicular bisector of [AB]: <b>Step 1:</b> find the midpoint M of [AB]. <b>Step 2:</b> use the vector AB as the normal vector. <b>Step 3:</b> put M in to find the number on the right.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">parallel to <i>ax</i> + <i>by</i> = <i>c</i> through P: keep <i>ax</i> + <i>by</i>, put P in<br>perpendicular to <i>ax</i> + <i>by</i> = <i>c</i> through P: use <i>bx</i> − <i>ay</i>, put P in<br>perpendicular bisector of [AB]: normal vector AB, through the midpoint M</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(d:~x-2y = 2\) and <span style="white-space:nowrap">\(P(1,3)\).</span></p>
+  <p>Parallel through P: keep <span style="white-space:nowrap">\(x-2y\),</span> and <span style="white-space:nowrap">\(1-2\cdot 3 = -5\).</span> The line is <span style="white-space:nowrap">\(x-2y = -5\).</span></p>
+  <p>Perpendicular through P: swap and change one sign, <span style="white-space:nowrap">\(2x+y\),</span> and <span style="white-space:nowrap">\(2\cdot 1+3 = 5\).</span> The line is <span style="white-space:nowrap">\(2x+y = 5\).</span> Check with the slopes: <span style="white-space:nowrap">\(\tfrac{1}{2}\cdot(-2) = -1\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> for the perpendicular, swap <i>a</i> and <i>b</i> <b>and</b> change one sign. Perpendicular to \(x-2y = 2\) is <span style="white-space:nowrap">\(2x+y = \ldots\),</span> not \(x+2y = \ldots\) or <span style="white-space:nowrap">\(-2x+y = \ldots\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the line through \(Q(2,-1)\) perpendicular to <span style="white-space:nowrap">\(3x+2y = 6\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Swap and change one sign: <span style="white-space:nowrap">\(2x-3y = 2\cdot 2-3\cdot(-1) = 7\).</span> The line is <span style="white-space:nowrap">\(2x-3y = 7\).</span></details></li>
+  <li>Find the perpendicular bisector of [AB] for \(A(1,2)\) and <span style="white-space:nowrap">\(B(5,0)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Midpoint <span style="white-space:nowrap">\(M(3,1)\),</span> normal vector <span style="white-space:nowrap">\(\vec{AB} = \left( \begin{array}{c}4 \\ -2\end{array}\right)\):</span> <span style="white-space:nowrap">\(4x-2y = 12-2 = 10\),</span> that is <span style="white-space:nowrap">\(2x-y = 5\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(7, "Right angles and altitudes in a triangle", syllabus="5p.s6.GE05 5p.s6.GE06", checks=("right_angle",),
+               graph=("explorer", "rightAlt", "s6_m5_v5"),
+               caption="Move C. When the scalar product of BA and BC is 0 there is a right angle at B, and the readout gives the area. The orange line is the altitude from C: it meets the line AB at a right angle.") %}
+  <ul>
+  <li>If you are asked to show that triangle ABC has a right angle at B: show that the scalar product of the vectors BA and BC is 0.</li>
+  <li>Then the area of the triangle is half the product of the lengths of the two sides that make the right angle.</li>
+  <li>An <b>altitude</b> of a triangle is the line through a vertex that is perpendicular to the opposite side.</li>
+  <li>If you are asked for the altitude from C: use the vector AB as the normal vector and C as the point (Key idea 2).</li>
+  </ul>
+  <div class="s67-key">right angle at B: \(\vec{BA}\cdot\vec{BC} = 0\)<br>area \(= \tfrac{1}{2}\,|\vec{BA}|\,|\vec{BC}|\)<br>altitude from C: normal vector <span style="white-space:nowrap">\(\vec{AB}\),</span> through C</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(A(0,2)\),</span> \(B(2,1)\) and <span style="white-space:nowrap">\(C(5,7)\).</span></p>
+  <p>\(\vec{BA} = \left( \begin{array}{c}-2 \\ 1\end{array}\right)\) and <span style="white-space:nowrap">\(\vec{BC} = \left( \begin{array}{c}3 \\ 6\end{array}\right)\):</span> \(\vec{BA}\cdot\vec{BC} =\) \(-6+6 =\) <span class="s67-nw">\(0\),</span> so there is a right angle at B.</p>
+  <p>Area \(= \tfrac{1}{2}\cdot\sqrt{5}\cdot\sqrt{45} =\) \(\tfrac{1}{2}\cdot 15 =\) <span class="s67-nw">\(7.5\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> for the area use the two sides that make the right angle, not the longest side.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Show that triangle PQR with <span style="white-space:nowrap">\(P(0,0)\),</span> \(Q(2,1)\) and \(R(1,3)\) has a right angle at Q, and find its area. 
+  <details class="s67-ans"><summary>Answer</summary>\(\vec{QP} = \left( \begin{array}{c}-2 \\ -1\end{array}\right)\) and <span style="white-space:nowrap">\(\vec{QR} = \left( \begin{array}{c}-1 \\ 2\end{array}\right)\):</span> <span style="white-space:nowrap">\(2-2 = 0\),</span> a right angle at Q. Area \(= \tfrac{1}{2}\cdot\sqrt{5}\cdot\sqrt{5} =\) <span class="s67-nw">\(2.5\).</span></details></li>
+  <li><span style="white-space:nowrap">\(A(0,1)\),</span> \(B(4,3)\) and <span style="white-space:nowrap">\(C(1,5)\).</span> Find the altitude from C. 
+  <details class="s67-ans"><summary>Answer</summary>Normal vector <span style="white-space:nowrap">\(\vec{AB} = \left( \begin{array}{c}4 \\ 2\end{array}\right)\),</span> through C: <span style="white-space:nowrap">\(4x+2y = 4+10 = 14\),</span> that is <span style="white-space:nowrap">\(2x+y = 7\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Computing scalar products", syllabus="5p.s6.GE05") %}
+  <p>Calculate each scalar product.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\left( \begin{array}{c}3 \\ -2\end{array}\right) \cdot\left( \begin{array}{c}4 \\ 5\end{array}\right)\)</li>
+  <li><b class="pl">(b)</b>\(\left( \begin{array}{c}1 \\ 2\end{array}\right) \cdot\left( \begin{array}{c}-6 \\ 3\end{array}\right)\)</li>
+  <li><b class="pl">(c)</b>\(\vec{u}\cdot\vec{u}\) for \(\vec{u} = \left( \begin{array}{c}2 \\ -5\end{array}\right)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 2 (b) 0 (c) 29</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">multiply matching components and add</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(3\cdot 4+(-2)\cdot 5 = 12-10 = 2\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(1\cdot(-6)+2\cdot 3 = -6+6 = 0\) (the vectors are perpendicular)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\vec{u}\cdot\vec{u} =\) \(2^2+(-5)^2 =\) \(4+25 =\) <span class="s67-nw">\(29\),</span> which is \(|\vec{u}|^2\)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 2 (b) 0 (c) 29</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Perpendicular with a parameter", syllabus="5p.s6.GE05") %}
+  <p>Find \(k\) so that the vectors are perpendicular.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b><span style="white-space:nowrap">\(\left( \begin{array}{c}k \\ 3\end{array}\right)\),</span> \(\left( \begin{array}{c}2 \\ -4\end{array}\right)\)</li>
+  <li><b class="pl">(b)</b><span style="white-space:nowrap">\(\left( \begin{array}{c}k \\ k-1\end{array}\right)\),</span> \(\left( \begin{array}{c}3 \\ 2\end{array}\right)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(k = 6\) (b) \(k = \tfrac{2}{5}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">scalar product = 0</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(k\cdot 2+3\cdot(-4) = 0\),</span> so <span style="white-space:nowrap">\(2k-12 = 0\).</span></p></li>
+  <li>
+  <p>\(k = 6\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(k\cdot 3+(k-1)\cdot 2 = 0\),</span> so <span style="white-space:nowrap">\(3k+2k-2 = 0\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(5k = 2\),</span> so <span style="white-space:nowrap">\(k = \tfrac{2}{5}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(k = 6\) (b) \(k = \tfrac{2}{5}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) multiply the whole bracket: <span style="white-space:nowrap">\(2(k-1) = 2k-2\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Angle between vectors", syllabus="5p.s6.GE05") %}
+  <p>Find the angle between the two vectors.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\left( \begin{array}{c}1 \\ 2\end{array}\right)\) and \(\left( \begin{array}{c}3 \\ 1\end{array}\right)\)</li>
+  <li><b class="pl">(b)</b>\(\left( \begin{array}{c}2 \\ -1\end{array}\right)\) and \(\left( \begin{array}{c}-1 \\ 3\end{array}\right)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(45^{\circ}\) (b) \(135^{\circ}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">cosine formula</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Scalar product: <span style="white-space:nowrap">\(1\cdot 3+2\cdot 1 = 5\).</span> Lengths: \(\sqrt{5}\) and <span style="white-space:nowrap">\(\sqrt{10}\).</span></p></li>
+  <li>
+  <p>\(\cos\theta=\) \(\dfrac{5}{\sqrt{5}\,\sqrt{10}} =\) \(\dfrac{5}{\sqrt{50}} =\) <span class="s67-nw">\(\dfrac{1}{\sqrt{2}}\),</span> so <span style="white-space:nowrap">\(\theta= 45^{\circ}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Scalar product: <span style="white-space:nowrap">\(2\cdot(-1)+(-1)\cdot 3 = -5\).</span> Lengths: \(\sqrt{5}\) and <span style="white-space:nowrap">\(\sqrt{10}\).</span></p></li>
+  <li>
+  <p>\(\cos\theta=\) \(\dfrac{-5}{\sqrt{50}} =\) <span class="s67-nw">\(-\dfrac{1}{\sqrt{2}}\),</span> so \(\theta= 135^{\circ}\) (obtuse, because the scalar product is negative).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(45^{\circ}\) (b) \(135^{\circ}\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Angles of a triangle", calc=True, syllabus="5p.s6.GE05") %}
+  <p><span style="white-space:nowrap">\(A(0,0)\),</span> <span style="white-space:nowrap">\(B(4,0)\),</span> <span style="white-space:nowrap">\(C(1,3)\).</span> Find the three angles of triangle <span style="white-space:nowrap">\(ABC\),</span> to 1 decimal place.</p>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">\(A\approx 71.6^{\circ}\),</span> <span style="white-space:nowrap">\(B = 45^{\circ}\),</span> \(C\approx 63.4^{\circ}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">vectors that start at each corner</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Angle at A: <span style="white-space:nowrap">\(\vec{AB} = \left( \begin{array}{c}4 \\ 0\end{array}\right)\),</span> <span style="white-space:nowrap">\(\vec{AC} = \left( \begin{array}{c}1 \\ 3\end{array}\right)\).</span> \(\cos A =\) \(\dfrac{4}{4\cdot\sqrt{10}} =\) <span class="s67-nw">\(\dfrac{1}{\sqrt{10}}\),</span> so <span style="white-space:nowrap">\(A\approx 71.6^{\circ}\).</span></p></li>
+  <li>
+  <p>Angle at B: <span style="white-space:nowrap">\(\vec{BA} = \left( \begin{array}{c}-4 \\ 0\end{array}\right)\),</span> <span style="white-space:nowrap">\(\vec{BC} = \left( \begin{array}{c}-3 \\ 3\end{array}\right)\).</span> \(\cos B =\) \(\dfrac{12}{4\cdot 3\sqrt{2}} =\) <span class="s67-nw">\(\dfrac{1}{\sqrt{2}}\),</span> so <span style="white-space:nowrap">\(B = 45^{\circ}\).</span></p></li>
+  <li>
+  <p>Angle at C: <span style="white-space:nowrap">\(180^{\circ}-71.6^{\circ}-45^{\circ}\approx 63.4^{\circ}\).</span> Check with <span style="white-space:nowrap">\(\vec{CA} = \left( \begin{array}{c}-1 \\ -3\end{array}\right)\),</span> <span style="white-space:nowrap">\(\vec{CB} = \left( \begin{array}{c}3 \\ -3\end{array}\right)\):</span> \(\cos C =\) \(\dfrac{6}{\sqrt{10}\cdot 3\sqrt{2}} =\) <span class="s67-nw">\(\dfrac{1}{\sqrt{5}}\),</span> so <span style="white-space:nowrap">\(C\approx 63.4^{\circ}\).</span> ✓</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">\(A\approx 71.6^{\circ}\),</span> <span style="white-space:nowrap">\(B = 45^{\circ}\),</span> \(C\approx 63.4^{\circ}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> for each angle use the two vectors that start at that corner. With \(\vec{AB}\) and \(\vec{BC}\) you would get \(180^{\circ}-45^{\circ} = 135^{\circ}\) at B.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Angle between lines", calc=True, syllabus="5p.s6.GE05") %}
+  <p>Find the angle between the lines \(2x-y = 1\) and <span style="white-space:nowrap">\(x+3y = 4\),</span> to 1 decimal place.</p>
+  {% call S.reveal("Answers") %}<p>\(\theta\approx 81.9^{\circ}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">normal vectors and the absolute value</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Normal vectors: \(\left( \begin{array}{c}2 \\ -1\end{array}\right)\) and <span style="white-space:nowrap">\(\left( \begin{array}{c}1 \\ 3\end{array}\right)\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(|2\cdot 1+(-1)\cdot 3| = |-1| = 1\).</span> Lengths: \(\sqrt{5}\) and <span style="white-space:nowrap">\(\sqrt{10}\).</span></p></li>
+  <li>
+  <p>\(\cos\theta=\) \(\dfrac{1}{\sqrt{5}\,\sqrt{10}} =\) <span class="s67-nw">\(\dfrac{1}{\sqrt{50}}\),</span> so <span style="white-space:nowrap">\(\theta\approx 81.9^{\circ}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\theta\approx 81.9^{\circ}\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Parallel, perpendicular or neither?", syllabus="5p.s6.GE06") %}
+  <p>Decide whether the two lines are parallel, perpendicular or neither. Give a reason.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(3x-6y = 1\) and \(x-2y = 5\)</li>
+  <li><b class="pl">(b)</b>\(y = 2x+1\) and \(x+2y = 4\)</li>
+  <li><b class="pl">(c)</b>\(4x+3y = 1\) and \(3x-4y = 2\)</li>
+  <li><b class="pl">(d)</b>\(y = 3x\) and \(y = -3x+1\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) parallel (b) perpendicular (c) perpendicular (d) neither</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">normal vectors or slopes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Normal vectors <span style="white-space:nowrap">\(\left( \begin{array}{c}3 \\ -6\end{array}\right) = 3\left( \begin{array}{c}1 \\ -2\end{array}\right)\):</span> multiples, so the lines are parallel.</p></li>
+  <li>
+  <p>Not the same line: \(3x-6y = 1\) gives <span style="white-space:nowrap">\(x-2y = \tfrac{1}{3}\),</span> not <span style="white-space:nowrap">\(x-2y = 5\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Slopes: 2, and \(x+2y = 4\) gives <span style="white-space:nowrap">\(y = -\tfrac{1}{2}x+2\),</span> slope <span style="white-space:nowrap">\(-\tfrac{1}{2}\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(2\cdot\left( -\tfrac{1}{2}\right) = -1\):</span> perpendicular.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Normal vectors \(\left( \begin{array}{c}4 \\ 3\end{array}\right)\) and <span style="white-space:nowrap">\(\left( \begin{array}{c}3 \\ -4\end{array}\right)\):</span> <span style="white-space:nowrap">\(4\cdot 3+3\cdot(-4) = 12-12 = 0\):</span> perpendicular.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Slopes 3 and <span style="white-space:nowrap">\(-3\):</span> not equal, and <span style="white-space:nowrap">\(3\cdot(-3) = -9\ne-1\):</span> neither.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) parallel (b) perpendicular (c) perpendicular (d) neither</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Through a point", syllabus="5p.s6.GE06") %}
+  <p>\(d:~3x-y = 2\) and <span style="white-space:nowrap">\(P(1,4)\).</span> Find a Cartesian equation of the line through \(P\) that is</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>parallel to \(d\)</li>
+  <li><b class="pl">(b)</b>perpendicular to \(d\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(3x-y = -1\) (b) \(x+3y = 13\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">keep or swap the numbers of x and y</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Keep <span style="white-space:nowrap">\(3x-y\).</span> Put in <span style="white-space:nowrap">\(P(1,4)\):</span> <span style="white-space:nowrap">\(3\cdot 1-4 = -1\).</span></p></li>
+  <li>
+  <p>\(3x-y = -1\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Swap 3 and \(-1\) and change one sign: \(x+3y\) (normal vector <span style="white-space:nowrap">\(\left( \begin{array}{c}1 \\ 3\end{array}\right)\),</span> a direction vector of \(d\)).</p></li>
+  <li>
+  <p>Put in <span style="white-space:nowrap">\(P\):</span> <span style="white-space:nowrap">\(1+3\cdot 4 = 13\),</span> so <span style="white-space:nowrap">\(x+3y = 13\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(3x-y = -1\) (b) \(x+3y = 13\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "From a normal vector", syllabus="5p.s6.GE06 5p.s6.GE05") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find a Cartesian equation of the line through \(A(2,-1)\) with normal vector <span style="white-space:nowrap">\(\left( \begin{array}{c}3 \\ 4\end{array}\right)\).</span></li>
+  <li><b class="pl">(b)</b>Give a direction vector of this line.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(3x+4y = 2\) (b) \(\left( \begin{array}{c}4 \\ -3\end{array}\right)\) (or any multiple)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">normal vector to equation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(3x+4y = c\).</span> Put in <span style="white-space:nowrap">\(A(2,-1)\):</span> <span style="white-space:nowrap">\(c = 3\cdot 2+4\cdot(-1) = 2\).</span></p></li>
+  <li>
+  <p>\(3x+4y = 2\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Swap the numbers of the normal vector and change one sign: \(\left( \begin{array}{c}4 \\ -3\end{array}\right)\) (or any multiple, such as \(\left( \begin{array}{c}-4 \\ 3\end{array}\right)\)).</p></li>
+  <li>
+  <p>Check: \(\left( \begin{array}{c}3 \\ 4\end{array}\right) \cdot\left( \begin{array}{c}4 \\ -3\end{array}\right) =\) \(12-12 =\) <span class="s67-nw">\(0\).</span> ✓</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(3x+4y = 2\) (b) \(\left( \begin{array}{c}4 \\ -3\end{array}\right)\) (or any multiple)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "A right angle", syllabus="5p.s6.GE05") %}
+  <p><span style="white-space:nowrap">\(A(1,1)\),</span> <span style="white-space:nowrap">\(B(4,2)\),</span> <span style="white-space:nowrap">\(C(3,5)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that triangle ABC has a right angle at B.</li>
+  <li><b class="pl">(b)</b>Find its area.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\(\vec{BA}\cdot\vec{BC} = 0\),</span> so the angle at B is 90° (b) area 5</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">scalar product and area</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\vec{BA} = \left( \begin{array}{c}-3 \\ -1\end{array}\right)\) and <span style="white-space:nowrap">\(\vec{BC} = \left( \begin{array}{c}-1 \\ 3\end{array}\right)\).</span></p></li>
+  <li>
+  <p>\(\vec{BA}\cdot\vec{BC} =\) \((-3)\cdot(-1)+(-1)\cdot 3 =\) \(3-3 =\) <span class="s67-nw">\(0\),</span> so the angle at B is a right angle.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(|\vec{BA}| = \sqrt{10}\) and <span style="white-space:nowrap">\(|\vec{BC}| = \sqrt{10}\).</span></p></li>
+  <li>
+  <p>Area \(= \tfrac{1}{2}\cdot\sqrt{10}\cdot\sqrt{10} =\) \(\tfrac{1}{2}\cdot 10 =\) <span class="s67-nw">\(5\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(\vec{BA}\cdot\vec{BC} = 0\),</span> so the angle at B is 90° (b) area 5</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Perpendicular bisector", syllabus="5p.s6.GE06 5p.s6.GE01") %}
+  <p>Find a Cartesian equation of the perpendicular bisector of \([AB]\) for \(A(-2,1)\) and <span style="white-space:nowrap">\(B(4,5)\).</span> Use a normal vector.</p>
+  {% call S.reveal("Answers") %}<p>\(3x+2y = 9\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">midpoint and normal vector</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Midpoint of [AB]: <span style="white-space:nowrap">\(M\left( \dfrac{-2+4}{2},\dfrac{1+5}{2}\right) = M(1,3)\).</span></p></li>
+  <li>
+  <p>Normal vector <span style="white-space:nowrap">\(\vec{AB} = \left( \begin{array}{c}6 \\ 4\end{array}\right)\),</span> so the line is <span style="white-space:nowrap">\(6x+4y = c\).</span></p></li>
+  <li>
+  <p>Put in M: <span style="white-space:nowrap">\(c = 6\cdot 1+4\cdot 3 = 18\).</span> So <span style="white-space:nowrap">\(6x+4y = 18\),</span> that is <span style="white-space:nowrap">\(3x+2y = 9\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(3x+2y = 9\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Parallel or perpendicular: finding k", syllabus="5p.s6.GE06") %}
+  <p><span style="white-space:nowrap">\(L_1:~kx+2y = 1\),</span> <span style="white-space:nowrap">\(L_2:~3x-y = 4\).</span> Find \(k\) so that the lines are</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>perpendicular</li>
+  <li><b class="pl">(b)</b>parallel</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(k = \tfrac{2}{3}\) (b) \(k = -6\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">scalar product of normals, multiples</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Normal vectors: \(\left( \begin{array}{c}k \\ 2\end{array}\right)\) for \(L_1\) and \(\left( \begin{array}{c}3 \\ -1\end{array}\right)\) for <span style="white-space:nowrap">\(L_2\).</span></p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(k\cdot 3+2\cdot(-1) = 0\),</span> so \(3k = 2\) and <span style="white-space:nowrap">\(k = \tfrac{2}{3}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The normal vectors are multiples: \(\left( \begin{array}{c}k \\ 2\end{array}\right) = -2\left( \begin{array}{c}3 \\ -1\end{array}\right)\) needs <span style="white-space:nowrap">\(k = -6\).</span></p></li>
+  <li>
+  <p>Not the same line: <span style="white-space:nowrap">\(-6x+2y = 1\),</span> while \(-2\) times \(L_2\) gives <span style="white-space:nowrap">\(-6x+2y = -8\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(k = \tfrac{2}{3}\) (b) \(k = -6\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: the altitudes of a triangle", calc=True, syllabus="5p.s6.GE05 5p.s6.GE06 5p.s6.GE04") %}
+  <p><span style="white-space:nowrap">\(A(-1,0)\),</span> <span style="white-space:nowrap">\(B(5,2)\),</span> <span style="white-space:nowrap">\(C(1,6)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Calculate \(\vec{AB}\cdot\vec{AC}\) and the angle at <span style="white-space:nowrap">\(A\),</span> to 1 decimal place.</li>
+  <li><b class="pl">(b)</b>Find the equation of the altitude from \(C\) (through <span style="white-space:nowrap">\(C\),</span> perpendicular to \(AB\)).</li>
+  <li><b class="pl">(c)</b>Find the equation of the altitude from \(B\) (through <span style="white-space:nowrap">\(B\),</span> perpendicular to \(AC\)).</li>
+  <li><b class="pl">(d)</b>Find the point \(H\) where these two altitudes meet, and show that \(H\) also lies on the altitude from <span style="white-space:nowrap">\(A\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 24, angle \(\approx 53.1^{\circ}\) (b) \(3x+y = 9\) (c) \(x+3y = 11\) (d) <span style="white-space:nowrap">\(H(2,3)\),</span> and \(-2+3 = 1\) ✓</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">angle, altitudes, meeting point</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\vec{AB} = \left( \begin{array}{c}6 \\ 2\end{array}\right)\),</span> <span style="white-space:nowrap">\(\vec{AC} = \left( \begin{array}{c}2 \\ 6\end{array}\right)\):</span> \(\vec{AB}\cdot\vec{AC} =\) \(12+12 =\) <span class="s67-nw">\(24\).</span></p></li>
+  <li>
+  <p>\(|\vec{AB}| =\) \(|\vec{AC}| =\) <span class="s67-nw">\(\sqrt{40}\),</span> so \(\cos A = \dfrac{24}{40} = 0.6\) and <span style="white-space:nowrap">\(A\approx 53.1^{\circ}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Normal vector <span style="white-space:nowrap">\(\vec{AB} = \left( \begin{array}{c}6 \\ 2\end{array}\right)\),</span> through <span style="white-space:nowrap">\(C(1,6)\):</span> <span style="white-space:nowrap">\(6x+2y = 6\cdot 1+2\cdot 6 = 18\).</span></p></li>
+  <li>
+  <p>\(3x+y = 9\)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Normal vector <span style="white-space:nowrap">\(\vec{AC} = \left( \begin{array}{c}2 \\ 6\end{array}\right)\),</span> through <span style="white-space:nowrap">\(B(5,2)\):</span> <span style="white-space:nowrap">\(2x+6y = 2\cdot 5+6\cdot 2 = 22\).</span></p></li>
+  <li>
+  <p>\(x+3y = 11\)</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Solve \(3x+y = 9\) and <span style="white-space:nowrap">\(x+3y = 11\):</span> from the first, <span style="white-space:nowrap">\(y = 9-3x\),</span> so \(x+27-9x = 11\) and <span style="white-space:nowrap">\(x = 2\),</span> <span style="white-space:nowrap">\(y = 3\).</span> So <span style="white-space:nowrap">\(H(2,3)\).</span></p></li>
+  <li>
+  <p>Altitude from A: normal vector <span style="white-space:nowrap">\(\vec{BC} = \left( \begin{array}{c}-4 \\ 4\end{array}\right)\),</span> through <span style="white-space:nowrap">\(A(-1,0)\):</span> <span style="white-space:nowrap">\(-4x+4y = 4\),</span> that is <span style="white-space:nowrap">\(-x+y = 1\).</span></p></li>
+  <li>
+  <p>Put in <span style="white-space:nowrap">\(H(2,3)\):</span> <span style="white-space:nowrap">\(-2+3 = 1\).</span> ✓ So H also lies on the altitude from A.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 24, angle \(\approx 53.1^{\circ}\) (b) \(3x+y = 9\) (c) \(x+3y = 11\) (d) <span style="white-space:nowrap">\(H(2,3)\),</span> and \(-2+3 = 1\) ✓</div>
+  <div class="s67-watch"><b>Watch out:</b> the altitude from C uses the side AB (opposite C) as its normal vector, not a side through C.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_v5",)) }}
+{% endblock %}

@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Statistical Charts – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Bar charts, pie charts, histograms, cumulative frequency polygons and box plots: what each shows, how to read it, and how to compare two data sets with them.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.S10 6p.s4.S08">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Bar charts</summary>
+  <div class="lesson-section-body">
+    <p>A bar chart shows categories (or a few separate values) with bars of equal width and gaps between them; the height of each bar is its frequency. Bars side by side compare two groups category by category.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>In a bar chart, what does the height of a bar show?</p>
+        <button class="btn mcq-btn" data-letter="A">the class width</button>
+        <button class="btn mcq-btn" data-letter="B">the frequency of the category</button>
+        <button class="btn mcq-btn" data-letter="C">the cumulative frequency</button>
+        <button class="btn mcq-btn" data-letter="D">the angle of the sector</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S09" data-course="4p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Pie charts <span class="lesson-tag">4P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('4p') }}
+    <p>A pie chart shows each category as a share of the whole. With few categories (at most about six) it reads well.</p>
+    <p class="lesson-callout lesson-callout--formula">angle \(= \frac{\text{frequency}}{\text{total}} \times 360°\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 10 of 40 pupils walk: \(\frac{10}{40} \times 360° = 90°\). Check that the angles add up to 360°.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>15 of 60 pupils come by bus. What angle does the bus sector have?</p>
+        <button class="btn mcq-btn" data-letter="A">15°</button>
+        <button class="btn mcq-btn" data-letter="B">60°</button>
+        <button class="btn mcq-btn" data-letter="C">90°</button>
+        <button class="btn mcq-btn" data-letter="D">25°</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S08 4p.s4.S11 6p.s4.S10">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Histograms with equal class widths</summary>
+  <div class="lesson-section-body">
+    <p>A histogram shows grouped continuous data (heights, times). The classes sit on a number line, so the bars touch; with equal widths the height is the frequency.</p>
+    <p>From the graph: the tallest bar is the <strong>modal class</strong>; the centre is roughly where half the area lies on each side; the spread is how wide the bars reach.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>What is the main difference between a histogram and a bar chart?</p>
+        <button class="btn mcq-btn" data-letter="A">A histogram shows continuous data in classes, so its bars touch.</button>
+        <button class="btn mcq-btn" data-letter="B">A histogram can have at most five bars.</button>
+        <button class="btn mcq-btn" data-letter="C">The bars of a bar chart always touch.</button>
+        <button class="btn mcq-btn" data-letter="D">A bar chart cannot show frequencies.</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.S11" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Density histograms <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>With unequal class widths the <strong>area</strong> of a bar shows the frequency, so its height is the frequency density:</p>
+    <p class="lesson-callout lesson-callout--formula">frequency density \(= \frac{\text{frequency}}{\text{class width}}\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(20 \le t \lt 30\) with frequency 15 has density 1.5; \(30 \le t \lt 50\) with frequency 24 has density 1.2. The second bar is lower, although it holds more values.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>The class \(40 \le t \lt 60\) has frequency 30. What is its frequency density?</p>
+        <button class="btn mcq-btn" data-letter="A">30</button>
+        <button class="btn mcq-btn" data-letter="B">0.67</button>
+        <button class="btn mcq-btn" data-letter="C">600</button>
+        <button class="btn mcq-btn" data-letter="D">1.5</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S12 6p.s4.S09">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Cumulative frequency polygons</summary>
+  <div class="lesson-section-body">
+    <p>Plot each cumulative frequency at the <strong>upper end</strong> of its class and join the points with straight lines. For n values, read across at n/2 for the median, n/4 for Q1 and 3n/4 for Q3.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>A cumulative frequency polygon shows 80 values. At which cumulative frequency is the median read?</p>
+        <button class="btn mcq-btn" data-letter="A">20</button>
+        <button class="btn mcq-btn" data-letter="B">40</button>
+        <button class="btn mcq-btn" data-letter="C">60</button>
+        <button class="btn mcq-btn" data-letter="D">80</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S13 6p.s4.S12">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">6</span>Box plots</summary>
+  <div class="lesson-section-body">
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="432" viewBox="0 0 360 110" role="img" aria-label="A box plot: whiskers from 12 to 48, a box from 20 to 35, the median at 26.">
+        <line x1="30" y1="85" x2="330" y2="85" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="66" y1="45" x2="114" y2="45" stroke="currentColor" stroke-width="2"/>
+        <rect x="114" y="25" width="90" height="40" fill="#1a6fa8" fill-opacity="0.2" stroke="#1a6fa8" stroke-width="2"/>
+        <line x1="150" y1="25" x2="150" y2="65" stroke="#1a6fa8" stroke-width="3"/>
+        <line x1="204" y1="45" x2="282" y2="45" stroke="currentColor" stroke-width="2"/>
+        <line x1="66" y1="35" x2="66" y2="55" stroke="currentColor" stroke-width="2"/>
+        <line x1="282" y1="35" x2="282" y2="55" stroke="currentColor" stroke-width="2"/>
+        <text x="66" y="102" font-size="12" text-anchor="middle" fill="currentColor">12</text>
+        <text x="114" y="102" font-size="12" text-anchor="middle" fill="currentColor">20</text>
+        <text x="150" y="102" font-size="12" text-anchor="middle" fill="currentColor">26</text>
+        <text x="204" y="102" font-size="12" text-anchor="middle" fill="currentColor">35</text>
+        <text x="282" y="102" font-size="12" text-anchor="middle" fill="currentColor">48</text>
+        <text x="66" y="20" font-size="11" text-anchor="middle" fill="currentColor">min</text>
+        <text x="114" y="20" font-size="11" text-anchor="middle" fill="currentColor">Q1</text>
+        <text x="150" y="20" font-size="11" text-anchor="middle" fill="currentColor">median</text>
+        <text x="204" y="20" font-size="11" text-anchor="middle" fill="currentColor">Q3</text>
+        <text x="282" y="20" font-size="11" text-anchor="middle" fill="currentColor">max</text>
+      </svg>
+    </figure>
+    <p>A box plot draws the five-number summary on a scale: smallest value, Q1, median, Q3, largest value. The box holds the middle half of the data, so its length is the IQR.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>For the box plot above, what is the interquartile range?</p>
+        <button class="btn mcq-btn" data-letter="A">36</button>
+        <button class="btn mcq-btn" data-letter="B">26</button>
+        <button class="btn mcq-btn" data-letter="C">15</button>
+        <button class="btn mcq-btn" data-letter="D">6</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S14 6p.s4.S13">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">7</span>Comparing two data sets</summary>
+  <div class="lesson-section-body">
+    <p>Compare a centre (median or mean) and a spread (IQR or range), and say what each means in the context. Box plots on one scale, or histograms with the same classes, show both at once.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> "Group P has the higher median (52 against 47), so P did better on average; its IQR is smaller (10 against 18), so P's results were more consistent."</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Group P: median 52, IQR 10. Group Q: median 47, IQR 18. Which is true?</p>
+        <button class="btn mcq-btn" data-letter="A">Q did better on average and more consistently.</button>
+        <button class="btn mcq-btn" data-letter="B">P did better on average; Q more consistently.</button>
+        <button class="btn mcq-btn" data-letter="C">The two groups cannot be compared.</button>
+        <button class="btn mcq-btn" data-letter="D">P did better on average and more consistently.</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Which chart</h4>
+      <ul>
+        <li>Categories: bar or pie chart</li>
+        <li>Grouped continuous data: histogram</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Reading</h4>
+      <ul>
+        <li>Cumulative: median at n/2</li>
+        <li>Box length = IQR</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Comparing</h4>
+      <ul>
+        <li>One centre, one spread, in context</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

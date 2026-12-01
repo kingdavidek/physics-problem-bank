@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Collecting Data – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("The four levels of measurement, graphs that mislead, the questions to ask of any statistic in the media, and how a trend can reverse when groups are combined.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.S01 6p.s4.S01">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Levels of measurement</summary>
+  <div class="lesson-section-body">
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th>Level</th><th>What it has</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>nominal</td><td>names of categories, no order</td><td>eye colour, language spoken at home</td></tr>
+        <tr><td>ordinal</td><td>an order, but no fixed gaps</td><td>survey rating from "poor" to "excellent"</td></tr>
+        <tr><td>interval</td><td>equal gaps, but no true zero</td><td>temperature in °C, calendar year</td></tr>
+        <tr><td>ratio</td><td>equal gaps and a true zero</td><td>height, mass, time taken</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The level decides what makes sense: a mode for nominal data, a median from ordinal data on, a mean for interval and ratio data. Only ratio data allow "twice as much": 20 °C is not twice as warm as 10 °C.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Which level of measurement is a temperature in °C?</p>
+        <button class="btn mcq-btn" data-letter="A">nominal</button>
+        <button class="btn mcq-btn" data-letter="B">ordinal</button>
+        <button class="btn mcq-btn" data-letter="C">interval</button>
+        <button class="btn mcq-btn" data-letter="D">ratio</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S01 6p.s4.S01">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Graphs that mislead</summary>
+  <div class="lesson-section-body">
+    <ul>
+      <li>A vertical axis that does not start at 0 makes small differences look large.</li>
+      <li>Unequal steps on an axis bend the trend.</li>
+      <li>Pictures scaled in two directions: twice as tall is four times the area.</li>
+      <li>A chosen time window can hide a rise or a fall before or after it.</li>
+      <li>Percentages without the totals they come from.</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>A bar chart of monthly sales has a vertical axis that starts at 950. What is the effect?</p>
+        <button class="btn mcq-btn" data-letter="A">The differences between the bars look larger than they are.</button>
+        <button class="btn mcq-btn" data-letter="B">The bars show the wrong values.</button>
+        <button class="btn mcq-btn" data-letter="C">The differences between the bars look smaller than they are.</button>
+        <button class="btn mcq-btn" data-letter="D">The total sales look larger.</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S01 6p.s4.S02">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>A critical eye on statistics</summary>
+  <div class="lesson-section-body">
+    <p>Before believing a statistic, ask: who collected the data, and why? How many were asked, and how were they chosen? What exactly was the question? A percentage of what?</p>
+    <p>Two things rising together does not mean one causes the other: ice-cream sales and sunburn rise together because both follow sunny weather.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>A headline says: "Towns with more cafés have more crime." What is the most likely explanation?</p>
+        <button class="btn mcq-btn" data-letter="A">Cafés cause crime.</button>
+        <button class="btn mcq-btn" data-letter="B">Larger towns have more of both.</button>
+        <button class="btn mcq-btn" data-letter="C">Crime makes people open cafés.</button>
+        <button class="btn mcq-btn" data-letter="D">The data must be invented.</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.S01" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Simpson’s paradox <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>A trend seen in every group can reverse when the groups are put together, because the groups have very different sizes.</p>
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th></th><th>Mild cases</th><th>Severe cases</th><th>All cases</th></tr></thead>
+      <tbody>
+        <tr><th>Treatment A</th><td>18 of 20 (90%)</td><td>32 of 80 (40%)</td><td>50 of 100 (50%)</td></tr>
+        <tr><th>Treatment B</th><td>64 of 80 (80%)</td><td>6 of 20 (30%)</td><td>70 of 100 (70%)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>A does better for mild cases and for severe cases, yet B does better overall: A was given mostly the severe cases.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Which describes Simpson’s paradox?</p>
+        <button class="btn mcq-btn" data-letter="A">an average pulled up by one extreme value</button>
+        <button class="btn mcq-btn" data-letter="B">a sample that is too small to trust</button>
+        <button class="btn mcq-btn" data-letter="C">a graph whose axis does not start at 0</button>
+        <button class="btn mcq-btn" data-letter="D">a trend in every group that reverses for the groups combined</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Levels</h4>
+      <ul>
+        <li>nominal, ordinal, interval, ratio</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Ask</h4>
+      <ul>
+        <li>Who, how many, how chosen, which question?</li>
+        <li>Together is not cause</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Graphs</h4>
+      <ul>
+        <li>Check where the axis starts</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

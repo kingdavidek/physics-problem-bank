@@ -2,7 +2,7 @@
 import secrets
 
 from models.avatar import BOT_AVATAR, avatar_to_json
-from models.qotd import current_day_key, get_daily_question, get_user_attempt
+from models.qotd import current_day_key, viewer_daily
 from models.social import ensure_user_profile
 from models.user import User
 
@@ -50,11 +50,10 @@ def qotd_challenge_card(conn, viewer_id, *, day_key=None):
     """One synthetic feed card for today's QOTD. Not stored as an activity event."""
     day_key = day_key or current_day_key()
     try:
-        daily = get_daily_question(day_key=day_key)
+        daily, attempt = viewer_daily(conn, viewer_id, day_key=day_key)  # the viewer's own course's question
     except ValueError:
         return None
     ensure_system_bot(conn)
-    attempt = get_user_attempt(conn, viewer_id, day_key) if viewer_id else None
     answered = bool(attempt)
     topic_name = daily.get('topic_name') or 'today’s question'
     return {

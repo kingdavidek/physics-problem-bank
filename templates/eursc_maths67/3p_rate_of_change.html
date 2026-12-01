@@ -1,0 +1,598 @@
+{#- 3p_rate_of_change: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F4_Rates_of_Change_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
+
+{{ S.hero("How fast is a function changing? The average rate of change between two points is the slope of a secant; the rate of change at one point is the slope of the tangent, f′(a).") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "Finding an average rate of change", syllabus="3p.s6.AN05", checks=("average_rate",), open=True) %}
+  <ul>
+  <li>If you are asked for the <b>average rate of change</b> of <i>f</i> between <i>x</i> = <i>a</i> and <i>x</i> = <i>b</i> (also written “on <span style="white-space:nowrap">[<i>a</i>, <i>b</i>]</span>”):</li>
+  <li><b>Step 1:</b> work out <i>f</i>(<i>a</i>) and <i>f</i>(<i>b</i>).</li>
+  <li><b>Step 2:</b> divide the change in <i>f</i> by the change in <i>x</i>, with the formula in the box.</li>
+  <li><b>Step 3:</b> give the units: units of <i>y</i> per unit of <i>x</i>, such as metres per second or people per year.</li>
+  </ul>
+  <div class="s67-key">average rate of change on \([a,b]\): \(\dfrac{f(b)-f(a)}{b-a}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A car travels \(s(t) = 3t^2-\frac{t^3}{3}\) metres in <i>t</i> seconds. Find its average speed on <span style="white-space:nowrap">\([1.5,3]\).</span></p>
+  <p>Step 1: \(s(3) = 27-9 = 18\) and <span style="white-space:nowrap">\(s(1.5) = 6.75-1.125 = 5.625\).</span></p>
+  <p>Step 2: \(\dfrac{18-5.625}{3-1.5} =\) \(\dfrac{12.375}{1.5} =\) <span style="white-space:nowrap">\(8.25\).</span></p>
+  <p>Step 3: the average speed on \([1.5,3]\) is 8.25 m/s.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> check the units in a table. A population in thousands that rises by 2.5 in 5 years rises by 2500 ÷ 5 = 500 people per year.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the average rate of change of \(f(x) = x^2+1\) on <span style="white-space:nowrap">\([1,3]\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{f(3)-f(1)}{3-1} =\) \(\dfrac{10-2}{2} =\) <span style="white-space:nowrap">\(4\).</span></details></li>
+  <li>A tank holds 800 L at <i>t</i> = 0 min and 500 L at <i>t</i> = 15 min. Find the average rate of change and say what it means. 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{500-800}{15-0} = -20\) L/min: on average the tank loses 20 litres each minute.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "The average rate of change is the slope of a secant", syllabus="3p.s6.AN06 3p.s6.AN05", checks=("secant_equation",),
+               graph=("explorer", "avgRate", "s6_m3_f4"),
+               caption="Move <i>a</i> and <i>b</i>. The secant joins the two points of the graph, and its slope, rise ÷ run, is the average rate of change. Choose the ball to see negative and zero rates.") %}
+  <ul>
+  <li>On the graph, the average rate of change is the <b>slope</b> (also called the gradient) of the <b>secant</b>, the line through the two points of the graph. For a distance–time graph it is the <b>average speed</b>.</li>
+  <li>If the average rate is positive, <i>f</i> has increased overall; if it is negative, <i>f</i> has decreased. If it is 0, <i>f</i> has the same value at both ends, but it may still change in between.</li>
+  <li>If you are asked for the equation of the secant, find its slope <i>m</i> first, then use the line formula in the box with one of the two points.</li>
+  </ul>
+  <div class="s67-key">slope of the secant: \(m = \dfrac{f(b)-f(a)}{b-a}\), the average rate of change on <span class="s67-nw">\([a,b]\)</span><br>line through \((a,f(a))\) with slope \(m\): \(y = m(x-a)+f(a)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The car of Key idea 1 has average speed 8.25 m/s on \([1.5,3]\), and <span class="s67-nw">\(s(1.5) = 5.625\).</span> The secant through the two points of the graph is <span style="white-space:nowrap">\(y = 8.25(t-1.5)+5.625\),</span> so <span style="white-space:nowrap">\(y = 8.25t-6.75\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the secant goes through the points of the graph, \((a,f(a))\) and \((b,f(b))\), not through <span class="s67-nw">\((a,b)\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the equation of the secant of \(f(x) = x^2+1\) through the points with \(x = 1\) and <span style="white-space:nowrap">\(x = 3\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>The slope is 4 and <span style="white-space:nowrap">\(f(1) = 2\),</span> so <span style="white-space:nowrap">\(y = 4(x-1)+2\),</span> that is <span style="white-space:nowrap">\(y = 4x-2\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
+{% call S.idea(3, "The rate of change at one point: the slope of the tangent", syllabus="3p.s6.AN05 3p.s6.AN08 3p.s6.AN10", checks=("slope_pq",),
+               graph=("explorer", "secTan", "s6_m3_f4"),
+               caption="Slide Q towards P from either side with <i>h</i>. The slope of the secant PQ gets close to one number: the slope of the tangent at P, <i>f</i>′(<i>a</i>).") %}
+  <ul>
+  <li>The slope of the <b>tangent</b> at <i>x</i> = <i>a</i> is called the derivative of <i>f</i> at <i>a</i>, written <b><i>f</i>′(<i>a</i>)</b>. It is the <b>rate of change</b> of <i>f</i> at that point (also called the instantaneous rate of change).</li>
+  <li>If you are asked to estimate <i>f</i>′(<i>a</i>) with a table of slopes:</li>
+  <li><b>Step 1:</b> take a second point Q on the graph at <i>x</i> = <i>a</i> + <i>h</i>.</li>
+  <li><b>Step 2:</b> work out the slope of PQ with the formula in the box.</li>
+  <li><b>Step 3:</b> repeat for smaller <i>h</i> (0.1, 0.01, 0.001) and for negative <i>h</i>. The slopes get closer and closer to one number: that number is <i>f</i>′(<i>a</i>).</li>
+  <li>With a GDC you can check <i>f</i>′(<i>a</i>): use d<i>y</i>/d<i>x</i> at <i>x</i> = <i>a</i>.</li>
+  </ul>
+  <div class="s67-key">slope of PQ: \(\dfrac{f(a+h)-f(a)}{h}\)<br>as <i>h</i> gets close to 0, this gets close to <span style="white-space:nowrap">\(f'(a)\),</span> the slope of the tangent at P</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = x^2\) and <span style="white-space:nowrap">\(a = 1\),</span> so P is \((1,1)\):</p>
+  <table class="s67-data" style="width:100%"><tbody>
+  <tr><th><i>h</i></th><td>1</td><td>0.1</td><td>0.01</td><td>−0.01</td><td>−0.1</td></tr>
+  <tr><th>slope of PQ</th><td>3</td><td>2.1</td><td>2.01</td><td>1.99</td><td>1.9</td></tr></tbody></table>
+  <p>The slopes get close to 2, so <span style="white-space:nowrap">\(f'(1) = 2\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> use negative <i>h</i> too. The slopes from both sides must get close to the same number.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For \(f(x) = x^2\) and <span style="white-space:nowrap">\(a = 2\),</span> find the slope of PQ for \(h = 0.1\) and for <span style="white-space:nowrap">\(h = -0.1\).</span> Then estimate <span style="white-space:nowrap">\(f'(2)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{2.1^2-4}{0.1} =\) \(\dfrac{0.41}{0.1} =\) \(4.1\) and \(\dfrac{1.9^2-4}{-0.1} =\) \(\dfrac{-0.39}{-0.1} =\) <span style="white-space:nowrap">\(3.9\),</span> so <span style="white-space:nowrap">\(f'(2) = 4\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, second part -#}
+{% call S.idea(4, "The slope of PQ as an expression in h", syllabus="3p.s6.AN05 3p.s6.AN10", checks=("expression_in_h",)) %}
+  <ul>
+  <li>If you are asked to show that the slope of PQ is a simple expression in <i>h</i> (such as 2 + <i>h</i>): expand <i>f</i>(<i>a</i> + <i>h</i>) − <i>f</i>(<i>a</i>), divide every term by <i>h</i>, then let <i>h</i> get close to 0 (see the example).</li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(\dfrac{f(a+h)-f(a)}{h}\): expand the top, divide every term by \(h\), then let \(h\) get close to 0</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Show that the slope of PQ is \(2+h\) for \(f(x) = x^2\) at <span style="white-space:nowrap">\(a = 1\).</span></p>
+  <p>Step 1: <span style="white-space:nowrap">\((1+h)^2-1 = 2h+h^2\).</span></p>
+  <p>Step 2: <span style="white-space:nowrap">\(\dfrac{2h+h^2}{h} = 2+h\).</span></p>
+  <p>Step 3: as <i>h</i> gets close to 0, \(2+h\) gets close to 2, so <span style="white-space:nowrap">\(f'(1) = 2\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> divide by \(h\) before you let \(h\) get close to 0. Putting \(h = 0\) straight into \(\dfrac{2h+h^2}{h}\) gives <span class="s67-nw">\(\frac{0}{0}\).</span></div>
+  <div class="s67-ext">
+  <p><span class="s67-calc">extension</span> <b>Fractions.</b></p>
+  <ul>
+  <li>If <i>f</i> is a fraction, such as <i>g</i>(<i>x</i>) = 1/<i>x</i>, put <i>g</i>(<i>a</i> + <i>h</i>) − <i>g</i>(<i>a</i>) over a common denominator before you divide by <i>h</i>.</li></ul>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(g(x) = \frac{1}{x}\) at \(a = 2\): \(\dfrac{1}{2+h}-\dfrac{1}{2} =\) \(\dfrac{2-(2+h)}{2(2+h)} =\) <span style="white-space:nowrap">\(\dfrac{-h}{2(2+h)}\).</span></p>
+  <p>So the slope of PQ is <span style="white-space:nowrap">\(\dfrac{-1}{2(2+h)}\).</span> As <i>h</i> gets close to 0 it gets close to <span style="white-space:nowrap">\(-\frac{1}{4}\),</span> so <span style="white-space:nowrap">\(g'(2) = -\frac{1}{4}\).</span></p></div></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For <span style="white-space:nowrap">\(f(x) = x^2\),</span> show that \(\dfrac{f(4+h)-f(4)}{h} = 8+h\) and give <span style="white-space:nowrap">\(f'(4)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{(4+h)^2-16}{h} =\) \(\dfrac{8h+h^2}{h} =\) <span style="white-space:nowrap">\(8+h\),</span> which gets close to 8, so <span style="white-space:nowrap">\(f'(4) = 8\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(5, "The equation of a tangent and estimating with it", syllabus="3p.s6.AN08 3p.s6.AN09", checks=("tangent_equation",),
+               graph=("explorer", "zoomTan", "s6_m3_f4"),
+               caption="Zoom in on P with <i>n</i>. The curve looks more and more like its dashed tangent, so the tangent gives good estimates near P. At zoom ×1, see where the tangent to the first curve cuts it again.") %}
+  <ul>
+  <li>The tangent at P passes through P and has the same direction as the curve there. Near P, the curve and the tangent are almost the same.</li>
+  <li>If you are asked for the equation of the tangent at <i>x</i> = <i>a</i>:</li>
+  <li><b>Step 1:</b> find <i>f</i>(<i>a</i>).</li>
+  <li><b>Step 2:</b> find the slope <i>f</i>′(<i>a</i>) (Key ideas 3 and 4, or Key idea 6).</li>
+  <li><b>Step 3:</b> put both into the line formula of Key idea 2 and simplify. If <i>f</i>(<i>a</i>) and <i>f</i>′(<i>a</i>) are given, go straight to Step 3.</li>
+  <li>If you are asked to estimate <i>f</i> at a point close to <i>a</i>, put that <i>x</i> into the equation of the tangent. The closer <i>x</i> is to <i>a</i>, the better the estimate.</li>
+  </ul>
+  <div class="s67-key">tangent at \(x = a\): slope <span style="white-space:nowrap">\(m = f'(a)\),</span> through the point \((a,f(a))\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the tangent to \(f(x) = x^2\) at \(x = 1\) and use it to estimate <span style="white-space:nowrap">\(f(1.05)\).</span></p>
+  <p>Step 1: <span style="white-space:nowrap">\(f(1) = 1\).</span> Step 2: \(f'(1) = 2\) (Key idea 3).</p>
+  <p>Step 3: <span style="white-space:nowrap">\(y = 2(x-1)+1\),</span> so <span style="white-space:nowrap">\(y = 2x-1\).</span></p>
+  <p>Estimate: <span style="white-space:nowrap">\(f(1.05)\approx 2\times 1.05-1 = 1.1\).</span> The exact value is <span style="white-space:nowrap">\(1.05^2 = 1.1025\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the tangent is close to the curve only near P. Further away it can move away from the curve, or even cut it again.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(f(3) = 2\) and <span style="white-space:nowrap">\(f'(3) = -1\).</span> Write the equation of the tangent at \(x = 3\) and use it to estimate <span style="white-space:nowrap">\(f(3.2)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(y = -1(x-3)+2\),</span> so <span style="white-space:nowrap">\(y = -x+5\).</span> Then <span style="white-space:nowrap">\(f(3.2)\approx-3.2+5 = 1.8\).</span></details></li>
+  <li>The tangent to the graph of <i>f</i> at \(x = 1\) is <span style="white-space:nowrap">\(y = 4x-3\).</span> Give \(f'(1)\) and <span style="white-space:nowrap">\(f(1)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(f'(1) = 4\),</span> the slope of the tangent, and <span style="white-space:nowrap">\(f(1) = 4\times 1-3 = 1\),</span> because P is on the tangent.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(6, "Reading the slope of a tangent from a graph", syllabus="3p.s6.AN09", checks=("slope_from_points",),
+               graph=("explorer", "tanRead", "s6_m3_f4"),
+               caption="Tilt your line with <i>m</i> until it touches the curve at P without cutting it, then read the rise and the run on the triangle. Press “true tangent” to check.") %}
+  <ul>
+  <li>If you are asked for the slope of a tangent from a graph:</li>
+  <li><b>Step 1:</b> with a ruler, draw the line that touches the curve at P and follows its direction.</li>
+  <li><b>Step 2:</b> choose two points on that line, far apart and if possible on grid points.</li>
+  <li><b>Step 3:</b> find the rise and the run between them and divide (formula in the box). The rise is negative if the line goes down.</li>
+  <li><b>Step 4:</b> if you need the equation, use the line formula of Key idea 2.</li>
+  </ul>
+  <div class="s67-key">slope \(= \dfrac{\text{rise}}{\text{run}}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The tangent at \(P(4,4)\) passes through <span style="white-space:nowrap">\((2,0)\).</span></p>
+  <p>Rise <span style="white-space:nowrap">\(4-0 = 4\),</span> run <span style="white-space:nowrap">\(4-2 = 2\),</span> so the slope is \(\frac{4}{2} = 2\) and <span style="white-space:nowrap">\(f'(4)\approx 2\).</span></p>
+  <p>Tangent: <span style="white-space:nowrap">\(y = 2(x-4)+4\),</span> so <span style="white-space:nowrap">\(y = 2x-4\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> a slope read from a drawn tangent is only an estimate, so write ≈.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A tangent passes through \((1,5)\) and <span style="white-space:nowrap">\((3,1)\).</span> Find its slope. 
+  <details class="s67-ans"><summary>Answer</summary>Rise <span style="white-space:nowrap">\(1-5 = -4\),</span> run <span style="white-space:nowrap">\(3-1 = 2\),</span> so the slope is <span style="white-space:nowrap">\(\frac{-4}{2} = -2\).</span></details></li>
+  <li>The tangent at \(P(1,3)\) passes through <span style="white-space:nowrap">\((3,7)\).</span> Find \(f'(1)\) and the equation of the tangent. 
+  <details class="s67-ans"><summary>Answer</summary>Rise 4, run 2, so <span style="white-space:nowrap">\(f'(1)\approx 2\).</span> Tangent: <span style="white-space:nowrap">\(y = 2(x-1)+3\),</span> so <span style="white-space:nowrap">\(y = 2x+1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
+{% call S.idea(7, "Reading a rate of change in context", syllabus="3p.s6.AN10 3p.s6.AN05", checks=("velocity_meaning",),
+               graph=("explorer", "speedTan", "s6_m3_f4"),
+               caption="Slide the tangent along the car’s distance graph with <i>t</i>. Its slope is the speed: steep means fast, flat means slow or stopped. Press “estimate” to compare with the estimate from both sides.") %}
+  <ul>
+  <li>If you are asked how fast a quantity is changing at one moment, find the slope of the tangent and give its units.</li>
+  <li>If the slope of the tangent is positive, the quantity is increasing at that moment; if it is negative, it is decreasing. If the tangent is steep, the quantity is changing fast.</li>
+  <li>If the tangent is horizontal (slope 0), the quantity is not changing at that moment. This often happens at a maximum or a minimum.</li>
+  <li>If the quantity is a height or a position, the slope is the <b>velocity</b>: positive when the object goes up, negative when it comes down, and 0 at the highest point. The speed is the velocity without its sign.</li>
+  </ul>
+  <table class="s67-data" style="width:100%"><tbody>
+  <tr><th>graph of …</th><th>the slope of the tangent is …</th></tr>
+  <tr><td>distance against time</td><td>speed (m/s)</td></tr>
+  <tr><td>height against time</td><td>velocity (m/s)</td></tr>
+  <tr><td>speed against time</td><td>acceleration (m/s²)</td></tr>
+  <tr><td>population against time</td><td>growth rate (people per year)</td></tr></tbody></table>
+  <div class="s67-ex">
+  <p><b>Example.</b> On the car’s graph (Key idea 1) the tangent is steepest at <i>t</i> = 3 s, where its slope is 9: the car’s top speed is 9 m/s. At <i>t</i> = 6 s the tangent is horizontal: the car has stopped.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> always give the units of a rate, such as m/s or people per year.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A town’s population is given in thousands. The slope of the tangent to its graph in 2010 is 0.12 (thousands per year). Say what this means. 
+  <details class="s67-ans"><summary>Answer</summary>In 2010 the population was growing by about 0.12 × 1000 = 120 people per year.</details></li>
+  <li>The height of a ball is <i>h</i>(<i>t</i>). The tangent to its graph at <i>t</i> = 2 is horizontal. What does this tell you about the ball? 
+  <details class="s67-ans"><summary>Answer</summary>At <i>t</i> = 2 its velocity is 0: the ball is not going up or down, so it is at its highest point.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, second part -#}
+{% call S.idea(8, "Estimating a rate of change from a table", syllabus="3p.s6.AN10 3p.s6.AN07", checks=("central_estimate",)) %}
+  <ul>
+  <li>If you are asked to estimate the rate of change at <i>t</i> = <i>a</i> from a table, use the values just before and just after <i>a</i>, with the formula in the box. This is usually the best estimate.</li>
+  <li data-origin="added">Why it is usually the best estimate: the slope from \(a\) to \(a+h\) and the slope from \(a-h\) to \(a\) are usually wrong in opposite directions, one too big and one too small. The formula in the box is their average, so it lies between them.</li>
+  <li>A short program can do this for you: give it two points and it prints the slope and the equation of the line (a vertical line has the equation <span class="s67-nw"><i>x</i> = <i>a</i></span> and no slope); give it <i>f</i>, <i>a</i> and <i>h</i> and it prints the slope from both sides.</li>
+  </ul>
+  <div class="s67-key">estimate from a table: \(f'(a)\approx\dfrac{f(a+h)-f(a-h)}{2h}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A ball’s height is \(h(t) = 30t-5t^2\) metres. Estimate its velocity at <i>t</i> = 4 s.</p>
+  <p>\(h(4.1) = 38.95\) and <span style="white-space:nowrap">\(h(3.9) = 40.95\),</span> so the velocity is about \(\dfrac{38.95-40.95}{2\times 0.1} = -10\) m/s.</p>
+  <p>It is negative: the ball is coming down, at a speed of 10 m/s.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the values at \(a-h\) and \(a+h\) are \(2h\) apart, so divide by \(2h\), not by <span class="s67-nw">\(h\).</span></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Average rates from a table", syllabus="3p.s6.AN05") %}
+  <p>The population of a town (in thousands):</p>
+  <div class="s67-tscroll"><table class="s67-data"><tbody>
+  <tr><th>year</th><td>2000</td><td>2005</td><td>2010</td><td>2015</td><td>2020</td></tr>
+  <tr><th>population</th><td>12.0</td><td>13.5</td><td>15.6</td><td>16.2</td><td>15.9</td></tr></tbody></table></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the average rate of change from 2000 to 2010, in people per year.</li>
+  <li><b class="pl">(b)</b>Find it from 2010 to 2020 and from 2015 to 2020. What does the sign of each answer tell you about the population?</li>
+  <li><b class="pl">(c)</b>In which five-year period did the population grow fastest?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">change in f ÷ change in x, units</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>2000 to 2010:</p>
+  <div class="m">\(\dfrac{15.6-12.0}{2010-2000} =\) \(\dfrac{3.6}{10} =\) \(0.36\)</div>
+  <p>thousand per year. The population is in thousands, so this is 360 people per year.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>2010 to 2020: \(\dfrac{15.9-15.6}{10} = 0.03\) thousand per year, that is +30 people per year.</p></li>
+  <li>
+  <p>2015 to 2020: \(\dfrac{15.9-16.2}{5} = -0.06\) thousand per year, that is −60 people per year.</p></li>
+  <li>
+  <p>Positive: from 2010 to 2020 the population increased overall. Negative: from 2015 to 2020 it decreased.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Each period is 5 years, so compare the changes: +1.5, +2.1, +0.6 and −0.3 thousand.</p></li>
+  <li>
+  <p>The largest is +2.1 thousand, from 2005 to 2010 (\(2.1\div 5 = 0.42\), that is 420 people per year).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> the table is in thousands. Multiply by 1000 to give the rate in people per year.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Average rate and secant", syllabus="3p.s6.AN05 3p.s6.AN06") %}
+  <p>\(f(x) = x^2-3x\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the average rate of change of \(f\) on \([1,4]\) and on \([-1,1]\).</li>
+  <li><b class="pl">(b)</b>Find the equation of the secant through the points of the graph with \(x = 1\) and \(x = 4\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">slope of the secant</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f(1) = 1-3 = -2\) and \(f(4) = 16-12 = 4\).</p>
+  <div class="m">\(\dfrac{f(4)-f(1)}{4-1} =\) \(\dfrac{4-(-2)}{3} =\) \(2\)</div></li>
+  <li>
+  <p>\(f(-1) = 1+3 = 4\) and \(f(1) = -2\).</p>
+  <div class="m">\(\dfrac{f(1)-f(-1)}{1-(-1)} =\) \(\dfrac{-2-4}{2} =\) \(-3\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The secant goes through \((1,-2)\) with slope \(m = 2\) (from (a)).</p></li>
+  <li>
+  <p>\(y = 2(x-1)+(-2)\), so \(y = 2x-4\). Check at \(x = 4\): \(2\times 4-4 = 4\). ✓</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Towards the speed at t = 2", syllabus="3p.s6.AN05 3p.s6.AN10") %}
+  <p>A stone rolls \(s(t) = 4t^2\) metres in \(t\) seconds.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the average speed on \([1,3]\), \([2,2.1]\) and \([2,2.01]\).</li>
+  <li><b class="pl">(b)</b>Use your answers to estimate the speed at t = 2.</li>
+  <li><b class="pl">(c)</b>Show that the average speed on \([2,2+h]\) is \(16+4h\) and confirm your guess.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">average speed, slope of PQ</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(s(1) = 4\), \(s(3) = 36\): \(\dfrac{36-4}{3-1} = 16\) m/s.</p></li>
+  <li>
+  <p>\(s(2) = 16\), \(s(2.1) = 4\times 4.41 = 17.64\): \(\dfrac{17.64-16}{0.1} = 16.4\) m/s.</p></li>
+  <li>
+  <p>\(s(2.01) =\) \(4\times 4.0401 =\) \(16.1604\): \(\dfrac{16.1604-16}{0.01} = 16.04\) m/s.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>As the interval gets shorter the average speed gets close to 16. The speed at \(t = 2\) is about 16 m/s.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Expand: \(s(2+h) =\) \(4(2+h)^2 =\) \(16+16h+4h^2\).</p></li>
+  <li>
+  <p>\(s(2+h)-s(2) = 16h+4h^2\).</p></li>
+  <li>
+  <p>Divide every term by \(h\):</p>
+  <div class="m">\(\dfrac{16h+4h^2}{h} = 16+4h\)</div></li>
+  <li>
+  <p>As \(h\) gets close to 0, \(16+4h\) gets close to 16. The speed at \(t = 2\) is 16 m/s, as guessed.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "A table of slopes", calc=True, syllabus="3p.s6.AN10 3p.s6.AN07") %}
+  <p>\(f(x) = x^3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Complete the table of \(\dfrac{f(1+h)-f(1)}{h}\) for \(h = 1,~0.1,~0.01,~0.001,~-0.1\).</li>
+  <li><b class="pl">(b)</b>Estimate \(f'(1)\).</li>
+  <li><b class="pl">(c)</b>Use your estimate of <i>f</i>′(1) to write the equation of the tangent at \(x = 1\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">estimating f′(a)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f(1) = 1\), so the slope of PQ is \(\dfrac{(1+h)^3-1}{h}\).</p></li>
+  <li>
+  <p>\(h = 1\): \(\dfrac{8-1}{1} = 7\).</p></li>
+  <li>
+  <p>\(h = 0.1\): \(\dfrac{1.331-1}{0.1} = 3.31\).</p></li>
+  <li>
+  <p>\(h = 0.01\): \(\dfrac{1.030301-1}{0.01} = 3.0301\).</p></li>
+  <li>
+  <p>\(h = 0.001\): \(\dfrac{1.003003001-1}{0.001} = 3.003001\).</p></li>
+  <li>
+  <p>\(h = -0.1\): \(\dfrac{0.729-1}{-0.1} = 2.71\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>From both sides the slopes get close to 3, so \(f'(1)\approx 3\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The tangent goes through \((1,1)\) with slope 3.</p></li>
+  <li>
+  <p>\(y = 3(x-1)+1\), so \(y = 3x-2\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Reading a tangent", syllabus="3p.s6.AN09") %}
+  <p>The graph shows a curve \(y = f(x)\) and its tangent at \(P(2,2)\).</p>
+  <div class="s67-fig">
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/3p_rate_of_change_q5.svg' %}</figure></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the slope of the tangent and give \(f'(2)\).</li>
+  <li><b class="pl">(b)</b>Write the equation of the tangent.</li>
+  <li><b class="pl">(c)</b>Use the tangent to estimate \(f(2.4)\). The curve is \(f(x) = 0.25x^2+1\): compare with the exact value.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">rise ÷ run, estimating with the tangent</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The tangent passes through the grid points \((0,0)\) and \((4,4)\).</p></li>
+  <li>
+  <p>Rise \(4-0 = 4\), run \(4-0 = 4\), so the slope is \(\dfrac{4}{4} = 1\) and \(f'(2)\approx 1\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(y = 1(x-2)+2\), so \(y = x\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Put \(x = 2.4\) into the tangent: \(f(2.4)\approx 2.4\).</p></li>
+  <li>
+  <p>Exact: \(f(2.4) =\) \(0.25\times 5.76+1 =\) \(2.44\). The estimate is only 0.04 too small, because 2.4 is close to 2.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Signs of slopes", syllabus="3p.s6.AN08 3p.s6.AN10") %}
+  <p>Five points are marked on the curve.</p>
+  <div class="s67-fig">
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/3p_rate_of_change_q6.svg' %}</figure></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>At which points is the slope of the tangent positive? At which is it negative, and at which is it 0?</li>
+  <li><b class="pl">(b)</b>Put the five slopes in increasing order (two of them are equal).</li>
+  <li><b class="pl">(c)</b>Between B and D, where does the curve fall most steeply?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reading tangents from a graph</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The curve goes up at A and at E: the slope is positive there.</p></li>
+  <li>
+  <p>The curve goes down at C: the slope is negative.</p></li>
+  <li>
+  <p>B (the peak) and D (the valley) have a horizontal tangent: the slope is 0.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Negative first, then the two zeros, then the positive slopes. The tangent at E is steeper than the tangent at A.</p></li>
+  <li>
+  <p>slope at C &lt; slope at B = slope at D &lt; slope at A &lt; slope at E.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Between B and D the curve goes down. It is steepest in the middle, at C (the origin).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "A tank empties", syllabus="3p.s6.AN05 3p.s6.AN06") %}
+  <p>The volume of water in a tank is \(V(t) = 500-20t+0.2t^2\) litres, \(t\) minutes after a tap is opened (\(0\le t\le 50\)).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the average rate of change during the first 10 minutes and during the last 10 minutes. Explain what the two answers mean for the water in the tank.</li>
+  <li><b class="pl">(b)</b>Find the equation of the secant for the first 10 minutes.</li>
+  <li><b class="pl">(c)</b>Is the tank emptying faster or more slowly as time goes on? Justify.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">average rate in context, secant</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(V(0) = 500\) and \(V(10) = 500-200+20 = 320\).</p>
+  <div class="m">\(\dfrac{320-500}{10-0} = -18\)</div>
+  <p>litres per minute.</p></li>
+  <li>
+  <p>\(V(40) = 500-800+320 = 20\) and \(V(50) = 500-1000+500 = 0\).</p>
+  <div class="m">\(\dfrac{0-20}{50-40} = -2\)</div>
+  <p>litres per minute.</p></li>
+  <li>
+  <p>Both are negative: the water goes down. In the first 10 minutes it falls by 18 litres per minute on average, in the last 10 minutes by only 2 litres per minute. After 50 minutes the tank is empty.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Through \((0,500)\) with slope \(-18\): \(y = -18(t-0)+500\), so \(y = -18t+500\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Average rates for each 10 minutes: \(V(20) = 180\), \(V(30) = 80\), so the rates are −18, −14, −10, −6 and −2 litres per minute.</p></li>
+  <li>
+  <p>The rates get closer to 0, so the tank empties more and more slowly.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Average rate of 1/x", syllabus="3p.s6.AN06 3p.s6.AN10") %}
+  <p>\(g(x) = \dfrac{1}{x}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the average rate of change of \(g\) on \([1,4]\) and the equation of the secant.</li>
+  <li><b class="pl">(b)</b><span class="s67-calc">extension</span> Find the average rate on \([1,1+h]\) and simplify it.</li>
+  <li><b class="pl">(c)</b><span class="s67-calc">extension</span> Use (b) to find \(g'(1)\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">secant; extension in (b) and (c)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(g(1) = 1\) and \(g(4) = \tfrac{1}{4}\).</p>
+  <div class="m">\(\dfrac{\frac{1}{4}-1}{4-1} =\) \(\dfrac{-\frac{3}{4}}{3} =\) \(-\dfrac{1}{4}\)</div></li>
+  <li>
+  <p>Secant through \((1,1)\): \(y = -\tfrac{1}{4}(x-1)+1\), so \(y = -\tfrac{1}{4}x+\tfrac{5}{4}\).</p></li>
+  <li class="part">(b) extension</li>
+  <li>
+  <p>Common denominator:</p>
+  <div class="m">\(\dfrac{1}{1+h}-1 =\) \(\dfrac{1-(1+h)}{1+h} =\) \(\dfrac{-h}{1+h}\)</div></li>
+  <li>
+  <p>Divide by \(h\): the average rate is \(-\dfrac{1}{1+h}\).</p></li>
+  <li class="part">(c) extension</li>
+  <li>
+  <p>As \(h\) gets close to 0, \(-\dfrac{1}{1+h}\) gets close to \(-\dfrac{1}{1} = -1\). So \(g'(1) = -1\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Using f(a) and f′(a)", syllabus="3p.s6.AN09") %}
+  <p>For a function \(f\): \(f(2) = 5\) and \(f'(2) = 3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the equation of the tangent at x = 2.</li>
+  <li><b class="pl">(b)</b>Estimate \(f(2.1)\) and \(f(1.95)\).</li>
+  <li><b class="pl">(c)</b>Is the point \((3,8)\) on the tangent? Must it also be on the graph of \(f\)?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tangent, estimates</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Slope 3, through \((2,5)\): \(y = 3(x-2)+5\), so \(y = 3x-1\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f(2.1)\approx 3\times 2.1-1 = 5.3\).</p></li>
+  <li>
+  <p>\(f(1.95)\approx 3\times 1.95-1 = 4.85\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(3\times 3-1 = 8\), so \((3,8)\) is on the tangent.</p></li>
+  <li>
+  <p>It need not be on the graph of \(f\): the tangent is close to the curve only near \(x = 2\), and \(x = 3\) is not close.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Exact tangent to a parabola", syllabus="3p.s6.AN09 3p.s6.AN10") %}
+  <p>\(f(x) = x^2\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(\dfrac{f(3+h)-f(3)}{h} = 6+h\). Then give \(f'(3)\).</li>
+  <li><b class="pl">(b)</b>Find the equation of the tangent at x = 3.</li>
+  <li><b class="pl">(c)</b>Where does this tangent cut the x-axis?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">slope of PQ as an expression in h</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f(3+h)-f(3) =\) \((3+h)^2-9 =\) \(6h+h^2\).</p></li>
+  <li>
+  <p>Divide every term by \(h\): \(\dfrac{6h+h^2}{h} = 6+h\).</p></li>
+  <li>
+  <p>As \(h\) gets close to 0, \(6+h\) gets close to 6, so \(f'(3) = 6\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f(3) = 9\): \(y = 6(x-3)+9\), so \(y = 6x-9\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Set \(y = 0\): \(6x-9 = 0\), so \(x = 1.5\). The tangent cuts the x-axis at \((1.5,0)\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Estimating from data", calc=True, syllabus="3p.s6.AN05 3p.s6.AN10 3p.s6.AN07") %}
+  <p>The temperature of a cooling drink (°C):</p>
+  <table class="s67-data"><tbody>
+  <tr><th>t (min)</th><td>0</td><td>5</td><td>9</td><td>10</td><td>11</td></tr>
+  <tr><th>T</th><td>90.00</td><td>61.33</td><td>47.12</td><td>44.41</td><td>41.97</td></tr></tbody></table>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the average rate of change during the first 5 minutes.</li>
+  <li><b class="pl">(b)</b>Estimate the instantaneous rate of change at t = 10 with the intervals [9, 10], [10, 11] and [9, 11].</li>
+  <li><b class="pl">(c)</b>Which estimate do you trust most, and why? Give it with units and say what it means for the drink.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">rate from a table</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\dfrac{61.33-90.00}{5-0} = \dfrac{-28.67}{5}\approx-5.73\) °C per minute.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\([9,10]\): \(\dfrac{44.41-47.12}{1} = -2.71\) °C/min.</p></li>
+  <li>
+  <p>\([10,11]\): \(\dfrac{41.97-44.41}{1} = -2.44\) °C/min.</p></li>
+  <li>
+  <p>\([9,11]\): \(\dfrac{41.97-47.12}{2} = -2.575\) °C/min.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Trust \([9,11]\) most: it uses the values just before and just after \(t = 10\) (the formula in Key idea 8). It lies between the other two.</p></li>
+  <li>
+  <p>At \(t = 10\) the temperature changes at about −2.58 °C per minute: the drink is cooling by about 2.6 °C each minute.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: the speed of a ball", syllabus="3p.s6.AN05 3p.s6.AN09 3p.s6.AN10") %}
+  <p>A ball is thrown upwards; its height is \(h(t) = 20t-5t^2\) metres after \(t\) seconds.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the average velocity on \([0,1]\) and on \([1,3]\). Explain what the second result tells you about the ball.</li>
+  <li><b class="pl">(b)</b>Show that the average velocity on \([1,1+k]\) is \(10-5k\), and use it to find the velocity at \(t = 1\). (Here we use <i>k</i> instead of the <i>h</i> of Key idea 3, because <i>h</i> is the height.)</li>
+  <li><b class="pl">(c)</b>Find the equation of the tangent to the graph of \(h\) at \(t = 1\).</li>
+  <li><b class="pl">(d)</b>In the same way find the velocity at \(t = 2\) and at \(t = 3\).</li>
+  <li><b class="pl">(e)</b>What do the three velocities tell you about the motion of the ball? Find the maximum height.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">velocity as the slope of the tangent</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(h(0) = 0\), \(h(1) = 20-5 = 15\), \(h(3) = 60-45 = 15\).</p></li>
+  <li>
+  <p>\([0,1]\): \(\dfrac{15-0}{1} = 15\) m/s. \([1,3]\): \(\dfrac{15-15}{2} = 0\) m/s.</p></li>
+  <li>
+  <p>The ball is at 15 m at \(t = 1\) and again at \(t = 3\): it went up and came back down to the same height. The ball still moved, although the average velocity is 0.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(h(1+k) =\) \(20+20k-5(1+2k+k^2) =\) \(15+10k-5k^2\).</p></li>
+  <li>
+  <p>\(h(1+k)-h(1) = 10k-5k^2\). Divide by \(k\): \(10-5k\).</p></li>
+  <li>
+  <p>As \(k\) gets close to 0, \(10-5k\) gets close to 10. The velocity at \(t = 1\) is 10 m/s.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Slope 10, through \((1,15)\): \(y = 10(t-1)+15\), so \(y = 10t+5\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(t = 2\): \(h(2) = 20\) and \(h(2+k) = 20-5k^2\), so the average velocity is \(\dfrac{-5k^2}{k} = -5k\). It gets close to 0: the velocity is 0 m/s.</p></li>
+  <li>
+  <p>\(t = 3\): \(h(3) = 15\) and \(h(3+k) = 15-10k-5k^2\), so the average velocity is \(-10-5k\). It gets close to −10: the velocity is −10 m/s.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>At \(t = 1\) the ball goes up at 10 m/s, at \(t = 2\) it stops for an instant, at \(t = 3\) it comes down at 10 m/s.</p></li>
+  <li>
+  <p>The velocity is 0 at the highest point, so the maximum height is \(h(2) = 40-20 = 20\) m, at \(t = 2\) s.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_f4",)) }}
+{% endblock %}

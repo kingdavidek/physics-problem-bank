@@ -1,0 +1,547 @@
+{#- 5p_random_variables: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_D1_Discrete_Random_Variables_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-alt-teal">
+
+{{ S.hero("How to find the probability distribution of a random variable, use the cumulative distribution function, and calculate the expected value, the variance and the standard deviation.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "The probability distribution of a random variable", syllabus="5p.s6.SP10 5p.s6.SP11 5p.s6.SP12", checks=("bag_distribution",),
+               graph=("explorer", "rv_dist", "s6_m5_d1"),
+               caption="Choose an experiment and move <i>x</i>. Count the highlighted outcomes to get <i>P</i>(<i>X</i> = <i>x</i>), and notice that the bars always add up to 1.", open=True) %}
+  <ul>
+  <li>A <b>random variable</b> <i>X</i> is a number that depends on chance, for example the number of heads, the prize won or the number of throws needed.</li>
+  <li>Its <b>probability distribution</b> is a table: the values of <i>X</i> in the first row and their probabilities in the second. It is also called the <b>probability function</b> of <i>X</i> (see the box).</li>
+  <li>If you are asked for the distribution of <i>X</i>: <b>Step 1:</b> list the values <i>X</i> can take. <b>Step 2:</b> find the probability of each value by counting, with a tree diagram or with the rules of probability (see the lessons on counting and on probability). <b>Step 3:</b> write the values and the probabilities in a table and check that they add up to 1.</li>
+  </ul>
+  <div class="s67-key">probability function: \(P(X = x_i)\)<br>each probability is between 0 and 1<br>all the probabilities add up to 1: \(\sum_i P(X = x_i) = 1\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A group has 3 girls and 2 boys. Two of them are chosen at random, and <i>X</i> is the number of girls chosen. Find the distribution of <i>X</i>.</p>
+  <p>There are \(\binom{5}{2} = 10\) possible pairs, all equally likely. <i>X</i> can be 0, 1 or 2.<br>
+  <i>X</i> = 0: both boys, \(\binom{2}{2} = 1\) pair, so <span style="white-space:nowrap">\(P(X = 0) = \frac{1}{10}\).</span><br>
+  <i>X</i> = 1: one girl and one boy, \(\binom{3}{1}\binom{2}{1} = 6\) pairs, so <span style="white-space:nowrap">\(P(X = 1) = \frac{6}{10}\).</span><br>
+  <i>X</i> = 2: \(\binom{3}{2} = 3\) pairs, so <span style="white-space:nowrap">\(P(X = 2) = \frac{3}{10}\).</span> Check: <span style="white-space:nowrap">\(\frac{1+6+3}{10} = 1\).</span></p>
+  <table class="s67-data"><tbody>
+  <tr><th>\(x\)</th><td>0</td><td>1</td><td>2</td></tr>
+  <tr><th>\(P(X = x)\)</th><td>0.1</td><td>0.6</td><td>0.3</td></tr></tbody></table></div>
+  <div class="s67-watch"><b>Watch out:</b> check that your probabilities add up to 1 before you go on. If they do not, a value of <i>X</i> is missing or an outcome is counted twice.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li data-origin="added">A bag has 2 red and 3 blue balls. One ball is taken at random; <i>X</i> = 1 if it is red and <i>X</i> = 0 if it is blue. Write the distribution of <i>X</i>. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(P(X = 1) = \frac{2}{5} = 0.4\)</span> and <span class="s67-nw">\(P(X = 0) = \frac{3}{5} = 0.6\);</span> the sum is 1.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "Two dice, and unknown probabilities", syllabus="5p.s6.SP11 5p.s6.SP12", checks=("find_k_sum",)) %}
+  <ul>
+  <li>With two dice, draw the 6 × 6 table of outcomes: one die along the top, the other down the side. Each of the 36 cells is equally likely, with probability 1/36, so count the cells that give each value of <i>X</i>.</li>
+  <li>If a probability is unknown (for example <i>k</i>): <b>Step 1:</b> add all the probabilities. <b>Step 2:</b> set the sum equal to 1 and solve. If two probabilities are unknown, the second equation usually comes from a given <i>E</i>(<i>X</i>) (Key idea 5).</li>
+  </ul>
+  <div class="s67-key" data-origin="added">two dice: 36 equally likely cells, each with probability \(\frac{1}{36}\)<br>an unknown <i>k</i>: add all the probabilities and set the sum equal to 1</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> Two dice are thrown and <i>X</i> is their sum. The cells with sum 4 are (1, 3), (2, 2) and (3, 1), so <span class="s67-nw">\(P(X = 4) = \frac{3}{36} = \frac{1}{12}\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> (1, 3) and (3, 1) are two different cells of the table: count both.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><i>X</i> takes the values 1, 2 and 3 with probabilities 0.2, 3<i>k</i> and <i>k</i>. Find <i>k</i>. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(0.2+3k+k = 1\),</span> so \(4k = 0.8\) and <span style="white-space:nowrap">\(k = 0.2\).</span></details></li>
+  <li>Two dice are thrown and <i>X</i> is the number of sixes. Write the distribution of <i>X</i>. 
+  <details class="s67-ans"><summary>Answer</summary>In the 6 × 6 table, 25 cells have no six, 10 cells have one six and 1 cell has two sixes: <span style="white-space:nowrap">\(P(X = 0) = \frac{25}{36}\),</span> <span style="white-space:nowrap">\(P(X = 1) = \frac{10}{36}\),</span> <span style="white-space:nowrap">\(P(X = 2) = \frac{1}{36}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
+{% call S.idea(3, "The cumulative distribution function F(x) = P(X ≤ x)", syllabus="5p.s6.SP12", checks=("cdf_between_values",)) %}
+  <ul>
+  <li>The <b>cumulative distribution function</b> <i>F</i> gives the probability that <i>X</i> is at most <i>x</i>. To find <i>F</i>(<i>x</i>), add the probabilities of all the values of <i>X</i> up to <i>x</i>.</li>
+  <li>The graph of <i>F</i> is a staircase (a <b>step function</b>). <i>F</i> is 0 to the left of the smallest value of <i>X</i>. At the smallest value, <i>F</i> is the probability of that value. At each value of <i>X</i>, <i>F</i> jumps up by the probability of that value, and between the values it stays flat. From the largest value on, <span style="white-space:nowrap"><i>F</i> = 1.</span></li>
+  <li>If you are asked to sketch <i>F</i>, draw each step as a horizontal segment with a filled dot at its left end (that value is included) and an open dot at its right end.</li>
+  </ul>
+  <div class="s67-key">\(F(x) =\) \(P(X\le x) =\) \(\sum_{x_i\le x}P(X = x_i)\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> <i>X</i> takes the values 0, 1, 2 with probabilities 0.2, 0.5, 0.3. Then <span class="s67-nw">\(F(0) = 0.2\),</span> <span class="s67-nw">\(F(1) = 0.2+0.5 = 0.7\)</span> and <span class="s67-nw">\(F(2) = 1\);</span> for \(1\le x&lt;2\), <span class="s67-nw">\(F(x) = 0.7\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> <i>F</i>(<i>x</i>) exists for every <i>x</i>, not only for the values of <i>X</i>: in the example, <span class="s67-nw">\(F(1.5) = F(1) = 0.7\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li data-origin="added"><i>X</i> takes the values 1, 2, 3 with probabilities 0.5, 0.3, 0.2. Find \(F(2)\) and <span class="s67-nw">\(F(2.5)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(F(2) = 0.5+0.3 = 0.8\),</span> and \(F(2.5) = F(2) = 0.8\): <i>F</i> is flat between the values.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, second part -#}
+{% call S.idea(4, "From F back to the probabilities", syllabus="5p.s6.SP12", checks=("at_least_from_F",),
+               graph=("explorer", "cdf_step", "s6_m5_d1"),
+               caption="Move <i>x</i> to read <i>F</i>(<i>x</i>) on the staircase, then pick a question and set <i>a</i> and <i>b</i>. Notice that <i>F</i> only jumps at the values of <i>X</i>, and that “at least” and “more than” use <span style=\"white-space:nowrap\">1 − <i>F</i>.</span>") %}
+  <ul>
+  <li>If you are given <i>F</i> and asked for the distribution: <b>Step 1:</b> the probability of the smallest value is the value of <i>F</i> there. <b>Step 2:</b> each next probability is the height of the jump: this value of <i>F</i> minus the value of <i>F</i> at the value before.</li>
+  <li>If <i>X</i> takes whole-number values and you are asked for a probability with &lt;, ≥, &gt; or “between”: <b>Step 1:</b> write it with ≤ only, as in the box. <b>Step 2:</b> read the values of <i>F</i>.</li>
+  </ul>
+  <div class="s67-key">smallest value: \(P(X = x_1) = F(x_1)\)<br>each jump: \(P(X = x_i) = F(x_i)-F(x_{i-1})\)<br>\(P(X>a) = 1-F(a)\)<br>whole-number values: \(P(X&lt;a) = F(a-1)\)<br>\(P(X\ge a) = 1-F(a-1)\)<br>\(P(a\le X\le b) = F(b)-F(a-1)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <i>X</i> takes the values 1, 2, 3, 4 with <span style="white-space:nowrap">\(F(1) = 0.2\),</span> <span style="white-space:nowrap">\(F(2) = 0.5\),</span> <span style="white-space:nowrap">\(F(3) = 0.9\),</span> <span style="white-space:nowrap">\(F(4) = 1\).</span> Find the distribution of <i>X</i>, \(P(2\le X\le 3)\) and <span style="white-space:nowrap">\(P(X>1)\).</span></p>
+  <p>The jumps: <span style="white-space:nowrap">\(P(X = 1) = F(1) = 0.2\),</span> <span style="white-space:nowrap">\(P(X = 2) = 0.5-0.2 = 0.3\),</span> <span style="white-space:nowrap">\(P(X = 3) = 0.9-0.5 = 0.4\),</span> <span style="white-space:nowrap">\(P(X = 4) = 1-0.9 = 0.1\).</span><br>
+  \(P(2\le X\le 3) = F(3)-F(1)\) <span style="white-space:nowrap">\(= 0.9-0.2 = 0.7\).</span> Check: <span style="white-space:nowrap">\(0.3+0.4 = 0.7\).</span><br>
+  \(P(X>1) =\) \(1-F(1) =\) \(1-0.2 =\) \(0.8\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(P(2\le X\le 4)\) is <span style="white-space:nowrap">\(F(4)-F(1)\),</span> not <span style="white-space:nowrap">\(F(4)-F(2)\):</span> the value 2 must be included.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><i>X</i> takes the values 0, 1, 2 with <span style="white-space:nowrap">\(F(0) = 0.3\),</span> <span style="white-space:nowrap">\(F(1) = 0.7\),</span> <span style="white-space:nowrap">\(F(2) = 1\).</span> Find \(P(X = 1)\) and <span style="white-space:nowrap">\(P(X\ge 1)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(P(X = 1) =\) \(F(1)-F(0) =\) \(0.7-0.3 =\) \(0.4\). \(P(X\ge 1) =\) \(1-F(0) =\) \(1-0.3 =\) <span class="s67-nw">\(0.7\).</span></details></li>
+  <li><i>X</i> takes whole-number values. Write \(P(X&lt;4)\) with <i>F</i>. 
+  <details class="s67-ans"><summary>Answer</summary>\(X&lt;4\) means <span style="white-space:nowrap">\(X\le 3\),</span> so <span style="white-space:nowrap">\(P(X&lt;4) = F(3)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
+{% call S.idea(5, "The expected value E(X)", syllabus="5p.s6.SP13 5p.s6.SP14", checks=("expected_three_values",)) %}
+  <ul>
+  <li>The <b>expected value</b> <i>E</i>(<i>X</i>), also called the mean μ, is the average value of <i>X</i> over a very large number of repetitions. To find it, multiply each value by its probability and add (see the box).</li>
+  <li><i>E</i>(<i>X</i>) does not have to be a possible value of <i>X</i>: the mean score of a die is 3.5.</li>
+  <li data-origin="added">If <i>X</i> takes <i>n</i> values, each with probability \(\frac{1}{n}\) (a <b>uniform</b> distribution), <i>E</i>(<i>X</i>) is the ordinary mean of the values: for a die, <span class="s67-nw">\(\frac{1+2+\cdots+6}{6} = 3.5\).</span></li>
+  <li data-origin="added">For <span class="s67-nw">\(Y = aX+b\):</span> <span class="s67-nw">\(E(Y) = a\,E(X)+b\).</span></li>
+  </ul>
+  <div class="s67-key">\(E(X) =\) \(\sum_k x_k\cdot P(X = x_k)\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> <i>X</i> takes the values 1, 4 and 10 with probabilities 0.5, 0.3 and 0.2: <span class="s67-nw">\(E(X) = 0.5+1.2+2 = 3.7\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> multiply each value by its own probability before you add. <i>E</i>(<i>X</i>) is the ordinary mean of the values only when they are equally likely.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><i>X</i> takes the values 1, 2 and 5 with probabilities 0.5, 0.3 and 0.2. Find <i>E</i>(<i>X</i>). 
+  <details class="s67-ans"><summary>Answer</summary>\(E(X) =\) \(1\times 0.5+2\times 0.3+5\times 0.2\) <span style="white-space:nowrap">\(= 0.5+0.6+1 = 2.1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, second part -#}
+{% call S.idea(6, "Fair games: the expected gain", syllabus="5p.s6.SP13", checks=("fair_prize",),
+               graph=("explorer", "expected_gain", "s6_m5_d1"),
+               caption="Change the top prize <i>w</i> and the stake <i>s</i>. Notice that the game is fair exactly when the stake equals <i>E</i>(<i>X</i>), and that <i>E</i>(<i>X</i>) need not be one of the prizes.") %}
+  <ul>
+  <li>In a game, the <b>stake</b> is what you pay to play and the prize <i>X</i> is what you receive. Your <b>gain</b> is <span style="white-space:nowrap"><i>G</i> = <i>X</i> − stake</span>; it is negative when you lose money.</li>
+  <li>The game is <b>fair</b> when the expected gain is 0, so a fair stake is equal to <i>E</i>(<i>X</i>). The game is <b>favourable</b> to the player when the expected gain is positive (the player wins money in the long run), and unfavourable when it is negative.</li>
+  <li>If you are asked for the prize or the stake that makes a game fair: <b>Step 1:</b> write <i>E</i>(<i>X</i>) with the unknown prize or stake. <b>Step 2:</b> set <i>E</i>(<i>X</i>) equal to the stake (expected gain 0). <b>Step 3:</b> solve.</li>
+  <li>Over many games, multiply the expected gain by the number of games to estimate the total gain. What the players lose, the organiser (or an insurer) gains.</li>
+  </ul>
+  <div class="s67-key">gain: <span style="white-space:nowrap">\(G = X-\text{stake}\),</span> so \(E(G) = E(X)-\text{stake}\)<br>fair game: \(E(G) = 0\)<br>total gain over <i>n</i> games ≈ <i>n</i> × <i>E</i>(<i>G</i>)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A player pays 2 € and throws a die. A six wins 6 €, a 4 or a 5 wins 2 €, anything else wins nothing. Is the game fair? What stake would make it fair?</p>
+  <p>The prize <i>X</i> is 6 € with probability <span style="white-space:nowrap">\(\frac{1}{6}\),</span> 2 € with probability \(\frac{2}{6}\) and 0 € with probability <span style="white-space:nowrap">\(\frac{3}{6}\).</span><br>
+  \(E(X) = 6\times\frac{1}{6}+2\times\frac{2}{6}+0\times\frac{3}{6}\) <span style="white-space:nowrap">\(= \frac{5}{3}\approx 1.67\) €</span>.<br>
+  \(E(G) =\) \(\frac{5}{3}-2 =\) \(-\frac{1}{3}\approx-0.33\) €. Not fair: the player loses about 0.33 € per game on average.<br>
+  A stake of <span style="white-space:nowrap">\(\frac{5}{3}\approx 1.67\) €</span> would make the game fair.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> decide whether a game is fair with the expected gain (prize − stake), not with the expected prize.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A game costs 2 €. A player wins <i>a</i> € with probability \(\frac{1}{4}\) and nothing otherwise. Find <i>a</i> so that the game is fair. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(E(X) = a\times\frac{1}{4}\).</span> Fair: <span style="white-space:nowrap">\(\frac{a}{4} = 2\),</span> so <span style="white-space:nowrap">\(a = 8\) €</span>.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(7, "Variance and standard deviation: how spread out X is", syllabus="5p.s6.SP14", checks=("sd_zero_four",),
+               graph=("explorer", "spread", "s6_m5_d1"),
+               caption="Move <i>d</i> to push the outer values away from 5, and <i>q</i> to put more probability on them. Notice that <i>E</i>(<i>X</i>) stays 5 while Var(<i>X</i>) and σ(<i>X</i>) grow, and that both formulas give the same variance.") %}
+  <ul>
+  <li>The <b>variance</b>, written Var(<i>X</i>), measures how spread out the values of <i>X</i> are around <i>E</i>(<i>X</i>). The <b>standard deviation</b> σ(<i>X</i>) is its square root, in the same units as <i>X</i>.</li>
+  <li>If you are asked for the variance and the standard deviation: <b>Step 1:</b> find <i>E</i>(<i>X</i>). <b>Step 2:</b> find <i>E</i>(<i>X</i>²): square each value, multiply by its probability and add. <b>Step 3:</b> subtract the square of <i>E</i>(<i>X</i>) to get Var(<i>X</i>). <b>Step 4:</b> take the square root to get σ(<i>X</i>).</li>
+  <li>On the calculator: <b>Step 1:</b> enter the values in one list and the probabilities in a second list. <b>Step 2:</b> use one-variable statistics with the second list as the frequencies. <b>Step 3:</b> read the mean x̄ as <i>E</i>(<i>X</i>), and read σx (not sx) as σ(<i>X</i>).</li>
+  <li>If two games or investments have the same or a similar expected value, the one with the larger σ is riskier: its results vary more.</li>
+  <li data-origin="added">For <span class="s67-nw">\(Y = aX+b\):</span> <span class="s67-nw">\(\mathrm{Var}(Y) = a^2\,\mathrm{Var}(X)\)</span> and <span class="s67-nw">\(\sigma(Y) = |a|\,\sigma(X)\):</span> adding <i>b</i> does not change the spread.</li>
+  </ul>
+  <div class="s67-key">\(\mathrm{Var}(X) =\) \(\sum_k\big(x_k-E(X)\big)^2\cdot P(X = x_k)\)<br>\(E(X^2) =\) \(\sum_k x_k^2\cdot P(X = x_k)\)<br>\(\mathrm{Var}(X) = E(X^2)-\big(E(X)\big)^2\)<br>\(\sigma(X) = \sqrt{\mathrm{Var}(X)}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the variance and the standard deviation of <i>X</i>, the number of girls in the random pair of Key idea 1.</p>
+  <p>The table: <span style="white-space:nowrap">\(P(X = 0) = 0.1\),</span> <span style="white-space:nowrap">\(P(X = 1) = 0.6\),</span> <span style="white-space:nowrap">\(P(X = 2) = 0.3\).</span><br>
+  Step 1: \(E(X) =\) \(0\times 0.1+1\times 0.6+2\times 0.3 =\) \(1.2\).<br>
+  Step 2: \(E(X^2) =\) \(0^2\times 0.1+1^2\times 0.6+2^2\times 0.3\) <span style="white-space:nowrap">\(= 0.6+1.2 = 1.8\).</span><br>
+  Step 3: \(\mathrm{Var}(X) = 1.8-1.2^2\) <span style="white-space:nowrap">\(= 1.8-1.44 = 0.36\).</span><br>
+  Step 4: \(\sigma(X) = \sqrt{0.36} = 0.6\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> square <i>E</i>(<i>X</i>) after finding it: <span style="white-space:nowrap">Var(<i>X</i>) = <i>E</i>(<i>X</i>²) − (<i>E</i>(<i>X</i>))²,</span> not <span style="white-space:nowrap"><i>E</i>(<i>X</i>²) − <i>E</i>(<i>X</i>).</span> Then do not forget the square root for σ.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><i>X</i> takes the values 0 and 2, each with probability 0.5. Find Var(<i>X</i>) and σ(<i>X</i>). 
+  <details class="s67-ans"><summary>Answer</summary>\(E(X) =\) \(0\times 0.5+2\times 0.5 =\) \(1\), <span style="white-space:nowrap">\(E(X^2) = 0+4\times 0.5 = 2\),</span> so \(\mathrm{Var}(X) = 2-1^2 = 1\) and <span style="white-space:nowrap">\(\sigma(X) = 1\).</span></details></li>
+  <li><i>X</i> takes the values 0, 1 and 2 with probabilities 0.5, 0.3 and 0.2. Find Var(<i>X</i>) and σ(<i>X</i>). 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(E(X) = 0.3+0.4 = 0.7\),</span> \(E(X^2) = 0.3+4\times 0.2 = 1.1\), so \(\mathrm{Var}(X) = 1.1-0.7^2\) \(= 1.1-0.49 = 0.61\) and <span style="white-space:nowrap">\(\sigma(X) = \sqrt{0.61}\approx 0.781\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "A missing probability", syllabus="5p.s6.SP10 5p.s6.SP11 5p.s6.SP12") %}
+  <p>\(X\) has the distribution below.</p>
+  <table class="s67-data"><tbody>
+  <tr><th>\(x\)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+  <tr><th>\(P(X = x)\)</th><td>0.1</td><td>0.3</td><td>\(k\)</td><td>0.2</td></tr></tbody></table>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(k\).</li>
+  <li><b class="pl">(b)</b>Find \(P(X\ge 2)\).</li>
+  <li><b class="pl">(c)</b>Find \(E(X)\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 0.4 <b>(b)</b> 0.6 <b>(c)</b> 1.7</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the probabilities add up to 1; expected value</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ 0.1+0.3+k+0.2 = 1~ \Rightarrow~k = 0.4 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ P(X\ge 2) = 0.4+0.2 = 0.6 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ E(X) = 0\times 0.1+1\times 0.3+2\times 0.4+3\times 0.2 = 1.7 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(k = 0.4\) (b) 0.6 (c) 1.7</div>
+  <div class="s67-watch"><b>Watch out:</b> multiply each value by its own probability: <i>E</i>(<i>X</i>) is not the mean of 0, 1, 2, 3.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "The larger of two dice", syllabus="5p.s6.SP11 5p.s6.SP13") %}
+  <p>Two fair dice are thrown and \(X\) is the larger of the two numbers (if both dice show the same number, <i>X</i> is that number).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(P(X = 1) = \frac{1}{36}\) and \(P(X = 2) = \frac{3}{36}\).</li>
+  <li><b class="pl">(b)</b>Explain why \(P(X = k) = \frac{2k-1}{36}\) and write the distribution of \(X\).</li>
+  <li><b class="pl">(c)</b>Find \(P(X\le 3)\) and \(E(X)\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> shown in the solution <b>(b)</b> \(P(X = k) = \frac{2k-1}{36}\) for <span class="s67-nw">\(k = 1,\ldots,6\)</span> <b>(c)</b> <span class="s67-nw">\(P(X\le 3) = \frac{1}{4}\),</span> \(E(X) = \frac{161}{36}\approx 4.47\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a distribution from the 6 × 6 table of outcomes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(X = 1\) only for (1, 1); \(X = 2\) for (1, 2), (2, 1), (2, 2).</p>
+  <div class="m">\[ P(X = 1) = \frac{1}{36},\quad P(X = 2) = \frac{3}{36} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(X = k\):</span> one die shows <i>k</i> and the other shows at most <i>k</i>. In the 6 × 6 table that is row <i>k</i> and column <i>k</i> up to <i>k</i>: \(k+k-1\) cells (the cell (<i>k</i>, <i>k</i>) is counted once).</p>
+  <div class="m">\[ P(X = k) = \frac{2k-1}{36} \]</div></li>
+  <li>
+  <p>So the distribution is (total \(\frac{36}{36} = 1\)):</p>
+  <table class="s67-data"><tbody>
+  <tr><th>\(x\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+  <tr><th>\(P(X = x)\)</th><td>\(\frac{1}{36}\)</td><td>\(\frac{3}{36}\)</td><td>\(\frac{5}{36}\)</td><td>\(\frac{7}{36}\)</td><td>\(\frac{9}{36}\)</td><td>\(\frac{11}{36}\)</td></tr></tbody></table></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ P(X\le 3) = \frac{1+3+5}{36} = \frac{9}{36} = \frac{1}{4} \]</div>
+  <p>\(1\times 1+2\times 3+3\times 5\) <span style="white-space:nowrap">\(+4\times 7+5\times 9+6\times 11 = 161\),</span> so</p>
+  <div class="m">\[ E(X) = \frac{161}{36}\approx 4.47 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) \(\frac{2k-1}{36}\) (c) <span style="white-space:nowrap">\(P(X\le 3) = \frac{1}{4}\),</span> \(E(X) = \frac{161}{36}\approx 4.47\)</div>
+  <div class="s67-watch"><b>Watch out:</b> (2, 3) and (3, 2) are different outcomes; (3, 3) appears only once.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "A random committee", syllabus="5p.s6.SP10 5p.s6.SP11 5p.s6.SP13") %}
+  <p>A committee of 3 is chosen at random from 4 boys and 6 girls. \(X\) is the number of boys on the committee.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the distribution of \(X\).</li>
+  <li><b class="pl">(b)</b>Find the probability that the committee has at least one boy.</li>
+  <li><b class="pl">(c)</b>Find \(E(X)\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span class="s67-nw">\(P(X = 0) = \frac{1}{6}\),</span> <span class="s67-nw">\(P(X = 1) = \frac{1}{2}\),</span> <span class="s67-nw">\(P(X = 2) = \frac{3}{10}\),</span> \(P(X = 3) = \frac{1}{30}\) <b>(b)</b> \(\frac{5}{6}\) <b>(c)</b> 1.2</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a distribution by counting combinations</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Committees: <span style="white-space:nowrap">\(\binom{10}{3} = 120\).</span> With <i>k</i> boys: <span style="white-space:nowrap">\(\binom{4}{k}\binom{6}{3-k}\).</span></p></li>
+  <li>
+  <div class="m">\[ P(X = 0) = \frac{20}{120},\quad P(X = 1) = \frac{4\times 15}{120} = \frac{60}{120} \]</div>
+  <div class="m">\[ P(X = 2) = \frac{6\times 6}{120} = \frac{36}{120},\quad P(X = 3) = \frac{4}{120} \]</div></li>
+  <li>
+  <p>Simplified: <span style="white-space:nowrap">\(\frac{1}{6}\),</span> <span style="white-space:nowrap">\(\frac{1}{2}\),</span> <span style="white-space:nowrap">\(\frac{3}{10}\),</span> <span style="white-space:nowrap">\(\frac{1}{30}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ 1-P(X = 0) = 1-\frac{20}{120} = \frac{5}{6} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ E(X) = \frac{0\times 20+1\times 60+2\times 36+3\times 4}{120} \]</div>
+  <div class="m">\[ = \frac{144}{120} = 1.2 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(\frac{1}{6}\),</span> <span style="white-space:nowrap">\(\frac{1}{2}\),</span> <span style="white-space:nowrap">\(\frac{3}{10}\),</span> \(\frac{1}{30}\) (b) \(\frac{5}{6}\) (c) 1.2</div>
+  <div class="s67-watch"><b>Watch out:</b> check the total: 20 + 60 + 36 + 4 = 120.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "From the cumulative distribution", syllabus="5p.s6.SP12 5p.s6.SP13") %}
+  <p>\(X\) takes the values 0, 1, 2, 3 and its cumulative distribution function has \(F(0) = 0.15\), \(F(1) = 0.4\), \(F(2) = 0.75\), \(F(3) = 1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the distribution of \(X\).</li>
+  <li><b class="pl">(b)</b>Find \(P(1\le X\le 2)\) and \(P(X>0)\).</li>
+  <li><b class="pl">(c)</b>Find \(E(X)\).</li>
+  <li><b class="pl">(d)</b>Sketch the graph of \(F\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 0.15, 0.25, 0.35, 0.25 <b>(b)</b> 0.6 and 0.85 <b>(c)</b> 1.7 <b>(d)</b> a staircase (see the solution)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reading the jumps of the cumulative distribution function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The jumps of <i>F</i>:</p>
+  <div class="m">\[ P(X = 0) = 0.15,\quad P(X = 1) = 0.25 \]</div>
+  <div class="m">\[ P(X = 2) = 0.35,\quad P(X = 3) = 0.25 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ P(1\le X\le 2) = F(2)-F(0) = 0.75-0.15 = 0.6 \]</div>
+  <div class="m">\[ P(X>0) = 1-F(0) = 0.85 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(E(X) = 0\times 0.15+1\times 0.25\) \(+2\times 0.35+3\times 0.25 = 1.7\)</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>A step function: 0 for <span style="white-space:nowrap">\(x&lt;0\),</span> then 0.15 on <span style="white-space:nowrap">\([0,1[\),</span> 0.4 on <span style="white-space:nowrap">\([1,2[\),</span> 0.75 on \([2,3[\) and 1 from 3 on; a full dot at the left end of each step.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.15, 0.25, 0.35, 0.25 (b) 0.6 and 0.85 (c) 1.7</div>
+  <div class="s67-watch"><b>Watch out:</b> <span style="white-space:nowrap">\(P(1\le X\le 2) = F(2)-F(0)\),</span> not <span style="white-space:nowrap">\(F(2)-F(1)\):</span> the value 1 must be included.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Mean and spread", syllabus="5p.s6.SP13 5p.s6.SP14") %}
+  <p>\(X\) has the distribution below.</p>
+  <table class="s67-data"><tbody>
+  <tr><th>\(x\)</th><td>−2</td><td>0</td><td>1</td><td>3</td></tr>
+  <tr><th>\(P(X = x)\)</th><td>0.2</td><td>0.3</td><td>0.4</td><td>0.1</td></tr></tbody></table>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(E(X)\).</li>
+  <li><b class="pl">(b)</b>Find \(E(X^2)\) and \(\mathrm{Var}(X)\).</li>
+  <li><b class="pl">(c)</b>Find \(\sigma(X)\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 0.3 <b>(b)</b> 2.1 and 2.01 <b>(c)</b> ≈ 1.418</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">variance with E(X²) − (E(X))²</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ E(X) = -2\times 0.2+0\times 0.3+1\times 0.4+3\times 0.1 = 0.3 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ E(X^2) = 4\times 0.2+0\times 0.3+1\times 0.4+9\times 0.1 = 2.1 \]</div></li>
+  <li>
+  <div class="m">\[ \mathrm{Var}(X) = 2.1-0.3^2 = 2.01 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \sigma(X) = \sqrt{2.01}\approx 1.418 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.3 (b) <span style="white-space:nowrap">\(E(X^2) = 2.1\),</span> \(\mathrm{Var}(X) = 2.01\) (c) \(\sigma(X)\approx 1.418\)</div>
+  <div class="s67-watch"><b>Watch out:</b> (−2)² = +4: squares are never negative.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Tokens in a bag", syllabus="5p.s6.SP13") %}
+  <p>A bag holds 10 tokens: 1 gold, 3 silver and 6 bronze. A player pays 5 €, takes one token at random and wins 24 € for gold, 8 € for silver and 1 € for bronze. <i>X</i> is the prize and \(G = X-5\) is the player’s gain.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the distribution of <i>X</i>.</li>
+  <li><b class="pl">(b)</b>Find the expected prize \(E(X)\) and the expected gain \(E(G)\) of the player.</li>
+  <li><b class="pl">(c)</b>Decide whether the game is fair. Find the bronze prize that would make the game fair.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 24 €, 8 €, 1 € with probabilities 0.1, 0.3, 0.6 <b>(b)</b> 5.4 € and +0.40 € <b>(c)</b> not fair; bronze prize \(\frac{1}{3}\) € ≈ 0.33 €</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expected gain of a game; making it fair</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Prize <i>X</i>: 24, 8, 1 € with probabilities 0.1, 0.3, 0.6.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ E(X) = 24\times 0.1+8\times 0.3+1\times 0.6 \]</div>
+  <div class="m">\[ = 2.4+2.4+0.6 = 5.4~\text{€} \]</div></li>
+  <li>
+  <div class="m">\[ E(G) = 5.4-5 = 0.4~\text{€} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Not fair: favourable to the player. Fair if the expected prize is 5 €; with bronze prize <i>c</i>:</p>
+  <div class="m">\[ 24\times 0.1+8\times 0.3+0.6c = 5 \]</div>
+  <div class="m">\[ 4.8+0.6c = 5~ \Rightarrow~c = \frac{1}{3}\approx 0.33~\text{€} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 24 €, 8 €, 1 € with probabilities 0.1, 0.3, 0.6 (b) 5.4 €, gain +0.40 € (c) not fair; bronze prize <span style="white-space:nowrap">\(\frac{1}{3}\) €</span> ≈ 0.33 €</div>
+  <div class="s67-watch"><b>Watch out:</b> subtract the stake once, from the expected prize.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Two unknowns", syllabus="5p.s6.SP12 5p.s6.SP14") %}
+  <p>\(X\) takes the values 0, 1 and 2 with \(P(X = 0) = a\), \(P(X = 1) = b\), \(P(X = 2) = 0.2\), and \(E(X) = 0.9\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write two equations in \(a\) and \(b\) and solve them.</li>
+  <li><b class="pl">(b)</b>Find \(\mathrm{Var}(X)\) and \(\sigma(X)\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> <span class="s67-nw">\(a = 0.3\),</span> \(b = 0.5\) <b>(b)</b> <span class="s67-nw">\(\mathrm{Var}(X) = 0.49\),</span> \(\sigma(X) = 0.7\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solving for unknown probabilities</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Total 1 and mean 0.9:</p>
+  <div class="m">\[ a+b+0.2 = 1,\quad 0\times a+1\times b+2\times 0.2 = 0.9 \]</div></li>
+  <li>
+  <div class="m">\[ b = 0.5,\quad a = 0.3 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ E(X^2) = 0^2\times 0.3+1^2\times 0.5+2^2\times 0.2 = 1.3 \]</div>
+  <div class="m">\[ \mathrm{Var}(X) = 1.3-0.9^2 = 1.3-0.81 = 0.49 \]</div></li>
+  <li>
+  <div class="m">\[ \sigma(X) = \sqrt{0.49} = 0.7 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(a = 0.3\),</span> \(b = 0.5\) (b) <span style="white-space:nowrap">\(\mathrm{Var}(X) = 0.49\),</span> \(\sigma(X) = 0.7\)</div>
+  <div class="s67-watch"><b>Watch out:</b> two unknowns need two equations: the sum of the probabilities is the second one.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "An insurance policy", calc=True, syllabus="5p.s6.SP13 5p.s6.SP14") %}
+  <p>An insurer charges 120 € a year for a policy. In a year a client claims 1000 € with probability 0.08, 3000 € with probability 0.01, and nothing otherwise. <i>X</i> is the amount the insurer pays to one client in a year.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the expected amount paid to one client.</li>
+  <li><b class="pl">(b)</b>Find the insurer’s expected gain per client, and for 5000 clients.</li>
+  <li><b class="pl">(c)</b>Find the standard deviation \(\sigma(X)\) of the amount paid to one client.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 110 € <b>(b)</b> 10 € and 50 000 € <b>(c)</b> ≈ 397 €</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expected value and risk for an insurer</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><i>X</i> is the amount paid to one client (€): 1000 with probability 0.08, 3000 with probability 0.01, 0 with probability 0.91.</p>
+  <div class="m">\[ E(X) = 1000\times 0.08+3000\times 0.01 = 110~\text{€} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ 120-110 = 10~\text{€ per client},\quad 5000\times 10 = 50\,000~\text{€} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ E(X^2) = 1000^2\times 0.08+3000^2\times 0.01 = 170\,000 \]</div></li>
+  <li>
+  <div class="m">\[ \mathrm{Var}(X) = 170\,000-110^2 = 157\,900,\quad\sigma(X)\approx 397~\text{€} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 110 € (b) 10 € per client, 50 000 € for 5000 clients (c) about 397 €</div>
+  <div class="s67-watch"><b>Watch out:</b> σ(<i>X</i>) is much larger than the mean: one client is very risky, but many clients together are predictable.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Waiting for a six", syllabus="5p.s6.SP11 5p.s6.SP13") %}
+  <p>A player throws a die until a six appears, but stops after 3 throws in any case. \(X\) is the number of throws.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Explain why \(P(X = 3) = \frac{25}{36}\).</li>
+  <li><b class="pl">(b)</b>Find the distribution of \(X\).</li>
+  <li><b class="pl">(c)</b>Find \(E(X)\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> \(\left( \frac{5}{6}\right)^2 = \frac{25}{36}\) <b>(b)</b> <span class="s67-nw">\(P(X = 1) = \frac{1}{6}\),</span> <span class="s67-nw">\(P(X = 2) = \frac{5}{36}\),</span> \(P(X = 3) = \frac{25}{36}\) <b>(c)</b> \(\frac{91}{36}\approx 2.53\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a distribution from a stopped experiment</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(X = 3\) whenever the first two throws are not sixes, whatever the third throw:</p>
+  <div class="m">\[ P(X = 3) = \frac{5}{6}\times\frac{5}{6} = \frac{25}{36} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ P(X = 1) = \frac{1}{6},\quad P(X = 2) = \frac{5}{6}\times\frac{1}{6} = \frac{5}{36} \]</div></li>
+  <li>
+  <p>Check:</p>
+  <div class="m">\[ \frac{6}{36}+\frac{5}{36}+\frac{25}{36} = 1 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ E(X) = \frac{1\times 6+2\times 5+3\times 25}{36} = \frac{91}{36}\approx 2.53 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (b) <span style="white-space:nowrap">\(\frac{1}{6}\),</span> <span style="white-space:nowrap">\(\frac{5}{36}\),</span> \(\frac{25}{36}\) (c) \(\frac{91}{36}\approx 2.53\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the third throw happens whether or not it is a six, so <i>P</i>(<i>X</i> = 3) has no factor 1/6.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Risk and return", calc=True, syllabus="5p.s6.SP14") %}
+  <p>The profits (in thousands of euros) of two investments are \(A\) and \(B\).</p>
+  <table class="s67-data"><tbody>
+  <tr><th>\(a\)</th><td>−10</td><td>20</td><td>40</td></tr>
+  <tr><th>\(P(A = a)\)</th><td>0.3</td><td>0.4</td><td>0.3</td></tr></tbody></table>
+  <table class="s67-data"><tbody>
+  <tr><th>\(b\)</th><td>10</td><td>20</td><td>30</td></tr>
+  <tr><th>\(P(B = b)\)</th><td>0.5</td><td>0.3</td><td>0.2</td></tr></tbody></table>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the expected profit of each investment.</li>
+  <li><b class="pl">(b)</b>Find the standard deviation of each.</li>
+  <li><b class="pl">(c)</b>Which investment would you choose? Explain.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> both 17 000 € <b>(b)</b> ≈ 19.5 and 7.8 thousand € <b>(c)</b> B: same mean, less risk</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">comparing the expected value and the standard deviation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ E(A) = -10\times 0.3+20\times 0.4+40\times 0.3 \]</div>
+  <div class="m">\[ = -3+8+12 = 17 \]</div>
+  <div class="m">\[ E(B) = 10\times 0.5+20\times 0.3+30\times 0.2 \]</div>
+  <div class="m">\[ = 5+6+6 = 17 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ E(A^2) = 100\times 0.3+400\times 0.4+1600\times 0.3 = 670 \]</div>
+  <div class="m">\[ \mathrm{Var}(A) = 670-289 = 381,\quad\sigma(A)\approx 19.5 \]</div>
+  <div class="m">\[ E(B^2) = 100\times 0.5+400\times 0.3+900\times 0.2 = 350 \]</div>
+  <div class="m">\[ \mathrm{Var}(B) = 350-289 = 61,\quad\sigma(B)\approx 7.8 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The same expected profit, but <i>B</i> is much less spread out and never makes a loss; <i>A</i> loses money 30 % of the time. A careful investor chooses <i>B</i>; someone hoping for 40 000 € may take the risk of <i>A</i>.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) both 17 000 € (b) σ ≈ 19.5 and 7.8 thousand € (c) B: same mean, less risk</div>
+  <div class="s67-watch"><b>Watch out:</b> the mean alone does not describe a risk: compare σ too.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "BAC-style: a wheel of fortune", calc=True, syllabus="5p.s6.SP11 5p.s6.SP13 5p.s6.SP14") %}
+  <p>A wheel has 8 equal sectors: 4 win nothing, 2 win 2 €, 1 wins 5 € and 1 wins 10 €. A player pays 3 € and spins the wheel once. \(X\) is the prize, \(G = X-3\) the gain.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the distribution of \(X\).</li>
+  <li><b class="pl">(b)</b>Find \(E(X)\), \(\mathrm{Var}(X)\) and \(\sigma(X)\).</li>
+  <li><b class="pl">(c)</b>Find \(E(G)\). Is the game favourable to the player?</li>
+  <li><b class="pl">(d)</b>The organiser expects 200 games in an evening. Estimate the organiser’s gain.</li>
+  <li><b class="pl">(e)</b>The 10 € prize is replaced by a prize of \(a\) €. Find \(a\) so that the game is fair.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 0, 2, 5, 10 € with probabilities <span class="s67-nw">\(\tfrac{4}{8}\),</span> <span class="s67-nw">\(\tfrac{2}{8}\),</span> <span class="s67-nw">\(\tfrac{1}{8}\),</span> \(\tfrac{1}{8}\) <b>(b)</b> 2.375 €, 10.98, 3.31 € <b>(c)</b> −0.625 €: unfavourable <b>(d)</b> about 125 € <b>(e)</b> \(a = 15\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a full game analysis: distribution, E, Var, σ, gain, fairness</p>
+  <ol class="s67-steps">
+  <li class="part">(a) distribution</li>
+  <li>
+  <p>Prize 0, 2, 5, 10 € with probabilities <span style="white-space:nowrap">\(\frac{4}{8}\),</span> <span style="white-space:nowrap">\(\frac{2}{8}\),</span> <span style="white-space:nowrap">\(\frac{1}{8}\),</span> <span style="white-space:nowrap">\(\frac{1}{8}\).</span></p></li>
+  <li class="part">(b) mean and spread</li>
+  <li>
+  <div class="m">\[ E(X) = \frac{0\times 4+2\times 2+5\times 1+10\times 1}{8} \]</div>
+  <div class="m">\[ = \frac{19}{8} = 2.375 \]</div></li>
+  <li>
+  <div class="m">\[ E(X^2) = \frac{0^2\times 4+2^2\times 2+5^2\times 1+10^2\times 1}{8} \]</div>
+  <div class="m">\[ = \frac{133}{8} = 16.625 \]</div></li>
+  <li>
+  <div class="m">\[ \mathrm{Var}(X) = 16.625-2.375^2\approx 10.98 \]</div>
+  <div class="m">\[ \sigma(X)\approx 3.31 \]</div></li>
+  <li class="part">(c) the gain</li>
+  <li>
+  <div class="m">\[ E(G) = 2.375-3 = -0.625~\text{€} \]</div></li>
+  <li>
+  <p>Unfavourable to the player: they lose 62.5 cents a game on average.</p></li>
+  <li class="part">(d) 200 games</li>
+  <li>
+  <p>The organiser gains what the players lose, 0.625 € a game:</p>
+  <div class="m">\[ 200\times 0.625 = 125~\text{€} \]</div></li>
+  <li class="part">(e) a fair game</li>
+  <li>
+  <p>Fair if the expected prize equals the stake:</p>
+  <div class="m">\[ \frac{0\times 4+2\times 2+5\times 1+a\times 1}{8} = 3 \]</div>
+  <div class="m">\[ 9+a = 24~ \Rightarrow~a = 15 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0, 2, 5, 10 € with probabilities \(\tfrac{4}{8}\), \(\tfrac{2}{8}\), \(\tfrac{1}{8}\), \(\tfrac{1}{8}\) (b) 2.375 €, 10.98, 3.31 € (c) −0.625 €: unfavourable (d) about 125 € (e) \(a = 15\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the game is fair when <i>E</i>(<i>G</i>) = 0, that is when the expected prize equals the stake.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_d1",)) }}
+{% endblock %}

@@ -1,0 +1,440 @@
+{#- 5p_intersecting_lines: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V4_Intersecting_Lines_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
+
+{{ S.hero("When two lines meet, are parallel or are the same line; how to find where they meet from Cartesian or parametric equations; three lines and triangles.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "How two lines lie: intersecting, parallel or coincident", syllabus="5p.s6.GE04", checks=("how_lie",),
+               graph=("explorer", "slopes", "s6_m5_v4"),
+               caption="Change the slope <i>m</i> and the intercept <i>p</i> of the second line. Different slopes give one meeting point; the same slope gives parallel lines, or the same line when <i>p</i> is also the same. Play shows the three lines of the example.", open=True) %}
+  <ul>
+  <li>Two lines in the plane meet at exactly one point (<b>intersecting</b>), never meet (<b>parallel</b>), or are the same line (<b>coincident</b>).</li>
+  <li>If you are asked how two lines lie, solve their two equations together (Key idea 2 shows how). The kind of answer you get tells you the case (see the box).</li>
+  <li>If both lines are given as <span style="white-space:nowrap">y = mx + p</span>, compare the slopes <i>m</i>. Different slopes: the lines meet at one point. The same slope: the lines are parallel or coincident.</li>
+  <li>To find where two such lines meet, set the two right-hand sides equal and solve for <i>x</i>.</li>
+  </ul>
+  <div class="s67-key">one solution: intersecting, and the solution is the meeting point<br>a false statement such as <span style="white-space:nowrap">\(0 = 4\):</span> parallel, no common point<br>a statement that is always true, such as <span style="white-space:nowrap">\(0 = 0\):</span> coincident<br>\(y = m_1 x+p_1\) and <span style="white-space:nowrap">\(y = m_2 x+p_2\):</span> parallel or coincident when <span style="white-space:nowrap">\(m_1 = m_2\),</span> coincident when also \(p_1 = p_2\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The first line is <span style="white-space:nowrap">\(x-2y = -2\).</span></p>
+  <p>With <span style="white-space:nowrap">\(x+y = 4\):</span> subtract the first equation from the second: <span style="white-space:nowrap">\(3y = 6\),</span> so \(y = 2\) and <span style="white-space:nowrap">\(x = 2\).</span> The lines meet at <span style="white-space:nowrap">\((2,2)\).</span></p>
+  <p>With <span style="white-space:nowrap">\(x-2y = 2\):</span> subtract the first equation from this one: <span style="white-space:nowrap">\(0 = 4\),</span> which is false. The lines are parallel.</p>
+  <p>With <span style="white-space:nowrap">\(2x-4y = -4\):</span> this is twice the first equation, so the lines are coincident.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a false statement such as \(0 = 4\) is not a mistake in your working: it means the lines are parallel.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Decide whether \(y = 2x+1\) and \(4x-2y = 6\) are intersecting, parallel or coincident. 
+  <details class="s67-ans"><summary>Answer</summary>\(4x-2y = 6\) gives <span style="white-space:nowrap">\(y = 2x-3\).</span> The same slope 2, but the intercepts 1 and \(-3\) differ: parallel.</details></li>
+  <li>Decide whether \(x+3y = 6\) and \(2x+6y = 12\) are intersecting, parallel or coincident. 
+  <details class="s67-ans"><summary>Answer</summary>The second equation is twice the first: coincident.</details></li>
+  <li>Find where \(y = 3x-2\) and \(y = -x+2\) meet. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(3x-2 = -x+2\),</span> so <span style="white-space:nowrap">\(4x = 4\),</span> \(x = 1\) and <span style="white-space:nowrap">\(y = 1\).</span> They meet at <span style="white-space:nowrap">\((1,1)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Where two lines meet: solving the Cartesian equations", syllabus="5p.s6.GE04", checks=("solve_cartesian",),
+               graph=("explorer", "system", "s6_m5_v4"),
+               caption="Change the second line with <i>a</i>₂, <i>b</i>₂ and <i>c</i>₂. While <i>D</i> ≠ 0 the lines meet at one point. Make <i>D</i> = 0 and read whether the lines are parallel or coincident.") %}
+  <ul>
+  <li>If you are asked where two lines <span style="white-space:nowrap">ax + by = c</span> meet, solve their equations together by elimination:
+  <ol class="s67-mini">
+  <li>multiply the equations so that <i>x</i> (or <i>y</i>) has opposite numbers in front;</li>
+  <li>add the equations to remove it, and solve;</li>
+  <li>put the value into one equation to get the other coordinate;</li>
+  <li>check the point in both equations.</li></ol></li>
+  <li>Substitution also works, and is quicker when one equation already gives <i>x</i> or <i>y</i> on its own: put that expression into the other equation.</li>
+  <li>To see at once whether there is exactly one meeting point, work out the number <i>D</i> in the box. If <i>D</i> = 0, the lines are parallel or coincident: compare the equations (Key idea 1).</li>
+  <li>If one equation has an unknown number <i>k</i> and you are told one coordinate of the meeting point, put that coordinate into the other equation first to find the point. Then find <i>k</i>.</li>
+  </ul>
+  <div class="s67-key">for the lines \(\begin{cases}a_1 x+b_1 y = c_1 \\ a_2 x+b_2 y = c_2\end{cases}\)<br>\(D = a_1 b_2-a_2 b_1\)<br><span style="white-space:nowrap">\(D\ne 0\):</span> one meeting point<br><span style="white-space:nowrap">\(D = 0\):</span> parallel or coincident</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(2x+3y = 12\) and <span style="white-space:nowrap">\(3x-2y = 5\).</span></p>
+  <p>Step 1: multiply by 2 and by 3: \(4x+6y = 24\) and <span style="white-space:nowrap">\(9x-6y = 15\).</span></p>
+  <p>Step 2: add: <span style="white-space:nowrap">\(13x = 39\),</span> so <span style="white-space:nowrap">\(x = 3\).</span></p>
+  <p>Step 3: <span style="white-space:nowrap">\(6+3y = 12\),</span> so <span style="white-space:nowrap">\(y = 2\).</span> Step 4: check: \(9-4 = 5\) ✓. They meet at <span style="white-space:nowrap">\((3,2)\).</span></p>
+  <p>Here <span style="white-space:nowrap">\(D = 2\cdot(-2)-3\cdot 3 = -13\),</span> not 0: one meeting point, as expected.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> multiply every term, including the right-hand side.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where \(x-y = 2\) and \(2x+y = 7\) meet. 
+  <details class="s67-ans"><summary>Answer</summary>Add: <span style="white-space:nowrap">\(3x = 9\),</span> so \(x = 3\) and <span style="white-space:nowrap">\(y = 1\).</span> They meet at <span style="white-space:nowrap">\((3,1)\).</span> Check: \(6+1 = 7\) ✓.</details></li>
+  <li>Find <i>k</i> so that \(2x+ky = 5\) and \(4x-6y = 1\) are parallel. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(D = 2\cdot(-6)-4k = 0\),</span> so <span style="white-space:nowrap">\(k = -3\).</span> Twice \(2x-3y = 5\) is <span style="white-space:nowrap">\(4x-6y = 10\),</span> and <span style="white-space:nowrap">\(10\ne 1\):</span> parallel, not coincident.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Where lines meet when they are given in parametric form", syllabus="5p.s6.GE04 5p.s6.GE01", checks=("parametric",),
+               graph=("explorer", "param", "s6_m5_v4"),
+               caption="Move <i>s</i> and <i>t</i>: each line has its own point. The lines meet where the two points are the same. Choose “parametric and Cartesian” to put the point of a parametric line into a Cartesian equation.") %}
+  <ul>
+  <li>If one line is parametric and the other is Cartesian:
+  <ol class="s67-mini">
+  <li>put the expressions for <i>x</i> and <i>y</i> into the Cartesian equation;</li>
+  <li>solve for <i>t</i>;</li>
+  <li>put <i>t</i> back into the parametric equations to get the point.</li></ol></li>
+  <li>If both lines are parametric:
+  <ol class="s67-mini">
+  <li>use different letters for the two parameters, for example <i>s</i> and <i>t</i>;</li>
+  <li>set the <i>x</i>-coordinates equal and the <i>y</i>-coordinates equal: this gives two equations in <i>s</i> and <i>t</i>;</li>
+  <li>solve them, put <i>s</i> into the first line to get the point, and check it with <i>t</i> in the second line.</li></ol></li>
+  <li>If the direction vectors are parallel (one is a multiple of the other), the lines are parallel or coincident. Test whether a point of one line lies on the other: if it does, they are coincident; if not, they are parallel.</li>
+  </ul>
+  <div class="s67-key">\(\vec{a}+s\,\vec{u} = \vec{b}+t\,\vec{v}\): two equations (one for <span style="white-space:nowrap">\(x\),</span> one for \(y\)) for the two unknowns \(s\) and \(t\)<br><span style="white-space:nowrap">\(\vec{v} = k\,\vec{u}\):</span> parallel or coincident</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(x = 2t,~y = 4-t\) and <span style="white-space:nowrap">\(x-y = 2\):</span> <span style="white-space:nowrap">\(2t-(4-t) = 2\),</span> so \(3t = 6\) and <span style="white-space:nowrap">\(t = 2\).</span> The point is <span style="white-space:nowrap">\((4,2)\).</span></p>
+  <p><b>Example 2.</b> \(L_1:~\vec{r} = \left( \begin{array}{c}0 \\ 1\end{array}\right) +s\left( \begin{array}{c}1 \\ 1\end{array}\right)\) and \(L_2:~\vec{r} = \left( \begin{array}{c}5 \\ 0\end{array}\right) +t\left( \begin{array}{c}-1 \\ 2\end{array}\right)\).</p>
+  <p>The \(x\)-coordinates: <span style="white-space:nowrap">\(s = 5-t\).</span> The \(y\)-coordinates: <span style="white-space:nowrap">\(1+s = 2t\).</span> So <span style="white-space:nowrap">\(6-t = 2t\),</span> \(t = 2\) and <span style="white-space:nowrap">\(s = 3\).</span></p>
+  <p>The point is <span style="white-space:nowrap">\((0+3,\,1+3) = (3,4)\).</span> Check with \(t = 2\) in <span style="white-space:nowrap">\(L_2\):</span> \((5-2,\,0+4) = (3,4)\) ✓.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> use two different letters. With the same letter <i>t</i> for both lines you will usually find no solution, even when the lines meet.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where \(x = 3-t,~y = 2t\) meets the line <span style="white-space:nowrap">\(x+y = 6\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(3-t+2t = 6\),</span> so <span style="white-space:nowrap">\(t = 3\).</span> The point is <span style="white-space:nowrap">\((0,6)\).</span></details></li>
+  <li>Decide whether \(L_1:~\vec{r} = \left( \begin{array}{c}1 \\ 2\end{array}\right) +s\left( \begin{array}{c}2 \\ 1\end{array}\right)\) and \(L_2:~\vec{r} = \left( \begin{array}{c}5 \\ 3\end{array}\right) +t\left( \begin{array}{c}-4 \\ -2\end{array}\right)\) are parallel or coincident. 
+  <details class="s67-ans"><summary>Answer</summary>\(\left( \begin{array}{c}-4 \\ -2\end{array}\right) = -2\left( \begin{array}{c}2 \\ 1\end{array}\right)\): the directions are parallel. Is \((5,3)\) on \(L_1\)? \(1+2s = 5\) gives <span style="white-space:nowrap">\(s = 2\),</span> then <span style="white-space:nowrap">\(y = 2+2 = 4\ne 3\).</span> No, so the lines are parallel.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Three lines: concurrent lines and triangles", syllabus="5p.s6.GE04", checks=("concurrent",),
+               graph=("explorer", "three", "s6_m5_v4"),
+               caption="Change the third line L₃. The first two lines meet at (3, 2). If L₃ passes through this point, the three lines are concurrent; otherwise they form a triangle.") %}
+  <ul>
+  <li>Three lines are <b>concurrent</b> when they all pass through one point.</li>
+  <li>If you are asked whether three lines are concurrent:
+  <ol class="s67-mini">
+  <li>find where two of them meet;</li>
+  <li>put this point into the third equation. If it fits, the lines are concurrent.</li></ol></li>
+  <li>If you are asked for the triangle formed by three lines, find where each pair of lines meets. These three points are the vertices.</li>
+  <li>For the area of the triangle, use ½ × base × height. This is easiest when one side lies on an axis.</li>
+  </ul>
+  <div class="s67-key">concurrent: the meeting point of two of the lines also fits the third equation<br>triangle: the vertices are the meeting points of the three pairs of lines<br>area \(= \tfrac{1}{2}\times \text{base}\times \text{height}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(x-y = 1\) and <span style="white-space:nowrap">\(x+2y = 7\):</span> subtract: <span style="white-space:nowrap">\(3y = 6\),</span> so \(y = 2\) and <span style="white-space:nowrap">\(x = 3\).</span> They meet at <span style="white-space:nowrap">\((3,2)\).</span></p>
+  <p>Third line <span style="white-space:nowrap">\(3x-y = 7\):</span> \(9-2 = 7\) ✓, so the three lines are concurrent.</p>
+  <p>With \(3x-y = 3\) instead: <span style="white-space:nowrap">\(9-2 = 7\ne 3\),</span> so the lines are not concurrent. They form a triangle.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a triangle needs all three vertices: solve three pairs of equations, not just one.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the vertices and the area of the triangle formed by <span style="white-space:nowrap">\(y = 1\),</span> \(x = 0\) and <span style="white-space:nowrap">\(x+y = 5\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(y = 1\) and <span style="white-space:nowrap">\(x = 0\):</span> <span style="white-space:nowrap">\((0,1)\).</span> \(y = 1\) and <span style="white-space:nowrap">\(x+y = 5\):</span> <span style="white-space:nowrap">\((4,1)\).</span> \(x = 0\) and <span style="white-space:nowrap">\(x+y = 5\):</span> <span style="white-space:nowrap">\((0,5)\).</span> Base 4 along <span style="white-space:nowrap">\(y = 1\),</span> height 4: area <span style="white-space:nowrap">\(\tfrac{1}{2}\cdot 4\cdot 4 = 8\).</span></details></li>
+  <li>Decide whether <span style="white-space:nowrap">\(y = 2x-1\),</span> \(x+y = 5\) and \(x-2y = 0\) are concurrent. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(x+2x-1 = 5\),</span> so \(x = 2\) and <span style="white-space:nowrap">\(y = 3\).</span> In the third equation: <span style="white-space:nowrap">\(2-6 = -4\ne 0\).</span> Not concurrent.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Solving a system", syllabus="5p.s6.GE04") %}
+  <p>Find the intersection of \(x+y = 5\) and \(2x-y = 1\).</p>
+  {% call S.reveal("Answers") %}<p>\((2,3)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">elimination</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Add the equations: <span style="white-space:nowrap">\(3x = 6\),</span> so <span style="white-space:nowrap">\(x = 2\).</span></p></li>
+  <li>
+  <p>Then <span style="white-space:nowrap">\(2+y = 5\),</span> so <span style="white-space:nowrap">\(y = 3\).</span></p></li>
+  <li>
+  <p>Check in the second equation: \(4-3 = 1\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \((2,3)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Elimination", syllabus="5p.s6.GE04") %}
+  <p>Find the intersection of \(3x+2y = 7\) and \(5x-3y = -1\).</p>
+  {% call S.reveal("Answers") %}<p>\((1,2)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">multiply, then add</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Multiply the first equation by 3 and the second by 2: \(9x+6y = 21\) and <span style="white-space:nowrap">\(10x-6y = -2\).</span></p></li>
+  <li>
+  <p>Add: <span style="white-space:nowrap">\(19x = 19\),</span> so <span style="white-space:nowrap">\(x = 1\).</span></p></li>
+  <li>
+  <p>Then <span style="white-space:nowrap">\(3+2y = 7\),</span> so <span style="white-space:nowrap">\(y = 2\).</span></p></li>
+  <li>
+  <p>Check in the second equation: \(5-6 = -1\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \((1,2)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> multiply the right-hand sides too: \(7\times 3 = 21\) and <span style="white-space:nowrap">\(-1\times 2 = -2\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Which case?", syllabus="5p.s6.GE04") %}
+  <p>Decide whether the lines are intersecting, parallel or coincident. If they meet at one point, find that point.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(2x-4y = 6\) and \(x-2y = 3\)</li>
+  <li><b class="pl">(b)</b>\(2x-4y = 6\) and \(x-2y = 1\)</li>
+  <li><b class="pl">(c)</b>\(y = 3x-1\) and \(y = -x+7\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) coincident (b) parallel (c) intersecting at \((2,5)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">intersecting, parallel or coincident</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(2x-4y = 6\) is twice <span style="white-space:nowrap">\(x-2y = 3\):</span> the same line. The lines are coincident.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Twice the second equation: <span style="white-space:nowrap">\(2x-4y = 2\).</span></p></li>
+  <li>
+  <p>Subtract it from the first: <span style="white-space:nowrap">\(0 = 4\),</span> which is false. The lines are parallel.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Set the right-hand sides equal: <span style="white-space:nowrap">\(3x-1 = -x+7\),</span> so \(4x = 8\) and <span style="white-space:nowrap">\(x = 2\).</span></p></li>
+  <li>
+  <p>Then <span style="white-space:nowrap">\(y = 3\cdot 2-1 = 5\).</span> Check: \(-2+7 = 5\) ✓. The lines are intersecting at <span style="white-space:nowrap">\((2,5)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) coincident (b) parallel (c) intersecting at \((2,5)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "A parameter", syllabus="5p.s6.GE04") %}
+  <p>\(L_1:~kx+2y = 3\) and \(L_2:~3x+y = 1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(k\) so that \(L_1\) and \(L_2\) are parallel.</li>
+  <li><b class="pl">(b)</b>Find \(k\) so that they meet at a point with \(x = 1\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(k = 6\) (b) \(k = 7\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parallel test; a known coordinate</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Parallel when <span style="white-space:nowrap">\(D = k\cdot 1-3\cdot 2 = 0\),</span> so \(k-6 = 0\) and <span style="white-space:nowrap">\(k = 6\).</span></p></li>
+  <li>
+  <p>Check: twice \(L_2\) is <span style="white-space:nowrap">\(6x+2y = 2\),</span> but \(L_1\) is <span style="white-space:nowrap">\(6x+2y = 3\).</span> Different right-hand sides: parallel, not coincident.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Put \(x = 1\) into <span style="white-space:nowrap">\(L_2\),</span> which has no <span style="white-space:nowrap">\(k\):</span> <span style="white-space:nowrap">\(3+y = 1\),</span> so <span style="white-space:nowrap">\(y = -2\).</span></p></li>
+  <li>
+  <p>The point \((1,-2)\) is on <span style="white-space:nowrap">\(L_1\):</span> <span style="white-space:nowrap">\(k-4 = 3\),</span> so <span style="white-space:nowrap">\(k = 7\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(k = 6\) (b) \(k = 7\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Parametric meets Cartesian", syllabus="5p.s6.GE04 5p.s6.GE01") %}
+  <p>Find where \(L:~x = 1+2t,~y = 3-t\) meets the line \(x+3y = 4\).</p>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">\((13,-3)\),</span> at \(t = 6\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">substitute, solve for t</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Put \(x = 1+2t\) and \(y = 3-t\) into <span style="white-space:nowrap">\(x+3y = 4\):</span> <span style="white-space:nowrap">\(1+2t+9-3t = 4\).</span></p></li>
+  <li>
+  <p>So \(10-t = 4\) and <span style="white-space:nowrap">\(t = 6\).</span></p></li>
+  <li>
+  <p>The point: <span style="white-space:nowrap">\(x = 1+12 = 13\),</span> <span style="white-space:nowrap">\(y = 3-6 = -3\).</span> Check: \(13-9 = 4\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">\((13,-3)\),</span> at \(t = 6\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Two parametric lines", syllabus="5p.s6.GE04 5p.s6.GE01") %}
+  <p>\(L_1:~\vec{r} = \left( \begin{array}{c}1 \\ 0\end{array}\right) +s\left( \begin{array}{c}1 \\ 2\end{array}\right)\), \(L_2:~\vec{r} = \left( \begin{array}{c}4 \\ 1\end{array}\right) +t\left( \begin{array}{c}-1 \\ 1\end{array}\right)\). Find their intersection.</p>
+  {% call S.reveal("Answers") %}<p>\(\left( \tfrac{7}{3},\tfrac{8}{3}\right)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">different parameters s and t</p>
+  <ol class="s67-steps">
+  <li>
+  <p>The \(x\)-coordinates: <span style="white-space:nowrap">\(1+s = 4-t\).</span> The \(y\)-coordinates: <span style="white-space:nowrap">\(2s = 1+t\).</span></p></li>
+  <li>
+  <p>From the first, <span style="white-space:nowrap">\(s = 3-t\).</span> Then <span style="white-space:nowrap">\(6-2t = 1+t\),</span> so \(t = \tfrac{5}{3}\) and <span style="white-space:nowrap">\(s = \tfrac{4}{3}\).</span></p></li>
+  <li>
+  <p>The point: \(\left( 1+\tfrac{4}{3},\,2\cdot\tfrac{4}{3}\right) = \left( \tfrac{7}{3},\tfrac{8}{3}\right)\).</p></li>
+  <li>
+  <p>Check with \(t = \tfrac{5}{3}\) in <span style="white-space:nowrap">\(L_2\):</span> \(\left( 4-\tfrac{5}{3},\,1+\tfrac{5}{3}\right) = \left( \tfrac{7}{3},\tfrac{8}{3}\right)\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\left( \tfrac{7}{3},\tfrac{8}{3}\right)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the point is reached at different parameter values on the two lines, \(s = \tfrac{4}{3}\) and <span style="white-space:nowrap">\(t = \tfrac{5}{3}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Parallel or the same?", syllabus="5p.s6.GE04 5p.s6.GE01") %}
+  <p>\(L_1:~\vec{r} = \left( \begin{array}{c}0 \\ 1\end{array}\right) +s\left( \begin{array}{c}2 \\ -1\end{array}\right)\).</p>
+  <p>For each line, decide whether it is parallel to \(L_1\) or coincident with \(L_1\) (the same line). Justify your answer.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(L_2:~\vec{r} = \left( \begin{array}{c}4 \\ 3\end{array}\right) +t\left( \begin{array}{c}-4 \\ 2\end{array}\right)\)</li>
+  <li><b class="pl">(b)</b>\(L_3:~\vec{r} = \left( \begin{array}{c}6 \\ -2\end{array}\right) +t\left( \begin{array}{c}4 \\ -2\end{array}\right)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) parallel (b) coincident</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">parallel directions; test a point</p>
+  <ol class="s67-steps">
+  <li>
+  <p>The direction vector of \(L_1\) is \(\left( \begin{array}{c}2 \\ -1\end{array}\right)\), and its points are <span style="white-space:nowrap">\((2s,\,1-s)\).</span></p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\left( \begin{array}{c}-4 \\ 2\end{array}\right) = -2\left( \begin{array}{c}2 \\ -1\end{array}\right)\): the directions are parallel.</p></li>
+  <li>
+  <p>Is \((4,3)\) on \(L_1\)? \(2s = 4\) gives <span style="white-space:nowrap">\(s = 2\),</span> then <span style="white-space:nowrap">\(y = 1-2 = -1\ne 3\).</span> No, so \(L_2\) is parallel to <span style="white-space:nowrap">\(L_1\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\left( \begin{array}{c}4 \\ -2\end{array}\right) = 2\left( \begin{array}{c}2 \\ -1\end{array}\right)\): the directions are parallel.</p></li>
+  <li>
+  <p>Is \((6,-2)\) on \(L_1\)? \(2s = 6\) gives <span style="white-space:nowrap">\(s = 3\),</span> then \(y = 1-3 = -2\) ✓. Yes, so \(L_3\) is coincident with <span style="white-space:nowrap">\(L_1\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) parallel (b) coincident</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "A triangle from three lines", syllabus="5p.s6.GE04") %}
+  <p>The lines \(x+y = 4\), \(x-y = 0\) and \(y = 0\) form a triangle.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find its three vertices.</li>
+  <li><b class="pl">(b)</b>Find its area.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\((0,0)\),</span> <span style="white-space:nowrap">\((4,0)\),</span> \((2,2)\) (b) 4</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">vertices from pairs of lines</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x+y = 4\) and <span style="white-space:nowrap">\(x-y = 0\):</span> add: <span style="white-space:nowrap">\(2x = 4\),</span> so the vertex <span style="white-space:nowrap">\((2,2)\).</span></p></li>
+  <li>
+  <p>\(x+y = 4\) and <span style="white-space:nowrap">\(y = 0\):</span> the vertex <span style="white-space:nowrap">\((4,0)\).</span></p></li>
+  <li>
+  <p>\(x-y = 0\) and <span style="white-space:nowrap">\(y = 0\):</span> the vertex <span style="white-space:nowrap">\((0,0)\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The base from \((0,0)\) to \((4,0)\) lies on the \(x\)-axis: length 4. The height is the \(y\)-coordinate of <span style="white-space:nowrap">\((2,2)\):</span> 2.</p></li>
+  <li>
+  <p>Area <span style="white-space:nowrap">\(= \tfrac{1}{2}\cdot 4\cdot 2 = 4\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\((0,0)\),</span> <span style="white-space:nowrap">\((4,0)\),</span> \((2,2)\) (b) 4</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Concurrent?", syllabus="5p.s6.GE04") %}
+  <p>Decide whether the lines \(x+2y = 5\), \(3x-y = 1\) and \(2x+3y = 8\) are concurrent (pass through one point). Justify your answer.</p>
+  {% call S.reveal("Answers") %}<p>yes, concurrent: all three lines pass through \((1,2)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">meet two, test the third</p>
+  <ol class="s67-steps">
+  <li>
+  <p>From <span style="white-space:nowrap">\(3x-y = 1\):</span> <span style="white-space:nowrap">\(y = 3x-1\).</span></p></li>
+  <li>
+  <p>Put it into <span style="white-space:nowrap">\(x+2y = 5\):</span> <span style="white-space:nowrap">\(x+6x-2 = 5\),</span> so \(x = 1\) and <span style="white-space:nowrap">\(y = 2\).</span></p></li>
+  <li>
+  <p>Test \((1,2)\) in the third equation: \(2\cdot 1+3\cdot 2 = 8\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> yes, concurrent: all three lines pass through \((1,2)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Medians", syllabus="5p.s6.GE04 5p.s6.GE01") %}
+  <p>\(A(0,0)\), \(B(6,0)\), \(C(0,6)\). A median of a triangle joins a vertex to the midpoint of the opposite side.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the equations of the median from \(A\) and the median from \(B\).</li>
+  <li><b class="pl">(b)</b>Find their intersection G and check that G is the centroid of the triangle: the point whose coordinates are the averages of the coordinates of A, B and C.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(y = x\) and \(x+2y = 6\) (b) <span style="white-space:nowrap">\(G(2,2)\),</span> the centroid</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">medians and the centroid</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Midpoint of BC: <span style="white-space:nowrap">\(M(3,3)\).</span> The median from A goes through \((0,0)\) and <span style="white-space:nowrap">\((3,3)\):</span> <span style="white-space:nowrap">\(y = x\).</span></p></li>
+  <li>
+  <p>Midpoint of AC: <span style="white-space:nowrap">\(N(0,3)\).</span> The median from B goes through \((6,0)\) and <span style="white-space:nowrap">\((0,3)\):</span> slope <span style="white-space:nowrap">\(-\tfrac{1}{2}\),</span> so <span style="white-space:nowrap">\(y = -\tfrac{1}{2}x+3\),</span> that is <span style="white-space:nowrap">\(x+2y = 6\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Put \(y = x\) into <span style="white-space:nowrap">\(x+2y = 6\):</span> <span style="white-space:nowrap">\(3x = 6\),</span> so <span style="white-space:nowrap">\(G(2,2)\).</span></p></li>
+  <li>
+  <p>The averages of the coordinates: \(\left( \tfrac{0+6+0}{3},\tfrac{0+0+6}{3}\right) = (2,2)\) ✓. So G is the centroid.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(y = x\) and \(x+2y = 6\) (b) <span style="white-space:nowrap">\(G(2,2)\),</span> the centroid</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Moving intersection", syllabus="5p.s6.GE04") %}
+  <p>\(L_1:~y = mx+1\) and \(L_2:~y = 2x-3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the value of \(m\) for which the lines do not meet.</li>
+  <li><b class="pl">(b)</b>Find \(m\) so that they meet on the \(x\)-axis.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(m = 2\) (b) \(m = -\tfrac{2}{3}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">slopes; a point on the x-axis</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The lines do not meet when they are parallel: the same slope, <span style="white-space:nowrap">\(m = 2\).</span></p></li>
+  <li>
+  <p>The intercepts 1 and \(-3\) differ, so the lines are parallel, not coincident.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(L_2\) meets the \(x\)-axis where <span style="white-space:nowrap">\(2x-3 = 0\):</span> at <span style="white-space:nowrap">\(\left( \tfrac{3}{2},0\right)\).</span></p></li>
+  <li>
+  <p>\(L_1\) must pass through this point: <span style="white-space:nowrap">\(\tfrac{3}{2}m+1 = 0\),</span> so <span style="white-space:nowrap">\(m = -\tfrac{2}{3}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(m = 2\) (b) \(m = -\tfrac{2}{3}\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a parallelogram", syllabus="5p.s6.GE04 5p.s6.GE01") %}
+  <p>\(A(1,1)\), \(B(7,3)\), \(C(3,7)\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the Cartesian equations of AB and AC.</li>
+  <li><b class="pl">(b)</b>Write parametric equations of the line \(d\) through \(B\) with direction \(\vec{AC}\), and of the line \(e\) through \(C\) with direction \(\vec{AB}\).</li>
+  <li><b class="pl">(c)</b>Find the intersection \(D\) of \(d\) and \(e\). What type of quadrilateral is \(ABDC\)? Justify your answer.</li>
+  <li><b class="pl">(d)</b>Find the intersection of the diagonals AD and BC, and check that it is the midpoint of both.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) AB: <span style="white-space:nowrap">\(x-3y = -2\),</span> AC: \(3x-y = 2\) (b) \(d:~\vec{r} = \left( \begin{array}{c}7 \\ 3\end{array}\right) +s\left( \begin{array}{c}2 \\ 6\end{array}\right)\), \(e:~\vec{r} = \left( \begin{array}{c}3 \\ 7\end{array}\right) +t\left( \begin{array}{c}6 \\ 2\end{array}\right)\) (c) <span style="white-space:nowrap">\(D(9,9)\);</span> a parallelogram, in fact a rhombus (d) <span style="white-space:nowrap">\((5,5)\),</span> the midpoint of both diagonals</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Cartesian and parametric equations; intersections</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\vec{AB} = \left( \begin{array}{c}6 \\ 2\end{array}\right)\), slope <span style="white-space:nowrap">\(\tfrac{1}{3}\):</span> <span style="white-space:nowrap">\(y-1 = \tfrac{1}{3}(x-1)\),</span> so <span style="white-space:nowrap">\(x-3y = -2\).</span> Check B: \(7-9 = -2\) ✓.</p></li>
+  <li>
+  <p>\(\vec{AC} = \left( \begin{array}{c}2 \\ 6\end{array}\right)\), slope 3: <span style="white-space:nowrap">\(y-1 = 3(x-1)\),</span> so <span style="white-space:nowrap">\(3x-y = 2\).</span> Check C: \(9-7 = 2\) ✓.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(d:~\vec{r} = \left( \begin{array}{c}7 \\ 3\end{array}\right) +s\left( \begin{array}{c}2 \\ 6\end{array}\right)\)</p></li>
+  <li>
+  <p>\(e:~\vec{r} = \left( \begin{array}{c}3 \\ 7\end{array}\right) +t\left( \begin{array}{c}6 \\ 2\end{array}\right)\)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The \(x\)-coordinates: <span style="white-space:nowrap">\(7+2s = 3+6t\).</span> The \(y\)-coordinates: <span style="white-space:nowrap">\(3+6s = 7+2t\).</span></p></li>
+  <li>
+  <p>From the first, <span style="white-space:nowrap">\(s = 3t-2\).</span> Then <span style="white-space:nowrap">\(3+18t-12 = 7+2t\),</span> so <span style="white-space:nowrap">\(16t = 16\),</span> \(t = 1\) and <span style="white-space:nowrap">\(s = 1\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(D = (7+2,\,3+6) = (9,9)\).</span> Check with \(t = 1\) in <span style="white-space:nowrap">\(e\):</span> \((3+6,\,7+2) = (9,9)\) ✓.</p></li>
+  <li>
+  <p>BD is parallel to AC and CD is parallel to AB, so ABDC is a parallelogram. Also <span style="white-space:nowrap">\(AB = AC = \sqrt{40} = 2\sqrt{10}\),</span> so it is in fact a rhombus.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>AD goes through \((1,1)\) and <span style="white-space:nowrap">\((9,9)\):</span> <span style="white-space:nowrap">\(y = x\).</span> BC goes through \((7,3)\) and <span style="white-space:nowrap">\((3,7)\):</span> <span style="white-space:nowrap">\(x+y = 10\).</span></p></li>
+  <li>
+  <p>Put \(y = x\) into <span style="white-space:nowrap">\(x+y = 10\):</span> <span style="white-space:nowrap">\(2x = 10\),</span> so the diagonals meet at <span style="white-space:nowrap">\((5,5)\).</span></p></li>
+  <li>
+  <p>Midpoint of AD: \(\left( \tfrac{1+9}{2},\tfrac{1+9}{2}\right) = (5,5)\). Midpoint of BC: \(\left( \tfrac{7+3}{2},\tfrac{3+7}{2}\right) = (5,5)\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) AB: <span style="white-space:nowrap">\(x-3y = -2\),</span> AC: \(3x-y = 2\) (b) \(d:~\vec{r} = \left( \begin{array}{c}7 \\ 3\end{array}\right) +s\left( \begin{array}{c}2 \\ 6\end{array}\right)\), \(e:~\vec{r} = \left( \begin{array}{c}3 \\ 7\end{array}\right) +t\left( \begin{array}{c}6 \\ 2\end{array}\right)\) (c) <span style="white-space:nowrap">\(D(9,9)\);</span> a parallelogram, in fact a rhombus (d) <span style="white-space:nowrap">\((5,5)\),</span> the midpoint of both diagonals</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_v4",)) }}
+{% endblock %}

@@ -1,0 +1,368 @@
+{#- 5p_vector_product: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-blue s67-alt-teal">
+
+{{ S.hero("The vector product u × v, what its direction and length mean, the areas of triangles and parallelograms, the scalar triple product with volumes, and coplanar points.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "The vector product u × v", syllabus="5p.s7.GE04", checks=("cross_compute",), origin="written",
+               graph=("explorer", "cross", "5p_vector_product"),
+               caption="Move two coordinates of <i>v</i>. The vector product <i>u</i> × <i>v</i> (green) is perpendicular to <i>u</i> and to <i>v</i>: the readout checks both scalar products.", open=True) %}
+  <ul>
+  <li>The <b>vector product</b> (or cross product) of \(\vec u = \begin{pmatrix}a\\b\\c\end{pmatrix}\) and \(\vec v = \begin{pmatrix}a'\\b'\\c'\end{pmatrix}\) is the vector in the box.</li>
+  <li>If you are asked for <span class="s67-nw">\(\vec u\times\vec v\):</span> <b>Step 1:</b> write the coordinates of \(\vec u\) above those of <span class="s67-nw">\(\vec v\).</span> <b>Step 2:</b> first coordinate: cover the first column and take <span class="s67-nw">\(bc'-cb'\).</span> <b>Step 3:</b> second: <span class="s67-nw">\(ca'-ac'\).</span> <b>Step 4:</b> third: <span class="s67-nw">\(ab'-ba'\).</span> <b>Step 5:</b> check that the result has scalar product 0 with \(\vec u\) and with <span class="s67-nw">\(\vec v\).</span></li>
+  <li>The order matters: <span class="s67-nw">\(\vec v\times\vec u = -\,\vec u\times\vec v\),</span> and <span class="s67-nw">\(\vec u\times\vec u = \vec 0\).</span></li>
+  <li>For the unit vectors: <span class="s67-nw">\(\vec i\times\vec j = \vec k\),</span> \(\vec j\times\vec k = \vec i\) and <span class="s67-nw">\(\vec k\times\vec i = \vec j\).</span></li>
+  </ul>
+  <div class="s67-key">\(\vec u\times\vec v = \begin{pmatrix}bc'-cb'\\ca'-ac'\\ab'-ba'\end{pmatrix}\)<br>\(\vec v\times\vec u = -\,\vec u\times\vec v\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find \(\vec u\times\vec v\) for \(\vec u = \begin{pmatrix}1\\2\\3\end{pmatrix}\) and <span class="s67-nw">\(\vec v = \begin{pmatrix}4\\0\\-1\end{pmatrix}\).</span></p>
+  <p><span class="s67-nw">\(2\cdot(-1)-3\cdot 0 = -2\),</span> \(3\cdot 4-1\cdot(-1) = 13\) and <span class="s67-nw">\(1\cdot 0-2\cdot 4 = -8\):</span> <span class="s67-nw">\(\vec u\times\vec v = \begin{pmatrix}-2\\13\\-8\end{pmatrix}\).</span></p>
+  <p>Check: \(-2+26-24 = 0\) with <span class="s67-nw">\(\vec u\),</span> and \(-8+0+8 = 0\) with <span class="s67-nw">\(\vec v\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the middle coordinate is the easiest to get wrong: check the two scalar products every time.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(\vec u\times\vec v\) for \(\vec u = \begin{pmatrix}2\\-1\\0\end{pmatrix}\) and <span class="s67-nw">\(\vec v = \begin{pmatrix}1\\1\\3\end{pmatrix}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\begin{pmatrix}(-1)\cdot 3-0\cdot 1\\0\cdot 1-2\cdot 3\\2\cdot 1-(-1)\cdot 1\end{pmatrix} = \begin{pmatrix}-3\\-6\\3\end{pmatrix}\).</span> Check: \(-6+6+0 = 0\) and <span class="s67-nw">\(-3-6+9 = 0\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "What u × v means: its direction and its length", syllabus="5p.s7.GE04", checks=("cross_meaning",), origin="written",
+               graph=("explorer", "area", "5p_vector_product"),
+               caption="Move <i>v</i>: the shaded parallelogram is built on <i>u</i> and <i>v</i>, and its area is the length of <i>u</i> × <i>v</i>, which is |<i>u</i>| |<i>v</i>| sin θ.") %}
+  <ul>
+  <li>\(\vec u\times\vec v\) is perpendicular to both \(\vec u\) and <span class="s67-nw">\(\vec v\).</span> Its direction follows the <b>right-hand rule</b>: fingers from \(\vec u\) towards <span class="s67-nw">\(\vec v\),</span> thumb along <span class="s67-nw">\(\vec u\times\vec v\).</span></li>
+  <li>Its length is <span class="s67-nw">\(|\vec u|\,|\vec v|\sin\theta\),</span> where θ is the angle between the vectors: the area of the parallelogram built on \(\vec u\) and <span class="s67-nw">\(\vec v\).</span></li>
+  <li>So \(\vec u\times\vec v = \vec 0\) exactly when \(\vec u\) and \(\vec v\) are parallel (θ = 0 or π): a quick test for parallel vectors.</li>
+  <li>If you are asked for a vector perpendicular to two given vectors, for example a normal vector of a plane, take their vector product.</li>
+  </ul>
+  <div class="s67-key">\(\vec u\times\vec v\perp\vec u\) and \(\vec u\times\vec v\perp\vec v\)<br>\(|\vec u\times\vec v| = |\vec u|\,|\vec v|\sin\theta\)<br>\(\vec u\times\vec v = \vec 0\iff\vec u\parallel\vec v\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find a vector perpendicular to \(\vec u = \begin{pmatrix}1\\1\\0\end{pmatrix}\) and <span class="s67-nw">\(\vec v = \begin{pmatrix}0\\1\\1\end{pmatrix}\).</span></p>
+  <p><span class="s67-nw">\(\vec u\times\vec v = \begin{pmatrix}1\cdot 1-0\cdot 1\\0\cdot 0-1\cdot 1\\1\cdot 1-1\cdot 0\end{pmatrix} = \begin{pmatrix}1\\-1\\1\end{pmatrix}\).</span></p>
+  <p>Check: \(1-1+0 = 0\) and <span class="s67-nw">\(0-1+1 = 0\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\vec u\times\vec v\) and \(\vec v\times\vec u\) are both perpendicular to \(\vec u\) and <span class="s67-nw">\(\vec v\),</span> but they point in opposite directions.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use the vector product to show that \(\begin{pmatrix}2\\-4\\6\end{pmatrix}\) and \(\begin{pmatrix}-1\\2\\-3\end{pmatrix}\) are parallel. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\begin{pmatrix}(-4)(-3)-6\cdot 2\\6\cdot(-1)-2\cdot(-3)\\2\cdot 2-(-4)(-1)\end{pmatrix} = \begin{pmatrix}0\\0\\0\end{pmatrix}\):</span> the vectors are parallel.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "Areas of parallelograms and triangles", syllabus="5p.s7.GE04", checks=("area_triangle",), origin="written",
+               graph=("explorer", "tri", "5p_vector_product"),
+               caption="Move C up the <i>z</i>-axis. The area of the triangle ABC is half the length of <i>AB</i> × <i>AC</i>.") %}
+  <ul>
+  <li>The parallelogram built on \(\overrightarrow{AB}\) and \(\overrightarrow{AC}\) has area <span class="s67-nw">\(|\overrightarrow{AB}\times\overrightarrow{AC}|\).</span> The triangle ABC is half of it (box).</li>
+  <li>If you are asked for the area of a triangle in space: <b>Step 1:</b> find \(\overrightarrow{AB}\) and <span class="s67-nw">\(\overrightarrow{AC}\).</span> <b>Step 2:</b> find their vector product. <b>Step 3:</b> find its length and halve it.</li>
+  <li>This also works in the plane: give the points the coordinate <i>z</i> = 0.</li>
+  <li>Once the area is known, a height follows: the height from C onto [AB] is <span class="s67-nw">\(\frac{2\times\text{area}}{AB}\).</span></li>
+  </ul>
+  <div class="s67-key">parallelogram: \(|\overrightarrow{AB}\times\overrightarrow{AC}|\)<br>triangle ABC: \(\frac{1}{2}|\overrightarrow{AB}\times\overrightarrow{AC}|\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the area of the triangle A(1, 0, 0), B(0, 2, 0), C(0, 0, 3).</p>
+  <p><span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}-1\\2\\0\end{pmatrix}\),</span> <span class="s67-nw">\(\overrightarrow{AC} = \begin{pmatrix}-1\\0\\3\end{pmatrix}\),</span> so <span class="s67-nw">\(\overrightarrow{AB}\times\overrightarrow{AC} = \begin{pmatrix}6\\3\\2\end{pmatrix}\).</span></p>
+  <p>Its length is <span class="s67-nw">\(\sqrt{36+9+4} = 7\),</span> so the area is <span class="s67-nw">\(\frac{7}{2} = 3.5\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the length of the vector product is the parallelogram: halve it for a triangle.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the area of the triangle with vertices O, P(2, 0, 1) and Q(0, 3, 1). 
+  <details class="s67-ans"><summary>Answer</summary>\(\overrightarrow{OP}\times\overrightarrow{OQ}\) \(= \begin{pmatrix}0\cdot 1-1\cdot 3\\1\cdot 0-2\cdot 1\\2\cdot 3-0\cdot 0\end{pmatrix}\) <span class="s67-nw">\(= \begin{pmatrix}-3\\-2\\6\end{pmatrix}\),</span> of length 7: the area is 3.5.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "The scalar triple product and volumes", syllabus="5p.s7.GE05", checks=("triple_volume",), origin="written",
+               graph=("explorer", "triple", "5p_vector_product"),
+               caption="Move the height of <i>w</i>. The volume of the parallelepiped is the base area |<i>u</i> × <i>v</i>| = 4 times the height: the absolute value of (<i>u</i> × <i>v</i>)·<i>w</i>.") %}
+  <ul>
+  <li>The <b>scalar triple product</b> of <span class="s67-nw">\(\vec u\),</span> \(\vec v\) and \(\vec w\) is the number <span class="s67-nw">\((\vec u\times\vec v)\cdot\vec w\).</span></li>
+  <li>Its absolute value is the volume of the parallelepiped built on the three vectors: the base area \(|\vec u\times\vec v|\) times the height, the part of \(\vec w\) along <span class="s67-nw">\(\vec u\times\vec v\).</span></li>
+  <li>A tetrahedron ABCD has one sixth of the volume of the parallelepiped built on <span class="s67-nw">\(\overrightarrow{AB}\),</span> \(\overrightarrow{AC}\) and \(\overrightarrow{AD}\) (box).</li>
+  <li>If you are asked for a volume: <b>Step 1:</b> find the three edge vectors from one vertex. <b>Step 2:</b> calculate <span class="s67-nw">\(\vec u\times\vec v\),</span> then its scalar product with <span class="s67-nw">\(\vec w\).</span> <b>Step 3:</b> take the absolute value, and divide by 6 for a tetrahedron.</li>
+  </ul>
+  <div class="s67-key">parallelepiped: \(V = \left|(\vec u\times\vec v)\cdot\vec w\right|\)<br>tetrahedron ABCD: \(V = \frac{1}{6}\left|(\overrightarrow{AB}\times\overrightarrow{AC})\cdot\overrightarrow{AD}\right|\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the volume of the tetrahedron O, A(1, 0, 0), B(0, 2, 0), C(0, 0, 3).</p>
+  <p><span class="s67-nw">\(\overrightarrow{OA}\times\overrightarrow{OB} = \begin{pmatrix}0\\0\\2\end{pmatrix}\),</span> and its scalar product with \(\overrightarrow{OC}\) is 6.</p>
+  <p><span class="s67-nw">\(V = \frac{6}{6} = 1\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the triple product can be negative, depending on the order of the vectors: a volume is its absolute value.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the volume of the parallelepiped built on <span class="s67-nw">\(\begin{pmatrix}1\\1\\0\end{pmatrix}\),</span> \(\begin{pmatrix}0\\1\\1\end{pmatrix}\) and <span class="s67-nw">\(\begin{pmatrix}1\\0\\1\end{pmatrix}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\begin{pmatrix}1\\1\\0\end{pmatrix}\times\begin{pmatrix}0\\1\\1\end{pmatrix} = \begin{pmatrix}1\\-1\\1\end{pmatrix}\),</span> and its scalar product with \(\begin{pmatrix}1\\0\\1\end{pmatrix}\) is 2: the volume is 2.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "Coplanar vectors and points", syllabus="5p.s7.GE05", checks=("coplanar_points",), origin="written",
+               graph=("explorer", "coplanar", "5p_vector_product"),
+               caption="Move D up and down. The triple product of <i>AB</i>, <i>AC</i> and <i>AD</i> is 0 exactly when D is in the plane through A, B and C.") %}
+  <ul>
+  <li>Three vectors are <b>coplanar</b> (all parallel to one plane) exactly when their triple product is 0: the parallelepiped they build is flat.</li>
+  <li>Four points A, B, C and D lie in one plane exactly when <span class="s67-nw">\((\overrightarrow{AB}\times\overrightarrow{AC})\cdot\overrightarrow{AD} = 0\).</span></li>
+  <li>If you are asked for the value that makes four points coplanar: <b>Step 1:</b> write the three vectors from A, with the unknown. <b>Step 2:</b> calculate the triple product. <b>Step 3:</b> solve “triple product = 0”.</li>
+  </ul>
+  <div class="s67-key"><span class="s67-nw">\(\vec u\),</span> <span class="s67-nw">\(\vec v\),</span> \(\vec w\) coplanar \(\iff(\vec u\times\vec v)\cdot\vec w = 0\)<br>A, B, C, D in one plane \(\iff(\overrightarrow{AB}\times\overrightarrow{AC})\cdot\overrightarrow{AD} = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A(1, 0, 0), B(0, 1, 0), C(0, 0, 1) and D(2, −1, <i>d</i>). Find <i>d</i> so that the four points are in one plane.</p>
+  <p>\(\overrightarrow{AB}\times\overrightarrow{AC}\) \(= \begin{pmatrix}-1\\1\\0\end{pmatrix}\times\begin{pmatrix}-1\\0\\1\end{pmatrix}\) <span class="s67-nw">\(= \begin{pmatrix}1\\1\\1\end{pmatrix}\),</span> and <span class="s67-nw">\(\overrightarrow{AD} = \begin{pmatrix}1\\-1\\d\end{pmatrix}\).</span></p>
+  <p>The triple product is <span class="s67-nw">\(1-1+d = d\),</span> so <span class="s67-nw">\(d = 0\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> a triple product of 0 does not mean the points are missing: it means the four points lie in one plane.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Are the vectors <span class="s67-nw">\(\begin{pmatrix}1\\2\\3\end{pmatrix}\),</span> \(\begin{pmatrix}4\\5\\6\end{pmatrix}\) and \(\begin{pmatrix}7\\8\\9\end{pmatrix}\) coplanar? 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\begin{pmatrix}1\\2\\3\end{pmatrix}\times\begin{pmatrix}4\\5\\6\end{pmatrix} = \begin{pmatrix}-3\\6\\-3\end{pmatrix}\),</span> and its scalar product with \(\begin{pmatrix}7\\8\\9\end{pmatrix}\) is <span class="s67-nw">\(-21+48-27 = 0\):</span> yes.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "Calculating vector products", syllabus="5p.s7.GE04", origin="written") %}
+  <p>Calculate each vector product.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\begin{pmatrix}1\\0\\2\end{pmatrix}\times\begin{pmatrix}3\\1\\-1\end{pmatrix}\)</li>
+  <li><b class="pl">(b)</b>\(\begin{pmatrix}2\\-1\\4\end{pmatrix}\times\begin{pmatrix}1\\3\\0\end{pmatrix}\)</li>
+  <li><b class="pl">(c)</b>\(\vec j\times\vec i\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\begin{pmatrix}-2\\7\\1\end{pmatrix}\)</span> <span class="s67-gp">(b) \(\begin{pmatrix}-12\\4\\7\end{pmatrix}\)</span> <span class="s67-gp">(c) \(-\vec k\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the vector product</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \begin{pmatrix}0\cdot(-1)-2\cdot 1\\2\cdot 3-1\cdot(-1)\\1\cdot 1-0\cdot 3\end{pmatrix} = \begin{pmatrix}-2\\7\\1\end{pmatrix} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ \begin{pmatrix}(-1)\cdot 0-4\cdot 3\\4\cdot 1-2\cdot 0\\2\cdot 3-(-1)\cdot 1\end{pmatrix} = \begin{pmatrix}-12\\4\\7\end{pmatrix} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\vec i\times\vec j = \vec k\),</span> so <span class="s67-nw">\(\vec j\times\vec i = -\vec k\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\begin{pmatrix}-2\\7\\1\end{pmatrix}\)</span> <span class="s67-gp">(b) \(\begin{pmatrix}-12\\4\\7\end{pmatrix}\)</span> <span class="s67-gp">(c) \(-\vec k\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> check each answer: its scalar product with both vectors must be 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "A unit vector perpendicular to two vectors", syllabus="5p.s7.GE04", origin="written") %}
+  <p>\(\vec u = \begin{pmatrix}1\\2\\2\end{pmatrix}\) and <span class="s67-nw">\(\vec v = \begin{pmatrix}2\\1\\-2\end{pmatrix}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(\vec u\times\vec v\).</span></li>
+  <li><b class="pl">(b)</b>Find its length.</li>
+  <li><b class="pl">(c)</b>Give a unit vector perpendicular to \(\vec u\) and <span class="s67-nw">\(\vec v\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\begin{pmatrix}-6\\6\\-3\end{pmatrix}\)</span> <span class="s67-gp">(b) 9</span> <span class="s67-gp">(c) \(\begin{pmatrix}-2/3\\2/3\\-1/3\end{pmatrix}\) (or its opposite)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">perpendicular vectors</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \begin{pmatrix}2\cdot(-2)-2\cdot 1\\2\cdot 2-1\cdot(-2)\\1\cdot 1-2\cdot 2\end{pmatrix} = \begin{pmatrix}-6\\6\\-3\end{pmatrix} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\sqrt{36+36+9} = 9\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Divide by 9: \(\begin{pmatrix}-2/3\\2/3\\-1/3\end{pmatrix}\) (or its opposite).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\begin{pmatrix}-6\\6\\-3\end{pmatrix}\)</span> <span class="s67-gp">(b) 9</span> <span class="s67-gp">(c) \(\begin{pmatrix}-2/3\\2/3\\-1/3\end{pmatrix}\) (or its opposite)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> there are two unit vectors perpendicular to both: <span class="s67-nw">\(\pm\frac{1}{9}\vec u\times\vec v\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "Parallel or not?", syllabus="5p.s7.GE04", origin="written") %}
+  <p>Use the vector product to decide whether the vectors are parallel.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\begin{pmatrix}3\\-6\\9\end{pmatrix}\) and \(\begin{pmatrix}-2\\4\\-6\end{pmatrix}\)</li>
+  <li><b class="pl">(b)</b>\(\begin{pmatrix}1\\2\\3\end{pmatrix}\) and \(\begin{pmatrix}2\\4\\7\end{pmatrix}\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) parallel (the product is \(\vec 0\))</span> <span class="s67-gp">(b) not parallel (the product is \(\begin{pmatrix}2\\-1\\0\end{pmatrix}\))</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the parallel test</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \begin{pmatrix}(-6)(-6)-9\cdot 4\\9\cdot(-2)-3\cdot(-6)\\3\cdot 4-(-6)(-2)\end{pmatrix} = \begin{pmatrix}0\\0\\0\end{pmatrix} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ \begin{pmatrix}2\cdot 7-3\cdot 4\\3\cdot 2-1\cdot 7\\1\cdot 4-2\cdot 2\end{pmatrix} = \begin{pmatrix}2\\-1\\0\end{pmatrix}\neq\vec 0 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) parallel (the product is \(\vec 0\))</span> <span class="s67-gp">(b) not parallel (the product is \(\begin{pmatrix}2\\-1\\0\end{pmatrix}\))</span></div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the first two coordinates are in the same ratio, but the third is not: the product shows it.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "The area of a triangle", calc=True, syllabus="5p.s7.GE04", origin="written") %}
+  <p>A(2, 1, 0), B(4, 3, 1) and C(3, 0, 2).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(\overrightarrow{AB}\times\overrightarrow{AC}\).</span></li>
+  <li><b class="pl">(b)</b>Find the area of the triangle ABC.</li>
+  <li><b class="pl">(c)</b>Find the height from C onto [AB].</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\begin{pmatrix}5\\-3\\-4\end{pmatrix}\)</span> <span class="s67-gp">(b) \(\frac{5\sqrt{2}}{2}\approx 3.54\)</span> <span class="s67-gp">(c) \(\frac{5\sqrt{2}}{3}\approx 2.36\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">areas with the vector product</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}2\\2\\1\end{pmatrix}\),</span> <span class="s67-nw">\(\overrightarrow{AC} = \begin{pmatrix}1\\-1\\2\end{pmatrix}\):</span></p>
+  <div class="m">\[ \begin{pmatrix}2\cdot 2-1\cdot(-1)\\1\cdot 1-2\cdot 2\\2\cdot(-1)-2\cdot 1\end{pmatrix} = \begin{pmatrix}5\\-3\\-4\end{pmatrix} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The length is <span class="s67-nw">\(\sqrt{25+9+16} = 5\sqrt{2}\),</span> so the area is <span class="s67-nw">\(\frac{5\sqrt{2}}{2}\approx 3.54\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(AB = 3\),</span> so the height is <span class="s67-nw">\(\frac{2\times\text{area}}{AB} = \frac{5\sqrt{2}}{3}\approx 2.36\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\begin{pmatrix}5\\-3\\-4\end{pmatrix}\)</span> <span class="s67-gp">(b) \(\frac{5\sqrt{2}}{2}\approx 3.54\)</span> <span class="s67-gp">(c) \(\frac{5\sqrt{2}}{3}\approx 2.36\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the height uses twice the triangle’s area, which is the parallelogram’s area.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "A parallelogram and its height", syllabus="5p.s7.GE04", origin="written") %}
+  <p>The parallelogram built on \(\vec u = \begin{pmatrix}3\\0\\4\end{pmatrix}\) and <span class="s67-nw">\(\vec v = \begin{pmatrix}0\\2\\0\end{pmatrix}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find its area.</li>
+  <li><b class="pl">(b)</b>Find the height on the side <span class="s67-nw">\(\vec u\).</span></li>
+  <li><b class="pl">(c)</b>Find the angle between \(\vec u\) and <span class="s67-nw">\(\vec v\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 10</span> <span class="s67-gp">(b) 2</span> <span class="s67-gp">(c) 90°</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">area and height</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \vec u\times\vec v = \begin{pmatrix}0\cdot 0-4\cdot 2\\4\cdot 0-3\cdot 0\\3\cdot 2-0\cdot 0\end{pmatrix} = \begin{pmatrix}-8\\0\\6\end{pmatrix} \]</div>
+  <p>Its length is <span class="s67-nw">\(\sqrt{64+0+36} = 10\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(|\vec u| = 5\),</span> so the height is <span class="s67-nw">\(\frac{10}{5} = 2\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\vec u\cdot\vec v = 0\):</span> 90°. (Also \(10 = 5\times 2\times\sin\theta\) gives <span class="s67-nw">\(\sin\theta = 1\).</span>)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) 10</span> <span class="s67-gp">(b) 2</span> <span class="s67-gp">(c) 90°</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the height on \(\vec u\) is the area divided by <span class="s67-nw">\(|\vec u|\),</span> not by <span class="s67-nw">\(|\vec v|\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "The volume of a parallelepiped", syllabus="5p.s7.GE05", origin="written") %}
+  <p><span class="s67-nw">\(\vec u = \begin{pmatrix}2\\0\\1\end{pmatrix}\),</span> \(\vec v = \begin{pmatrix}1\\3\\0\end{pmatrix}\) and <span class="s67-nw">\(\vec w = \begin{pmatrix}0\\1\\4\end{pmatrix}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(\vec u\times\vec v\).</span></li>
+  <li><b class="pl">(b)</b>Find the volume of the parallelepiped built on the three vectors.</li>
+  <li><b class="pl">(c)</b>What is the volume of the tetrahedron on the same three edges?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\begin{pmatrix}-3\\1\\6\end{pmatrix}\)</span> <span class="s67-gp">(b) 25</span> <span class="s67-gp">(c) \(\frac{25}{6}\approx 4.17\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the triple product</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \begin{pmatrix}0\cdot 0-1\cdot 3\\1\cdot 1-2\cdot 0\\2\cdot 3-0\cdot 1\end{pmatrix} = \begin{pmatrix}-3\\1\\6\end{pmatrix} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\((\vec u\times\vec v)\cdot\vec w = 0+1+24 = 25\):</span> the volume is 25.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>One sixth: <span class="s67-nw">\(\frac{25}{6}\approx 4.17\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\begin{pmatrix}-3\\1\\6\end{pmatrix}\)</span> <span class="s67-gp">(b) 25</span> <span class="s67-gp">(c) \(\frac{25}{6}\approx 4.17\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the triple product is a number: \(\vec u\times\vec v\) is a vector, then the scalar product makes a number.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "A tetrahedron", syllabus="5p.s7.GE05", origin="written") %}
+  <p>A(1, 1, 1), B(3, 1, 1), C(1, 4, 1) and D(1, 1, 5).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(\overrightarrow{AB}\),</span> \(\overrightarrow{AC}\) and <span class="s67-nw">\(\overrightarrow{AD}\).</span></li>
+  <li><b class="pl">(b)</b>Find the volume of ABCD.</li>
+  <li><b class="pl">(c)</b>Check with the formula ⅓ × base area × height.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) (2, 0, 0), (0, 3, 0) and (0, 0, 4)</span> <span class="s67-gp">(b) 4</span> <span class="s67-gp">(c) base area 3, height 4: \(\frac{1}{3}\times 3\times 4 = 4\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">volumes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}2\\0\\0\end{pmatrix}\),</span> <span class="s67-nw">\(\overrightarrow{AC} = \begin{pmatrix}0\\3\\0\end{pmatrix}\),</span> <span class="s67-nw">\(\overrightarrow{AD} = \begin{pmatrix}0\\0\\4\end{pmatrix}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AB}\times\overrightarrow{AC} = \begin{pmatrix}0\\0\\6\end{pmatrix}\),</span> scalar product with <span class="s67-nw">\(\overrightarrow{AD}\):</span> 24. <span class="s67-nw">\(V = \frac{24}{6} = 4\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The base ABC is a right triangle of area <span class="s67-nw">\(\frac{1}{2}\times 2\times 3 = 3\),</span> and the height is 4: <span class="s67-nw">\(\frac{1}{3}\times 3\times 4 = 4\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) (2, 0, 0), (0, 3, 0) and (0, 0, 4)</span> <span class="s67-gp">(b) 4</span> <span class="s67-gp">(c) base area 3, height 4: \(\frac{1}{3}\times 3\times 4 = 4\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the factor is \(\frac{1}{6}\) for the triple product, but \(\frac{1}{3}\) for “base area × height”.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "Four points in one plane", syllabus="5p.s7.GE05", origin="written") %}
+  <p>A(1, 0, 2), B(2, 1, 3), C(0, 2, 1) and D(<i>k</i>, 3, 4).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(\overrightarrow{AB}\times\overrightarrow{AC}\).</span></li>
+  <li><b class="pl">(b)</b>Find <i>k</i> so that A, B, C and D are in one plane.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\begin{pmatrix}-3\\0\\3\end{pmatrix}\)</span> <span class="s67-gp">(b) <i>k</i> = 3</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">coplanar points</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}1\\1\\1\end{pmatrix}\),</span> <span class="s67-nw">\(\overrightarrow{AC} = \begin{pmatrix}-1\\2\\-1\end{pmatrix}\):</span></p>
+  <div class="m">\[ \begin{pmatrix}1\cdot(-1)-1\cdot 2\\1\cdot(-1)-1\cdot(-1)\\1\cdot 2-1\cdot(-1)\end{pmatrix} = \begin{pmatrix}-3\\0\\3\end{pmatrix} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AD} = \begin{pmatrix}k-1\\3\\2\end{pmatrix}\):</span> <span class="s67-nw">\(-3(k-1)+0+6 = 0\),</span> so <span class="s67-nw">\(k = 3\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\begin{pmatrix}-3\\0\\3\end{pmatrix}\)</span> <span class="s67-gp">(b) <i>k</i> = 3</span></div>
+  <div class="s67-watch"><b>Watch out:</b> use the vectors from the same point A for all three.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "BAC-style: a tetrahedron and a height", calc=True, syllabus="5p.s7.GE04 5p.s7.GE05", origin="written") %}
+  <p>A(1, 0, 0), B(0, 2, 0), C(0, 0, 2) and D(1, 2, 2).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(\overrightarrow{AB}\times\overrightarrow{AC}\) and the area of the triangle ABC.</li>
+  <li><b class="pl">(b)</b>Find the volume of the tetrahedron ABCD.</li>
+  <li><b class="pl">(c)</b>Deduce the distance from D to the plane ABC.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(\begin{pmatrix}4\\2\\2\end{pmatrix}\),</span> area \(\sqrt{6}\)</span> <span class="s67-gp">(b) \(\frac{4}{3}\)</span> <span class="s67-gp">(c) \(\frac{2\sqrt{6}}{3}\approx 1.63\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">area, volume and height</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AB} = \begin{pmatrix}-1\\2\\0\end{pmatrix}\),</span> <span class="s67-nw">\(\overrightarrow{AC} = \begin{pmatrix}-1\\0\\2\end{pmatrix}\):</span> <span class="s67-nw">\(\overrightarrow{AB}\times\overrightarrow{AC} = \begin{pmatrix}4\\2\\2\end{pmatrix}\).</span></p></li>
+  <li>
+  <p>Its length is <span class="s67-nw">\(\sqrt{24} = 2\sqrt{6}\),</span> so the area of ABC is <span class="s67-nw">\(\sqrt{6}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\overrightarrow{AD} = \begin{pmatrix}0\\2\\2\end{pmatrix}\):</span> the triple product is <span class="s67-nw">\(0+4+4 = 8\),</span> so <span class="s67-nw">\(V = \frac{8}{6} = \frac{4}{3}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(V = \frac{1}{3}\times\text{area}\times h\),</span> so</p>
+  <div class="m">\[ h = \frac{3V}{\text{area}} = \frac{4}{\sqrt{6}} = \frac{2\sqrt{6}}{3}\approx 1.63 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(\begin{pmatrix}4\\2\\2\end{pmatrix}\),</span> area \(\sqrt{6}\)</span> <span class="s67-gp">(b) \(\frac{4}{3}\)</span> <span class="s67-gp">(c) \(\frac{2\sqrt{6}}{3}\approx 1.63\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the height of a tetrahedron is <span class="s67-nw">\(\frac{3V}{\text{base area}}\):</span> the 3 comes from the ⅓ in the volume.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("5p_vector_product",)) }}
+{% endblock %}

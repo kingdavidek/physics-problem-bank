@@ -1,0 +1,448 @@
+{#- 3p_bivariate_statistics: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_S1_Bivariate_Statistics_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-teal">
+
+{{ S.hero("How two quantities vary together: picturing the data, measuring the strength of a linear correlation, the best-fitting line, and using it to predict and forecast.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "Scatter diagrams: plotting and describing", syllabus="3p.s7.SP01 3p.s7.SP02", checks=("describe_scatter",),
+               open=True) %}
+  <ul>
+  <li>When two quantities are measured for each person or object (for example hours of revision and test score), each one gives a pair of values (<i>x</i>, <i>y</i>). Plot each pair as a point: this is a <b>scatter diagram</b>.</li>
+  <li>Put the quantity you use to predict (the hours of revision) on the horizontal axis, and the one you want to predict (the score) on the vertical axis.</li>
+  <li>If you are asked to describe a scatter diagram, say whether the points rise or fall (positive or negative), whether they lie close to a straight line, how close (strong or weak), and any point far from the others (an <b>outlier</b>).</li>
+  </ul>
+  <div class="s67-key" data-origin="added">positive: the points rise; negative: they fall<br>strong: close to a straight line; weak: spread out<br>outlier: a point far from the others</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Eight students record their hours of revision <i>x</i> and their test score <i>y</i>. Describe the scatter diagram.</p>
+  <div class="s67-tscroll"><table class="s67-data"><tbody>
+  <tr><th>hours <i>x</i></th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+  <tr><th>score <i>y</i></th><td>52</td><td>55</td><td>61</td><td>64</td><td>70</td><td>71</td><td>78</td><td>81</td></tr></tbody></table></div>
+  <p>The points rise from left to right, almost on a line, with no outlier: a strong positive linear correlation.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> describe all three: the direction (rise or fall), how close the points are to a line, and any outlier.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The points of a scatter diagram fall from left to right, close to a straight line, except one point far above the others. Describe the diagram. 
+  <details class="s67-ans"><summary>Answer</summary>A strong negative linear correlation, with one outlier.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "The mean point G", syllabus="3p.s7.SP01 3p.s7.SP06", checks=("mean_point",),
+               graph=("explorer", "meanpt", "s7_m3_s1"),
+               caption="A ninth student joins the eight. Change their hours and score, and watch how the mean point G moves and when the new point becomes an outlier.") %}
+  <ul>
+  <li>The <b>mean point</b> G has the mean of the <i>x</i>-values and the mean of the <i>y</i>-values as its coordinates. Plot it on the diagram: it is the centre of the points, and a line of best fit, drawn by eye or found with the GDC, passes through G.</li>
+  <li>On the GDC or in a spreadsheet, enter the data in two columns and use two-variable statistics. It gives the means, <i>r</i> and the regression line.</li>
+  </ul>
+  <div class="s67-key">Mean point: \(G(\bar{x},~\bar{y})\)<br>\(\bar{x} = \dfrac{\text{sum of the }x\text{-values}}{n}\) and \(\bar{y} = \dfrac{\text{sum of the }y\text{-values}}{n}\), where <i>n</i> is the number of points</div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example.</b> Find the mean point of the revision data of Key idea 1 (the hours 1 to 8 add up to 36, the scores to 532).</p>
+  <p>\(\bar{x} = \dfrac{36}{8} = 4.5\) and \(\bar{y} = \dfrac{532}{8} = 66.5\), so the mean point is \(G(4.5,~66.5)\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\bar{x}\) uses only the <i>x</i>-values and \(\bar{y}\) only the <i>y</i>-values; G is usually not one of the data points.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the mean point of the points (1, 4), (3, 8) and (5, 9). 
+  <details class="s67-ans"><summary>Answer</summary>\(\bar{x} = \dfrac{1+3+5}{3} = 3\) and \(\bar{y} = \dfrac{4+8+9}{3} = 7\), so \(G(3,~7)\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(3, "Correlation and Pearson’s coefficient r", syllabus="3p.s7.SP05 3p.s7.SP02", checks=("interpret_r",),
+               graph=("explorer", "corr", "s7_m3_s1"),
+               caption="Change <i>r</i> and watch how closely the points follow a line. Then choose “points on a curve”: <i>r</i> can be close to 0 even when the points follow a curve exactly.") %}
+  <ul>
+  <li><b>Pearson’s correlation coefficient</b> <i>r</i> tells you how close the points are to a straight line. Find it with the GDC or a spreadsheet.</li>
+  <li>The sign of <i>r</i> gives the direction: positive if the points rise, negative if they fall.</li>
+  <li>The closer <i>r</i> is to 1 or −1, the stronger the linear correlation. If <i>r</i> is close to 0, there is almost no linear correlation (the points may still follow a curve).</li>
+  <li>If you are asked to interpret <i>r</i>, give its strength and its direction in words, in the context of the data.</li>
+  <li><b>Correlation is not causation.</b> Two quantities can rise together because a third one makes both rise (ice-cream sales and drownings both rise in summer), or by chance.</li>
+  </ul>
+  <div class="s67-key">\(-1\le r\le 1\)<br>\(|r|>0.8\): strong    \(0.5\le|r|\le 0.8\): moderate    \(|r|&lt;0.5\): weak<br>\(r = 1\) or \(r = -1\): all the points are on a line</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> For the revision data of Key idea 1, the GDC gives \(r\approx 0.995\). Interpret it. Can we conclude that revising causes higher scores?</p>
+  <p>\(r\) is positive and very close to 1: a strong positive linear correlation. Students who revise more tend to get higher scores.</p>
+  <p data-origin="added">We cannot conclude that revising causes the higher scores: keen students may both revise more and score higher.</p>
+  </div>
+  <div class="s67-watch"><b>Watch out:</b> a strong <i>r</i> does not show that one quantity causes the other.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For 20 shops, \(r = -0.91\) between the price of a drink and the number sold. Interpret <i>r</i>. 
+  <details class="s67-ans"><summary>Answer</summary>\(r&lt;0\) and \(|r|>0.8\): a strong negative linear correlation. Shops with higher prices tend to sell fewer drinks.</details></li>
+  <li>A scatter diagram is shaped like a U, and the GDC gives \(r = 0.03\). Is there a link between the two quantities? 
+  <details class="s67-ans"><summary>Answer</summary>There is almost no linear correlation, but there is a link: the points follow a curve. <i>r</i> only measures how close the points are to a straight line.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
+{% call S.idea(4, "The least squares regression line", syllabus="3p.s7.SP04 3p.s7.SP06 3p.s7.SP03", checks=("line_from_mean",),
+               graph=("explorer", "fit", "s7_m3_s1"),
+               caption="Change <i>m</i> and <i>p</i> to move your line, and watch the total of the squared vertical distances. It is smallest for the regression line <span style=\"white-space:nowrap\"><i>y</i> = 4.21<i>x</i> + 47.5</span> (dashed), which passes through G.") %}
+  <ul>
+  <li>The <b>least squares regression line</b> is the straight line that fits the points best: it makes the total of the squared vertical distances from the points to the line as small as possible.</li>
+  <li>If you are asked for the regression line: Step 1: enter the data in the GDC or a spreadsheet. Step 2: use linear regression to get <i>m</i> and <i>p</i> (and <i>r</i>). Step 3: write the line, with <i>m</i> and <i>p</i> to 3 significant figures.</li>
+  <li>One point far from the others (an outlier) can change <i>r</i> and the line a lot. Check whether it is a mistake; do not remove it without a reason.</li>
+  <li>The GDC also has other regressions (for example exponential); use one only if the question asks for it.</li>
+  </ul>
+  <div class="s67-key">\(y = mx+p\): <i>m</i> is the slope, <i>p</i> is the intercept<br>If you know <i>m</i> and the mean point: \(p = \bar{y}-m\bar{x}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the regression line for the revision data.</p>
+  <p>GDC (linear regression): \(m\approx 4.214\) and \(p\approx 47.54\), so \(y = 4.21x+47.5\).</p>
+  <p>Check with G, using the values stored in the GDC: \(4.214\times 4.5+47.54\approx 66.5 = \bar{y}\). ✓</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> keep the unrounded <i>m</i> and <i>p</i> in the GDC for checks and predictions; round only the final answer.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A regression line has slope 2 and the mean point is G(3, 10). Find the equation of the line. 
+  <details class="s67-ans"><summary>Answer</summary>\(p = 10-2\times 3 = 4\), so \(y = 2x+4\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, second part -#}
+{% call S.idea(5, "Interpreting the slope and the intercept", syllabus="3p.s7.SP07 3p.s7.SP04", checks=("interpret_slope",)) %}
+  <ul>
+  <li>The slope <i>m</i> is the change in <i>y</i>, on average, for each extra 1 in <i>x</i>. Interpret it in context, for example “each extra hour of revision goes with about 4.2 more points”.</li>
+  <li>The intercept <i>p</i> is the predicted <i>y</i> when <span style="white-space:nowrap"><i>x</i> = 0.</span> If <span style="white-space:nowrap"><i>x</i> = 0</span> is outside the data, it is only a rough value, or it has no meaning in the context.</li>
+  <li data-origin="added">If the points curve, try the points \((x,\ \ln y)\) or \((\ln x,\ y)\): if they lie close to a line, fit the line to them (see question 10).</li>
+  </ul>
+  <div class="s67-key" data-origin="added"><i>m</i>: the change in <i>y</i>, on average, for each extra 1 in <i>x</i><br><i>p</i>: the predicted <i>y</i> when <span class="s67-nw"><i>x</i> = 0</span></div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example.</b> Interpret <i>m</i> and <i>p</i> in the regression line <span class="s67-nw">\(y = 4.21x+47.5\)</span> of the revision data (Key idea 4).</p>
+  <p>Each extra hour of revision goes with about 4.2 more points. \(p = 47.5\) is the predicted score with no revision; <span style="white-space:nowrap"><i>x</i> = 0</span> is outside the data, so this is only a rough value.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> say “goes with”, not “causes” or “adds”: the slope describes the trend in the data, not a cause.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For a group of runners, the regression line for the race time <i>y</i> (minutes) against the hours of training per week <i>x</i> is \(y = -1.5x+32\). Interpret −1.5 and 32 in context. 
+  <details class="s67-ans"><summary>Answer</summary>Each extra hour of training per week goes with a time about 1.5 minutes shorter. 32 minutes is the predicted time with no training.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(6, "Using the line: interpolation, extrapolation, forecasting", syllabus="3p.s7.SP08 3p.s7.SP07", checks=("extrapolation",),
+               graph=("explorer", "predict", "s7_m3_s1"),
+               caption="Move <i>x</i> to predict a score. Inside the data (the green bar, 1 to 8 hours) the prediction is an interpolation; outside it is an extrapolation, and beyond about 12.5 hours the line even predicts more than 100.") %}
+  <ul>
+  <li>If you are asked to estimate <i>y</i> for a given <i>x</i>, put the <i>x</i> into the regression line.</li>
+  <li>If you are asked to comment on the estimate, say whether the <i>x</i> is inside the range of the data (interpolation) or outside it (extrapolation), and whether the correlation is strong.</li>
+  <li>A <b>forecast</b> uses time as <i>x</i> and looks into the future. It is an extrapolation: the further ahead, the less reliable it is.</li>
+  <li>Always say whether the answer makes sense in context (a score above 100, a negative price).</li>
+  </ul>
+  <div class="s67-key"><b>interpolation</b>: <i>x</i> inside the range of the data, reliable if \(|r|\) is close to 1<br><b>extrapolation</b>: <i>x</i> outside the range of the data, risky: the trend may not continue</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Use the line \(y = 4.21x+47.5\) of the revision data to predict the score after 5.5 hours and after 20 hours. Comment on each prediction.</p>
+  <p>\(x = 5.5\): \(y = 4.21\times 5.5+47.5\approx 70.7\). 5.5 is inside the data \([1,~8]\) and \(r\approx 0.995\): interpolation, reliable.</p>
+  <p>\(x = 20\): \(y = 4.21\times 20+47.5 = 131.7\). This is impossible for a test out of 100: an extrapolation far outside the data is not valid.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> an <i>r</i> close to 1 says nothing about values far outside the data.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The data go from <span style="white-space:nowrap"><i>x</i> = 2</span> to <span style="white-space:nowrap"><i>x</i> = 10.</span> Is a prediction at <span style="white-space:nowrap"><i>x</i> = 12</span> an interpolation or an extrapolation? 
+  <details class="s67-ans"><summary>Answer</summary>An extrapolation: 12 is outside the range of the data, \([2,~10]\).</details></li>
+  <li>The line \(y = 3.5x+8.4\) was found from data with <i>x</i> from 1 to 6, and \(r\approx 0.999\). Estimate <i>y</i> at <span style="white-space:nowrap"><i>x</i> = 4</span> and at <span style="white-space:nowrap"><i>x</i> = 20,</span> and comment. 
+  <details class="s67-ans"><summary>Answer</summary>\(3.5\times 4+8.4 = 22.4\): interpolation, reliable. \(3.5\times 20+8.4 = 78.4\): extrapolation far outside the data, risky.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Correlation or causation?", syllabus="3p.s7.SP02") %}
+  <p>For each pair of variables, predict the sign and strength of the correlation, and say whether one probably causes the other.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Shoe size and reading level of pupils aged 6 to 12.</li>
+  <li><b class="pl">(b)</b>Outdoor temperature and a family’s heating bill (winter months).</li>
+  <li><b class="pl">(c)</b>Height of a student and the last digit of their phone number.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) strong positive, not causal (both grow with age) (b) strong negative, causal (c) no correlation</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">correlation, strength and causation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Strong positive correlation, but not causal: both grow with age (hidden variable).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Strong negative correlation, and causal: colder weather means more heating.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>No correlation, \(r\approx 0\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) strong positive, not causal (both grow with age) (b) strong negative, causal (c) no correlation</div>
+  <div class="s67-watch"><b>Watch out:</b> always look for a third variable before claiming cause and effect.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Mean point and line", calc=True, syllabus="3p.s7.SP01 3p.s7.SP04 3p.s7.SP05 3p.s7.SP06") %}
+  <table class="s67-data"><tbody>
+  <tr><th><i>x</i></th><td>2</td><td>4</td><td>5</td><td>7</td><td>9</td><td>11</td></tr>
+  <tr><th><i>y</i></th><td>5</td><td>9</td><td>10</td><td>15</td><td>18</td><td>21</td></tr></tbody></table>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the mean point G.</li>
+  <li><b class="pl">(b)</b>Find <i>r</i> and the regression line.</li>
+  <li><b class="pl">(c)</b>Check that the line passes through G.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(G(6.33,~13)\) (b) \(r\approx 0.996\), \(y = 1.81x+1.55\) (c) the line gives 13.0 at \(x = \bar{x}\), so it passes through G</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">mean point, r and the regression line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\bar{x} = \dfrac{38}{6}\approx 6.33\), \(\bar{y} = \dfrac{78}{6} = 13\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>GDC:</p>
+  <div class="m">\(r\approx 0.996\), \(y\approx 1.807x+1.554\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(1.807\times 6.333+1.554\approx 13.0 = \bar{y}\) ✓</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(G(6.33,~13)\) (b) \(r\approx 0.996\), \(y = 1.81x+1.55\) (c) the line gives 13.0 at \(x = \bar{x}\), so it passes through G</div>
+  <div class="s67-watch"><b>Watch out:</b> keep more decimals in the calculator than you write down.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Interpret the slope", syllabus="3p.s7.SP07") %}
+  <p>For 30 used cars, the regression line for the price <i>y</i> (€) against the mileage <i>x</i> (thousands of km) is \(y = -62x+18\,400\), with \(r = -0.88\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Describe the correlation.</li>
+  <li><b class="pl">(b)</b>Interpret −62 and 18 400 in context.</li>
+  <li><b class="pl">(c)</b>Estimate the price of a car with 50 000 km.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) strong negative (b) −62 € per 1000 km; 18 400 € at 0 km (c) 15 300 €</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">interpreting a regression line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(r = -0.88\): a strong negative linear correlation: cars with more kilometres are cheaper.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Each extra 1000 km goes with a price about 62 € lower; 18 400 € is the predicted price at 0 km.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>50 000 km is <span style="white-space:nowrap"><i>x</i> = 50:</span></p>
+  <div class="m">\(y =\) \(-62\times 50+18\,400 =\) \(15\,300\) €</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) strong negative (b) −62 € per 1000 km; 18 400 € at 0 km (c) 15 300 €</div>
+  <div class="s67-watch"><b>Watch out:</b> the intercept is a prediction at <span style="white-space:nowrap"><i>x</i> = 0,</span> which may lie outside the data.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Predictions", calc=True, syllabus="3p.s7.SP08") %}
+  <p>Use the regression line of question 2.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Estimate <i>y</i> for <span style="white-space:nowrap"><i>x</i> = 8.</span></li>
+  <li><b class="pl">(b)</b>Estimate <i>y</i> for <span style="white-space:nowrap"><i>x</i> = 30.</span> Comment on both estimates.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) about 16.0, reliable (b) about 55.8, an unreliable extrapolation</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">interpolation and extrapolation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(y\approx 1.807\times 8+1.554\approx 16.0\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(y\approx 1.807\times 30+1.554\approx 55.8\)</div></li>
+  <li>
+  <p><span style="white-space:nowrap"><i>x</i> = 8</span> is inside the data \([2,~11]\) and <i>r</i> is very high: reliable. <span style="white-space:nowrap"><i>x</i> = 30</span> is far outside: extrapolation, the trend may not continue.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) about 16.0, reliable (b) about 55.8, an unreliable extrapolation</div>
+  <div class="s67-watch"><b>Watch out:</b> a high <i>r</i> says nothing about what happens outside the data.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Match the r", syllabus="3p.s7.SP05") %}
+  <p>Match each value \(r = 0.95\), \(r = -0.8\), \(r = 0.1\), \(r = -0.3\) to a description, and sketch a possible scatter diagram for each.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>a weak negative correlation</li>
+  <li><b class="pl">(b)</b>points very close to a rising line</li>
+  <li><b class="pl">(c)</b>almost no linear correlation</li>
+  <li><b class="pl">(d)</b>a moderate negative correlation</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(-0.3\) (b) 0.95 (c) 0.1 (d) \(-0.8\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reading r from a description</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Weak negative: \(r = -0.3\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Very close to a rising line: \(r = 0.95\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Almost no linear correlation: \(r = 0.1\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Moderate negative: \(r = -0.8\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(-0.3\) (b) 0.95 (c) 0.1 (d) \(-0.8\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the sign is the direction, the size is the strength.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "From summary statistics", syllabus="3p.s7.SP04") %}
+  <p>For a set of data, \(\bar{x} = 12\), \(\bar{y} = 40\) and the regression line has slope 2.5.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the equation of the line.</li>
+  <li><b class="pl">(b)</b>Predict <i>y</i> for <span style="white-space:nowrap"><i>x</i> = 15.</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(y = 2.5x+10\) (b) 47.5</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the line through the mean point</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The line passes through \(G(12,~40)\):</p>
+  <div class="m">\(p =\) \(\bar{y}-m\bar{x} =\) \(40-2.5\times 12 =\) \(10\), so \(y = 2.5x+10\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(y = 2.5\times 15+10 = 47.5\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(y = 2.5x+10\) (b) 47.5</div>
+  <div class="s67-watch"><b>Watch out:</b> \(p = \bar{y}-m\bar{x}\) because the line goes through the mean point.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "An outlier", calc=True, syllabus="3p.s7.SP05 3p.s7.SP03") %}
+  <table class="s67-data"><tbody>
+  <tr><th><i>x</i></th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+  <tr><th><i>y</i></th><td>3</td><td>5</td><td>7</td><td>9</td><td>11</td><td>13</td><td>15</td><td>40</td></tr></tbody></table>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <i>r</i> and the regression line with all the data.</li>
+  <li><b class="pl">(b)</b>Repeat without the last point.</li>
+  <li><b class="pl">(c)</b>Comment on the effect of the outlier.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(r\approx 0.822\), \(y = 3.92x-4.75\) (b) \(r = 1\), \(y = 2x+1\) (c) the outlier changes both <i>r</i> and the line a lot</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the effect of an outlier</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>GDC with all 8 points:</p>
+  <div class="m">\(r\approx 0.822\), \(y\approx 3.917x-4.75\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Without (8, 40): the points are exactly on a line:</p>
+  <div class="m">\(r = 1\), \(y = 2x+1\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>One point changed the slope from 2 to about 3.9 and lowered <i>r</i> from 1 to 0.82. Check whether it is an error; if it is genuine, report the results with and without it.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(r\approx 0.822\), \(y = 3.92x-4.75\) (b) \(r = 1\), \(y = 2x+1\) (c) the outlier changes both <i>r</i> and the line a lot</div>
+  <div class="s67-watch"><b>Watch out:</b> do not delete an outlier without a reason.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Chocolate and Nobel prizes", syllabus="3p.s7.SP02") %}
+  <p>Across countries, chocolate consumption per person and the number of Nobel prizes per million inhabitants have \(r\approx 0.8\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Does eating chocolate make people win Nobel prizes? Explain.</li>
+  <li><b class="pl">(b)</b>Suggest a hidden variable that could explain the correlation.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) no (b) for example national wealth or education spending</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">correlation without causation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>No: correlation does not show causation, and there is no plausible mechanism.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The wealth of a country: rich countries consume more chocolate and invest more in research and universities.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) no (b) for example national wealth or education spending</div>
+  <div class="s67-watch"><b>Watch out:</b> a strong <i>r</i> between two variables measured across countries is often due to wealth.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Forecasting sales", calc=True, syllabus="3p.s7.SP07 3p.s7.SP08") %}
+  <p>A shop’s yearly sales <i>y</i> (thousands of €), year <span style="white-space:nowrap"><i>x</i> = 1</span> to 6: 120, 135, 149, 166, 180, 195.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <i>r</i> and the regression line \(y = mx+p\). Interpret <i>m</i>.</li>
+  <li><b class="pl">(b)</b>Forecast the sales in year 8.</li>
+  <li><b class="pl">(c)</b>Forecast the sales in year 30. Which forecast do you trust more? Why?</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> \(r\approx 0.9998\), \(y\approx 15.06x+104.8\); the sales grow by about 15 000 € per year <b>(b)</b> about 225 000 € <b>(c)</b> about 557 000 €; year 8 is more reliable</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">forecasting with a regression line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>GDC or spreadsheet:</p>
+  <div class="m">\(r\approx 0.9998\), \(y\approx 15.06x+104.8\)</div></li>
+  <li>
+  <p>The sales grow by about 15 000 € per year.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(y(8)\approx 15.06\times 8+104.8\approx 225\) (thousand €)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(y(30)\approx 15.06\times 30+104.8\approx 557\) (thousand €)</div></li>
+  <li>
+  <p>Trust the year 8 forecast more: it is just beyond the data. Year 30 is 24 years ahead; the market, prices and competition will change.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(r\approx 0.9998\), \(y\approx 15.06x+104.8\); the sales grow by about 15 000 € per year (b) about 225 000 € (c) about 557 000 €; year 8 is more reliable</div>
+  <div class="s67-watch"><b>Watch out:</b> a forecast is an extrapolation: <i>r</i> near 1 does not make a far forecast reliable.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "BAC-style: the value of a car", calc=True, syllabus="3p.s7.SP03 3p.s7.SP04 3p.s7.SP08 3p.s7.SP07") %}
+  <p>The price <i>y</i> (thousands of €) of a car model of age <i>x</i> years:</p>
+  <div class="s67-tscroll"><table class="s67-data"><tbody>
+  <tr><th><i>x</i></th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+  <tr><th><i>y</i></th><td>21.0</td><td>18.2</td><td>16.1</td><td>14.0</td><td>12.4</td><td>10.6</td><td>9.5</td><td>8.1</td></tr></tbody></table></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Describe the scatter diagram.</li>
+  <li><b class="pl">(b)</b>Find the linear regression line and <i>r</i>.</li>
+  <li><b class="pl">(c)</b>Use it to predict the price of a 10-year-old car. Comment on this prediction.</li>
+  <li><b class="pl">(d)</b>Is the linear model suitable for these data? Use <i>r</i> and your answer to (c).</li>
+  <li data-origin="added"><b class="pl">(e)</b>Find the regression line of \(\ln y\) against <i>x</i>, and its <i>r</i>. Write <i>y</i> in the form <span class="s67-nw">\(y = K\,e^{ax}\),</span> and predict the price of a 10-year-old car.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) strong negative, slightly curved (b) \(y\approx-1.81x+21.9\), \(r\approx-0.992\) (c) ≈ 3800 €, unrealistic trend (d) suitable inside the data, not for predictions far beyond 8 years (e) <span class="s67-nw">\(\ln y\approx-0.134x+3.18\),</span> <span class="s67-nw">\(r\approx-0.9996\);</span> <span class="s67-nw">\(y\approx 24.0\,e^{-0.134x}\);</span> about 6300 €</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a linear model and its limits</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A strong negative trend, slightly curved (the price drops by less each year).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(y\approx-1.808x+21.88\), \(r\approx-0.992\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(y(10)\approx-18.08+21.88\approx 3.8\)</div></li>
+  <li>
+  <p>3800 €: the line will reach 0 at about 12 years, which is not realistic: car prices do not fall linearly to zero.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(r\approx-0.992\) is very close to −1: inside the data (1 to 8 years) the line fits the points well, so it is suitable there.</p></li>
+  <li>
+  <p>But the points curve slightly and the line reaches 0 at about 12 years (see (c)): it is not suitable for predictions far beyond 8 years.</p></li>
+  <li class="part" data-origin="added">(e)</li>
+  <li data-origin="added">
+  <p>Enter the points \((x,\ \ln y)\) and use linear regression:</p>
+  <div class="m"><span class="s67-nw">\(\ln y\approx-0.1345x+3.178\),</span> \(r\approx-0.9996\)</div></li>
+  <li data-origin="added">
+  <p>Then <span class="s67-nw">\(y = e^{3.178}\cdot e^{-0.1345x}\approx 24.0\,e^{-0.134x}\).</span> With the unrounded values, <span class="s67-nw">\(y(10)\approx 6.26\):</span> about 6300 €.</p></li>
+  <li data-origin="added">
+  <p>\(|r|\) is closer to 1 than for the linear model: the points \((x,\ \ln y)\) lie closer to a line, and this model never predicts a negative price.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) strong negative, slightly curved (b) \(y\approx-1.81x+21.9\), \(r\approx-0.992\) (c) ≈ 3800 €, unrealistic trend (d) suitable inside the data, not for predictions far beyond 8 years (e) \(y\approx 24.0\,e^{-0.134x}\), about 6300 € at 10 years</div>
+  <div class="s67-watch"><b>Watch out:</b> far outside the data, a straight line can give impossible values, such as a negative price.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m3_s1",)) }}
+{% endblock %}

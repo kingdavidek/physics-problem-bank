@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Linear Models – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Functions and f(x) notation, variables and parameters, the two forms of a straight-line equation, and what the gradient and the intercepts say.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.A13 6p.s4.A12">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Relations and functions</summary>
+  <div class="lesson-section-body">
+    <p>A <strong>relation</strong> links inputs to outputs. It is a <strong>function</strong> when every input has exactly one output. The input x is the <strong>independent variable</strong>; the output y depends on it.</p>
+    <p>On a graph, the <strong>vertical line test</strong> decides: if some vertical line meets the graph twice, it is not the graph of a function. A circle fails the test; a straight line that is not vertical passes it.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(f(x) = 3x - 2\) is the function that multiplies by 3 and then subtracts 2. \(f(4) = 3 \times 4 - 2 = 10\), and its graph is the line \(y = 3x - 2\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>\(f(x) = 5 - 2x\). What is \(f(-3)\)?</p>
+        <button class="btn mcq-btn" data-letter="A">−1</button>
+        <button class="btn mcq-btn" data-letter="B">11</button>
+        <button class="btn mcq-btn" data-letter="C">1</button>
+        <button class="btn mcq-btn" data-letter="D">−11</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A15 6p.s4.A12">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Variables and parameters</summary>
+  <div class="lesson-section-body">
+    <p>In \(y = mx + p\), x and y are <strong>variables</strong>: they change along one line. m and p are <strong>parameters</strong>: fixed for one line, but changing them gives a whole family of lines.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> A taxi charges 4 € plus 2.50 € per kilometre: \(C = 2.5d + 4\). The parameter 4 is the fixed charge and 2.5 the price per kilometre. Another company is another choice of the parameters.</p>
+    </div>
+    <p>In GeoGebra a slider for m or p shows how the line moves as the parameter changes.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Printing n pages costs \(C = 0.15n + 12\) euros. What does the 12 stand for?</p>
+        <button class="btn mcq-btn" data-letter="A">the cost of each page</button>
+        <button class="btn mcq-btn" data-letter="B">the number of pages</button>
+        <button class="btn mcq-btn" data-letter="C">a fixed cost, paid even for 0 pages</button>
+        <button class="btn mcq-btn" data-letter="D">the total cost of the order</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A14 6p.s4.A15">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Two forms of a line: y = mx + p and ax + by + c = 0</summary>
+  <div class="lesson-section-body">
+    <p>Every non-vertical line can be written \(y = mx + p\). The general form \(ax + by + c = 0\) also covers vertical lines (b = 0, such as \(x - 3 = 0\)).</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(2x - 3y + 6 = 0\) gives \(3y = 2x + 6\), so \(y = \frac{2}{3}x + 2\). Back the other way: \(y = \frac{2}{3}x + 2\) times 3 is \(3y = 2x + 6\), so \(2x - 3y + 6 = 0\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>Write \(y = 3x - 5\) in the form \(ax + by + c = 0\).</p>
+        <button class="btn mcq-btn" data-letter="A">\(3x - y - 5 = 0\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(3x + y - 5 = 0\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(3x - y + 5 = 0\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(x - 3y - 5 = 0\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A16 6p.s4.A14">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Gradient, intercepts and zeros</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(m = \frac{y_2 - y_1}{x_2 - x_1}\)</p>
+    <ul>
+      <li>m is the change in y when x goes up by 1: positive lines rise, negative lines fall, a larger \(|m|\) is steeper.</li>
+      <li>p is the <strong>y-intercept</strong>, the value at x = 0.</li>
+      <li>The <strong>zero</strong> (x-intercept) solves \(mx + p = 0\): \(x = -\frac{p}{m}\).</li>
+    </ul>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> Through (1, 4) and (3, 10): \(m = \frac{10 - 4}{3 - 1} = 3\). Then \(4 = 3 \times 1 + p\), so p = 1: the line is \(y = 3x + 1\), and its zero is \(x = -\frac{1}{3}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Which line passes through (2, 1) and (4, 7)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(y = 3x + 1\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(y = 2x - 3\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(y = 3x - 2\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(y = 3x - 5\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.A13" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Linear equations with fractions <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>Multiply every term by the lowest common denominator first; brackets keep each numerator together.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\frac{x + 1}{3} - \frac{x - 2}{4} = 1\). Times 12: \(4(x + 1) - 3(x - 2) = 12\), so \(4x + 4 - 3x + 6 = 12\) and \(x = 2\). Check: \(\frac{3}{3} - \frac{0}{4} = 1\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Solve \(\frac{x}{2} + \frac{x}{3} = 10\).</p>
+        <button class="btn mcq-btn" data-letter="A">2</button>
+        <button class="btn mcq-btn" data-letter="B">12</button>
+        <button class="btn mcq-btn" data-letter="C">30</button>
+        <button class="btn mcq-btn" data-letter="D">6</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.A16 6p.s4.A17" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">6</span>Parallel and perpendicular lines; collinear points <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <ul>
+      <li>Parallel lines have the same gradient: \(m_1 = m_2\).</li>
+      <li>Perpendicular lines have gradients with product −1: \(m_1 \cdot m_2 = -1\), so \(m_2 = -\frac{1}{m_1}\).</li>
+      <li>Three points are <strong>collinear</strong> (on one line) when the gradient from the first to the second equals the gradient from the second to the third.</li>
+    </ul>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> A(0, 1), B(2, 5), C(5, 11): \(m_{AB} = \frac{4}{2} = 2\) and \(m_{BC} = \frac{6}{3} = 2\), so A, B and C are collinear.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Which line is perpendicular to \(y = 2x + 3\)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(y = 2x - 1\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(y = -2x + 3\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(y = -\frac{1}{2}x + 4\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(y = \frac{1}{2}x + 3\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Lines</h4>
+      <ul>
+        <li>\(y = mx + p\) ⇔ \(ax + by + c = 0\)</li>
+        <li>\(m = \frac{y_2 - y_1}{x_2 - x_1}\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Functions</h4>
+      <ul>
+        <li>One output for every input</li>
+        <li>Vertical line test</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Two lines</h4>
+      <ul>
+        <li>Parallel: \(m_1 = m_2\)</li>
+        <li>Perpendicular: \(m_1 m_2 = -1\)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

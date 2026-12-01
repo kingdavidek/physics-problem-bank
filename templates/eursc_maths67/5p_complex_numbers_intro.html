@@ -1,0 +1,518 @@
+{#- 5p_complex_numbers_intro: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_Z1_Complex_Numbers_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-green">
+
+{{ S.hero("The number i, with i² = −1, lets you solve quadratic equations that have no real solutions. How to calculate with a + bi: add, multiply, divide with the conjugate, and solve equations.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Powers of i and the form a + bi", syllabus="5p.s6.AL01", checks=("power_of_i",),
+               graph=("explorer", "ipow", "s6_m5_z1"),
+               caption="Move <i>n</i>, or add 2000 to it. Divide the power by 4: the remainder tells you which of <i>i</i>, −1, −<i>i</i>, 1 the answer is.", open=True) %}
+  <ul>
+  <li>A complex number is written <span style="white-space:nowrap"><i>z</i> = <i>a</i> + <i>bi</i></span>, where <i>a</i> and <i>b</i> are real numbers and <span style="white-space:nowrap"><i>i</i>² = −1</span>.</li>
+  <li><i>a</i> is the <b>real part</b> of <i>z</i> and <i>b</i> is the <b>imaginary part</b>.</li>
+  <li>ℂ is the set of all complex numbers. “Solve in ℂ” means that the solutions may be complex numbers.</li>
+  <li>If you are asked to simplify a power of <i>i</i>: <b>Step 1:</b> divide the power by 4 and find the remainder. <b>Step 2:</b> the answer is <i>i</i> to the power of the remainder (see the box).</li>
+  <li>If two complex numbers are equal, their real parts are equal and their imaginary parts are equal. This gives two equations, for example to find unknown real numbers <i>x</i> and <i>y</i>.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(z = a+bi\):</span> <span style="white-space:nowrap">\(\mathrm{Re}(z) = a\),</span> \(\mathrm{Im}(z) = b\)<br>\(i^0 =\) \(1,~~i^1 =\) \(i,~~i^2 =\) \(-1,~~i^3 =\) <span style="white-space:nowrap">\(-i\),</span> then the pattern repeats<br>\(a+bi = c+di\) means \(a = c\) and \(b = d\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> <span style="white-space:nowrap">\(7 = 4\times 1+3\),</span> so <span style="white-space:nowrap">\(i^7 = i^3 = -i\).</span> And <span style="white-space:nowrap">\(2026 = 4\times 506+2\),</span> so <span style="white-space:nowrap">\(i^{2026} = i^2 = -1\).</span></p>
+  <p><b>Example 2.</b> Find the real numbers <i>x</i> and <i>y</i> with <span style="white-space:nowrap">\((x+2)+(y-1)i = 5-3i\).</span><br>Real parts: <span style="white-space:nowrap">\(x+2 = 5\),</span> so <span style="white-space:nowrap">\(x = 3\).</span> Imaginary parts: <span style="white-space:nowrap">\(y-1 = -3\),</span> so <span style="white-space:nowrap">\(y = -2\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the imaginary part of \(3-2i\) is <span style="white-space:nowrap">\(-2\),</span> not <span style="white-space:nowrap">\(-2i\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Simplify <span style="white-space:nowrap">\(i^{15}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(15 = 4\times 3+3\),</span> so <span style="white-space:nowrap">\(i^{15} = i^3 = -i\).</span></details></li>
+  <li>Find the real numbers <i>x</i> and <i>y</i> such that <span style="white-space:nowrap">\(2x+(y+1)i = 8-3i\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Real parts: <span style="white-space:nowrap">\(2x = 8\),</span> so <span style="white-space:nowrap">\(x = 4\).</span> Imaginary parts: <span style="white-space:nowrap">\(y+1 = -3\),</span> so <span style="white-space:nowrap">\(y = -4\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Adding, subtracting and multiplying", syllabus="5p.s6.AL02", checks=("product",),
+               graph=("explorer", "zops", "s6_m5_z1"),
+               caption="Choose an operation and move the parts of <i>z</i> and <i>w</i>. For a product, expand the brackets, then replace <i>i</i>² by −1.") %}
+  <ul>
+  <li>If you are asked to add or subtract, add or subtract the real parts, then the imaginary parts.</li>
+  <li>If you are asked to multiply: <b>Step 1:</b> expand the brackets as in algebra. <b>Step 2:</b> replace <span style="white-space:nowrap"><i>i</i>²</span> by −1. <b>Step 3:</b> collect the real parts and the imaginary parts, and write the answer in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>.</li>
+  <li>The usual expansions, such as the square of a bracket, still work (see the box).</li>
+  <li data-origin="added">For a higher power, square more than once: <span class="s67-nw">\((1+i)^2 = 1+2i+i^2 = 2i\),</span> so <span class="s67-nw">\((1+i)^4 = (2i)^2 = -4\).</span> Each time, replace \(i^2\) by \(-1\) before you go on.</li>
+  </ul>
+  <div class="s67-key">\((a+bi)+(c+di) =\) \((a+c)+(b+d)i\)<br>\(i^2 = -1\)<br>\((a+bi)^2 =\) \(a^2+2abi+b^2 i^2 =\) \(a^2-b^2+2abi\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(z = 2+3i\) and <span style="white-space:nowrap">\(w = 1-4i\).</span><br>\(z+w = (2+1)+(3-4)i = 3-i\)<br>\(z-w = (2-1)+(3+4)i = 1+7i\)<br><span style="white-space:nowrap">\(zw = 2-8i+3i-12i^2\).</span> Replace \(i^2\) by <span style="white-space:nowrap">\(-1\):</span> <span style="white-space:nowrap">\(zw = 2-5i+12 = 14-5i\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \((2+3i)^2\) is not <span style="white-space:nowrap">\(4+9i^2\).</span> Expand: <span style="white-space:nowrap">\(4+12i+9i^2 = -5+12i\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(z = 3+i\) and <span style="white-space:nowrap">\(w = 2-5i\).</span> Find \(z-w\) and <span style="white-space:nowrap">\(zw\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(z-w =\) \((3-2)+(1+5)i =\) <span class="s67-nw">\(1+6i\).</span> \(zw =\) \(6-15i+2i-5i^2 =\) <span class="s67-nw">\(11-13i\).</span></details></li>
+  <li>Write \((1+3i)^2\) in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>. 
+  <details class="s67-ans"><summary>Answer</summary>\(1+6i+9i^2 =\) \(1+6i-9 =\) <span class="s67-nw">\(-8+6i\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "The conjugate, division and the inverse", syllabus="5p.s6.AL01 5p.s6.AL02", checks=("quotient",),
+               graph=("explorer", "zdiv", "s6_m5_z1"),
+               caption="Move the parts of the top and the bottom, or choose the inverse. Multiplying the top and the bottom by the conjugate of the bottom always makes the bottom real.") %}
+  <ul>
+  <li>The <b>conjugate</b> of <span style="white-space:nowrap"><i>z</i> = <i>a</i> + <i>bi</i></span> is <span style="white-space:nowrap"><i>z̄</i> = <i>a</i> − <i>bi</i></span>: change the sign of the imaginary part.</li>
+  <li>A complex number times its conjugate is always a real number (see the box).</li>
+  <li>If you are asked to write a fraction in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>: <b>Step 1:</b> multiply the top and the bottom by the conjugate of the bottom. <b>Step 2:</b> work out the bottom: it is a real number. <b>Step 3:</b> expand the top. <b>Step 4:</b> divide the real part and the imaginary part by the bottom.</li>
+  <li>The <b>inverse</b> of <i>z</i> is 1 divided by <i>z</i>. Find it in the same way, with 1 on the top.</li>
+  </ul>
+  <div class="s67-key">\(\bar{z} = a-bi\)<br>\(z\bar{z} =\) \((a+bi)(a-bi) =\) \(a^2+b^2\)<br>\(\dfrac{z}{w} = \dfrac{z\,\bar{w}}{w\,\bar{w}}~~(w\ne 0)\)<br>inverse: \(\dfrac{1}{z} =\) \(\dfrac{\bar{z}}{z\bar{z}} =\) \(\dfrac{a-bi}{a^2+b^2}\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Write \(\dfrac{3+4i}{1-2i}\) in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>.<br>Multiply the top and the bottom by <span style="white-space:nowrap">\(1+2i\).</span> Bottom: <span style="white-space:nowrap">\((1-2i)(1+2i) = 1+4 = 5\).</span><br>Top: \((3+4i)(1+2i)\) \(= 3+6i+4i+8i^2\) <span style="white-space:nowrap">\(= -5+10i\).</span> So <span style="white-space:nowrap">\(\dfrac{-5+10i}{5} = -1+2i\).</span></p>
+  <p><b>Example 2.</b> The inverse of <span style="white-space:nowrap">\(2+i\):</span> \(\dfrac{1}{2+i} = \dfrac{2-i}{(2+i)(2-i)}\) <span style="white-space:nowrap">\(= \dfrac{2-i}{5} = 0.4-0.2i\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> finish in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>: write \(\dfrac{-5+10i}{5}\) as <span style="white-space:nowrap">\(-1+2i\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the inverse of \(1+3i\) in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>. 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{1-3i}{(1+3i)(1-3i)} =\) \(\dfrac{1-3i}{10} =\) <span style="white-space:nowrap">\(0.1-0.3i\).</span></details></li>
+  <li>Write \(\dfrac{4-2i}{1+i}\) in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>. 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{(4-2i)(1-i)}{(1+i)(1-i)} =\) \(\dfrac{2-6i}{2} =\) <span style="white-space:nowrap">\(1-3i\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Quadratic equations with a negative discriminant", syllabus="5p.s6.AL03", checks=("negative_discriminant",),
+               graph=("explorer", "cquad", "s6_m5_z1"),
+               caption="Move <i>b</i> and <i>c</i> until the parabola no longer meets the <i>x</i>-axis. Δ becomes negative and the two real roots become two non-real roots, conjugates of each other.") %}
+  <ul>
+  <li>The solutions of a quadratic equation are also called its <b>roots</b>. To solve <span style="white-space:nowrap"><i>az</i>² + <i>bz</i> + <i>c</i> = 0</span>, where the coefficients <i>a</i>, <i>b</i> and <i>c</i> are real, first work out the discriminant Δ.</li>
+  <li>If Δ is negative, there are no real roots, but there are two <b>non-real roots</b> (roots that are not real numbers). They are conjugates of each other, such as <span style="white-space:nowrap">2 + 3<i>i</i></span> and <span style="white-space:nowrap">2 − 3<i>i</i>.</span></li>
+  <li>If Δ &lt; 0: <b>Step 1:</b> change the sign of Δ and take the square root (for Δ = −36 this gives 6). <b>Step 2:</b> put it into the formula in the box, with an <i>i</i> in front of it.</li>
+  <li>If Δ = 0, there is only one root (a double root), and it is a real number.</li>
+  <li>If you are asked to show that a number is a root, put it into the equation and simplify: you must get 0. The other root is its conjugate.</li>
+  <li>If you are asked for a quadratic equation with given roots, multiply out the brackets in the box.</li>
+  </ul>
+  <div class="s67-key">\(\Delta= b^2-4ac\)<br><span style="white-space:nowrap">\(\Delta>0\):</span> two real roots<br><span style="white-space:nowrap">\(\Delta= 0\):</span> one real root<br><span style="white-space:nowrap">\(\Delta&lt;0\):</span> two non-real roots<br><span style="white-space:nowrap">\(\Delta&lt;0\):</span> \(z = \dfrac{-b\pm i\sqrt{-\Delta}}{2a}\)<br>roots \(z_1\) and <span style="white-space:nowrap">\(z_2\):</span> \((z-z_1)(z-z_2) = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve \(z^2-4z+13 = 0\) in ℂ.<br><span style="white-space:nowrap">\(\Delta= 16-52 = -36&lt;0\),</span> and <span style="white-space:nowrap">\(\sqrt{36} = 6\).</span><br><span style="white-space:nowrap">\(z = \dfrac{4\pm 6i}{2} = 2\pm 3i\).</span><br>Check: \((z-2-3i)(z-2+3i)\) \(= (z-2)^2-9i^2\) <span style="white-space:nowrap">\(= z^2-4z+13\).</span> ✓</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the <i>i</i> goes outside the square root: write <span style="white-space:nowrap">\(\dfrac{4\pm 6i}{2}\),</span> not <span style="white-space:nowrap">\(\dfrac{4\pm\sqrt{-36}}{2}\).</span> Then divide both parts by 2<i>a</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \(z^2+6z+10 = 0\) in ℂ. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(\Delta= 36-40 = -4\),</span> so \(z = \dfrac{-6\pm 2i}{2}\) <span style="white-space:nowrap">\(= -3\pm i\).</span></details></li>
+  <li>Find a quadratic equation whose roots are \(1+4i\) and <span style="white-space:nowrap">\(1-4i\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\((z-1-4i)(z-1+4i)\) \(= (z-1)^2-16i^2\) <span style="white-space:nowrap">\(= z^2-2z+17\),</span> so <span style="white-space:nowrap">\(z^2-2z+17 = 0\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Solving equations with z and z̄", syllabus="5p.s6.AL04 5p.s6.AL01", checks=("with_conjugate",),
+               graph=("explorer", "zbar", "s6_m5_z1"),
+               caption="Move the numbers in the equation. Put <i>z</i> = <i>x</i> + <i>yi</i>, then compare the real parts and the imaginary parts: this gives two equations for <i>x</i> and <i>y</i>.") %}
+  <ul>
+  <li>If the equation has <i>z</i> but not <i>z̄</i>: <b>Step 1:</b> get the term with <i>z</i> alone on one side. <b>Step 2:</b> divide by the number in front of <i>z</i>, as in Key idea 3.</li>
+  <li>If the equation has <i>z̄</i>: <b>Step 1:</b> put <span style="white-space:nowrap"><i>z</i> = <i>x</i> + <i>yi</i></span> and <span style="white-space:nowrap"><i>z̄</i> = <i>x</i> − <i>yi</i></span>. <b>Step 2:</b> simplify each side to the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>. <b>Step 3:</b> set the real parts equal and the imaginary parts equal (Key idea 1). <b>Step 4:</b> solve the two equations for <i>x</i> and <i>y</i>.</li>
+  <li>One of the two equations can be quadratic. Then there can be two solutions: give both.</li>
+  </ul>
+  <div class="s67-key">\(z = x+yi,~~\bar{z} = x-yi\)<br>\(z\bar{z} = x^2+y^2\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Solve <span style="white-space:nowrap">\((2-i)z = 4+3i\).</span><br>\(z = \dfrac{4+3i}{2-i}\) \(= \dfrac{(4+3i)(2+i)}{(2-i)(2+i)}\) <span style="white-space:nowrap">\(= \dfrac{5+10i}{5} = 1+2i\).</span></p>
+  <p><b>Example 2.</b> Solve <span style="white-space:nowrap">\(2z-\bar{z} = 3+6i\).</span><br>Put <span style="white-space:nowrap">\(z = x+yi\):</span> <span style="white-space:nowrap">\(2(x+yi)-(x-yi) = x+3yi\).</span><br>Real parts: <span style="white-space:nowrap">\(x = 3\).</span> Imaginary parts: <span style="white-space:nowrap">\(3y = 6\),</span> so <span style="white-space:nowrap">\(y = 2\).</span> So <span style="white-space:nowrap">\(z = 3+2i\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> if the two equations cannot both be true (for example \(x-y = 3\) and \(x-y = 5\)), the equation has no solution.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve <span style="white-space:nowrap">\(z+3\bar{z} = 12+6i\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(x+yi+3x-3yi = 4x-2yi\).</span> Real parts: <span style="white-space:nowrap">\(4x = 12\),</span> so <span style="white-space:nowrap">\(x = 3\).</span> Imaginary parts: <span style="white-space:nowrap">\(-2y = 6\),</span> so <span style="white-space:nowrap">\(y = -3\).</span> So <span style="white-space:nowrap">\(z = 3-3i\).</span></details></li>
+  <li>Solve <span style="white-space:nowrap">\((3+i)z = 10i\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(z =\) \(\dfrac{10i(3-i)}{(3+i)(3-i)} =\) \(\dfrac{10+30i}{10} =\) <span style="white-space:nowrap">\(1+3i\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Powers of i", syllabus="5p.s6.AL01") %}
+  <p>Simplify:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(i^3\)</li>
+  <li><b class="pl">(b)</b>\(i^4\)</li>
+  <li><b class="pl">(c)</b>\(i^{10}\)</li>
+  <li><b class="pl">(d)</b>\(i^{2027}\)</li>
+  <li><b class="pl">(e)</b>\(i+i^2+i^3+i^4\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(-i\) (b) \(1\) (c) \(-1\) (d) \(-i\) (e) \(0\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">divide the power by 4 and use the remainder</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(i^3\)</li>
+  <li>
+  <p>\(i^3 = i^2\times i = -i\)</p></li>
+  <li class="part">(b) \(i^4\)</li>
+  <li>
+  <p>\(i^4 =\) \(i^2\times i^2 =\) \((-1)(-1) =\) \(1\)</p></li>
+  <li class="part">(c) \(i^{10}\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(10 = 4\times 2+2\),</span> so <span style="white-space:nowrap">\(i^{10} = i^2 = -1\).</span></p></li>
+  <li class="part">(d) \(i^{2027}\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(2027 = 4\times 506+3\),</span> so <span style="white-space:nowrap">\(i^{2027} = i^3 = -i\).</span></p></li>
+  <li class="part">(e) \(i+i^2+i^3+i^4\)</li>
+  <li>
+  <p>\(i+(-1)+(-i)+1 = 0\)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(-i\) (b) \(1\) (c) \(-1\) (d) \(-i\) (e) \(0\)</div>
+  <div class="s67-watch"><b>Watch out:</b> use the remainder after dividing by 4, not the last digit: <span style="white-space:nowrap">\(i^{10} = i^2\),</span> not <span style="white-space:nowrap">\(i^0\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Operations", syllabus="5p.s6.AL02") %}
+  <p>\(z = 2-3i\) and <span style="white-space:nowrap">\(w = -1+4i\).</span> Find:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(z+w\)</li>
+  <li><b class="pl">(b)</b>\(z-w\)</li>
+  <li><b class="pl">(c)</b>\(zw\)</li>
+  <li><b class="pl">(d)</b>\(z^2\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(1+i\) (b) \(3-7i\) (c) \(10+11i\) (d) \(-5-12i\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">add, subtract and multiply</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(z = 2-3i\) and <span style="white-space:nowrap">\(w = -1+4i\).</span></p></li>
+  <li class="part">(a) \(z+w\)</li>
+  <li>
+  <p>\((2-1)+(-3+4)i = 1+i\)</p></li>
+  <li class="part">(b) \(z-w\)</li>
+  <li>
+  <p>\((2+1)+(-3-4)i = 3-7i\)</p></li>
+  <li class="part">(c) \(zw\)</li>
+  <li>
+  <p>Expand: \((2-3i)(-1+4i) =\) \(-2+8i+3i-12i^2\)</p></li>
+  <li>
+  <p>Replace \(i^2\) by <span style="white-space:nowrap">\(-1\):</span> \(-2+11i+12 = 10+11i\)</p></li>
+  <li class="part">(d) \(z^2\)</li>
+  <li>
+  <p>Expand: \((2-3i)^2 = 4-12i+9i^2\)</p></li>
+  <li>
+  <p>Replace \(i^2\) by <span style="white-space:nowrap">\(-1\):</span> \(4-12i-9 = -5-12i\)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(1+i\) (b) \(3-7i\) (c) \(10+11i\) (d) \(-5-12i\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b), subtract the whole of <i>w</i>: <span style="white-space:nowrap">\(-3-4 = -7\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "The conjugate", syllabus="5p.s6.AL01 5p.s6.AL02") %}
+  <p><span style="white-space:nowrap">\(z = 2-3i\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span style="white-space:nowrap">\(\bar{z}\),</span> \(z+\bar{z}\) and <span style="white-space:nowrap">\(z-\bar{z}\).</span></li>
+  <li><b class="pl">(b)</b>Find <span style="white-space:nowrap">\(z\bar{z}\).</span></li>
+  <li><b class="pl">(c)</b>Show that \(z\bar{z} = \text{Re}(z)^2+\text{Im}(z)^2\) for every <span style="white-space:nowrap">\(z\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\(\bar{z} = 2+3i\),</span> <span style="white-space:nowrap">\(z+\bar{z} = 4\),</span> \(z-\bar{z} = -6i\) (b) \(13\) (c) shown: \(z\bar{z} = a^2+b^2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the conjugate and z times its conjugate</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Change the sign of the imaginary part: <span style="white-space:nowrap">\(\bar{z} = 2+3i\).</span></p>
+  <p>\(z+\bar{z} = (2-3i)+(2+3i) = 4\)</p>
+  <p>\(z-\bar{z} = (2-3i)-(2+3i) = -6i\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(z\bar{z} = (2-3i)(2+3i)\) \(= 4+6i-6i-9i^2\) \(= 4+9 = 13\)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Write <span style="white-space:nowrap">\(z = a+bi\),</span> so <span style="white-space:nowrap">\(\bar{z} = a-bi\),</span> \(\mathrm{Re}(z) = a\) and <span style="white-space:nowrap">\(\mathrm{Im}(z) = b\).</span></p></li>
+  <li>
+  <p>\(z\bar{z} =\) \((a+bi)(a-bi) =\) \(a^2-abi+abi-b^2 i^2\)</p></li>
+  <li>
+  <p>\(= a^2+b^2 =\) \(\mathrm{Re}(z)^2+\mathrm{Im}(z)^2\)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(\bar{z} = 2+3i\),</span> <span style="white-space:nowrap">\(z+\bar{z} = 4\),</span> \(z-\bar{z} = -6i\) (b) \(13\) (c) shown: \(z\bar{z} = a^2+b^2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> \(z\bar{z}\) is always a real number, so (b) has no <i>i</i> in the answer.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Division", syllabus="5p.s6.AL02 5p.s6.AL01") %}
+  <p>Write in the form <span style="white-space:nowrap">\(a+bi\):</span></p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\dfrac{1}{i}\)</li>
+  <li><b class="pl">(b)</b>\(\dfrac{2+i}{1-i}\)</li>
+  <li><b class="pl">(c)</b>\(\dfrac{5}{3+4i}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(-i\) (b) \(\dfrac{1}{2}+\dfrac{3}{2}i\) (c) \(\dfrac{3}{5}-\dfrac{4}{5}i\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">multiply the top and the bottom by the conjugate of the bottom</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(\dfrac{1}{i}\)</li>
+  <li>
+  <p>The conjugate of \(i\) is <span style="white-space:nowrap">\(-i\).</span></p></li>
+  <li>
+  <p>\(\dfrac{1\times(-i)}{i\times(-i)} =\) \(\dfrac{-i}{-i^2} =\) \(\dfrac{-i}{1} =\) \(-i\)</p></li>
+  <li class="part">(b) \(\dfrac{2+i}{1-i}\)</li>
+  <li>
+  <p>Multiply the top and the bottom by <span style="white-space:nowrap">\(1+i\).</span> Bottom: <span style="white-space:nowrap">\((1-i)(1+i) = 1+1 = 2\).</span></p></li>
+  <li>
+  <p>Top: \((2+i)(1+i) =\) \(2+2i+i+i^2 =\) <span class="s67-nw">\(1+3i\).</span></p></li>
+  <li>
+  <p>\(\dfrac{1+3i}{2} = \dfrac{1}{2}+\dfrac{3}{2}i\)</p></li>
+  <li class="part">(c) \(\dfrac{5}{3+4i}\)</li>
+  <li>
+  <p>Multiply the top and the bottom by <span style="white-space:nowrap">\(3-4i\).</span> Bottom: <span style="white-space:nowrap">\(9+16 = 25\).</span></p></li>
+  <li>
+  <p>\(\dfrac{5(3-4i)}{25} =\) \(\dfrac{3-4i}{5} =\) \(\dfrac{3}{5}-\dfrac{4}{5}i\)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(-i\) (b) \(\dfrac{1}{2}+\dfrac{3}{2}i\) (c) \(\dfrac{3}{5}-\dfrac{4}{5}i\)</div>
+  <div class="s67-watch"><b>Watch out:</b> multiply the top as well as the bottom by the conjugate.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Equal complex numbers", syllabus="5p.s6.AL01") %}
+  <p>Find the real numbers \(a\) and \(b\) such that <span style="white-space:nowrap">\((a+2b)+(2a-b)i = 4+3i\).</span></p>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">\(a = 2\),</span> \(b = 1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">equal real parts and equal imaginary parts</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Real parts: <span style="white-space:nowrap">\(a+2b = 4\).</span> Imaginary parts: <span style="white-space:nowrap">\(2a-b = 3\).</span></p></li>
+  <li>
+  <p>From the second equation, <span style="white-space:nowrap">\(b = 2a-3\).</span></p></li>
+  <li>
+  <p>Substitute: <span style="white-space:nowrap">\(a+2(2a-3) = 4\),</span> so \(5a = 10\) and <span style="white-space:nowrap">\(a = 2\).</span></p></li>
+  <li>
+  <p>Then <span style="white-space:nowrap">\(b = 2\times 2-3 = 1\).</span> Check: \(2+2 = 4\) and <span style="white-space:nowrap">\(4-1 = 3\).</span> ✓</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span style="white-space:nowrap">\(a = 2\),</span> \(b = 1\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Quadratic equations", syllabus="5p.s6.AL03") %}
+  <p>Solve in <span style="white-space:nowrap">\(\mathbb{C}\):</span></p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(z^2+9 = 0\)</li>
+  <li><b class="pl">(b)</b>\(z^2+2z+5 = 0\)</li>
+  <li><b class="pl">(c)</b>\(2z^2-2z+1 = 0\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(z = 3i\) or \(z = -3i\) (b) \(z = -1+2i\) or \(z = -1-2i\) (c) \(z = \dfrac{1}{2}+\dfrac{1}{2}i\) or \(z = \dfrac{1}{2}-\dfrac{1}{2}i\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the formula with a negative discriminant</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(z^2+9 = 0\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(a = 1\),</span> <span style="white-space:nowrap">\(b = 0\),</span> <span style="white-space:nowrap">\(c = 9\):</span> <span style="white-space:nowrap">\(\Delta= 0-36 = -36\),</span> and <span style="white-space:nowrap">\(\sqrt{36} = 6\).</span></p></li>
+  <li>
+  <p>\(z = \dfrac{0\pm 6i}{2} = \pm 3i\)</p></li>
+  <li class="part">(b) \(z^2+2z+5 = 0\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\Delta= 4-20 = -16\),</span> and <span style="white-space:nowrap">\(\sqrt{16} = 4\).</span></p></li>
+  <li>
+  <p>\(z =\) \(\dfrac{-2\pm 4i}{2} =\) \(-1\pm 2i\)</p></li>
+  <li class="part">(c) \(2z^2-2z+1 = 0\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\Delta= 4-8 = -4\),</span> and <span style="white-space:nowrap">\(\sqrt{4} = 2\).</span></p></li>
+  <li>
+  <p>\(z =\) \(\dfrac{2\pm 2i}{4} =\) \(\dfrac{1}{2}\pm\dfrac{1}{2}i\)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(z = 3i\) or \(z = -3i\) (b) \(z = -1+2i\) or \(z = -1-2i\) (c) \(z = \dfrac{1}{2}+\dfrac{1}{2}i\) or \(z = \dfrac{1}{2}-\dfrac{1}{2}i\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (c), <span style="white-space:nowrap">\(2a = 4\),</span> not 2.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "From the roots", syllabus="5p.s6.AL03") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find a quadratic equation with real coefficients whose roots are \(3+2i\) and <span style="white-space:nowrap">\(3-2i\).</span></li>
+  <li><b class="pl">(b)</b>Can a quadratic with real coefficients have roots \(1+i\) and <span style="white-space:nowrap">\(2-i\)?</span> Explain.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(z^2-6z+13 = 0\) (b) no: the roots of such a quadratic are conjugates, and \(2-i\) is not the conjugate of \(1+i\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">multiply out the brackets</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\((z-3-2i)(z-3+2i) =\) \((z-3)^2-(2i)^2\)</p></li>
+  <li>
+  <p>\(= z^2-6z+9+4 = z^2-6z+13\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>With real coefficients, two non-real roots are conjugates of each other (Key idea 4).</p></li>
+  <li>
+  <p>The conjugate of \(1+i\) is <span style="white-space:nowrap">\(1-i\),</span> not <span style="white-space:nowrap">\(2-i\).</span> So the answer is no.</p></li>
+  <li>
+  <p>Check by multiplying out: \((z-1-i)(z-2+i) =\) <span class="s67-nw">\(z^2-3z+3+i\).</span> The number \(3+i\) is not real.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(z^2-6z+13 = 0\) (b) no: the roots of such a quadratic are conjugates, and \(2-i\) is not the conjugate of \(1+i\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <span style="white-space:nowrap">\((2i)^2 = 4i^2 = -4\),</span> so subtracting it gives <span style="white-space:nowrap">\(+4\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "A linear equation", syllabus="5p.s6.AL04 5p.s6.AL02") %}
+  <p>Solve \((1+i)z = 3-i\) and check your answer.</p>
+  {% call S.reveal("Answers") %}<p>\(z = 1-2i\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">get z alone, then divide</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Divide by <span style="white-space:nowrap">\(1+i\):</span> <span style="white-space:nowrap">\(z = \dfrac{3-i}{1+i}\).</span></p></li>
+  <li>
+  <p>Multiply the top and the bottom by <span style="white-space:nowrap">\(1-i\).</span> Bottom: <span style="white-space:nowrap">\((1+i)(1-i) = 2\).</span></p></li>
+  <li>
+  <p>Top: \((3-i)(1-i) =\) \(3-3i-i+i^2 =\) <span class="s67-nw">\(2-4i\).</span> So <span style="white-space:nowrap">\(z = \dfrac{2-4i}{2} = 1-2i\).</span></p></li>
+  <li>
+  <p>Check: \((1+i)(1-2i) =\) \(1-2i+i-2i^2 =\) \(1-i+2 =\) <span style="white-space:nowrap">\(3-i\).</span> ✓</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(z = 1-2i\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "With the conjugate", syllabus="5p.s6.AL04") %}
+  <p>Solve:</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(z+2\bar{z} = 6-i\)</li>
+  <li><b class="pl">(b)</b>\(z\bar{z}+2iz = 8+4i\) (put \(z = x+yi\))</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(z = 2+i\) (b) \(z = 2+(1+\sqrt{5})i\) or \(z = 2+(1-\sqrt{5})i\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">put z = x + yi and compare the parts</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(z+2\bar{z} = 6-i\)</li>
+  <li>
+  <p>Put <span style="white-space:nowrap">\(z = x+yi\):</span> <span style="white-space:nowrap">\(x+yi+2(x-yi) = 3x-yi\).</span></p></li>
+  <li>
+  <p>Real parts: <span style="white-space:nowrap">\(3x = 6\),</span> so <span style="white-space:nowrap">\(x = 2\).</span> Imaginary parts: <span style="white-space:nowrap">\(-y = -1\),</span> so <span style="white-space:nowrap">\(y = 1\).</span></p></li>
+  <li class="part">(b) \(z\bar{z}+2iz = 8+4i\)</li>
+  <li>
+  <p>Put <span style="white-space:nowrap">\(z = x+yi\):</span> \(z\bar{z} = x^2+y^2\) and <span style="white-space:nowrap">\(2iz = 2xi+2yi^2 = -2y+2xi\).</span></p></li>
+  <li>
+  <p>So <span style="white-space:nowrap">\(x^2+y^2-2y+2xi = 8+4i\).</span></p></li>
+  <li>
+  <p>Imaginary parts: <span style="white-space:nowrap">\(2x = 4\),</span> so <span style="white-space:nowrap">\(x = 2\).</span></p></li>
+  <li>
+  <p>Real parts: <span style="white-space:nowrap">\(4+y^2-2y = 8\),</span> so <span style="white-space:nowrap">\(y^2-2y-4 = 0\).</span></p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(\Delta= 4+16 = 20\),</span> so \(y =\) \(\dfrac{2\pm\sqrt{20}}{2} =\) <span style="white-space:nowrap">\(1\pm\sqrt{5}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(z = 2+i\) (b) \(z = 2+(1+\sqrt{5})i\) or \(z = 2+(1-\sqrt{5})i\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the equation for <i>y</i> is quadratic, so there are two solutions.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Checking a root", syllabus="5p.s6.AL03") %}
+  <p><span style="white-space:nowrap">\(P(z) = z^2-2z+2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(1+i\) is a root of <span style="white-space:nowrap">\(P\).</span></li>
+  <li><b class="pl">(b)</b>Deduce the other root without solving.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(P(1+i) = 0\) (b) \(1-i\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">substitute, then use the conjugate</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\((1+i)^2 = 1+2i+i^2 = 2i\)</p></li>
+  <li>
+  <p>\(P(1+i) =\) \(2i-2(1+i)+2 =\) \(2i-2-2i+2 =\) <span style="white-space:nowrap">\(0\),</span> so \(1+i\) is a root.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The coefficients of \(P\) are real, and \(1+i\) is not real, so the other root is its conjugate: <span style="white-space:nowrap">\(1-i\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(P(1+i) = 0\) (b) \(1-i\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "A parameter", syllabus="5p.s6.AL03") %}
+  <p>\(k\) is a real number and <span style="white-space:nowrap">\(z^2+kz+9 = 0\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>For which values of \(k\) does the equation have two non-real roots?</li>
+  <li><b class="pl">(b)</b>Solve the equation for <span style="white-space:nowrap">\(k = 2\).</span></li>
+  <li><b class="pl">(c)</b>Solve the equation for <span style="white-space:nowrap">\(k = 6\).</span> How many roots are there?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(-6&lt;k&lt;6\) (b) \(z = -1+2\sqrt{2}\,i\) or \(z = -1-2\sqrt{2}\,i\) (c) one root, \(z = -3\) (real)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the sign of the discriminant</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(\Delta=\) \(k^2-4\times 1\times 9 =\) <span style="white-space:nowrap">\(k^2-36\).</span></p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>Two non-real roots when <span style="white-space:nowrap">\(\Delta&lt;0\):</span> <span style="white-space:nowrap">\(k^2&lt;36\),</span> so <span style="white-space:nowrap">\(-6&lt;k&lt;6\):</span> <i>k</i> is in the interval <span style="white-space:nowrap">\(]-6,6[\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(k = 2\):</span> <span style="white-space:nowrap">\(\Delta= 4-36 = -32\),</span> and <span style="white-space:nowrap">\(\sqrt{32} = 4\sqrt{2}\).</span></p></li>
+  <li>
+  <p>\(z =\) \(\dfrac{-2\pm 4\sqrt{2}\,i}{2} =\) \(-1\pm 2\sqrt{2}\,i\)</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(k = 6\):</span> <span style="white-space:nowrap">\(\Delta= 36-36 = 0\),</span> so there is only one root.</p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(z^2+6z+9 = (z+3)^2 = 0\),</span> so <span style="white-space:nowrap">\(z = -3\),</span> a real number.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(-6&lt;k&lt;6\) (b) \(z = -1+2\sqrt{2}\,i\) or \(z = -1-2\sqrt{2}\,i\) (c) one root, \(z = -3\) (real)</div>
+  <div class="s67-watch"><b>Watch out:</b> \(k^2&lt;36\) means <span style="white-space:nowrap">\(-6&lt;k&lt;6\),</span> not just <span style="white-space:nowrap">\(k&lt;6\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: algebra in ℂ", syllabus="5p.s6.AL02 5p.s6.AL03 5p.s6.AL04") %}
+  <p>\(z_1 = 1+2i\) and <span style="white-space:nowrap">\(z_2 = 3-i\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write <span style="white-space:nowrap">\(z_1+z_2\),</span> \(z_1 z_2\) and \(\dfrac{z_1}{z_2}\) in the form <span style="white-space:nowrap">\(a+bi\).</span></li>
+  <li><b class="pl">(b)</b>Show that \(z_1\) is a root of <span style="white-space:nowrap">\(z^2-2z+5 = 0\),</span> and give the other root.</li>
+  <li><b class="pl">(c)</b>Find the real numbers \(p\) and \(q\) such that \(z_2\) is a root of <span style="white-space:nowrap">\(z^2+pz+q = 0\).</span></li>
+  <li><b class="pl">(d)</b>Write \(w = \dfrac{z_1^2}{z_2}\) in the form <span style="white-space:nowrap">\(a+bi\).</span></li>
+  <li><b class="pl">(e)</b>Show that the equation \(z+i\bar{z} = z_1\) has no solution.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\(4+i\),</span> <span style="white-space:nowrap">\(5+5i\),</span> \(\dfrac{1}{10}+\dfrac{7}{10}i\) (b) the other root is \(1-2i\) (c) <span style="white-space:nowrap">\(p = -6\),</span> \(q = 10\) (d) \(w = -\dfrac{13}{10}+\dfrac{9}{10}i\) (e) no solution</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">operations, roots and an equation with the conjugate</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(z_1 = 1+2i\) and <span style="white-space:nowrap">\(z_2 = 3-i\).</span></p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>\(z_1+z_2 = 4+i\)</p>
+  <p>\(z_1 z_2 = 3-i+6i-2i^2 = 5+5i\)</p>
+  <p>\(\dfrac{z_1}{z_2} = \dfrac{(1+2i)(3+i)}{(3-i)(3+i)}\) \(= \dfrac{3+i+6i+2i^2}{10}\) \(= \dfrac{1+7i}{10} =\) \(\dfrac{1}{10}+\dfrac{7}{10}i\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\((1+2i)^2 = 1+4i+4i^2 = -3+4i\)</p></li>
+  <li>
+  <p>\(-3+4i-2(1+2i)+5 =\) \(-3+4i-2-4i+5 =\) <span style="white-space:nowrap">\(0\),</span> so \(z_1\) is a root.</p></li>
+  <li>
+  <p>The coefficients are real, so the other root is the conjugate <span style="white-space:nowrap">\(1-2i\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Put \(z_2\) into the equation: <span style="white-space:nowrap">\((3-i)^2 = 9-6i+i^2 = 8-6i\).</span></p></li>
+  <li>
+  <p>\(8-6i+p(3-i)+q =\) \((8+3p+q)+(-6-p)i =\) \(0\)</p></li>
+  <li>
+  <p>Imaginary parts: <span style="white-space:nowrap">\(-6-p = 0\),</span> so <span style="white-space:nowrap">\(p = -6\).</span> Real parts: <span style="white-space:nowrap">\(8-18+q = 0\),</span> so <span style="white-space:nowrap">\(q = 10\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>From (b), <span style="white-space:nowrap">\(z_1^2 = -3+4i\).</span></p></li>
+  <li>
+  <p>\(w =\) \(\dfrac{-3+4i}{3-i} =\) \(\dfrac{(-3+4i)(3+i)}{10}\) \(= \dfrac{-9-3i+12i+4i^2}{10}\) \(= \dfrac{-13+9i}{10}\)</p></li>
+  <li>
+  <p>\(w = -\dfrac{13}{10}+\dfrac{9}{10}i\)</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Put <span style="white-space:nowrap">\(z = x+yi\):</span> \(x+yi+i(x-yi) =\) \(x+yi+xi-yi^2 =\) <span style="white-space:nowrap">\((x+y)+(x+y)i\).</span></p></li>
+  <li>
+  <p>Real parts: <span style="white-space:nowrap">\(x+y = 1\).</span> Imaginary parts: <span style="white-space:nowrap">\(x+y = 2\).</span></p></li>
+  <li>
+  <p>These cannot both be true, so the equation has no solution.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(4+i\),</span> <span style="white-space:nowrap">\(5+5i\),</span> \(\dfrac{1}{10}+\dfrac{7}{10}i\) (b) the other root is \(1-2i\) (c) <span style="white-space:nowrap">\(p = -6\),</span> \(q = 10\) (d) \(w = -\dfrac{13}{10}+\dfrac{9}{10}i\) (e) no solution</div>
+  <div class="s67-watch"><b>Watch out:</b> in (c), <i>p</i> and <i>q</i> are real, so you may set the real parts and the imaginary parts equal to 0.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_z1",)) }}
+{% endblock %}

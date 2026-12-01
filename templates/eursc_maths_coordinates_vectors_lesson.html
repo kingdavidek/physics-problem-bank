@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Coordinates and Vectors – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Coordinates in a frame (O, I, J), free vectors and how to add, subtract and multiply them, collinear vectors, and the transformations that keep equal vectors equal.") }}
+
+<details class="lesson-section" open data-syllabus="6p.s4.G07">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Coordinates in a frame (O, I, J)</summary>
+  <div class="lesson-section-body">
+    <p>A frame is an origin O and two points I and J not on one line with O. Every point M has one pair of numbers (x, y) with</p>
+    <p class="lesson-callout lesson-callout--formula">\(\overrightarrow{OM} = x \cdot \overrightarrow{OI} + y \cdot \overrightarrow{OJ}\)</p>
+    <p>In the usual frame OI and OJ are perpendicular and of length 1, but the definition works for any frame: the axes may be oblique and the units different.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>In the frame (O, I, J), \(\overrightarrow{OM} = 3\overrightarrow{OI} - 2\overrightarrow{OJ}\). What are the coordinates of M?</p>
+        <button class="btn mcq-btn" data-letter="A">(3, −2)</button>
+        <button class="btn mcq-btn" data-letter="B">(−2, 3)</button>
+        <button class="btn mcq-btn" data-letter="C">(3, 2)</button>
+        <button class="btn mcq-btn" data-letter="D">(1, 1)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.G08">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Free vectors: sum and difference</summary>
+  <div class="lesson-section-body">
+    <p>A vector has a direction, a sense and a length, but no fixed place: every arrow with the same three is the same vector. The <strong>zero vector</strong> \(\overrightarrow{AA}\) has length 0; the <strong>opposite</strong> of \(\overrightarrow{AB}\) is \(\overrightarrow{BA} = -\overrightarrow{AB}\).</p>
+    <p class="lesson-callout lesson-callout--formula">\(\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}\) &nbsp;·&nbsp; \(\overrightarrow{AB} - \overrightarrow{AC} = \overrightarrow{CB}\)</p>
+    <p>To add, put the arrows head to tail. To subtract, add the opposite.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Simplify \(\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CD}\).</p>
+        <button class="btn mcq-btn" data-letter="A">\(\overrightarrow{DA}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\overrightarrow{AD}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\overrightarrow{AC}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\vec{0}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.G08">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Multiples, linear combinations and collinear vectors</summary>
+  <div class="lesson-section-body">
+    <p>\(k\vec{u}\) has the direction of \(\vec{u}\), length \(|k|\) times as long, and the opposite sense when k is negative. A sum such as \(2\vec{u} - 3\vec{v}\) is a <strong>linear combination</strong>.</p>
+    <p>Two vectors are <strong>collinear</strong> when one is a multiple of the other. Then:</p>
+    <ul>
+      <li>\(\overrightarrow{AB} = k\overrightarrow{CD}\) means the lines AB and CD are parallel (or the same line);</li>
+      <li>\(\overrightarrow{AC} = k\overrightarrow{AB}\) means A, B and C lie on one line.</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>\(\overrightarrow{AB} = 3\vec{u}\) and \(\overrightarrow{CD} = -6\vec{u}\). Which is true?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\overrightarrow{AB} = \overrightarrow{CD}\)</button>
+        <button class="btn mcq-btn" data-letter="B">AB is perpendicular to CD</button>
+        <button class="btn mcq-btn" data-letter="C">the lines AB and CD are parallel</button>
+        <button class="btn mcq-btn" data-letter="D">\(\overrightarrow{CD}\) is twice \(\overrightarrow{AB}\), in the same sense</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.G08">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Equal vectors and parallelograms</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(\overrightarrow{AB} = \overrightarrow{CD} \iff \overrightarrow{AC} = \overrightarrow{BD}\)</p>
+    <p><strong>Why.</strong> \(\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{BC}\) and \(\overrightarrow{BD} = \overrightarrow{BC} + \overrightarrow{CD}\). These are equal exactly when \(\overrightarrow{AB} = \overrightarrow{CD}\). When the four points are not on one line, ABDC is then a parallelogram.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>\(\overrightarrow{PQ} = \overrightarrow{RS}\). Which is also true?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\overrightarrow{PS} = \overrightarrow{QR}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\overrightarrow{PQ} = \overrightarrow{SR}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\overrightarrow{PR} = \overrightarrow{SQ}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\overrightarrow{PR} = \overrightarrow{QS}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.G09">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Transformations and vectors</summary>
+  <div class="lesson-section-body">
+    <p>Parallel projections, translations, enlargements and half turns all send equal vectors to equal vectors:</p>
+    <ul>
+      <li>a translation sends \(\overrightarrow{AB}\) to \(\overrightarrow{AB}\) itself;</li>
+      <li>an enlargement with factor k sends it to \(k\overrightarrow{AB}\), so a half turn (k = −1) sends it to \(-\overrightarrow{AB}\);</li>
+      <li>an <strong>isometry</strong> (translation, rotation, reflection) keeps every length.</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>A half turn maps A to A′ and B to B′. What is \(\overrightarrow{A'B'}\)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(-\overrightarrow{AB}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\overrightarrow{AB}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(2\overrightarrow{AB}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\vec{0}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Frame</h4>
+      <ul>
+        <li>\(\overrightarrow{OM} = x\overrightarrow{OI} + y\overrightarrow{OJ}\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Vectors</h4>
+      <ul>
+        <li>\(\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}\)</li>
+        <li>\(\overrightarrow{BA} = -\overrightarrow{AB}\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Collinear</h4>
+      <ul>
+        <li>\(\vec{v} = k\vec{u}\): parallel lines</li>
+        <li>\(\overrightarrow{AB} = \overrightarrow{CD} \iff \overrightarrow{AC} = \overrightarrow{BD}\)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

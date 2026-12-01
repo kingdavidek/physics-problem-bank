@@ -1,0 +1,354 @@
+{#- 5p_rational_functions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F7_Rational_Functions_Inequalities_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson">
+
+{{ S.hero("How to find the domain, the asymptotes and the intercepts of a rational function, where two graphs meet and which one is higher, how to solve inequalities with a fraction using a sign table, and how to draw a table of variations.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Rational functions y = (ax + b)/(cx + d): domain, asymptotes and intercepts", syllabus="5p.s6.AN08 5p.s6.AN17 5p.s6.AN04", checks=("rational_features",),
+               graph=("explorer", "rational", "s6_m5_f7"),
+               caption="Change <i>a</i>, <i>b</i>, <i>c</i> and <i>d</i> and watch the dashed asymptotes move. The readout works out the domain, the asymptotes and the intercepts from the numbers.", open=True) %}
+  <p>If you are asked about the graph of a rational function <span style="white-space:nowrap">f(x) = (ax + b)/(cx + d)</span>:</p>
+  <ul>
+  <li><b>Step 1:</b> find the x-value where the denominator is 0. The domain is every x except this value.</li>
+  <li><b>Step 2:</b> the vertical asymptote is the vertical line through this x-value. Near it, the graph shoots up or down.</li>
+  <li><b>Step 3:</b> for the horizontal asymptote, divide the number in front of x in the numerator by the number in front of x in the denominator. Far to the left and right, the graph gets close to this line.</li>
+  <li><b>Step 4:</b> for the x-intercept (also called the zero), set the numerator equal to 0. For the y-intercept, work out f(0).</li>
+  </ul>
+  <div class="s67-key">\(f(x) = \frac{ax+b}{cx+d}\)   (\(c\ne 0\), and f is not a constant)<br>vertical asymptote: \(cx+d = 0\), so \(x = -\frac{d}{c}\)<br>horizontal asymptote: \(y = \frac{a}{c}\)<br>x-intercept: \(ax+b = 0\)<br>y-intercept: \(\left( 0,\frac{b}{d}\right)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = \frac{x-1}{x-2}\).</p>
+  <p>Step 1: \(x-2 = 0\) at \(x = 2\). The domain is every x except 2, that is \(\mathbb{R}\setminus\{2\}\).</p>
+  <p>Step 2: the vertical asymptote is \(x = 2\). Step 3: the horizontal asymptote is \(y = \frac{1}{1} = 1\).</p>
+  <p>Step 4: \(x-1 = 0\) gives the x-intercept \((1,0)\). \(f(0) = \frac{-1}{-2} = \frac{1}{2}\), so the y-intercept is \(\left( 0,\frac{1}{2}\right)\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the horizontal asymptote uses the numbers in front of x, \(\frac{a}{c}\). The constants give \(\frac{b}{d}\), which is the y-intercept.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give the domain, the asymptotes and the intercepts of \(f(x) = \frac{3x-6}{x+4}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x+4 = 0\) at \(x = -4\): the domain is every x except −4. Asymptotes \(x = -4\) and \(y = \frac{3}{1} = 3\). \(3x-6 = 0\) gives \((2,0)\); \(f(0) = \frac{-6}{4} = -\frac{3}{2}\), so \(\left( 0,-\frac{3}{2}\right)\).</details></li>
+  <li>Find the asymptotes of \(g(x) = \frac{1-2x}{2x+3}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(2x+3 = 0\) at \(x = -\frac{3}{2}\), so \(x = -\frac{3}{2}\). The number in front of x on top is −2, so \(y = \frac{-2}{2} = -1\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Where two graphs meet, and solving f(x) > g(x)", syllabus="5p.s6.AN04", checks=("meet_inequality",),
+               graph=("explorer", "meet", "s6_m5_f7"),
+               caption="The line is <i>g</i>(<i>x</i>) = <i>x</i> + <i>p</i>. Choose an inequality and move <i>x</i>: the gap between the graphs is green where the inequality is true and orange where it is false. The thick bar on the <i>x</i>-axis is the solution.") %}
+  <p>If you are asked where the graphs of f and g meet:</p>
+  <ul>
+  <li><b>Step 1:</b> set f(x) = g(x) and get 0 on one side. <b>Step 2:</b> solve the equation (factorise, or use the quadratic formula).</li>
+  <li><b>Step 3:</b> put each x into f or g to get the y-coordinate.</li>
+  </ul>
+  <p>If you are asked to solve f(x) &gt; g(x), find where the graph of f is above the graph of g:</p>
+  <ul>
+  <li><b>Step 1:</b> get 0 on one side, so that you study the sign of <span class="s67-nw"><i>f</i>(<i>x</i>) − <i>g</i>(<i>x</i>).</span></li>
+  <li><b>Step 2:</b> if this is a quadratic, find its <i>x</i>-intercepts and use the box. For &lt; and &gt; the <i>x</i>-intercepts are not included; for ≤ and ≥ they are.</li>
+  <li>If you multiply or divide both sides by a negative number, turn the inequality sign round.</li>
+  </ul>
+  <div class="s67-key">meeting points: solve \(f(x) = g(x)\)<br>\(f(x)>g(x)\) means \(f(x)-g(x)>0\)<br>quadratic with \(a>0\) and x-intercepts \(x_1&lt;x_2\):<br>positive for \(x&lt;x_1\) or \(x>x_2\), negative for \(x_1&lt;x&lt;x_2\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(f(x) = x^2-2x-1\) and \(g(x) = x+3\).</p>
+  <p>Meet: \(x^2-2x-1 = x+3\), so \(x^2-3x-4 = 0\), so \((x+1)(x-4) = 0\): \(x = -1\) or \(x = 4\).</p>
+  <p>\(g(-1) = 2\) and \(g(4) = 7\), so the graphs meet at \((-1,2)\) and \((4,7)\).</p>
+  <p>\(f(x)>g(x)\) means \((x+1)(x-4)>0\). Here \(a = 1>0\), so it is positive outside the x-intercepts: \(x\in\,]-\infty,-1[\,\cup\,]4,+\infty[\).</p>
+  <p><b>Example 2.</b> \(5-3x>11\) gives \(-3x>6\). Divide by −3 and turn the sign round: \(x&lt;-2\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> give both coordinates of each meeting point, not only x.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where \(y = x^2\) and \(y = 2x+3\) meet, then solve \(x^2&lt;2x+3\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x^2-2x-3 =\) \((x-3)(x+1) =\) \(0\): the points are \((-1,1)\) and \((3,9)\). The quadratic is negative between its x-intercepts: \(x\in\,]-1,3[\).</details></li>
+  <li>Solve \(x^2+x-6\le 0\). 
+  <details class="s67-ans"><summary>Answer</summary>\((x+3)(x-2)\le 0\). Between the x-intercepts, and they are included: \(x\in[-3,2]\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Solving inequalities with a fraction: the sign table", syllabus="5p.s6.AN04", checks=("fraction_inequality",),
+               graph=("explorer", "signtab", "s6_m5_f7"),
+               caption="Solve (<i>x</i> + <i>p</i>)/(<i>x</i> + <i>q</i>) compared with <i>k</i>: change <i>p</i>, <i>q</i> and <i>k</i> and choose the inequality. The graph shows the one-fraction form, green where it has the sign you need; the thick bar is the solution.") %}
+  <p>If you are asked to solve an inequality with x in the denominator:</p>
+  <ul>
+  <li><b>Step 1:</b> get 0 on one side.</li>
+  <li><b>Step 2:</b> write the other side as one fraction, and factorise the numerator and the denominator if you can.</li>
+  <li><b>Step 3:</b> make a sign table with the x-values where the numerator is 0 and where the denominator is 0.</li>
+  <li><b>Step 4:</b> choose the intervals with the sign you need. For ≤ and ≥, include the x-values where the numerator is 0. Never include an x-value where the denominator is 0.</li>
+  </ul>
+  <div class="s67-key">\(\frac{A}{B}>0\): A and B have the same sign<br>\(\frac{A}{B}&lt;0\): A and B have opposite signs</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve \(\frac{x-4}{x+1}\ge 3\).</p>
+  <p>Step 1: \(\frac{x-4}{x+1}-3\ge 0\).</p>
+  <p>Step 2: \(\frac{x-4-3(x+1)}{x+1}\ge 0\), so \(\frac{-2x-7}{x+1}\ge 0\).</p>
+  <p>Step 3: the numerator is 0 at \(x = -3.5\), the denominator at \(x = -1\).</p>
+  <table class="s67-data s67-sign" style="width:100%"><tbody>
+  <tr><th>\(x\)</th><td></td><td>\(-3.5\)</td><td></td><td>\(-1\)</td><td></td></tr>
+  <tr><th>\(-2x-7\)</th><td>+</td><td>0</td><td>−</td><td>−</td><td>−</td></tr>
+  <tr><th>\(x+1\)</th><td>−</td><td>−</td><td>−</td><td>0</td><td>+</td></tr>
+  <tr><th>fraction</th><td>−</td><td>0</td><td>+</td><td>‖</td><td>−</td></tr></tbody></table>
+  <p>Step 4: the fraction is positive or 0 for \(x\in[-3.5,-1[\). −3.5 is included (the fraction is 0); −1 is not (the denominator is 0).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> never multiply both sides by the denominator. It can be negative, and then the inequality sign would turn round.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \(\frac{2x-6}{x+5}>0\). 
+  <details class="s67-ans"><summary>Answer</summary>The numerator is 0 at \(x = 3\), the denominator at \(x = -5\). Same signs outside these values: \(x\in\,]-\infty,-5[\,\cup\,]3,+\infty[\).</details></li>
+  <li>Solve \(\frac{x}{x-4}\le 1\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\frac{x}{x-4}-1 =\) \(\frac{x-(x-4)}{x-4} =\) \(\frac{4}{x-4}\le 0\). The numerator 4 is never 0, so the denominator must be negative: \(x\in\,]-\infty,4[\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Tables of variations: where a function increases and decreases", syllabus="5p.s6.AN17 5p.s6.AN08", checks=("variation",),
+               graph=("explorer", "vary", "s6_m5_f7"),
+               caption="Choose a type of function and change <i>h</i>, <i>k</i> and <i>a</i> (or <i>m</i>). The graph is green where it increases and orange where it decreases; the readout gives the table of variations.") %}
+  <ul>
+  <li>A <b>table of variations</b> shows, from left to right, where a function increases (↗) and where it decreases (↘).</li>
+  <li>In the top row, write the important x-values: the ends of the domain, the vertex, and any vertical asymptote. In the bottom row, write the arrows and the values of f at these x-values.</li>
+  <li>A double bar ‖ marks an x-value where f is not defined, such as a vertical asymptote.</li>
+  <li>If you are asked for a table of variations without derivatives: <b>Step 1:</b> write the function in one of the forms in the box (for a quadratic, complete the square, see the lesson on graph transformations). <b>Step 2:</b> read the arrows from the box.</li>
+  </ul>
+  <div class="s67-key">
+  <table class="s67-data" style="margin:2px 0;width:100%"><tbody>
+  <tr><th>function</th><th></th><th>variation</th></tr>
+  <tr><td rowspan="2">\(a(x-h)^2+k\)</td><td>\(a>0\)</td><td>↘ to the minimum <i>k</i> at <i>x</i> = <i>h</i>, then ↗</td></tr>
+  <tr><td>\(a&lt;0\)</td><td>↗ to the maximum <i>k</i> at <i>x</i> = <i>h</i>, then ↘</td></tr>
+  <tr><td rowspan="2">\(\frac{m}{x-h}+k\)</td><td>\(m>0\)</td><td>↘ on each branch, ‖ at <i>x</i> = <i>h</i></td></tr>
+  <tr><td>\(m&lt;0\)</td><td>↗ on each branch, ‖ at <i>x</i> = <i>h</i></td></tr>
+  <tr><td rowspan="2">\(a\sqrt{x-h}+k\)</td><td>\(a>0\)</td><td>↗ from <i>k</i> at <i>x</i> = <i>h</i></td></tr>
+  <tr><td>\(a&lt;0\)</td><td>↘ from <i>k</i> at <i>x</i> = <i>h</i></td></tr></tbody></table></div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(f(x) = 2(x+1)^2-3\): here \(a = 2>0\), \(h = -1\), \(k = -3\).</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><td>\(-\infty\)</td><td></td><td>\(-1\)</td><td></td><td>\(+\infty\)</td></tr>
+  <tr><th>\(f\)</th><td></td><td>↘</td><td>\(-3\)</td><td>↗</td><td></td></tr></tbody></table>
+  <p>f decreases on \(]-\infty,-1]\) to the minimum −3, then increases on \([-1,+\infty[\).</p>
+  <p><b>Example 2.</b> \(g(x) = \frac{-2}{x-3}\): here \(m = -2&lt;0\), \(h = 3\). The domain is every x except 3.</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><td>\(-\infty\)</td><td></td><td>\(3\)</td><td></td><td>\(+\infty\)</td></tr>
+  <tr><th>\(g\)</th><td></td><td>↗</td><td>‖</td><td>↗</td><td></td></tr></tbody></table>
+  <p>g increases on \(]-\infty,3[\) and on \(]3,+\infty[\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\frac{1}{x}\) decreases on each branch, but not on its whole domain: \(-1&lt;1\), yet \(\frac{1}{-1}&lt;\frac{1}{1}\). Describe each branch on its own.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Draw a table of variations for \(f(x) = x^2+6x\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x^2+6x = (x+3)^2-9\), and \(a = 1>0\). f decreases on \(]-\infty,-3]\) to the minimum −9 at \(x = -3\), then increases on \([-3,+\infty[\).</details></li>
+  <li>Draw a table of variations for \(y = -\sqrt{x+2}\). 
+  <details class="s67-ans"><summary>Answer</summary>The domain is \([-2,+\infty[\). Here \(a = -1&lt;0\), so y starts at 0 when \(x = -2\) and decreases on \([-2,+\infty[\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Inequalities", syllabus="5p.s6.AN04") %}
+  <p>Solve each inequality.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(3-2x\le 9\)</li>
+  <li><b class="pl">(b)</b>\(x^2-5x+6\ge 0\)</li>
+  <li><b class="pl">(c)</b>\(\frac{x+1}{x-3}&lt;0\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(x\in[-3,+\infty[\) (b) \(x\in\,]-\infty,2]\,\cup\,[3,+\infty[\) (c) \(x\in\,]-1,3[\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">linear, quadratic, sign table</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(3-2x\le 9\)</li>
+  <li>
+  <p>Subtract 3 from both sides: \(-2x\le 6\).</p></li>
+  <li>
+  <p>Divide by −2 and turn the sign round: \(x\ge-3\), so \(x\in[-3,+\infty[\).</p></li>
+  <li class="part">(b) \(x^2-5x+6\ge 0\)</li>
+  <li>
+  <p>Factorise: \((x-2)(x-3)\ge 0\). The x-intercepts are 2 and 3.</p></li>
+  <li>
+  <p>\(a = 1>0\), so the quadratic is positive outside the x-intercepts. For ≥ they are included: \(x\in\,]-\infty,2]\,\cup\,[3,+\infty[\).</p></li>
+  <li class="part">(c) \(\frac{x+1}{x-3}&lt;0\)</li>
+  <li>
+  <p>0 is already on one side. The numerator is 0 at \(x = -1\), the denominator at \(x = 3\).</p></li>
+  <li>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><td></td><td>\(-1\)</td><td></td><td>\(3\)</td><td></td></tr>
+  <tr><th>\(x+1\)</th><td>−</td><td>0</td><td>+</td><td>+</td><td>+</td></tr>
+  <tr><th>\(x-3\)</th><td>−</td><td>−</td><td>−</td><td>0</td><td>+</td></tr>
+  <tr><th>fraction</th><td>+</td><td>0</td><td>−</td><td>‖</td><td>+</td></tr></tbody></table></li>
+  <li>
+  <p>The fraction is negative between the two values: \(x\in\,]-1,3[\). −1 is not included (the sign is strict) and 3 is never included (the denominator is 0).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (a), dividing by −2 turns ≤ into ≥.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Where two graphs meet", syllabus="5p.s6.AN04") %}
+  <p>Let \(f(x) = x^2-1\) and \(g(x) = x+1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the coordinates of the point(s) where the graphs of \(f\) and \(g\) meet.</li>
+  <li><b class="pl">(b)</b>Check your answer against the graph below.</li></ul>
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/5p_rational_functions_q2.svg' %}</figure>
+  {% call S.reveal("Answers") %}<p>(a) \((-1,0)\) and \((2,3)\) (b) the graph agrees</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solve f(x) = g(x)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Set \(f(x) = g(x)\): \(x^2-1 = x+1\), so \(x^2-x-2 = 0\).</p></li>
+  <li>
+  <p>Factorise: \((x-2)(x+1) = 0\), so \(x = 2\) or \(x = -1\).</p></li>
+  <li>
+  <p>Put each x into g: \(g(2) = 3\) and \(g(-1) = 0\). The graphs meet at \((-1,0)\) and \((2,3)\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>On the graph, the line and the parabola cross at the grid points \((-1,0)\), which is on the x-axis, and \((2,3)\). This agrees with (a).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "A rational function", syllabus="5p.s6.AN08 5p.s6.AN17 5p.s6.AN04") %}
+  <p>Let \(f(x) = \frac{2x+1}{x-3}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>State the domain of \(f\).</li>
+  <li><b class="pl">(b)</b>Find the equations of the vertical and horizontal asymptotes.</li>
+  <li><b class="pl">(c)</b>Find the x- and y-intercepts.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\mathbb{R}\setminus\{3\}\) (b) \(x = 3\) and \(y = 2\) (c) \(\left( -\frac{1}{2},0\right)\) and \(\left( 0,-\frac{1}{3}\right)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">domain, asymptotes, intercepts</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x-3 = 0\) at \(x = 3\). The domain is every x except 3, that is \(\mathbb{R}\setminus\{3\}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Vertical asymptote: \(x = 3\).</p></li>
+  <li>
+  <p>Horizontal asymptote: the numbers in front of x are 2 and 1, so \(y = \frac{2}{1} = 2\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>x-intercept: \(2x+1 = 0\) gives \(x = -\frac{1}{2}\), so \(\left( -\frac{1}{2},0\right)\).</p></li>
+  <li>
+  <p>y-intercept: \(f(0) = \frac{1}{-3} = -\frac{1}{3}\), so \(\left( 0,-\frac{1}{3}\right)\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "A rational inequality", syllabus="5p.s6.AN04 5p.s6.AN17") %}
+  <p>Let \(f(x) = \frac{x+2}{x-1}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the domain, the asymptotes and the intercepts of the graph.</li>
+  <li><b class="pl">(b)</b>Solve \(f(x)\le 2\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) domain <span class="s67-nw">\(\mathbb{R}\setminus\{1\}\);</span> asymptotes \(x = 1\) and <span class="s67-nw">\(y = 1\);</span> intercepts \((-2,0)\) and \((0,-2)\) (b) \(x\in\,]-\infty,1[\,\cup\,[4,+\infty[\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sign table</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x-1 = 0\) at \(x = 1\): the domain is every x except 1, that is \(\mathbb{R}\setminus\{1\}\).</p></li>
+  <li>
+  <p>Asymptotes: \(x = 1\) and \(y = \frac{1}{1} = 1\).</p></li>
+  <li>
+  <p>x-intercept: \(x+2 = 0\) gives \((-2,0)\). y-intercept: \(f(0) = \frac{2}{-1} = -2\), so \((0,-2)\).</p></li>
+  <li class="part">(b) \(f(x)\le 2\)</li>
+  <li>
+  <p>Get 0 on one side: \(\frac{x+2}{x-1}-2\le 0\).</p></li>
+  <li>
+  <p>One fraction: \(\frac{x+2-2(x-1)}{x-1}\le 0\), so \(\frac{4-x}{x-1}\le 0\).</p></li>
+  <li>
+  <p>The numerator is 0 at \(x = 4\), the denominator at \(x = 1\).</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><td></td><td>\(1\)</td><td></td><td>\(4\)</td><td></td></tr>
+  <tr><th>\(4-x\)</th><td>+</td><td>+</td><td>+</td><td>0</td><td>−</td></tr>
+  <tr><th>\(x-1\)</th><td>−</td><td>0</td><td>+</td><td>+</td><td>+</td></tr>
+  <tr><th>fraction</th><td>−</td><td>‖</td><td>+</td><td>0</td><td>−</td></tr></tbody></table></li>
+  <li>
+  <p>The fraction is negative or 0 for \(x\in\,]-\infty,1[\,\cup\,[4,+\infty[\). 4 is included (the fraction is 0); 1 is not (the denominator is 0).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> do not multiply both sides by \(x-1\): it is negative when \(x&lt;1\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Meeting points and a table of variations", syllabus="5p.s6.AN04 5p.s6.AN17") %}
+  <p>Let \(f(x) = x^2-4x+3\) and \(g(x) = x-1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the coordinates of the points where the graphs meet.</li>
+  <li><b class="pl">(b)</b>Draw a table of variations for \(f\).</li>
+  <li><b class="pl">(c)</b>Solve \(f(x)>g(x)\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \((1,0)\) and \((4,3)\) (b) f decreases on \(]-\infty,2]\) to the minimum <span class="s67-nw">\(-1\),</span> then increases on \([2,+\infty[\) (c) \(x\in\,]-\infty,1[\,\cup\,]4,+\infty[\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">f(x) = g(x), vertex, f(x) &gt; g(x)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x^2-4x+3 = x-1\), so \(x^2-5x+4 = 0\), so \((x-1)(x-4) = 0\): \(x = 1\) or \(x = 4\).</p></li>
+  <li>
+  <p>\(g(1) = 0\) and \(g(4) = 3\). The graphs meet at \((1,0)\) and \((4,3)\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Complete the square: half of −4 is −2, so \(x^2-4x+3 =\) \((x-2)^2-4+3 =\) \((x-2)^2-1\).</p></li>
+  <li>
+  <p>\(a = 1>0\): the minimum is −1 at \(x = 2\).</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><td>\(-\infty\)</td><td></td><td>\(2\)</td><td></td><td>\(+\infty\)</td></tr>
+  <tr><th>\(f\)</th><td></td><td>↘</td><td>\(-1\)</td><td>↗</td><td></td></tr></tbody></table>
+  <p>f decreases on \(]-\infty,2]\) and increases on \([2,+\infty[\).</p></li>
+  <li class="part">(c) \(f(x)>g(x)\)</li>
+  <li>
+  <p>Get 0 on one side: \(x^2-5x+4>0\), so \((x-1)(x-4)>0\).</p></li>
+  <li>
+  <p>\(a = 1>0\), so it is positive outside the x-intercepts, which are not included: \(x\in\,]-\infty,1[\,\cup\,]4,+\infty[\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Tables of variations", syllabus="5p.s6.AN17 5p.s6.AN08") %}
+  <p>Without using derivatives, draw a table of variations for each function. Show the domain, the arrows ↗ and ↘, and the key values (a turning point, a starting point or an asymptote).</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(f(x) = -(x-2)^2+5\)</li>
+  <li><b class="pl">(b)</b>\(g(x) = \frac{1}{x+1}\)</li>
+  <li><b class="pl">(c)</b>\(h(x) = \sqrt{x-3}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) f increases on \(]-\infty,2]\) to the maximum 5, then decreases on \([2,+\infty[\) (b) g decreases on \(]-\infty,-1[\) and on <span class="s67-nw">\(]-1,+\infty[\);</span> vertical asymptote \(x = -1\) (c) h starts at \(h(3) = 0\) and increases on \([3,+\infty[\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">read the arrows from the form</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(f(x) = -(x-2)^2+5\)</li>
+  <li>
+  <p>The domain is every x. Here \(a = -1&lt;0\), and the vertex is \((2,5)\): a maximum.</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><td>\(-\infty\)</td><td></td><td>\(2\)</td><td></td><td>\(+\infty\)</td></tr>
+  <tr><th>\(f\)</th><td></td><td>↗</td><td>\(5\)</td><td>↘</td><td></td></tr></tbody></table>
+  <p>f increases on \(]-\infty,2]\) to the maximum 5, then decreases on \([2,+\infty[\).</p></li>
+  <li class="part">(b) \(g(x) = \frac{1}{x+1}\)</li>
+  <li>
+  <p>\(x+1 = 0\) at \(x = -1\): the domain is every x except −1, and \(x = -1\) is a vertical asymptote.</p></li>
+  <li>
+  <p>This is \(\frac{m}{x+1}\) with \(m = 1>0\): g decreases on each branch. There is no turning point.</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><td>\(-\infty\)</td><td></td><td>\(-1\)</td><td></td><td>\(+\infty\)</td></tr>
+  <tr><th>\(g\)</th><td></td><td>↘</td><td>‖</td><td>↘</td><td></td></tr></tbody></table>
+  <p>g decreases on \(]-\infty,-1[\) and on \(]-1,+\infty[\).</p></li>
+  <li class="part">(c) \(h(x) = \sqrt{x-3}\)</li>
+  <li>
+  <p>We need \(x-3\ge 0\): the domain is \([3,+\infty[\). The graph starts at \(h(3) = 0\).</p></li>
+  <li>
+  <p>The number in front of the root is 1, which is positive, so h increases.</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th>\(x\)</th><td>\(3\)</td><td></td><td>\(+\infty\)</td></tr>
+  <tr><th>\(h\)</th><td>\(0\)</td><td>↗</td><td></td></tr></tbody></table>
+  <p>h increases on \([3,+\infty[\).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (b), do not write that g decreases on its whole domain: describe each branch on its own.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_f7",)) }}
+{% endblock %}

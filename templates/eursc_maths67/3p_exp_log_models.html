@@ -1,0 +1,298 @@
+{#- 3p_exp_log_models: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_F4_Exp_Log_Models_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-blue">
+
+{{ S.hero("Using eˣ and ln x as models: moving and stretching their graphs, growth and decay, percentage growth and depreciation, and answering questions with the GDC.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Moving and stretching the graphs: y = k·e^(a(x + b)) and y = k·ln(a(x + b))", syllabus="3p.s7.AN05", checks=("ln_domain",),
+               graph=("explorer", "transform", "s7_m3_f4"),
+               caption="Choose e<sup><i>x</i></sup> or ln <i>x</i>, then move one slider at a time. Watch which way the graph moves or stretches, and follow the orange point.", open=True) %}
+  <ul>
+  <li>Each of the numbers <i>k</i>, <i>a</i> and <i>b</i> in the box changes the graph of e<sup><i>x</i></sup> or ln <i>x</i> in one way.</li>
+  <li>Start from e<sup><i>x</i></sup> or ln <i>x</i> and apply them in this order: first <i>a</i>, then <i>b</i>, then <i>k</i>.</li>
+  <li>The exponential graph exists for every <i>x</i>: its domain is all real numbers, ℝ.</li>
+  <li>For ln, the bracket <i>a</i>(<i>x</i> + <i>b</i>) must be positive. This gives the domain. The vertical asymptote is the line <i>x</i> = −<i>b</i>.</li>
+  <li>A logarithmic model (with <i>k</i> and <i>a</i> positive) fits a quantity that keeps increasing, but more and more slowly, for example a child's height.</li>
+  </ul>
+  <div class="s67-key">\(y = k\,e^{a(x+b)}\) and \(y = k\ln(a(x+b))\)<br><span style="white-space:nowrap">\(a\):</span> horizontal stretch by <span style="white-space:nowrap">\(\frac{1}{|a|}\);</span> if <span style="white-space:nowrap">\(a&lt;0\),</span> also a reflection in the \(y\)-axis<br><span style="white-space:nowrap">\(b\):</span> shift \(b\) to the left (to the right if \(b&lt;0\))<br><span style="white-space:nowrap">\(k\):</span> vertical stretch by <span style="white-space:nowrap">\(|k|\);</span> if <span style="white-space:nowrap">\(k&lt;0\),</span> also a reflection in the \(x\)-axis</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> <span style="white-space:nowrap">\(y = 2e^{0.5(x+1)}\):</span> here <span style="white-space:nowrap">\(k = 2\),</span> <span style="white-space:nowrap">\(a = 0.5\),</span> <span style="white-space:nowrap">\(b = 1\).</span><br>Start from <span style="white-space:nowrap">\(e^x\):</span> stretch horizontally by <span style="white-space:nowrap">\(\frac{1}{0.5} = 2\),</span> shift 1 to the left, then stretch vertically by 2. The domain is <span style="white-space:nowrap">\(\mathbb{R}\).</span> The graph passes through <span style="white-space:nowrap">\((-1,2)\),</span> where the exponent is 0.</p>
+  <p><b>Example 2.</b> <span style="white-space:nowrap">\(y = 3\ln(x-1)\):</span> here <span style="white-space:nowrap">\(b = -1\),</span> so shift \(\ln x\) 1 to the right, then stretch vertically by 3.<br>The bracket must be positive: <span style="white-space:nowrap">\(x-1>0\).</span> The domain is \(]1,+\infty[\) and the vertical asymptote is <span style="white-space:nowrap">\(x = 1\).</span> The graph crosses the \(x\)-axis at <span style="white-space:nowrap">\((2,0)\),</span> where <span style="white-space:nowrap">\(x-1 = 1\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> in \(e^{x+5}\) the graph moves 5 to the LEFT, not to the right.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Describe how the graph of \(y = -2e^{x-1}\) is obtained from the graph of <span style="white-space:nowrap">\(e^x\),</span> and give its domain. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(b = -1\):</span> shift 1 to the right. <span style="white-space:nowrap">\(k = -2\):</span> vertical stretch by 2 and a reflection in the \(x\)-axis. The domain is <span style="white-space:nowrap">\(\mathbb{R}\).</span></details></li>
+  <li>Give the domain and the vertical asymptote of <span style="white-space:nowrap">\(y = \ln(x+4)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(x+4>0\),</span> so <span style="white-space:nowrap">\(x>-4\):</span> the domain is \(]-4,+\infty[\) and the asymptote is <span style="white-space:nowrap">\(x = -4\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Growth and decay: y = K·eᵃᵗ", syllabus="3p.s7.AN06", checks=("half_life",),
+               graph=("explorer", "growth", "s7_m3_f4"),
+               caption="Change <i>K</i> and <i>a</i>, then move <i>t</i>. The orange points mark the doubling times or half-lives: each step takes the same time, whatever the start.") %}
+  <ul>
+  <li>Use this model when a quantity is multiplied by the same number in each unit of time (each hour, day or year).</li>
+  <li><i>K</i> is the starting value: the value at <i>t</i> = 0.</li>
+  <li>If <i>a</i> is positive, the quantity grows. If <i>a</i> is negative, it decays.</li>
+  <li>The <b>growth factor</b> <i>A</i> is the number the quantity is multiplied by in each unit of time. The percentage change per unit of time (the rate of growth or decay) comes from <i>A</i>.</li>
+  <li>The <b>doubling time</b> (growth) or the <b>half-life</b> (decay) is the time it takes the quantity to double or to halve. It is the same whatever the starting value.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(y = K\,e^{at}\),</span> starting value \(K\)<br>growth factor <span style="white-space:nowrap">\(A = e^a\);</span> percentage change per unit of time \((A-1)\times 100\,\%\)<br>doubling time \(\frac{\ln 2}{a}\) (for \(a>0\)); half-life \(\frac{\ln 2}{|a|}\) (for \(a&lt;0\)), as in the lesson on the natural logarithm</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A drug in the blood: \(D(t) = 80e^{-0.25t}\) mg, \(t\) in hours. Here <span style="white-space:nowrap">\(a = -0.25&lt;0\):</span> decay.<br>Growth factor <span style="white-space:nowrap">\(e^{-0.25}\approx 0.779\),</span> so the change is \((0.779-1)\times 100\,\%\approx-22.1\,\%\) per hour.<br>Half-life: \(\frac{\ln 2}{0.25}\approx 2.77\) h.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a growth factor of 0.779 means a decrease of 22.1 %, not 77.9 %.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A culture grows as <span style="white-space:nowrap">\(N(t) = 300e^{0.12t}\),</span> \(t\) in hours. Find the growth factor, the percentage increase per hour and the doubling time. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(A = e^{0.12}\approx 1.1275\):</span> an increase of about 12.7 % per hour. Doubling time \(\frac{\ln 2}{0.12}\approx 5.78\) h.</details></li>
+  <li>Find the half-life of <span style="white-space:nowrap">\(y = 50e^{-0.04t}\),</span> \(t\) in years. 
+  <details class="s67-ans"><summary>Answer</summary>\(\frac{\ln 2}{0.04}\approx 17.3\) years.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Percentage growth and depreciation: y = C·Aᵗ", syllabus="3p.s7.AN06", checks=("depreciation",),
+               graph=("explorer", "percent", "s7_m3_f4"),
+               caption="Choose growth or depreciation, then change <i>C</i> and <i>r</i>. The dots show the value at each whole year, and the readout also gives <i>a</i> = ln <i>A</i>.") %}
+  <ul>
+  <li>If a value grows by the same percentage <i>r</i> every year (for example interest paid once a year), multiply by 1 + <i>r</i> each year. Write <i>r</i> as a decimal: 3 % is 0.03.</li>
+  <li>If it loses the same percentage <i>r</i> every year (depreciation), multiply by 1 − <i>r</i> each year.</li>
+  <li><i>C</i> is the starting value and <i>t</i> is the number of years.</li>
+  <li>To write the model in the form <i>C</i>·e<sup><i>at</i></sup>, take <i>a</i> = ln <i>A</i>. To go back, <i>A</i> = e<sup><i>a</i></sup> (Key idea 2).</li>
+  </ul>
+  <div class="s67-key">\(y = C\cdot A^t\)<br>growth by \(r\) per year: <span style="white-space:nowrap">\(A = 1+r\);</span> loss by \(r\) per year: \(A = 1-r\)<br>\(C\cdot A^t = C\,e^{at}\) with \(a = \ln A\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A machine bought for 15 000 € loses 20 % of its value each year.<br><span style="white-space:nowrap">\(A = 1-0.2 = 0.8\),</span> so <span style="white-space:nowrap">\(V(t) = 15\,000\cdot 0.8^t\).</span><br>After 3 years: \(15\,000\cdot 0.8^3 = 7680\) €.<br>In the form <span style="white-space:nowrap">\(C\,e^{at}\):</span> <span style="white-space:nowrap">\(a = \ln 0.8\approx-0.223\),</span> so <span style="white-space:nowrap">\(V(t)\approx 15\,000e^{-0.223t}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> losing 20 % a year means multiplying by 0.8, not by 0.2.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A bike worth 800 € loses 12 % of its value each year. Find its value after 3 years. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(A = 0.88\):</span> \(800\cdot 0.88^3\approx 545.18\) €.</details></li>
+  <li>Write \(y = 500\cdot 1.06^t\) in the form <span style="white-space:nowrap">\(y = 500e^{at}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(a = \ln 1.06\approx 0.0583\),</span> so <span style="white-space:nowrap">\(y\approx 500e^{0.0583t}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Answering questions with a model", syllabus="3p.s7.AN07 3p.s7.AN06", checks=("gdc_reach",),
+               graph=("explorer", "intersect", "s7_m3_f4"),
+               caption="Change <i>K</i>, <i>a</i> and the level <i>c</i>. The orange point is where the curve meets the line <i>y</i> = <i>c</i>: this is what intersect on the GDC finds.") %}
+  <p>In a word problem, if you are asked to:</p>
+  <ul>
+  <li>find the value at a given time, put that time into the model;</li>
+  <li>find the growth factor, the percentage change, the doubling time or the half-life, use Key idea 2 (or Key idea 3 for a percentage per year);</li>
+  <li>find <b>when</b> the quantity reaches a value, solve the equation with the GDC (steps below);</li>
+  <li>find how fast the quantity changes at a given time, find the derivative (box) and give its unit, for example cases per day;</li>
+  <li>comment on the model, say that it only holds for a limited time: nothing can grow exponentially for ever, because food, space or people run out.</li>
+  </ul>
+  <p>If you are asked when a model reaches a value <i>c</i>:</p>
+  <ul>
+  <li><b>Step 1:</b> graph the model and the horizontal line <i>y</i> = <i>c</i> on the GDC.</li>
+  <li><b>Step 2:</b> use <b>intersect</b> to find the <i>x</i>-value where they meet, and write what you did.</li>
+  <li><b>Step 3:</b> if the question asks for whole years (or days), give the next whole number.</li>
+  </ul>
+  <div class="s67-key">rate of change: \((K\,e^{at})' = aK\,e^{at}\) (see the lesson on the exponential function)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> When is the machine of Key idea 3, \(V(t) = 15\,000\cdot 0.8^t\) €, worth less than 5000 €?<br>Graphing \(y = 15\,000\cdot 0.8^x\) and <span style="white-space:nowrap">\(y = 5000\),</span> intersect gives <span style="white-space:nowrap">\(x\approx 4.92\).</span><br>The value falls, so it is below 5000 € after 4.92 years: after 5 whole years.</p>
+  <p><b>Example 2.</b> \(N(t) = 100e^{0.15t}\) bacteria, \(t\) in hours.<br>\(N'(t) =\) \(0.15\cdot 100e^{0.15t} =\) <span class="s67-nw">\(15e^{0.15t}\),</span> so \(N'(4) = 15e^{0.6}\approx 27.3\) bacteria per hour.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> give a time in the units the question asks: 4.92 years is “after 5 whole years”, not “after 4 years”.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A town has \(P(t) = 4000e^{0.03t}\) people after \(t\) years. Use the GDC to find when the population first reaches 6000. 
+  <details class="s67-ans"><summary>Answer</summary>Graphing \(y = 4000e^{0.03x}\) and <span style="white-space:nowrap">\(y = 6000\),</span> intersect gives <span style="white-space:nowrap">\(x\approx 13.5\):</span> after about 13.5 years.</details></li>
+  <li>For the same town, find \(P'(10)\) and say what it means. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(P'(t) = 120e^{0.03t}\),</span> so <span style="white-space:nowrap">\(P'(10) = 120e^{0.3}\approx 162\).</span> After 10 years the population is growing by about 162 people per year.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- added (syllabus 3p.s7.AN06 and AN08, not on the sheet) -#}
+{% call S.idea(5, "In the long run: levelling off, logistic growth and log scales", syllabus="3p.s7.AN06 3p.s7.AN08", checks=("logistic_limit",), origin="added") %}
+  <ul>
+  <li>For large <i>t</i>, <span class="s67-nw">\(K\,e^{at}\)</span> grows without limit if <span class="s67-nw">\(a>0\),</span> and gets closer and closer to 0 if <span class="s67-nw">\(a&lt;0\).</span> A model <span class="s67-nw">\(C+K\,e^{-at}\)</span> (with <span class="s67-nw">\(a>0\))</span> levels off at <i>C</i>: a cup of tea at <span class="s67-nw">\(T(t) = 20+60e^{-0.05t}\)</span> °C cools towards the room temperature, 20 °C.</li>
+  <li>Exponential growth cannot last: food or space runs out. A <b>logistic</b> model <span class="s67-nw">\(N(t) = \dfrac{L}{1+c\,e^{-at}}\)</span> grows almost exponentially at first, then more and more slowly, and levels off at <i>L</i>, the <b>carrying capacity</b>.</li>
+  <li><b>Increasing change</b>: the growth gets faster and the graph bends up, as for <i>e</i><sup><i>x</i></sup>. <b>Decreasing change</b>: the growth gets slower and the graph bends down, as for ln <i>x</i>.</li>
+  <li>On a <b>logarithmic scale</b> (the vertical axis goes 1, 10, 100, 1000 in equal steps), exponential growth is a straight line. If the points bend down from the line, the growth is slowing.</li>
+  </ul>
+  <div class="s67-key">\(K\,e^{at}\to 0\) if \(a&lt;0\)<br>\(C+K\,e^{-at}\to C\) if \(a>0\)<br>logistic: \(\dfrac{L}{1+c\,e^{-at}}\to L\), the carrying capacity</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> An island can feed at most 1000 deer. The herd is <span class="s67-nw">\(N(t) = \dfrac{1000}{1+9e^{-0.5t}}\)</span> deer after <i>t</i> years.</p>
+  <p><span class="s67-nw">\(N(0) = \dfrac{1000}{10} = 100\).</span> <span class="s67-nw">\(N(4) = \dfrac{1000}{1+9e^{-2}}\approx 451\).</span> For large <i>t</i>, \(e^{-0.5t}\) gets close to 0, so <i>N</i> levels off at 1000 deer.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a logistic model grows like an exponential only at the start: it never goes above <i>L</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The temperature of a cup of tea is <span class="s67-nw">\(T(t) = 20+60e^{-0.05t}\)</span> °C after <i>t</i> minutes. Find its starting temperature and the temperature it approaches.
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(T(0) = 20+60 = 80\)</span> °C. For large <i>t</i>, \(e^{-0.05t}\) gets close to 0, so <i>T</i> approaches 20 °C.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Transformations", syllabus="3p.s7.AN05") %}
+  <p>Describe how each graph is obtained from the graph of \(e^x\) or <span style="white-space:nowrap">\(\ln x\),</span> and give the domain.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(y = e^{x+2}\)</li>
+  <li><b class="pl">(b)</b>\(y = 3e^x\)</li>
+  <li><b class="pl">(c)</b>\(y = e^{-x}\)</li>
+  <li><b class="pl">(d)</b>\(y = \ln(x-3)\)</li>
+  <li><b class="pl">(e)</b>\(y = 2\ln x\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) shift 2 left, \(\mathbb{R}\) (b) vertical stretch ×3, \(\mathbb{R}\) (c) reflection in the y-axis, \(\mathbb{R}\) (d) shift 3 right, \(]3,+\infty[\) (e) vertical stretch ×2, \(]0,+\infty[\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reading k, a and b; the domain</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(y = e^{x+2}\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(b = 2\):</span> \(e^x\) shifted 2 to the left; domain <span style="white-space:nowrap">\(\mathbb{R}\).</span></p></li>
+  <li class="part">(b) \(y = 3e^x\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(k = 3\):</span> vertical stretch by 3; domain <span style="white-space:nowrap">\(\mathbb{R}\).</span></p></li>
+  <li class="part">(c) \(y = e^{-x}\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(a = -1\):</span> reflection in the \(y\)-axis (decay); domain <span style="white-space:nowrap">\(\mathbb{R}\).</span></p></li>
+  <li class="part">(d) \(y = \ln(x-3)\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(b = -3\):</span> \(\ln x\) shifted 3 to the right; the bracket must be positive, <span style="white-space:nowrap">\(x-3>0\),</span> so the domain is <span style="white-space:nowrap">\(]3,+\infty[\).</span></p></li>
+  <li class="part">(e) \(y = 2\ln x\)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(k = 2\):</span> vertical stretch by 2; domain <span style="white-space:nowrap">\(]0,+\infty[\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) shift 2 left, \(\mathbb{R}\) (b) vertical stretch ×3, \(\mathbb{R}\) (c) reflection in the y-axis, \(\mathbb{R}\) (d) shift 3 right, \(]3,+\infty[\) (e) vertical stretch ×2, \(]0,+\infty[\)</div>
+  <div class="s67-watch"><b>Watch out:</b> \(x+2\) inside shifts LEFT; \(x-3\) inside shifts RIGHT.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Population growth", calc=True, syllabus="3p.s7.AN06 3p.s7.AN07") %}
+  <p>A town of 2500 people grows by 4 % per year.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write a model \(P(t)\) and find the population after 10 years.</li>
+  <li><b class="pl">(b)</b>Write the model in the form <span style="white-space:nowrap">\(P(t) = 2500e^{at}\).</span></li>
+  <li><b class="pl">(c)</b>Find the doubling time.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\(P(t) = 2500\cdot 1.04^t\);</span> about 3701 people (b) \(P(t)\approx 2500e^{0.0392t}\) (c) about 17.7 years</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a percentage growth model in both forms; doubling time</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Multiply by 1.04 each year.</p>
+  <div class="m"><span style="white-space:nowrap">\(P(t) = 2500\cdot 1.04^t\),</span> \(P(10) = 2500\cdot 1.04^{10}\approx 3701\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(a = \ln 1.04\approx 0.0392\),</span> so <span style="white-space:nowrap">\(P(t)\approx 2500e^{0.0392t}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Use \(a = \ln 1.04\) from (b) in the doubling time:</p>
+  <div class="m">\(T = \frac{\ln 2}{\ln 1.04}\approx 17.7\) years</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(P(t) = 2500\cdot 1.04^t\);</span> about 3701 people (b) \(P(t)\approx 2500e^{0.0392t}\) (c) about 17.7 years</div>
+  <div class="s67-watch"><b>Watch out:</b> 4 % growth means a factor of 1.04, not 0.04.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Drug decay", calc=True, syllabus="3p.s7.AN06 3p.s7.AN07") %}
+  <p>The amount of a drug in the blood is \(D(t) = 200e^{-0.15t}\) mg, \(t\) in hours.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the half-life.</li>
+  <li><b class="pl">(b)</b>Find the amount after 8 hours.</li>
+  <li><b class="pl">(c)</b>Find when the amount falls below 20 mg.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) about 4.62 hours (b) about 60.2 mg (c) after about 15.4 hours</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">half-life and “when?” for a decay model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(T = \frac{\ln 2}{0.15}\approx 4.62\) h</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(D(8) = 200e^{-1.2}\approx 60.2\) mg</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m"><span style="white-space:nowrap">\(200e^{-0.15t}&lt;20\),</span> so \(e^{-0.15t}&lt;0.1\)</div></li>
+  <li>
+  <div class="m">\(-0.15t&lt;\ln 0.1\)</div></li>
+  <li>
+  <div class="m">\(t>\frac{\ln 0.1}{-0.15}\approx 15.4\)</div></li>
+  <li>
+  <p>GDC check: graphing \(y = 200e^{-0.15x}\) and <span style="white-space:nowrap">\(y = 20\),</span> intersect gives <span style="white-space:nowrap">\(x\approx 15.4\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) about 4.62 hours (b) about 60.2 mg (c) after about 15.4 hours</div>
+  <div class="s67-watch"><b>Watch out:</b> dividing by −0.15 reverses the inequality.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Interest and depreciation", calc=True, syllabus="3p.s7.AN06 3p.s7.AN07") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>5000 € are invested at 3 % interest per year, paid once a year. Find the amount after 6 years.</li>
+  <li><b class="pl">(b)</b>A car bought for 20 000 € loses 15 % of its value each year. Find its value after 4 years.</li>
+  <li><b class="pl">(c)</b>After how many whole years is the car worth less than 5000 €?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 5970.26 € (b) 10 440.13 € (c) worth less than 5000 € after 9 years</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">yearly interest; depreciation and a “how long” question</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(5000\cdot 1.03^6\approx 5970.26\) €</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(20\,000\cdot 0.85^4\approx 10\,440.13\) €</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Graphing \(y = 20\,000\cdot 0.85^x\) and <span style="white-space:nowrap">\(y = 5000\),</span> intersect gives <span style="white-space:nowrap">\(x\approx 8.53\).</span></p></li>
+  <li>
+  <p>The value falls, so it is below 5000 € after 8.53 years: after 9 whole years. (After 8 years it is still \(20\,000\cdot 0.85^8\approx 5449.81\) €.)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 5970.26 € (b) 10 440.13 € (c) worth less than 5000 € after 9 years</div>
+  <div class="s67-watch"><b>Watch out:</b> the question asks for whole years: give “after 9 years”, not 8.53.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "BAC-style: an epidemic", calc=True, syllabus="3p.s7.AN06 3p.s7.AN08") %}
+  <p>At the start of an epidemic the number of cases after \(t\) days is modelled by <span style="white-space:nowrap">\(N(t) = 50e^{0.2t}\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the daily growth factor and the percentage increase per day.</li>
+  <li><b class="pl">(b)</b>Find the doubling time.</li>
+  <li><b class="pl">(c)</b>Find \(N'(10)\) and interpret it.</li>
+  <li><b class="pl">(d)</b>Explain why this model cannot be valid for a long time.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) factor <span style="white-space:nowrap">\(e^{0.2}\approx 1.22\):</span> +22.1 % per day (b) about 3.47 days (c) \(N'(10) = 10e^2\approx 73.9\) new cases per day (d) growth must slow down: the model only holds for a limited time</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">an exponential model: factor, doubling time, rate, limits of the model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m"><span style="white-space:nowrap">\(A = e^{0.2}\approx 1.2214\):</span> +22.1 % per day</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(T = \frac{\ln 2}{0.2}\approx 3.47\) days</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(N'(t) =\) \(0.2\times 50e^{0.2t} =\) <span class="s67-nw">\(10e^{0.2t}\),</span> \(N'(10) = 10e^2\approx 73.9\)</div>
+  <p>After 10 days the number of cases is rising by about 74 per day.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>The number of cases cannot exceed the population, and people recover or are protected: growth must slow down. The model only holds for a limited time.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) factor <span style="white-space:nowrap">\(e^{0.2}\approx 1.22\):</span> +22.1 % per day (b) about 3.47 days (c) \(N'(10) = 10e^2\approx 73.9\) new cases per day (d) growth must slow down: the model only holds for a limited time</div>
+  <div class="s67-watch"><b>Watch out:</b> a rate is per unit of time: give \(N'(10)\) in new cases per day.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m3_f4",)) }}
+{% endblock %}

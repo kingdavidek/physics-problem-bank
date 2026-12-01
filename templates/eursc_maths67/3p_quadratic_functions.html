@@ -1,0 +1,761 @@
+{#- 3p_quadratic_functions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F2_Quadratic_Functions_v2 (1).html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
+
+{{ S.hero("The quadratic model from S5, revisited: the shape of a parabola, its vertex and axis, its zeros, its sign, and how to build and use quadratic models.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "The general form: y = ax² + bx + c", syllabus="3p.s6.AN04", checks=("coefficients_abc",),
+               graph=("explorer", "general", "s6_m3_f2"),
+               caption="Change <i>a</i>, <i>b</i> and <i>c</i>. The sign of <i>a</i> decides whether the graph opens up or down, and <i>c</i> is where it crosses the <i>y</i>-axis.", open=True) %}
+  <ul>
+  <li>A quadratic is any function whose highest power of x is x².</li>
+  <li>When you see <i>a</i>, <i>b</i> or <i>c</i> in a formula (for example the formula for the vertex in Key idea 3), use these numbers from the general form, including their signs.</li>
+  <li>If a term is missing, its number is 0.</li>
+  <li>The turning point of the graph is called the <b>vertex</b>. The graph is symmetric about the vertical line through it.</li>
+  </ul>
+  <div class="s67-key">\(y = ax^2+bx+c,\quad a\ne 0\)<br>When \(a>0\), the graph looks like \(\cup\) and the vertex is a minimum.<br>When \(a&lt;0\), the graph looks like \(\cap\) and the vertex is a maximum.<br>The graph crosses the \(y\)-axis at \((0,c)\): this is the \(y\)-intercept.</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(y = 3-2x+x^2\): reorder to \(y = x^2-2x+3\), so \(a = 1\), \(b = -2\), \(c = 3\). It opens up and crosses the \(y\)-axis at \((0,3)\).</p>
+  <p><b>Example 2.</b> \(y = 5-x^2\): \(a = -1\), \(b = 0\), \(c = 5\). It opens down, with a maximum.</p>
+  <p><b>Example 3.</b> \(y = (x+1)(x-4)\): expand first. \(y = x^2-3x-4\), so \(a = 1\), \(b = -3\), \(c = -4\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the sign belongs to the number. In \(y = x^2-2x+3\), \(b = -2\), not 2.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give \(a\), \(b\) and \(c\) for \(y = 4x-x^2\). 
+  <details class="s67-ans"><summary>Answer</summary>\(a = -1\), \(b = 4\), \(c = 0\).</details></li>
+  <li>Does \(y = 2x^2-8x+1\) have a maximum or a minimum? Where does it cross the \(y\)-axis? 
+  <details class="s67-ans"><summary>Answer</summary>\(a = 2>0\), so a minimum. It crosses the \(y\)-axis at \((0,1)\).</details></li>
+  <li>Is \(y = x(x+3)-x^2\) a quadratic? 
+  <details class="s67-ans"><summary>Answer</summary>No. It simplifies to \(y = 3x\), which is a straight line.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Vertex form of a quadratic: y = a(x − h)² + k", syllabus="3p.s6.AN04", checks=("vertex_form_read",),
+               graph=("explorer", "vertex", "s6_m3_f2"),
+               caption="Move <i>h</i> and <i>k</i> and compare the vertex with the numbers in the equation.") %}
+  <ul>
+  <li>Use the vertex form when a question asks for the vertex, the maximum or minimum value, or the range.</li>
+  <li>You can read the vertex straight from the equation: take the number in the bracket with its sign changed, and the number at the end as it is.</li>
+  <li>The maximum or minimum value is the y-coordinate of the vertex, so the range starts or stops there.</li>
+  <li>To get the vertex form from the general form <span style="white-space:nowrap">x² + bx + c</span>, complete the square with the formula in the box (see Example 2).</li>
+  <li>To go back from the vertex form to the general form, expand the bracket.</li>
+  </ul>
+  <div class="s67-key">\(y = a(x-h)^2+k\): the vertex is \((h,k)\)<br>When \(a>0\), the range is \([k,+\infty[\). When \(a&lt;0\), the range is \(]-\infty,k]\).<br>Completing the square: \(x^2+bx+c = \left( x+\frac{b}{2}\right)^2-\left( \frac{b}{2}\right)^2+c\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(y = -2(x+1)^2+8\): the vertex is \((-1,8)\), a maximum. The range is \(]-\infty,8]\).</p>
+  <p><b>Example 2.</b> \(x^2-6x+5\): here \(b = -6\), so \(\frac{b}{2} = -3\).<br>\(x^2-6x+5 =\) \((x-3)^2-9+5 =\) \((x-3)^2-4\). The vertex is \((3,-4)\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(y = (x+3)^2\) has its vertex at \(x = -3\), not \(+3\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the vertex and the range of \(y = -(x-4)^2+1\). 
+  <details class="s67-ans"><summary>Answer</summary>Vertex \((4,1)\); range \(]-\infty,1]\).</details></li>
+  <li>Write \(x^2+10x+21\) in vertex form. 
+  <details class="s67-ans"><summary>Answer</summary>\((x+5)^2-25+21 =\) \((x+5)^2-4\), so the vertex is \((-5,-4)\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Finding the coordinates of the vertex", syllabus="3p.s6.AN04", checks=("vertex_coordinates",),
+               graph=("explorer", "standard", "s6_m3_f2"),
+               caption="Change <i>a</i>, <i>b</i> and <i>c</i> and check the vertex with <i>x</i> = −<i>b</i>/(2<i>a</i>).") %}
+  <ul>
+  <li>Find the vertex when a question asks for the vertex, the maximum or minimum value, or the range.</li>
+  <li>If you are asked for the vertex of <span style="white-space:nowrap">y = ax² + bx + c</span>:</li>
+  <li><b>Step 1:</b> find the x-coordinate of the vertex with the formula in the box.</li>
+  <li><b>Step 2:</b> put the x you found into the function to get the y-coordinate.</li>
+  <li data-origin="added">Why the formula works: for \(a = 1\), completing the square gives <span class="s67-nw">\(\left(x+\frac{b}{2}\right)^2+\cdots\),</span> so the vertex is at \(x = -\frac{b}{2}\), which is \(-\frac{b}{2a}\) with <span class="s67-nw">\(a = 1\).</span> Taking \(a\) out of the \(x\)-terms first gives \(-\frac{b}{2a}\) for any \(a\).</li>
+  </ul>
+  <div class="s67-key">x-coordinate of the vertex: \(x = -\dfrac{b}{2a}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = x^2-4x+1\), so \(a = 1\), \(b = -4\).<br>Step 1: \(x = -\frac{-4}{2\cdot 1} = 2\). Step 2: \(f(2) = 4-8+1 = -3\). The vertex is \((2,-3)\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> keep the signs in brackets. For \(y = -x^2-6x\): \(x = -\frac{-6}{2\cdot(-1)} = -3\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the vertex of \(y = x^2+6x+2\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x = -3\), \(y = 9-18+2 = -7\): the vertex is \((-3,-7)\).</details></li>
+  <li>Find the maximum value of \(y = -2x^2+4x+1\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x = 1\), \(y = 3\). The maximum value is 3.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "x-intercepts: factorising and the discriminant", syllabus="3p.s6.AN04", checks=("discriminant",),
+               graph=("explorer", "zeros", "s6_m3_f2"),
+               caption="Change <i>a</i>, <i>b</i> and <i>c</i> and watch Δ: the graph crosses the <i>x</i>-axis twice, touches it once, or misses it.") %}
+  <ul>
+  <li>The <b>x-intercepts</b> (also called zeros or roots) are where the parabola crosses the x-axis. To find them, set f(x) = 0 and solve for x. Often there are two answers.</li>
+  <li>First try to <b>factorise</b>. Then set each bracket equal to 0.</li>
+  <li>If it does not factorise, use the <b>quadratic formula</b> in the box.</li>
+  <li>The <b>discriminant</b> Δ tells you how many x-intercepts there are: 0, 1 or 2.</li>
+  <li data-origin="added">Why Δ decides: the formula adds and subtracts \(\sqrt{\Delta}\). If \(\Delta>0\) this gives two different values. If \(\Delta = 0\), both are \(-\frac{b}{2a}\): the parabola touches the axis at its vertex. If \(\Delta&lt;0\), \(\sqrt{\Delta}\) does not exist, so there is no <i>x</i>-intercept.</li>
+  </ul>
+  <div class="s67-key">\(\Delta= b^2-4ac\)    \(x = \dfrac{-b\pm\sqrt{\Delta}}{2a}\)<br>\(\Delta>0\): two x-intercepts   \(\Delta= 0\): one   \(\Delta&lt;0\): none</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(x^2-5x+6 = (x-2)(x-3) = 0\), so \(x = 2\) or \(x = 3\).</p>
+  <p><b>Example 2.</b> \(2x^2-3x-4 = 0\): \(\Delta= 9+32 = 41\), so \(x = \frac{3\pm\sqrt{41}}{4}\approx 2.35\) or \(-0.851\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> never divide both sides by x: you lose the solution x = 0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \(x^2+x-12 = 0\). 
+  <details class="s67-ans"><summary>Answer</summary>\((x+4)(x-3) = 0\), so \(x = -4\) or \(x = 3\).</details></li>
+  <li>How many x-intercepts does \(y = 3x^2-2x+1\) have? 
+  <details class="s67-ans"><summary>Answer</summary>\(\Delta= 4-12 = -8&lt;0\), so none.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Solving quadratic inequalities", syllabus="3p.s6.AN04", checks=("inequality_outside",),
+               graph=("explorer", "sign", "s6_m3_f2"),
+               caption="The graph is green where it is above the <i>x</i>-axis and orange where it is below. Pick an inequality: the thick bar shows its solution.") %}
+  <ul>
+  <li>If you are asked to solve an inequality (such as <span style="white-space:nowrap">x² − 2x − 3 &gt; 0</span>): first make sure 0 is on one side, then find the x-intercepts, sketch the parabola, and read off the x-values where the graph is above the x-axis (for <span style="white-space:nowrap">x² − 2x − 3 &gt; 0</span>) or below it (for <span style="white-space:nowrap">x² − 2x − 3 &lt; 0</span>).</li>
+  <li>For &lt; and &gt; the x-intercepts are not included in the answer; for ≤ and ≥ they are.</li>
+  <li>If there are no x-intercepts, the answer is either every x or no x at all.</li>
+  </ul>
+  <table class="s67-data s67-sign" style="width:100%"><tbody>
+  <tr><th>\(x\)</th><td></td><td>\(-1\)</td><td></td><td>\(3\)</td><td></td></tr>
+  <tr><th>\((x+1)(x-3)\)</th><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td></tr></tbody></table>
+  <div class="s67-key" data-origin="added">\(a>0\): \(f(x)&lt;0\) between the <i>x</i>-intercepts, \(f(x)>0\) outside them<br>\(a&lt;0\): \(f(x)>0\) between the <i>x</i>-intercepts, \(f(x)&lt;0\) outside them<br>\(&lt;\) and \(>\): <i>x</i>-intercepts not included; \(\le\) and \(\ge\): <i>x</i>-intercepts included</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(x^2-2x-3&lt;0\) becomes \((x+1)(x-3)&lt;0\). The graph is below the x-axis between the x-intercepts, so \(x\in\,]-1,3[\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(x^2&lt;9\) does not mean \(x&lt;3\). The answer is \(-3&lt;x&lt;3\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \((x-1)(x-5)\le 0\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x\in[1,5]\).</details></li>
+  <li>Solve \(x^2>4x\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x(x-4)>0\), so \(x\in\,]-\infty,0[\,\cup\,]4,+\infty[\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(6, "Quadratic models", syllabus="3p.s6.AN04", checks=("ball_maximum",),
+               graph=("explorer", "ball", "s6_m3_f2"),
+               caption="Set the speed and start height, then press ▶ Play to follow the ball.") %}
+  <p>In a word problem, if you are asked to:</p>
+  <ul>
+  <li>find the largest or smallest value (and when it happens), find the <b>vertex</b>;</li>
+  <li>find when the quantity is zero (for example when a ball lands, or when the profit is zero), find the <b>x-intercepts</b>;</li>
+  <li>find when the quantity is more than or less than a value, solve an <b>inequality</b>;</li>
+  <li>find the starting value, put x = 0: the answer is <i>c</i>;</li>
+  <li>find the equation of a parabola, choose the form in the box that uses what you know, then use one more point to find <i>a</i>.</li>
+  </ul>
+  <p>Reject answers that make no sense in the context, such as a negative time.</p>
+  <div class="s67-key">If you know the vertex \((h,k)\): \(y = a(x-h)^2+k\)<br>If you know the x-intercepts \(x_1\) and \(x_2\): \(y = a(x-x_1)(x-x_2)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A ball's height is \(h(t) = -5t^2+20t+1\) (metres, seconds).<br>Maximum: \(t = -\frac{20}{-10} = 2\) s, and \(h(2) = 21\) m.<br>It lands when \(h(t) = 0\): \(t\approx 4.05\) s (reject the negative answer).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the maximum height is the <i>y</i>-coordinate of the vertex, \(h(2) = 21\) m. The time \(t = 2\) s is when it is reached.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A ball's height is \(h(t) = -5t^2+10t+15\). Find its maximum height and when it lands. 
+  <details class="s67-ans"><summary>Answer</summary>Maximum 20 m at \(t = 1\) s; it lands at \(t = 3\) s.</details></li>
+  <li>A parabola has vertex \((2,5)\) and passes through \((0,1)\). Find its equation. 
+  <details class="s67-ans"><summary>Answer</summary>\(1 = a(0-2)^2+5\), so \(a = -1\) and \(y = -(x-2)^2+5\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 7 -#}
+{% call S.idea(7, "Where a line meets a parabola", syllabus="3p.s6.AN04", checks=("line_meets",),
+               graph=("explorer", "line", "s6_m3_f2"),
+               caption="Change <i>m</i> and <i>p</i>. Δ tells you whether the line cuts the parabola <i>y</i> = <i>x</i>² − 1, touches it, or misses it.") %}
+  <p>If you are asked where a line meets a parabola:</p>
+  <ul>
+  <li>set the two equations equal to each other;</li>
+  <li>rearrange to get 0 on one side, and solve the quadratic;</li>
+  <li>put each x back into the line's equation to get the y-coordinate.</li>
+  </ul>
+  <p>Δ tells you how many meeting points there are: two, one (the line just touches the parabola) or none.</p>
+  <div class="s67-key" data-origin="added">line \(y = mx+p\) and parabola \(y = ax^2+bx+c\): solve <span class="s67-nw">\(ax^2+bx+c = mx+p\)</span><br>\(\Delta>0\): two points    \(\Delta = 0\): the line touches    \(\Delta&lt;0\): no point</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(y = x^2-1\) and \(y = x+1\):<br>\(x^2-1 = x+1\), so \(x^2-x-2 = 0\), so \((x-2)(x+1) = 0\).<br>The points are \((2,3)\) and \((-1,0)\).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the answer is points. After finding <i>x</i>, put each <i>x</i> into the line to get <i>y</i>: \((2,3)\) and <span class="s67-nw">\((-1,0)\),</span> not just \(x = 2\) and \(x = -1\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where \(y = x^2\) meets \(y = 2x+3\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x^2-2x-3 = 0\), so \(x = 3\) or \(x = -1\): the points are \((3,9)\) and \((-1,1)\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Reading the vertex form", syllabus="3p.s6.AN04") %}
+  <p>For each parabola give the vertex, the axis of symmetry, whether it opens up or down, the \(y\)-intercept and the range.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(y = 2(x-1)^2+3\)</li>
+  <li><b class="pl">(b)</b>\(y = -(x+2)^2+4\)</li>
+  <li><b class="pl">(c)</b>\(y = \tfrac{1}{2}x^2-5\)</li>
+  <li><b class="pl">(d)</b>\(y = -3(x-4)^2\)</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">vertex, axis, range</p>
+  <ol class="s67-steps">
+  <li>
+  <p>In \(y = a(x-h)^2+k\): vertex \((h,k)\), axis \(x = h\), opens up if \(a>0\). The \(y\)-intercept is the value at \(x = 0\).</p></li>
+  <li class="part">(a) \(y = 2(x-1)^2+3\)</li>
+  <li>
+  <p>Vertex \((1,3)\), axis \(x = 1\), \(a = 2>0\): opens up. \(y\)-intercept \(2(0-1)^2+3 = 5\). Range \([3,+\infty[\).</p></li>
+  <li class="part">(b) \(y = -(x+2)^2+4\)</li>
+  <li>
+  <p>\(x+2 = x-(-2)\): vertex \((-2,4)\), axis \(x = -2\), \(a = -1&lt;0\): opens down. \(y\)-intercept \(-(2)^2+4 = 0\) (the graph passes through the origin). Range \(]-\infty,4]\).</p></li>
+  <li class="part">(c) \(y = \frac{1}{2}x^2-5\)</li>
+  <li>
+  <p>\(h = 0\): vertex \((0,-5)\), axis \(x = 0\) (the \(y\)-axis), opens up. \(y\)-intercept \(-5\). Range \([-5,+\infty[\).</p></li>
+  <li class="part">(d) \(y = -3(x-4)^2\)</li>
+  <li>
+  <p>\(k = 0\): vertex \((4,0)\) on the \(x\)-axis, axis \(x = 4\), opens down. \(y\)-intercept \(-3(-4)^2 = -48\). Range \(]-\infty,0]\).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the vertex is at \(x = -2\), not \(x = 2\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Completing the square", syllabus="3p.s6.AN04") %}
+  <p>Write in vertex form and give the vertex.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(x^2-6x+5\)</li>
+  <li><b class="pl">(b)</b>\(x^2+5x+1\)</li>
+  <li><b class="pl">(c)</b>\(2x^2+8x-1\)</li></ul>
+  <p>Check each vertex with \(x = -\frac{b}{2a}\).</p>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">vertex form</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(x^2-6x+5\)</li>
+  <li>
+  <p>Half of \(-6\) is \(-3\), and \((-3)^2 = 9\).</p>
+  <div class="m">\[ x^2-6x+5 = (x-3)^2-9+5 \]</div>
+  <div class="m">\[ = (x-3)^2-4 \]</div>
+  <p>Vertex \((3,-4)\). Check: \(-\frac{-6}{2} = 3\). ✓</p></li>
+  <li class="part">(b) \(x^2+5x+1\)</li>
+  <li>
+  <p>Half of 5 is \(\frac{5}{2}\), and \(\left( \frac{5}{2}\right)^2 = \frac{25}{4}\).</p>
+  <div class="m">\[ x^2+5x+1 = \left( x+\tfrac{5}{2}\right)^2-\tfrac{25}{4}+1 \]</div>
+  <div class="m">\[ = \left( x+\tfrac{5}{2}\right)^2-\tfrac{21}{4} \]</div>
+  <p>Vertex \(\left( -\frac{5}{2},-\frac{21}{4}\right) = (-2.5,\,-5.25)\). Check: \(-\frac{5}{2}\). ✓</p></li>
+  <li class="part">(c) \(2x^2+8x-1\)</li>
+  <li>
+  <p>Take 2 out of the \(x\)-terms first:</p>
+  <div class="m">\[ 2x^2+8x-1 = 2(x^2+4x)-1 \]</div>
+  <div class="m">\[ = 2\big[(x+2)^2-4\big]-1 \]</div>
+  <div class="m">\[ = 2(x+2)^2-9 \]</div>
+  <p>Vertex \((-2,-9)\). Check: \(-\frac{8}{2\cdot 2} = -2\) and \(2\cdot 4-16-1 = -9\). ✓</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (c) the \(-4\) inside the bracket becomes \(-8\) when you multiply by 2.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Factorising", syllabus="3p.s6.AN04") %}
+  <p>Factorise, then solve the equation \(= 0\).</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(x^2-5x+6\)</li>
+  <li><b class="pl">(b)</b>\(x^2-9\)</li>
+  <li><b class="pl">(c)</b>\(x^2+4x\)</li>
+  <li><b class="pl">(d)</b>\(2x^2+x-3\)</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">set each bracket to 0</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(x^2-5x+6\)</li>
+  <li>
+  <p>Product 6, sum \(-5\): \(-2\) and \(-3\). \((x-2)(x-3) = 0\), so \(x = 2\) or \(x = 3\).</p></li>
+  <li class="part">(b) \(x^2-9\)</li>
+  <li>
+  <p>Difference of squares: \((x-3)(x+3) = 0\), so \(x = 3\) or \(x = -3\).</p></li>
+  <li class="part">(c) \(x^2+4x\)</li>
+  <li>
+  <p>Common factor: \(x(x+4) = 0\), so \(x = 0\) or \(x = -4\).</p></li>
+  <li class="part">(d) \(2x^2+x-3\)</li>
+  <li>
+  <p>Try \((2x+3)(x-1) =\) \(2x^2-2x+3x-3 =\) \(2x^2+x-3\). ✓ So \(2x+3 = 0\) or \(x-1 = 0\): \(x = -\frac{3}{2}\) or \(x = 1\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "The quadratic formula", syllabus="3p.s6.AN04") %}
+  <p>Solve, giving answers exactly and to 3 significant figures where needed.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(2x^2-3x-4 = 0\)</li>
+  <li><b class="pl">(b)</b>\(x^2+4x+4 = 0\)</li>
+  <li><b class="pl">(c)</b>\(x^2+x+3 = 0\)</li>
+  <li><b class="pl">(d)</b>\(-x^2+6x-7 = 0\)</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Δ and the formula</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(2x^2-3x-4 = 0\)</li>
+  <li>
+  <p>\(\Delta= 9+32 = 41>0\).</p>
+  <div class="m">\[ x = \frac{3\pm\sqrt{41}}{4}\approx 2.35~\text{ or }~-0.851 \]</div></li>
+  <li class="part">(b) \(x^2+4x+4 = 0\)</li>
+  <li>
+  <p>\(\Delta= 16-16 = 0\): one solution \(x = -\frac{4}{2} = -2\). Indeed \(x^2+4x+4 = (x+2)^2\).</p></li>
+  <li class="part">(c) \(x^2+x+3 = 0\)</li>
+  <li>
+  <p>\(\Delta= 1-12 = -11&lt;0\): no solution.</p></li>
+  <li class="part">(d) \(-x^2+6x-7 = 0\)</li>
+  <li>
+  <p>\(a = -1\), \(b = 6\), \(c = -7\): \(\Delta= 36-28 = 8\).</p>
+  <div class="m">\[ x = \frac{-6\pm\sqrt{8}}{-2} = 3\mp\sqrt{2} \]</div>
+  <div class="m">\[ x\approx 4.41~\text{ or }~1.59 \]</div></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (d) the denominator \(2a = -2\) is negative. You can also multiply the equation by \(-1\) first: \(x^2-6x+7 = 0\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "The discriminant", syllabus="3p.s6.AN04") %}
+  <p>\(x^2+kx+9 = 0\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(k\) so that the equation has exactly one solution.</li>
+  <li><b class="pl">(b)</b>For which values of k are there two solutions?</li>
+  <li><b class="pl">(c)</b>Find \(k\) so that \(x = 2\) is a solution, and find the other solution.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">Δ with an unknown k</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(a = 1\), \(b = k\), \(c = 9\): \(\Delta= k^2-36\).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>One solution \(\iff\) \(\Delta= 0\iff\) \(k^2 = 36\iff\) \(k = 6\) or \(k = -6\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Two solutions \(\iff\) \(k^2-36>0\iff\) \((k-6)(k+6)>0\): \(k&lt;-6\) or \(k>6\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Substitute \(x = 2\): \(4+2k+9 = 0\), so \(k = -\frac{13}{2}\).</p>
+  <p>The equation is \(x^2-\frac{13}{2}x+9 = 0\), or \(2x^2-13x+18 = 0\), which factorises as \((x-2)(2x-9) = 0\). The other solution is \(x = \frac{9}{2}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Sketching a parabola", syllabus="3p.s6.AN04") %}
+  <p>\(f(x) = -x^2+2x+8\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the \(y\)-intercept and find the zeros.</li>
+  <li><b class="pl">(b)</b>Find the vertex and the axis of symmetry.</li>
+  <li><b class="pl">(c)</b>Sketch the graph, then give the range of f and say where f increases and where it decreases.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">zeros, vertex, range</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(y\)-intercept \(f(0) = 8\). Zeros: \(-x^2+2x+8 =\) \(-(x^2-2x-8) =\) \(-(x-4)(x+2) =\) \(0\), so \(x = 4\) or \(x = -2\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Axis halfway between the zeros: \(x = \frac{-2+4}{2} = 1\) (or \(-\frac{2}{-2} = 1\)). \(f(1) = -1+2+8 = 9\): vertex \((1,9)\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(a = -1&lt;0\): the parabola opens down through \((-2,0)\), \((0,8)\), \((1,9)\), \((4,0)\).</p>
+  <div class="s67-graph s67-fig" data-fig="s6" data-s67="s6_m3_f2"></div>
+  <p>Range \(]-\infty,9]\). \(f\) increases on \(]-\infty,1]\) and decreases on \([1,+\infty[\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Inequalities", syllabus="3p.s6.AN04") %}
+  <p>Solve.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(x^2-x-6&lt;0\)</li>
+  <li><b class="pl">(b)</b>\(-2x^2+8x\ge 0\)</li>
+  <li><b class="pl">(c)</b>\(x^2+2x+5>0\)</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sign of a quadratic</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(x^2-x-6&lt;0\)</li>
+  <li>
+  <p>\((x-3)(x+2)&lt;0\). With \(a>0\), the graph is below the axis between the zeros: \(x\in\,]-2,3[\).</p></li>
+  <li class="part">(b) \(-2x^2+8x\ge 0\)</li>
+  <li>
+  <p>\(-2x(x-4)\ge 0\), zeros 0 and 4. With \(a&lt;0\), the graph is above the axis between the zeros, and the zeros are included: \(x\in[0,4]\).</p></li>
+  <li class="part">(c) \(x^2+2x+5>0\)</li>
+  <li>
+  <p>\(\Delta= 4-20 = -16&lt;0\) and \(a>0\): the parabola is always above the axis. True for every <i>x</i>.</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (b) you can divide by \(-2\), but then the inequality sign turns round: \(x(x-4)\le 0\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Finding the equation", syllabus="3p.s6.AN04") %}
+  <p>Find the equation \(y = ax^2+bx+c\) of the parabola:</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>shown in the graph below;</li>
+  <li><b class="pl">(b)</b>with zeros \(-1\) and \(4\), passing through \((0,-8)\);</li>
+  <li><b class="pl">(c)</b>passing through \((0,1)\), \((1,0)\) and \((2,3)\).</li></ul>
+  <div class="s67-fig">
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/3p_quadratic_functions_q8.svg' %}</figure></div>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">choosing the form</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Vertex \((2,-3)\): \(y = a(x-2)^2-3\). Through \((0,5)\): \(5 = 4a-3\), so \(a = 2\).</p>
+  <div class="m">\[ y = 2(x-2)^2-3 = 2x^2-8x+5 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Zeros \(-1\) and 4: \(y = a(x+1)(x-4)\). Through \((0,-8)\): \(-8 = -4a\), so \(a = 2\).</p>
+  <div class="m">\[ y = 2(x+1)(x-4) = 2x^2-6x-8 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\((0,1)\) gives \(c = 1\). \((1,0)\): \(a+b+1 = 0\). \((2,3)\): \(4a+2b+1 = 3\), so \(2a+b = 1\).</p>
+  <p>Subtract \(a+b = -1\) from \(2a+b = 1\): \(a = 2\), then \(b = -3\).</p>
+  <div class="m">\[ y = 2x^2-3x+1 \]</div>
+  <p>Check \((2,3)\): \(8-6+1 = 3\). ✓</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Line and parabola", syllabus="3p.s6.AN04") %}
+  <p>\(P:~y = x^2-3x+2\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the points where \(P\) meets the line \(y = x-1\).</li>
+  <li><b class="pl">(b)</b>Show that the line \(y = x-5\) does not meet \(P\).</li>
+  <li><b class="pl">(c)</b>Find \(m\) so that the line \(y = x+m\) touches \(P\) at exactly one point, and find that point.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">intersections, Δ</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x^2-3x+2 = x-1\iff\) \(x^2-4x+3 = 0\iff\) \((x-1)(x-3) = 0\).</p>
+  <p>\(x = 1\): \(y = 0\); \(x = 3\): \(y = 2\). The points are \((1,0)\) and \((3,2)\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(x^2-3x+2 =\) \(x-5\iff\) \(x^2-4x+7 =\) \(0\). \(\Delta= 16-28 = -12&lt;0\): no solution, so no common point.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(x^2-3x+2 = x+m\iff\) \(x^2-4x+(2-m) = 0\). One point \(\iff\) \(\Delta=\) \(16-4(2-m) =\) \(8+4m =\) \(0\iff\) \(m = -2\).</p>
+  <p>Then \(x = -\frac{-4}{2} = 2\) and \(y = 2-2 = 0\): the line touches \(P\) at \((2,0)\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Largest rectangle", syllabus="3p.s6.AN04") %}
+  <p>A rectangle has a perimeter of 40 m. One side is \(x\) m.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that its area is \(A(x) = 20x-x^2\) and give the possible values of \(x\).</li>
+  <li><b class="pl">(b)</b>Find the largest possible area and the shape that gives it.</li>
+  <li><b class="pl">(c)</b>For which \(x\) is the area at least 75 m²?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">optimisation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Perimeter: \(2x+2y = 40\), so the other side is \(y = 20-x\). Area \(A(x) = x(20-x) = 20x-x^2\). Both sides must be positive: \(0&lt;x&lt;20\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(a = -1&lt;0\), so the vertex is a maximum: \(x = -\frac{20}{-2} = 10\), \(A(10) = 100\).</p>
+  <p>The largest area is 100 m², for a 10 m by 10 m square.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(20x-x^2\ge 75\iff\) \(x^2-20x+75\le 0\iff\) \((x-5)(x-15)\le 0\iff\) \(5\le x\le 15\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "A thrown ball", calc=True, syllabus="3p.s6.AN04") %}
+  <p>A ball is thrown up from a balcony; its height after \(t\) s is \(h(t) = -4.9t^2+14.7t+2\) metres.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(h(0)\) and interpret it.</li>
+  <li><b class="pl">(b)</b>Find the maximum height and when it is reached.</li>
+  <li><b class="pl">(c)</b>When does the ball hit the ground?</li>
+  <li><b class="pl">(d)</b>For how long is the ball more than 10 m above the ground?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">model in context</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(h(0) = 2\): the ball is thrown from 2 m above the ground.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(t =\) \(-\frac{14.7}{2\cdot(-4.9)} =\) \(1.5\) s, \(h(1.5) =\) \(-11.025+22.05+2 =\) \(13.025\). The maximum height is about 13.0 m, after 1.5 s.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(h(t) = 0\): \(\Delta=\) \(14.7^2+4\cdot 4.9\cdot 2 =\) \(255.29\).</p>
+  <div class="m">\[ t = \frac{-14.7\pm\sqrt{255.29}}{-9.8}\approx 3.13~\text{ or }~-0.130 \]</div>
+  <p>Reject the negative time: the ball lands after about 3.13 s.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(h(t)>10\iff\) \(-4.9t^2+14.7t-8>0\). \(\Delta= 216.09-156.8 = 59.29\), \(\sqrt{\Delta} = 7.7\).</p>
+  <p>Zeros \(t = \frac{-14.7\pm 7.7}{-9.8}\): \(t\approx 0.714\) and \(t\approx 2.29\). Since \(a&lt;0\), it is above 10 m between them, for \(2.286-0.714\approx 1.57\) s.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a parabolic arch", calc=True, syllabus="3p.s6.AN04") %}
+  <p>A bridge arch is a parabola standing on the road. It is 40 m wide at road level and 10 m high in the middle. Axes: the origin at the middle of the road, \(x\) along the road, \(y\) up (metres).</p>
+  <div class="s67-fig">
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/3p_quadratic_functions_q12.svg' %}</figure></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Explain why the arch has equation \(y = a(x-20)(x+20)\), and show that \(a = -\frac{1}{40}\).</li>
+  <li><b class="pl">(b)</b>Write the equation in the form \(y = ax^2+c\) and find the height of the arch 8 m from the middle.</li>
+  <li><b class="pl">(c)</b>A lorry 6 m wide and 9 m high drives exactly along the middle of the road. Can it pass under the arch? Justify.</li>
+  <li><b class="pl">(d)</b>What is the widest load 9 m high that can pass, keeping to the middle?</li>
+  <li><b class="pl">(e)</b>A banner is stretched horizontally across the arch at a height of 7.5 m. How long is it?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">modelling</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The arch meets the road at \(x = -20\) and \(x = 20\), so these are the zeros: \(y = a(x-20)(x+20)\). The top is \((0,10)\): \(10 = a(-20)(20) = -400a\), so \(a = -\frac{1}{40}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(y =\) \(-\frac{1}{40}(x^2-400) =\) \(-\frac{1}{40}x^2+10\). At \(x = 8\): \(y = -\frac{64}{40}+10 = 8.4\) m.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The lorry's top corners are at \(x = \pm 3\): \(y(3) = -\frac{9}{40}+10 = 9.775\) m \(>9\) m. It can pass, with about 0.78 m to spare.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(y = 9\iff\) \(\frac{x^2}{40} = 1\iff\) \(x = \pm\sqrt{40}\approx\pm 6.32\). The widest load is \(2\sqrt{40}\approx 12.6\) m.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>\(y = 7.5\iff\) \(\frac{x^2}{40} = 2.5\iff\) \(x^2 = 100\iff\) \(x = \pm 10\). The banner is 20 m long.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 13 -#}
+{% call S.card(13, "Reading a graph", syllabus="3p.s6.AN04 3p.s6.AN02 3p.s6.AN03") %}
+  <p>The graph shows a quadratic function \(f\) defined on \([-1,4]\).</p>
+  <div class="s67-graph s67-fig" data-fig="q13" data-s67="s6_m3_f2"></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the domain and the range of \(f\).</li>
+  <li><b class="pl">(b)</b>On which intervals is \(f\) increasing? decreasing?</li>
+  <li><b class="pl">(c)</b>Where is \(f(x)>0\)? Where is \(f(x)\le 0\)?</li>
+  <li><b class="pl">(d)</b>Solve \(f(x) = 3\) using the graph.</li>
+  <li><b class="pl">(e)</b>Find the equation of \(f\) and check your answer to (d).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">domain, range, variations, sign</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Domain \([-1,4]\) (given). The lowest point is the end \((4,-5)\), the highest the vertex \((1,4)\): range \([-5,4]\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Increasing on \([-1,1]\), decreasing on \([1,4]\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Above the axis between the zeros \(-1\) and 3: \(f(x)>0\) for \(x\in\,]-1,3[\). \(f(x)\le 0\) for \(x = -1\) and for \(x\in[3,4]\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>The line \(y = 3\) meets the graph at \(x = 0\) and \(x = 2\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Vertex \((1,4)\): \(f(x) = a(x-1)^2+4\). Through \((-1,0)\): \(0 = 4a+4\), so \(a = -1\).</p>
+  <div class="m">\[ f(x) = -(x-1)^2+4 = -x^2+2x+3 \]</div>
+  <p>Check: \(f(0) = 3\) and \(f(2) = -4+4+3 = 3\). ✓</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> the range is not \(]-\infty,4]\), because \(f\) is only defined on \([-1,4]\). Look at the end points.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 14 -#}
+{% call S.card(14, "Signs of a, c and Δ", syllabus="3p.s6.AN04") %}
+  <div class="s67-graph s67-fig s67-minis" data-fig="q14" data-s67="s6_m3_f2"></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>For each graph A–D, give the sign of \(a\), the sign of \(c\) and the sign of \(\Delta\) (or say it is 0).</li>
+  <li><b class="pl">(b)</b>Match each graph to its equation:<br>\(y = x^2-2x-3\), \(y = -x^2+4x-4\), \(y = x^2+2x+3\), \(y = -x^2-2x+3\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reading the coefficients</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(a\): up (\(a>0\)) or down (\(a&lt;0\)). \(c\): where the graph crosses the \(y\)-axis. \(\Delta\): two, one or no zeros.</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>A: \(a>0\), \(c>0\), \(\Delta&lt;0\) (no zero). B: \(a>0\), \(c&lt;0\), \(\Delta>0\). C: \(a&lt;0\), \(c>0\), \(\Delta>0\). D: \(a&lt;0\), \(c&lt;0\), \(\Delta= 0\) (touches the axis).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>A: \(y = x^2+2x+3\) (\(\Delta= 4-12&lt;0\)). B: \(y = x^2-2x-3\). C: \(y = -x^2-2x+3\). D: \(y = -x^2+4x-4 = -(x-2)^2\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 15 -#}
+{% call S.card(15, "Quadratic from a table", syllabus="3p.s6.AN04") %}
+  <table class="s67-data"><tbody>
+  <tr><th>\(x\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+  <tr><th>\(y\)</th><td>3</td><td>2</td><td>3</td><td>6</td><td>11</td></tr></tbody></table>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Work out the first and second differences of \(y\). Why does this suggest a quadratic model?</li>
+  <li><b class="pl">(b)</b>Find \(f(x) = ax^2+bx+c\) that fits the table.</li>
+  <li><b class="pl">(c)</b>Use your model to predict \(y\) for \(x = 10\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">second differences</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>First differences: \(-1,~1,~3,~5\). Second differences: \(2,~2,~2\). They are constant, which is what a quadratic gives (for a linear model the <i>first</i> differences are constant).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f(0) = 3\), so \(c = 3\). \(f(1) = 2\): \(a+b = -1\). \(f(2) = 3\): \(4a+2b = 0\), so \(2a+b = 0\).</p>
+  <p>Subtracting: \(a = 1\), \(b = -2\). So \(f(x) = x^2-2x+3\). Check \(f(4) = 16-8+3 = 11\). ✓</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(f(10) = 100-20+3 = 83\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 16 -#}
+{% call S.card(16, "The graph of |f(x)|", syllabus="3p.s6.AN04 3p.s6.AN01") %}
+  <p>\(f(x) = x^2-4x+3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the zeros and the vertex of \(f\).</li>
+  <li><b class="pl">(b)</b>Sketch \(y = f(x)\), then \(y = |f(x)|\) on the same axes.</li>
+  <li><b class="pl">(c)</b>How many solutions does \(|f(x)| = k\) have for \(k = 0\), \(k = 0.5\), \(k = 1\) and \(k = 3\)?</li>
+  <li><b class="pl">(d)</b>Solve \(|f(x)| = 3\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">absolute value of a function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x^2-4x+3 = (x-1)(x-3)\): zeros 1 and 3. Axis \(x = 2\), \(f(2) = -1\): vertex \((2,-1)\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(|f(x)| = f(x)\) where \(f(x)\ge 0\). Where \(f(x)&lt;0\) (between 1 and 3), reflect the graph in the \(x\)-axis: the vertex \((2,-1)\) becomes \((2,1)\).</p>
+  <div class="s67-graph s67-fig" data-fig="s16" data-s67="s6_m3_f2"></div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Count the crossings of the line \(y = k\) with the graph of \(|f|\):</p>
+  <p>\(k = 0\): 2 solutions (1 and 3). \(k = 0.5\): 4 solutions. \(k = 1\): 3 solutions (the line touches the reflected vertex). \(k = 3\): 2 solutions.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(f(x) =\) \(3\iff\) \(x^2-4x =\) \(0\iff\) \(x =\) \(0\) or \(x = 4\). \(f(x) = -3\iff x^2-4x+6 = 0\), with \(\Delta= -8&lt;0\): no solution. So \(x = 0\) or \(x = 4\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 17 -#}
+{% call S.card(17, "An unknown number k", syllabus="3p.s6.AN04") %}
+  <p>\(f(x) = x^2-6x+k\), where \(k\) is a number.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(k\) so that the vertex of the parabola is on the \(x\)-axis.</li>
+  <li><b class="pl">(b)</b>For which values of \(k\) is \(f(x)>0\) for every \(x\)?</li>
+  <li><b class="pl">(c)</b>For \(k = 5\), solve \(f(x)&lt;0\).</li>
+  <li><b class="pl">(d)</b>Find \(k\) so that the minimum value of \(f\) is 4.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">vertex and Δ</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Completing the square: \(f(x) = (x-3)^2-9+k\). The vertex is \((3,\,k-9)\).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>On the \(x\)-axis: \(k-9 = 0\), so \(k = 9\). (Equivalently \(\Delta= 36-4k = 0\).)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(a>0\), so \(f(x)>0\) for every \(x\) exactly when there is no zero: \(\Delta= 36-4k&lt;0\iff\) \(k>9\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(x^2-6x+5 =\) \((x-1)(x-5)&lt;\) \(0\iff\) \(x\in\,]1,5[\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>The minimum value is \(k-9 = 4\), so \(k = 13\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 18 -#}
+{% call S.card(18, "Profit", syllabus="3p.s6.AN04") %}
+  <p>A workshop's daily profit when it makes \(x\) items is \(P(x) = -2x^2+120x-1000\) euros, for \(0\le x\le 60\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(P(0)\) and interpret it.</li>
+  <li><b class="pl">(b)</b>Find the break-even points (where the profit is 0).</li>
+  <li><b class="pl">(c)</b>Find the maximum profit and the number of items that gives it.</li>
+  <li><b class="pl">(d)</b>For how many items is the profit at least 600 euros?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">model in context</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(0) = -1000\). If the workshop makes nothing, it loses 1000 euros a day (its fixed costs).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(-2x^2+120x-1000 = 0\iff\) \(x^2-60x+500 = 0\iff\) \((x-10)(x-50) = 0\). It breaks even at 10 and at 50 items.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(x = -\frac{120}{-4} = 30\) (halfway between 10 and 50), \(P(30) = -1800+3600-1000 = 800\). The maximum profit is 800 euros, for 30 items.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(-2x^2+120x-1000\ge 600\iff\) \(x^2-60x+800\le 0\iff\) \((x-20)(x-40)\le 0\iff\) \(20\le x\le 40\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 19 -#}
+{% call S.card(19, "Two parabolas", syllabus="3p.s6.AN04") %}
+  <p>\(f(x) = x^2-4\) and \(g(x) = -x^2+2x+8\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the points where the two graphs meet.</li>
+  <li><b class="pl">(b)</b>Solve \(f(x)\le g(x)\).</li>
+  <li><b class="pl">(c)</b>For \(-2\le x\le 3\), find the greatest vertical distance between the two graphs.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sign of a difference</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x^2-4 = -x^2+2x+8\iff\) \(2x^2-2x-12 = 0\iff\) \(x^2-x-6 = 0\iff\) \((x-3)(x+2) = 0\).</p>
+  <p>\(f(3) = 5\), \(f(-2) = 0\): the points are \((-2,0)\) and \((3,5)\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(g(x)-f(x) =\) \(-2x^2+2x+12 =\) \(-2(x-3)(x+2)\). It is \(\ge 0\) between its zeros (since \(a&lt;0\)): \(x\in[-2,3]\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>On \([-2,3]\) the distance is \(d(x) =\) \(g(x)-f(x) =\) \(-2x^2+2x+12\). Its vertex: \(x = -\frac{2}{-4} = \frac{1}{2}\), \(d\!\left( \frac{1}{2}\right) =\) \(-\frac{1}{2}+1+12 =\) \(12.5\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 20 -#}
+{% call S.card(20, "BAC-style: a basketball throw", calc=True, syllabus="3p.s6.AN04") %}
+  <p>A ball's path is a parabola. With \(x\) the horizontal distance from the player and \(y\) the height (both in metres), the ball leaves the hand at \((0,2)\) and its highest point is \((5,\,4.5)\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that the path is \(y = -0.1(x-5)^2+4.5\).</li>
+  <li><b class="pl">(b)</b>Write the equation in the form \(y = ax^2+bx+c\).</li>
+  <li><b class="pl">(c)</b>A defender 1 m from the player can reach a height of 2.6 m. Does the ball pass over the defender's hand? Justify.</li>
+  <li><b class="pl">(d)</b>The ball goes into the ring, 3.05 m high, on its way down. How far from the ring (horizontally) is the player?</li>
+  <li><b class="pl">(e)</b>Over what horizontal distance is the ball more than 4 m high?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">modelling</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Highest point \((5,\,4.5)\), so \(y = a(x-5)^2+4.5\). Through \((0,2)\): \(2 = 25a+4.5\), so \(a = -0.1\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(y =\) \(-0.1(x^2-10x+25)+4.5 =\) \(-0.1x^2+x+2\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(y(1) = -0.1\cdot 16+4.5 = 2.9\) m \(>2.6\) m: the ball passes 0.3 m above the hand.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(-0.1(x-5)^2+4.5 = 3.05\iff\) \((x-5)^2 = 14.5\iff\) \(x = 5\pm\sqrt{14.5}\).</p>
+  <p>On the way down \(x>5\): \(x = 5+\sqrt{14.5}\approx 8.81\) m.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>\(-0.1(x-5)^2+4.5>4\iff\) \((x-5)^2&lt;5\iff\) \(5-\sqrt{5}&lt;x&lt;5+\sqrt{5}\). That is a distance of \(2\sqrt{5}\approx 4.47\) m.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_f2",)) }}
+{% endblock %}

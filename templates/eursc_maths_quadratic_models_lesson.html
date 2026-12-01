@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Quadratic Models – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Parabolas as models, the vertex form and what its parameters do, intercepts and the axis of symmetry, and (in 6P) solving quadratics, the discriminant, sign intervals and intersections with a line.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s5.A03 6p.s5.A08">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Quadratic models</summary>
+  <div class="lesson-section-body">
+    <p>Quantities that grow with a square follow a parabola: a braking distance \(d = kv^2\), the area of a square, the height of a thrown ball.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> A ball thrown upwards has height \(h = 20t - 5t^2\) metres after t seconds. \(h = 0\) when \(5t(4 - t) = 0\): it lands after 4 s. The top of the path is half-way, at t = 2, where \(h = 40 - 20 = 20\) m.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>A stone's height is \(h = 30t - 5t^2\) metres after t seconds. When does it hit the ground again?</p>
+        <button class="btn mcq-btn" data-letter="A">after 3 s</button>
+        <button class="btn mcq-btn" data-letter="B">after 6 s</button>
+        <button class="btn mcq-btn" data-letter="C">after 30 s</button>
+        <button class="btn mcq-btn" data-letter="D">after 5 s</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A04 6p.s5.A02 6p.s5.A05">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>The vertex form y = a(x − p)² + q</summary>
+  <div class="lesson-section-body">
+    <ul>
+      <li>The vertex is (p, q) and the axis of symmetry is the line x = p.</li>
+      <li>a &gt; 0 opens upwards, a &lt; 0 downwards; a larger \(|a|\) makes the parabola narrower.</li>
+      <li>As transformations of \(f(x) = x^2\): \(a \cdot f(x)\) stretches, \(f(x - p)\) moves p to the right, \(f(x) + q\) moves q up.</li>
+    </ul>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> Expanding gives the general form: \(2(x - 3)^2 + 1 = 2x^2 - 12x + 19\). Both describe the same parabola, with vertex (3, 1).</p>
+    </div>
+    <p>A GeoGebra slider for each of a, p and q shows its effect on the graph.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>What is the vertex of \(y = -2(x + 1)^2 + 5\)?</p>
+        <button class="btn mcq-btn" data-letter="A">(1, 5)</button>
+        <button class="btn mcq-btn" data-letter="B">(−1, −5)</button>
+        <button class="btn mcq-btn" data-letter="C">(−1, 5)</button>
+        <button class="btn mcq-btn" data-letter="D">(5, −1)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.A02" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>The three forms <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th>Form</th><th>Shows at once</th></tr></thead>
+      <tbody>
+        <tr><td>general \(ax^2 + bx + c\)</td><td>the y-intercept c</td></tr>
+        <tr><td>factored \(a(x - x_1)(x - x_2)\)</td><td>the zeros \(x_1\) and \(x_2\)</td></tr>
+        <tr><td>vertex \(a(x - p)^2 + q\)</td><td>the vertex (p, q)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(x^2 - 2x - 8 = (x - 4)(x + 2) = (x - 1)^2 - 9\): y-intercept −8, zeros 4 and −2, vertex (1, −9).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>What are the zeros of \(y = (x - 3)(x + 5)\)?</p>
+        <button class="btn mcq-btn" data-letter="A">3 and −5</button>
+        <button class="btn mcq-btn" data-letter="B">−3 and 5</button>
+        <button class="btn mcq-btn" data-letter="C">3 and 5</button>
+        <button class="btn mcq-btn" data-letter="D">−15 only</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A05 6p.s5.A05">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Intercepts, vertex and axis, with technology</summary>
+  <div class="lesson-section-body">
+    <p>For \(y = ax^2 + bx + c\): the y-intercept is c, the axis of symmetry is \(x = -\frac{b}{2a}\), and the vertex lies on it. The zeros are where the graph meets the x-axis; GeoGebra's <code>Root</code>, <code>Extremum</code> and intersection tools give them all from the graph.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(y = x^2 - 6x + 5\): axis \(x = 3\), vertex \((3, -4)\), y-intercept 5, zeros 1 and 5, which lie symmetrically about x = 3.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>What is the axis of symmetry of \(y = 2x^2 - 8x + 1\)?</p>
+        <button class="btn mcq-btn" data-letter="A">x = −2</button>
+        <button class="btn mcq-btn" data-letter="B">x = 4</button>
+        <button class="btn mcq-btn" data-letter="C">x = 8</button>
+        <button class="btn mcq-btn" data-letter="D">x = 2</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.A03" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Solving quadratic equations <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <ul>
+      <li><strong>Factorising</strong>: \(x^2 - 5x + 6 = (x - 2)(x - 3) = 0\), so x = 2 or 3.</li>
+      <li><strong>Completing the square</strong>: \(x^2 + 6x + 2 = 0\) is \((x + 3)^2 = 7\), so \(x = -3 \pm \sqrt{7}\).</li>
+      <li><strong>The formula</strong>, which always works:</li>
+    </ul>
+    <p class="lesson-callout lesson-callout--formula">\(ax^2 + bx + c = 0 \iff x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(2x^2 - 3x - 2 = 0\): \(x = \frac{3 \pm \sqrt{9 + 16}}{4} = \frac{3 \pm 5}{4}\), so x = 2 or \(x = -\frac{1}{2}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Solve \(x^2 - 7x + 10 = 0\).</p>
+        <button class="btn mcq-btn" data-letter="A">x = −2 or x = −5</button>
+        <button class="btn mcq-btn" data-letter="B">x = 2 or x = 5</button>
+        <button class="btn mcq-btn" data-letter="C">x = 1 or x = 10</button>
+        <button class="btn mcq-btn" data-letter="D">x = −1 or x = 10</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.A04" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">6</span>The discriminant <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>The number under the root, \(\Delta = b^2 - 4ac\), decides how many real solutions there are:</p>
+    <ul>
+      <li>\(\Delta \gt 0\): two; the parabola crosses the x-axis twice.</li>
+      <li>\(\Delta = 0\): one (a double root); the vertex touches the x-axis.</li>
+      <li>\(\Delta \lt 0\): none; the parabola stays on one side of the x-axis.</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>How many real solutions has \(3x^2 - 2x + 1 = 0\)?</p>
+        <button class="btn mcq-btn" data-letter="A">two</button>
+        <button class="btn mcq-btn" data-letter="B">one</button>
+        <button class="btn mcq-btn" data-letter="C">none</button>
+        <button class="btn mcq-btn" data-letter="D">infinitely many</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.A06" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">7</span>Zeros, signs and factors <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>Between and around its zeros a function keeps one sign. For \(f(x) = (x - 1)(x - 4)\), a sign table gives: positive for x &lt; 1, negative for 1 &lt; x &lt; 4, positive for x &gt; 4.</p>
+    <ul>
+      <li>If \(f(a) = 0\), then \(x - a\) is a factor: \(f(x) = (x - a) \cdot g(x)\).</li>
+      <li>For a product \(h = f \cdot g\), the zeros of h are the zeros of f together with those of g, and its sign follows from theirs.</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>For which x is \((x - 2)(x + 3) \lt 0\)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(x \lt -3\) or \(x \gt 2\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(-2 \lt x \lt 3\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(x \gt 2\) only</button>
+        <button class="btn mcq-btn" data-letter="D">\(-3 \lt x \lt 2\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.A07" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">8</span>A parabola and a line <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>Set the two expressions equal and solve the quadratic. Its discriminant says whether the line cuts the parabola twice, touches it (a tangent) or misses it.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(y = x^2\) and \(y = x + 2\): \(x^2 - x - 2 = 0\), so x = 2 or x = −1, and the points are (2, 4) and (−1, 1).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Where do \(y = x^2\) and \(y = 4x - 4\) meet?</p>
+        <button class="btn mcq-btn" data-letter="A">nowhere</button>
+        <button class="btn mcq-btn" data-letter="B">at (2, 4) only</button>
+        <button class="btn mcq-btn" data-letter="C">at (2, 4) and (−2, 4)</button>
+        <button class="btn mcq-btn" data-letter="D">at (0, 0) and (4, 12)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Vertex form</h4>
+      <ul>
+        <li>\(a(x - p)^2 + q\): vertex (p, q)</li>
+        <li>Axis \(x = -\frac{b}{2a}\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Formula</h4>
+      <ul>
+        <li>\(x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\)</li>
+        <li>\(\Delta = b^2 - 4ac\): 2, 1 or 0 roots</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Signs</h4>
+      <ul>
+        <li>f(a) = 0 ⇒ (x − a) is a factor</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

@@ -109,8 +109,13 @@ class _Slot:
 
     def _randomness(self):
         if self._random is None:
-            gfn = resolve_variant_callable(_gcse()[self.gslug].get('variants_func'), self.gtier, 'standard', self.fn)
-            self._random = bool(gfn is not None and variant_is_randomizable(gfn))
+            # the probe runs the GCSE variant (and builds its band), so it keeps the random state as _keeps_random does
+            state = random.getstate()
+            try:
+                gfn = resolve_variant_callable(_gcse()[self.gslug].get('variants_func'), self.gtier, 'standard', self.fn)
+                self._random = bool(gfn is not None and variant_is_randomizable(gfn))
+            finally:
+                random.setstate(state)
         return self._random
 
     @property
@@ -164,7 +169,23 @@ class _NativeMCQ:
         return f'<eursc native MCQ {self.__name__}>'
 
 
+def _keeps_random(fn):
+    """Build a cached pool without moving the global random state. Reading a GCSE topic's MCQ variants runs some of
+    them (``variant_is_randomizable`` probes) and a concept item is generated once, so the first build of a pool
+    draws random numbers that later (cached) calls do not: the same seed then gave another question cold than warm.
+    The question of the day exposed it (docs/EURSC_MATHS_S4_S5_PLAN.md, section 17)."""
+    @functools.wraps(fn)
+    def inner(*args):
+        state = random.getstate()
+        try:
+            return fn(*args)
+        finally:
+            random.setstate(state)
+    return inner
+
+
 @functools.lru_cache(maxsize=None)
+@_keeps_random
 def _own_practice(course, slug, tier):
     keys = ((POOLS.get(course) or {}).get(slug) or {}).get('practice', {}).get(tier) or ()
     reused = tuple(_Slot(slug, key.split('/', 1)[0], tier, key.split('/', 1)[1]) for key in keys)
@@ -188,11 +209,13 @@ def practice_pool(course, slug, tier):
 
 
 @functools.lru_cache(maxsize=None)
+@_keeps_random
 def _slots_by_name(course, slug):
     return {s.__name__: s for t in PRACTICE_TIERS for s in _own_practice(course, slug, t)}
 
 
 @functools.lru_cache(maxsize=None)
+@_keeps_random
 def _gcse_mcq_index(gslug, tier):
     """``{(kind, locator): entry}`` for one GCSE topic's MCQ band, read from the variants the GCSE topic builds."""
     out = {}
@@ -212,6 +235,7 @@ def _gcse_mcq_index(gslug, tier):
 
 
 @functools.lru_cache(maxsize=None)
+@_keeps_random
 def _own_mcq(course, slug, tier):
     bank, procs = [], []
     for kind, gslug, loc in ((POOLS.get(course) or {}).get(slug) or {}).get('mcq', {}).get(tier) or ():
@@ -240,6 +264,7 @@ def _mcq_band(course, slug, tier):
 
 
 @functools.lru_cache(maxsize=None)
+@_keeps_random
 def _mcq_variants(course, slug, tier):
     bank, procs = _mcq_band(course, slug, tier)
     if not bank and not procs:

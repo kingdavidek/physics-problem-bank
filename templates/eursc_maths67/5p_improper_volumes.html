@@ -1,0 +1,276 @@
+{#- 5p_improper_volumes: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_I4_Improper_Volumes_Numerical_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-teal">
+
+{{ S.hero("Integrals that reach to infinity or up to a vertical asymptote, the volume of a solid made by turning a curve about the x-axis, and estimates of an integral with the rectangle and trapezium rules.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Improper integrals: an end at infinity or at an asymptote", syllabus="5p.s7.AN07", checks=("improper_value",),
+               graph=("explorer", "improper", "s7_m5_i4"),
+               caption="Choose a function and move <i>b</i>. The shaded area is the integral from the lower end to <i>b</i>. Under 1/<i>x</i>² and e<sup>−<i>x</i>/4</sup> the area levels off at a finite value, so the integral converges, even though the region is infinitely long. Under 1/<i>x</i> it keeps growing, so the integral diverges.", open=True) %}
+  <ul>
+  <li>An integral is <b>improper</b> when one end is +∞, or when <i>f</i>(<i>x</i>) tends to +∞ or −∞ at one end of the interval: the graph has a vertical asymptote there, as <i>x</i><sup>−1/3</sup> has at <i>x</i> = 0 (Example, part (c)).</li>
+  </ul>
+  <p>If you are asked to compute an improper integral, or to decide whether it converges:</p>
+  <ul>
+  <li><b>Step 1:</b> replace +∞ by a number <i>b</i>. If the asymptote is at the end <i>a</i>, replace <i>a</i> by <i>a</i> + ε, where ε is a small positive number.</li>
+  <li><b>Step 2:</b> compute the integral with a primitive, as usual. The answer contains <i>b</i> (or ε).</li>
+  <li><b>Step 3:</b> find the limit as <i>b</i> tends to +∞ (or as ε tends to 0 from above, written ε → 0<sup>+</sup>).</li>
+  <li>If the limit is a finite number, we say that the integral <b>converges</b>, and its value is that limit. If not, we say that it <b>diverges</b>: it has no finite value.</li>
+  <li>Step 2 may need integration by parts. Step 3 may need compared growth: for example, <i>b</i> e<sup>−<i>b</i></sup> tends to 0 as <i>b</i> tends to +∞, because the exponential grows faster than any power of <i>b</i>.</li>
+  </ul>
+  <div class="s67-key">\({\displaystyle\int_a^{+\infty}f(x)\,dx = \lim_{b\to+\infty}\int_a^b f(x)\,dx}\)<br>Asymptote at \(x = a\):<br>\({\displaystyle\int_a^b f(x)\,dx = \lim_{\varepsilon\to 0^{+}}\int_{a+\varepsilon}^b f(x)\,dx}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find (a) \(\int_2^{+\infty}\frac{dx}{x^4}\), (b) \(\int_0^{+\infty}e^{-3x}\,dx\) and (c) \(\int_0^8 x^{-1/3}\,dx.\)</p>
+  <p>(a) \(\int_2^b x^{-4}\,dx =\) \(\left[ -\frac{1}{3x^3}\right]_2^b =\) \(\frac{1}{24}-\frac{1}{3b^3}.\) As \(b\to+\infty\), \(\frac{1}{3b^3}\to 0\): the integral converges to \(\frac{1}{24}.\)</p>
+  <p>(b) \(\int_0^b e^{-3x}\,dx =\) \(\left[ -\frac{1}{3}e^{-3x}\right]_0^b =\) \(\frac{1}{3}-\frac{1}{3}e^{-3b}.\) As \(b\to+\infty\), \(e^{-3b}\to 0\): the integral converges to \(\frac{1}{3}.\)</p>
+  <p>(c) \(x^{-1/3}\) has an asymptote at \(x = 0\). \(\int_{\varepsilon}^8 x^{-1/3}\,dx =\) \(\left[ \frac{3}{2}x^{2/3}\right]_{\varepsilon}^8 =\) \(6-\frac{3}{2}\varepsilon^{2/3}\), which tends to 6 as \(\varepsilon\to 0^{+}.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> do not put <i>b</i> = +∞ into the primitive: write the limit.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Decide whether \(\int_1^{+\infty}x^{-1/3}\,dx\) converges. 
+  <details class="s67-ans"><summary>Answer</summary>\(\int_1^b x^{-1/3}\,dx =\) \(\frac{3}{2}b^{2/3}-\frac{3}{2}\), which tends to \(+\infty\) as \(b\to+\infty\): the integral diverges.</details></li>
+  <li>Find \(\int_0^{+\infty}2e^{-x/3}\,dx.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(\int_0^b 2e^{-x/3}\,dx =\) \(\left[ -6e^{-x/3}\right]_0^b =\) \(6-6e^{-b/3}\), which tends to 6: the integral converges to 6.</details></li>
+  <li>Find \(\int_0^1 x^{-2/3}\,dx.\) 
+  <details class="s67-ans"><summary>Answer</summary>Asymptote at \(x = 0\): \(\int_{\varepsilon}^1 x^{-2/3}\,dx =\) \(\left[ 3x^{1/3}\right]_{\varepsilon}^1 =\) \(3-3\varepsilon^{1/3}\), which tends to 3 as \(\varepsilon\to 0^{+}.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Volume of a solid of revolution", syllabus="5p.s7.AN08", checks=("volume_revolution",),
+               graph=("explorer", "volume", "s7_m5_i4"),
+               caption="Choose a curve and move <i>b</i>. The shaded region from 0 to <i>b</i> turns around the <i>x</i>-axis; each end of the solid is a circle of radius <i>f</i>(<i>x</i>). The readout follows the three steps. For the cone and the cylinder, it checks the answer with the formula you know.") %}
+  <ul>
+  <li>When the region under the graph of <i>f</i>, from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>, is turned once around the <i>x</i>-axis, it makes a solid, such as a cone, a bowl or a ball. Each slice of the solid is a disc of radius <i>f</i>(<i>x</i>).</li>
+  </ul>
+  <p>If you are asked for the volume:</p>
+  <ul>
+  <li><b>Step 1:</b> square <i>f</i>(<i>x</i>).</li>
+  <li><b>Step 2:</b> integrate from <i>a</i> to <i>b</i>.</li>
+  <li><b>Step 3:</b> multiply by π.</li>
+  <li>If the solid is infinitely long (one end is +∞), integrate up to <i>b</i> and take the limit as <i>b</i> tends to +∞, as in Key idea 1.</li>
+  <li>To check an answer, use the volume formulas for a cone and a ball in the box.</li>
+  </ul>
+  <div class="s67-key">\(V = \pi{\displaystyle\int_a^b f(x)^2\,dx}\)<br>Cone with radius \(r\) and height \(h\): \(V = \frac{1}{3}\pi r^2 h\)<br>Ball with radius \(r\): \(V = \frac{4}{3}\pi r^3\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The line \(y = x+1\), \(0\le x\le 2\), is turned about the <i>x</i>-axis. Find the volume of the solid.</p>
+  <p>Step 1: \(f(x)^2 = (x+1)^2.\)</p>
+  <p>Step 2: \(\int_0^2(x+1)^2\,dx =\) \(\left[ \frac{(x+1)^3}{3}\right]_0^2 =\) \(9-\frac{1}{3} = \frac{26}{3}.\)</p>
+  <p>Step 3: \(V = \frac{26\pi}{3}\approx 27.2\) cubic units.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> square the whole of <i>f</i>(<i>x</i>) before you integrate: \((x+1)^2 = x^2+2x+1\), not \(x^2+1.\)</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The curve \(y = \sqrt{x}\), \(0\le x\le 2\), is turned about the <i>x</i>-axis. Find the volume. 
+  <details class="s67-ans"><summary>Answer</summary>\((\sqrt{x})^2 = x\), so \(V =\) \(\pi\int_0^2 x\,dx =\) \(\pi\left[ \frac{x^2}{2}\right]_0^2 =\) \(2\pi\approx 6.28\) cubic units.</details></li>
+  <li>The curve \(y = \frac{1}{\sqrt{x}}\), \(1\le x\le e\), is turned about the <i>x</i>-axis. Find the volume. 
+  <details class="s67-ans"><summary>Answer</summary>\(f(x)^2 = \frac{1}{x}\), so \(V =\) \(\pi\int_1^e\frac{dx}{x} =\) \(\pi\left[ \ln x\right]_1^e =\) \(\pi(1-0) = \pi.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- added (syllabus 5p.s7.AN08 names numerical integration; the sheet, despite its file name, does not teach it) -#}
+{% call S.idea(3, "Numerical integration: the rectangle and trapezium rules", syllabus="5p.s7.AN08", checks=("trapezium_estimate",), origin="added") %}
+  <ul>
+  <li>When you cannot find a primitive, or only have a table of values, estimate the integral with strips. Cut the interval from <i>a</i> to <i>b</i> into <i>n</i> strips of the same width <span class="s67-nw"><i>h</i> = (<i>b</i> − <i>a</i>)/<i>n</i>.</span> Their ends are <span class="s67-nw"><i>x</i><sub>0</sub> = <i>a</i>,</span> <span class="s67-nw"><i>x</i><sub>1</sub> = <i>a</i> + <i>h</i>,</span> …, <span class="s67-nw"><i>x<sub>n</sub></i> = <i>b</i>.</span></li>
+  <li>If you are asked to use the <b>rectangle rule</b>: give each strip the height of <i>f</i> at its left end, and add the areas (box). With the right ends, use <i>f</i>(<i>x</i><sub>1</sub>) to <i>f</i>(<i>x<sub>n</sub></i>) instead.</li>
+  <li>If you are asked to use the <b>trapezium rule</b>: join the points of the graph with straight lines. Each strip is a trapezium, with area <i>h</i> times the mean of its two heights. Adding them counts the two end values once and all the others twice (box).</li>
+  <li>If <i>f</i> is increasing, the left rectangles lie under the graph, so their estimate is too small; if <i>f</i> is decreasing, it is too big. If <i>f</i> is convex (the graph bends up), the trapeziums lie above the graph, so their estimate is too big. More strips give a better estimate.</li>
+  </ul>
+  <div class="s67-key">\(h = \dfrac{b-a}{n}\)<br>rectangles (left ends): \(\int_a^b f(x)\,dx\approx\) \(h\big[f(x_0)+f(x_1)+\dots+f(x_{n-1})\big]\)<br>trapeziums: \(\int_a^b f(x)\,dx\approx\) \(\dfrac{h}{2}\big[f(x_0)+2f(x_1)+\dots\) \(+\,2f(x_{n-1})+f(x_n)\big]\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Estimate <span class="s67-nw">\(\int_1^3\frac{1}{x}\,dx\)</span> with 4 strips, and compare with the exact value <span class="s67-nw">\(\ln 3\approx 1.099\).</span></p>
+  <p><span class="s67-nw">\(h = 0.5\).</span> The values at 1, 1.5, 2, 2.5 and 3 are <span class="s67-nw">\(1,\ \frac{2}{3},\ \frac{1}{2},\ \frac{2}{5},\ \frac{1}{3}\).</span></p>
+  <p>Rectangles: \(0.5\big(1+\frac{2}{3}+\frac{1}{2}+\frac{2}{5}\big)\) <span class="s67-nw">\(= \frac{77}{60}\approx 1.283\),</span> too big, because \(\frac{1}{x}\) is decreasing.</p>
+  <p>Trapeziums: \(0.25\big(1+2\big(\frac{2}{3}+\frac{1}{2}+\frac{2}{5}\big)+\frac{1}{3}\big)\) <span class="s67-nw">\(= \frac{67}{60}\approx 1.117\),</span> too big, because \(\frac{1}{x}\) is convex, but much closer.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>n</i> strips use <i>n</i> + 1 values. In the trapezium rule the first and the last value count once, not twice.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Estimate <span class="s67-nw">\(\int_0^2 x^2\,dx\)</span> with the trapezium rule and 4 strips. Compare with the exact value.
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(h = 0.5\);</span> the values are 0, 0.25, 1, 2.25 and 4. \(0.25\big(0+2(0.25+1+2.25)+4\big)\) <span class="s67-nw">\(= 0.25\times 11 = 2.75\).</span> The exact value is <span class="s67-nw">\(\frac{8}{3}\approx 2.667\):</span> the estimate is too big, because \(x^2\) is convex.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "An end at infinity", syllabus="5p.s7.AN07") %}
+  <p>Decide whether each integral converges, and give its value if it does.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\int_1^{+\infty}\frac{dx}{x^3}\)</li>
+  <li><b class="pl">(b)</b>\(\int_2^{+\infty}\frac{dx}{(x-1)^2}\)</li>
+  <li><b class="pl">(c)</b>\(\int_0^{+\infty}x\,e^{-x}\,dx\)</li>
+  <li><b class="pl">(d)</b>\(\int_1^{+\infty}\frac{dx}{\sqrt{x}}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\frac{1}{2}\) (b) 1 (c) 1 (d) diverges</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">improper integrals with an end at infinity</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\int_1^b\frac{dx}{x^3} =\) \(\frac{1}{2}-\frac{1}{2b^2}\to\frac{1}{2}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\int_2^b\frac{dx}{(x-1)^2} =\) \(\left[ -\frac{1}{x-1}\right]_2^b =\) \(1-\frac{1}{b-1}\to 1\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>By parts, with \(u = x\) and \(v' = e^{-x}\):</p>
+  <div class="m">\(\int_0^b x\,e^{-x}\,dx =\) \(\left[ -x\,e^{-x}\right]_0^b+\int_0^b e^{-x}\,dx =\) \(1-(b+1)e^{-b}\)</div></li>
+  <li>
+  <p>\((b+1)e^{-b}\to 0\) as \(b\to+\infty\) (compared growth), so the limit is 1.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(\int_1^b x^{-1/2}\,dx =\) \(2\sqrt{b}-2\to+\infty\): diverges</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{1}{2}\) (b) 1 (c) 1 (d) diverges</div>
+  <div class="s67-watch"><b>Watch out:</b> write the limit explicitly; do not substitute +∞.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Unbounded functions", syllabus="5p.s7.AN07") %}
+  <p>Compute each integral.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\int_0^4\frac{dx}{\sqrt{x}}\)</li>
+  <li><b class="pl">(b)</b>\(\int_0^1\ln x\,dx\) (you may use \(\lim_{\varepsilon\to 0^{+}}\varepsilon\ln\varepsilon= 0\))</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 4 (b) −1</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">integrals of functions with a vertical asymptote at an end</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\int_{\varepsilon}^4 x^{-1/2}\,dx =\) \(4-2\sqrt{\varepsilon}\to 4\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\int_{\varepsilon}^1\ln x\,dx =\) \(\left[ x\ln x-x\right]_{\varepsilon}^1 =\) \(-1-\varepsilon\ln\varepsilon+\varepsilon\to-1\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 4 (b) −1</div>
+  <div class="s67-watch"><b>Watch out:</b> the integral of ln <i>x</i> from 0 to 1 is negative: ln <i>x</i> &lt; 0 there.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Which powers converge?", syllabus="5p.s7.AN07") %}
+  <p>Find the values of \(p>0\) for which \(\int_1^{+\infty}\frac{dx}{x^p}\) converges. For these values, give the value of the integral in terms of <i>p</i>.</p>
+  {% call S.reveal("Answers") %}<p>converges for \(p>1\), to \(\frac{1}{p-1}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">which powers of x give a finite integral</p>
+  <ol class="s67-steps">
+  <li>
+  <p>For \(p\ne 1\):</p>
+  <div class="m">\(\int_1^b x^{-p}\,dx =\) \(\frac{b^{1-p}-1}{1-p}\)</div></li>
+  <li>
+  <p>If \(p>1\), \(b^{1-p}\to 0\) and the limit is \(\frac{1}{p-1}\); if \(0&lt;p&lt;1\), \(b^{1-p}\to+\infty\). For \(p = 1\), \(\ln b\to+\infty\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> converges for \(p>1\), to \(\frac{1}{p-1}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <i>p</i> = 1 is the borderline case: it diverges.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "A cone", syllabus="5p.s7.AN08") %}
+  <p>The line \(y = x\), \(0\le x\le 3\), is turned about the <i>x</i>-axis.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Name the solid and give its radius and its height.</li>
+  <li><b class="pl">(b)</b>Find its volume, and check your answer with the formula for the volume of a cone.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) a cone with radius 3 and height 3 (b) \(9\pi\approx 28.3\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">volume of a cone</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A cone with radius 3 and height 3.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(V = \pi\int_0^3 x^2\,dx =\) \(\pi\left[ \frac{x^3}{3}\right]_0^3 =\) \(9\pi\approx 28.3\)</div></li>
+  <li>
+  <p>Cone formula:</p>
+  <div class="m">\(\frac{1}{3}\pi\times 3^2\times 3 = 9\pi\) ✓</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) a cone with radius 3 and height 3 (b) \(9\pi\approx 28.3\)</div>
+  <div class="s67-watch"><b>Watch out:</b> square <i>f</i>: <i>x</i>², not <i>x</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "A bowl", syllabus="5p.s7.AN08") %}
+  <p>The curve \(y = x^2\), \(0\le x\le 2\), is turned about the <i>x</i>-axis. Find the volume of the solid.</p>
+  {% call S.reveal("Answers") %}<p>\(\frac{32\pi}{5}\approx 20.1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">volume of revolution</p>
+  <ol class="s67-steps">
+  <li>
+  <div class="m">\(V = \pi\int_0^2 x^4\,dx =\) \(\pi\left[ \frac{x^5}{5}\right]_0^2 =\) \(\frac{32\pi}{5}\approx 20.1\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\frac{32\pi}{5}\approx 20.1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> (<i>x</i>²)² = <i>x</i>⁴.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "An infinite horn", syllabus="5p.s7.AN07 5p.s7.AN08") %}
+  <p>The curve \(y = e^{-x}\), \(x\ge 0\), is turned about the <i>x</i>-axis. Find the volume of the (infinitely long) solid.</p>
+  {% call S.reveal("Answers") %}<p>\(\frac{\pi}{2}\approx 1.57\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the volume of an infinitely long solid</p>
+  <ol class="s67-steps">
+  <li>
+  <div class="m">\(V = \pi\lim_{b\to+\infty}\int_0^b e^{-2x}\,dx\)</div>
+  <div class="m">\(= \pi\lim_{b\to+\infty}\frac{1}{2}(1-e^{-2b}) =\) \(\frac{\pi}{2}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\frac{\pi}{2}\approx 1.57\)</div>
+  <div class="s67-watch"><b>Watch out:</b> an infinitely long solid can have a finite volume.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "A sphere slice", syllabus="5p.s7.AN08") %}
+  <p>The curve \(y = \sqrt{25-x^2}\), \(0\le x\le 3\), is turned about the <i>x</i>-axis. This gives the part of a ball of radius 5 between \(x = 0\) and \(x = 3\). Find its volume.</p>
+  {% call S.reveal("Answers") %}<p>\(66\pi\approx 207\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">volume of part of a ball</p>
+  <ol class="s67-steps">
+  <li>
+  <div class="m">\(V =\) \(\pi\int_0^3(25-x^2)\,dx =\) \(\pi\left[ 25x-\frac{x^3}{3}\right]_0^3 =\) \(\pi(75-9) =\) \(66\pi\approx 207\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(66\pi\approx 207\)</div>
+  <div class="s67-watch"><b>Check:</b> less than half of the ball, \(\frac{4}{3}\pi\cdot 125\div 2\approx 262.\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "BAC-style: area and volume under e^(−x/2)", syllabus="5p.s7.AN07 5p.s7.AN08") %}
+  <p>Let \(f(x) = e^{-x/2}\) for \(x\ge 0\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the area \(A(b)\) under the graph of <i>f</i> from 0 to <i>b</i>.</li>
+  <li><b class="pl">(b)</b>Show that the improper integral \(\int_0^{+\infty}f(x)\,dx\) converges and give its value.</li>
+  <li><b class="pl">(c)</b>Find the volume of the solid obtained by turning the region under the graph of <i>f</i>, for \(x\ge 0\), about the <i>x</i>-axis.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(A(b) = 2(1-e^{-b/2})\) (b) 2 (c) \(\pi\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">an area, an improper integral and a volume</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(A(b) =\) \(\int_0^b e^{-x/2}\,dx =\) \(\left[ -2e^{-x/2}\right]_0^b =\) \(2(1-e^{-b/2})\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\lim_{b\to+\infty}2(1-e^{-b/2}) = 2\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(V =\) \(\pi\int_0^{+\infty}e^{-x}\,dx =\) \(\pi\lim_{b\to+\infty}(1-e^{-b}) = \pi\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(A(b) = 2(1-e^{-b/2})\) (b) 2 (c) \(\pi\)</div>
+  <div class="s67-watch"><b>Watch out:</b> square <i>f</i> for the volume: (e<sup>−<i>x</i>/2</sup>)² = e<sup>−<i>x</i></sup>.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_i4",)) }}
+{% endblock %}

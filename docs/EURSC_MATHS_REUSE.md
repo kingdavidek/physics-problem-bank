@@ -10,10 +10,10 @@ Map check: 0 errors, 0 warnings.
 
 | Course | Year | Lines | Reuse only | Reuse and new | New only | GCSE slots | MCQ entries | Slots needing wording |
 |---|---|---|---|---|---|---|---|---|
-| 4P | S4 | 51 | 28 | 20 | 3 | 360 | 254 | 31 |
-| 4P | S5 | 31 | 8 | 17 | 6 | 174 | 84 | 22 |
-| 6P | S4 | 48 | 21 | 24 | 3 | 488 | 290 | 43 |
-| 6P | S5 | 29 | 7 | 16 | 6 | 168 | 72 | 14 |
+| 4P | S4 | 51 | 27 | 21 | 3 | 354 | 251 | 31 |
+| 4P | S5 | 31 | 8 | 17 | 6 | 170 | 84 | 22 |
+| 6P | S4 | 48 | 20 | 25 | 3 | 487 | 288 | 43 |
+| 6P | S5 | 29 | 7 | 16 | 6 | 165 | 72 | 14 |
 
 ## 4P S4
 
@@ -21,7 +21,7 @@ Map check: 0 errors, 0 warnings.
 
 Basic calculations (+, −, ×, ÷) over ℚ.
 
-* Slots (39): **bidmas** gcse_bidmas_brackets f, gcse_bidmas_decimals d, gcse_bidmas_fraction_bar i ⚑bidmas, gcse_bidmas_fraction_bar_negatives d, gcse_bidmas_hard d, gcse_bidmas_insert_brackets d ⚑bidmas, gcse_bidmas_mixed i, gcse_bidmas_power f ⚑bidmas, gcse_bidmas_proc_bracket_over_divisor i, gcse_bidmas_proc_divide_add f ⚑bidmas, gcse_bidmas_proc_negative_coefficient d, gcse_bidmas_proc_nested_brackets i, gcse_bidmas_proc_nested_inner_bracket d, gcse_bidmas_proc_power_then_multiply i, gcse_bidmas_proc_square_bracket_divide d, gcse_bidmas_proc_subtract_multiply f ⚑bidmas, gcse_bidmas_proc_two_products f, gcse_bidmas_simple f ⚑bidmas, gcse_bidmas_substitute_negatives d, gcse_bidmas_with_negatives i, gcse_neg_add_subtract f, gcse_neg_multiply_divide f, gcse_neg_powers i; **decimals** gcse_dec_divide i, gcse_dec_fraction_to_decimal i, gcse_dec_known_division d, gcse_dec_known_product i, gcse_dec_multiply i, gcse_dec_practice_mixed_ops d, gcse_dec_practice_word_total f ⚑money_gbp, gcse_dec_practice_word_unit_price d ⚑money_gbp, gcse_dec_proc_density d, gcse_dec_proc_map_scale i, gcse_dec_proc_three_add f; **fdp** gcse_fdp_add_subtract_fractions f, gcse_fdp_mixed_add_subtract i, gcse_fdp_mixed_multiply_divide i, gcse_fdp_multiply_divide_fractions i; **number** _number_found_negative_add_subtract f
+* Slots (40): **bidmas** gcse_bidmas_brackets f, gcse_bidmas_decimals d, gcse_bidmas_fraction_bar i ⚑bidmas, gcse_bidmas_fraction_bar_negatives d, gcse_bidmas_hard d, gcse_bidmas_insert_brackets d ⚑bidmas, gcse_bidmas_mixed i, gcse_bidmas_neg_indices_division d, gcse_bidmas_power f ⚑bidmas, gcse_bidmas_proc_bracket_over_divisor i, gcse_bidmas_proc_divide_add f ⚑bidmas, gcse_bidmas_proc_negative_coefficient d, gcse_bidmas_proc_nested_brackets i, gcse_bidmas_proc_nested_inner_bracket d, gcse_bidmas_proc_power_then_multiply i, gcse_bidmas_proc_square_bracket_divide d, gcse_bidmas_proc_subtract_multiply f ⚑bidmas, gcse_bidmas_proc_two_products f, gcse_bidmas_simple f ⚑bidmas, gcse_bidmas_substitute_negatives d, gcse_bidmas_with_negatives i, gcse_neg_add_subtract f, gcse_neg_multiply_divide f, gcse_neg_powers i; **decimals** gcse_dec_divide i, gcse_dec_fraction_to_decimal i, gcse_dec_known_division d, gcse_dec_known_product i, gcse_dec_multiply i, gcse_dec_practice_mixed_ops d, gcse_dec_practice_word_total f ⚑money_gbp, gcse_dec_practice_word_unit_price d ⚑money_gbp, gcse_dec_proc_density d, gcse_dec_proc_map_scale i, gcse_dec_proc_three_add f; **fdp** gcse_fdp_add_subtract_fractions f, gcse_fdp_mixed_add_subtract i, gcse_fdp_mixed_multiply_divide i, gcse_fdp_multiply_divide_fractions i; **number** _number_found_negative_add_subtract f
 * MCQ entries: 35 (24 bank, 11 proc), some need wording: bidmas
 
 ### 4p.s4.A02 · `calculations`
@@ -36,7 +36,7 @@ Calculation rules and properties, verified and used in simple algebraic expressi
 Fractions and decimals, exact and approximate mode, LCM and HCF, simplifying and factorising, checked with technology.
 
 * Slots (29): **decimals** gcse_dec_ordering f, gcse_dec_practice_decimal_to_fraction i, gcse_dec_practice_order_mixed i, gcse_dec_round f; **fdp** gcse_fdp_decimal_to_fraction f, gcse_fdp_decimal_to_percentage f, gcse_fdp_fraction_to_decimal f, gcse_fdp_fraction_to_percentage f, gcse_fdp_order_mixed_values i, gcse_fdp_percentage_to_decimal f, gcse_fdp_percentage_to_fraction f; **multiples_factors** gcse_mf_hcf f, gcse_mf_hcf_lcm_product_rule d, gcse_mf_hcf_simplify_fraction i, gcse_mf_hcf_three_numbers d, gcse_mf_hcf_tiles_word i, gcse_mf_hcf_using_primes i, gcse_mf_lcm f, gcse_mf_lcm_buses_word i, gcse_mf_lcm_from_prime_forms d, gcse_mf_lcm_laps i, gcse_mf_lcm_three_numbers d, gcse_mf_number_from_hcf_lcm d, gcse_mf_prime_factors d; **number** _number_diff_hcf_lcm_prime_factors d, _number_found_compare_decimals f, _number_found_order_decimals f, _number_found_round_decimal_places f, _number_inter_prime_factor_product i
-* MCQ entries: 44 (31 bank, 1 direct, 12 proc)
+* MCQ entries: 43 (30 bank, 1 direct, 12 proc)
 * New: N1 Exact against approximate values (surds, fractions, π); which a calculator shows
 * Technology: the calculator result is given in exact and in approximate form; the pupil chooses or checks
 
@@ -74,7 +74,7 @@ Squaring and taking the square root as inverse operations.
 Properties of radicals: √a·√b, √a/√b, √(a²b) = a√b, √(a²) = |a|.
 
 * Slots (19): **surds** gcse_surds_add_like f, gcse_surds_add_subtract f, gcse_surds_exact_area d, gcse_surds_expand_diff_subtract d, gcse_surds_expand_simple i, gcse_surds_expand_single_bracket i, gcse_surds_match_simplified i, gcse_surds_multiply f, gcse_surds_multiply_coefficients i, gcse_surds_practice_compare f, gcse_surds_practice_divide f, gcse_surds_practice_double_bracket i, gcse_surds_practice_mixed_simplify i, gcse_surds_practice_perimeter_exact d, gcse_surds_pythagoras_exact d, gcse_surds_simplify f, gcse_surds_simplify_multiple f, gcse_surds_square_bracket i, gcse_surds_square_of_surd f
-* MCQ entries: 16 (14 bank, 2 proc)
+* MCQ entries: 15 (13 bank, 2 proc)
 * New: N4 √(a²) = |a| and the radical rules with their conditions
 
 ### 4p.s4.A09 · `roots_surds`
@@ -135,7 +135,7 @@ Variables and parameters.
 
 Linear graphs: the effect of the gradient, the axis intercepts, related equations.
 
-* Slots (30): **algebra** algebra_practice_brackets_both_sides d, algebra_practice_linear f, algebra_practice_linear_both_sides i, algebra_practice_solve_fraction_equation i; **equations_inequalities** _eq_diff_fractional_eq d, _eq_diff_rearrange_fraction d, _eq_found_brackets_simple f, _eq_found_fraction_eq f, _eq_found_one_step_add f, _eq_found_one_step_multiply f, _eq_found_two_step_any f, _eq_found_verify_solution f, _eq_inter_both_sides i, _eq_inter_expand_both_sides i, _eq_inter_frac_eq i, _eq_inter_word_both_sides i; **graphical_simultaneous_equations** _gsim_f_read_gradient f, _gsim_f_read_y_intercept f; **graphs** _gra_diff_01 d ⚑line_c, _gra_diff_10 d, _gra_found_01 f, _gra_found_03 f, _gra_found_04 f, _gra_found_05 f ⚑line_c, _gra_found_07 f, _gra_found_08 f, gcse_gra_gradient_from_graph i, gcse_gra_line_through_two_points i ⚑line_c, gcse_gra_missing_coordinate i, gcse_gra_x_intercept i
+* Slots (26): **algebra** algebra_practice_brackets_both_sides d, algebra_practice_linear f, algebra_practice_linear_both_sides i; **equations_inequalities** _eq_found_brackets_simple f, _eq_found_fraction_eq f, _eq_found_one_step_add f, _eq_found_one_step_multiply f, _eq_found_two_step_any f, _eq_found_verify_solution f, _eq_inter_both_sides i, _eq_inter_expand_both_sides i, _eq_inter_word_both_sides i; **graphical_simultaneous_equations** _gsim_f_read_gradient f, _gsim_f_read_y_intercept f; **graphs** _gra_diff_01 d ⚑line_c, _gra_diff_10 d, _gra_found_01 f, _gra_found_03 f, _gra_found_04 f, _gra_found_05 f ⚑line_c, _gra_found_07 f, _gra_found_08 f, gcse_gra_gradient_from_graph i, gcse_gra_line_through_two_points i ⚑line_c, gcse_gra_missing_coordinate i, gcse_gra_x_intercept i
 * MCQ entries: 15 (8 bank, 7 direct)
 * Technology: graphs of the family are drawn; the pupil reads the effect of the parameter
 
@@ -212,7 +212,7 @@ Problems with Pythagoras' theorem in 2D: lengths, the distance between two point
 sin, cos and tan in a right-angled triangle: lengths and angles.
 
 * Slots (12): **trigonometry** _trig_found_cos_angle f, _trig_found_cos_side f, _trig_found_find_adj_from_tan f, _trig_found_find_hyp_from_opp f, _trig_found_ladder f, _trig_found_sin_side f, _trig_found_tan_angle f, _trig_inter_compound i, _trig_inter_depression i, _trig_inter_elevation i, _trig_inter_isosceles i, _trig_inter_two_step i
-* MCQ entries: 15 (3 bank, 12 proc)
+* MCQ entries: 14 (2 bank, 12 proc)
 
 ### 4p.s4.G04 · `right_angled_triangles`
 
@@ -233,7 +233,7 @@ Enlargements and reductions with a rational scale factor and a centre.
 
 The scale factor of an enlargement (models, maps).
 
-* Slots (9): **ratio_proportion** _ratio_found_11 f, _ratio_inter_03 i, _ratio_inter_18 i; **similarity_congruence** _sc_d14_scale_model_multi d, _sc_f13_perimeter_ratio f, _sc_f14_map_scale f, _sc_f5_scale_factor f, _sc_f6_missing_side_from_sf f, _sc_i12_map_area i
+* Slots (7): **ratio_proportion** _ratio_found_11 f, _ratio_inter_03 i, _ratio_inter_18 i; **similarity_congruence** _sc_f13_perimeter_ratio f, _sc_f14_map_scale f, _sc_f5_scale_factor f, _sc_f6_missing_side_from_sf f
 * MCQ entries: 6 (1 bank, 2 direct, 3 proc)
 
 ### 4p.s4.G07 · `enlargement`
@@ -382,7 +382,7 @@ An event as a set of outcomes.
 
 Venn diagrams of outcomes and events.
 
-* Slots (9): **probability** _prob_found_10 f, _prob_found_12 f, _prob_inter_04 i, _prob_inter_06 i, _prob_inter_09 i, _prob_inter_12 i, gcse_prob_venn_conditional d, gcse_prob_venn_set_notation d, gcse_prob_venn_union i
+* Slots (8): **probability** _prob_found_10 f, _prob_found_12 f, _prob_inter_04 i, _prob_inter_06 i, _prob_inter_09 i, _prob_inter_12 i, gcse_prob_venn_set_notation d, gcse_prob_venn_union i
 
 ### 4p.s4.S18 · `probability`
 
@@ -397,6 +397,7 @@ Complementary, independent, mutually exclusive and exhaustive events; relative f
 
 * Slots (12): **probability** _prob_found_03 f, _prob_found_04 f, _prob_found_05 f, _prob_found_06 f, _prob_found_11 f, _prob_found_12 f, _prob_inter_05 i, _prob_inter_06 i, _prob_inter_07 i, _prob_inter_08 i, _prob_inter_14 i, _prob_inter_15 i
 * MCQ entries: 15 (15 direct)
+* New: N72 Exhaustive and mutually exclusive events on a sample space
 
 ## 4P S5
 
@@ -404,7 +405,7 @@ Complementary, independent, mutually exclusive and exhaustive events; relative f
 
 Negative and rational powers; √x = x^½; science formulae rewritten; m/s = m·s⁻¹.
 
-* Slots (5): **bidmas** gcse_bidmas_neg_indices_division d; **number** _number_diff_find_index_n d, _number_diff_fractional_indices d, _number_diff_negative_indices d, _number_diff_zero_negative_combined d
+* Slots (4): **number** _number_diff_find_index_n d, _number_diff_fractional_indices d, _number_diff_negative_indices d, _number_diff_zero_negative_combined d
 * MCQ entries: 2 (2 direct)
 * New: N7 An index written as a root and back; a science formula rewritten with indices
 * Limit: indices −1, −2, −3, ½, ⅓, ⅔ only
@@ -436,7 +437,7 @@ Graphs of y = a(x − p)² + q by varying a, p, q; y = a·f(x), f(x − p), f(x)
 
 Quadratic functions: solutions with technology; intercepts, vertex, axis of symmetry; problems such as trajectories.
 
-* Slots (10): **completing_the_square** gcse_cts_f_line_of_symmetry f, gcse_cts_f_read_min_value f; **functions** _fn_d_multipart_quadratic_graph d; **graphical_simultaneous_equations** _gsim_d_horizontal_line_roots d, _gsim_d_read_roots_then_check d, _gsim_i_parabola_read_one_point i, _gsim_i_parabola_two_solutions i; **graphs** _gra_diff_02 d, _gra_inter_06 i, gcse_gra_transformation_point d
+* Slots (9): **completing_the_square** gcse_cts_f_line_of_symmetry f, gcse_cts_f_read_min_value f; **graphical_simultaneous_equations** _gsim_d_horizontal_line_roots d, _gsim_d_read_roots_then_check d, _gsim_i_parabola_read_one_point i, _gsim_i_parabola_two_solutions i; **graphs** _gra_diff_02 d, _gra_inter_06 i, gcse_gra_transformation_point d
 * Technology: the graph or a table is given; no formula, no completing the square in 4P
 
 ### 4p.s5.A06 · `pascal_binomial`
@@ -513,7 +514,7 @@ Exponential equations solved numerically or graphically.
 
 sin and cos on the unit circle; sketching sin x, cos x, tan x over a period; periodicity; parameters of y = a·sin(b(x + c)) + d.
 
-* Slots (3): **trigonometry** gcse_trig_graph_feature i, gcse_trig_graph_read i, gcse_trig_solve_two_solutions d
+* Slots (2): **trigonometry** gcse_trig_graph_feature i, gcse_trig_graph_read i
 * New: N26 Period, amplitude and midline from a graph; N27 y = a·sin(b(x + c)) + d: the effect of each parameter
 * Technology: graphs for several parameter values are given (the printed objective: "with an appropriate technological tool")
 
@@ -529,7 +530,7 @@ Simple programs: sub-problems, flowcharts, variables, conditions and loops.
 
 Degrees and radians on the unit circle; converting; exact ratios of 0°, 30°, 45°, 60°, 90°.
 
-* Slots (3): **trigonometry** _trig_diff_exact_compound d, _trig_found_exact_values f, _trig_inter_exact_expression i
+* Slots (2): **trigonometry** _trig_diff_exact_compound d, _trig_found_exact_values f
 * MCQ entries: 5 (3 bank, 2 proc)
 * New: N34 Degrees to radians and back; N35 Exact values in radians (0, π/6, π/4, π/3, π/2)
 
@@ -645,7 +646,7 @@ Comparing data sets by mean, mode, median, range, IQR and standard deviation.
 
 Basic calculations over ℚ; the division-by-zero fallacy.
 
-* Slots (40): **algebraic_fractions** gcse_af_f_undefined_value f; **bidmas** gcse_bidmas_brackets f, gcse_bidmas_decimals d, gcse_bidmas_fraction_bar i ⚑bidmas, gcse_bidmas_fraction_bar_negatives d, gcse_bidmas_hard d, gcse_bidmas_insert_brackets d ⚑bidmas, gcse_bidmas_mixed i, gcse_bidmas_power f ⚑bidmas, gcse_bidmas_proc_bracket_over_divisor i, gcse_bidmas_proc_divide_add f ⚑bidmas, gcse_bidmas_proc_negative_coefficient d, gcse_bidmas_proc_nested_brackets i, gcse_bidmas_proc_nested_inner_bracket d, gcse_bidmas_proc_power_then_multiply i, gcse_bidmas_proc_square_bracket_divide d, gcse_bidmas_proc_subtract_multiply f ⚑bidmas, gcse_bidmas_proc_two_products f, gcse_bidmas_simple f ⚑bidmas, gcse_bidmas_substitute_negatives d, gcse_bidmas_with_negatives i, gcse_neg_add_subtract f, gcse_neg_multiply_divide f, gcse_neg_powers i; **decimals** gcse_dec_divide i, gcse_dec_fraction_to_decimal i, gcse_dec_known_division d, gcse_dec_known_product i, gcse_dec_multiply i, gcse_dec_practice_mixed_ops d, gcse_dec_practice_word_total f ⚑money_gbp, gcse_dec_practice_word_unit_price d ⚑money_gbp, gcse_dec_proc_density d, gcse_dec_proc_map_scale i, gcse_dec_proc_three_add f; **fdp** gcse_fdp_add_subtract_fractions f, gcse_fdp_mixed_add_subtract i, gcse_fdp_mixed_multiply_divide i, gcse_fdp_multiply_divide_fractions i; **number** _number_found_negative_add_subtract f
+* Slots (41): **algebraic_fractions** gcse_af_f_undefined_value f; **bidmas** gcse_bidmas_brackets f, gcse_bidmas_decimals d, gcse_bidmas_fraction_bar i ⚑bidmas, gcse_bidmas_fraction_bar_negatives d, gcse_bidmas_hard d, gcse_bidmas_insert_brackets d ⚑bidmas, gcse_bidmas_mixed i, gcse_bidmas_neg_indices_division d, gcse_bidmas_power f ⚑bidmas, gcse_bidmas_proc_bracket_over_divisor i, gcse_bidmas_proc_divide_add f ⚑bidmas, gcse_bidmas_proc_negative_coefficient d, gcse_bidmas_proc_nested_brackets i, gcse_bidmas_proc_nested_inner_bracket d, gcse_bidmas_proc_power_then_multiply i, gcse_bidmas_proc_square_bracket_divide d, gcse_bidmas_proc_subtract_multiply f ⚑bidmas, gcse_bidmas_proc_two_products f, gcse_bidmas_simple f ⚑bidmas, gcse_bidmas_substitute_negatives d, gcse_bidmas_with_negatives i, gcse_neg_add_subtract f, gcse_neg_multiply_divide f, gcse_neg_powers i; **decimals** gcse_dec_divide i, gcse_dec_fraction_to_decimal i, gcse_dec_known_division d, gcse_dec_known_product i, gcse_dec_multiply i, gcse_dec_practice_mixed_ops d, gcse_dec_practice_word_total f ⚑money_gbp, gcse_dec_practice_word_unit_price d ⚑money_gbp, gcse_dec_proc_density d, gcse_dec_proc_map_scale i, gcse_dec_proc_three_add f; **fdp** gcse_fdp_add_subtract_fractions f, gcse_fdp_mixed_add_subtract i, gcse_fdp_mixed_multiply_divide i, gcse_fdp_multiply_divide_fractions i; **number** _number_found_negative_add_subtract f
 * MCQ entries: 35 (24 bank, 11 proc), some need wording: bidmas
 * New: N66 Find the division by zero in a false proof
 
@@ -800,7 +801,7 @@ Power functions y = axⁿ (n = 1, 2, 3, …): models, graphs, tables.
 
 Simple quadratics ax² = b and ax² + bx = 0, graphically or with technology.
 
-* Slots (3): **functions** gcse_fn_i_solve_square_equals i; **graphical_simultaneous_equations** _gsim_d_horizontal_line_roots d; **graphs** _gra_inter_06 i
+* Slots (2): **functions** gcse_fn_i_solve_square_equals i; **graphical_simultaneous_equations** _gsim_d_horizontal_line_roots d
 * MCQ entries: 2 (2 bank)
 * New: N15 y = axⁿ from a table or a graph; solve axⁿ = b and ax² + bx = 0
 * Technology: a graph is given for the graphical route
@@ -826,7 +827,7 @@ Pythagoras' theorem and its converse; proofs; problems; Pythagorean triples.
 sin, cos, tan; tan p = sin p / cos p.
 
 * Slots (12): **trigonometry** _trig_found_cos_angle f, _trig_found_cos_side f, _trig_found_find_adj_from_tan f, _trig_found_find_hyp_from_opp f, _trig_found_ladder f, _trig_found_sin_side f, _trig_found_tan_angle f, _trig_inter_compound i, _trig_inter_depression i, _trig_inter_elevation i, _trig_inter_isosceles i, _trig_inter_two_step i
-* MCQ entries: 17 (5 bank, 12 proc)
+* MCQ entries: 16 (4 bank, 12 proc)
 * New: N57 tan x = sin x / cos x, from the sides of a right-angled triangle
 
 ### 6p.s4.G04 · `circles`
@@ -867,7 +868,7 @@ Coordinates of a point in a frame (O, I, J); OM = x·OI + y·OJ.
 Free vectors: sum, difference, zero and opposite vectors, multiples, linear combinations; AB = CD ⇔ AC = BD; collinear vectors and parallel lines.
 
 * Slots (30): **vectors** _vectors_diff_collinear_proof d, _vectors_diff_geometric_ratio d, _vectors_diff_geometry_parallelogram d, _vectors_diff_geometry_proof d, _vectors_diff_ratio_collinear d, _vectors_diff_ratio_theorem d, _vectors_diff_trapezium_ratio d, _vectors_diff_triangle_midpoint d, _vectors_diff_unknown_parallel d, _vectors_diff_vector_method_simultaneous d, _vectors_found_add_simple f, _vectors_found_column_meaning f, _vectors_found_displacement f, _vectors_found_equal_vectors f, _vectors_found_inverse f, _vectors_found_negative_vector f, _vectors_found_parallel_check f, _vectors_found_position_vector f, _vectors_found_scalar_multiply f, _vectors_found_subtract_simple f, _vectors_found_zero_vector f, _vectors_inter_collinear_points i, _vectors_inter_midpoint_vector i, _vectors_inter_parallel_k i, _vectors_inter_parallel_unknown i, _vectors_inter_path_addition i, _vectors_inter_position_geometry i, _vectors_inter_ratio_point i, _vectors_inter_vector_equation i, _vectors_inter_vector_path i
-* MCQ entries: 8 (6 bank, 2 proc)
+* MCQ entries: 7 (5 bank, 2 proc)
 * New: N69 AB = CD exactly when AC = BD (the parallelogram ABDC)
 
 ### 6p.s4.G09 · `coordinates_vectors`
@@ -880,7 +881,7 @@ Parallel projections, translations, enlargements and half turns keep equal vecto
 
 ### 6p.s4.S01 · `data_collection`
 
-Types of data (nominal, ordinal, interval, ratio); misleading representations; Simpson's paradox.
+Types of data (nominal, ordinal, interval, ratio); misleading representations, such as Simpson's paradox.
 
 * Slots: none
 * New: N43 Level of measurement: nominal, ordinal, interval, ratio; N44 A misleading graph or claim (scale, base, selection); N45 Simpson's paradox
@@ -986,7 +987,7 @@ Sample space (possibly infinite); events as subsets.
 
 Venn diagrams.
 
-* Slots (9): **probability** _prob_found_10 f, _prob_found_12 f, _prob_inter_04 i, _prob_inter_06 i, _prob_inter_09 i, _prob_inter_12 i, gcse_prob_venn_conditional d, gcse_prob_venn_set_notation d, gcse_prob_venn_union i
+* Slots (8): **probability** _prob_found_10 f, _prob_found_12 f, _prob_inter_04 i, _prob_inter_06 i, _prob_inter_09 i, _prob_inter_12 i, gcse_prob_venn_set_notation d, gcse_prob_venn_union i
 
 ### 6p.s4.S16 · `probability`
 
@@ -1001,6 +1002,7 @@ Complementary, independent, mutually exclusive and exhaustive events; experiment
 
 * Slots (12): **probability** _prob_found_03 f, _prob_found_04 f, _prob_found_05 f, _prob_found_06 f, _prob_found_11 f, _prob_found_12 f, _prob_inter_05 i, _prob_inter_06 i, _prob_inter_07 i, _prob_inter_08 i, _prob_inter_14 i, _prob_inter_15 i
 * MCQ entries: 15 (15 direct)
+* New: N72 Exhaustive and mutually exclusive events on a sample space
 
 ## 6P S5
 
@@ -1008,7 +1010,7 @@ Complementary, independent, mutually exclusive and exhaustive events; experiment
 
 Negative and rational indices; their link to radicals; science formulae; scientific notation with technology.
 
-* Slots (5): **bidmas** gcse_bidmas_neg_indices_division d; **number** _number_diff_find_index_n d, _number_diff_fractional_indices d, _number_diff_negative_indices d, _number_diff_zero_negative_combined d
+* Slots (4): **number** _number_diff_find_index_n d, _number_diff_fractional_indices d, _number_diff_negative_indices d, _number_diff_zero_negative_combined d
 * MCQ entries: 2 (2 direct)
 * New: N7 An index written as a root and back; a science formula rewritten with indices
 
@@ -1156,7 +1158,7 @@ The scalar product; magnitude; orthogonality; the cosine formula; orthonormal ba
 
 Lengths and distances in 3D from plane sections: Pythagoras and the intercept theorem (cuboid diagonals, pyramid edges, cone heights).
 
-* Slots (7): **mensuration** _mens_diff_cone_height_from_slant d, _mens_diff_cone_slant_from_height d; **pythagoras** _py_d3_3d_diagonal_exact d, _py_i4_3d_space_diagonal i, _py_i5_3d_two_step i, _py_i8_cone_slant i; **trigonometry** _trig_diff_3d d
+* Slots (5): **pythagoras** _py_d3_3d_diagonal_exact d, _py_i4_3d_space_diagonal i, _py_i5_3d_two_step i, _py_i8_cone_slant i; **trigonometry** _trig_diff_3d d
 * MCQ entries: 2 (2 bank)
 * New: N64 Lengths in a pyramid or a cone from a plane section; the surface area of a pyramid (4P)
 * Limit: no surface areas or volumes in 6P
@@ -1228,6 +1230,7 @@ Slots and bank items a line names but no European School pool serves (`EXCLUDED`
 * `simultaneous_equations/gcse_sim_equal_cost` (1 slot, 0 MCQ entries): a taxi fare per mile (imperial units)
 * `ratio_proportion/_ratio_diff_02` (1 slot, 0 MCQ entries): an exchange rate from pounds to euros, which rewording cannot fix
 * `bidmas~stand for` (0 slots, 1 MCQ entry): asks what a letter of BIDMAS stands for
+* `trigonometry~SOH CAH TOA` (0 slots, 1 MCQ entry): asks what a mnemonic the syllabus does not use helps to remember
 
 ## GCSE slots not reused
 

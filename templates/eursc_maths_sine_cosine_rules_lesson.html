@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Sine and Cosine Rules – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Trigonometry in any triangle: the area ½bc·sin α, the sine rule and the cosine rule, with their proofs and when to use each.") }}
+
+<details class="lesson-section" open data-syllabus="6p.s5.G06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>The area of a triangle</summary>
+  <div class="lesson-section-body">
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="384" viewBox="0 0 320 190" role="img" aria-label="Triangle ABC with the height h from C onto AB; side b is AC, side c is AB, angle alpha is at A.">
+        <polygon points="30,160 290,160 190,30" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="190" y1="30" x2="190" y2="160" stroke="#a13544" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <rect x="190" y="148" width="12" height="12" fill="none" stroke="#a13544" stroke-width="1"/>
+        <path d="M70,160 A40,40 0 0,0 61.7,135.6" fill="none" stroke="#1a6fa8" stroke-width="2"/>
+        <text x="76" y="150" font-size="14" fill="currentColor">α</text>
+        <text x="16" y="176" font-size="14" fill="currentColor">A</text>
+        <text x="294" y="176" font-size="14" fill="currentColor">B</text>
+        <text x="186" y="22" font-size="14" fill="currentColor">C</text>
+        <text x="96" y="86" font-size="14" fill="currentColor">b</text>
+        <text x="160" y="178" font-size="14" fill="currentColor">c</text>
+        <text x="246" y="90" font-size="14" fill="currentColor">a</text>
+        <text x="196" y="100" font-size="14" fill="currentColor">h</text>
+      </svg>
+    </figure>
+    <p>The height from C is \(h = b\sin\alpha\), so</p>
+    <p class="lesson-callout lesson-callout--formula">area \(= \frac{1}{2}bc\sin\alpha\)</p>
+    <p>Two sides and the angle between them give the area; the same holds with any pair of sides, such as \(\frac{1}{2}ab\sin\gamma\).</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Two sides of a triangle are 6 and 10 with an angle of 150° between them. What is the area?</p>
+        <button class="btn mcq-btn" data-letter="A">30</button>
+        <button class="btn mcq-btn" data-letter="B">15</button>
+        <button class="btn mcq-btn" data-letter="C">26.0</button>
+        <button class="btn mcq-btn" data-letter="D">60</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.G06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>The sine rule</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma}\)</p>
+    <p>Side a is opposite the angle at A (α), side b opposite the angle at B (β), side c opposite the angle at C (γ). The angles are also written A, B and C: \(\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}\).</p>
+    <p><strong>Proof.</strong> The height from C is both \(b\sin\alpha\) and \(a\sin\beta\). So \(b\sin\alpha = a\sin\beta\), which rearranges to \(\frac{a}{\sin\alpha} = \frac{b}{\sin\beta}\).</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(\alpha = 40°\), \(\beta = 65°\), a = 7: \(b = \frac{7\sin 65°}{\sin 40°} \approx 9.87\).</p>
+    </div>
+    <p class="lesson-callout lesson-callout--warning">Finding an angle from its sine can give two answers, x and 180° − x: check which ones fit the triangle.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>In triangle ABC, a = 10, α = 30° and β = 45°. How long is b?</p>
+        <button class="btn mcq-btn" data-letter="A">14.1</button>
+        <button class="btn mcq-btn" data-letter="B">7.07</button>
+        <button class="btn mcq-btn" data-letter="C">15.0</button>
+        <button class="btn mcq-btn" data-letter="D">8.66</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.G06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>The cosine rule</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">\(a^2 = b^2 + c^2 - 2bc\cos\alpha\) &nbsp;⇔&nbsp; \(\cos\alpha = \frac{b^2 + c^2 - a^2}{2bc}\)</p>
+    <p><strong>Proof.</strong> The foot of the height from C is at distance \(b\cos\alpha\) from A, so \(c - b\cos\alpha\) from B. Pythagoras in the right-hand triangle: \(a^2 = (b\sin\alpha)^2 + (c - b\cos\alpha)^2 = b^2(\sin^2\alpha + \cos^2\alpha) + c^2 - 2bc\cos\alpha\), and \(\sin^2\alpha + \cos^2\alpha = 1\).</p>
+    <p>For α = 90° the last term is 0 and the rule is Pythagoras' theorem. With the angle at C: \(c^2 = a^2 + b^2 - 2ab\cos C\).</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> b = 5, c = 8, α = 60°: \(a^2 = 25 + 64 - 80 \cdot \frac{1}{2} = 49\), so a = 7.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>A triangle has sides 5, 7 and 8. What is the angle opposite the side 7?</p>
+        <button class="btn mcq-btn" data-letter="A">30°</button>
+        <button class="btn mcq-btn" data-letter="B">45°</button>
+        <button class="btn mcq-btn" data-letter="C">90°</button>
+        <button class="btn mcq-btn" data-letter="D">60°</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.G06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Which rule?</summary>
+  <div class="lesson-section-body">
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th>Known</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>two angles and a side</td><td>the sine rule</td></tr>
+        <tr><td>two sides and an angle opposite one of them</td><td>the sine rule (watch for two answers)</td></tr>
+        <tr><td>two sides and the angle between them</td><td>the cosine rule, then the sine rule</td></tr>
+        <tr><td>three sides</td><td>the cosine rule</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>All three sides of a triangle are known. What finds an angle first?</p>
+        <button class="btn mcq-btn" data-letter="A">the sine rule</button>
+        <button class="btn mcq-btn" data-letter="B">the area formula</button>
+        <button class="btn mcq-btn" data-letter="C">the cosine rule</button>
+        <button class="btn mcq-btn" data-letter="D">Pythagoras' theorem</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Area</h4>
+      <ul>
+        <li>\(\frac{1}{2}bc\sin\alpha\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sine rule</h4>
+      <ul>
+        <li>\(\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma}\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Cosine rule</h4>
+      <ul>
+        <li>\(a^2 = b^2 + c^2 - 2bc\cos\alpha\)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

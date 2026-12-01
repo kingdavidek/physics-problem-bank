@@ -1,0 +1,509 @@
+{#- 5p_optimisation: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F8_Optimisation_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("How to find the largest or smallest value of a quantity: the global maximum and minimum of a function, often built from a real situation. Rectangles and triangles against curves, boxes and cans, shortest distances, and areas under curves that depend on a letter a.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "The largest and smallest value: global maximum and minimum", syllabus="5p.s7.AN01", checks=("global_on_interval",),
+               graph=("explorer", "closedInterval", "s7_m5_f8"),
+               caption="Move the end points <i>a</i> and <i>b</i>. The readout tests the end points and the stationary points inside the interval, then names the largest and smallest value. Notice that they are often at an end point.", open=True) %}
+  <ul>
+  <li>A local maximum or minimum is only the largest or smallest value of <i>f</i> nearby. The largest value of <i>f</i> on the whole interval is the <b>global maximum</b>; the smallest value is the <b>global minimum</b>.</li>
+  <li>If you are asked for the global maximum and minimum of <i>f</i> on an interval with end points, such as [−1, 5]:</li>
+  <li><b>Step 1:</b> solve <i>f</i>′(<i>x</i>) = 0 and keep only the <i>x</i>-values inside the interval. (A point where <i>f</i>′(<i>x</i>) = 0 is a stationary point.)</li>
+  <li><b>Step 2:</b> work out <i>f</i> at these <i>x</i>-values and at the two end points.</li>
+  <li><b>Step 3:</b> the largest of these values is the global maximum, the smallest is the global minimum.</li>
+  <li>If the interval has no end points, such as ]0, +∞[, make the table of variations with the limits at the ends. If <i>f</i> decreases and then increases, its stationary point gives the global minimum (and the other way round for a maximum).</li>
+  </ul>
+  <div class="s67-key">On <span style="white-space:nowrap">\([a,b]\),</span> the <i>x</i>-values to test: the solutions of \(f'(x) = 0\) inside the interval, and <span style="white-space:nowrap">\(x = a\),</span> <span style="white-space:nowrap">\(x = b\).</span></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = x^2 e^{-x}\) on <span style="white-space:nowrap">\([-1,5]\).</span></p>
+  <p>Step 1: by the product rule, \(f'(x) =\) \(2xe^{-x}-x^2 e^{-x} =\) \(x(2-x)e^{-x}\). It is 0 at \(x = 0\) and <span style="white-space:nowrap">\(x = 2\),</span> both inside the interval.</p>
+  <p>Step 2: <span style="white-space:nowrap">\(f(-1) = e\approx 2.72\),</span> <span style="white-space:nowrap">\(f(0) = 0\),</span> <span style="white-space:nowrap">\(f(2) = 4e^{-2}\approx 0.54\),</span> <span style="white-space:nowrap">\(f(5) = 25e^{-5}\approx 0.17\).</span></p>
+  <p>Step 3: the global maximum is <span style="white-space:nowrap">\(e\),</span> at the end point <span style="white-space:nowrap">\(x = -1\).</span> The global minimum is 0, at <span style="white-space:nowrap">\(x = 0\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the largest value can be at an end point, where <i>f</i>′ is not 0. Here the local maximum at <i>x</i> = 2 is not the answer.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the global maximum and minimum of \(f(x) = x^3-3x\) on <span style="white-space:nowrap">\([0,3]\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) =\) \(3x^2-3 =\) <span class="s67-nw">\(3(x-1)(x+1)\):</span> only \(x = 1\) is inside. <span style="white-space:nowrap">\(f(0) = 0\),</span> <span style="white-space:nowrap">\(f(1) = -2\),</span> <span style="white-space:nowrap">\(f(3) = 18\).</span> Global maximum 18 at <span style="white-space:nowrap">\(x = 3\),</span> global minimum \(-2\) at <span style="white-space:nowrap">\(x = 1\).</span></details></li>
+  <li>Find the smallest value of \(f(x) = x^2+\frac{16}{x}\) on <span style="white-space:nowrap">\(]0,+\infty[\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) =\) \(2x-\frac{16}{x^2} =\) \(\frac{2(x^3-8)}{x^2}\), which is 0 at <span style="white-space:nowrap">\(x = 2\).</span> \(f'&lt;0\) before 2 and \(f'>0\) after, and \(f\to+\infty\) at both ends: the smallest value is <span style="white-space:nowrap">\(f(2) = 4+8 = 12\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
+{% call S.idea(2, "Word problems: building the function to optimise", syllabus="5p.s7.AN01", checks=("build_function",)) %}
+  <p>If you are asked to make a quantity as large or as small as possible in a word problem:</p>
+  <ul>
+  <li><b>Step 1:</b> draw a sketch and name the lengths with letters (for example <i>x</i> and <i>y</i>).</li>
+  <li><b>Step 2:</b> write the quantity you want to make largest or smallest, using these letters.</li>
+  <li><b>Step 3:</b> use the condition given in the problem (for example a fixed area or volume) to write one letter in terms of the other, so that the quantity depends on one letter only.</li>
+  <li><b>Step 4:</b> give the values that make sense in the problem (the domain), for example <i>x</i> &gt; 0.</li>
+  </ul>
+  <div class="s67-key">rectangle: area = length × width<br>cylinder: volume <span style="white-space:nowrap">\(V = \pi r^2 h\),</span> closed surface area \(S = 2\pi r^2+2\pi rh\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The printed part of a poster is a rectangle of area 50 cm². The paper has margins of 4 cm at the top and bottom and 2 cm at each side. Find the size of paper with the least area.</p>
+  <p>Steps 1 and 2: let the printed part be \(x\) cm wide and \(y\) cm high. The paper area is <span style="white-space:nowrap">\(A = (x+4)(y+8)\).</span></p>
+  <p>Step 3: the condition is <span style="white-space:nowrap">\(xy = 50\),</span> so \(y = \frac{50}{x}\) and \(A(x) =\) \((x+4)\left( \frac{50}{x}+8\right) =\) \(8x+\frac{200}{x}+82\).</p>
+  <p>Step 4: <span style="white-space:nowrap">\(x>0\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> before you differentiate, the quantity must depend on one letter only: use the condition to remove the other.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li data-origin="added">A rectangle has a perimeter of 20 cm. Write its area <i>A</i> in terms of its width <i>x</i>, and give the values of <i>x</i> that make sense. 
+  <details class="s67-ans"><summary>Answer</summary>The length is <span class="s67-nw">10 − <i>x</i>,</span> so <span class="s67-nw">\(A(x) = x(10-x)\),</span> with <span class="s67-nw">\(0&lt;x&lt;10\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, second part -#}
+{% call S.idea(3, "Word problems: finding the best value and answering", syllabus="5p.s7.AN01", checks=("best_value",),
+               graph=("explorer", "poster", "s7_m5_f8"),
+               caption="Change the width <i>x</i> of the printed part. Its area stays 50 cm², but the paper area <i>A</i> changes: find the width that uses the least paper on the graph.") %}
+  <ul>
+  <li><b>Step 5:</b> find the derivative, solve it equal to 0, and use its signs (and the limits at the ends) to show that you have the global maximum or minimum.</li>
+  <li><b>Step 6:</b> answer the question that is asked, in words and with units. It is often the largest or smallest value, not <i>x</i>. Give an exact value if you can.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">one solution of <span class="s67-nw">\(A^{\prime}(x) = 0\)</span> with signs \(-~0~+\): the global minimum on the whole domain<br>answer with the quantity asked for, its units, and an exact value if you can</div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example.</b> Finish the poster of Key idea 2: <span class="s67-nw">\(A(x) = 8x+\frac{200}{x}+82\),</span> \(x>0\).</p>
+  <p>Step 5: <span style="white-space:nowrap">\(A'(x) = 8-\frac{200}{x^2}\),</span> which is 0 when <span style="white-space:nowrap">\(x^2 = 25\),</span> so <span style="white-space:nowrap">\(x = 5\).</span> \(A'&lt;0\) before 5 and \(A'>0\) after: this is the global minimum.</p>
+  <p>Step 6: <span style="white-space:nowrap">\(y = 10\).</span> The paper is 9 cm wide and 18 cm high, with area 162 cm².</p></div>
+  <div class="s67-watch"><b>Watch out:</b> keep only the <i>x</i>-values in the domain. <i>x</i> = −5 also gives <i>A</i>′(<i>x</i>) = 0, but a width cannot be negative.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Two positive numbers have product 36. Find the least possible value of their sum. 
+  <details class="s67-ans"><summary>Answer</summary>The numbers are \(x\) and <span style="white-space:nowrap">\(\frac{36}{x}\),</span> so the sum is <span style="white-space:nowrap">\(s(x) = x+\frac{36}{x}\),</span> <span style="white-space:nowrap">\(x>0\).</span> \(s'(x) = 1-\frac{36}{x^2} = 0\) at <span style="white-space:nowrap">\(x = 6\),</span> with \(s'&lt;0\) before and \(s'>0\) after. The least sum is <span style="white-space:nowrap">\(6+6 = 12\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(4, "The largest or smallest area of a shape against a curve", syllabus="5p.s7.AN01", checks=("tangent_triangle",),
+               graph=("explorer", "tangentTriangle", "s7_m5_f8"),
+               caption="Move the point P along the curve with <i>a</i>. The tangent and the axes make a triangle: find where its area is largest.") %}
+  <ul>
+  <li>Put one corner of the shape on the curve at the point (<i>a</i>, <i>f</i>(<i>a</i>)). Every length then depends on <i>a</i>.</li>
+  <li>If a rectangle has one corner at the origin and the opposite corner on the curve, its width is <i>a</i> and its height is <i>f</i>(<i>a</i>).</li>
+  <li>If a tangent and the two axes form a triangle: <b>Step 1:</b> write the equation of the tangent at <i>x</i> = <i>a</i> (see the lesson on derivatives and the study of a function). <b>Step 2:</b> find where it meets the <i>x</i>-axis (put <i>y</i> = 0) and the <i>y</i>-axis (put <i>x</i> = 0). <b>Step 3:</b> work out the area, then find its largest or smallest value as in Key idea 3.</li>
+  </ul>
+  <div class="s67-key">tangent at <span style="white-space:nowrap">\(x = a\):</span> \(y = f'(a)(x-a)+f(a)\)<br>triangle: area \(= \frac{1}{2}\times \text{base}\times \text{height}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The tangent to \(y = e^{-x}\) at <span style="white-space:nowrap">\(x = a\),</span> with <span style="white-space:nowrap">\(a\ge 0\),</span> and the two axes form a triangle. Find its largest area.</p>
+  <p>Step 1: <span style="white-space:nowrap">\(f'(x) = -e^{-x}\),</span> so the tangent is <span style="white-space:nowrap">\(y = -e^{-a}(x-a)+e^{-a}\).</span></p>
+  <p>Step 2: \(y = 0\) gives <span style="white-space:nowrap">\(x = a+1\).</span> \(x = 0\) gives <span style="white-space:nowrap">\(y = (a+1)e^{-a}\).</span></p>
+  <p>Step 3: \(A(a) =\) \(\frac{1}{2}(a+1)\cdot(a+1)e^{-a} =\) \(\frac{1}{2}(a+1)^2 e^{-a}\).</p>
+  <p>By the product rule, \(A'(a) =\) \(\frac{1}{2}\left[ 2(a+1)e^{-a}-(a+1)^2 e^{-a}\right] =\) \(\frac{1}{2}(a+1)(1-a)e^{-a}\).</p>
+  <p>\(A'>0\) for \(0\le a&lt;1\) and \(A'&lt;0\) for <span style="white-space:nowrap">\(a>1\):</span> the largest triangle is at <span style="white-space:nowrap">\(a = 1\),</span> with area <span style="white-space:nowrap">\(A(1) = \frac{2}{e}\approx 0.736\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> factorise the derivative fully before you read its sign. A factor that is always positive, such as <span style="white-space:nowrap"><i>e</i><sup>−<i>a</i></sup></span>, does not change the sign.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The tangent to \(y = \frac{1}{x}\) at <span style="white-space:nowrap">\(x = a\),</span> with <span style="white-space:nowrap">\(a>0\),</span> and the two axes form a triangle. Show that its area is always 2. 
+  <details class="s67-ans"><summary>Answer</summary>The tangent is <span style="white-space:nowrap">\(y = -\frac{1}{a^2}(x-a)+\frac{1}{a}\).</span> \(y = 0\) gives <span style="white-space:nowrap">\(x = 2a\);</span> \(x = 0\) gives <span style="white-space:nowrap">\(y = \frac{2}{a}\).</span> Area \(= \frac{1}{2}\cdot 2a\cdot\frac{2}{a} =\) \(2\) for every <span style="white-space:nowrap">\(a\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(5, "Shortest distance from a point to a curve", syllabus="5p.s7.AN01", checks=("closest_point",),
+               graph=("explorer", "shortestDistance", "s7_m5_f8"),
+               caption="Move P along the curve. The readout gives AP² and AP: notice that both are smallest at the same point, <i>x</i> = 3.5.") %}
+  <p>If you are asked for the point of a curve closest to a point A:</p>
+  <ul>
+  <li><b>Step 1:</b> take a point P(<i>x</i>, <i>f</i>(<i>x</i>)) on the curve.</li>
+  <li><b>Step 2:</b> write AP² with the formula in the box, and call it <i>D</i>(<i>x</i>).</li>
+  <li><b>Step 3:</b> find the smallest value of <i>D</i>(<i>x</i>) with its derivative.</li>
+  <li><b>Step 4:</b> the shortest distance is the square root of that smallest value.</li>
+  <li>Work with AP² instead of AP: it has no square root, so it is easier to differentiate, and it is smallest at the same point.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(A(x_A,y_A)\),</span> <span style="white-space:nowrap">\(P(x,f(x))\):</span> \(AP^2 = (x-x_A)^2+(f(x)-y_A)^2\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the point of \(y = \sqrt{x}\) closest to <span style="white-space:nowrap">\(A(4,0)\).</span></p>
+  <p>Step 1: <span style="white-space:nowrap">\(P(x,\sqrt{x})\),</span> with <span style="white-space:nowrap">\(x\ge 0\).</span></p>
+  <p>Step 2: \(D(x) =\) \((x-4)^2+(\sqrt{x}-0)^2 =\) \(x^2-7x+16\).</p>
+  <p>Step 3: \(D'(x) = 2x-7 = 0\) at <span style="white-space:nowrap">\(x = 3.5\).</span> \(D'&lt;0\) before and \(D'>0\) after, so this is the smallest value: <span style="white-space:nowrap">\(D(3.5) = 3.75\).</span></p>
+  <p>Step 4: the shortest distance is \(AP =\) \(\sqrt{3.75} =\) \(\frac{\sqrt{15}}{2}\approx 1.94\), at the point \((3.5,\sqrt{3.5})\approx(3.5,~1.87)\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the smallest value of <i>D</i> is AP², not AP. Take the square root at the end: √3.75, not 3.75.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the point of the line \(y = 2x\) closest to <span style="white-space:nowrap">\(A(5,0)\),</span> and the shortest distance. 
+  <details class="s67-ans"><summary>Answer</summary>\(D(x) =\) \((x-5)^2+(2x)^2 =\) <span class="s67-nw">\(5x^2-10x+25\).</span> \(D'(x) = 10x-10 = 0\) at <span style="white-space:nowrap">\(x = 1\):</span> the point is <span style="white-space:nowrap">\((1,2)\).</span> <span style="white-space:nowrap">\(D(1) = 20\),</span> so the shortest distance is <span style="white-space:nowrap">\(\sqrt{20} = 2\sqrt{5}\approx 4.47\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(6, "An area that depends on a: the largest or smallest value", syllabus="5p.s7.AN01 5p.s7.AN05", checks=("strip_area",),
+               graph=("explorer", "stripArea", "s7_m5_f8"),
+               caption="Slide the strip of width 1 under the curve with <i>a</i>. Its area is a function of <i>a</i>: find where it is largest, and compare the two end values.") %}
+  <p>If the area under a curve depends on a letter such as <i>a</i>:</p>
+  <ul>
+  <li><b>Step 1:</b> write the area <i>A</i>(<i>a</i>) as an integral and work it out with a primitive (also called an antiderivative), using the end values of the interval, for example <i>a</i> and <i>a</i> + 1 (see the lessons on primitives and on the definite integral).</li>
+  <li><b>Step 2:</b> find the largest or smallest value of <i>A</i>(<i>a</i>) as in Key idea 1: solve <i>A</i>′(<i>a</i>) = 0, and test the end values of <i>a</i> too.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(\int_a^b f(x)\,dx = F(b)-F(a)\),</span> where \(F\) is a primitive of \(f\) (\(F' = f\))</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> For <span style="white-space:nowrap">\(0\le a\le 3\),</span> \(A(a)\) is the area under \(y = 4x-x^2\) from \(x = a\) to <span style="white-space:nowrap">\(x = a+1\).</span> Find its largest value.</p>
+  <p>Step 1: \(A(a) =\) \(\int_a^{a+1}(4x-x^2)\,dx =\) \(\left[ 2x^2-\frac{x^3}{3}\right]_a^{a+1}\).</p>
+  <p>After expanding: <span style="white-space:nowrap">\(A(a) = -a^2+3a+\frac{5}{3}\).</span></p>
+  <p>Step 2: \(A'(a) = -2a+3 = 0\) at <span style="white-space:nowrap">\(a = 1.5\).</span> \(A'>0\) before and \(A'&lt;0\) after, so this is the largest value: <span style="white-space:nowrap">\(A(1.5) = \frac{47}{12}\approx 3.92\).</span></p>
+  <p>The best strip, from 1.5 to 2.5, is centred under the top of the curve.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> test the end values of <i>a</i> as well. Here the smallest area, <span style="white-space:nowrap">\(\frac{5}{3}\),</span> is at <i>a</i> = 0 and at <i>a</i> = 3.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For <span style="white-space:nowrap">\(0\le a\le 2\),</span> find the value of \(a\) that makes the area under \(y = x^2\) from \(x = a\) to \(x = a+1\) as small as possible. 
+  <details class="s67-ans"><summary>Answer</summary>\(A(a) =\) \(\left[ \frac{x^3}{3}\right]_a^{a+1} =\) \(a^2+a+\frac{1}{3}\). \(A'(a) = 2a+1>0\) on <span style="white-space:nowrap">\([0,2]\),</span> so \(A\) increases: the smallest area is <span style="white-space:nowrap">\(A(0) = \frac{1}{3}\),</span> at <span style="white-space:nowrap">\(a = 0\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Global extrema on an interval", syllabus="5p.s7.AN01") %}
+  <p>Find the global maximum and minimum of each function on the given interval, and where they are reached.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(f(x) = xe^{-x}\) on \([0,3]\)</li>
+  <li><b class="pl">(b)</b>\(g(x) = \frac{\ln x}{x}\) on \([1,e^2]\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) global max \(\frac{1}{e}\) at <span style="white-space:nowrap">\(x = 1\);</span> global min 0 at \(x = 0\) (b) global max \(\frac{1}{e}\) at <span style="white-space:nowrap">\(x = e\);</span> global min 0 at \(x = 1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">global extrema on a closed interval: stationary points and end points</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Product rule.</p>
+  <div class="m">\(f'(x) =\) \(e^{-x}-xe^{-x} =\) <span class="s67-nw">\((1-x)e^{-x}\),</span> which is 0 at \(x = 1\)</div></li>
+  <li>
+  <p>Compare the values at the stationary point and at the end points:</p>
+  <div class="m"><span style="white-space:nowrap">\(f(0) = 0\),</span> <span style="white-space:nowrap">\(f(1) = e^{-1}\approx 0.368\),</span> \(f(3) = 3e^{-3}\approx 0.149\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Quotient rule.</p>
+  <div class="m">\(g'(x) =\) \(\frac{\frac{1}{x}\cdot x-\ln x}{x^2} =\) \(\frac{1-\ln x}{x^2}\), which is 0 at \(x = e\)</div></li>
+  <li>
+  <p>Compare the values at the stationary point and at the end points:</p>
+  <div class="m"><span style="white-space:nowrap">\(g(1) = 0\),</span> <span style="white-space:nowrap">\(g(e) = \frac{1}{e}\approx 0.368\),</span> \(g(e^2) = \frac{2}{e^2}\approx 0.271\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) global max \(\frac{1}{e}\) at <span style="white-space:nowrap">\(x = 1\);</span> global min 0 at \(x = 0\) (b) global max \(\frac{1}{e}\) at <span style="white-space:nowrap">\(x = e\);</span> global min 0 at \(x = 1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> in both cases the minimum is at an end point, where f′ is not zero.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "On an open interval", syllabus="5p.s7.AN01") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(h(x) = x+\frac{4}{x}\) has a global minimum on \(]0,+\infty[\) and find it.</li>
+  <li><b class="pl">(b)</b>Show that \(k(x) = \frac{e^x}{x}\) has a global minimum on \(]0,+\infty[\) and find it.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) global minimum 4 at \(x = 2\) (b) global minimum \(e\) at \(x = 1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a global minimum on an open interval: variations and limits</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(h'(x) =\) \(1-\frac{4}{x^2} =\) \(\frac{(x-2)(x+2)}{x^2}\)</div></li>
+  <li>
+  <p>On <span style="white-space:nowrap">\(]0,+\infty[\):</span> \(h'&lt;0\) on <span style="white-space:nowrap">\(]0,2[\),</span> \(h'>0\) on <span style="white-space:nowrap">\(]2,+\infty[\).</span> Also \(h(x)\to+\infty\) as \(x\to 0^{+}\) and as <span style="white-space:nowrap">\(x\to+\infty\).</span></p>
+  <div class="m">global minimum \(h(2) = 4\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(k'(x) =\) \(\frac{e^x\cdot x-e^x}{x^2} =\) \(\frac{(x-1)e^x}{x^2}\)</div></li>
+  <li>
+  <p>\(k'&lt;0\) on <span style="white-space:nowrap">\(]0,1[\),</span> \(k'>0\) on <span style="white-space:nowrap">\(]1,+\infty[\):</span> \(k\) decreases then increases. Also \(k(x)\to+\infty\) as \(x\to 0^{+}\) and as <span style="white-space:nowrap">\(x\to+\infty\).</span></p>
+  <div class="m">global minimum \(k(1) = e\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) global minimum 4 at \(x = 2\) (b) global minimum \(e\) at \(x = 1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> a single stationary point is the global minimum only because h (or k) decreases before it and increases after it on the whole domain — say so.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Numbers", syllabus="5p.s7.AN01") %}
+  <p>Two positive numbers \(x\) and \(y\) have product <span style="white-space:nowrap">\(xy = 100\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the least possible value of <span style="white-space:nowrap">\(x+4y\).</span></li>
+  <li><b class="pl">(b)</b>Does \(x+4y\) have a largest value? Explain your answer.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 40, for <span style="white-space:nowrap">\(x = 20\),</span> \(y = 5\) (b) no: \(x+4y\) can be made as large as we want</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">optimising with a condition on the product</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Replace <span style="white-space:nowrap">\(y = \frac{100}{x}\):</span></p>
+  <div class="m"><span style="white-space:nowrap">\(S(x) = x+\frac{400}{x}\),</span> \(x>0\)</div>
+  <div class="m">\(S'(x) = 1-\frac{400}{x^2} = 0\) at \(x = 20\)</div></li>
+  <li>
+  <p>\(S'&lt;0\) before 20 and \(S'>0\) after:</p>
+  <div class="m">\(S(20) = 20+20 = 40\) \((y = 5)\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(S(x)\to+\infty\) as \(x\to 0^{+}\) or <span style="white-space:nowrap">\(x\to+\infty\):</span> it can be as large as we like, so there is no largest value.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 40, for <span style="white-space:nowrap">\(x = 20\),</span> \(y = 5\) (b) no: \(x+4y\) can be made as large as we want</div>
+  <div class="s67-watch"><b>Watch out:</b> x = −20 also solves S′(x) = 0 but is not allowed: the numbers are positive.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Fencing by a river", syllabus="5p.s7.AN01") %}
+  <p>A farmer wants a rectangular field of area 1800 m² along a straight river. No fence is needed along the river.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the length and width of the field that use the least fencing.</li>
+  <li><b class="pl">(b)</b>Find the length of fencing needed.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 30 m perpendicular to the river and 60 m along it (b) 120 m of fencing</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a fencing problem with a fixed area</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Let \(x\) be the length of each of the two sides perpendicular to the river, and \(y\) the side along it.</p>
+  <div class="m"><span style="white-space:nowrap">\(xy = 1800\),</span> <span style="white-space:nowrap">\(L = 2x+y = 2x+\frac{1800}{x}\),</span> \(x>0\)</div></li>
+  <li>
+  <div class="m">\(L'(x) = 2-\frac{1800}{x^2} = 0\) when <span style="white-space:nowrap">\(x^2 = 900\),</span> so \(x = 30\)</div></li>
+  <li>
+  <p>\(L'&lt;0\) before 30, \(L'>0\) after: global minimum.</p>
+  <div class="m">\(y = \frac{1800}{30} = 60\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(L = 60+60 = 120\) m</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 30 m perpendicular to the river and 60 m along it (b) 120 m of fencing</div>
+  <div class="s67-watch"><b>Watch out:</b> only three sides are fenced: L = 2x + y, not 2x + 2y.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "An open box", syllabus="5p.s7.AN01") %}
+  <p>An open box (no lid) has a square base of side \(x\) dm and a volume of 32 litres (32 dm³).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that its outside surface area is <span style="white-space:nowrap">\(S(x) = x^2+\frac{128}{x}\).</span></li>
+  <li><b class="pl">(b)</b>Find the dimensions of the box that make its surface area as small as possible, and give that surface area.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> S = x² + 4xh with h = 32/x² <b>(b)</b> base 4 dm × 4 dm, height 2 dm; 48 dm²</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a box with fixed volume: least surface area</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Height from the volume: <span style="white-space:nowrap">\(x^2 h = 32\),</span> so <span style="white-space:nowrap">\(h = \frac{32}{x^2}\).</span> Base plus four sides:</p>
+  <div class="m">\(S = x^2+4xh = x^2+\frac{128}{x}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(S'(x) =\) \(2x-\frac{128}{x^2} =\) \(\frac{2(x^3-64)}{x^2}\), which is 0 at \(x = 4\)</div></li>
+  <li>
+  <p>\(S'&lt;0\) for <span style="white-space:nowrap">\(x&lt;4\),</span> \(S'>0\) for <span style="white-space:nowrap">\(x>4\):</span> global minimum.</p>
+  <div class="m">\(h = \frac{32}{16} = 2\) dm, \(S = 16+32 = 48\) dm²</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) S = x² + 4xh with h = 32/x² (b) base 4 dm × 4 dm, height 2 dm; 48 dm²</div>
+  <div class="s67-watch"><b>Watch out:</b> an open box has only one square face (the base), not two.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "A one-litre can", calc=True, syllabus="5p.s7.AN01") %}
+  <p>A closed cylindrical can must hold 1 litre (1000 cm³).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Express the surface area \(S\) in terms of the radius <span style="white-space:nowrap">\(r\).</span></li>
+  <li><b class="pl">(b)</b>Find the radius and height that make <i>S</i> as small as possible, to 3 s.f.</li>
+  <li><b class="pl">(c)</b>Show that for this can the height equals the diameter.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) S = 2πr² + 2000/r (b) r ≈ 5.42 cm, h ≈ 10.8 cm (S ≈ 554 cm²) (c) h = 2r: height = diameter</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the closed can: least surface area</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(\pi r^2 h = 1000\),</span> so <span style="white-space:nowrap">\(h = \frac{1000}{\pi r^2}\).</span></p>
+  <div class="m">\(S =\) \(2\pi r^2+2\pi rh =\) \(2\pi r^2+\frac{2000}{r}\), \(r>0\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(S'(r) =\) \(4\pi r-\frac{2000}{r^2} =\) \(0\) when <span style="white-space:nowrap">\(r^3 = \frac{500}{\pi}\),</span> so \(r\approx 5.42\) cm</div></li>
+  <li>
+  <p>\(S'&lt;0\) before, \(S'>0\) after: global minimum.</p>
+  <div class="m">\(h = \frac{1000}{\pi r^2}\approx 10.8\) cm, \(S\approx 554\) cm²</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At the minimum <span style="white-space:nowrap">\(\pi r^3 = 500\),</span> so</p>
+  <div class="m">\(h =\) \(\frac{1000}{\pi r^2} =\) \(\frac{2\cdot 500}{\pi r^2} =\) \(\frac{2\pi r^3}{\pi r^2} =\) \(2r\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) S = 2πr² + 2000/r (b) r ≈ 5.42 cm, h ≈ 10.8 cm (S ≈ 554 cm²) (c) h = 2r: height = diameter</div>
+  <div class="s67-watch"><b>Watch out:</b> use the exact condition πr³ = 500 for (c): rounded decimals only “show” h ≈ 2r.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Rectangle under a curve", syllabus="5p.s7.AN01") %}
+  <p>A rectangle has one corner at the origin, two sides on the positive axes, and the opposite corner \(M(x,y)\) on the curve <span style="white-space:nowrap">\(y = \frac{1}{1+x^2}\),</span> <span style="white-space:nowrap">\(x>0\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Express its area \(A(x)\) in terms of <span style="white-space:nowrap">\(x\).</span></li>
+  <li><b class="pl">(b)</b>Find the largest possible area and the corresponding point M.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(A(x) = \frac{x}{1+x^2}\) (b) largest area <span style="white-space:nowrap">\(\frac{1}{2}\),</span> with \(M\left( 1,\frac{1}{2}\right)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">rectangle with a corner on a curve; quotient rule</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(A(x) =\) \(x\cdot y =\) <span class="s67-nw">\(\frac{x}{1+x^2}\),</span> \(x>0\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(A'(x) =\) \(\frac{(1+x^2)-x\cdot 2x}{(1+x^2)^2} =\) \(\frac{1-x^2}{(1+x^2)^2}\)</div></li>
+  <li>
+  <p>For <span style="white-space:nowrap">\(x>0\):</span> \(A'>0\) on <span style="white-space:nowrap">\(]0,1[\),</span> \(A'&lt;0\) on <span style="white-space:nowrap">\(]1,+\infty[\);</span> also \(A\to 0\) at both ends.</p>
+  <div class="m"><span style="white-space:nowrap">\(A(1) = \frac{1}{2}\),</span> \(M\left( 1,\frac{1}{2}\right)\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(A(x) = \frac{x}{1+x^2}\) (b) largest area <span style="white-space:nowrap">\(\frac{1}{2}\),</span> with \(M\left( 1,\frac{1}{2}\right)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the denominator (1 + x²)² is always positive: the sign of A′ is the sign of 1 − x².</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Triangle cut off by a tangent", syllabus="5p.s7.AN01") %}
+  <p>Let <span style="white-space:nowrap">\(P(a,\,9-a^2)\),</span> with <span style="white-space:nowrap">\(0&lt;a&lt;3\),</span> be a point on the parabola <span style="white-space:nowrap">\(y = 9-x^2\).</span> The tangent at P and the two axes form a triangle.</p>
+  <div class="s67-graph s67-fig" data-fig="q8" data-s67="s7_m5_f8"></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that the tangent at P is <span style="white-space:nowrap">\(y = -2ax+a^2+9\).</span></li>
+  <li><b class="pl">(b)</b>Show that the area of the triangle is <span style="white-space:nowrap">\(T(a) = \frac{(a^2+9)^2}{4a}\).</span></li>
+  <li><b class="pl">(c)</b>Find the value of <i>a</i> that makes the triangle as small as possible, and give its area as an exact value.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(y = -2ax+a^2+9\) (b) intercepts \(\frac{a^2+9}{2a}\) and \(a^2+9\) (c) <span style="white-space:nowrap">\(a = \sqrt{3}\);</span> least area \(12\sqrt{3}\approx 20.8\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a tangent triangle: building the area function and minimising it</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(f'(x) = -2x\),</span> <span style="white-space:nowrap">\(f'(a) = -2a\).</span></p>
+  <div class="m">\(y = -2a(x-a)+9-a^2 =\) \(-2ax+a^2+9\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(y\)-intercept <span style="white-space:nowrap">\(a^2+9\);</span> \(x\)-intercept: \(-2ax+a^2+9 = 0\) gives <span style="white-space:nowrap">\(x = \frac{a^2+9}{2a}\).</span></p>
+  <div class="m">\(T(a) =\) \(\frac{1}{2}\cdot\frac{a^2+9}{2a}\cdot(a^2+9) =\) \(\frac{(a^2+9)^2}{4a}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Quotient rule, then factorise:</p>
+  <div class="m">\(T'(a) = \frac{2(a^2+9)\cdot 2a\cdot 4a-4(a^2+9)^2}{16a^2}\)</div>
+  <div class="m">\(T'(a) = \frac{(a^2+9)(3a^2-9)}{4a^2}\)</div></li>
+  <li>
+  <p>\(T'(a) = 0\) when <span style="white-space:nowrap">\(a^2 = 3\),</span> so \(a = \sqrt{3}\) (in \(]0,3[\)); \(T'&lt;0\) before, \(T'>0\) after: global minimum.</p>
+  <div class="m">\(T(\sqrt{3}) =\) \(\frac{12^2}{4\sqrt{3}} =\) \(\frac{36}{\sqrt{3}} =\) \(12\sqrt{3}\approx 20.8\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(y = -2ax+a^2+9\) (b) intercepts \(\frac{a^2+9}{2a}\) and \(a^2+9\) (c) <span style="white-space:nowrap">\(a = \sqrt{3}\);</span> least area \(12\sqrt{3}\approx 20.8\)</div>
+  <div class="s67-watch"><b>Watch out:</b> take out the common factor (a² + 9) before expanding: the sign of T′ then comes from 3a² − 9 only.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Closest points", syllabus="5p.s7.AN01") %}
+  <p>Let A be the point \((0,2)\) and \(P(x,x^2)\) a point on the parabola <span style="white-space:nowrap">\(y = x^2\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that the square of the distance AP is <span style="white-space:nowrap">\(D(x) = x^4-3x^2+4\).</span></li>
+  <li><b class="pl">(b)</b>Find the points of the parabola closest to A, and give the shortest distance as an exact value.</li>
+  <li><b class="pl">(c)</b>Explain why the vertex (0, 0) is not the closest point.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) expand \(x^2+(x^2-2)^2\) (b) \(\left( \frac{\sqrt{6}}{2},\frac{3}{2}\right)\) and \(\left( -\frac{\sqrt{6}}{2},\frac{3}{2}\right)\); distance \(\frac{\sqrt{7}}{2}\approx 1.32\) (c) at the vertex AP = 2, a local maximum of the distance</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">shortest distance: minimise the square</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(AP^2 = (x-0)^2+(x^2-2)^2\)</div>
+  <div class="m">\(AP^2 =\) \(x^2+x^4-4x^2+4 =\) \(x^4-3x^2+4\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m"><span style="white-space:nowrap">\(D'(x) = 4x^3-6x = 2x(2x^2-3)\),</span> which is 0 at \(x = 0\) or \(x = \pm\frac{\sqrt{6}}{2}\)</div></li>
+  <li>
+  <p>Sign of <span style="white-space:nowrap">\(D'\):</span> <span style="white-space:nowrap">\(-\),</span> <span style="white-space:nowrap">\(+\),</span> <span style="white-space:nowrap">\(-\),</span> <span style="white-space:nowrap">\(+\):</span> minima at <span style="white-space:nowrap">\(\pm\frac{\sqrt{6}}{2}\),</span> a local maximum at 0.</p>
+  <div class="m">\(D\left( \pm\frac{\sqrt{6}}{2}\right) =\) \(\frac{9}{4}-\frac{9}{2}+4 =\) \(\frac{7}{4}\)</div>
+  <div class="m">\(AP =\) \(\sqrt{\frac{7}{4}} =\) \(\frac{\sqrt{7}}{2}\approx 1.32\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(D(0) = 4\),</span> <span style="white-space:nowrap">\(AP = 2\):</span> the vertex is a local <i>maximum</i> of the distance; moving sideways along the parabola first brings \(P\) closer to <span style="white-space:nowrap">\(A\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) expand \(x^2+(x^2-2)^2\) (b) \(\left( \frac{\sqrt{6}}{2},\frac{3}{2}\right)\) and \(\left( -\frac{\sqrt{6}}{2},\frac{3}{2}\right)\); distance \(\frac{\sqrt{7}}{2}\approx 1.32\) (c) at the vertex AP = 2, a local maximum of the distance</div>
+  <div class="s67-watch"><b>Watch out:</b> by symmetry there are two closest points; give both, and give the distance \(\sqrt{\frac{7}{4}} = \frac{\sqrt{7}}{2}\), not <span style="white-space:nowrap">\(\frac{7}{4}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "The largest strip under sin x", syllabus="5p.s7.AN01 5p.s7.AN05") %}
+  <p>For <span style="white-space:nowrap">\(0\le a\le\frac{\pi}{2}\),</span> let \(A(a)\) be the area under \(y = \sin x\) from \(x = a\) to <span style="white-space:nowrap">\(x = a+\frac{\pi}{2}\).</span></p>
+  <div class="s67-graph s67-fig" data-fig="q10" data-s67="s7_m5_f8"></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <span style="white-space:nowrap">\(A(a) = \cos a+\sin a\).</span></li>
+  <li><b class="pl">(b)</b>Find the value of <i>a</i> that makes the area largest, and the largest area.</li>
+  <li><b class="pl">(c)</b>Find the smallest area.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\cos a+\sin a\) (b) <span style="white-space:nowrap">\(a = \frac{\pi}{4}\),</span> area \(\sqrt{2}\) (the strip from \(\frac{\pi}{4}\) to <span style="white-space:nowrap">\(\frac{3\pi}{4}\),</span> centred at \(\frac{\pi}{2}\)) (c) 1, at \(a = 0\) and \(a = \frac{\pi}{2}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">optimising an area given by an integral</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(A(a) =\) \(\int_a^{a+\frac{\pi}{2}}\sin x\,dx =\) \(\left[ -\cos x\right]_a^{a+\frac{\pi}{2}}\)</div>
+  <div class="m">\(A(a) =\) \(\cos a-\cos\left( a+\frac{\pi}{2}\right) =\) \(\cos a+\sin a\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(A'(a) = -\sin a+\cos a = 0\) when <span style="white-space:nowrap">\(\tan a = 1\),</span> so \(a = \frac{\pi}{4}\) \(\left( 0\le a\le\frac{\pi}{2}\right)\)</div></li>
+  <li>
+  <p>\(A'>0\) before <span style="white-space:nowrap">\(\frac{\pi}{4}\),</span> \(A'&lt;0\) after:</p>
+  <div class="m">\(A\left( \frac{\pi}{4}\right) =\) \(\frac{\sqrt{2}}{2}+\frac{\sqrt{2}}{2} =\) \(\sqrt{2}\approx 1.41\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>End values:</p>
+  <div class="m"><span style="white-space:nowrap">\(A(0) = 1\),</span> \(A\left( \frac{\pi}{2}\right) =\) \(0+1 =\) <span class="s67-nw">\(1\):</span> least area 1</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\cos a+\sin a\) (b) <span style="white-space:nowrap">\(a = \frac{\pi}{4}\),</span> area \(\sqrt{2}\) (the strip from \(\frac{\pi}{4}\) to <span style="white-space:nowrap">\(\frac{3\pi}{4}\),</span> centred at \(\frac{\pi}{2}\)) (c) 1, at \(a = 0\) and \(a = \frac{\pi}{2}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> cos(a + π/2) = −sin a: draw the unit circle if you are unsure of the sign.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "BAC-style: rectangle in a parabola", syllabus="5p.s7.AN01 5p.s7.AN05") %}
+  <p>Let <span style="white-space:nowrap">\(f(x) = 4-x^2\).</span> A rectangle has its base on the <i>x</i>-axis and its top corners \(M(x,\,4-x^2)\) and \(M'(-x,\,4-x^2)\) on the curve, with <span style="white-space:nowrap">\(0&lt;x&lt;2\).</span></p>
+  <div class="s67-graph s67-fig" data-fig="q11" data-s67="s7_m5_f8"></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Calculate the area \(A\) between the curve and the <i>x</i>-axis.</li>
+  <li><b class="pl">(b)</b>Show that the area of the rectangle is <span style="white-space:nowrap">\(R(x) = 8x-2x^3\),</span> and find its largest value as an exact value.</li>
+  <li><b class="pl">(c)</b>Show that the largest rectangle fills \(\frac{1}{\sqrt{3}}\) of the area \(A\) (about 58 %).</li>
+  <li><b class="pl">(d)</b>Now use \(f(x) = c^2-x^2\) for any <span style="white-space:nowrap">\(c>0\).</span> Show that the largest rectangle always fills the same fraction \(\frac{1}{\sqrt{3}}\) of the area under the curve.</li>
+  <li><b class="pl">(e)</b>For <i>c</i> = 2, find the area of the region between the top side of the largest rectangle and the curve.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\frac{32}{3}\) (b) \(\frac{32\sqrt{3}}{9}\approx 6.16\) at \(x = \frac{2}{\sqrt{3}}\) (c) \(\frac{1}{\sqrt{3}}\approx 58\,\%\) (d) \(\frac{4c^3}{3\sqrt{3}}\cdot\frac{3}{4c^3} = \frac{1}{\sqrt{3}}\) for every \(c\) (e) \(\frac{32\sqrt{3}}{27}\approx 2.05\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">area under a curve, a rectangle under the curve, and a ratio that does not depend on c</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(A =\) \(\int_{-2}^2(4-x^2)\,dx =\) \(\left[ 4x-\frac{x^3}{3}\right]_{-2}^2\)</div>
+  <div class="m">\(A =\) \(\left( 8-\frac{8}{3}\right) -\left( -8+\frac{8}{3}\right) =\) \(\frac{32}{3}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Width <span style="white-space:nowrap">\(2x\),</span> height <span style="white-space:nowrap">\(4-x^2\):</span></p>
+  <div class="m">\(R(x) = 2x(4-x^2) = 8x-2x^3\)</div>
+  <div class="m">\(R'(x) = 8-6x^2 = 0\) at \(x = \frac{2}{\sqrt{3}}\)</div></li>
+  <li>
+  <p>\(R'>0\) before, \(R'&lt;0\) after: global maximum.</p>
+  <div class="m">\(R\left( \frac{2}{\sqrt{3}}\right) =\) \(\frac{4}{\sqrt{3}}\cdot\frac{8}{3} =\) \(\frac{32}{3\sqrt{3}} =\) \(\frac{32\sqrt{3}}{9}\approx 6.16\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\frac{32}{3\sqrt{3}}\div\frac{32}{3} =\) \(\frac{32}{3\sqrt{3}}\cdot\frac{3}{32} =\) \(\frac{1}{\sqrt{3}}\approx 0.577\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>For <span style="white-space:nowrap">\(c^2-x^2\):</span> \(A =\) \(\int_{-c}^c(c^2-x^2)\,dx =\) \(\frac{4c^3}{3}\).</p></li>
+  <li>
+  <p><span style="white-space:nowrap">\(R(x) = 2x(c^2-x^2)\),</span> \(R'(x) = 2c^2-6x^2 = 0\) at <span style="white-space:nowrap">\(x = \frac{c}{\sqrt{3}}\):</span></p>
+  <div class="m">\(R\left( \frac{c}{\sqrt{3}}\right) =\) \(\frac{2c}{\sqrt{3}}\cdot\frac{2c^2}{3} =\) \(\frac{4c^3}{3\sqrt{3}}\)</div>
+  <div class="m">\(\frac{4c^3}{3\sqrt{3}}\cdot\frac{3}{4c^3} = \frac{1}{\sqrt{3}}\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>The top side is the line <span style="white-space:nowrap">\(y = 4-\frac{4}{3} = \frac{8}{3}\),</span> between <span style="white-space:nowrap">\(x = \pm\frac{2}{\sqrt{3}}\):</span></p>
+  <div class="m">\(\int_{-2/\sqrt{3}}^{2/\sqrt{3}}\left( \frac{4}{3}-x^2\right) dx =\) \(2\left[ \frac{4}{3}x-\frac{x^3}{3}\right]_0^{2/\sqrt{3}}\)</div>
+  <div class="m">\(= \frac{32}{9\sqrt{3}} =\) \(\frac{32\sqrt{3}}{27}\approx 2.05\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{32}{3}\) (b) \(\frac{32\sqrt{3}}{9}\approx 6.16\) at \(x = \frac{2}{\sqrt{3}}\) (c) \(\frac{1}{\sqrt{3}}\approx 58\,\%\) (d) \(\frac{4c^3}{3\sqrt{3}}\cdot\frac{3}{4c^3} = \frac{1}{\sqrt{3}}\) for every \(c\) (e) \(\frac{32\sqrt{3}}{27}\approx 2.05\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the rectangle is 2x wide, not x: the curve is symmetric, so use both halves.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_f8",)) }}
+{% endblock %}

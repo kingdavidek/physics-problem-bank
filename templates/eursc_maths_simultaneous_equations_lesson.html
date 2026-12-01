@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Simultaneous Equations – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Two linear equations with two unknowns, solved with a graph, by substitution and by elimination, and what happens when the lines are parallel.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.A17 6p.s4.A18">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>The graphical method</summary>
+  <div class="lesson-section-body">
+    <p>Each equation is a line. The solution is the point that lies on both: where the lines cross.</p>
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="336" viewBox="0 0 280 280" role="img" aria-label="The lines y = x + 1 and y = −x + 5 cross at the point (2, 3).">
+        <line x1="40" y1="260" x2="270" y2="260" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="40" y1="260" x2="40" y2="10" stroke="currentColor" stroke-width="1.5"/>
+        <text x="264" y="276" font-size="13" fill="currentColor">x</text>
+        <text x="26" y="20" font-size="13" fill="currentColor">y</text>
+        <line x1="40" y1="220" x2="240" y2="20" stroke="#1a6fa8" stroke-width="2.5"/>
+        <line x1="40" y1="60" x2="240" y2="260" stroke="#a13544" stroke-width="2.5"/>
+        <circle cx="120" cy="140" r="5" fill="currentColor"/>
+        <text x="132" y="144" font-size="14" fill="currentColor">(2, 3)</text>
+        <text x="140" y="44" font-size="13" fill="currentColor">y = x + 1</text>
+        <text x="100" y="250" font-size="13" fill="currentColor">y = −x + 5</text>
+      </svg>
+    </figure>
+    <p>A sketch is enough to see roughly where the lines meet; GeoGebra's intersection tool gives the point exactly. Check the answer in both equations: \(3 = 2 + 1\) and \(3 = -2 + 5\).</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>Where do the lines \(y = 2x\) and \(y = x + 3\) meet?</p>
+        <button class="btn mcq-btn" data-letter="A">(3, 6)</button>
+        <button class="btn mcq-btn" data-letter="B">(6, 3)</button>
+        <button class="btn mcq-btn" data-letter="C">(1, 2)</button>
+        <button class="btn mcq-btn" data-letter="D">(3, 3)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A17 6p.s4.A18">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Substitution</summary>
+  <div class="lesson-section-body">
+    <p>Make one unknown the subject of one equation and put that expression into the other equation.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(y = 2x - 1\) and \(3x + 2y = 12\). Substitute: \(3x + 2(2x - 1) = 12\), so \(7x - 2 = 12\), x = 2, and \(y = 2 \times 2 - 1 = 3\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Solve \(y = x + 2\) and \(2x + y = 11\).</p>
+        <button class="btn mcq-btn" data-letter="A">x = 5, y = 3</button>
+        <button class="btn mcq-btn" data-letter="B">x = 3, y = 5</button>
+        <button class="btn mcq-btn" data-letter="C">x = 4, y = 3</button>
+        <button class="btn mcq-btn" data-letter="D">x = 3, y = 4</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A17 6p.s4.A18">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Elimination</summary>
+  <div class="lesson-section-body">
+    <p>Multiply the equations so that one unknown has opposite (or equal) coefficients, then add (or subtract) to remove it.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(3x + 2y = 16\) and \(5x - 2y = 0\). Adding removes y: \(8x = 16\), so x = 2. Then \(6 + 2y = 16\) gives y = 5.</p>
+      <p><strong>Example.</strong> \(2x + 3y = 13\) and \(3x + 2y = 12\). Multiply by 3 and by 2: \(6x + 9y = 39\) and \(6x + 4y = 24\). Subtract: \(5y = 15\), y = 3, x = 2.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Solve \(x + y = 10\) and \(x - y = 4\).</p>
+        <button class="btn mcq-btn" data-letter="A">x = 3, y = 7</button>
+        <button class="btn mcq-btn" data-letter="B">x = 6, y = 4</button>
+        <button class="btn mcq-btn" data-letter="C">x = 14, y = −4</button>
+        <button class="btn mcq-btn" data-letter="D">x = 7, y = 3</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A17 6p.s4.A18">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>The limits of each method</summary>
+  <div class="lesson-section-body">
+    <ul>
+      <li>A graph drawn by hand gives only an approximate point when the solution is not a whole number.</li>
+      <li>Substitution is quickest when one equation already reads y = … or x = …; elimination when the coefficients line up.</li>
+      <li>Parallel lines never meet: the system has <strong>no solution</strong>. Two equations for the same line have <strong>infinitely many</strong>. Elimination then removes both unknowns and leaves a false statement (such as 0 = 3) or a true one (0 = 0).</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>How many solutions has the system \(2x + y = 5\), \(4x + 2y = 7\)?</p>
+        <button class="btn mcq-btn" data-letter="A">exactly one</button>
+        <button class="btn mcq-btn" data-letter="B">infinitely many</button>
+        <button class="btn mcq-btn" data-letter="C">none</button>
+        <button class="btn mcq-btn" data-letter="D">two</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A17 6p.s4.A18">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Problems in words</summary>
+  <div class="lesson-section-body">
+    <p>Name the two unknowns, write one equation for each fact, solve, and answer in the words of the problem.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 3 notebooks and 2 pens cost 7.40 €; 1 notebook and 2 pens cost 3.80 €. With n and p the prices: \(3n + 2p = 7.40\) and \(n + 2p = 3.80\). Subtract: \(2n = 3.60\), so a notebook costs 1.80 € and a pen 1.00 €.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>Two numbers have sum 25 and difference 7. What is the larger number?</p>
+        <button class="btn mcq-btn" data-letter="A">16</button>
+        <button class="btn mcq-btn" data-letter="B">9</button>
+        <button class="btn mcq-btn" data-letter="C">18</button>
+        <button class="btn mcq-btn" data-letter="D">32</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Methods</h4>
+      <ul>
+        <li>Graph: where the lines cross</li>
+        <li>Substitution: y = … into the other</li>
+        <li>Elimination: add or subtract</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Number of solutions</h4>
+      <ul>
+        <li>Crossing lines: one</li>
+        <li>Parallel: none</li>
+        <li>Same line: infinitely many</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

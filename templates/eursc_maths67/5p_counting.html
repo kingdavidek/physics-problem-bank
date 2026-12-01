@@ -1,0 +1,609 @@
+{#- 5p_counting: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_C1_Counting_Permutations_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-alt-teal">
+
+{{ S.hero("How to count: multiply for stages and add for separate cases, then factorials and permutations, with and without repetition.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "Counting choices made in stages: multiply", syllabus="5p.s6.SP02 5p.s6.SP01", checks=("stages",),
+               graph=("explorer", "mult_tree", "s6_m5_c1"),
+               caption="Choose the number of stages and the number of ways at each stage. Each path through the tree is one outcome, so the number of ends is the product; when the tree gets too big, you see one box per stage.", open=True) %}
+  <ul>
+  <li>If a task is done in stages, one after the other (first this, and then that), <b>multiply</b> the number of ways at each stage.</li>
+  <li>This still works when the options change, as long as their number does not depend on the earlier choice, for example 9, then 9, then 8 digits.</li>
+  <li>To count: <b>Step 1:</b> draw one box for each stage. <b>Step 2:</b> write the number of ways for that stage in each box, filling restricted boxes first. <b>Step 3:</b> multiply.</li>
+  <li>If each of <i>k</i> places can be any of <i>n</i> symbols (codes, number plates, answers), every box holds <i>n</i>.</li>
+  <li data-origin="added">A <b>tree diagram</b> shows the stages, with one branch for each choice. It helps for small problems, but it grows too fast: a tree of all 4-digit PIN codes would need 10 000 end branches. Then multiply instead.</li>
+  </ul>
+  <div class="s67-key">stage 1 in \(n_1\) ways, then stage 2 in \(n_2\) ways, …: \(n_1\times n_2\times\cdots\times n_k\) outcomes<br><i>k</i> places, each any of <i>n</i> symbols (repeats allowed): \(n^k\) outcomes</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A café offers 4 drinks (2 of them hot), 5 sandwiches and 3 desserts (one is ice cream). A meal is a drink, a sandwich and either a dessert or no dessert. How many meals are possible?</p>
+  <p>Three stages: drink, sandwich, dessert. The dessert stage has 4 ways (3 desserts or no dessert). Multiply: \(4\times 5\times 4 = 80\) meals.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a number cannot start with 0. Fill that box first.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>How many 4-digit PIN codes are possible? 
+  <details class="s67-ans"><summary>Answer</summary>Each of the 4 places can be any of the 10 digits: \(10^4 = 10\,000\).</details></li>
+  <li>A menu has 3 starters, 4 mains and 2 desserts. How many 3-course meals are possible? 
+  <details class="s67-ans"><summary>Answer</summary>Three stages: \(3\times 4\times 2 = 24\) meals.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "Restrictions and “at least one”: count all, then subtract", syllabus="5p.s6.SP02", checks=("complement",)) %}
+  <ul>
+  <li>If some choices are not allowed, or you are asked for “at least one”: count all the outcomes, then subtract the ones you do not want.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">allowed = all − not allowed<br>at least one = all − none</div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example.</b> At the café of Key idea 1, a hot drink (2 of the 4 drinks) is never served with ice cream (1 of the 3 desserts). How many meals are possible now?</p>
+  <p>Count the meals that are not allowed: a hot drink (2 ways), any sandwich (5) and ice cream (1), so \(2\times 5\times 1 = 10\). Subtract: \(80-10 = 70\) meals.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> “at least one 7” is not “exactly one 7”: count all the outcomes, then subtract those with no 7.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li data-origin="added">How many 4-digit PIN codes contain at least one 0? 
+  <details class="s67-ans"><summary>Answer</summary>All: <span class="s67-nw">\(10^4 = 10\,000\).</span> None: <span class="s67-nw">\(9^4 = 6561\).</span> At least one 0: <span class="s67-nw">\(10\,000-6561 = 3439\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(3, "Counting separate cases: add", syllabus="5p.s6.SP02 5p.s6.SP01", checks=("add_cases",),
+               graph=("explorer", "routes", "s6_m5_c1"),
+               caption="Change the numbers of roads. A route through B uses one road and then another, so multiply; the direct roads are a separate case, so add.") %}
+  <ul>
+  <li>If the outcomes split into separate cases (this or that) that cannot happen together, count each case and <b>add</b>.</li>
+  <li>If the question says “and then”, multiply; if it says “or”, add. Many problems need both: multiply inside each case, then add the cases.</li>
+  <li>Choose the cases so that no outcome is in two of them, for example by the number of digits or the number of girls.</li>
+  </ul>
+  <div class="s67-key">case 1 in \(m_1\) ways <b>or</b> case 2 in \(m_2\) ways <b>or</b> …: \(m_1+m_2+\cdots\) outcomes (cases with no overlap)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> How many whole numbers from 1 to 999 have all their digits different? Split them by the number of digits.</p>
+  <p>1 digit: 9 numbers (1 to 9).</p>
+  <p>2 digits: first digit 9 ways (1–9), second digit 9 ways (any other digit, including 0), so \(9\times 9 = 81\).</p>
+  <p>3 digits: \(9\times 9\times 8 = 648\).</p>
+  <p>Total: \(9+81+648 = 738\) numbers.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> cases that overlap are counted twice: “starts with 7” and “ends with 7” both contain 707.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>How many whole numbers from 1 to 99 have all their digits different? 
+  <details class="s67-ans"><summary>Answer</summary>1 digit: 9. 2 digits: \(9\times 9 = 81\). Total: \(9+81 = 90\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(4, "Simplifying factorials and solving equations with them", syllabus="5p.s6.SP02", checks=("factorials",),
+               graph=("explorer", "factorial", "s6_m5_c1"),
+               caption="Choose <i>n</i> and <i>m</i>. The factors of <i>m</i>! cancel, and the answer is the product of the factors that are left.") %}
+  <ul>
+  <li><i>n</i>! (say “<i>n</i> factorial”) means: multiply all the whole numbers from <i>n</i> down to 1.</li>
+  <li>If you are asked to simplify a fraction of factorials: <b>Step 1:</b> write the larger factorial as a product down to the smaller one. <b>Step 2:</b> cancel. <b>Step 3:</b> multiply what is left.</li>
+  <li>If you are asked to solve an equation with factorials, simplify first. You usually get a quadratic in <i>n</i>.</li>
+  <li>Reject solutions that are not natural numbers.</li>
+  </ul>
+  <div class="s67-key">\(n! = n(n-1)\cdots 2\cdot 1\)    \(0! = 1\)    \(n! = n\,(n-1)!\)<br>\(\dfrac{9!}{6!} =\) \(\dfrac{9\times 8\times 7\times 6!}{6!} =\) \(504\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Simplify \(\dfrac{(n+1)!}{(n-1)!}\), then solve \(\dfrac{(n+1)!}{(n-1)!} = 56\).</p>
+  <p>Step 1: \((n+1)! = (n+1)\times n\times(n-1)!\). Step 2: cancel \((n-1)!\). Step 3: \(\dfrac{(n+1)!}{(n-1)!} = n(n+1)\).</p>
+  <p>Solve: \(n(n+1) = 56\), so \(n^2+n-56 = 0\), so \((n+8)(n-7) = 0\).</p>
+  <p>Reject \(n = -8\), because it is not a natural number. So \(n = 7\). Check: \(\dfrac{8!}{6!} = 8\times 7 = 56\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\frac{(n+1)!}{(n-1)!}\) cancels to \((n+1)n\), not to 2.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Calculate \(\dfrac{12!}{10!}\) without a calculator. 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{12\times 11\times 10!}{10!} =\) \(12\times 11 =\) \(132\).</details></li>
+  <li>Solve \(\dfrac{n!}{(n-2)!} = 30\). 
+  <details class="s67-ans"><summary>Answer</summary>\(n(n-1) = 30\), so \(n^2-n-30 = 0\), so \((n-6)(n+5) = 0\). Reject \(-5\), so \(n = 6\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, first part (split, rubric: over 260 words) -#}
+{% call S.idea(5, "Permutations: choosing k of n in order", syllabus="5p.s6.SP02", checks=("permutations",),
+               graph=("explorer", "podium", "s6_m5_c1"),
+               caption="Choose <i>n</i> objects and <i>k</i> places. With no repeats, each place has one object fewer to choose from; with repeats allowed, every place has all <i>n</i>.") %}
+  <ul>
+  <li>A <b>permutation</b> is an arrangement of different objects in order. Use it when you choose <i>k</i> of <i>n</i> different objects and the order matters (podium, officers, codes with no repeated symbol).</li>
+  <li>On the calculator, type <i>n</i>, then <b>nPr</b>, then <i>k</i>.</li>
+  <li>If some objects must go in certain places, fill those places first.</li>
+  </ul>
+  <div class="s67-key"><i>k</i> of <i>n</i> in order: \({}^n P_k = n(n-1)\cdots(n-k+1)\)<br>\({}^n P_k = \dfrac{n!}{(n-k)!}\)    all <i>n</i> in a row: \(n!\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> PLANET has 6 different letters. (a) How many 4-letter “words” with no repeated letter can you make? (b) How many of these start with a vowel?</p>
+  <p>(a) Order matters, no repeats: \({}^6 P_4 =\) \(6\times 5\times 4\times 3 =\) \(360\).</p>
+  <p>(b) Fill the first place first: A or E (2 ways). Then 5, 4 and 3 letters are left: \(2\times 5\times 4\times 3 = 120\).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> use a permutation only when the order matters: for a podium (1st, 2nd, 3rd) it does, for a team it does not (see the lesson on combinations).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>In how many ways can you choose a captain and a vice-captain from 11 players? 
+  <details class="s67-ans"><summary>Answer</summary>The order matters: \({}^{11}P_2 = 11\times 10 = 110\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, second part -#}
+{% call S.idea(6, "Next to each other, or not: blocks and gaps", syllabus="5p.s6.SP02", checks=("blocks_gaps",)) %}
+  <ul>
+  <li>If some objects must be next to each other: <b>Step 1:</b> glue them into one block. <b>Step 2:</b> arrange the block and the other objects. <b>Step 3:</b> multiply by the number of orders inside the block.</li>
+  <li>If some objects must not be next to each other: for two objects, count all the arrangements and subtract those where they are together. For three or more (no two together): place the other objects first, then put the restricted objects in different gaps.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">together: glue them into one block, then × the orders inside the block<br>two kept apart: all − together<br>no two of three or more together: place the others first, then use the gaps</div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example.</b> In how many arrangements of all 6 letters of PLANET are A and E not next to each other?</p>
+  <p>All arrangements: \(6! = 720\). Glue A and E into one block: 5 objects, \(5!\) orders, times 2 orders inside the block: \(5!\times 2 = 240\). Not together: <span style="white-space:nowrap">\(720-240 = 480\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> with three or more objects, “no two next to each other” is not “all minus all together”. Use the gaps.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>In how many ways can 5 people sit in a row if two of them must sit together? 
+  <details class="s67-ans"><summary>Answer</summary>Glue the two into a block: 4 objects, times 2 orders inside the block: \(4!\times 2 = 48\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(7, "Arranging objects when some are identical", syllabus="5p.s6.SP02", checks=("identical",),
+               graph=("explorer", "repeats", "s6_m5_c1"),
+               caption="Pick a word. All the labelled copies shown spell the same word, so divide the number of orders by the number of copies.") %}
+  <ul>
+  <li>If some objects are identical (letters of a word, balls of one colour), swapping them gives nothing new.</li>
+  <li>To count: <b>Step 1:</b> count the arrangements as if all the objects were different (<i>n</i>!). <b>Step 2:</b> divide by the factorial of the size of each group of identical objects.</li>
+  <li>If you are asked for shortest routes on a grid, write each route as a word of R (right) and U (up) steps, then count the words.</li>
+  </ul>
+  <div class="s67-key">\(\dfrac{n!}{a!\,b!\,c!\cdots}\)   <i>a</i>, <i>b</i>, <i>c</i>, …: how many times each kind of object appears, so <span style="white-space:nowrap"><i>a</i> + <i>b</i> + <i>c</i> + … = <i>n</i></span><br>grid routes, <i>p</i> steps right and <i>q</i> steps up: \(\dfrac{(p+q)!}{p!\,q!}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> How many different arrangements of the letters of MISSISSIPPI are there? In how many of them are the four S’s together?</p>
+  <p>11 letters: M once, I four times, S four times, P twice: \(\dfrac{11!}{4!\,4!\,2!} =\) \(\dfrac{39\,916\,800}{24\times 24\times 2} =\) \(34\,650\).</p>
+  <p>S’s together: glue SSSS into one block. That gives 8 objects: M, P twice, I four times and the block: \(\dfrac{8!}{4!\,2!} =\) \(\dfrac{40\,320}{48} =\) \(840\).</p>
+  <p>The block has only one order, because the S’s are identical.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a group of identical letters has only one order. Do not multiply by its factorial, divide by it.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>How many arrangements of the letters of LETTER are there? 
+  <details class="s67-ans"><summary>Answer</summary>6 letters, E twice and T twice: \(\dfrac{6!}{2!\,2!} =\) \(\dfrac{720}{4} =\) \(180\).</details></li>
+  <li>How many shortest routes go 3 steps right and 2 steps up? 
+  <details class="s67-ans"><summary>Answer</summary>Each route is a word with 3 R’s and 2 U’s: \(\dfrac{5!}{3!\,2!} = 10\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(8, "Choosing the right count", syllabus="5p.s6.SP02 5p.s6.SP01", checks=("right_count",),
+               graph=("explorer", "chooser", "s6_m5_c1"),
+               caption="Pick a situation and change <i>n</i> and <i>k</i>. The readout names the key idea to use and gives the count.") %}
+  <p>If you are not sure which count to use, ask these questions in order.</p>
+  <div class="s67-key">
+  <ul>
+  <li><b>Step 1:</b> Is the task done in stages (multiply, Key idea 1) or split into separate cases (add, Key idea 3)?</li>
+  <li><b>Step 2:</b> Does the order matter? If not (teams, hands of cards), use combinations (see the lesson on combinations).</li>
+  <li><b>Step 3:</b> Can symbols repeat (Key idea 1), or are some objects identical (Key idea 7)? If neither, use permutations (Key idea 5).</li>
+  </ul></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> You use the digits 0 to 9. How many of each can you make? (a) 4-digit codes. (b) 4-digit codes with all digits different. (c) 4-digit numbers that do not start with 0 and have all digits different. (d) 4-digit codes that use exactly the digits 1, 1, 2 and 3.</p>
+  <p>(a) Repeats allowed: \(10^4 = 10\,000\).</p>
+  <p>(b) Order matters, no repeats: \({}^{10}P_4 =\) \(10\times 9\times 8\times 7 =\) \(5040\).</p>
+  <p>(c) First digit 9 ways (1–9), then 9, 8 and 7 ways: \(9\times 9\times 8\times 7 = 4536\).</p>
+  <p>(d) Arrange 1, 1, 2, 3, with the 1 twice: \(\dfrac{4!}{2!} = 12\).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> “all digits different” means no repeats: a code such as 1123 repeats a digit, so \({}^{10}P_4\) does not count it.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>How many 3-letter codes can you make from the 26 letters if letters may repeat? 
+  <details class="s67-ans"><summary>Answer</summary>Repeats allowed, 3 places with 26 letters each: \(26^3 = 17\,576\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Configuring a car", syllabus="5p.s6.SP02 5p.s6.SP01") %}
+  <p>A car can be ordered in 5 colours, with 3 engines, 2 gearboxes (manual or automatic) and 4 wheel designs.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many different cars can be ordered?</li>
+  <li><b class="pl">(b)</b>The automatic gearbox is not available with the smallest engine. How many cars can be ordered now?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 120 cars (b) 100 cars</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">multiply, then subtract</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Four stages: colour, engine, gearbox, wheels. Multiply.</p>
+  <div class="m">\(5\times 3\times 2\times 4 = 120\)</div>
+  <p>120 cars.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Count the cars that are not allowed: any colour, the smallest engine, automatic, any wheels.</p>
+  <div class="m">\(5\times 1\times 1\times 4 = 20\)</div></li>
+  <li>
+  <p>Subtract: \(120-20 = 100\) cars.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 120 cars (b) 100 cars</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Add or multiply?", syllabus="5p.s6.SP02") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many whole numbers from 1 to 999 contain no digit 0?</li>
+  <li><b class="pl">(b)</b>How many even three-digit numbers have three different digits? (Split into cases by the last digit.)</li>
+  <li><b class="pl">(c)</b>How many three-digit numbers contain at least one digit 7?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 819 (b) 328 (c) 252</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">cases and “at least one”</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Split by the number of digits. Each digit is one of 1–9 (9 ways).</p></li>
+  <li>
+  <p>1 digit: 9. 2 digits: \(9\times 9 = 81\). 3 digits: \(9\times 9\times 9 = 729\).</p></li>
+  <li>
+  <p>Add: \(9+81+729 = 819\) numbers.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Fill the restricted boxes first: the last digit, then the first digit.</p></li>
+  <li>
+  <p>Last digit 0: first digit 9 ways (1–9), middle digit 8 ways: \(9\times 8 = 72\).</p></li>
+  <li>
+  <p>Last digit 2, 4, 6 or 8 (4 ways): first digit 8 ways (not 0, not the last digit), middle digit 8 ways: \(4\times 8\times 8 = 256\).</p></li>
+  <li>
+  <p>Add the cases: \(72+256 = 328\) numbers.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>All three-digit numbers: \(9\times 10\times 10 = 900\).</p></li>
+  <li>
+  <p>No digit 7: first digit 8 ways (not 0, not 7), then 9 and 9 ways: \(8\times 9\times 9 = 648\).</p></li>
+  <li>
+  <p>At least one 7 = all − none: \(900-648 = 252\) numbers.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 819 (b) 328 (c) 252</div>
+  <div class="s67-watch"><b>Watch out:</b> in (b) the case “last digit 0” must be counted on its own, because then the first digit has 9 choices, not 8.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Passwords of several lengths", calc=True, syllabus="5p.s6.SP02") %}
+  <p>A password has 6, 7 or 8 characters, each a lower-case letter or a digit (36 symbols).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many passwords are possible?</li>
+  <li><b class="pl">(b)</b>What fraction of them have exactly 8 characters?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(36^6+36^7+36^8\approx 2.90\times 10^{12}\) (b) \(\frac{1296}{1333}\approx 0.972\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">add the cases</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Each length is a separate case. Each character has 36 ways, so a password of length \(k\) has \(36^k\) possibilities.</p></li>
+  <li>
+  <p>Add the cases:</p>
+  <div class="m">\(36^6+36^7+36^8\)</div>
+  <div class="m">\(= 2\,176\,782\,336+78\,364\,164\,096\)</div>
+  <div class="m">\(\phantom{=}\;+2\,821\,109\,907\,456\)</div>
+  <div class="m">\(= 2\,901\,650\,853\,888\approx 2.90\times 10^{12}\)</div>
+  <p>About \(2.90\times 10^{12}\) passwords.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Fraction with 8 characters:</p>
+  <div class="m">\(\dfrac{36^8}{36^6+36^7+36^8} =\) \(\dfrac{1296}{1+36+1296} =\) \(\dfrac{1296}{1333}\)</div>
+  <p>\(\dfrac{1296}{1333}\approx 0.972\): about 97 % of the passwords.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(36^6+36^7+36^8\approx 2.90\times 10^{12}\) (b) \(\frac{1296}{1333}\approx 0.972\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Factorials", syllabus="5p.s6.SP02") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Calculate \(\dfrac{10!}{7!\,3!}\) without a calculator.</li>
+  <li><b class="pl">(b)</b>Simplify \(\dfrac{(n+2)!}{n!}\).</li>
+  <li><b class="pl">(c)</b>Solve \(\dfrac{(n+1)!}{(n-1)!} = 42\).</li>
+  <li><b class="pl">(d)</b>Show that \((n+1)!-n! = n\cdot n!\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 120 (b) \((n+2)(n+1)\) (c) \(n = 6\) (d) shown in the solution</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">write out, then cancel</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Write 10! down to 7! and cancel:</p>
+  <div class="m">\(\dfrac{10!}{7!\,3!} =\) \(\dfrac{10\times 9\times 8\times 7!}{7!\times 6} =\) \(\dfrac{720}{6} =\) \(120\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\((n+2)! = (n+2)(n+1)\,n!\). Cancel \(n!\):</p>
+  <div class="m">\(\dfrac{(n+2)!}{n!} = (n+2)(n+1)\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Simplify: \(\dfrac{(n+1)!}{(n-1)!} = (n+1)n\).</p></li>
+  <li>
+  <p>Solve \(n(n+1) = 42\): \(n^2+n-42 = 0\), so \((n+7)(n-6) = 0\).</p></li>
+  <li>
+  <p>Reject \(n = -7\): not a natural number. So \(n = 6\). Check: \(\dfrac{7!}{5!} = 7\times 6 = 42\). ✓</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Write \((n+1)! = (n+1)\,n!\), then take out \(n!\):</p>
+  <div class="m">\((n+1)!-n! = (n+1)\,n!-n!\)</div>
+  <div class="m">\(= n!\,(n+1-1) = n\cdot n!\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 120 (b) \((n+2)(n+1)\) (c) \(n = 6\) (d) shown in the solution</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "A row of seven", syllabus="5p.s6.SP02") %}
+  <p>4 boys and 3 girls sit in a row of 7 chairs.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>In how many ways can they sit?</li>
+  <li><b class="pl">(b)</b>In how many ways if boys and girls alternate?</li>
+  <li><b class="pl">(c)</b>In how many ways if the 3 girls sit together?</li>
+  <li><b class="pl">(d)</b>In how many ways if no two girls sit next to each other?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 5040 (b) 144 (c) 720 (d) 1440</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">blocks and gaps</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>7 different people in 7 chairs: \(7! = 5040\) ways.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>4 boys and 3 girls alternate only as B G B G B G B.</p></li>
+  <li>
+  <p>Boys in the 4 B chairs: \(4!\). Girls in the 3 G chairs: \(3!\). Multiply: \(24\times 6 = 144\) ways.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Glue the 3 girls into one block: 4 boys + 1 block = 5 objects, \(5! = 120\) orders.</p></li>
+  <li>
+  <p>Times \(3! = 6\) orders inside the block: \(120\times 6 = 720\) ways.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Seat the 4 boys first: \(4! = 24\) ways.</p></li>
+  <li>
+  <p>The boys make 5 gaps: _ B _ B _ B _ B _ (the two ends count).</p></li>
+  <li>
+  <p>Put the 3 girls in 3 different gaps; the order matters: \({}^5 P_3 =\) \(5\times 4\times 3 =\) \(60\).</p></li>
+  <li>
+  <p>Multiply: \(24\times 60 = 1440\) ways.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 5040 (b) 144 (c) 720 (d) 1440</div>
+  <div class="s67-watch"><b>Watch out:</b> \(7!-5!\times 3! = 4320\) is wrong for (d). It removes only the rows with all three girls together, so it still counts rows where two girls sit side by side. Use the gaps.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Codes of different letters", calc=True, syllabus="5p.s6.SP02") %}
+  <p>A code is made of 5 different letters from A to Z.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many codes are possible?</li>
+  <li><b class="pl">(b)</b>How many codes do not contain the letter A?</li>
+  <li><b class="pl">(c)</b>How many codes contain the letter A? Find the answer in two ways.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(7\,893\,600\) (b) \(6\,375\,600\) (c) \(1\,518\,000\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">permutations, all minus none</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Order matters, no repeats:</p>
+  <div class="m">\({}^{26}P_5 =\) \(26\times 25\times 24\times 23\times 22 =\) \(7\,893\,600\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Only 25 letters are left: \({}^{25}P_5 = 6\,375\,600\) codes.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Way 1, all minus none:</p>
+  <div class="m">\(7\,893\,600-6\,375\,600 = 1\,518\,000\)</div></li>
+  <li>
+  <p>Way 2, fill the restricted place first: A goes in one of the 5 places (5 ways), then the other 4 places use 4 of the 25 other letters:</p>
+  <div class="m">\(5\times{}^{25}P_4 =\) \(5\times 303\,600 =\) \(1\,518\,000\)</div>
+  <p>Both ways give 1 518 000 codes.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(7\,893\,600\) (b) \(6\,375\,600\) (c) \(1\,518\,000\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Four-digit numbers", syllabus="5p.s6.SP02") %}
+  <p>Four-digit numbers are formed with four <b>different</b> digits from 0–9 (the first digit is not 0).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many such numbers are there?</li>
+  <li><b class="pl">(b)</b>How many of them are divisible by 5?</li>
+  <li><b class="pl">(c)</b>How many are greater than 7000?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 4536 (b) 952 (c) 1512</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">restricted boxes first</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>First digit 9 ways (1–9), then 9, 8 and 7 ways: \(9\times 9\times 8\times 7 = 4536\) numbers.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Divisible by 5: the last digit is 0 or 5. Two cases.</p></li>
+  <li>
+  <p>Last digit 0: first digit 9 ways, then 8 and 7: \(9\times 8\times 7 = 504\).</p></li>
+  <li>
+  <p>Last digit 5: first digit 8 ways (not 0, not 5), then 8 and 7: \(8\times 8\times 7 = 448\).</p></li>
+  <li>
+  <p>Add: \(504+448 = 952\) numbers.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>First digit 7, 8 or 9 (3 ways), then 9, 8 and 7 ways: \(3\times 9\times 8\times 7 = 1512\) numbers.</p></li>
+  <li>
+  <p>7000 itself has repeated digits, so every number counted here is greater than 7000.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 4536 (b) 952 (c) 1512</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Repeated letters", syllabus="5p.s6.SP02") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many different arrangements are there of the letters of ALGEBRA?</li>
+  <li><b class="pl">(b)</b>How many arrangements of ALGEBRA start and end with A?</li>
+  <li><b class="pl">(c)</b>In how many arrangements of MISSISSIPPI are the two P’s next to each other?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 2520 (b) 120 (c) 6300</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">divide by identical letters</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>ALGEBRA: 7 letters, A twice: \(\dfrac{7!}{2!} =\) \(\dfrac{5040}{2} =\) \(2520\) arrangements.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Put an A at each end: 1 way (the A’s are identical).</p></li>
+  <li>
+  <p>Arrange L, G, E, B, R in the middle: \(5! = 120\) arrangements.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Glue PP into one block (one order inside, because the P’s are identical).</p></li>
+  <li>
+  <p>That gives 10 objects: M, I four times, S four times and the block:</p>
+  <div class="m">\(\dfrac{10!}{4!\,4!} =\) \(\dfrac{3\,628\,800}{576} =\) \(6300\)</div>
+  <p>6300 arrangements.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 2520 (b) 120 (c) 6300</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Routes in 3D", syllabus="5p.s6.SP02") %}
+  <p>A robot moves on a 3D grid from \((0,0,0)\) to \((2,2,2)\), one unit at a time in the positive \(x\), \(y\) or \(z\) direction.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Explain why each shortest route is a word of 2 X’s, 2 Y’s and 2 Z’s.</li>
+  <li><b class="pl">(b)</b>How many shortest routes are there?</li>
+  <li><b class="pl">(c)</b>How many of them pass through \((1,1,1)\)?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) shown in the solution (b) 90 (c) 36</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">routes as words</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Each step adds 1 to \(x\), \(y\) or \(z\). To get from 0 to 2 in each, a shortest route has 6 steps: 2 in \(x\), 2 in \(y\) and 2 in \(z\).</p></li>
+  <li>
+  <p>Write X, Y or Z for each step. Each route gives one word with 2 X’s, 2 Y’s and 2 Z’s, and each such word gives one route.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>6 letters, each of X, Y, Z twice: \(\dfrac{6!}{2!\,2!\,2!} =\) \(\dfrac{720}{8} =\) \(90\) routes.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>From \((0,0,0)\) to \((1,1,1)\): a word with one X, one Y, one Z: \(3! = 6\).</p></li>
+  <li>
+  <p>From \((1,1,1)\) to \((2,2,2)\): again \(3! = 6\).</p></li>
+  <li>
+  <p>Multiply the stages: \(6\times 6 = 36\) routes.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) shown in the solution (b) 90 (c) 36</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Flags", syllabus="5p.s6.SP02") %}
+  <p>A flag has 3 horizontal stripes, each coloured with one of 5 colours.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many flags are possible?</li>
+  <li><b class="pl">(b)</b>How many if neighbouring stripes must have different colours?</li>
+  <li><b class="pl">(c)</b>How many if all three colours are different?</li>
+  <li><b class="pl">(d)</b>How many use exactly two colours (with neighbouring stripes different)?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 125 (b) 80 (c) 60 (d) 20</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">stages with conditions</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>3 stripes, each any of 5 colours: \(5^3 = 125\) flags.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Top 5 ways, middle 4 (not the top colour), bottom 4 (not the middle colour): \(5\times 4\times 4 = 80\) flags.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Order matters, no repeats: \({}^5 P_3 =\) \(5\times 4\times 3 =\) \(60\) flags.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Neighbours differ and only two colours: the top and bottom stripes have the same colour, the middle a different one.</p></li>
+  <li>
+  <p>Top 5 ways, middle 4, bottom 1: \(5\times 4\times 1 = 20\) flags.</p></li>
+  <li>
+  <p>Check: \(60+20 = 80\), the answer to (b). ✓</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 125 (b) 80 (c) 60 (d) 20</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Three dice", syllabus="5p.s6.SP02") %}
+  <p>A red, a blue and a green die are rolled and the three results are recorded.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many outcomes are possible?</li>
+  <li><b class="pl">(b)</b>How many outcomes show three different numbers?</li>
+  <li><b class="pl">(c)</b>How many show at least two equal numbers?</li>
+  <li><b class="pl">(d)</b>How many show a total of 4?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 216 (b) 120 (c) 96 (d) 3</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">stages, all minus the rest</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Each die has 6 results: \(6^3 = 216\) outcomes.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Red 6, blue 5, green 4: \(6\times 5\times 4 = 120\) outcomes.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At least two equal = all − all different: \(216-120 = 96\) outcomes.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Each die shows at least 1, so a total of 4 is only \(1+1+2\).</p></li>
+  <li>
+  <p>The 2 is on the red, the blue or the green die: (1, 1, 2), (1, 2, 1), (2, 1, 1). 3 outcomes.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 216 (b) 120 (c) 96 (d) 3</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: number plates", calc=True, syllabus="5p.s6.SP02") %}
+  <p>A country’s number plates have 3 letters then 3 digits (e.g. KTR-208). The letters I and O are not used, leaving 24 letters.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many plates are possible?</li>
+  <li><b class="pl">(b)</b>The country also allows plates of the form 3 digits then 3 letters (e.g. 208-KTR). How many plates are possible in total now?</li>
+  <li><b class="pl">(c)</b>How many plates of the first form have no repeated letter and no repeated digit?</li>
+  <li><b class="pl">(d)</b>How many plates of the first form contain at least one digit 7?</li>
+  <li><b class="pl">(e)</b>The country needs about 300 million plates. Suggest a simple change to the first form that gives enough, and justify it.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(13\,824\,000\) (b) \(27\,648\,000\) (c) \(8\,743\,680\) (d) \(3\,746\,304\) (e) for example 4 letters then 3 digits: \(24^4\times 10^3 = 331\,776\,000\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">choosing the right count</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>3 letters (24 each, repeats allowed), then 3 digits (10 each):</p>
+  <div class="m">\(24^3\times 10^3 =\) \(13\,824\times 1000 =\) \(13\,824\,000\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The second form also has \(10^3\times 24^3 = 13\,824\,000\) plates. The two forms are separate cases: add.</p>
+  <div class="m">\(13\,824\,000+13\,824\,000 = 27\,648\,000\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Order matters, no repeats, in each part:</p>
+  <div class="m">\({}^{24}P_3\times{}^{10}P_3 =\) \(12\,144\times 720 =\) \(8\,743\,680\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Letters: \(24^3 = 13\,824\) ways. Digits with at least one 7 = all − none: \(1000-9^3 = 1000-729 = 271\).</p></li>
+  <li>
+  <p>Multiply: \(13\,824\times 271 = 3\,746\,304\) plates.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Other answers are possible. For example, use 4 letters then 3 digits:</p>
+  <div class="m">\(24^4\times 10^3 = 331\,776\,000\)</div>
+  <p>This is more than 300 million, so it is enough.</p></li>
+  <li>
+  <p>A fourth digit instead is not enough: \(24^3\times 10^4 = 138\,240\,000\).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(13\,824\,000\) (b) \(27\,648\,000\) (c) \(8\,743\,680\) (d) \(3\,746\,304\) (e) for example 4 letters then 3 digits: \(24^4\times 10^3 = 331\,776\,000\)</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_c1",)) }}
+{% endblock %}

@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from generators.shared.lesson_quiz import topic_supports_lesson_quiz
 from models.gamification import get_study_streak
 from models.moderation import is_blocked
-from models.qotd import get_daily_question
+from models.qotd import list_mcq_topic_paths, viewer_daily
 from models.social import list_following
 from models.weak_topics import analyze_weak_topics
 from topic_registry import TOPICS
@@ -159,8 +159,11 @@ def _friend_challenge_prompt(conn, user_id, now):
     if not handle:
         return None
     try:
-        qotd = get_daily_question(day_key=now.date().isoformat())
+        qotd, _attempt = viewer_daily(conn, user_id, day_key=now.date().isoformat())  # the pupil's own question
     except ValueError:
+        return None
+    # a European School maths question: friend challenges are set from list_mcq_topic_paths(), which has none
+    if not any(path[:3] == (qotd.get('level'), qotd.get('subject'), qotd.get('topic')) for path in list_mcq_topic_paths()):
         return None
     return _finish({
         'type': BUDDY_FRIEND_CHALLENGE,

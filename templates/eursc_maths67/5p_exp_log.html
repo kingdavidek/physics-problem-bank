@@ -1,0 +1,555 @@
+{#- 5p_exp_log: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F12_Exponentials_Logarithms_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson">
+
+{{ S.hero("The exponential function and its inverse, the natural logarithm: their graphs and laws, how to solve equations with them, their derivatives, and models of growth and decay.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Exponential functions y = aˣ and the number e", syllabus="5p.s6.AN19 5p.s6.AN22 5p.s6.AN23", checks=("exp_laws",),
+               graph=("explorer", "expbase", "s6_m5_f12"),
+               caption="Move <i>a</i> and watch the graph of <i>y</i> = <i>a</i><sup><i>x</i></sup>: every graph passes through (0, 1). The solid line is the tangent at (0, 1). It matches the dashed line <i>y</i> = <i>x</i> + 1, with slope exactly 1, only at <i>a</i> = e (the stop between 2.6 and 2.8).", open=True) %}
+  <ul>
+  <li>An exponential function is <i>y</i> = <i>a</i><sup><i>x</i></sup>, where the base <i>a</i> is a positive number other than 1.</li>
+  <li>Its graph passes through (0, 1) and stays above the <i>x</i>-axis: <i>a</i><sup><i>x</i></sup> is never 0 or negative. The <i>x</i>-axis (<i>y</i> = 0) is a horizontal asymptote (limits in the box).</li>
+  <li>It is always increasing if <i>a</i> is more than 1, and always decreasing if <i>a</i> is between 0 and 1.</li>
+  <li>The most important base is the number e ≈ 2.718. It is the only base for which the tangent at (0, 1) has slope 1 (the slope is also called the gradient).</li>
+  <li>If you are asked to simplify, use the laws of powers in the box. If you are asked to solve an equation with the same base on both sides, set the powers equal and solve.</li>
+  </ul>
+  <div class="s67-key">\(a^x\,a^y = a^{x+y}\)  \(\frac{a^x}{a^y} = a^{x-y}\)  \((a^x)^y = a^{xy}\)  \(a^{-x} = \frac{1}{a^x}\)  \(a^0 = 1\)<br>Same base: \(e^A = e^B\) means \(A = B,\) and \(e^A&lt;e^B\) means \(A&lt;B\)<br>\(\lim\limits_{x\to-\infty}e^x = 0\) (horizontal asymptote \(y = 0\)), \(\lim\limits_{x\to+\infty}e^x = +\infty\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> (a) Simplify \(\frac{(e^{3x}e^{-x})^2}{e^x}.\) (b) Solve \(e^{2x-1} = e^{x+3}.\)</p>
+  <p>(a) \(e^{3x}e^{-x} = e^{2x};\) squared: \(e^{4x};\) divided by \(e^x\): \(e^{3x}.\)</p>
+  <p>(b) The bases are the same, so the powers are equal: \(2x-1 = x+3,\) so \(x = 4.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(e^x\cdot e^y = e^{x+y},\) not \(e^{xy}.\)</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Simplify \(\frac{e^{5x}\,e^{-2x}}{e^x}.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(e^{5x-2x-x} = e^{2x}.\)</details></li>
+  <li>Solve \(e^{3x} = e^{x+4}.\) 
+  <details class="s67-ans"><summary>Answer</summary>Same base, so \(3x = x+4,\) and \(x = 2.\)</details></li>
+  <li>Which of \(y = 3^x\) and \(y = 0.4^x\) is decreasing? 
+  <details class="s67-ans"><summary>Answer</summary>\(y = 0.4^x,\) because its base 0.4 is between 0 and 1.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
+{% call S.idea(2, "The natural logarithm ln x", syllabus="5p.s6.AN22 5p.s6.AN19 5p.s6.AN24", checks=("ln_solve",),
+               graph=("explorer", "mirror", "s6_m5_f12"),
+               caption="Move P along <i>y</i> = e<sup><i>x</i></sup> (or <i>y</i> = 2<sup><i>x</i></sup>). Its mirror point P′ on <i>y</i> = ln <i>x</i> (or <i>y</i> = log₂ <i>x</i>) has the coordinates swapped. Stop at <i>x</i> = 0 and <i>x</i> = 1 to see the key pairs (0, 1) and (1, 0), and (1, e) and (e, 1).") %}
+  <ul>
+  <li>ln <i>x</i> is the power you must raise e to, to get <i>x</i>. For example, ln 1 = 0 because e<sup>0</sup> = 1, and ln e = 1.</li>
+  <li>So <i>y</i> = ln <i>x</i> and <i>x</i> = e<sup><i>y</i></sup> say the same thing. If you are asked to solve e<sup>2<i>x</i></sup> = 5, take ln of both sides. If you are asked to solve ln(<i>x</i> − 1) = 2, raise e to the power of both sides (Example).</li>
+  <li>ln <i>x</i> exists only for <i>x</i> &gt; 0: there is no ln of 0 or of a negative number. If you are asked to solve an equation with ln, first write down the <i>x</i>-values for which every ln exists (the domain).</li>
+  <li>The graph of <i>y</i> = ln <i>x</i> is the graph of <i>y</i> = e<sup><i>x</i></sup> reflected in the line <i>y</i> = <i>x</i>. It is always increasing, crosses the <i>x</i>-axis at (1, 0), is below the <i>x</i>-axis for 0 &lt; <i>x</i> &lt; 1 and above it for <i>x</i> &gt; 1. The <i>y</i>-axis is a vertical asymptote.</li>
+  </ul>
+  <div class="s67-key">\(y = \ln x\) means \(x = e^y\) (for \(x>0\))<br>\(e^{\ln x} = x\)  \(\ln(e^x) = x\)  \(\ln 1 = 0\)  \(\ln e = 1\)<br>\(\lim\limits_{x\to 0^{+}}\ln x = -\infty\) (vertical asymptote \(x = 0\)), \(\lim\limits_{x\to+\infty}\ln x = +\infty\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve (a) \(e^{2x} = 5\) and (b) \(\ln(x-1) = 2.\)</p>
+  <p>(a) Take ln of both sides: \(2x = \ln 5,\) so \(x = \frac{\ln 5}{2}\approx 0.805.\)</p>
+  <p>(b) Domain: \(x-1>0,\) so \(x>1.\) Raise e to the power of both sides: \(x-1 = e^2,\) so \(x = 1+e^2\approx 8.389,\) which is in the domain.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> ln of 0 or of a negative number does not exist: find the domain first, and reject any solution outside it.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Solve \(e^{x-2} = 7.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(x-2 = \ln 7,\) so \(x = 2+\ln 7\approx 3.946.\)</details></li>
+  <li>Solve \(\ln(3x) = 1.\) 
+  <details class="s67-ans"><summary>Answer</summary>Domain \(x>0.\) \(3x = e^1 = e,\) so \(x = \frac{e}{3}\approx 0.906.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, second part -#}
+{% call S.idea(3, "Logarithms in other bases: log x and log₂ x", syllabus="5p.s6.AN19 5p.s6.AN23", checks=("other_bases",)) %}
+  <ul>
+  <li>Logarithms in other bases work the same way: log<sub><i>a</i></sub> <i>x</i> is the power you must raise <i>a</i> to, to get <i>x</i>. Base 10 is written log (the log key on the calculator). Base 2 is written log₂ (sometimes lb).</li>
+  <li data-origin="added">Like ln, \(\log_a x\) exists only for <span class="s67-nw">\(x>0\),</span> and <span class="s67-nw">\(\log_a 1 = 0\),</span> <span class="s67-nw">\(\log_a a = 1\).</span></li>
+  <li data-origin="added">log and log₂ follow the same laws as ln (Key idea 4), and their graphs have the same shape as the graph of ln <i>x</i>.</li>
+  </ul>
+  <div class="s67-key">\(y = \log_a x\) means \(x = a^y\)  \(\log_a(a^x) = x\)  \(a^{\log_a x} = x\)</div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example.</b> Find \(\log 1000\) and <span class="s67-nw">\(\log_2 32\).</span></p>
+  <p>\(1000 = 10^3,\) so \(\log 1000 = 3.\)</p>
+  <p data-origin="added">\(2^5 = 32,\) so <span class="s67-nw">\(\log_2 32 = 5.\)</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> log on the calculator is base 10 and ln is base e: <span class="s67-nw">log 100 = 2</span>, but <span class="s67-nw">ln 100 ≈ 4.61</span>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(\log_5 125\) and \(\log_2\frac{1}{8}\) without a calculator. 
+  <details class="s67-ans"><summary>Answer</summary>\(5^3 = 125,\) so \(\log_5 125 = 3.\) \(2^{-3} = \frac{1}{8},\) so \(\log_2\frac{1}{8} = -3.\)</details></li>
+  <li data-origin="added">Find \(\log 0.001\) and \(\log_2 16\) without a calculator. 
+  <details class="s67-ans"><summary>Answer</summary>\(10^{-3} = 0.001\), so <span class="s67-nw">\(\log 0.001 = -3\);</span> \(2^4 = 16\), so <span class="s67-nw">\(\log_2 16 = 4\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
+{% call S.idea(4, "Laws of logarithms", syllabus="5p.s6.AN23", checks=("log_laws",),
+               graph=("explorer", "solveab", "s6_m5_f12"),
+               caption="Move <i>b</i> to slide the line <i>y</i> = <i>b</i>, and change the base <i>a</i>. The solution of <i>a</i><sup><i>x</i></sup> = <i>b</i> is where the line meets the curve. Try <i>b</i> = 1 (<i>x</i> = 0), <i>b</i> ≤ 0 (no solution) and <i>a</i> = 0.5 (ln <i>a</i> is negative).") %}
+  <ul>
+  <li>The laws in the box work for positive <i>u</i> and <i>v</i>, and in every base (ln, log, log₂, …). If you are asked to write an expression as a single logarithm, or to split one up, use them.</li>
+  <li>If you are asked to solve an equation with the unknown in the power, such as 2<sup><i>x</i></sup> = 10: <b>Step 1:</b> take ln of both sides. <b>Step 2:</b> bring the power down in front (third law). <b>Step 3:</b> divide to find <i>x</i>.</li>
+  <li>If you are asked for a logarithm in another base, such as log₃ 7, use the change of base in the box with the ln key.</li>
+  </ul>
+  <div class="s67-key">\(\ln(uv) = \ln u+\ln v\)  \(\ln\frac{u}{v} = \ln u-\ln v\)  \(\ln(u^n) = n\ln u\)<br>\(a^x = b\) gives \(x\ln a = \ln b,\) so \(x = \frac{\ln b}{\ln a}\) <span style="white-space:nowrap">(this is \(\log_a b\))</span><br>Change of base: \(\log_a x = \frac{\ln x}{\ln a}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Solve \(2^x = 10\).</p>
+  <p>Take ln of both sides: \(x\ln 2 = \ln 10,\) so \(x = \frac{\ln 10}{\ln 2}\approx 3.32.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> there is no law for ln(<i>u</i> + <i>v</i>): it is not ln <i>u</i> + ln <i>v</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write \(\ln 12-\ln 3+2\ln 5\) as a single logarithm. 
+  <details class="s67-ans"><summary>Answer</summary>\(2\ln 5 = \ln 25,\) so \(\ln\frac{12\cdot 25}{3} = \ln 100.\)</details></li>
+  <li>Solve \(5^x = 12.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(x\ln 5 = \ln 12,\) so \(x = \frac{\ln 12}{\ln 5}\approx 1.544.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, second part -#}
+{% call S.idea(5, "Equations and inequalities with logarithms", syllabus="5p.s6.AN24", checks=("log_equation",)) %}
+  <ul>
+  <li>If you are asked to solve an equation with several ln terms: <b>Step 1:</b> find the domain (every ln must exist). <b>Step 2:</b> use the laws to write one ln on each side. <b>Step 3:</b> set the two insides equal and solve. <b>Step 4:</b> reject any solution outside the domain.</li>
+  <li>If you are asked to solve an inequality: taking ln of both sides, or raising e to the power of both sides, keeps the inequality sign. But if you then divide by a negative number, such as ln 0.5, reverse the sign.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(\ln A = \ln B\) means \(A = B\)<br>ln and e keep an inequality sign; dividing by a negative number, such as ln 0.5, reverses it</div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example.</b> Solve <span class="s67-nw">\(\ln x+\ln(x-2) = \ln 3\).</span></p>
+  <p>Step 1: the domain needs \(x>0\) and \(x>2,\) so \(x>2.\)</p>
+  <p>Step 2: \(\ln(x(x-2)) = \ln 3.\)</p>
+  <p>Step 3: \(x^2-2x = 3,\) so \(x^2-2x-3 = 0\) and \((x-3)(x+1) = 0.\)</p>
+  <p>Step 4: \(x = -1\) is not in the domain, so the only solution is \(x = 3.\)</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> set the insides equal only when there is one ln on each side: \(\ln x+\ln(x-2) = \ln 3\) does not give <span class="s67-nw">\(x+x-2 = 3\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the smallest whole number <i>n</i> such that \(0.5^n&lt;0.001.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(n\ln 0.5&lt;\ln 0.001.\) \(\ln 0.5&lt;0,\) so dividing reverses the sign: \(n>\frac{\ln 0.001}{\ln 0.5}\approx 9.97.\) So \(n = 10.\)</details></li>
+  <li data-origin="added">Solve <span class="s67-nw">\(\ln(x+1)-\ln x = \ln 3\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Domain <span class="s67-nw">\(x>0\).</span> \(\ln\frac{x+1}{x} = \ln 3\), so \(x+1 = 3x\) and <span class="s67-nw">\(x = \frac{1}{2}\),</span> which is in the domain.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(6, "Derivatives of eˣ and ln x", syllabus="5p.s6.AN26", checks=("exp_ln_derivative",),
+               graph=("explorer", "tangent", "s6_m5_f12"),
+               caption="Choose <i>y</i> = e<sup><i>x</i></sup> and move <i>x</i>: the height of the point and the slope of the tangent are always equal, and the tangent meets the <i>x</i>-axis one unit to the left. Then choose <i>y</i> = ln <i>x</i>: the slope is 1/<i>x</i>, and there is no point for <i>x</i> ≤ 0.") %}
+  <ul>
+  <li>If you are asked to differentiate a function with e or ln, use the rules in the box together with the product, quotient and chain rules (see the lesson on differentiation rules).</li>
+  <li>e<sup><i>x</i></sup> is its own derivative: at every point of <i>y</i> = e<sup><i>x</i></sup> the slope equals the height.</li>
+  <li>If you are asked for the sign of <i>f</i>′(<i>x</i>) and <i>f</i>′(<i>x</i>) has a factor e to some power, ignore that factor: it is always positive. The sign comes from the other factor (Example, Step 2).</li>
+  <li>Other bases have one extra number, ln <i>a</i> (last line of the box).</li>
+  </ul>
+  <div class="s67-key">\((e^x)' = e^x\)  \((e^u)' = u'e^u\)<br>\((\ln x)' = \frac{1}{x}\)  \((\ln u)' = \frac{u'}{u}\)<br>Other bases: \((a^x)' = a^x\ln a\)  \((\log_a x)' = \frac{1}{x\ln a}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = xe^{-x}.\) Find \(f'(x)\) and the maximum of <i>f</i>.</p>
+  <p>Step 1: product rule with \(u = x\) and \(v = e^{-x},\) \(v' = -e^{-x}\): \(f'(x) =\) \(e^{-x}-xe^{-x} =\) \((1-x)e^{-x}.\)</p>
+  <p>Step 2: \(e^{-x}>0,\) so \(f'(x)\) has the sign of \(1-x\): positive for \(x&lt;1,\) negative for \(x>1.\)</p>
+  <p>Step 3: so <i>f</i> has a maximum at \(x = 1\): \(f(1) =\) \(e^{-1} =\) \(\frac{1}{e}\approx 0.368.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> do not forget the derivative of the power or of the bracket: \((e^{4x})' = 4e^{4x},\) and \((\ln(5x-2))' = \frac{5}{5x-2}.\)</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Differentiate \(e^{2x+1}.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(u = 2x+1,\) \(u' = 2\): \(2e^{2x+1}.\)</details></li>
+  <li>Differentiate \(\ln(x^2+1).\) 
+  <details class="s67-ans"><summary>Answer</summary>\(u = x^2+1,\) \(u' = 2x\): \(\frac{2x}{x^2+1}.\)</details></li>
+  <li>Find the slope of the tangent to \(y = \ln x\) at \(x = 4.\) 
+  <details class="s67-ans"><summary>Answer</summary>\((\ln x)' = \frac{1}{x},\) so the slope is \(\frac{1}{4}.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
+{% call S.idea(7, "Exponential growth and decay: the models", syllabus="5p.s6.AN19", checks=("half_life",),
+               graph=("explorer", "decay", "s6_m5_f12"),
+               caption="Choose decay or growth, set the starting amount <i>N</i><sub>0</sub> and the half-life (or doubling time) <i>T</i>, then move <i>t</i>. The dashed lines mark each half-life: the amount halves (or doubles) in each equal time step. The readout gives <i>k</i> = ln 2 / <i>T</i>.") %}
+  <ul>
+  <li>Use these models when a quantity grows or decays by the same percentage in each equal time step (bacteria, populations, radioactive decay, money in a bank).</li>
+  <li><i>N</i><sub>0</sub> is the starting amount, at <i>t</i> = 0, and the positive number <i>k</i> tells you how fast the amount changes. For decay the power has a minus sign; for growth it has none (box).</li>
+  <li>The half-life is the time it takes for the amount to halve. The doubling time is the time it takes to double.</li>
+  <li>If a quantity is multiplied by the same number <i>a</i> every year, use <i>N</i>(<i>t</i>) = <i>N</i><sub>0</sub><i>a</i><sup><i>t</i></sup>. For example, <i>a</i> = 1.05 for a growth of 5 % a year, and <i>a</i> = 0.9 for a loss of 10 % a year.</li>
+  </ul>
+  <div class="s67-key">Decay: \(N(t) = N_0 e^{-kt}\) with \(k>0;\)  half-life \(T = \frac{\ln 2}{k}\)<br>Growth: \(N(t) = N_0 e^{kt}\) with \(k>0;\)  doubling time \(T = \frac{\ln 2}{k}\)<br>Multiplied by <i>a</i> each year: \(N(t) = N_0\,a^t\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> \(N(t) = 50e^{-0.2t}\) g. The half-life is <span class="s67-nw">\(T = \frac{\ln 2}{0.2}\approx 3.47\)</span> years. After two half-lives, about 6.93 years, a quarter is left: 12.5 g.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> in \(N_0 e^{-kt}\) the minus sign already shows the decay, so <i>k</i> is positive. If you find a negative <i>k</i>, check the signs.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A medicine in the blood follows \(N(t) = 80e^{-0.1t}\) mg (<i>t</i> in hours). Find the half-life, and the time when 20 mg is left. 
+  <details class="s67-ans"><summary>Answer</summary>Half-life \(\frac{\ln 2}{0.1}\approx 6.93\) hours. \(80e^{-0.1t} = 20,\) so \(e^{-0.1t} = 0.25,\) \(-0.1t = \ln 0.25\) and \(t = \frac{\ln 4}{0.1}\approx 13.9\) hours (two half-lives).</details></li>
+  <li>A car worth 15 000 € loses 10 % of its value each year. Find its value after 4 years. 
+  <details class="s67-ans"><summary>Answer</summary>Each year it is multiplied by \(a = 0.9\): \(15\,000\times 0.9^4 = 9841.50\) €.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, second part -#}
+{% call S.idea(8, "Finding k, and when an amount is reached", syllabus="5p.s6.AN24 5p.s6.AN19", checks=("find_k",)) %}
+  <ul>
+  <li>If you are asked to find <i>k</i>: <b>Step 1:</b> put the second piece of data into the formula, for example <i>N</i>(3) = 800. <b>Step 2:</b> divide by <i>N</i><sub>0</sub>. <b>Step 3:</b> take ln of both sides and divide by the time. If you are asked when the amount reaches a value, use the same steps, but solve for <i>t</i>.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(N(t_1) = N_1\) gives \(e^{kt_1} = \frac{N_1}{N_0}\), so <span class="s67-nw">\(k = \dfrac{1}{t_1}\ln\dfrac{N_1}{N_0}\)</span></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A culture has 500 bacteria at \(t = 0\) and 800 after 3 hours. Assuming growth \(N(t) = 500e^{kt},\) find <i>k</i> and when the culture reaches 2000.</p>
+  <p>Step 1: \(500e^{3k} = 800.\) Step 2: \(e^{3k} = 1.6.\) Step 3: \(3k = \ln 1.6,\) so \(k = \frac{\ln 1.6}{3}\approx 0.157\) per hour.</p>
+  <p>For the time: \(500e^{kt} = 2000,\) so \(e^{kt} = 4\) and \(kt = \ln 4.\)</p>
+  <p>So \(t =\) \(\frac{\ln 4}{k} =\) \(\frac{3\ln 4}{\ln 1.6}\approx 8.85\) hours.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> keep <i>k</i> exact (\(\frac{\ln 1.6}{3}\)) or with enough decimal places: a rounded <i>k</i> changes the time you find.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A population grows as \(N(t) = 300e^{0.04t}\) (<i>t</i> in years). Find its doubling time. 
+  <details class="s67-ans"><summary>Answer</summary>\(e^{0.04t} = 2,\) so \(t = \frac{\ln 2}{0.04}\approx 17.3\) years.</details></li>
+  <li data-origin="added">A sample decays from 200 g to 150 g in 5 years, with <span class="s67-nw">\(N(t) = 200e^{-kt}\).</span> Find <i>k</i>. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(e^{-5k} = 0.75\),</span> so <span class="s67-nw">\(k = -\frac{\ln 0.75}{5}\approx 0.0575\)</span> per year.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Simplify", syllabus="5p.s6.AN23 5p.s6.AN22") %}
+  <p>Simplify:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(e^{2x}\,e^{3-x}\)</li>
+  <li><b class="pl">(b)</b>\(\dfrac{(e^x)^3}{e^{2x}}\)</li>
+  <li><b class="pl">(c)</b>\(\ln(e^5)\)</li>
+  <li><b class="pl">(d)</b>\(e^{\ln 7}\)</li>
+  <li><b class="pl">(e)</b>\(e^{2\ln 3}\)</li>
+  <li><b class="pl">(f)</b>\(\ln\dfrac{1}{e^2}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>\(e^{x+3};\) \(e^x;\) 5; 7; 9; \(-2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">laws of exponents; e and ln undo each other</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>To multiply two powers of e, add the exponents:</p>
+  <div class="m">\[ e^{2x+3-x} = e^{x+3} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>First <span class="s67-nw">\((e^x)^3 = e^{3x}\).</span> To divide two powers of e, take the exponents away:</p>
+  <div class="m">\[ \frac{e^{3x}}{e^{2x}} = e^x \]</div></li>
+  <li class="part">(c), (d)</li>
+  <li>
+  <p>e and ln undo each other:</p>
+  <div class="m">\[ \ln(e^5) = 5,\quad e^{\ln 7} = 7 \]</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>First write <span class="s67-nw">\(2\ln 3 = \ln 3^2 = \ln 9\).</span> Then e and ln undo each other:</p>
+  <div class="m">\[ e^{2\ln 3} = e^{\ln 9} = 9 \]</div></li>
+  <li class="part">(f)</li>
+  <li>
+  <p>Write <span class="s67-nw">\(\dfrac{1}{e^2}\)</span> as <span class="s67-nw">\(e^{-2}\).</span> Then ln and e undo each other:</p>
+  <div class="m">\[ \ln(e^{-2}) = -2 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(e^{x+3}\) (b) \(e^x\) (c) 5 (d) 7 (e) 9 (f) \(-2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> 2 ln 3 = ln 3² = ln 9 before using \(e^{\ln A} = A.\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Basic equations", calc=True, syllabus="5p.s6.AN24") %}
+  <p>Solve, giving exact values and decimals:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(e^x = 4\)</li>
+  <li><b class="pl">(b)</b>\(e^{3x-1} = 2\)</li>
+  <li><b class="pl">(c)</b>\(\ln x = -1\)</li>
+  <li><b class="pl">(d)</b>\(\ln(2x+1) = 3\)</li></ul>
+  {% call S.reveal("Answers") %}<p>\(\ln 4;\) \(\frac{1+\ln 2}{3};\) \(\frac{1}{e};\) \(\frac{e^3-1}{2}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solving with e and ln</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Take ln of both sides:</p>
+  <div class="m">\[ x = \ln 4\approx 1.386 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Take ln of both sides, then solve for <i>x</i>:</p>
+  <div class="m">\[ 3x-1 = \ln 2\iff x = \frac{1+\ln 2}{3}\approx 0.564 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Raise e to the power of both sides:</p>
+  <div class="m">\[ x = e^{-1} = \frac{1}{e}\approx 0.368 \]</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>The ln exists for <span class="s67-nw">\(2x+1>0\),</span> that is for <span class="s67-nw">\(x>-\frac{1}{2}\).</span> Raise e to the power of both sides, then solve for <i>x</i>:</p>
+  <div class="m">\[ 2x+1 = e^3\iff x = \frac{e^3-1}{2}\approx 9.543 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\ln 4\approx 1.386\) (b) \(\frac{1+\ln 2}{3}\approx 0.564\) (c) \(\frac{1}{e}\approx 0.368\) (d) \(\frac{e^3-1}{2}\approx 9.543\)</div>
+  <div class="s67-watch"><b>Watch out:</b> ln <i>x</i> = −1 has a solution (\(x = \frac{1}{e}\)); it is \(e^x = -1\) that has none.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Laws of logarithms", syllabus="5p.s6.AN23") %}
+  <p>Let \(a = \ln 2\) and \(b = \ln 3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write \(2\ln 3+\ln 4-\ln 6\) as a single logarithm and simplify.</li>
+  <li><b class="pl">(b)</b>Express \(\ln 72\) in terms of \(a\) and \(b\).</li>
+  <li><b class="pl">(c)</b>Express \(\ln\sqrt{12}\) in terms of \(a\) and \(b\).</li>
+  <li><b class="pl">(d)</b>Find \(\log_2 64\), \(\log_{10}0.01\) and \(\log_3 20\) (3 decimal places).</li></ul>
+  {% call S.reveal("Answers") %}<p>\(\ln 6;\) \(3a+2b;\) \(a+\frac{b}{2};\) 6, \(-2,\) ≈ 2.727</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">laws of logarithms</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ \ln 9+\ln 4-\ln 6 = \ln\frac{9\times 4}{6} = \ln 6 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(72 = 2^3\times 3^2\):</p>
+  <div class="m">\[ \ln 72 = 3\ln 2+2\ln 3 = 3a+2b \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\sqrt{12} = (2^2\times 3)^{1/2}\):</p>
+  <div class="m">\[ \frac{1}{2}(2a+b) = a+\frac{b}{2} \]</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\[ \log_2 64 = 6,\quad\log_{10}0.01 = -2 \]</div>
+  <div class="m">\[ \log_3 20 = \frac{\ln 20}{\ln 3}\approx 2.727 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\ln 6\) (b) \(3a+2b\) (c) \(a+\frac{b}{2}\) (d) 6, \(-2,\) ≈ 2.727</div>
+  <div class="s67-watch"><b>Watch out:</b> write the number as a product of powers of 2 and 3 first.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Watch the domain", syllabus="5p.s6.AN24") %}
+  <p>Solve \(\ln x+\ln(x+3) = \ln 10\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the domain of the equation.</li>
+  <li><b class="pl">(b)</b>Solve it and check your solutions.</li></ul>
+  {% call S.reveal("Answers") %}<p>\(x>0;\) \(x = 2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a log equation with a domain check</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x>0\) and \(x+3>0\):</p>
+  <div class="m">\[ x>0 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ \ln(x(x+3)) = \ln 10\iff x^2+3x-10 = 0 \]</div>
+  <div class="m">\[ \iff(x+5)(x-2) = 0 \]</div></li>
+  <li>
+  <p>\(x = -5\) is not in the domain; \(x = 2\): \(\ln 2+\ln 5 = \ln 10\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(x = 2\) (reject \(-5\))</div>
+  <div class="s67-watch"><b>Watch out:</b> always reject solutions outside the domain: ln(−5) does not exist.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "A quadratic in disguise", syllabus="5p.s6.AN24") %}
+  <p>Solve \(e^{2x}-3e^x+2 = 0\). (Put \(X = e^x\).)</p>
+  {% call S.reveal("Answers") %}<p>\(x = 0\) or \(x = \ln 2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">an equation quadratic in ex</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(X = e^x>0\):</p>
+  <div class="m">\[ X^2-3X+2 = 0\iff(X-1)(X-2) = 0 \]</div></li>
+  <li>
+  <div class="m">\[ e^x = 1\iff x = 0,\quad e^x = 2\iff x = \ln 2 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(x = 0\) or \(x = \ln 2\approx 0.693\)</div>
+  <div class="s67-watch"><b>Watch out:</b> \(e^{2x} = (e^x)^2\): that is why the substitution works.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Inequalities", calc=True, syllabus="5p.s6.AN24") %}
+  <p>Solve:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(e^{2x-3}>1\)</li>
+  <li><b class="pl">(b)</b>\(\ln(x-2)&lt;1\)</li>
+  <li><b class="pl">(c)</b>Find the smallest whole number <i>n</i> such that \(0.8^n&lt;0.01\).</li></ul>
+  {% call S.reveal("Answers") %}<p>\(x>1.5;\) \(2&lt;x&lt;2+e;\) \(n = 21\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">exponential and logarithmic inequalities</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ e^{2x-3}>e^0\iff 2x-3>0\iff x>1.5 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Domain \(x>2\):</p>
+  <div class="m">\[ x-2&lt;e\iff x&lt;2+e\approx 4.718;\quad 2&lt;x&lt;2+e \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\ln 0.8&lt;0,\) so dividing reverses the inequality:</p>
+  <div class="m">\[ n\ln 0.8&lt;\ln 0.01\iff n>\frac{\ln 0.01}{\ln 0.8}\approx 20.6 \]</div></li>
+  <li>
+  <p>So \(n\ge 21\): the smallest whole number is \(n = 21.\)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(x>1.5\) (b) \(2&lt;x&lt;2+e\) (c) \(n = 21\)</div>
+  <div class="s67-watch"><b>Watch out:</b> combine the inequality with the domain in (b).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Derivatives", syllabus="5p.s6.AN26") %}
+  <p>Differentiate:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(e^{3x}\)</li>
+  <li><b class="pl">(b)</b>\(x^2 e^x\)</li>
+  <li><b class="pl">(c)</b>\(\ln(3x+1)\)</li>
+  <li><b class="pl">(d)</b>\(\dfrac{\ln x}{x}\)</li>
+  <li><b class="pl">(e)</b>\(e^{-x^2}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>\(3e^{3x};\) \((x^2+2x)e^x;\) \(\frac{3}{3x+1};\) \(\frac{1-\ln x}{x^2};\) \(-2xe^{-x^2}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">derivatives with e and ln</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ 3e^{3x} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ 2xe^x+x^2 e^x = (x^2+2x)e^x \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ \frac{3}{3x+1} \]</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\[ \frac{\frac{1}{x}\cdot x-\ln x}{x^2} = \frac{1-\ln x}{x^2} \]</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <div class="m">\[ -2x\,e^{-x^2} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(3e^{3x}\) (b) \((x^2+2x)e^x\) (c) \(\frac{3}{3x+1}\) (d) \(\frac{1-\ln x}{x^2}\) (e) \(-2xe^{-x^2}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> \((\ln u)' = \frac{u'}{u}\): the 3 on top in (c).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Minimum of x ln x", calc=True, syllabus="5p.s6.AN26") %}
+  <p>\(f(x) = x\ln x\), \(x>0\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(f'(x)\).</li>
+  <li><b class="pl">(b)</b>Find the minimum of \(f\), exactly and to 3 decimal places.</li>
+  <li><b class="pl">(c)</b>Solve \(f(x) = 0\).</li></ul>
+  {% call S.reveal("Answers") %}<p>\(\ln x+1;\) \(-\frac{1}{e}\approx-0.368\) at \(x = \frac{1}{e};\) \(x = 1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a minimum with a logarithm</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ f'(x) = 1\cdot\ln x+x\cdot\frac{1}{x} = \ln x+1 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ \ln x+1 = 0\iff x = e^{-1} \]</div></li>
+  <li>
+  <p>\(f'&lt;0\) before, \(>0\) after: minimum.</p>
+  <div class="m">\[ f\left( \tfrac{1}{e}\right) = \frac{1}{e}\ln\frac{1}{e} = -\frac{1}{e}\approx-0.368 \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(x>0,\) so \(x\ln x = 0\iff\) \(\ln x = 0\iff\) \(x = 1.\)</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\ln x+1\) (b) minimum \(-\frac{1}{e}\approx-0.368\) at \(x = \frac{1}{e}\) (c) \(x = 1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <i>x</i> = 0 is not in the domain, so it is not a solution of (c).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Carbon dating", calc=True, syllabus="5p.s6.AN19 5p.s6.AN24") %}
+  <p>Carbon-14 decays with a half-life of 5730 years: \(N(t) = N_0 e^{-kt}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(k\).</li>
+  <li><b class="pl">(b)</b>What fraction of the carbon-14 is left after 10 000 years?</li>
+  <li><b class="pl">(c)</b>A sample has 40 % of its original carbon-14. Estimate its age.</li></ul>
+  {% call S.reveal("Answers") %}<p>\(k\approx 1.21\times 10^{-4};\) ≈ 0.298; about 7600 years</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a decay model and half-life</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\[ e^{-5730k} = \frac{1}{2}\iff k = \frac{\ln 2}{5730}\approx 1.210\times 10^{-4} \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ e^{-10\,000k}\approx 0.298~\text{(about 30 \%)} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\[ e^{-kt} = 0.4\iff t = \frac{-\ln 0.4}{k}\approx 7575\text{ years} \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(k\approx 1.21\times 10^{-4}\) per year (b) about 0.298 (c) about 7600 years</div>
+  <div class="s67-watch"><b>Watch out:</b> ln 0.4 is negative: the two minus signs cancel.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Continuous interest", calc=True, syllabus="5p.s6.AN19 5p.s6.AN24") %}
+  <p>2000 € is invested at 3 % a year, with the interest added continuously (all the time, not once a year): \(A(t) = 2000e^{0.03t}\), with <i>t</i> in years.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the amount after 10 years.</li>
+  <li><b class="pl">(b)</b>Find the time needed to double the investment.</li>
+  <li><b class="pl">(c)</b>Find the amount after 10 years if the 3 % interest is added once a year instead, and compare it with (a).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 2699.72 € <b>(b)</b> ≈ 23.1 years <b>(c)</b> 2687.83 €</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">continuous growth; doubling time</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(2000e^{0.3}\approx 2699.72\) €</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ e^{0.03t} = 2\iff t = \frac{\ln 2}{0.03}\approx 23.1\text{ years} \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(2000\times 1.03^{10}\approx 2687.83\) €</p></li>
+  <li>
+  <p>Adding the interest continuously gives about 12 € more.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 2699.72 € (b) about 23.1 years (c) 2687.83 €, slightly less</div>
+  <div class="s67-watch"><b>Watch out:</b> 0.03 × 10 = 0.3 in the exponent.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "BAC-style: (2 − x)eˣ", calc=True, syllabus="5p.s6.AN26") %}
+  <p>\(f(x) = (2-x)e^x\), \(x\in\mathbb{R}\). You may use \({\displaystyle\lim_{x\to-\infty}xe^x = 0}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(f(0)\) and solve \(f(x) = 0\).</li>
+  <li><b class="pl">(b)</b>Show that \(f'(x) = (1-x)e^x\).</li>
+  <li><b class="pl">(c)</b>Make a table of variations of \(f\), with limits at \(\pm\infty\).</li>
+  <li><b class="pl">(d)</b>Find the equation of the tangent at \(x = 0\).</li>
+  <li><b class="pl">(e)</b>How many solutions does \(f(x) = 2\) have? Find them (the second to 2 decimal places). (See the lesson on applications of the derivative, Key idea 8.)</li></ul>
+  {% call S.reveal("Answers") %}<p>\(f(0) = 2,\) zero at 2; max \(e\) at 1; \(y = x+2;\) two: 0 and ≈ 1.59</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a complete study of a function with ex</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(e^x>0,\) so \(f(x) = 0\iff 2-x = 0.\)</p>
+  <div class="m">\[ f(0) = 2,\quad f(x) = 0\iff x = 2 \]</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\[ f'(x) = -e^x+(2-x)e^x = (1-x)e^x \]</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(f'\) has the sign of \(1-x\): <i>f</i> increases on \(]-\infty,1],\) decreases on \([1,+\infty[;\) maximum \(f(1) = e.\)</p></li>
+  <li>
+  <div class="m">\[ \lim_{x\to-\infty}(2e^x-xe^x) = 0-0 = 0 \]</div>
+  <div class="m">\[ \lim_{x\to+\infty}(2-x)e^x = -\infty \]</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\[ f(0) = 2,\quad f'(0) = 1:\quad y = x+2 \]</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>2 lies between 0 and <i>e</i>: one solution on \(]-\infty,1[\) (where <i>f</i> increases from 0 to <i>e</i>), which is \(x = 0\) since \(f(0) = 2,\) and one on \(]1,2[\) because <i>f</i> decreases from <i>e</i> to 0.</p>
+  <div class="m">\[ x = 0~\text{and}~x\approx 1.59 \]</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 2; \(x = 2\) (c) increasing then decreasing, max \(e\) at \(x = 1;\) limits 0 and \(-\infty\) (d) \(y = x+2\) (e) two: 0 and ≈ 1.59</div>
+  <div class="s67-watch"><b>Watch out:</b> near −∞, <i>f</i> approaches 0 from above but never reaches it: <i>y</i> = 0 is a horizontal asymptote.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_f12",)) }}
+{% endblock %}

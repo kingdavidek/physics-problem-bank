@@ -1962,6 +1962,12 @@ def _es_binom_once(i):
     return vals(math.comb(i['n'], i['k']) * i['a'] * i['b'])
 
 
+@slip('mcq.es_binom_other_term', 'es_binom_coeff')
+def _es_binom_other(i):
+    n, k, a, b = i['n'], i['k'], i['a'], i['b']
+    return vals(math.comb(n, n - k) * a ** (n - k) * b ** k)
+
+
 def _es_expansion(n, coef):
     return {k: coef(k) for k in range(n + 1)}
 
@@ -2608,7 +2614,8 @@ def _es_hmo_last(i):
 # statement) are read by the small readers below.
 # ---------------------------------------------------------------------------------------------
 
-_ES_SI = {'nano': -9, 'micro': -6, 'milli': -3, 'kilo': 3, 'mega': 6, 'giga': 9, 'tera': 12}
+_ES_SI = {'femto': -15, 'pico': -12, 'nano': -9, 'micro': -6, 'milli': -3, 'kilo': 3, 'mega': 6, 'giga': 9, 'tera': 12,
+          'peta': 15, 'exa': 18}
 
 
 def _es_near_powers(power):
@@ -2687,8 +2694,22 @@ def _es_rp_root(i):
     return vals(_Q(_es_whole_root(i['base_num'], i['q']), _es_whole_root(i['base_den'], i['q'])))
 
 
+def _es_index_parts(i):
+    """(power, root) of the N7 form shown, read from its TeX or unit (as the solvers read it)."""
+    if 'unit' in i:
+        m = re.fullmatch(r'[A-Za-z]+/([A-Za-z]+)([²³]?)', i['unit'])
+        return -{'': 1, '²': 2, '³': 3}[m.group(2)], 1
+    t = (i.get('tex') or i.get('formula') or '').split('=')[-1].replace(' ', '')
+    m = re.search(r'\\sqrt(?:\[(\d+)\])?\{', t)
+    if m:
+        inner = re.match(r'x\^\{(\d+)\}\}$', t[m.end():])
+        return (int(inner.group(1)) if inner else 1), int(m.group(1) or 2)
+    m = re.search(r'\\frac\{[^{}]*\}\{[^{}]*?[a-zA-Z](?:\^\{(\d+)\})?\}$', t)
+    return -int(m.group(1) or 1), 1
+
+
 def _es_index(i):
-    return _Q(i['power'], i.get('root', 1))
+    return _Q(*_es_index_parts(i))
 
 
 @slip('mcq.es_index_sign', 'es_root_index', 'es_formula_index', 'es_unit_index')
@@ -2703,7 +2724,8 @@ def _es_ix_inverted(i):
 
 @slip('mcq.es_index_multiplied', 'es_root_index')
 def _es_ix_times(i):
-    return vals(i['power'] * i['root'])
+    power, root = _es_index_parts(i)
+    return vals(power * root)
 
 
 @slip('mcq.es_index_off_by_one', 'es_root_index', 'es_formula_index', 'es_unit_index')
@@ -2713,7 +2735,7 @@ def _es_ix_off(i):
 
 @slip('mcq.es_index_fraction_for_negative', 'es_unit_index')
 def _es_ix_frac(i):
-    return vals(_Q(1, -i['power']))
+    return vals(_Q(1, -_es_index_parts(i)[0]))
 
 
 # (a + b)^3 --------------------------------------------------------------------------------------
@@ -4024,6 +4046,41 @@ def _es6_ta_cos(i):
 @slip('mcq.es_area_sin_missed', 'es_tri_area')
 def _es6_ta_nosin(i):
     return vals(_Q(i['a'] * i['b'], 2))
+
+
+@slip('mcq.es_shift_wrong_way', 'es_wave_shift_m')
+def _es6_sh_way(i):
+    return [Pred(lambda o: _es6_step_text(o) == f"moved {i['s']}° to the left", 'the move to the left')]
+
+
+@slip('mcq.es_shift_vertical', 'es_wave_shift_m')
+def _es6_sh_vert(i):
+    return [Pred(lambda o: _es6_step_text(o) == f"moved {i['s']} units down", 'a move down')]
+
+
+@slip('mcq.es_shift_times_b', 'es_wave_shift_m')
+def _es6_sh_times(i):
+    return [Pred(lambda o: _es6_step_text(o) == f"moved {i['b'] * i['s']}° to the right", 'b times the move')]
+
+
+@slip('mcq.es_tan_period_sin', 'es_tan_period')
+def _es6_tp_sin(i):
+    return vals(_Q(360, i['b']))
+
+
+@slip('mcq.es_tan_period_asymptote', 'es_tan_period')
+def _es6_tp_asym(i):
+    return vals(_Q(90, i['b']))
+
+
+@slip('mcq.es_tan_period_b', 'es_tan_period')
+def _es6_tp_b(i):
+    return vals(180)
+
+
+@slip('mcq.es_area_ab', 'es_tri_area')
+def _es6_ta_ab(i):
+    return vals(i['a'] * i['b'])
 
 
 def _es6_c2(i, sign=-1):

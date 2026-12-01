@@ -29,7 +29,8 @@ TIER_LETTERS = {'f': 'foundational', 'i': 'intermediate', 'd': 'difficult'}
 MODES = ('practice', 'mcq', 'concept_items')
 MODULES = ('maths_kinds_algebra', 'maths_kinds_geometry', 'maths_kinds_stats',          # Phase 2 (S4)
            'maths_kinds_algebra_s5', 'maths_kinds_geometry_s5', 'maths_kinds_stats_s5',  # Phase 3 (S5)
-           'maths_kinds_algebra_6p', 'maths_kinds_geometry_6p', 'maths_kinds_stats_6p')  # Phase 4 (6P-only S5)
+           'maths_kinds_algebra_6p', 'maths_kinds_geometry_6p', 'maths_kinds_stats_6p',  # Phase 4 (6P-only S5)
+           'maths_kinds_review')                                                          # Phase 6 (review gaps)
 
 
 class Kind(NamedTuple):

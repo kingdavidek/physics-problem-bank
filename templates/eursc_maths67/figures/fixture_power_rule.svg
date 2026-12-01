@@ -1,0 +1,22 @@
+<svg class="plot animfig" viewBox="0 0 300 150" width="360" role="img" aria-label="animation of the power rule: the power 3 of x cubed moves to the front and the new power, 2, appears, giving 3 x squared; then 5 x to the 4 becomes 5 times 4 x cubed, which is 20 x cubed" xmlns="http://www.w3.org/2000/svg">
+  <g class="anim">
+    <text x="40" y="58" font-size="28" class="g-var">x</text>
+    <text x="58" y="38" font-size="17" class="g-numA">3<animate attributeName="opacity" values="1;1;0.3;0.3" keyTimes="0;0.15;0.3;1" dur="10s" repeatCount="indefinite"/></text>
+    <text x="58" y="38" font-size="17" class="g-numA" opacity="0">3<animate attributeName="opacity" values="0;1;1;1" keyTimes="0;0.1;0.3;1" dur="10s" repeatCount="indefinite"/><animate attributeName="x" values="58;58;150;150" keyTimes="0;0.12;0.3;1" dur="10s" repeatCount="indefinite"/><animate attributeName="y" values="38;38;58;58" keyTimes="0;0.12;0.3;1" dur="10s" repeatCount="indefinite"/><animate attributeName="font-size" values="17;17;28;28" keyTimes="0;0.12;0.3;1" dur="10s" repeatCount="indefinite"/></text>
+    <text x="96" y="56" font-size="24" class="g-num">→</text>
+    <text x="168" y="58" font-size="28" class="g-var" opacity="0">x<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.3;0.36;1" dur="10s" repeatCount="indefinite"/></text>
+    <text x="186" y="38" font-size="17" class="g-numB" opacity="0">2<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.36;0.42;1" dur="10s" repeatCount="indefinite"/></text>
+    <text x="40" y="118" font-size="28" class="g-num" opacity="0">5<tspan class="g-var">x</tspan><tspan font-size="17" dy="-18" class="g-numA">4</tspan><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.5;0.56;1" dur="10s" repeatCount="indefinite"/></text>
+    <text x="96" y="116" font-size="24" class="g-num" opacity="0">→<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6;0.64;1" dur="10s" repeatCount="indefinite"/></text>
+    <text x="150" y="118" font-size="28" class="g-num" opacity="0">5·<tspan class="g-numA">4</tspan> <tspan class="g-var">x</tspan><tspan font-size="17" dy="-18" class="g-numB">3</tspan><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.66;0.7;0.8;0.84;1" dur="10s" repeatCount="indefinite"/></text>
+    <text x="150" y="118" font-size="28" class="g-num" opacity="0">20<tspan class="g-var">x</tspan><tspan font-size="17" dy="-18" class="g-numB">3</tspan><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.84;0.88;1" dur="10s" repeatCount="indefinite"/></text>
+  </g>
+  <g class="still">
+    <text x="40" y="58" font-size="28" class="g-var">x<tspan font-size="17" dy="-18" class="g-numA">3</tspan></text>
+    <text x="96" y="56" font-size="24" class="g-num">→</text>
+    <text x="150" y="58" font-size="28" class="g-num"><tspan class="g-numA">3</tspan><tspan class="g-var">x</tspan><tspan font-size="17" dy="-18" class="g-numB">2</tspan></text>
+    <text x="40" y="118" font-size="28" class="g-num">5<tspan class="g-var">x</tspan><tspan font-size="17" dy="-18" class="g-numA">4</tspan></text>
+    <text x="96" y="116" font-size="24" class="g-num">→</text>
+    <text x="150" y="118" font-size="28" class="g-num">20<tspan class="g-var">x</tspan><tspan font-size="17" dy="-18" class="g-numB">3</tspan></text>
+  </g>
+</svg>

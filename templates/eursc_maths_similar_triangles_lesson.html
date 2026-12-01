@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Congruent and Similar Triangles – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("When two triangles are congruent, when they are similar, the intercept theorem for lengths between parallel lines, and its converse for proving lines parallel.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.G08 6p.s4.G06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Congruent triangles</summary>
+  <div class="lesson-section-body">
+    <p>Congruent triangles have the same shape and the same size: one fits exactly on the other. Any one of these is enough to show it:</p>
+    <ul>
+      <li><strong>SSS</strong>: three pairs of equal sides;</li>
+      <li><strong>SAS</strong>: two sides and the angle between them;</li>
+      <li><strong>ASA</strong>: two angles and a matching side;</li>
+      <li><strong>RHS</strong>: a right angle, the hypotenuse and one other side.</li>
+    </ul>
+    <p>Three equal angles are not enough: a triangle and its enlargement have the same angles but different sizes.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Which information is <em>not</em> enough to show that two triangles are congruent?</p>
+        <button class="btn mcq-btn" data-letter="A">three pairs of equal sides</button>
+        <button class="btn mcq-btn" data-letter="B">two sides and the angle between them</button>
+        <button class="btn mcq-btn" data-letter="C">three pairs of equal angles</button>
+        <button class="btn mcq-btn" data-letter="D">two angles and a matching side</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.G08 6p.s4.G06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Similar triangles</summary>
+  <div class="lesson-section-body">
+    <p>Similar triangles have the same shape: equal angles, and matching sides in the same ratio k. Two pairs of equal angles are enough, because the third angles are then equal too.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> Triangles with sides 3, 4, 5 and 6, 8, 10 are similar with k = 2. If a triangle similar to the first has shortest side 4.5, then k = 1.5 and its other sides are 6 and 7.5.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Triangles ABC and DEF are similar, with AB = 4, DE = 10 and BC = 6. How long is EF?</p>
+        <button class="btn mcq-btn" data-letter="A">12</button>
+        <button class="btn mcq-btn" data-letter="B">15</button>
+        <button class="btn mcq-btn" data-letter="C">2.4</button>
+        <button class="btn mcq-btn" data-letter="D">9</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.G09 6p.s4.G06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>The intercept theorem</summary>
+  <div class="lesson-section-body">
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="360" viewBox="0 0 300 220" role="img" aria-label="Two lines from A; B and D lie on one, C and E on the other; BC is parallel to DE.">
+        <line x1="150" y1="20" x2="40" y2="200" stroke="currentColor" stroke-width="2"/>
+        <line x1="150" y1="20" x2="270" y2="200" stroke="currentColor" stroke-width="2"/>
+        <line x1="106" y1="92" x2="198" y2="92" stroke="#1a6fa8" stroke-width="2.5"/>
+        <line x1="40" y1="200" x2="270" y2="200" stroke="#1a6fa8" stroke-width="2.5"/>
+        <text x="146" y="14" font-size="14" fill="currentColor">A</text>
+        <text x="90" y="92" font-size="14" fill="currentColor">B</text>
+        <text x="204" y="92" font-size="14" fill="currentColor">C</text>
+        <text x="26" y="210" font-size="14" fill="currentColor">D</text>
+        <text x="276" y="210" font-size="14" fill="currentColor">E</text>
+      </svg>
+      <figcaption>BC ∥ DE: triangle ABC is a reduction of triangle ADE with centre A.</figcaption>
+    </figure>
+    <p class="lesson-callout lesson-callout--formula">If BC ∥ DE: \(\frac{AB}{AD} = \frac{AC}{AE} = \frac{BC}{DE}\)</p>
+    <p>The triangles ABC and ADE are similar (an enlargement with centre A maps one to the other), which is why the ratios agree.</p>
+    <p>The same theorem is often written with the point where the lines meet called O, A and B on one line, A′ and B′ on the other, and AA′ ∥ BB′: then \(\frac{OA}{OB} = \frac{OA'}{OB'} = \frac{AA'}{BB'}\), and the parts between the parallels are in the same ratio too: \(OA : AB = OA' : A'B'\).</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>BC ∥ DE as in the figure, with AB = 4, AD = 10 and BC = 3. How long is DE?</p>
+        <button class="btn mcq-btn" data-letter="A">7.5</button>
+        <button class="btn mcq-btn" data-letter="B">9</button>
+        <button class="btn mcq-btn" data-letter="C">1.2</button>
+        <button class="btn mcq-btn" data-letter="D">6</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.G09 6p.s4.G06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Proving lines parallel</summary>
+  <div class="lesson-section-body">
+    <p>The converse also holds: with B on AD and C on AE as in the figure, if \(\frac{AB}{AD} = \frac{AC}{AE}\) then BC ∥ DE.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> AB = 3, AD = 7.5, AC = 4, AE = 10: \(\frac{3}{7.5} = 0.4 = \frac{4}{10}\), so BC ∥ DE.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>AB = 2, AD = 5, AC = 3 and AE = 8. Are BC and DE parallel?</p>
+        <button class="btn mcq-btn" data-letter="A">Yes: the ratios are equal.</button>
+        <button class="btn mcq-btn" data-letter="B">Yes: AD is longer than AB.</button>
+        <button class="btn mcq-btn" data-letter="C">It cannot be decided.</button>
+        <button class="btn mcq-btn" data-letter="D">No: \(\frac{2}{5} \ne \frac{3}{8}\).</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s4.G06" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>All circles are similar <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>Any circle is an enlargement of any other: move the centre onto the centre and enlarge with \(k = \frac{r'}{r}\). So the ratio \(\frac{\text{circumference}}{\text{diameter}}\) is the same for every circle; that ratio is π.</p>
+    <p>All squares and all equilateral triangles are similar too; two rectangles, or two isosceles triangles, need not be.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Which two shapes are always similar?</p>
+        <button class="btn mcq-btn" data-letter="A">any two rectangles</button>
+        <button class="btn mcq-btn" data-letter="B">any two isosceles triangles</button>
+        <button class="btn mcq-btn" data-letter="C">any two circles</button>
+        <button class="btn mcq-btn" data-letter="D">any two right-angled triangles</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Congruent</h4>
+      <ul>
+        <li>SSS, SAS, ASA, RHS</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Similar</h4>
+      <ul>
+        <li>Two equal angles are enough</li>
+        <li>Sides in one ratio k</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Intercept theorem</h4>
+      <ul>
+        <li>BC ∥ DE ⇔ \(\frac{AB}{AD} = \frac{AC}{AE}\)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

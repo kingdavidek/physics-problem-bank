@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Power Functions and Equations – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("The functions y = axⁿ, their graphs and tables, what they model, and simple equations with one power solved by algebra, with a graph or with technology.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s5.A09 6p.s4.A21">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Graphs and tables of y = axⁿ</summary>
+  <div class="lesson-section-body">
+    <p>Every graph of \(y = ax^n\) passes through (0, 0) and (1, a). For a > 0:</p>
+    <ul>
+      <li>n even (\(x^2\), \(x^4\)): a U shape, symmetric about the y-axis; y is never negative.</li>
+      <li>n odd (\(x^3\), \(x^5\)): from bottom left to top right, symmetric about the origin.</li>
+    </ul>
+    <p>A negative a reflects the graph in the x-axis. The larger n, the flatter the graph between −1 and 1 and the steeper outside.</p>
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr></thead>
+      <tbody>
+        <tr><th>\(x^2\)</th><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td></tr>
+        <tr><th>\(x^3\)</th><td>−8</td><td>−1</td><td>0</td><td>1</td><td>8</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Which point lies on the graph of \(y = 2x^3\)?</p>
+        <button class="btn mcq-btn" data-letter="A">(2, 12)</button>
+        <button class="btn mcq-btn" data-letter="B">(2, 16)</button>
+        <button class="btn mcq-btn" data-letter="C">(2, 64)</button>
+        <button class="btn mcq-btn" data-letter="D">(−2, 16)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A09 6p.s4.A21">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Power models</summary>
+  <div class="lesson-section-body">
+    <p>The area of a square is \(A = s^2\), the volume of a cube \(V = s^3\), and a stone falls \(d = 4.9t^2\) metres in t seconds. In a model \(y = ax^n\), multiplying x by k multiplies y by \(k^n\).</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> Doubling the side of a cube multiplies its volume by \(2^3 = 8\). After 2 s a stone has fallen \(4.9 \times 4 = 19.6\) m; after 4 s, four times as far: 78.4 m.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>A falling stone covers \(d = 4.9t^2\) metres. If the time is tripled, the distance is multiplied by…</p>
+        <button class="btn mcq-btn" data-letter="A">3</button>
+        <button class="btn mcq-btn" data-letter="B">6</button>
+        <button class="btn mcq-btn" data-letter="C">9</button>
+        <button class="btn mcq-btn" data-letter="D">27</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A10 6p.s4.A22">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Equations axⁿ = b</summary>
+  <div class="lesson-section-body">
+    <p>Divide by a, then take the root. An even power has two solutions when the right side is positive, and none when it is negative; an odd power always has exactly one.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(3x^2 = 48\): \(x^2 = 16\), so x = 4 or x = −4. \(2x^3 = -54\): \(x^3 = -27\), so x = −3. \(x^2 = -4\) has no real solution.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Solve \(5x^2 = 45\).</p>
+        <button class="btn mcq-btn" data-letter="A">x = 3 only</button>
+        <button class="btn mcq-btn" data-letter="B">x = 9 or x = −9</button>
+        <button class="btn mcq-btn" data-letter="C">x = 9 only</button>
+        <button class="btn mcq-btn" data-letter="D">x = 3 or x = −3</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A10 6p.s4.A22">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Equations ax² + bx = 0</summary>
+  <div class="lesson-section-body">
+    <p>Factorise: \(x(ax + b) = 0\). A product is 0 only when a factor is 0, so x = 0 or \(x = -\frac{b}{a}\).</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(3x^2 - 12x = 0\): \(3x(x - 4) = 0\), so x = 0 or x = 4.</p>
+    </div>
+    <p class="lesson-callout lesson-callout--warning">Dividing both sides by x loses the solution x = 0.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>Solve \(2x^2 + 10x = 0\).</p>
+        <button class="btn mcq-btn" data-letter="A">x = 0 or x = −5</button>
+        <button class="btn mcq-btn" data-letter="B">x = −5 only</button>
+        <button class="btn mcq-btn" data-letter="C">x = 0 or x = 5</button>
+        <button class="btn mcq-btn" data-letter="D">x = 5 only</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A10 6p.s4.A22">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>With a graph or technology</summary>
+  <div class="lesson-section-body">
+    <p>The solutions of \(ax^n = b\) are the x-values where the graph of \(y = ax^n\) meets the horizontal line y = b. GeoGebra's intersection tool, or <code>Solve</code> in its CAS, gives them to any accuracy.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(x^3 = 20\): the graph meets y = 20 once, between x = 2 (8) and x = 3 (27). The CAS gives \(x = \sqrt[3]{20} \approx 2.71\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>The graph of \(y = x^3\) meets the line y = 10 once. Between which whole numbers is the solution?</p>
+        <button class="btn mcq-btn" data-letter="A">1 and 2</button>
+        <button class="btn mcq-btn" data-letter="B">2 and 3</button>
+        <button class="btn mcq-btn" data-letter="C">3 and 4</button>
+        <button class="btn mcq-btn" data-letter="D">9 and 10</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Shapes</h4>
+      <ul>
+        <li>Even n: U shape</li>
+        <li>Odd n: through the origin, rising</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Equations</h4>
+      <ul>
+        <li>\(x^2 = c \gt 0\): \(x = \pm\sqrt{c}\)</li>
+        <li>\(x(ax + b) = 0\): x = 0 or \(-\frac{b}{a}\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Models</h4>
+      <ul>
+        <li>x times k ⇒ y times \(k^n\)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

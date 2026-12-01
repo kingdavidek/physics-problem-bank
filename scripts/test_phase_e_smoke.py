@@ -12,7 +12,7 @@ os.environ['PB_TESTING'] = '1'
 from app import app, get_db  # noqa: E402
 from generators.gcse.maths_num_stats_prob_rat import graphs_mcq  # noqa: E402
 from models.gamification import get_study_streak  # noqa: E402
-from models.qotd import get_daily_question  # noqa: E402
+from models.qotd import DEFAULT_TRACK, daily_question  # noqa: E402
 
 
 def bearer(token: str) -> dict:
@@ -150,9 +150,13 @@ def main():
         assert not qotd.get('solution_html')
         assert not qotd.get('correct_answer')
 
-        daily = get_daily_question()
+        # a new pupil with no course and no practice gets the default track's question (models.qotd.daily_track_for)
+        assert qotd['track'] == DEFAULT_TRACK and qotd['track_label'], qotd.get('track')
+        with get_db() as conn:
+            daily = daily_question(conn, track=DEFAULT_TRACK)
+            again = daily_question(conn, track=DEFAULT_TRACK)
         assert daily['problem']['difficulty'] == 'difficult'
-        again = get_daily_question()
+        assert daily['problem']['question'] == qotd['question_html']
         assert again['problem']['correct_answer'] == daily['problem']['correct_answer']
         assert again['topic'] == daily['topic']
         correct_letter = daily['problem']['correct_answer']

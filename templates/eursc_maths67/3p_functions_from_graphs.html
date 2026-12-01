@@ -1,0 +1,570 @@
+{#- 3p_functions_from_graphs: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F1_Functions_from_Graphs_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
+
+{{ S.hero("Everything you can read from the graph of a function: domain and range, where it increases and decreases, its turning points, its sign, the solutions of f(x) = k, and the graph of |f|.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Reading f(a), solving f(x) = k, and the vertical-line test", syllabus="3p.s6.AN01", checks=("solve_f_equals_k",),
+               graph=("explorer", "fnTest", "s6_m3_f1"),
+               caption="Move <i>a</i>: the vertical line meets the graph of <i>f</i> once, at the height <i>f</i>(<i>a</i>). Move <i>k</i> to find the <i>x</i>-values where <span style=\"white-space:nowrap\"><i>f</i>(<i>x</i>) = <i>k</i>.</span> Then switch to the sideways curve and see a vertical line meet it twice.", open=True) %}
+  <ul>
+  <li>A <b>function</b> <i>f</i> gives exactly one output for each input <i>x</i>. The output is written <i>f</i>(<i>x</i>), read “<i>f</i> of <i>x</i>”: it is the <b>value of <i>f</i> at <i>x</i></b>.</li>
+  <li>To read the value <i>f</i>(<i>a</i>) from a graph, go to <span style="white-space:nowrap"><i>x</i> = <i>a</i></span> and read the height of the graph there. It is negative if the graph is below the <i>x</i>-axis.</li>
+  <li>If you are asked for the <i>x</i>-values where <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = <i>k</i>,</span> solve the equation <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = <i>k</i></span> for <i>x</i>. There can be several solutions, one, or none.</li>
+  <li>If you are asked whether a curve is the graph of a function, imagine vertical lines across it. It is a function if no vertical line meets the curve more than once.</li>
+  <li>A list of pairs (<i>x</i>, <i>y</i>) is a function if no <i>x</i> appears twice with two different <i>y</i>-values. The same <i>y</i> twice is fine.</li>
+  </ul>
+  <div class="s67-key">value of <i>f</i> at <span style="white-space:nowrap">\(x = a\):</span> \(f(a)\)    <i>x</i>-values where <span style="white-space:nowrap">\(f(x) = k\):</span> solve \(f(x) = k\) for <i>x</i></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(f(x) = x^2-4x+1\).</span></p>
+  <p>Value of <i>f</i> at <span style="white-space:nowrap">\(x = 3\):</span> <span style="white-space:nowrap">\(f(3) = 9-12+1 = -2\).</span></p>
+  <p><i>x</i>-values where <span style="white-space:nowrap">\(f(x) = 1\):</span> solve <span style="white-space:nowrap">\(x^2-4x+1 = 1\).</span> This gives <span style="white-space:nowrap">\(x^2-4x = 0\),</span> so <span style="white-space:nowrap">\(x(x-4) = 0\),</span> so \(x = 0\) or <span style="white-space:nowrap">\(x = 4\).</span></p>
+  <p><i>x</i>-values where <span style="white-space:nowrap">\(f(x) = -4\):</span> the lowest point of the graph is <span style="white-space:nowrap">\((2,-3)\),</span> so the line \(y = -4\) does not meet the graph. There is no solution.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> to find the <i>x</i>-values where <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = 1,</span> solve <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = 1</span>; do not work out <i>f</i>(1).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Is the list of pairs \((1,3),(2,3),(3,5)\) a function of <i>x</i>? Explain your answer. 
+  <details class="s67-ans"><summary>Answer</summary>Yes. Each <i>x</i> appears only once; the repeated output 3 is allowed.</details></li>
+  <li><span style="white-space:nowrap">\(f(x) = x^2+2x\).</span> Find \(f(-3)\) and the <i>x</i>-values where <span style="white-space:nowrap">\(f(x) = 8\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(f(-3) = 9-6 = 3\).</span> <span style="white-space:nowrap">\(f(x) = 8\):</span> <span style="white-space:nowrap">\(x^2+2x-8 = 0\),</span> so <span style="white-space:nowrap">\((x+4)(x-2) = 0\):</span> \(x = -4\) or <span style="white-space:nowrap">\(x = 2\).</span></details></li>
+  <li><span style="white-space:nowrap">\(g(x) = x^2-6\).</span> Is there an <i>x</i>-value where <span style="white-space:nowrap">\(g(x) = -10\)?</span> Explain your answer. 
+  <details class="s67-ans"><summary>Answer</summary>No. <span style="white-space:nowrap">\(x^2\ge 0\),</span> so \(g(x)\ge-6\) for every <i>x</i>: the graph never goes down to <span style="white-space:nowrap">\(-10\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Domain and range from a graph", syllabus="3p.s6.AN01", checks=("range_from_graph",),
+               graph=("explorer", "domRange", "s6_m3_f1"),
+               caption="Move the ends <i>p</i> and <i>q</i> of the graph and choose filled or open end dots. The green bar on the <i>x</i>-axis is the domain and the purple bar on the <i>y</i>-axis is the range. Notice when a bracket of the range turns round.") %}
+  <ul>
+  <li>The <b>domain</b> is all the <i>x</i>-values the graph uses. The <b>range</b> is all the values <i>f</i>(<i>x</i>): the <i>y</i>-values the graph reaches.</li>
+  <li>If you are asked for the domain and the range from a graph:</li>
+  <li><b>Step 1:</b> read the domain on the <i>x</i>-axis, from the left end of the graph to the right end.</li>
+  <li><b>Step 2:</b> read the range on the <i>y</i>-axis, from the lowest point of the whole graph to the highest point.</li>
+  <li>A filled dot ● at an end means that point belongs to the graph; an open dot ○ means it does not.</li>
+  </ul>
+  <div class="s67-key">domain: the shadow of the graph on the \(x\)-axis<br>range: the shadow of the graph on the \(y\)-axis<br>● included: \([-2,~2]\)    ○ not included: \(]-2,~2[\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The graph in the figure (before you move it) has filled dots at \(x = -2\) and <span style="white-space:nowrap">\(x = 2\),</span> so the domain is <span style="white-space:nowrap">\([-2,2]\).</span></p>
+  <p>Its lowest points have \(y = 0\) and its highest points have <span style="white-space:nowrap">\(y = 2\),</span> so the range is <span style="white-space:nowrap">\([0,2]\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> the range is read on the <i>y</i>-axis. Check the whole graph for points lower or higher than the end points.</div>
+  <div class="s67-ext">
+  <p><span class="s67-calc">extension</span> <b>Domain from a formula.</b> </p>
+  <ul>
+  <li>If you are asked for the domain from a formula, look for a denominator that can be 0 and a square root of a negative number. Leave out the <i>x</i>-values that cause them.</li></ul>
+  <div class="s67-key">a fraction \(\dfrac{1}{x-a}\) needs \(x\ne a\)<br>a square root \(\sqrt{x-a}\) needs \(x\ge a\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(g(x) = \dfrac{1}{x-2}\):</span> \(x-2 = 0\) when <span style="white-space:nowrap">\(x = 2\),</span> so the domain is all numbers except 2, written <span style="white-space:nowrap">\(D = \mathbb{R}\setminus\{2\}\).</span></p>
+  <p><span style="white-space:nowrap">\(h(x) = \sqrt{x+3}\):</span> we need <span style="white-space:nowrap">\(x+3\ge 0\),</span> so \(x\ge-3\) and <span style="white-space:nowrap">\(D = [-3,+\infty[\).</span></p></div></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A graph rises from the filled dot \((-1,3)\) to its highest point <span style="white-space:nowrap">\((1,5)\),</span> then falls to the open dot <span style="white-space:nowrap">\((4,-2)\).</span> Give the domain and the range. 
+  <details class="s67-ans"><summary>Answer</summary>Domain <span style="white-space:nowrap">\([-1,4[\).</span> The lowest values come close to \(-2\) but do not reach it, so the range is <span style="white-space:nowrap">\(]-2,5]\).</span></details></li>
+  <li><span class="s67-calc">extension</span> Give the domain of \(k(x) = \dfrac{3}{x+5}\) and of <span style="white-space:nowrap">\(m(x) = \sqrt{2x-8}\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(x+5\ne 0\),</span> so <span style="white-space:nowrap">\(D_k = \mathbb{R}\setminus\{-5\}\).</span> \(2x-8\ge 0\) gives <span style="white-space:nowrap">\(x\ge 4\),</span> so <span style="white-space:nowrap">\(D_m = [4,+\infty[\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Where f increases and decreases; maximum and minimum", syllabus="3p.s6.AN02", checks=("increasing_interval",),
+               graph=("explorer", "variations", "s6_m3_f1"),
+               caption="Move the point along the graph: green means <i>f</i> is increasing and orange means it is decreasing. Move the right end <i>b</i> of the domain and watch when the maximum moves to the end point.") %}
+  <ul>
+  <li>Always read a graph from left to right. <i>f</i> is <b>increasing</b> on an interval if the graph goes up there, and <b>decreasing</b> if it goes down.</li>
+  <li>A <b>local maximum</b> is a peak (the graph goes up, then down). A <b>local minimum</b> is a valley (down, then up). Together they are the turning points.</li>
+  <li>Give a maximum as a value and say where it is reached: “the local maximum is 4, at <span style="white-space:nowrap"><i>x</i> = −1</span>”.</li>
+  <li>The <b>maximum</b> (or minimum) of <i>f</i> on its domain is the largest (or smallest) of the peaks, the valleys and the values at the end points.</li>
+  <li>A <b>table of variations</b> shows where <i>f</i> goes up and where it goes down. If you are asked for one:</li>
+  <li><b>Step 1:</b> in the <i>x</i> row, write the end points and the <i>x</i>-values of the turning points, in order.</li>
+  <li><b>Step 2:</b> in the <i>f</i>(<i>x</i>) row, write the value of <i>f</i> under each of these <i>x</i>-values.</li>
+  <li><b>Step 3:</b> between them, draw ↗ where <i>f</i> is increasing and ↘ where it is decreasing.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">increasing on an interval: the graph goes up there, ↗<br>decreasing: it goes down, ↘<br>local maximum: ↗ then ↘    local minimum: ↘ then ↗</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The graph in the figure, on the domain <span style="white-space:nowrap">\([-2.5,~4.5]\):</span></p>
+  <table class="s67-data s67-sign" style="width:100%"><tbody>
+  <tr><th>\(x\)</th><td>\(-2.5\)</td><td></td><td>\(-1\)</td><td></td><td>\(3\)</td><td></td><td>\(4.5\)</td></tr>
+  <tr><th>\(f(x)\)</th><td>\(\approx-0.22\)</td><td>\(↗\)</td><td>\(4\)</td><td>\(↘\)</td><td>\(-4\)</td><td>\(↗\)</td><td>\(\approx\) \(0.22\)</td></tr></tbody></table>
+  <p><i>f</i> is increasing on \([-2.5,~-1]\) and on <span style="white-space:nowrap">\([3,~4.5]\),</span> and decreasing on <span style="white-space:nowrap">\([-1,~3]\).</span></p>
+  <p>The local maximum is 4, at <span style="white-space:nowrap">\(x = -1\).</span> The local minimum is <span style="white-space:nowrap">\(-4\),</span> at <span style="white-space:nowrap">\(x = 3\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> give intervals with <i>x</i>-values. Write “<i>f</i> is decreasing on [−1, 3]”, not “from 4 to −4”.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use the table in the example. Give the maximum and the minimum of <i>f</i> on <span style="white-space:nowrap">\([-2.5,~4.5]\),</span> and where they are reached. 
+  <details class="s67-ans"><summary>Answer</summary>The end values \(\approx-0.22\) and \(\approx\) \(0.22\) lie between \(-4\) and 4, so the maximum is 4, at <span style="white-space:nowrap">\(x = -1\),</span> and the minimum is <span style="white-space:nowrap">\(-4\),</span> at <span style="white-space:nowrap">\(x = 3\).</span></details></li>
+  <li>A function has this table of variations: <span style="white-space:nowrap">\(x\):</span> 0, 2, 5 and <span style="white-space:nowrap">\(f(x)\):</span> <span style="white-space:nowrap">\(3↘-1↗6\).</span> Where is <i>f</i> increasing and where is it decreasing? Give its maximum and minimum on <span style="white-space:nowrap">\([0,~5]\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Decreasing on <span style="white-space:nowrap">\([0,~2]\),</span> increasing on <span style="white-space:nowrap">\([2,~5]\).</span> Minimum <span style="white-space:nowrap">\(-1\),</span> at <span style="white-space:nowrap">\(x = 2\).</span> Maximum 6, at <span style="white-space:nowrap">\(x = 5\):</span> an end point.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, first part (split, rubric: over 260 words) -#}
+{% call S.idea(4, "x-intercepts and the sign of f", syllabus="3p.s6.AN03", checks=("sign_interval",),
+               figure_name="3p_functions_from_graphs_sign",
+               caption="The graph of <i>f</i> from the examples: above the <i>x</i>-axis, <i>f</i>(<i>x</i>) &gt; 0, between −2.46 and 1 and after 4.46; below it, <i>f</i>(<i>x</i>) &lt; 0, before −2.46 and between 1 and 4.46.") %}
+  <ul>
+  <li>The <b>x-intercepts</b> of <i>f</i> (also called zeros or roots) are the solutions of <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = 0</span>: the <i>x</i>-values where the graph meets the <i>x</i>-axis.</li>
+  <li>If you are asked for a <b>sign table</b>: <b>Step 1:</b> in the <i>x</i> row, write the end points and the x-intercepts, in order. <b>Step 2:</b> write 0 under each x-intercept. <b>Step 3:</b> write + where the graph is above the <i>x</i>-axis and − where it is below.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(f(x)>0\):</span> the graph is above the \(x\)-axis<br><span style="white-space:nowrap">\(f(x)&lt;0\):</span> the graph is below the \(x\)-axis</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The graph in the figure, on <span style="white-space:nowrap">\([-2.5,~4.5]\),</span> has x-intercepts <span style="white-space:nowrap">\(x\approx-2.46\),</span> \(x = 1\) and <span style="white-space:nowrap">\(x\approx 4.46\).</span> Its sign table:</p>
+  <table class="s67-data s67-sign" style="width:100%"><tbody>
+  <tr><th><i>x</i></th><td>−2.5</td><td></td><td>−2.46</td><td></td><td>1</td><td></td><td>4.46</td><td></td><td>4.5</td></tr>
+  <tr><th><i>f</i>(<i>x</i>)</th><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr></tbody></table>
+  <p>So \(f(x)\ge 0\) for <span style="white-space:nowrap">\(x\in[-2.46,~1]\cup[4.46,~4.5]\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> for <span style="white-space:nowrap"><i>f</i>(<i>x</i>) ≥ 0</span> the x-intercepts are included; for <span style="white-space:nowrap"><i>f</i>(<i>x</i>) &gt; 0</span> they are not.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use the sign table in the example. Solve <span style="white-space:nowrap">\(f(x)&lt;0\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>The signs are − before −2.46 and between 1 and 4.46, so <span style="white-space:nowrap">\(x\in[-2.5,~-2.46[\,\cup\,]1,~4.46[\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, second part -#}
+{% call S.idea(5, "Solving f(x) = k from a graph", syllabus="3p.s6.AN03", checks=("count_solutions",),
+               graph=("explorer", "levelK", "s6_m3_f1"),
+               caption="Move the line <span style=\"white-space:nowrap\"><i>y</i> = <i>k</i></span> and count the points where it meets the graph: their <i>x</i>-coordinates solve <span style=\"white-space:nowrap\"><i>f</i>(<i>x</i>) = <i>k</i></span>. Choose &gt; or &lt; to see where the graph is above or below the line.") %}
+  <ul>
+  <li>If you are asked to solve <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = <i>k</i></span> from a graph, draw the horizontal line <span style="white-space:nowrap"><i>y</i> = <i>k</i></span> and read the <i>x</i>-coordinates of the points where it meets the graph. For an inequality such as <span class="s67-nw"><i>f</i>(<i>x</i>) &gt; <i>k</i>,</span> use the box below: find where the graph is above or below the line <span class="s67-nw"><i>y</i> = <i>k</i>.</span></li>
+  <li>The number of solutions of <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = <i>k</i></span> changes when the line <span style="white-space:nowrap"><i>y</i> = <i>k</i></span> passes a turning point or an end point.</li>
+  <li>If you are asked to solve <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = <i>k</i></span> with a GDC, enter <span style="white-space:nowrap">Y1 = <i>f</i>(<i>x</i>)</span> and <span style="white-space:nowrap">Y2 = <i>k</i></span> and use “intersect” once for each meeting point (for <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = 0</span> you can use “zero”). Give each answer to 3 significant figures.</li>
+  </ul>
+  <div class="s67-key"><span style="white-space:nowrap">\(f(x)>k\):</span> the graph is above the line \(y = k\)<br><span style="white-space:nowrap">\(f(x)&lt;k\):</span> the graph is below the line \(y = k\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> For the graph in the figure, the heights to look at are the turning points 4 and \(-4\) and the end values \(f(-2.5)\approx-0.22\) and <span style="white-space:nowrap">\(f(4.5)\approx 0.22\).</span> So \(f(x) = k\) has:</p>
+  <ul>
+  <li>no solution if \(k&lt;-4\) or <span style="white-space:nowrap">\(k>4\);</span></li>
+  <li>one solution if \(k = -4\) or <span style="white-space:nowrap">\(k = 4\);</span></li>
+  <li>two solutions if \(-4&lt;k&lt;f(-2.5)\) or <span style="white-space:nowrap">\(f(4.5)&lt;k&lt;4\);</span></li>
+  <li>three solutions if <span style="white-space:nowrap">\(f(-2.5)\le k\le f(4.5)\).</span></li></ul></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> where the line <span class="s67-nw"><i>y</i> = <i>k</i></span> only touches the graph, at a turning point, it gives one solution, not two.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>How many solutions does \(f(x) = 2\) have? 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(0.22&lt;2&lt;4\),</span> so two (see the example). The GDC gives \(x\approx-2.06\) and <span style="white-space:nowrap">\(x\approx 0.305\).</span></details></li>
+  <li>For which values of <i>k</i> does \(f(x) = k\) have exactly one solution? 
+  <details class="s67-ans"><summary>Answer</summary>Only when the line \(y = k\) goes through a turning point and meets the graph nowhere else: \(k = -4\) or <span style="white-space:nowrap">\(k = 4\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(6, "The graph of |f| and solving |f(x)| = k", syllabus="3p.s6.AN01", checks=("abs_equation",),
+               graph=("explorer", "absF", "s6_m3_f1"),
+               caption="Move <i>r</i> (or press ▶ Play) to flip the parts below the <i>x</i>-axis upwards. Move the point <i>x</i> to compare <i>f</i>(<i>x</i>) and |<i>f</i>(<i>x</i>)|, and move the line <span style=\"white-space:nowrap\"><i>y</i> = <i>k</i></span> to count the solutions of <span style=\"white-space:nowrap\">|<i>f</i>(<i>x</i>)| = <i>k</i></span>.") %}
+  <ul>
+  <li>The absolute value of a number is its distance from 0, so it is never negative: <span style="white-space:nowrap">|3| = 3</span> and <span style="white-space:nowrap">|−3| = 3</span>.</li>
+  <li>If you are asked to draw the graph of |<i>f</i>|: <b>Step 1:</b> draw the graph of <i>f</i>. <b>Step 2:</b> keep the parts on or above the <i>x</i>-axis. <b>Step 3:</b> reflect the parts below the <i>x</i>-axis in the <i>x</i>-axis.</li>
+  <li>The graph of |<i>f</i>| is never below the <i>x</i>-axis, so its range starts at 0 or above.</li>
+  <li>|<i>f</i>| has the same x-intercepts as <i>f</i>. The graph often has a sharp corner there.</li>
+  <li>If you are asked to solve <span style="white-space:nowrap">|<i>f</i>(<i>x</i>)| = <i>k</i></span> with <span style="white-space:nowrap"><i>k</i> &gt; 0</span>, solve <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = <i>k</i></span> and <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = −<i>k</i></span> (or count where the line <span style="white-space:nowrap"><i>y</i> = <i>k</i></span> meets the graph of |<i>f</i>|).</li>
+  </ul>
+  <div class="s67-key">if <span style="white-space:nowrap">\(k>0\):</span> \(|f(x)| = k\) means \(f(x) = k\) or \(f(x) = -k\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The function <i>f</i> in the figure has range <span style="white-space:nowrap">\([-4,~4]\).</span> The parts below the <i>x</i>-axis are reflected, so the minimum \(-4\) of <i>f</i> becomes a maximum 4 of |<i>f</i>|, and |<i>f</i>| has range <span style="white-space:nowrap">\([0,~4]\).</span></p>
+  <p><span style="white-space:nowrap">\(|f(x)| = 2\):</span> \(f(x) = 2\) gives \(x\approx-2.06\) or <span style="white-space:nowrap">\(x\approx 0.305\);</span> \(f(x) = -2\) gives \(x\approx 1.69\) or <span style="white-space:nowrap">\(x\approx 4.06\).</span> Four solutions.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the range of |<i>f</i>| is not the range of <i>f</i> with the signs removed. If <i>f</i> has range [−4, 1], then |<i>f</i>| has range [0, 4].</div>
+  <div class="s67-ext">
+  <p><span class="s67-calc">extension</span> <b>|f| without the absolute value.</b> </p>
+  <div class="s67-key">\(|f(x)| = \begin{cases}f(x) &amp; \text{if }f(x)\ge 0 \\ -f(x) &amp; \text{if }f(x)&lt;0\end{cases}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(y = |x+3|\).</span> The line \(y = x+3\) meets the <i>x</i>-axis at <span style="white-space:nowrap">\(x = -3\).</span></p>
+  <p>For <span style="white-space:nowrap">\(x\ge-3\):</span> <span style="white-space:nowrap">\(|x+3| = x+3\).</span> For <span style="white-space:nowrap">\(x&lt;-3\):</span> <span style="white-space:nowrap">\(|x+3| = -x-3\).</span> The graph is a V with its corner at <span style="white-space:nowrap">\((-3,~0)\).</span></p></div></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The graph of a function <i>f</i> is one unbroken curve, with minimum \(-3\) and maximum 2. Give the range of |<i>f</i>|. 
+  <details class="s67-ans"><summary>Answer</summary><i>f</i> takes every value from \(-3\) to 2, including 0, so |<i>f</i>| takes every value from 0 to 3: the range is <span style="white-space:nowrap">\([0,~3]\).</span></details></li>
+  <li>How many solutions does \(|x^2-4| = 3\) have? 
+  <details class="s67-ans"><summary>Answer</summary>\(x^2-4 = 3\) or <span style="white-space:nowrap">\(x^2-4 = -3\),</span> so \(x^2 = 7\) or <span style="white-space:nowrap">\(x^2 = 1\).</span> Four solutions: \(x = \pm\sqrt{7}\) and <span style="white-space:nowrap">\(x = \pm 1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Function or not?", syllabus="3p.s6.AN01") %}
+  <p>Which of these describe a function of \(x\)? Explain each answer.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>The pairs (<i>x</i>, <i>y</i>): \((1,4),(2,5),(3,4),(4,7)\)</li>
+  <li><b class="pl">(b)</b>The pairs (<i>x</i>, <i>y</i>): \((1,2),(2,3),(1,5)\)</li>
+  <li><b class="pl">(c)</b>The circle \(x^2+y^2 = 25\)</li>
+  <li><b class="pl">(d)</b>\(y = x^2-3\)</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">one output for each x</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Each \(x\) appears only once. The output 4 appears twice, which is allowed. It is a function.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(x = 1\) appears with \(y = 2\) and with \(y = 5\): two outputs for one input. It is not a function.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>For \(x = 0\): \(y^2 = 25\), so \(y = 5\) or \(y = -5\). The vertical line \(x = 0\) meets the circle twice. It is not a function.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Each \(x\) gives exactly one value \(y = x^2-3\). It is a function.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Values and solving f(x) = k", syllabus="3p.s6.AN01") %}
+  <p><span style="white-space:nowrap">\(f(x) = x^2-2x-3\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span style="white-space:nowrap">\(f(0)\),</span> \(f(-2)\) and <span style="white-space:nowrap">\(f\left( \tfrac{1}{2}\right)\).</span></li>
+  <li><b class="pl">(b)</b>Find the <i>x</i>-values where <span style="white-space:nowrap">\(f(x) = -3\)</span> and where <span style="white-space:nowrap">\(f(x) = 5\).</span></li>
+  <li><b class="pl">(c)</b>Is there an <i>x</i>-value where <span style="white-space:nowrap">\(f(x) = -5\)?</span> Explain your answer.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">put in x; solve f(x) = k</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f(0) = -3\).</p>
+  <p>\(f(-2) = 4+4-3 = 5\).</p>
+  <p>\(f\left( \tfrac{1}{2}\right) =\) \(\tfrac{1}{4}-1-3 =\) \(-\tfrac{15}{4} =\) \(-3.75\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Solve \(x^2-2x-3 = -3\): \(x^2-2x = 0\), so \(x(x-2) = 0\). So \(x = 0\) or \(x = 2\).</p>
+  <p>Solve \(x^2-2x-3 = 5\): \(x^2-2x-8 = 0\), so \((x-4)(x+2) = 0\). So \(x = 4\) or \(x = -2\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Complete the square: \(f(x) = (x-1)^2-4\).</p>
+  <p>\((x-1)^2\ge 0\), so \(f(x)\ge-4\) for every \(x\). The graph never goes down to \(-5\): there is no such \(x\)-value.</p>
+  <p>(Or: \(x^2-2x+2 = 0\) has \(\Delta= 4-8 = -4&lt;0\), so no solution.)</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (b) solve \(f(x) = -3\) for \(x\); do not work out \(f(-3)\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Reading a graph", syllabus="3p.s6.AN01") %}
+  <p>The graph of a function \(f\) is made of straight segments:</p>
+  <div class="s67-fig">
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/3p_functions_from_graphs_q3.svg' %}</figure></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the domain and the range of f.</li>
+  <li><b class="pl">(b)</b>Find \(f(-1)\) and <span style="white-space:nowrap">\(f(4)\).</span> Estimate \(f(0)\) from the graph.</li>
+  <li><b class="pl">(c)</b>Find the x-intercepts of f.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">domain, range, values</p>
+  <ol class="s67-steps">
+  <li>
+  <p>The corners of the graph are \((-3,-2)\), \((-1,2)\), \((2,-2)\), \((4,0)\) and \((5,1)\). Both end dots are filled.</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>Domain: from the left end to the right end, \([-3,5]\).</p>
+  <p>Range: the lowest points have \(y = -2\) and the highest point has \(y = 2\), so the range is \([-2,2]\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f(-1) = 2\) and \(f(4) = 0\).</p>
+  <p>\(f(0)\approx 0.7\) from the graph.</p>
+  <p>Exactly: from \((-1,2)\) to \((2,-2)\) the graph goes down 4 for 3 across, so \(\tfrac{4}{3}\) for each 1 across. So \(f(0) =\) \(2-\tfrac{4}{3} =\) \(\tfrac{2}{3}\approx 0.67\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The graph meets the \(x\)-axis at \(x = -2\), \(x = 0.5\) and \(x = 4\).</p>
+  <p>Check \(x = 0.5\): from \((-1,2)\) the graph must go down 2, which takes \(2\div\tfrac{4}{3} = 1.5\) across: \(-1+1.5 = 0.5\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Variations", syllabus="3p.s6.AN02") %}
+  <p>Use the graph of question 3.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>On which intervals is f increasing, and on which is it decreasing?</li>
+  <li><b class="pl">(b)</b>Draw the table of variations of f.</li>
+  <li><b class="pl">(c)</b>Give the maximum and the minimum of f on its domain, and where they are reached.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">table of variations</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Read from left to right. Increasing on \([-3,-1]\) and on \([2,5]\). Decreasing on \([-1,2]\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>End points and turning points in the \(x\) row, their values underneath:</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th><i>x</i></th><td>−3</td><td></td><td>−1</td><td></td><td>2</td><td></td><td>5</td></tr>
+  <tr><th><i>f</i>(<i>x</i>)</th><td>−2</td><td>↗</td><td>2</td><td>↘</td><td>−2</td><td>↗</td><td>1</td></tr></tbody></table></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Compare the peak 2, the valley \(-2\) and the end values \(-2\) and 1.</p>
+  <p>The maximum is 2, at \(x = -1\).</p>
+  <p>The minimum is \(-2\), reached twice: at \(x = -3\) (an end point) and at \(x = 2\).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> give the intervals with \(x\)-values: “decreasing on \([-1,2]\)”, not “from 2 to \(-2\)”.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Sign", syllabus="3p.s6.AN03") %}
+  <p>Use the graph of question 3.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Draw the sign table of f.</li>
+  <li><b class="pl">(b)</b>Solve <span style="white-space:nowrap">\(f(x)\ge 0\).</span></li>
+  <li><b class="pl">(c)</b>Solve <span style="white-space:nowrap">\(f(x)&lt;0\).</span></li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sign table</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>End points and \(x\)-intercepts in the \(x\) row, 0 under each \(x\)-intercept, then + above the axis and − below:</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th><i>x</i></th><td>−3</td><td></td><td>−2</td><td></td><td>0.5</td><td></td><td>4</td><td></td><td>5</td></tr>
+  <tr><th><i>f</i>(<i>x</i>)</th><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr></tbody></table></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f(x)\ge 0\) where the sign is + or 0: \(x\in[-2,\,0.5]\cup[4,\,5]\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(f(x)&lt;0\) where the sign is −, without the \(x\)-intercepts: \(x\in[-3,-2[\;\cup\;]0.5,\,4[\).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> for \(f(x)\ge 0\) the \(x\)-intercepts are included; for \(f(x)&lt;0\) they are not.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "How many solutions?", syllabus="3p.s6.AN03") %}
+  <p>Use the graph of question 3.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Solve <span style="white-space:nowrap">\(f(x) = 1\).</span></li>
+  <li><b class="pl">(b)</b>Solve <span style="white-space:nowrap">\(f(x) = -2\).</span></li>
+  <li><b class="pl">(c)</b>For which values of \(k\) does \(f(x) = k\) have exactly two solutions?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the line y = k</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Draw the line \(y = 1\). It meets the graph three times.</p>
+  <p>From \((-3,-2)\) the graph goes up 2 for each 1 across. To reach 1 it goes up 3: \(x = -3+1.5 = -1.5\).</p>
+  <p>From \((-1,2)\) it goes down \(\tfrac{4}{3}\) for each 1 across. To go down 1 takes \(\tfrac{3}{4}\): \(x = -1+0.75 = -0.25\).</p>
+  <p>The right end point is \((5,1)\): \(x = 5\).</p>
+  <p>So \(x = -1.5\), \(x = -0.25\) or \(x = 5\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The line \(y = -2\) meets the graph at the left end \((-3,-2)\) and at the valley \((2,-2)\): \(x = -3\) or \(x = 2\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The heights to look at: the peak 2, the valley and left end \(-2\), and the right end 1. Move the line \(y = k\) up:</p>
+  <p>\(k = -2\): 2 solutions. \(-2&lt;k\le 1\): 3 solutions. \(1&lt;k&lt;2\): 2 solutions. \(k = 2\): 1 solution.</p>
+  <p>Exactly two solutions for \(k = -2\) or \(1&lt;k&lt;2\).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> at \(k = 1\) the right end point \((5,1)\) is a solution, so there are three solutions, not two.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Domains from a formula", syllabus="3p.s6.AN01") %}
+  <p> Give the domain of each function and explain why.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(f(x) = 3x^2-7\)</li>
+  <li><b class="pl">(b)</b>\(g(x) = \dfrac{4}{x+2}\)</li>
+  <li><b class="pl">(c)</b>\(h(x) = \sqrt{x-3}\)</li>
+  <li><b class="pl">(d)</b>\(k(x) = \dfrac{1}{x^2-9}\)</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">denominator not 0, square root of a number ≥ 0</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>No fraction and no square root: every \(x\) works. \(D = \mathbb{R}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(x+2 = 0\) when \(x = -2\). \(D = \mathbb{R}\setminus\{-2\}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>We need \(x-3\ge 0\), so \(x\ge 3\). \(D = [3,+\infty[\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(x^2-9 = 0\) when \(x^2 = 9\): \(x = 3\) or \(x = -3\). \(D = \mathbb{R}\setminus\{-3,\,3\}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Graph of |f|", syllabus="3p.s6.AN01") %}
+  <p>Use the graph of question 3.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Sketch the graph of <span style="white-space:nowrap">\(|f|\).</span></li>
+  <li><b class="pl">(b)</b>Give the range of <span style="white-space:nowrap">\(|f|\).</span></li>
+  <li><b class="pl">(c)</b>Solve <span style="white-space:nowrap">\(|f(x)| = 1\).</span></li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reflect the parts below the x-axis</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Keep the parts on or above the \(x\)-axis: from \(x = -2\) to \(x = 0.5\), and from \(x = 4\) to \(x = 5\).</p>
+  <p>Reflect the parts below: \((-3,-2)\) becomes \((-3,2)\) and \((2,-2)\) becomes \((2,2)\).</p>
+  <p>The graph of \(|f|\) is made of straight segments joining \((-3,2)\), \((-2,0)\), \((-1,2)\), \((0.5,0)\), \((2,2)\), \((4,0)\) and \((5,1)\). It is never below the \(x\)-axis.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The lowest value is 0 and the highest is 2: the range of \(|f|\) is \([0,2]\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(|f(x)| = 1\) means \(f(x) = 1\) or \(f(x) = -1\).</p>
+  <p>\(f(x) = 1\): \(x = -1.5\), \(-0.25\) or 5 (question 6).</p>
+  <p>\(f(x) = -1\): on the first segment \(x = -3+0.5 = -2.5\); on the second, going down 3 from \((-1,2)\) takes \(3\cdot\tfrac{3}{4} = 2.25\), so \(x = 1.25\); on the third, \(x = 2+1 = 3\).</p>
+  <p>Six solutions: \(x = -2.5\), \(-1.5\), \(-0.25\), \(1.25\), 3 and 5.</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> the minimum \(-2\) of \(f\) becomes the maximum 2 of \(|f|\), and the range of \(|f|\) starts at 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Absolute value", syllabus="3p.s6.AN01") %}
+  <p><span style="white-space:nowrap">\(g(x) = |2x-4|\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Complete a table of values for \(x = -1,0,1,2,3,4,5\) and draw the graph of <span style="white-space:nowrap">\(g\).</span></li>
+  <li><b class="pl">(b)</b><span class="s67-calc">extension</span> Write \(g(x)\) without the absolute value on \(]-\infty,2[\) and on <span style="white-space:nowrap">\([2,+\infty[\).</span></li>
+  <li><b class="pl">(c)</b>Solve <span style="white-space:nowrap">\(g(x) = 6\).</span></li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">|2x − 4|</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th><i>x</i></th><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+  <tr><th><i>g</i>(<i>x</i>)</th><td>6</td><td>4</td><td>2</td><td>0</td><td>2</td><td>4</td><td>6</td></tr></tbody></table>
+  <p>The graph is a V with its corner at \((2,0)\), the same on both sides of the line \(x = 2\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(2x-4&lt;0\) when \(x&lt;2\). So on \(]-\infty,2[\): \(g(x) = -(2x-4) = 4-2x\).</p>
+  <p>On \([2,+\infty[\): \(g(x) = 2x-4\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(|2x-4| = 6\) means \(2x-4 = 6\) or \(2x-4 = -6\).</p>
+  <p>So \(2x = 10\) or \(2x = -2\): \(x = 5\) or \(x = -1\). Both are in the table. ✓</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Sketch from a description", syllabus="3p.s6.AN01 3p.s6.AN02 3p.s6.AN03") %}
+  <p>A function \(f\) has all of these properties:</p>
+  <ul class="s67-parts">
+  <li><b class="pl">•</b>domain \([-3,5]\) and range <span style="white-space:nowrap">\([-2,4]\);</span></li>
+  <li><b class="pl">•</b>increasing on \([-3,0]\) and on <span style="white-space:nowrap">\([3,5]\),</span> decreasing on <span style="white-space:nowrap">\([0,3]\);</span></li>
+  <li><b class="pl">•</b>x-intercepts at <span style="white-space:nowrap">\(-2\),</span> \(2\) and \(4\) only;</li>
+  <li><b class="pl">•</b>\(f(0) = 4\) and <span style="white-space:nowrap">\(f(3) = -2\).</span></li></ul>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Sketch the graph of f.</li>
+  <li><b class="pl">(b)</b>Draw its table of variations.</li>
+  <li><b class="pl">(c)</b>Draw its sign table.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">graph, variations, sign</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Many graphs are correct. Mark first: the highest point \((0,4)\), the lowest point \((3,-2)\), and the \(x\)-intercepts \(-2\), 2 and 4.</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>Start at \(x = -3\) below the \(x\)-axis but not below \(-2\), for example at \((-3,-1)\).</p>
+  <p>Go up through \((-2,0)\) to \((0,4)\), down through \((2,0)\) to \((3,-2)\), then up through \((4,0)\) to the end at \(x = 5\).</p>
+  <p>The end value \(f(5)\) must be above 0 and not above 4, for example \((5,2)\). Use filled dots at both ends.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th><i>x</i></th><td>−3</td><td></td><td>0</td><td></td><td>3</td><td></td><td>5</td></tr>
+  <tr><th><i>f</i>(<i>x</i>)</th><td><i>f</i>(−3)</td><td>↗</td><td>4</td><td>↘</td><td>−2</td><td>↗</td><td><i>f</i>(5)</td></tr></tbody></table>
+  <p>With the example values, \(f(-3) = -1\) and \(f(5) = 2\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th><i>x</i></th><td>−3</td><td></td><td>−2</td><td></td><td>2</td><td></td><td>4</td><td></td><td>5</td></tr>
+  <tr><th><i>f</i>(<i>x</i>)</th><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr></tbody></table></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> if \(f(-3)\) were below \(-2\) or \(f(5)\) above 4, the range would not be \([-2,4]\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "A day of temperatures", syllabus="3p.s6.AN01 3p.s6.AN02") %}
+  <p>The graph shows the temperature \(T\) (°C) in a town \(t\) hours after midnight.</p>
+  <div class="s67-fig">
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/3p_functions_from_graphs_q11.svg' %}</figure></div>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the maximum and minimum temperatures and when they happen.</li>
+  <li><b class="pl">(b)</b>Between which times does the temperature rise? Give your answer as an interval of <i>t</i>.</li>
+  <li><b class="pl">(c)</b>Estimate when the temperature is 15 °C.</li>
+  <li><b class="pl">(d)</b>Give the range of \(T\) on <span style="white-space:nowrap">\([0,24]\).</span></li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reading a graph in context</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The highest point is \((15,17)\): the maximum is 17 °C, at \(t = 15\) (3 p.m.).</p>
+  <p>The lowest point is \((3,7)\): the minimum is 7 °C, at \(t = 3\) (3 a.m.).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The graph goes up from the minimum to the maximum: \(t\in[3,15]\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Draw the line \(T = 15\). It meets the graph twice: \(t\approx 11.5\) and \(t\approx 18.5\).</p>
+  <p>So at about 11:30 and about 18:30.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>The lowest value is 7 and the highest is 17 (the end values, about 8.5, are between them): the range is \([7,17]\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a cubic on a GDC", calc=True, syllabus="3p.s6.AN01 3p.s6.AN02 3p.s6.AN03") %}
+  <p>\(f(x) = x^3-3x+1\) on the domain <span style="white-space:nowrap">\([-2,2]\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Calculate <span style="white-space:nowrap">\(f(-2)\),</span> <span style="white-space:nowrap">\(f(-1)\),</span> \(f(1)\) and <span style="white-space:nowrap">\(f(2)\).</span></li>
+  <li><b class="pl">(b)</b>Draw the graph with your GDC. Give the table of variations of f and its range.</li>
+  <li><b class="pl">(c)</b>Find the x-intercepts of f to 3 significant figures and give the sign table of f.</li>
+  <li><b class="pl">(d)</b>Solve \(f(x) = 1\) exactly.</li>
+  <li><b class="pl">(e)</b>Give the range of <span style="white-space:nowrap">\(|f|\).</span> How many solutions does \(|f(x)| = 2\) have?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">GDC: values, zeros, solving</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f(-2) = -8+6+1 = -1\).</p>
+  <p>\(f(-1) = -1+3+1 = 3\).</p>
+  <p>\(f(1) = 1-3+1 = -1\).</p>
+  <p>\(f(2) = 8-6+1 = 3\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>On the GDC the graph has a peak at \((-1,3)\) and a valley at \((1,-1)\).</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th><i>x</i></th><td>−2</td><td></td><td>−1</td><td></td><td>1</td><td></td><td>2</td></tr>
+  <tr><th><i>f</i>(<i>x</i>)</th><td>−1</td><td>↗</td><td>3</td><td>↘</td><td>−1</td><td>↗</td><td>3</td></tr></tbody></table>
+  <p>The lowest value is \(-1\) and the highest is 3: the range is \([-1,3]\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>GDC “zero”, once for each \(x\)-intercept: \(x\approx-1.88\), \(x\approx 0.347\) and \(x\approx 1.53\).</p>
+  <table class="s67-data s67-sign"><tbody>
+  <tr><th><i>x</i></th><td>−2</td><td></td><td>−1.88</td><td></td><td>0.347</td><td></td><td>1.53</td><td></td><td>2</td></tr>
+  <tr><th><i>f</i>(<i>x</i>)</th><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr></tbody></table></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(x^3-3x+1 = 1\), so \(x^3-3x = 0\), so \(x(x^2-3) = 0\).</p>
+  <p>So \(x = 0\) or \(x^2 = 3\): \(x = 0\), \(x = \sqrt{3}\) or \(x = -\sqrt{3}\).</p>
+  <p>\(\sqrt{3}\approx 1.73\), so all three are in \([-2,2]\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>The range of \(f\) is \([-1,3]\) and includes 0. Reflecting the parts below the axis, \(-1\) becomes 1, which is less than 3. The range of \(|f|\) is \([0,3]\).</p>
+  <p>\(|f(x)| = 2\) means \(f(x) = 2\) or \(f(x) = -2\). The lowest value of \(f\) is \(-1\), so \(f(x) = -2\) has no solution.</p>
+  <p>\(f(x) = 2\): the line \(y = 2\) is between \(-1\) and 3, so it meets each of the three parts of the table once.</p>
+  <p>Three solutions (GDC: \(x\approx-1.53\), \(-0.347\) and \(1.88\)).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_f1",)) }}
+{% endblock %}

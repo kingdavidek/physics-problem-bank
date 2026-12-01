@@ -1,0 +1,636 @@
+{#- 3p_derivative_applications: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F6_Using_Derivatives_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
+
+{{ S.hero("What the derivative is for: tangent equations, where a function increases or decreases, its maxima and minima, the best value in an optimisation problem, and rates in real models.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Finding the equation of a tangent", syllabus="3p.s6.AN18 3p.s6.AN19", checks=("tangent_at_3",),
+               graph=("explorer", "tangentEq", "s6_m3_f6"),
+               caption="Move <i>a</i> along the curve: the readout gives the point of contact, the slope and the equation of the tangent. Then choose “tangent with slope <i>m</i>” and move <i>m</i> to see every point where the tangent has that slope.", open=True) %}
+  <ul>
+  <li>If you are asked for the equation of the tangent at <span style="white-space:nowrap"><i>x</i> = <i>a</i></span>:</li>
+  <li><b>Step 1:</b> calculate <span style="white-space:nowrap"><i>f</i>(<i>a</i>)</span>. The tangent touches the graph at the point <span style="white-space:nowrap">(<i>a</i>, <i>f</i>(<i>a</i>))</span>, the point of contact.</li>
+  <li><b>Step 2:</b> differentiate and calculate <span style="white-space:nowrap"><i>f</i>′(<i>a</i>)</span>. This number is the <b>slope</b> of the tangent (the slope is also called the gradient).</li>
+  <li><b>Step 3:</b> put <i>a</i>, <span style="white-space:nowrap"><i>f</i>(<i>a</i>)</span> and <span style="white-space:nowrap"><i>f</i>′(<i>a</i>)</span> into the formula in the box, then expand to get the form <span style="white-space:nowrap"><i>y</i> = mx + <i>p</i></span>.</li>
+  <li>A program can do Steps 1 to 3: give it <i>f</i>, <i>f</i>′ and <i>a</i>, and it prints the equation of the tangent.</li>
+  <li>If you are asked for a tangent with a given slope, or parallel to a given line (parallel lines have the same slope): solve <span style="white-space:nowrap"><i>f</i>′(<i>x</i>) =</span> the slope to find <i>x</i>, then use the steps above at this <i>x</i>.</li>
+  <li>A horizontal tangent has slope 0, so solve <span style="white-space:nowrap"><i>f</i>′(<i>x</i>) = 0</span>. These points are called <b>stationary points</b>.</li>
+  </ul>
+  <div class="s67-key">Tangent at <i>x</i> = <i>a</i>: \(y = f'(a)(x-a)+f(a)\)<br>Horizontal tangent: \(f'(x) = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(f(x) = \tfrac{1}{2}x^3-2x+1\) at \(a = 1\).<br>Step 1: \(f(1) = \tfrac{1}{2}-2+1 = -\tfrac{1}{2}\).<br>Step 2: \(f'(x) = \tfrac{3}{2}x^2-2\), so \(f'(1) = -\tfrac{1}{2}\).<br>Step 3: \(y = -\tfrac{1}{2}(x-1)-\tfrac{1}{2}\), so \(y = -\tfrac{1}{2}x.\)</p>
+  <p><b>Example 2.</b> The tangent to the same graph parallel to \(y = -2x+5\) has slope \(-2\): \(\tfrac{3}{2}x^2-2 = -2\) gives \(x = 0\), and \(f(0) = 1\). The tangent is \(y = -2x+1.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> put the numbers <span style="white-space:nowrap"><i>f</i>(<i>a</i>)</span> and <span style="white-space:nowrap"><i>f</i>′(<i>a</i>)</span> into the formula, not the expression <span style="white-space:nowrap"><i>f</i>′(<i>x</i>)</span>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the equation of the tangent to \(y = x^2+1\) at \(x = 2\). 
+  <details class="s67-ans"><summary>Answer</summary>\(f(2) = 5\) and \(f'(x) = 2x\), so \(f'(2) = 4\). \(y = 4(x-2)+5\), so \(y = 4x-3.\)</details></li>
+  <li>Find the point of the graph of \(y = x^2-3x\) where the tangent is horizontal. 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) = 2x-3 = 0\) gives \(x = 1.5\), and \(f(1.5) = 2.25-4.5 = -2.25\). The point is \((1.5,\,-2.25).\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Where a function increases or decreases: the sign of f′", syllabus="3p.s6.AN20", checks=("decreasing_interval",),
+               graph=("explorer", "signTable", "s6_m3_f6"),
+               caption="Move <i>x</i> from left to right. The graph is green where <span style=\"white-space:nowrap\"><i>f</i>′</span> is positive (<i>f</i> increasing) and orange where <span style=\"white-space:nowrap\"><i>f</i>′</span> is negative (<i>f</i> decreasing), and the table of variations fills in as you go. Try the other functions too.") %}
+  <p>If you are asked where <i>f</i> is increasing or decreasing, or for its table of variations:</p>
+  <ul>
+  <li><b>Step 1:</b> differentiate and factorise <span style="white-space:nowrap"><i>f</i>′(<i>x</i>)</span>.</li>
+  <li><b>Step 2:</b> solve <span style="white-space:nowrap"><i>f</i>′(<i>x</i>) = 0</span>. These <i>x</i> give the stationary points.</li>
+  <li><b>Step 3:</b> make the <b>sign table</b> of <span style="white-space:nowrap"><i>f</i>′</span>: one row for each factor, or use the shape of the graph of <span style="white-space:nowrap"><i>f</i>′</span> (for example a parabola).</li>
+  <li><b>Step 4:</b> <i>f</i> is increasing where <span style="white-space:nowrap"><i>f</i>′</span> is positive and decreasing where <span style="white-space:nowrap"><i>f</i>′</span> is negative. The <b>table of variations</b> shows this with arrows, and gives the values of <i>f</i> at the stationary points.</li>
+  <li>If <span style="white-space:nowrap"><i>f</i>′(<i>x</i>)</span> is positive for every <i>x</i>, then <i>f</i> is increasing everywhere and has no local maximum or minimum. So if <span style="white-space:nowrap"><i>f</i>(<i>a</i>)</span> and <span style="white-space:nowrap"><i>f</i>(<i>b</i>)</span> have opposite signs, the equation <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = 0</span> has exactly one solution, between <i>a</i> and <i>b</i>.</li>
+  <li>To solve <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = 0</span> with the GDC, draw the graph and find its <i>x</i>-intercepts (also called zeros) with the zero or root tool.</li>
+  </ul>
+  <div class="s67-key">\(f'(x)>0\): <i>f</i> increasing    \(f'(x)&lt;0\): <i>f</i> decreasing    \(f'(x) = 0\): stationary point</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = -x^3+3x+1\).<br>Step 1: \(f'(x) =\) \(-3x^2+3 =\) \(-3(x+1)(x-1).\)<br>Step 2: \(f'(x) = 0\) at \(x = -1\) and \(x = 1.\)<br>Step 3: <span style="white-space:nowrap"><i>f</i>′</span> is a parabola with \(a = -3&lt;0\), so <span style="white-space:nowrap"><i>f</i>′</span> is negative for \(x&lt;-1\) and for \(x>1\), and positive for \(-1&lt;x&lt;1.\)<br>Step 4: \(f(-1) = 1-3+1 = -1\) and \(f(1) = -1+3+1 = 3.\)</p>
+  <table class="s67-data s67-sign" style="width:100%"><tbody>
+  <tr><th>\(x\)</th><td></td><td>\(-1\)</td><td></td><td>\(1\)</td><td></td></tr>
+  <tr><th>\(f'(x)\)</th><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td></tr>
+  <tr><th>\(f(x)\)</th><td>\(↘\)</td><td>\(-1\)</td><td>\(↗\)</td><td>\(3\)</td><td>\(↘\)</td></tr></tbody></table></div>
+  <div class="s67-watch"><b>Watch out:</b> the sign table needs the sign of <span style="white-space:nowrap"><i>f</i>′</span>, not of <i>f</i>. The values of <i>f</i> go in the table of variations.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find where \(f(x) = x^2-6x\) is increasing and where it is decreasing. 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) = 2x-6\), which is 0 at \(x = 3.\) <i>f</i> is decreasing for \(x&lt;3\) and increasing for \(x>3.\)</details></li>
+  <li>Make the sign table of \(f'(x) = x(x-1)(x+2).\) 
+  <details class="s67-ans"><summary>Answer</summary>The zeros are \(-2\), 0 and 1. With one row for each factor: <span style="white-space:nowrap"><i>f</i>′</span> is negative for \(x&lt;-2\), positive for \(-2&lt;x&lt;0\), negative for \(0&lt;x&lt;1\) and positive for \(x>1.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
+{% call S.idea(3, "Local maxima and minima: the sign of f′ or the second derivative", syllabus="3p.s6.AN21 3p.s6.AN20", checks=("nature_second_derivative",),
+               figure_name="3p_derivative_applications_extrema",
+               caption="<i>f</i>(<i>x</i>) = −<i>x</i>³ + 3<i>x</i> + 1. The sign of <i>f</i>′ changes from − to + at the local minimum (−1, −1), and from + to − at the local maximum (1, 3).") %}
+  <ul>
+  <li>If you are asked whether a stationary point is a local maximum or a local minimum, look at the sign of <span style="white-space:nowrap"><i>f</i>′</span> just before and just after it (the sign table of Key idea 2). A local maximum is the highest point of the graph near it, not always the highest point of the whole graph.</li>
+  <li>You can also use the <b>second derivative</b> <span style="white-space:nowrap"><i>f</i>″</span> (the derivative of <span style="white-space:nowrap"><i>f</i>′</span>): see the box.</li>
+  </ul>
+  <div class="s67-key">Sign of <span style="white-space:nowrap"><i>f</i>′</span> is \(+\;0\;-\): local maximum<br>Sign of <span style="white-space:nowrap"><i>f</i>′</span> is \(-\;0\;+\): local minimum<br>No change of sign (for example \(x^3\) at 0): neither<br>At a stationary point: \(f''&lt;0\): local maximum; \(f''>0\): local minimum; \(f'' = 0\): use the sign table</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = -x^3+3x+1\). From Key idea 2, \(f(-1) = -1\) and \(f(1) = 3.\)<br>With the second derivative: \(f''(x) = -6x\). \(f''(-1) = 6>0\), so \(x = -1\) is a local minimum; \(f''(1) = -6&lt;0\), so \(x = 1\) is a local maximum.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> \(f'(a) = 0\) alone does not make a maximum or a minimum. \(f(x) = x^3\) has \(f'(0) = 0\), but it goes up on both sides of 0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use the second derivative to decide whether each stationary point of \(f(x) = x^3-12x\) is a local maximum or a local minimum. 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) = 3x^2-12 = 0\) gives \(x = \pm 2\), and \(f''(x) = 6x\). \(f''(2) = 12>0\): local minimum \(f(2) = -16\). \(f''(-2) = -12&lt;0\): local maximum \(f(-2) = 16.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3, second part -#}
+{% call S.idea(4, "Greatest and least values on an interval", syllabus="3p.s6.AN21", checks=("greatest_least",),
+               graph=("explorer", "closedInterval", "s6_m3_f6"),
+               caption="Move the end points <i>a</i> and <i>b</i>. The stationary points inside the interval and the two end points are marked, and the greatest and least values are ringed. Notice that the least value is often at an end point, not at the local minimum.") %}
+  <ul>
+  <li>If you are asked for the greatest and least values of <i>f</i> on an interval:</li>
+  <li><b>Step 1:</b> find the stationary points inside the interval. Calculate <i>f</i> at these points and at the two end points.</li>
+  <li><b>Step 2:</b> the largest of these values is the greatest value, and the smallest is the least value. A value can be reached at two places.</li>
+  <li>If you are asked for the range and no interval is given, use the table of variations. For example, if the graph goes up at both ends, the least value is the lowest local minimum.</li>
+  </ul>
+  <div class="s67-key">On \([a,b]\): compare <i>f</i> at the stationary points inside, at <i>a</i> and at <i>b</i>.</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> The same \(f(x) = -x^3+3x+1\) on <span class="s67-nw">\([-1.8,\,2.2]\):</span> the stationary values are \(f(-1) = -1\) and <span class="s67-nw">\(f(1) = 3\).</span><br>End points: \(f(-1.8) = 1.432\) and \(f(2.2) = -3.048.\)<br>The greatest value is 3, at \(x = 1\). The least value is \(-3.048\), at the end point \(x = 2.2\), not at the local minimum.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the local minimum is not always the least value. Always check the end points too.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the greatest and least values of \(f(x) = x^2-2x\) on \([0,3].\) 
+  <details class="s67-ans"><summary>Answer</summary>\(f'(x) = 2x-2 = 0\) gives \(x = 1\). \(f(1) = -1\), \(f(0) = 0\), \(f(3) = 3\). Greatest value 3 (at \(x = 3\)), least value \(-1\) (at \(x = 1\)).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(5, "Optimisation: finding the best value", syllabus="3p.s6.AN21", checks=("largest_product",),
+               graph=("explorer", "rectOpt", "s6_m3_f6"),
+               caption="Move <i>x</i> to change the width of the rectangle. The bar on the right shows its area: notice that the area grows, is largest at <i>x</i> = √3 ≈ 1.73, where <span style=\"white-space:nowrap\"><i>A</i>′(<i>x</i>) = 0</span>, and then shrinks.") %}
+  <p>If you are asked for the largest or smallest possible value of a quantity (an area, a volume, a profit):</p>
+  <ul>
+  <li><b>Step 1:</b> draw a sketch, choose the variable <i>x</i> and give its possible values.</li>
+  <li><b>Step 2:</b> write the quantity as a function of <i>x</i> only. Use the information in the question (a fixed sum or perimeter, a curve, a volume) to write the other length in terms of <i>x</i>.</li>
+  <li><b>Step 3:</b> differentiate and solve <span style="white-space:nowrap"><i>A</i>′(<i>x</i>) = 0</span> (with the name of your function).</li>
+  <li><b>Step 4:</b> show that it is a maximum (or a minimum): use the sign of the derivative on each side, or compare with the values at the end points.</li>
+  <li><b>Step 5:</b> answer the question that was asked, with units.</li>
+  </ul>
+  <div class="s67-key">Best value: \(A'(x) = 0\)<br>Sign of <span style="white-space:nowrap"><i>A</i>′</span> is \(+\;0\;-\): maximum; \(-\;0\;+\): minimum</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the largest rectangle with its base on the <i>x</i>-axis and its top corners on \(y = 9-x^2.\)<br>Step 1: the corners are \((\pm x,\,0)\) and \((\pm x,\,9-x^2)\), with \(0&lt;x&lt;3.\)<br>Step 2: \(A(x) = 2x(9-x^2) = 18x-2x^3.\)<br>Step 3: \(A'(x) = 18-6x^2 = 0\) gives \(x^2 = 3\), so \(x = \sqrt{3}\) (only the positive value is possible).<br>Step 4: \(A'>0\) for \(x&lt;\sqrt{3}\) and \(A'&lt;0\) for \(x>\sqrt{3}\), so this is a maximum.<br>Step 5: the largest area is \(A(\sqrt{3}) =\) \(2\sqrt{3}\cdot 6 =\) \(12\sqrt{3}\approx 20.8.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> give the answer to the question asked (for example the area, not only <i>x</i>), with units.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A rectangle has perimeter 20 cm. Find its largest possible area. 
+  <details class="s67-ans"><summary>Answer</summary>The sides are <i>x</i> and \(10-x\), so \(A = 10x-x^2\) with \(0&lt;x&lt;10\). \(A' = 10-2x = 0\) gives \(x = 5\), and \(A'\) changes from + to −. The largest area is \(25{\text{ cm}}^2\) (a square).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
+{% call S.idea(6, "The meaning of f′(a) in a model: rate and units", syllabus="3p.s6.AN22", checks=("cost_meaning",)) %}
+  <ul>
+  <li>If you are asked how fast a quantity changes, or what <span style="white-space:nowrap"><i>f</i>′(<i>a</i>)</span> means, use the derivative: <span style="white-space:nowrap"><i>f</i>′(<i>a</i>)</span> is the rate of change at that moment. The bigger the number without its sign, the faster the change.</li>
+  <li>Its units are the units of the quantity per unit of <i>x</i>. For example, for a temperature in °C after <i>t</i> minutes, the rate is in °C per minute; for a heart rate in beats per minute, it is in beats per minute per minute.</li>
+  <li>If <i>C</i>(<i>x</i>) is the cost (or profit) of <i>x</i> items, <span style="white-space:nowrap"><i>C</i>′(<i>x</i>)</span> is about the change in cost (or profit) for one more item.</li>
+  </ul>
+  <div class="s67-key">\(f'(a)\) = rate of change, in units of <i>f</i> per unit of <i>x</i></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> The water in a bath is \(V(t) = 200-8t+0.1t^2\) litres after <i>t</i> minutes. \(V'(t) = -8+0.2t\), so <span class="s67-nw">\(V'(10) = -6\):</span> at \(t = 10\) the bath is losing about 6 litres per minute.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> <span style="white-space:nowrap"><i>f</i>′(<i>a</i>)</span> is a rate (how fast), not a value of the quantity. Give its units with “per”, for example °C per minute.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A drink cools: its temperature is \(T(t) = 80-3t+0.05t^2\) °C after <i>t</i> minutes. Find \(T'(10)\) and say what it means. 
+  <details class="s67-ans"><summary>Answer</summary>\(T'(t) = -3+0.1t\), so \(T'(10) = -2\). At \(t = 10\) the temperature is falling by about 2 °C per minute.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, second part -#}
+{% call S.idea(7, "Gradients, and where a graph is steepest", syllabus="3p.s6.AN22 3p.s6.AN21", checks=("road_gradient",),
+               graph=("explorer", "hillGradient", "s6_m3_f6"),
+               caption="Move the walker along the hill. The tangent shows the slope; notice that the climb is steepest at <i>x</i> = 30 m (27 %), the path is flat at the summit, and the way down is steepest at the end, <i>x</i> = 90 m (−81 %). The vertical scale is stretched, so the hill looks steeper than it is.") %}
+  <ul>
+  <li>The slope of a road or a hill is often called its <b>gradient</b> and given as a percentage: a gradient of 24 % means a slope of 0.24, so 24 m up for every 100 m across.</li>
+  <li>If you are asked where the graph is steepest, find where <span style="white-space:nowrap"><i>f</i>′</span> is largest (or most negative). When <span style="white-space:nowrap"><i>f</i>′</span> is a quadratic, compare its vertex with the end points of the interval.</li>
+  </ul>
+  <div class="s67-key">gradient in % = 100 × slope</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A hill has height \(h(x) = \frac{x^2(90-x)}{10\,000}\) m, for \(0\le x\le 90\) (<i>x</i> in metres).<br>Step 1: \(h(x) = \frac{90x^2-x^3}{10\,000}\), so \(h'(x) = \frac{180x-3x^2}{10\,000}.\)<br>Step 2: summit: \(h'(x) = 0\) gives \(x = 60\) m (or 0, the start), and \(h(60) = 10.8\) m.<br>Step 3: steepest climb: \(h'\) is a parabola that opens down, with its vertex at \(x = \frac{180}{6} = 30\) m. \(h'(30) = 0.27\), a gradient of 27 %: the path rises 0.27 m for each metre across. The way down is steeper: at the end, <span class="s67-nw">\(h'(90) = -0.81\),</span> a gradient of −81 %.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a slope of 0.27 is a gradient of 27 %, not 0.27 %: multiply by 100.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A path has height \(h(x) = 0.1x-0.001x^2\) m (<i>x</i> in metres). Find its gradient at \(x = 20\), as a percentage. 
+  <details class="s67-ans"><summary>Answer</summary>\(h'(x) = 0.1-0.002x\), so \(h'(20) = 0.06\): a gradient of 6 %.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(8, "Choosing the right method", syllabus="3p.s6.AN18 3p.s6.AN20 3p.s6.AN21 3p.s6.AN22", checks=("which_calculation",)) %}
+  <div class="s67-key">
+  <table class="s67-data" style="width:100%"><tbody>
+  <tr><th>If you are asked …</th><th>use</th></tr>
+  <tr><td style="text-align:left">for a tangent, a point with a given slope, or a horizontal tangent</td><td>Key idea 1</td></tr>
+  <tr><td style="text-align:left">where <i>f</i> increases or decreases, or for a table of variations</td><td>Key idea 2</td></tr>
+  <tr><td style="text-align:left">whether a stationary point is a local maximum or minimum, for the greatest or least value, or for the range</td><td>Key ideas 3 and 4 (check the end points)</td></tr>
+  <tr><td style="text-align:left">for the largest or smallest possible value in a word problem</td><td>Key idea 5</td></tr>
+  <tr><td style="text-align:left">how fast something changes, what <span style="white-space:nowrap"><i>f</i>′(<i>a</i>)</span> means, or where a graph is steepest</td><td>Key ideas 6 and 7</td></tr></tbody></table></div>
+  <p style="margin-top:6px">In the BAC, show the derivative and the sign table, even when you also use the GDC. Write the final answer as a sentence.</p>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> “An open box is made from a square card: find its largest volume” asks for the largest possible value in a word problem: use Key idea 5. “Show that the ramp goes down all the way” asks where <i>f</i> decreases: use Key idea 2.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> “the greatest value on an interval” and “a local maximum” are different questions. The first needs the values at the end points too.</div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Tangent equations", syllabus="3p.s6.AN18") %}
+  <p>Find the equation of the tangent in the form \(y = mx+p\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(f(x) = x^3-2x\) at \(x = 1\)</li>
+  <li><b class="pl">(b)</b>\(g(x) = 3-x^2\) at \(x = -2\)</li>
+  <li><b class="pl">(c)</b>\(h(x) = \tfrac{1}{4}x^4\) at \(x = 2\)</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">f(a), f′(a), then the formula</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Tangent at \(x = a\): \(y = f'(a)(x-a)+f(a)\), then expand.</p></li>
+  <li class="part">(a) \(f(x) = x^3-2x\) at \(x = 1\)</li>
+  <li>
+  <p>\(f(1) = 1-2 = -1\).</p></li>
+  <li>
+  <p>\(f'(x) = 3x^2-2\), so \(f'(1) = 1\).</p></li>
+  <li>
+  <p>\(y = 1(x-1)-1\), so \(y = x-2\).</p></li>
+  <li class="part">(b) \(g(x) = 3-x^2\) at \(x = -2\)</li>
+  <li>
+  <p>\(g(-2) = 3-4 = -1\).</p></li>
+  <li>
+  <p>\(g'(x) = -2x\), so \(g'(-2) = 4\).</p></li>
+  <li>
+  <p>\(y = 4(x+2)-1\), so \(y = 4x+7\).</p></li>
+  <li class="part">(c) \(h(x) = \tfrac{1}{4}x^4\) at \(x = 2\)</li>
+  <li>
+  <p>\(h(2) = \tfrac{1}{4}\cdot 16 = 4\).</p></li>
+  <li>
+  <p>\(h'(x) = x^3\), so \(h'(2) = 8\).</p></li>
+  <li>
+  <p>\(y = 8(x-2)+4\), so \(y = 8x-12\).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> put the numbers \(f(a)\) and \(f'(a)\) into the formula, not the expression \(f'(x)\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Tangent with a given slope", syllabus="3p.s6.AN19 3p.s6.AN18") %}
+  <p>\(f(x) = x^2-5x+2\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the point of the graph where the tangent is parallel to the line \(y = 3x+1\).</li>
+  <li><b class="pl">(b)</b>Find the equation of that tangent.</li>
+  <li><b class="pl">(c)</b>Find the point where the tangent is horizontal.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solve f′(x) = slope</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Parallel to \(y = 3x+1\) means slope 3. \(f'(x) = 2x-5\).</p></li>
+  <li>
+  <p>Set \(f'(x) = 3\): \(2x-5 = 3\), so \(x = 4\).</p></li>
+  <li>
+  <p>\(f(4) = 16-20+2 = -2\). The point is \((4,\,-2)\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(y = 3(x-4)-2\), so \(y = 3x-14\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Horizontal tangent: set \(f'(x) = 0\). \(2x-5 = 0\), so \(x = 2.5\).</p></li>
+  <li>
+  <p>\(f(2.5) = 6.25-12.5+2 = -4.25\). The point is \((2.5,\,-4.25)\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Table of variations", syllabus="3p.s6.AN20 3p.s6.AN21") %}
+  <p>\(f(x) = 2x^3-3x^2-12x+1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(f'(x) = 6(x-2)(x+1)\).</li>
+  <li><b class="pl">(b)</b>Draw the sign table of \(f'\) and the table of variations of \(f\).</li>
+  <li><b class="pl">(c)</b>Give the local maximum and the local minimum values of <i>f</i>, and the <i>x</i> where each happens.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sign of f′</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f'(x) = 6x^2-6x-12\)</p>
+  <p>\(= 6(x^2-x-2)\)</p>
+  <p>\(= 6(x-2)(x+1)\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f'(x) = 0\) at \(x = -1\) and \(x = 2\).</p></li>
+  <li>
+  <p>\(f'\) is a parabola with \(a = 6>0\): positive outside its zeros, negative between them.</p></li>
+  <li>
+  <p>\(f(-1) = -2-3+12+1 = 8\) and \(f(2) = 16-12-24+1 = -19\).</p>
+  <table class="s67-data s67-sign" style="width:100%"><tbody>
+  <tr><th>\(x\)</th><td></td><td>\(-1\)</td><td></td><td>\(2\)</td><td></td></tr>
+  <tr><th>\(f'(x)\)</th><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td></tr>
+  <tr><th>\(f(x)\)</th><td>\(↗\)</td><td>\(8\)</td><td>\(↘\)</td><td>\(-19\)</td><td>\(↗\)</td></tr></tbody></table></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At \(x = -1\) the sign of \(f'\) is \(+~0~-\): local maximum \(f(-1) = 8\).</p></li>
+  <li>
+  <p>At \(x = 2\) the sign of \(f'\) is \(-~0~+\): local minimum \(f(2) = -19\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Three stationary points", syllabus="3p.s6.AN20 3p.s6.AN21") %}
+  <p>\(g(x) = x^4-8x^2+3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Solve \(g'(x) = 0\).</li>
+  <li><b class="pl">(b)</b>Say whether each stationary point is a local maximum, a local minimum or neither. Explain how you know.</li>
+  <li><b class="pl">(c)</b>Give the range of g.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sign table, range</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(g'(x) = 4x^3-16x\)</p>
+  <p>\(= 4x(x^2-4)\)</p>
+  <p>\(= 4x(x-2)(x+2)\).</p></li>
+  <li>
+  <p>Set \(g'(x) = 0\): \(x = -2\), \(x = 0\) or \(x = 2\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(g(-2) = 16-32+3 = -13\), \(g(0) = 3\), \(g(2) = -13\).</p></li>
+  <li>
+  <p>Sign table, one row for each factor:</p>
+  <table class="s67-data s67-sign" style="width:100%"><tbody>
+  <tr><th>\(x\)</th><td></td><td>\(-2\)</td><td></td><td>\(0\)</td><td></td><td>\(2\)</td><td></td></tr>
+  <tr><th>\(4x\)</th><td>\(-\)</td><td></td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td></td><td>\(+\)</td></tr>
+  <tr><th>\(x-2\)</th><td>\(-\)</td><td></td><td>\(-\)</td><td></td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td></tr>
+  <tr><th>\(x+2\)</th><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td></td><td>\(+\)</td><td></td><td>\(+\)</td></tr>
+  <tr><th>\(g'(x)\)</th><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td></tr>
+  <tr><th>\(g(x)\)</th><td>\(↘\)</td><td>\(-13\)</td><td>\(↗\)</td><td>\(3\)</td><td>\(↘\)</td><td>\(-13\)</td><td>\(↗\)</td></tr></tbody></table></li>
+  <li>
+  <p>\(x = -2\): \(-~0~+\), local minimum \(-13\).</p>
+  <p>\(x = 0\): \(+~0~-\), local maximum \(3\).</p>
+  <p>\(x = 2\): \(-~0~+\), local minimum \(-13\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The graph goes up at both ends, so the least value is the lowest local minimum, \(-13\). There is no greatest value.</p></li>
+  <li>
+  <p>The range of \(g\) is \([-13,+\infty[\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Greatest and least values on an interval", syllabus="3p.s6.AN21") %}
+  <p>\(f(x) = x^3-3x\) on \([-2,3]\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the stationary points of f.</li>
+  <li><b class="pl">(b)</b>Find the greatest and the least values of f on the interval, and where they are reached.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">stationary points and end points</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f'(x) = 3x^2-3 = 3(x-1)(x+1)\).</p></li>
+  <li>
+  <p>Set \(f'(x) = 0\): \(x = -1\) or \(x = 1\), both in \([-2,3]\).</p></li>
+  <li>
+  <p>\(f(-1) = -1+3 = 2\) and \(f(1) = 1-3 = -2\). The stationary points are \((-1,\,2)\) and \((1,\,-2)\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>End points: \(f(-2) = -8+6 = -2\) and \(f(3) = 27-9 = 18\).</p></li>
+  <li>
+  <p>Compare \(f(-2) = -2\), \(f(-1) = 2\), \(f(1) = -2\), \(f(3) = 18\).</p></li>
+  <li>
+  <p>Greatest value \(18\), at \(x = 3\) (an end point).</p></li>
+  <li>
+  <p>Least value \(-2\), reached twice: at \(x = -2\) (an end point) and at \(x = 1\).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> a value can be reached at two places: give both.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Always increasing", calc=True, syllabus="3p.s6.AN20") %}
+  <p>\(f(x) = x^3+3x-1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(f'(x)>0\) for every \(x\). What does this mean for \(f\)?</li>
+  <li><b class="pl">(b)</b>Calculate \(f(0)\) and \(f(1)\). Explain why the equation \(f(x) = 0\) has exactly one solution.</li>
+  <li><b class="pl">(c)</b>Find this solution with your GDC, correct to 3 significant figures.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">f′ &gt; 0, one solution</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f'(x) = 3x^2+3\).</p></li>
+  <li>
+  <p>\(x^2\ge 0\), so \(f'(x)\ge 3>0\) for every \(x\).</p></li>
+  <li>
+  <p>So \(f\) is increasing everywhere, and has no local maximum or minimum.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f(0) = -1&lt;0\) and \(f(1) = 1+3-1 = 3>0\).</p></li>
+  <li>
+  <p>The signs are opposite and \(f\) is increasing, so the graph crosses the \(x\)-axis exactly once, between 0 and 1: \(f(x) = 0\) has exactly one solution.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>GDC: draw \(y = x^3+3x-1\) and use the zero tool: \(x = 0.32218\ldots\)</p></li>
+  <li>
+  <p>The solution is \(x\approx 0.322\) (3 s.f.).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "A largest product", syllabus="3p.s6.AN21") %}
+  <p>Two positive numbers \(x\) and \(y\) have sum 12. Let \(P = x^2 y\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(P(x) = 12x^2-x^3\) and give the possible values of \(x\).</li>
+  <li><b class="pl">(b)</b>Find the values of <i>x</i> and <i>y</i> that make P as large as possible, and the largest value of P.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">optimisation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(x+y = 12\), so \(y = 12-x\).</p></li>
+  <li>
+  <p>\(P = x^2(12-x) = 12x^2-x^3\).</p></li>
+  <li>
+  <p>Both numbers are positive: \(x>0\) and \(12-x>0\), so \(0&lt;x&lt;12\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P'(x) = 24x-3x^2 = 3x(8-x)\).</p></li>
+  <li>
+  <p>Set \(P'(x) = 0\): \(x = 0\) or \(x = 8\). Reject \(x = 0\): not in \(0&lt;x&lt;12\).</p></li>
+  <li>
+  <p>\(P'>0\) for \(0&lt;x&lt;8\) and \(P'&lt;0\) for \(8&lt;x&lt;12\): sign \(+~0~-\), a maximum.</p></li>
+  <li>
+  <p>\(y = 12-8 = 4\) and \(P(8) = 64\cdot 4 = 256\).</p></li>
+  <li>
+  <p>\(P\) is largest for \(x = 8\) and \(y = 4\); the largest value is \(P = 256\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "An open box", syllabus="3p.s6.AN21") %}
+  <p>Squares of side \(x\) cm are cut from the corners of a 30 cm × 30 cm card and the sides are folded up to make an open box.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that the volume is \(V(x) = 4x^3-120x^2+900x\) and give the possible values of \(x\).</li>
+  <li><b class="pl">(b)</b>Find \(V'(x)\) and solve \(V'(x) = 0\).</li>
+  <li><b class="pl">(c)</b>Find the largest possible volume.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">optimisation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The base is a square of side \(30-2x\) cm and the height is \(x\) cm.</p></li>
+  <li>
+  <p>\(V(x) = x(30-2x)^2\)</p>
+  <p>\(= x(900-120x+4x^2)\)</p>
+  <p>\(= 4x^3-120x^2+900x\).</p></li>
+  <li>
+  <p>The lengths are positive: \(x>0\) and \(30-2x>0\), so \(0&lt;x&lt;15\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(V'(x) = 12x^2-240x+900\)</p>
+  <p>\(= 12(x^2-20x+75)\)</p>
+  <p>\(= 12(x-5)(x-15)\).</p></li>
+  <li>
+  <p>Set \(V'(x) = 0\): \(x = 5\) or \(x = 15\). Reject \(x = 15\): not in \(0&lt;x&lt;15\) (there is no box).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(V'>0\) for \(0&lt;x&lt;5\) and \(V'&lt;0\) for \(5&lt;x&lt;15\): sign \(+~0~-\), a maximum.</p></li>
+  <li>
+  <p>\(V(5) = 5\cdot 20^2 = 2000\).</p></li>
+  <li>
+  <p>The largest volume is \(2000\) cm³, with squares of side 5 cm.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Profit", calc=True, syllabus="3p.s6.AN21 3p.s6.AN22") %}
+  <p>A firm's weekly profit is \(P(x) = -x^3+12x^2+60x-100\) euros for \(x\) items, \(0\le x\le 15\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(P'(x)\) and the number of items that gives the greatest profit.</li>
+  <li><b class="pl">(b)</b>Find the greatest profit.</li>
+  <li><b class="pl">(c)</b>Find \(P'(5)\) and explain what it means in this context.</li>
+  <li><b class="pl">(d)</b>Use your GDC to find the numbers of items for which the firm makes a loss.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">maximum, rate, GDC</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P'(x) = -3x^2+24x+60\)</p>
+  <p>\(= -3(x^2-8x-20)\)</p>
+  <p>\(= -3(x-10)(x+2)\).</p></li>
+  <li>
+  <p>Set \(P'(x) = 0\): \(x = 10\) or \(x = -2\). Reject \(x = -2\): not in \([0,15]\).</p></li>
+  <li>
+  <p>\(P'>0\) for \(0\le x&lt;10\) and \(P'&lt;0\) for \(10&lt;x\le 15\): sign \(+~0~-\), a maximum.</p></li>
+  <li>
+  <p>The greatest profit is for 10 items.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(10) =\) \(-1000+1200+600-100 =\) \(700\).</p></li>
+  <li>
+  <p>End points: \(P(0) = -100\) and \(P(15) = 125\), both less than 700.</p></li>
+  <li>
+  <p>The greatest profit is 700 euros (for 10 items).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P'(5) = -75+120+60 = 105\) euros per item.</p></li>
+  <li>
+  <p>When the firm makes 5 items, one more item adds about 105 euros of profit.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>A loss means \(P(x)&lt;0\). GDC: the zero of \(P\) in \([0,15]\) is \(x\approx 1.35\) (the other zeros, \(-4.81\) and \(15.46\), are outside).</p></li>
+  <li>
+  <p>\(P(x)&lt;0\) for \(0\le x&lt;1.35\). Check: \(P(0) = -100\), \(P(1) = -29\), \(P(2) = 60\).</p></li>
+  <li>
+  <p>The number of items is a whole number: the firm makes a loss for 0 or 1 items.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "The profile of a hill", syllabus="3p.s6.AN22 3p.s6.AN21") %}
+  <p>The profile of a hill is \(h(x) = \dfrac{x^2(120-x)}{20000}\) metres, for \(0\le x\le 100\) (\(x\) in metres).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(h'(x) = \dfrac{240x-3x^2}{20000}\).</li>
+  <li><b class="pl">(b)</b>Find the gradient at x = 20, as a percentage.</li>
+  <li><b class="pl">(c)</b>Find the height of the summit.</li>
+  <li><b class="pl">(d)</b>Find where the climb is steepest (hint: \(h'\) is a quadratic) and the gradient there.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">gradient, summit, steepest</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(h(x) = \dfrac{120x^2-x^3}{20000}\), so \(h'(x) = \dfrac{240x-3x^2}{20000}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(h'(20) =\) \(\dfrac{4800-1200}{20000} =\) \(0.18\).</p></li>
+  <li>
+  <p>The gradient at \(x = 20\) m is 18 %.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Set \(h'(x) = 0\): \(3x(80-x) = 0\), so \(x = 0\) (the start) or \(x = 80\).</p></li>
+  <li>
+  <p>\(h'>0\) for \(0&lt;x&lt;80\) and \(h'&lt;0\) for \(80&lt;x\le 100\): sign \(+~0~-\), the summit.</p></li>
+  <li>
+  <p>\(h(80) =\) \(\dfrac{6400\cdot 40}{20000} =\) \(12.8\). The summit is 12.8 m high (at \(x = 80\) m).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(h'(x) = \dfrac{-3x^2+240x}{20000}\) is a parabola with \(a&lt;0\): it is largest at its vertex, \(x = \dfrac{240}{6} = 40\).</p></li>
+  <li>
+  <p>\(h'(40) =\) \(\dfrac{9600-4800}{20000} =\) \(0.24\).</p></li>
+  <li>
+  <p>The climb is steepest at \(x = 40\) m, with a gradient of 24 %.</p></li>
+  <li>
+  <p>Note: after the summit the path goes down. At the end, \(h'(100) = -0.3\): the way down is steeper (30 %).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Recovery after effort", syllabus="3p.s6.AN22") %}
+  <p>After a race, an athlete's heart rate is \(H(t) = 0.5t^2-12t+170\) beats per minute, \(t\) minutes after finishing (\(0\le t\le 12\)).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(H'(t)\). Explain why the heart rate decreases on \([0,12]\).</li>
+  <li><b class="pl">(b)</b>Find \(H'(0)\) and \(H'(6)\), with units, and explain what they mean.</li>
+  <li><b class="pl">(c)</b>When is the heart rate falling by 3 beats per minute each minute?</li>
+  <li><b class="pl">(d)</b>What is the heart rate 12 minutes after the race?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">rate of change, units</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(H'(t) = t-12\).</p></li>
+  <li>
+  <p>For \(0\le t&lt;12\), \(t-12&lt;0\), and \(H'(12) = 0\). So \(H'(t)\le 0\) on \([0,12]\): the heart rate decreases.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(H'(0) = -12\) beats per minute per minute: just after the race, the heart rate falls by about 12 beats per minute each minute.</p></li>
+  <li>
+  <p>\(H'(6) = -6\) beats per minute per minute: after 6 minutes it falls more slowly, by about 6 beats per minute each minute.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Falling by 3 each minute means \(H'(t) = -3\): \(t-12 = -3\), so \(t = 9\).</p></li>
+  <li>
+  <p>9 minutes after the race.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(H(12) =\) \(0.5\cdot 144-144+170 =\) \(98\).</p></li>
+  <li>
+  <p>The heart rate is 98 beats per minute.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a ski jump", syllabus="3p.s6.AN18 3p.s6.AN20 3p.s6.AN22") %}
+  <p>The profile of a ski-jump ramp is \(f(x) = 0.0005x^3-0.045x^2+60\) for \(0\le x\le 50\) (metres): \(f(x)\) is the height, \(x\) the horizontal distance. The skier takes off at \(x = 50\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the height of the top of the ramp and of the take-off point.</li>
+  <li><b class="pl">(b)</b>Find \(f'(x)\) and show that the ramp goes down all the way from \(x = 0\) to \(x = 50\).</li>
+  <li><b class="pl">(c)</b>Find the gradient at take-off, as a percentage.</li>
+  <li><b class="pl">(d)</b>Where is the ramp steepest, and what is the gradient there?</li>
+  <li><b class="pl">(e)</b>Find the equation of the tangent at take-off. If the skier continued in a straight line along it, where would she reach ground level (y = 0)?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">heights, gradients, tangent</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Top: \(f(0) = 60\) m.</p></li>
+  <li>
+  <p>Take-off: \(f(50) = 62.5-112.5+60 = 10\) m.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f'(x) =\) \(0.0015x^2-0.09x =\) \(0.0015x(x-60)\).</p></li>
+  <li>
+  <p>For \(0&lt;x\le 50\): \(x>0\) and \(x-60&lt;0\), so \(f'(x)&lt;0\) (and \(f'(0) = 0\)).</p></li>
+  <li>
+  <p>So \(f\) is decreasing on \([0,50]\): the ramp goes down all the way.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(f'(50) = 3.75-4.5 = -0.75\).</p></li>
+  <li>
+  <p>The gradient at take-off is \(-75\) % (75 % downhill).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(f'\) is a parabola with \(a = 0.0015>0\): it is most negative at its vertex, \(x =\) \(\dfrac{0.09}{2\cdot 0.0015} =\) \(30\).</p></li>
+  <li>
+  <p>\(f'(30) = 1.35-2.7 = -1.35\). (At the ends, \(f'(0) = 0\) and \(f'(50) = -0.75\).)</p></li>
+  <li>
+  <p>The ramp is steepest at \(x = 30\) m, with a gradient of \(-135\) % (steeper than 45°).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Tangent at \(x = 50\): \(y = -0.75(x-50)+10\), so \(y = -0.75x+47.5\).</p></li>
+  <li>
+  <p>Ground level: \(-0.75x+47.5 = 0\), so \(x = \dfrac{47.5}{0.75}\approx 63.3\).</p></li>
+  <li>
+  <p>She would reach ground level at \(x\approx 63.3\) m, about 13.3 m beyond the take-off point.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_f6",)) }}
+{% endblock %}

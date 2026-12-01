@@ -72,7 +72,7 @@ def n26_period(tier):
 @practice_kind('N26', 'periodic_models', 'fi')
 def n26_midline(tier):
     a, b, d, fn = _wave(tier)
-    q = _graph_q(a, b, d, fn, 'Its midline is the line y = c. What is c?')
+    q = _graph_q(a, b, d, fn, 'Its midline is the line y = d. What is d?')
     s = f"The midline is halfway between the highest value {minus(d + a)} and the lowest value {minus(d - a)}: y = {minus(d)}."
     _wave_record(a, b, d, 'midline')
     return practice(q, s, 'The midline is halfway between the top and the bottom of the wave.', 1, d)
@@ -141,7 +141,8 @@ def n27_period(tier):
     a, b, d, fn = _wave(tier)
     b = b if tier == F_ else random.choice([2, 3, 4, 5, 6])
     q = rf"What is the period of \({_eq_tex(a, b, d, fn)}\), in degrees?"
-    s = rf"\(\{fn}(x)\) has period 360°; with {b}x it repeats {b} times as often: 360° ÷ {b} = {num(F(360, b))}°."
+    s = (rf"\(\{fn}(x)\) has period 360°; with {b}x it repeats {b} times as often: 360° ÷ {b} = {num(F(360, b))}°."
+         if b != 1 else rf"\(\{fn}(x)\) has period 360°, and b = 1 leaves it unchanged.")
     _eq_record(a, b, d, 'period')
     return practice(q, s, 'The number in front of x squeezes the graph: how many times does it repeat in 360°?', 1, num(F(360, b)))
 
@@ -215,7 +216,7 @@ def n34_rad_to_deg(tier):
     deg = random.choice(_DEGREES[tier])
     k = F(deg, 180)
     q = rf"Write \({_pi_tex(k)}\) radians in degrees."
-    s = rf"π radians = 180°, so \({_pi_tex(k)}\) = {num(k)} × 180° = {deg}°."
+    s = rf"π radians = 180°, so \({_pi_tex(k)} = {tex_frac(k)} \times 180°\) = {deg}°."
     record('es_rad_to_deg', num=k.numerator, den=k.denominator)
     return practice(q, s, 'Replace π by 180 degrees.', 1, deg)
 

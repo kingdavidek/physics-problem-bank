@@ -1,0 +1,457 @@
+{#- 3p_integration_applications: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_F7_Integral_Calculus_Tool_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-blue">
+
+{{ S.hero("What integrals are used for: finding how far something has moved, how much has flowed or grown, the volume of a solid of revolution and the length of a curve.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "Displacement and distance travelled from the velocity", syllabus="3p.s7.AN20", checks=("distance_travelled",),
+               graph=("explorer", "disp", "s7_m3_f7"),
+               caption="Choose a velocity and move the end time <i>b</i>. The area above the axis is forward movement and the area below is backward movement. Compare the displacement with the distance travelled.", open=True) %}
+  <ul>
+  <li>If you know the velocity <i>v</i>(<i>t</i>) of an object moving along a line, the definite integral of <i>v</i> from <i>t</i> = <i>a</i> to <i>t</i> = <i>b</i> gives the <b>displacement</b>: the change of position (where the object ends minus where it started).</li>
+  <li>Where <i>v</i>(<i>t</i>) is negative, the object moves backwards. In the displacement this part counts as negative; in the <b>distance travelled</b> it counts as positive.</li>
+  <li>If you are asked for the distance travelled:</li>
+  <li><b>Step 1:</b> solve <i>v</i>(<i>t</i>) = 0 to find when the object changes direction (<i>v</i> changes sign there).</li>
+  <li><b>Step 2:</b> find a primitive <i>F</i> of <i>v</i>, and calculate <i>F</i> at the start, at each change of direction and at the end.</li>
+  <li><b>Step 3:</b> add the changes of <i>F</i> between these times without their minus signs. With the GDC you can instead calculate the integral of |<i>v</i>(<i>t</i>)| directly.</li>
+  </ul>
+  <div class="s67-key">\(\text{displacement} =\) \(\int_a^b v(t)\,dt =\) \(F(b)-F(a)\)<br>\(\text{distance travelled} = \int_a^b|v(t)|\,dt\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(v(t) = t^2-5t+4\) m/s for <span style="white-space:nowrap">\(0\le t\le 5\).</span> Find the displacement and the distance travelled.</p>
+  <p>Step 1: <span style="white-space:nowrap">\(v(t) = (t-1)(t-4)\),</span> so the object changes direction at \(t = 1\) and <span style="white-space:nowrap">\(t = 4\).</span></p>
+  <p>Step 2: a primitive is <span style="white-space:nowrap">\(F(t) = \frac{t^3}{3}-\frac{5t^2}{2}+4t\),</span> with <span style="white-space:nowrap">\(F(0) = 0\),</span> <span style="white-space:nowrap">\(F(1) = \frac{11}{6}\),</span> <span style="white-space:nowrap">\(F(4) = -\frac{8}{3}\),</span> <span style="white-space:nowrap">\(F(5) = -\frac{5}{6}\).</span></p>
+  <p>Displacement: \(F(5)-F(0) = -\frac{5}{6}\approx-0.83\) m. The object ends 0.83 m behind its start.</p>
+  <p>Step 3: distance \(= |F(1)-F(0)|\,+\) \(|F(4)-F(1)|\,+\) \(|F(5)-F(4)|\) \(= \frac{11}{6}+\frac{27}{6}+\frac{11}{6} =\) \(\frac{49}{6}\approx 8.17\) m.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the distance travelled is never smaller than the size of the displacement. They are equal only if the object never changes direction.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(v(t) = 2t-4\) m/s for <span style="white-space:nowrap">\(0\le t\le 3\).</span> Find the displacement and the distance travelled. 
+  <details class="s67-ans"><summary>Answer</summary>\(v = 0\) at <span style="white-space:nowrap">\(t = 2\).</span> <span style="white-space:nowrap">\(F(t) = t^2-4t\):</span> <span style="white-space:nowrap">\(F(0) = 0\),</span> <span style="white-space:nowrap">\(F(2) = -4\),</span> <span style="white-space:nowrap">\(F(3) = -3\).</span> Displacement \(-3\) m; distance \(4+1 = 5\) m.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "Distance from a velocity graph or a table, and the average speed", syllabus="3p.s7.AN20 3p.s7.AN09", checks=("table_estimate",)) %}
+  <ul>
+  <li>If the velocity graph is made of straight pieces (speeding up, a steady speed, slowing down), the distance is the area under it: add the areas of the triangles and rectangles.</li>
+  <li>If you only have a table of speeds, estimate the distance with <b>left rectangles</b> (the left-rectangle sum of the lesson on area by approximation): multiply the width of each time interval by the speed at its start, then add.</li>
+  </ul>
+  <div class="s67-key">Left rectangles of width <i>h</i>:<br>\(\text{distance}\approx v(a)\cdot h\) \(+\,v(a+h)\cdot h+\ldots\)<br>\(\text{average speed} = \dfrac{\text{total distance}}{\text{total time}}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A cyclist speeds up with \(v = 2t\) for <span style="white-space:nowrap">\(0\le t\le 5\),</span> rides at 10 m/s until <span style="white-space:nowrap">\(t = 20\),</span> then slows down with \(v = 10-0.5(t-20)\) until stopping. Find the distance and the average speed.</p>
+  <p>The cyclist stops when <span style="white-space:nowrap">\(10-0.5(t-20) = 0\),</span> at \(t = 40\) s.</p>
+  <p>Areas: \(\frac{1}{2}\times 5\times 10 = 25\) (triangle), \(15\times 10 = 150\) (rectangle), \(\frac{1}{2}\times 20\times 10 = 100\) (triangle). Distance 275 m; average speed \(\frac{275}{40}\approx 6.9\) m/s.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> with left rectangles, use the speed at the <b>start</b> of each interval: the last speed in the table is not used.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A runner’s speed is 0, 3, 5 and 6 m/s at <span style="white-space:nowrap">\(t = 0\),</span> 2, 4 and 6 s. Use left rectangles to estimate the distance in the first 6 s, and find the average speed. 
+  <details class="s67-ans"><summary>Answer</summary>\(2\times(0+3+5) = 16\) m; average speed \(\frac{16}{6}\approx 2.67\) m/s.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(3, "Velocity and position from acceleration", syllabus="3p.s7.AN20", checks=("stopping_distance",),
+               graph=("explorer", "fall", "s7_m3_f7"),
+               caption="Change the starting velocity <i>v</i>(0) and height <i>s</i>(0), then move <i>t</i>. The highest point is where <i>v</i> = 0, and the object lands where <i>s</i> = 0.") %}
+  <ul>
+  <li>The velocity is the derivative of the position, and the acceleration is the derivative of the velocity. To go from position to velocity to acceleration, differentiate.</li>
+  <li>To go back, use primitives (also called antiderivatives): the velocity is a primitive of the acceleration, and the position is a primitive of the velocity.</li>
+  <li>Each primitive has a constant <i>C</i>. Find it from the starting value: the velocity at <i>t</i> = 0 for <i>v</i>(<i>t</i>), the position at <i>t</i> = 0 for <i>s</i>(<i>t</i>).</li>
+  <li>Choose which direction is positive. For a ball thrown upwards, take “up” as positive: then the acceleration is −9.8 m/s², the position is the height <i>h</i>(<i>t</i>), and the velocity becomes negative after the highest point.</li>
+  <li>At the highest point, and whenever the object changes direction, <i>v</i> = 0.</li>
+  </ul>
+  <div class="s67-key">\(v(t) = s'(t)\qquad a(t) = v'(t)\)<br><span style="white-space:nowrap">\(v(t) = \int a(t)\,dt\),</span> with \(v(0)\) given<br><span style="white-space:nowrap">\(s(t) = \int v(t)\,dt\),</span> with \(s(0)\) given</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A ball is thrown up at 14.7 m/s from 2 m above the ground, with \(a = -9.8\) m/s². Find its maximum height and when it lands.</p>
+  <p>\(v(t) = -9.8t+C\) and <span style="white-space:nowrap">\(v(0) = 14.7\),</span> so <span style="white-space:nowrap">\(v(t) = 14.7-9.8t\).</span></p>
+  <p>\(s(t) = 14.7t-4.9t^2+C\) and <span style="white-space:nowrap">\(s(0) = 2\),</span> so <span style="white-space:nowrap">\(s(t) = 2+14.7t-4.9t^2\).</span></p>
+  <p>Highest point when <span style="white-space:nowrap">\(v = 0\):</span> \(t = 1.5\) s and \(s(1.5)\approx 13.0\) m. It lands when <span style="white-space:nowrap">\(s = 0\):</span> with the GDC, \(t\approx 3.13\) s.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> “dropped” or “starts at rest” means the starting velocity is 0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A car brakes with \(a = -2\) m/s² from \(v(0) = 10\) m/s. When does it stop, and how far does it travel? 
+  <details class="s67-ans"><summary>Answer</summary>\(v(t) = 10-2t = 0\) at \(t = 5\) s. \(s(t) = 10t-t^2\) (taking \(s(0) = 0\)), so \(s(5) = 25\) m.</details></li>
+  <li>The position of an object is \(s(t) = 2t^3-3t^2\) m. Find <span style="white-space:nowrap">\(v(t)\),</span> \(a(t)\) and the acceleration at \(t = 2\) s. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(v(t) = s'(t) = 6t^2-6t\),</span> <span style="white-space:nowrap">\(a(t) = v'(t) = 12t-6\),</span> so \(a(2) = 18\) m/s².</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(4, "Total amount from a rate of change", syllabus="3p.s7.AN20", checks=("total_from_rate",),
+               graph=("explorer", "rate", "s7_m3_f7"),
+               caption="Change the rate and move the end time <i>b</i>. The shaded area under the rate graph is the amount that has flowed in so far; the readout adds the starting amount.") %}
+  <ul>
+  <li>If you are given the rate at which a quantity changes (litres per minute, people per year, power in kW), the definite integral of the rate gives the <b>total change</b>: the area under the rate graph.</li>
+  <li>The amount at the end is the starting amount plus the total change.</li>
+  <li>The unit of the answer is the unit of the rate times the unit of time: litres per minute × minutes = litres, kW × hours = kWh.</li>
+  <li>The GDC calculates a definite integral directly. Use it for an exponential rate or a rate that is a fraction with <i>t</i> in the denominator. For a polynomial rate you can also find a primitive by hand.</li>
+  </ul>
+  <div class="s67-key">total change from <i>a</i> to <i>b</i> <span class="s67-nw">\(= \int_a^b r(t)\,dt\)</span><br>amount at <i>b</i> = amount at <i>a</i> + total change</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Water flows into a tank at \(r(t) = 20e^{-0.1t}\) litres per minute. The tank holds 50 L at <span style="white-space:nowrap">\(t = 0\).</span> How much water flows in during the first 30 minutes, and how much is in the tank then?</p>
+  <p>Total change \(= \int_0^{30}20e^{-0.1t}\,dt\approx 190\) L (GDC).</p>
+  <p>In the tank: \(50+190 = 240\) L.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the integral gives the change, not the amount. Add the starting amount if the question asks how much there is.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A tap fills a bath at \(r(t) = 2t+3\) litres per minute. How much water flows in from \(t = 0\) to \(t = 5\) minutes? 
+  <details class="s67-ans"><summary>Answer</summary>A primitive is <span style="white-space:nowrap">\(t^2+3t\):</span> \(25+15 = 40\) L.</details></li>
+  <li>A tank holds 300 L. Water flows out at \(r(t) = 50e^{-0.2t}\) litres per minute. How much is left after 10 minutes? 
+  <details class="s67-ans"><summary>Answer</summary>\(\int_0^{10}50e^{-0.2t}\,dt\approx 216.2\) L flows out (GDC), so about \(300-216.2 = 83.8\) L is left.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(5, "Volume of a solid of revolution", syllabus="3p.s7.AN20", checks=("cylinder_volume",),
+               graph=("explorer", "vol", "s7_m3_f7"),
+               caption="Choose a curve and move <i>a</i> and <i>b</i>. The shaded region turns around the <i>x</i>-axis; each end of the solid is a circle of radius <i>f</i>(<i>x</i>).") %}
+  <ul>
+  <li>When the region under the graph of <i>f</i>, from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>, is turned once around the <i>x</i>-axis, it makes a solid, such as a vase, a bowl or a glass.</li>
+  <li>The formula for its volume is given in the exam.</li>
+  <li>If you are asked for the volume:</li>
+  <li><b>Step 1:</b> square <i>f</i>(<i>x</i>).</li>
+  <li><b>Step 2:</b> integrate from <i>a</i> to <i>b</i>: by hand for a polynomial (expand first), or with the GDC.</li>
+  <li><b>Step 3:</b> multiply by π.</li>
+  </ul>
+  <div class="s67-key">\(V = \pi\int_a^b f(x)^2\,dx\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A lampshade: the line <span style="white-space:nowrap">\(y = 0.5x+1\),</span> <span style="white-space:nowrap">\(0\le x\le 4\),</span> is turned about the \(x\)-axis. Find the volume.</p>
+  <p>Step 1: \(f(x)^2 =\) \((0.5x+1)^2 =\) <span class="s67-nw">\(0.25x^2+x+1\).</span></p>
+  <p>Step 2: a primitive is <span style="white-space:nowrap">\(\frac{x^3}{12}+\frac{x^2}{2}+x\),</span> so \(\int_0^4 f(x)^2\,dx =\) \(\frac{64}{12}+8+4 =\) <span class="s67-nw">\(\frac{52}{3}\).</span></p>
+  <p>Step 3: \(V = \frac{52\pi}{3}\approx 54.5\) cubic units.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> square the whole of <span style="white-space:nowrap">\(f(x)\):</span> <span style="white-space:nowrap">\((0.5x+1)^2 = 0.25x^2+x+1\),</span> not <span style="white-space:nowrap">\(0.25x^2+1\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The line <span style="white-space:nowrap">\(y = 2\),</span> <span style="white-space:nowrap">\(0\le x\le 3\),</span> is turned about the \(x\)-axis. Find the volume. 
+  <details class="s67-ans"><summary>Answer</summary>\(V =\) \(\pi\int_0^3 4\,dx =\) \(12\pi\approx 37.7\) cubic units (a cylinder of radius 2 and length 3).</details></li>
+  <li>The line <span style="white-space:nowrap">\(y = x+1\),</span> <span style="white-space:nowrap">\(0\le x\le 2\),</span> is turned about the \(x\)-axis. Find the volume. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\((x+1)^2 = x^2+2x+1\);</span> \(\int_0^2(x^2+2x+1)\,dx =\) \(\frac{8}{3}+4+2 =\) <span class="s67-nw">\(\frac{26}{3}\),</span> so \(V = \frac{26\pi}{3}\approx 27.2\) cubic units.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(6, "Arc length: the length of a curve", syllabus="3p.s7.AN20", checks=("line_length",),
+               graph=("explorer", "arc", "s7_m3_f7"),
+               caption="Choose a graph, move the end <i>b</i> and add chords (straight pieces between points on the curve). Their total length gets closer to the arc length <i>L</i>.") %}
+  <ul>
+  <li>The length of the graph of <i>f</i> between two points is called its <b>arc length</b>. The formula is given in the exam.</li>
+  <li>If you are asked for the length of the graph of <i>f</i> from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>:</li>
+  <li><b>Step 1:</b> find the derivative <i>f</i>′(<i>x</i>).</li>
+  <li><b>Step 2:</b> put it into the formula in the box.</li>
+  <li><b>Step 3:</b> calculate the integral with the GDC.</li>
+  <li>Check: the curve is always at least as long as the straight line between its end points. For a straight line, the formula gives the same length as Pythagoras.</li>
+  </ul>
+  <div class="s67-key">\(L = \int_a^b\sqrt{1+f'(x)^2}\,dx\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find the length of \(y = x^2\) from \(x = 0\) to <span style="white-space:nowrap">\(x = 1\).</span></p>
+  <p>Step 1: <span style="white-space:nowrap">\(f'(x) = 2x\).</span> Step 2: <span style="white-space:nowrap">\(L = \int_0^1\sqrt{1+4x^2}\,dx\).</span> Step 3: with the GDC, <span style="white-space:nowrap">\(L\approx 1.479\).</span></p>
+  <p>Check: the straight line from \((0,0)\) to \((1,1)\) has length <span style="white-space:nowrap">\(\sqrt{2}\approx 1.414\),</span> a little less.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> square the derivative, not the function: use <span style="white-space:nowrap">\(1+f'(x)^2\),</span> not <span style="white-space:nowrap">\(1+f(x)^2\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the length of \(y = \frac{x^2}{2}\) from \(x = 0\) to <span style="white-space:nowrap">\(x = 2\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(f'(x) = x\),</span> so \(L = \int_0^2\sqrt{1+x^2}\,dx\approx 2.96\) (GDC).</details></li>
+  <li>Find the length of \(y = 3x+1\) from \(x = 0\) to <span style="white-space:nowrap">\(x = 2\),</span> and check with Pythagoras. 
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(f'(x) = 3\),</span> so \(L =\) \(\int_0^2\sqrt{10}\,dx =\) <span class="s67-nw">\(2\sqrt{10}\approx 6.32\).</span> Pythagoras from \((0,1)\) to <span style="white-space:nowrap">\((2,7)\):</span> \(\sqrt{4+36} =\) \(\sqrt{40} =\) <span class="s67-nw">\(2\sqrt{10}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Displacement and distance", syllabus="3p.s7.AN20") %}
+  <p>\(v(t) = 3t^2-12t+9\) m/s for <span style="white-space:nowrap">\(0\le t\le 4\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>When does the object change direction?</li>
+  <li><b class="pl">(b)</b>Find the displacement over <span style="white-space:nowrap">\([0,4]\).</span></li>
+  <li><b class="pl">(c)</b>Find the total distance travelled.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(t = 1\) s and \(t = 3\) s (b) 4 m (c) 12 m</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">displacement and distance with a change of direction</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(v = 3(t-1)(t-3) = 0\),</span> so \(t = 1\) or <span style="white-space:nowrap">\(t = 3\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Primitive <span style="white-space:nowrap">\(F(t) = t^3-6t^2+9t\):</span></p>
+  <div class="m">\(F(4)-F(0) = 64-96+36 = 4\) m</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(F(0) = 0\),</span> <span style="white-space:nowrap">\(F(1) = 4\),</span> <span style="white-space:nowrap">\(F(3) = 0\),</span> <span style="white-space:nowrap">\(F(4) = 4\):</span></p>
+  <div class="m">\(|F(1)-F(0)|\,+\) \(|F(3)-F(1)|\,+\) \(|F(4)-F(3)|\) \(= 4+4+4 = 12\) m</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(t = 1\) s and \(t = 3\) s (b) 4 m (c) 12 m</div>
+  <div class="s67-watch"><b>Watch out:</b> the distance travelled is never smaller than the size of the displacement; they are equal only if the object never changes direction.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Position from velocity", syllabus="3p.s7.AN20") %}
+  <p>\(v(t) = 6-2t\) m/s and \(s(0) = 5\) m.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span style="white-space:nowrap">\(s(t)\).</span></li>
+  <li><b class="pl">(b)</b>When is the object furthest forward, and what is its position then?</li>
+  <li><b class="pl">(c)</b>When is it back at its starting point again?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(s(t) = 5+6t-t^2\) (b) at \(t = 3\) s, at position 14 m (c) after 6 s</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">position from velocity</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A primitive of \(6-2t\) is <span style="white-space:nowrap">\(6t-t^2\),</span> so <span style="white-space:nowrap">\(s(t) = 6t-t^2+C\).</span></p></li>
+  <li>
+  <p>\(s(0) = 5\) gives <span style="white-space:nowrap">\(C = 5\):</span> <span style="white-space:nowrap">\(s(t) = 5+6t-t^2\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(v = 0\) at <span style="white-space:nowrap">\(t = 3\):</span></p>
+  <div class="m">\(s(3) = 5+18-9 = 14\) m</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(s(t) = 5\),</span> so <span style="white-space:nowrap">\(6t-t^2 = 0\),</span> so <span style="white-space:nowrap">\(t(6-t) = 0\):</span> \(t = 0\) (the start) or \(t = 6\) s.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(s(t) = 5+6t-t^2\) (b) at \(t = 3\) s, at position 14 m (c) after 6 s</div>
+  <div class="s67-watch"><b>Watch out:</b> “back at the start” means <span style="white-space:nowrap">\(s(t) = s(0) = 5\),</span> not <span style="white-space:nowrap">\(s = 0\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "From acceleration", syllabus="3p.s7.AN20") %}
+  <p>\(a(t) = 2t-6\) m/s² and \(v(0) = 8\) m/s.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span style="white-space:nowrap">\(v(t)\).</span></li>
+  <li><b class="pl">(b)</b>When does the object change direction?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(v(t) = t^2-6t+8\) (b) at 2 s and 4 s</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">velocity from acceleration</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A primitive of \(2t-6\) is <span style="white-space:nowrap">\(t^2-6t\),</span> so <span style="white-space:nowrap">\(v(t) = t^2-6t+C\).</span></p></li>
+  <li>
+  <p>\(v(0) = 8\) gives <span style="white-space:nowrap">\(C = 8\):</span> <span style="white-space:nowrap">\(v(t) = t^2-6t+8\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(v = (t-2)(t-4)\):</span> it changes sign at \(t = 2\) and <span style="white-space:nowrap">\(t = 4\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(v(t) = t^2-6t+8\) (b) at 2 s and 4 s</div>
+  <div class="s67-watch"><b>Watch out:</b> \(v = 0\) alone is not enough: check that \(v\) changes sign there.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "A falling stone", calc=True, syllabus="3p.s7.AN20") %}
+  <p>A stone is dropped from a height of 45 m (\(a = -9.8\) m/s², starting at rest).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(v(t)\) and the height <span style="white-space:nowrap">\(h(t)\).</span></li>
+  <li><b class="pl">(b)</b>When does it hit the ground, and at what speed?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span style="white-space:nowrap">\(v(t) = -9.8t\),</span> \(h(t) = 45-4.9t^2\) (b) after about 3.03 s, at about 29.7 m/s</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">free fall</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(v(t) = -9.8t\),</span> \(h(t) = 45-4.9t^2\)</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(45-4.9t^2 = 0\),</span> so \(t = \sqrt{45/4.9}\approx 3.03\) s.</p></li>
+  <li>
+  <p>\(|v| = 9.8\times\sqrt{45/4.9}\approx 29.7\) m/s</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span style="white-space:nowrap">\(v(t) = -9.8t\),</span> \(h(t) = 45-4.9t^2\) (b) after about 3.03 s, at about 29.7 m/s</div>
+  <div class="s67-watch"><b>Watch out:</b> “dropped” means <span style="white-space:nowrap">\(v(0) = 0\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Coasting", calc=True, syllabus="3p.s7.AN20") %}
+  <p>A car in neutral slows down with \(v(t) = 20e^{-0.5t}\) m/s.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the distance travelled in the first 4 seconds.</li>
+  <li><b class="pl">(b)</b>Use your GDC to find the distance travelled in the first 10 seconds and in the first 20 seconds. What do you notice?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) about 34.6 m (b) about 39.73 m and 40.00 m: the distance gets closer and closer to 40 m but never goes above it</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance with an exponential velocity</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A primitive (GDC) is <span style="white-space:nowrap">\(-40e^{-0.5t}\):</span></p>
+  <div class="m">\(\int_0^4 20e^{-0.5t}\,dt = \left[ -40e^{-0.5t}\right]_0^4\) \(= 40(1-e^{-2})\approx 34.6\) m</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>With the GDC: \(\int_0^{10}20e^{-0.5t}\,dt\approx 39.73\) m and \(\int_0^{20}20e^{-0.5t}\,dt\approx 40.00\) m.</p></li>
+  <li>
+  <p>After \(t\) seconds the distance is <span style="white-space:nowrap">\(40(1-e^{-0.5t})\),</span> and <span style="white-space:nowrap">\(e^{-0.5t}>0\),</span> so it is always less than 40 m (it approaches 40 m).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) about 34.6 m (b) about 39.73 m and 40.00 m: the distance gets closer and closer to 40 m but never goes above it</div>
+  <div class="s67-watch"><b>Watch out:</b> the primitive of \(e^{-0.5t}\) is <span style="white-space:nowrap">\(-2e^{-0.5t}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "A leak", calc=True, syllabus="3p.s7.AN20") %}
+  <p>Oil leaks from a tank at a rate of \(r(t) = \frac{50}{t+1}\) litres per hour. Find the amount lost in the first 9 hours.</p>
+  {% call S.reveal("Answers") %}<p>\(50\ln 10\approx 115\) litres</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">total amount from a rate of the form \(\dfrac{k}{t+1}\)</p>
+  <ol class="s67-steps">
+  <li>
+  <p>A primitive (GDC) is <span style="white-space:nowrap">\(50\ln(t+1)\):</span></p>
+  <div class="m">\(\int_0^9\frac{50}{t+1}\,dt = \left[ 50\ln(t+1)\right]_0^9\) \(= 50\ln 10\approx 115\) L</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(50\ln 10\approx 115\) litres</div>
+  <div class="s67-watch"><b>Watch out:</b> \(\ln 1 = 0\) at the lower bound.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Population growth", calc=True, syllabus="3p.s7.AN20") %}
+  <p>A town grows at a rate of \(P'(t) = 120e^{0.03t}\) people per year. By how much does the population increase in the first 10 years?</p>
+  {% call S.reveal("Answers") %}<p>about 1399 people</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">total change of a population</p>
+  <ol class="s67-steps">
+  <li>
+  <p>A primitive (GDC) is <span style="white-space:nowrap">\(4000e^{0.03t}\):</span></p>
+  <div class="m">\(\int_0^{10}120e^{0.03t}\,dt = \left[ 4000e^{0.03t}\right]_0^{10}\) \(= 4000(e^{0.3}-1)\approx 1399\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> about 1399 people</div>
+  <div class="s67-watch"><b>Watch out:</b> <span style="white-space:nowrap">\(120\div 0.03 = 4000\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Energy use", calc=True, syllabus="3p.s7.AN20") %}
+  <p>The power used by a factory is \(p(t) = -0.1t^2+2.4t+1\) kW, for \(0\le t\le 24\) hours. Find the energy used in a day.</p>
+  {% call S.reveal("Answers") %}<p>254.4 kWh</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">energy as the integral of power</p>
+  <ol class="s67-steps">
+  <li>
+  <div class="m">\(\int_0^{24}(-0.1t^2+2.4t+1)\,dt\) \(= \left[ -\frac{t^3}{30}+1.2t^2+t\right]_0^{24}\)</div>
+  <div class="m">\(= -460.8+691.2+24 = 254.4\) kWh</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> 254.4 kWh</div>
+  <div class="s67-watch"><b>Watch out:</b> kW × hours = kWh.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "A glass", calc=True, syllabus="3p.s7.AN20") %}
+  <p>The curve <span style="white-space:nowrap">\(y = e^{0.5x}\),</span> <span style="white-space:nowrap">\(0\le x\le 2\),</span> is turned about the \(x\)-axis. Use \(V = \pi\int_a^b f(x)^2\,dx\) to find the volume.</p>
+  {% call S.reveal("Answers") %}<p>\(\pi(e^2-1)\approx 20.1\) cubic units</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a volume of revolution</p>
+  <ol class="s67-steps">
+  <li>
+  <p><span style="white-space:nowrap">\(f(x)^2 = e^x\):</span></p>
+  <div class="m">\(V =\) \(\pi\int_0^2 e^x\,dx =\) \(\pi(e^2-1)\approx 20.1\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(\pi(e^2-1)\approx 20.1\) cubic units</div>
+  <div class="s67-watch"><b>Watch out:</b> <span style="white-space:nowrap">\((e^{0.5x})^2 = e^x\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Arc lengths", calc=True, syllabus="3p.s7.AN20") %}
+  <p>Use <span style="white-space:nowrap">\(L = \int_a^b\sqrt{1+f'(x)^2}\,dx\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the length of \(y = 2x\) from \(x = 0\) to <span style="white-space:nowrap">\(x = 3\),</span> and check with Pythagoras.</li>
+  <li><b class="pl">(b)</b>Find the length of \(y = \frac{x^3}{3}\) from \(x = 0\) to <span style="white-space:nowrap">\(x = 1\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(3\sqrt{5}\approx 6.71\) (b) about 1.089</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">arc length with the GDC</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(f'(x) = 2\):</span></p>
+  <div class="m">\(L =\) \(\int_0^3\sqrt{5}\,dx =\) \(3\sqrt{5}\approx 6.71\)</div></li>
+  <li>
+  <p>Pythagoras: from \((0,0)\) to <span style="white-space:nowrap">\((3,6)\):</span> \(\sqrt{9+36} =\) \(\sqrt{45} =\) <span class="s67-nw">\(3\sqrt{5}\).</span> ✓</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(f'(x) = x^2\):</span></p>
+  <div class="m">\(L = \int_0^1\sqrt{1+x^4}\,dx\approx 1.089\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(3\sqrt{5}\approx 6.71\) (b) about 1.089</div>
+  <div class="s67-watch"><b>Watch out:</b> square the derivative, not the function.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "A journey from data", syllabus="3p.s7.AN20 3p.s7.AN09") %}
+  <p>The speed of a car is recorded every 10 s:</p>
+  <table class="s67-data"><tbody>
+  <tr><th><i>t</i> (s)</th><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td></tr>
+  <tr><th><i>v</i> (m/s)</th><td>0</td><td>8</td><td>14</td><td>15</td><td>15</td><td>9</td><td>0</td></tr></tbody></table>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Use left rectangles of width 10 s to estimate the distance travelled.</li>
+  <li><b class="pl">(b)</b>Estimate the average speed.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) about 610 m (b) about 10.2 m/s</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">distance from data with left rectangles</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(10\times(0+8+14+15+15+9)\) \(= 610\) m</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\frac{610}{60}\approx 10.2\) m/s</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) about 610 m (b) about 10.2 m/s</div>
+  <div class="s67-watch"><b>Watch out:</b> each rectangle uses the speed at the start of its 10 s interval, so the last value (at 60 s) is not used.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a train between two stations", calc=True, syllabus="3p.s7.AN20") %}
+  <p>A train leaves a station and stops at the next one. Its velocity is \(v(t) = 0.01t(120-t)\) m/s for \(0\le t\le 120\) s.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the maximum speed and when it is reached.</li>
+  <li><b class="pl">(b)</b>Find the acceleration at \(t = 30\) s.</li>
+  <li><b class="pl">(c)</b>Find the distance between the two stations.</li>
+  <li><b class="pl">(d)</b>Find the average speed of the train.</li>
+  <li><b class="pl">(e)</b>Find the distance travelled in the first 30 seconds.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 36 m/s at \(t = 60\) s (b) 0.6 m/s² (c) 2880 m (d) 24 m/s (e) 450 m</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a complete motion model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span style="white-space:nowrap">\(v'(t) = 0.01(120-2t) = 0\),</span> so <span style="white-space:nowrap">\(t = 60\):</span></p>
+  <div class="m">\(v(60) =\) \(0.01\times 60\times 60 =\) \(36\) m/s</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(a(30) =\) \(v'(30) =\) \(0.01(120-60) =\) \(0.6\) m/s²</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\int_0^{120}0.01(120t-t^2)\,dt\) \(= 0.01\left[ 60t^2-\frac{t^3}{3}\right]_0^{120}\)</div>
+  <div class="m">\(= 0.01(864\,000-576\,000) =\) \(2880\) m</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(\frac{2880}{120} = 24\) m/s</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <div class="m">\(0.01\left[ 60t^2-\frac{t^3}{3}\right]_0^{30} =\) \(0.01(54\,000-9000) =\) \(450\) m</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 36 m/s at \(t = 60\) s (b) 0.6 m/s² (c) 2880 m (d) 24 m/s (e) 450 m</div>
+  <div class="s67-watch"><b>Watch out:</b> average speed = total distance ÷ total time, not the mean of the start and end speeds.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m3_f7",)) }}
+{% endblock %}

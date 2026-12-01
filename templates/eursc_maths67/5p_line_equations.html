@@ -1,0 +1,463 @@
+{#- 5p_line_equations: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V2_Equations_of_a_Line_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
+
+{{ S.hero("The vector, parametric, Cartesian and slope forms of the equation of a line, and how to move between them.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Writing the vector and parametric equations of a line", syllabus="5p.s6.GE01", checks=("point_on_line",),
+               graph=("explorer", "line_param", "s6_m5_v2"),
+               caption="Change <i>t</i> to move P along the line, and change the direction vector <i>u</i>. Choose “test (5, 4)” or “test (5, 2)” to see whether both equations give the same <i>t</i>.", open=True) %}
+  <ul>
+  <li>To write the equation of a line you need one point A of the line and a <b>direction vector</b> <span class="s67-nw">\(\vec{u}\):</span> a vector along the line (not the zero vector).</li>
+  <li>Every point P of the line is A plus a multiple of <span class="s67-nw">\(\vec{u}\).</span> The number <i>t</i> is the <b>parameter</b>: each value of <i>t</i> gives one point. <i>t</i> = 0 gives A, and a negative <i>t</i> gives a point on the other side of A.</li>
+  <li>If you are asked whether a point lies on the line: Step 1: put its <i>x</i>-coordinate into the <i>x</i>-equation and solve for <i>t</i>. Step 2: do the same with its <i>y</i>-coordinate. Step 3: the point is on the line only if both values of <i>t</i> are the same.</li>
+  <li>If you are asked for the point of the line with a given <i>x</i> (or <i>y</i>), solve that equation for <i>t</i>, then put this <i>t</i> into the other equation.</li>
+  </ul>
+  <div class="s67-key">
+  <div class="s67-kl">vector equation: <span class="s67-nw">\(\vec{r} = \vec{a}+t\,\vec{u}\),</span> <i>t</i> any real number, where \(\vec{r} = \vec{OP}\) and \(\vec{a} = \vec{OA}\)</div>
+  <div class="s67-kl">parametric equations: \(\begin{cases}x = a_1+t\,u_1 \\ y = a_2+t\,u_2\end{cases}\) for \(A(a_1,a_2)\) and \(\vec{u} = \left( \begin{array}{c}u_1 \\ u_2\end{array}\right)\)</div></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Through \(A(-1,1)\) with <span class="s67-nw">\(\vec{u} = \left( \begin{array}{c}2 \\ 1\end{array}\right)\):</span> \(\vec{r} = \left( \begin{array}{c}-1 \\ 1\end{array}\right) +t\left( \begin{array}{c}2 \\ 1\end{array}\right)\), so \(x = -1+2t\) and <span class="s67-nw">\(y = 1+t\).</span> With <span class="s67-nw">\(t = 2\):</span> the point <span class="s67-nw">\((3,3)\).</span></p>
+  <p>Is \((5,4)\) on this line? \(-1+2t = 5\) gives <span class="s67-nw">\(t = 3\),</span> and \(1+t = 4\) gives <span class="s67-nw">\(t = 3\).</span> The same <i>t</i>, so yes.</p>
+  <p>Is \((5,2)\) on it? \(-1+2t = 5\) gives <span class="s67-nw">\(t = 3\),</span> but \(1+t = 2\) gives <span class="s67-nw">\(t = 1\).</span> Different values, so no.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the equation is not unique. Another point of the line, or a multiple of <span class="s67-nw">\(\vec{u}\),</span> gives a different but equally correct equation. To compare two answers, test a point.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write parametric equations of the line through \(A(3,0)\) with direction vector <span class="s67-nw">\(\left( \begin{array}{c}-1 \\ 2\end{array}\right)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(x = 3-t\),</span> <span class="s67-nw">\(y = 0+2t = 2t\).</span></details></li>
+  <li>Decide whether \((1,4)\) lies on this line. 
+  <details class="s67-ans"><summary>Answer</summary>\(3-t = 1\) gives <span class="s67-nw">\(t = 2\),</span> and \(2t = 4\) gives <span class="s67-nw">\(t = 2\).</span> The same <i>t</i>, so yes.</details></li>
+  <li>Find the point of this line with <span class="s67-nw">\(y = -2\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(2t = -2\) gives <span class="s67-nw">\(t = -1\),</span> so <span class="s67-nw">\(x = 3-(-1) = 4\):</span> the point <span class="s67-nw">\((4,-2)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "Cartesian equation of a line: ax + by = c", syllabus="5p.s6.GE01", checks=("cartesian",),
+               graph=("explorer", "line_cartesian", "s6_m5_v2"),
+               caption="Change <i>a</i>, <i>b</i> and <i>c</i>, and move P along the line. Every point of the line makes <i>ax</i> + <i>by</i> equal to <i>c</i>, and the direction vector (−<i>b</i>, <i>a</i>) takes you from P to another point Q of the line.") %}
+  <ul>
+  <li>The <b>Cartesian equation</b> of a line has the form <i>ax</i> + <i>by</i> = <i>c</i>. A point lies on the line if its coordinates make the equation true.</li>
+  <li>If you are given parametric equations and asked for the Cartesian equation: Step 1: make <i>t</i> the subject of one equation. Step 2: put it into the other equation. Step 3: rearrange to the form <i>ax</i> + <i>by</i> = <i>c</i>.</li>
+  <li>If you are given <i>ax</i> + <i>by</i> = <i>c</i> and asked for a vector or parametric equation: Step 1: choose a value of <i>x</i> and work out <i>y</i>, to get one point. Step 2: use the direction vector in the box.</li>
+  <li data-origin="added">A <b>locus</b> is the set of all the points that satisfy a condition. For example, the points at equal distance from \(A(1,0)\) and \(B(3,2)\): \((x-1)^2+y^2 = (x-3)^2+(y-2)^2\) simplifies to <span class="s67-nw">\(x+y = 3\),</span> a line (the perpendicular bisector of [AB]).</li>
+  </ul>
+  <div class="s67-key">
+  <div class="s67-kl">\(ax+by = c\)</div>
+  <div class="s67-kl">direction vector: \(\left( \begin{array}{c}-b \\ a\end{array}\right)\)</div></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(x = 2+3t\),</span> <span class="s67-nw">\(y = -1+t\).</span> Step 1: <span class="s67-nw">\(t = y+1\).</span> Step 2: <span class="s67-nw">\(x = 2+3(y+1)\).</span> Step 3: <span class="s67-nw">\(x-3y = 5\).</span></p>
+  <p>Back again: in <span class="s67-nw">\(x-3y = 5\),</span> \(a = 1\) and <span class="s67-nw">\(b = -3\).</span> <i>x</i> = 5 gives <i>y</i> = 0, and the direction vector is <span class="s67-nw">\(\left( \begin{array}{c}3 \\ 1\end{array}\right)\).</span> So \(\vec{r} = \left( \begin{array}{c}5 \\ 0\end{array}\right) +t\left( \begin{array}{c}3 \\ 1\end{array}\right)\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> for the direction vector, swap <i>a</i> and <i>b</i> and change the sign of the first number. The vector \(\left( \begin{array}{c}a \\ b\end{array}\right)\) is not along the line.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find a Cartesian equation of the line <span class="s67-nw">\(x = 2+t\),</span> <span class="s67-nw">\(y = 1-3t\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(t = x-2\),</span> so <span class="s67-nw">\(y = 1-3(x-2) = 7-3x\),</span> that is <span class="s67-nw">\(3x+y = 7\).</span></details></li>
+  <li>Write a vector equation of the line <span class="s67-nw">\(2x-y = 4\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><i>x</i> = 2 gives <i>y</i> = 0. Here <span class="s67-nw">\(a = 2\),</span> <span class="s67-nw">\(b = -1\),</span> so the direction vector is <span class="s67-nw">\(\left( \begin{array}{c}1 \\ 2\end{array}\right)\):</span> \(\vec{r} = \left( \begin{array}{c}2 \\ 0\end{array}\right) +t\left( \begin{array}{c}1 \\ 2\end{array}\right)\).</details></li>
+  <li data-origin="added">Find the locus of the points at equal distance from \(O(0,0)\) and <span class="s67-nw">\(B(4,0)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(x^2+y^2 = (x-4)^2+y^2\) gives \(0 = -8x+16\), so the line <span class="s67-nw">\(x = 2\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Slope and y-intercept: y = mx + p, and horizontal and vertical lines", syllabus="5p.s6.GE01", checks=("slope",),
+               graph=("explorer", "line_slope", "s6_m5_v2"),
+               caption="Change <i>m</i> and <i>p</i>. The slope triangle shows 1 step right and <i>m</i> up (down when <i>m</i> is negative). Try <i>m</i> = 0: the line is horizontal.") %}
+  <ul>
+  <li>If the line is not vertical, make <i>y</i> the subject of its equation to write it as <i>y</i> = <i>mx</i> + <i>p</i>.</li>
+  <li><i>m</i> is the <b>slope</b> (also called the gradient): how far the line goes up for each step of 1 to the right (down if <i>m</i> is negative). <i>p</i> is the <b>y-intercept</b>: the line crosses the <i>y</i>-axis at (0, <i>p</i>).</li>
+  <li>If you know a direction vector, the slope is its second number divided by its first.</li>
+  <li>A horizontal line has an equation like <i>y</i> = 3: its slope is 0. A vertical line has an equation like <i>x</i> = 3: it has no slope and cannot be written as <i>y</i> = <i>mx</i> + <i>p</i>.</li>
+  <li>If you are asked where a line crosses the axes, put <i>y</i> = 0 to find the <b>x-intercept</b> and <i>x</i> = 0 to find the <i>y</i>-intercept.</li>
+  </ul>
+  <div class="s67-key">
+  <div class="s67-kl"><span class="s67-nw">\(y = mx+p\):</span> slope <i>m</i>, <i>y</i>-intercept <i>p</i></div>
+  <div class="s67-kl">direction vector: \(\left( \begin{array}{c}1 \\ m\end{array}\right)\)</div>
+  <div class="s67-kl">from a direction vector \(\left( \begin{array}{c}u_1 \\ u_2\end{array}\right)\) with <span class="s67-nw">\(u_1\ne 0\):</span> \(m = \dfrac{u_2}{u_1}\)</div></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(3x+2y = 8\):</span> <span class="s67-nw">\(2y = -3x+8\),</span> so <span class="s67-nw">\(y = -\frac{3}{2}x+4\).</span> The slope is \(-\frac{3}{2}\) and the <i>y</i>-intercept is 4.</p>
+  <p><i>y</i> = 0 gives <span class="s67-nw">\(3x = 8\),</span> so <span class="s67-nw">\(x = \frac{8}{3}\):</span> the line crosses the <i>x</i>-axis at <span class="s67-nw">\(\left( \frac{8}{3},0\right)\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> make <i>y</i> the subject first. The slope of \(3x+2y = 8\) is <span class="s67-nw">\(-\frac{3}{2}\),</span> not −3.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the slope of the line \(2x-5y = 10\) and the points where it crosses the axes. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(y = \frac{2}{5}x-2\):</span> slope <span class="s67-nw">\(\frac{2}{5}\).</span> It crosses the axes at \((5,0)\) and <span class="s67-nw">\((0,-2)\).</span></details></li>
+  <li>Find the slope of a line with direction vector <span class="s67-nw">\(\left( \begin{array}{c}4 \\ -6\end{array}\right)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(m = \frac{-6}{4} = -\frac{3}{2}\).</span></details></li>
+  <li>Write the equation of the vertical line through <span class="s67-nw">\((-2,3)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(x = -2\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Finding the line through two points", syllabus="5p.s6.GE01", checks=("two_points",),
+               graph=("explorer", "line_two_points", "s6_m5_v2"),
+               caption="Move B with its sliders and choose a form. The vector form always works. When B is straight above or below A, the line is vertical and has no slope.") %}
+  <ul>
+  <li>If you are given two points A and B, use A as the point and \(\vec{AB}\) as the direction vector.</li>
+  <li>If you need <i>y</i> = <i>mx</i> + <i>p</i> or <i>ax</i> + <i>by</i> = <i>c</i>: Step 1: find the slope <i>m</i> with the formula in the box. Step 2: put <i>m</i> and the coordinates of A into the second formula. Step 3: rearrange.</li>
+  <li>If A and B have the same <i>x</i>-coordinate, the line is vertical: its equation is <i>x</i> = that number. The vector equation still works.</li>
+  <li>Check your equation with the second point B.</li>
+  </ul>
+  <div class="s67-key">
+  <div class="s67-kl">\(\vec{r} = \vec{a}+t\,\vec{AB}\)</div>
+  <div class="s67-kl">slope: \(m = \dfrac{y_B-y_A}{x_B-x_A}\)</div>
+  <div class="s67-kl">line through A with slope <i>m</i>: \(y-y_A = m(x-x_A)\)</div></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span class="s67-nw">\(A(1,1)\),</span> <span class="s67-nw">\(B(4,3)\).</span> \(\vec{AB} = \left( \begin{array}{c}3 \\ 2\end{array}\right)\), so \(\vec{r} = \left( \begin{array}{c}1 \\ 1\end{array}\right) +t\left( \begin{array}{c}3 \\ 2\end{array}\right)\).</p>
+  <p><span class="s67-nw">\(m = \frac{3-1}{4-1} = \frac{2}{3}\),</span> so <span class="s67-nw">\(y-1 = \frac{2}{3}(x-1)\),</span> that is <span class="s67-nw">\(y = \frac{2}{3}x+\frac{1}{3}\).</span></p>
+  <p>Multiply by 3: <span class="s67-nw">\(3y = 2x+1\),</span> so <span class="s67-nw">\(2x-3y = -1\).</span> Check with B: <span class="s67-nw">\(2\cdot 4-3\cdot 3 = -1\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> subtract in the same order on the top and on the bottom: <span class="s67-nw">\(\dfrac{y_B-y_A}{x_B-x_A}\),</span> not <span class="s67-nw">\(\dfrac{y_B-y_A}{x_A-x_B}\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the equation <i>y</i> = <i>mx</i> + <i>p</i> of the line through \((2,5)\) and <span class="s67-nw">\((4,1)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(m = \frac{1-5}{4-2} = -2\).</span> <span class="s67-nw">\(y-5 = -2(x-2)\),</span> so <span class="s67-nw">\(y = -2x+9\).</span></details></li>
+  <li>Find the equation of the line through \((-1,2)\) and <span class="s67-nw">\((-1,-4)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>Both points have <i>x</i> = −1, so the line is vertical: <span class="s67-nw">\(x = -1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Vector equation", syllabus="5p.s6.GE01") %}
+  <p>The line <i>L</i> passes through \(A(2,-1)\) with direction vector <span class="s67-nw">\(\left( \begin{array}{c}3 \\ 4\end{array}\right)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write a vector equation and parametric equations of <i>L</i>.</li>
+  <li><b class="pl">(b)</b>Find the points of <i>L</i> with \(t = 1\) and <span class="s67-nw">\(t = -2\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> \(\vec{r} = \left( \begin{array}{c}2 \\ -1\end{array}\right) +t\left( \begin{array}{c}3 \\ 4\end{array}\right)\); <span class="s67-nw">\(x = 2+3t\),</span> \(y = -1+4t\) <b>(b)</b> \((5,3)\) and \((-4,-9)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">point and direction vector</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\vec{r} = \left( \begin{array}{c}2 \\ -1\end{array}\right) +t\left( \begin{array}{c}3 \\ 4\end{array}\right)\)</div></li>
+  <li>
+  <p>Parametric equations: <span class="s67-nw">\(x = 2+3t\),</span> <span class="s67-nw">\(y = -1+4t\).</span></p></li>
+  <li class="part">(b)</li>
+  <li class="alt">
+  <p><span class="s67-nw">\(t = 1\):</span> <span class="s67-nw">\(x = 2+3 = 5\),</span> <span class="s67-nw">\(y = -1+4 = 3\).</span> The point <span class="s67-nw">\((5,3)\).</span></p></li>
+  <li class="alt">
+  <p><span class="s67-nw">\(t = -2\):</span> <span class="s67-nw">\(x = 2-6 = -4\),</span> <span class="s67-nw">\(y = -1-8 = -9\).</span> The point <span class="s67-nw">\((-4,-9)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\vec{r} = \left( \begin{array}{c}2 \\ -1\end{array}\right) +t\left( \begin{array}{c}3 \\ 4\end{array}\right)\); <span class="s67-nw">\(x = 2+3t\),</span> \(y = -1+4t\) (b) \((5,3)\) and \((-4,-9)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "On the line?", syllabus="5p.s6.GE01") %}
+  <p>Consider the line \(L:~\vec{r} = \left( \begin{array}{c}1 \\ 3\end{array}\right) +t\left( \begin{array}{c}2 \\ -1\end{array}\right)\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Decide whether \((7,0)\) lies on <i>L</i>.</li>
+  <li><b class="pl">(b)</b>Decide whether \((3,1)\) lies on <i>L</i>.</li>
+  <li><b class="pl">(c)</b>Find the point of <i>L</i> with <span class="s67-nw">\(x = -5\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p>(a) yes (b) no (c) \((-5,6)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the same t in both equations</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Parametric equations of <i>L</i>: <span class="s67-nw">\(x = 1+2t\),</span> <span class="s67-nw">\(y = 3-t\).</span></p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p><i>x</i>: \(1+2t = 7\) gives <span class="s67-nw">\(t = 3\).</span></p></li>
+  <li>
+  <p><i>y</i>: \(3-t = 0\) gives <span class="s67-nw">\(t = 3\).</span></p></li>
+  <li>
+  <p>The same <i>t</i>, so \((7,0)\) lies on <i>L</i>.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>x</i>: \(1+2t = 3\) gives <span class="s67-nw">\(t = 1\).</span></p></li>
+  <li>
+  <p><i>y</i>: \(3-t = 1\) gives <span class="s67-nw">\(t = 2\).</span></p></li>
+  <li>
+  <p>Different values of <i>t</i>, so \((3,1)\) does not lie on <i>L</i>.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(1+2t = -5\) gives <span class="s67-nw">\(t = -3\).</span></p></li>
+  <li>
+  <p><span class="s67-nw">\(y = 3-(-3) = 6\).</span> The point <span class="s67-nw">\((-5,6)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) yes (b) no (c) \((-5,6)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "From parametric to Cartesian", syllabus="5p.s6.GE01") %}
+  <p>Find a Cartesian equation <i>ax</i> + <i>by</i> = <i>c</i> of each line.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b><span class="s67-nw">\(x = 1+2t\),</span> \(y = 3-t\)</li>
+  <li><b class="pl">(b)</b><span class="s67-nw">\(x = 4-3t\),</span> \(y = -2+6t\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(x+2y = 7\) (b) \(2x+y = 6\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">make t the subject and substitute</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>From the <i>y</i>-equation: <span class="s67-nw">\(t = 3-y\).</span></p></li>
+  <li>
+  <p>Put it into the <i>x</i>-equation: <span class="s67-nw">\(x = 1+2(3-y) = 7-2y\).</span></p></li>
+  <li>
+  <p>Rearrange: <span class="s67-nw">\(x+2y = 7\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>From the <i>x</i>-equation: <span class="s67-nw">\(3t = 4-x\),</span> so <span class="s67-nw">\(6t = 8-2x\).</span></p></li>
+  <li>
+  <p>Put it into the <i>y</i>-equation: <span class="s67-nw">\(y = -2+(8-2x) = 6-2x\).</span></p></li>
+  <li>
+  <p>Rearrange: <span class="s67-nw">\(2x+y = 6\).</span> Check with <span class="s67-nw">\(t = 0\),</span> the point <span class="s67-nw">\((4,-2)\):</span> <span class="s67-nw">\(8-2 = 6\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(x+2y = 7\) (b) \(2x+y = 6\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "From Cartesian to vector", syllabus="5p.s6.GE01") %}
+  <p>Write a vector equation of each line.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(3x-2y = 6\)</li>
+  <li><b class="pl">(b)</b>\(x+4y = 0\)</li>
+  <li><b class="pl">(c)</b>\(y = 5\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\vec{r} = \left( \begin{array}{c}2 \\ 0\end{array}\right) +t\left( \begin{array}{c}2 \\ 3\end{array}\right)\) (b) \(\vec{r} = \left( \begin{array}{c}0 \\ 0\end{array}\right) +t\left( \begin{array}{c}-4 \\ 1\end{array}\right)\) (c) \(\vec{r} = \left( \begin{array}{c}0 \\ 5\end{array}\right) +t\left( \begin{array}{c}1 \\ 0\end{array}\right)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">one point and the direction vector (−b, a)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><i>x</i> = 2 gives <span class="s67-nw">\(6-2y = 6\),</span> so <i>y</i> = 0: the point <span class="s67-nw">\((2,0)\).</span></p></li>
+  <li>
+  <p><span class="s67-nw">\(a = 3\),</span> <span class="s67-nw">\(b = -2\):</span> direction vector <span class="s67-nw">\(\left( \begin{array}{c}2 \\ 3\end{array}\right)\).</span></p></li>
+  <li>
+  <div class="m">\(\vec{r} = \left( \begin{array}{c}2 \\ 0\end{array}\right) +t\left( \begin{array}{c}2 \\ 3\end{array}\right)\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>x</i> = 0 gives <i>y</i> = 0: the line passes through the origin.</p></li>
+  <li>
+  <p><span class="s67-nw">\(a = 1\),</span> <span class="s67-nw">\(b = 4\):</span> direction vector <span class="s67-nw">\(\left( \begin{array}{c}-4 \\ 1\end{array}\right)\).</span></p></li>
+  <li>
+  <div class="m">\(\vec{r} = \left( \begin{array}{c}0 \\ 0\end{array}\right) +t\left( \begin{array}{c}-4 \\ 1\end{array}\right)\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(y = 5\) is a horizontal line through <span class="s67-nw">\((0,5)\),</span> so \(\left( \begin{array}{c}1 \\ 0\end{array}\right)\) is a direction vector.</p></li>
+  <li>
+  <div class="m">\(\vec{r} = \left( \begin{array}{c}0 \\ 5\end{array}\right) +t\left( \begin{array}{c}1 \\ 0\end{array}\right)\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\vec{r} = \left( \begin{array}{c}2 \\ 0\end{array}\right) +t\left( \begin{array}{c}2 \\ 3\end{array}\right)\) (b) \(\vec{r} = \left( \begin{array}{c}0 \\ 0\end{array}\right) +t\left( \begin{array}{c}-4 \\ 1\end{array}\right)\) (c) \(\vec{r} = \left( \begin{array}{c}0 \\ 5\end{array}\right) +t\left( \begin{array}{c}1 \\ 0\end{array}\right)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> other answers are also correct: any point of the line and any non-zero multiple of the direction vector.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Slope and intercepts", syllabus="5p.s6.GE01") %}
+  <p>Consider the line <span class="s67-nw">\(4x+2y = 6\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write the equation in the form <i>y</i> = <i>mx</i> + <i>p</i>.</li>
+  <li><b class="pl">(b)</b>Find the points where the line crosses the <i>x</i>-axis and the <i>y</i>-axis.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(y = -2x+3\) (b) \(\left( \frac{3}{2},0\right)\) and \((0,3)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">make y the subject</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(2y = -4x+6\),</span> so <span class="s67-nw">\(y = -2x+3\).</span></p></li>
+  <li class="part">(b)</li>
+  <li class="alt">
+  <p><i>y</i> = 0: <span class="s67-nw">\(-2x+3 = 0\),</span> so <span class="s67-nw">\(x = \frac{3}{2}\).</span> The line crosses the <i>x</i>-axis at <span class="s67-nw">\(\left( \frac{3}{2},0\right)\).</span></p></li>
+  <li class="alt">
+  <p><i>x</i> = 0: <i>y</i> = 3. The line crosses the <i>y</i>-axis at <span class="s67-nw">\((0,3)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(y = -2x+3\) (b) \(\left( \frac{3}{2},0\right)\) and \((0,3)\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Through two points", syllabus="5p.s6.GE01") %}
+  <p>Consider the points \(A(-1,4)\) and <span class="s67-nw">\(B(3,-4)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the slope of the line AB and its equation <span class="s67-nw">\(y = mx+p\).</span></li>
+  <li><b class="pl">(b)</b>Write a vector equation of the line AB.</li>
+  <li><b class="pl">(c)</b>Write its Cartesian equation <i>ax</i> + <i>by</i> = <i>c</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span class="s67-nw">\(m = -2\),</span> \(y = -2x+2\) (b) \(\vec{r} = \left( \begin{array}{c}-1 \\ 4\end{array}\right) +t\left( \begin{array}{c}4 \\ -8\end{array}\right)\) (c) \(2x+y = 2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">slope, then the three forms</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(m =\) \(\dfrac{-4-4}{3-(-1)} =\) \(\dfrac{-8}{4} =\) \(-2\)</div></li>
+  <li>
+  <p><span class="s67-nw">\(y-4 = -2(x+1)\),</span> so <span class="s67-nw">\(y = -2x+2\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\vec{AB} = \left( \begin{array}{c}4 \\ -8\end{array}\right)\).</p></li>
+  <li>
+  <div class="m">\(\vec{r} = \left( \begin{array}{c}-1 \\ 4\end{array}\right) +t\left( \begin{array}{c}4 \\ -8\end{array}\right)\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>From <span class="s67-nw">\(y = -2x+2\):</span> <span class="s67-nw">\(2x+y = 2\).</span> Check with B: <span class="s67-nw">\(2\cdot 3+(-4) = 2\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) <span class="s67-nw">\(m = -2\),</span> \(y = -2x+2\) (b) \(\vec{r} = \left( \begin{array}{c}-1 \\ 4\end{array}\right) +t\left( \begin{array}{c}4 \\ -8\end{array}\right)\) (c) \(2x+y = 2\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Lines through a point", syllabus="5p.s6.GE01") %}
+  <p>Find the equation of the line through \(P(3,-2)\) that is</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>parallel to the <i>x</i>-axis</li>
+  <li><b class="pl">(b)</b>parallel to the <i>y</i>-axis</li>
+  <li><b class="pl">(c)</b>also through \(Q(5,2)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(y = -2\) (b) \(x = 3\) (c) \(y = 2x-8\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">horizontal, vertical, two points</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A line parallel to the <i>x</i>-axis is horizontal: every point has the <i>y</i>-coordinate of P, so <span class="s67-nw">\(y = -2\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>A line parallel to the <i>y</i>-axis is vertical: every point has the <i>x</i>-coordinate of P, so <span class="s67-nw">\(x = 3\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(m =\) \(\dfrac{2-(-2)}{5-3} =\) \(\dfrac{4}{2} =\) \(2\)</div></li>
+  <li>
+  <p><span class="s67-nw">\(y+2 = 2(x-3)\),</span> so <span class="s67-nw">\(y = 2x-8\).</span> Check with Q: <span class="s67-nw">\(2\cdot 5-8 = 2\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(y = -2\) (b) \(x = 3\) (c) \(y = 2x-8\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Finding a parameter", syllabus="5p.s6.GE01") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>The point \((k,\,2k-1)\) lies on the line <span class="s67-nw">\(3x-y = 4\).</span> Find <i>k</i>.</li>
+  <li><b class="pl">(b)</b>The line through \((1,k)\) and \((4,7)\) has slope 2. Find <i>k</i>.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(k = 3\) (b) \(k = 1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">substitute, then solve for k</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Put \(x = k\) and \(y = 2k-1\) into the equation: <span class="s67-nw">\(3k-(2k-1) = 4\).</span></p></li>
+  <li>
+  <p><span class="s67-nw">\(k+1 = 4\),</span> so <span class="s67-nw">\(k = 3\).</span> Check: the point \((3,5)\) gives <span class="s67-nw">\(9-5 = 4\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\dfrac{7-k}{4-1} = 2\)</div></li>
+  <li>
+  <p><span class="s67-nw">\(7-k = 6\),</span> so <span class="s67-nw">\(k = 1\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(k = 3\) (b) \(k = 1\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "A line through two axis points", syllabus="5p.s6.GE01 5p.s6.GE02") %}
+  <p>The line <i>L</i> crosses the axes at \((4,0)\) and <span class="s67-nw">\((0,3)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <i>L</i> has equation <span class="s67-nw">\(3x+4y = 12\).</span></li>
+  <li><b class="pl">(b)</b>Find the area of the triangle formed by <i>L</i> and the axes.</li>
+  <li><b class="pl">(c)</b>Find the length of the part of <i>L</i> between the axes.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) both points make \(3x+4y = 12\) true (b) 6 (c) 5</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">check points, area, distance</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\((4,0)\):</span> <span class="s67-nw">\(3\cdot 4+4\cdot 0 = 12\).</span> <span class="s67-nw">\((0,3)\):</span> <span class="s67-nw">\(3\cdot 0+4\cdot 3 = 12\).</span></p></li>
+  <li>
+  <p>Both points make the equation true, and there is only one line through two points, so <i>L</i> is <span class="s67-nw">\(3x+4y = 12\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The triangle has a right angle at the origin, with sides 4 and 3 along the axes.</p></li>
+  <li>
+  <p>Area <span class="s67-nw">\(= \frac{1}{2}\cdot 4\cdot 3 = 6\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The length is the distance from \((4,0)\) to <span class="s67-nw">\((0,3)\):</span> <span class="s67-nw">\(\sqrt{4^2+3^2} = \sqrt{25} = 5\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) both points make \(3x+4y = 12\) true (b) 6 (c) 5</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "All four forms", syllabus="5p.s6.GE01") %}
+  <p>Consider the line <span class="s67-nw">\(y = \frac{1}{2}x-1\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give its slope and a direction vector.</li>
+  <li><b class="pl">(b)</b>Write its Cartesian equation <i>ax</i> + <i>by</i> = <i>c</i> with no fractions.</li>
+  <li><b class="pl">(c)</b>Write a vector equation and parametric equations of the line.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) slope <span class="s67-nw">\(\frac{1}{2}\),</span> direction vector \(\left( \begin{array}{c}2 \\ 1\end{array}\right)\) (b) \(x-2y = 2\) (c) \(\vec{r} = \left( \begin{array}{c}0 \\ -1\end{array}\right) +t\left( \begin{array}{c}2 \\ 1\end{array}\right)\); <span class="s67-nw">\(x = 2t\),</span> \(y = -1+t\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">slope form to Cartesian and vector</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The slope is <span class="s67-nw">\(\frac{1}{2}\).</span> A direction vector is <span class="s67-nw">\(\left( \begin{array}{c}1 \\ \frac{1}{2}\end{array}\right)\),</span> or 2 times it: <span class="s67-nw">\(\left( \begin{array}{c}2 \\ 1\end{array}\right)\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Multiply by 2: <span class="s67-nw">\(2y = x-2\),</span> so <span class="s67-nw">\(x-2y = 2\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><i>x</i> = 0 gives <i>y</i> = −1: the point <span class="s67-nw">\((0,-1)\).</span></p></li>
+  <li>
+  <div class="m">\(\vec{r} = \left( \begin{array}{c}0 \\ -1\end{array}\right) +t\left( \begin{array}{c}2 \\ 1\end{array}\right)\)</div></li>
+  <li>
+  <p>Parametric equations: <span class="s67-nw">\(x = 2t\),</span> <span class="s67-nw">\(y = -1+t\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) slope <span class="s67-nw">\(\frac{1}{2}\),</span> direction vector \(\left( \begin{array}{c}2 \\ 1\end{array}\right)\) (b) \(x-2y = 2\) (c) \(\vec{r} = \left( \begin{array}{c}0 \\ -1\end{array}\right) +t\left( \begin{array}{c}2 \\ 1\end{array}\right)\); <span class="s67-nw">\(x = 2t\),</span> \(y = -1+t\)</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "BAC-style: a triangle", syllabus="5p.s6.GE01 5p.s6.GE02") %}
+  <p>Consider the triangle with vertices <span class="s67-nw">\(A(-2,1)\),</span> \(B(4,3)\) and <span class="s67-nw">\(C(2,-3)\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the Cartesian equations of the lines AB and BC.</li>
+  <li><b class="pl">(b)</b>Find the equation of the median from C (the line through C and the midpoint M of [AB]).</li>
+  <li><b class="pl">(c)</b>The centroid G of the triangle is the point whose coordinates are the averages of the coordinates of A, B and C: \(G\left( \frac{x_A+x_B+x_C}{3},\frac{y_A+y_B+y_C}{3}\right)\). Show that G lies on the median from C.</li>
+  <li><b class="pl">(d)</b>Find the point where the line BC crosses the <i>x</i>-axis.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) AB: <span class="s67-nw">\(x-3y = -5\);</span> BC: \(3x-y = 9\) (b) \(5x+y = 7\) (c) \(G\left( \frac{4}{3},\frac{1}{3}\right)\) is on it: \(5\cdot\frac{4}{3}+\frac{1}{3} = 7\) (d) \((3,0)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">lines through two points, midpoint, checking a point</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li class="alt">
+  <p>AB: \(m =\) \(\frac{3-1}{4-(-2)} =\) \(\frac{2}{6} =\) <span class="s67-nw">\(\frac{1}{3}\).</span></p>
+  <p><span class="s67-nw">\(y-1 = \frac{1}{3}(x+2)\).</span> Multiply by 3: <span class="s67-nw">\(3y-3 = x+2\),</span> so <span class="s67-nw">\(x-3y = -5\).</span> Check with B: <span class="s67-nw">\(4-9 = -5\).</span></p></li>
+  <li class="alt">
+  <p>BC: \(m =\) \(\frac{-3-3}{2-4} =\) \(\frac{-6}{-2} =\) <span class="s67-nw">\(3\).</span></p>
+  <p><span class="s67-nw">\(y-3 = 3(x-4)\),</span> so <span class="s67-nw">\(y = 3x-9\),</span> that is <span class="s67-nw">\(3x-y = 9\).</span> Check with C: <span class="s67-nw">\(6+3 = 9\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(M\left( \frac{-2+4}{2},\frac{1+3}{2}\right) = (1,2)\).</p></li>
+  <li>
+  <p>CM: \(m =\) \(\frac{2-(-3)}{1-2} =\) \(\frac{5}{-1} =\) <span class="s67-nw">\(-5\).</span></p></li>
+  <li>
+  <p><span class="s67-nw">\(y-2 = -5(x-1)\),</span> so <span class="s67-nw">\(y = -5x+7\),</span> that is <span class="s67-nw">\(5x+y = 7\).</span> Check with C: <span class="s67-nw">\(10-3 = 7\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(G\left( \frac{-2+4+2}{3},\frac{1+3-3}{3}\right) = \left( \frac{4}{3},\frac{1}{3}\right)\).</p></li>
+  <li>
+  <p>\(5\cdot\frac{4}{3}+\frac{1}{3} =\) \(\frac{21}{3} =\) <span class="s67-nw">\(7\):</span> G makes the equation of the median true, so G lies on it.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Put \(y = 0\) into <span class="s67-nw">\(3x-y = 9\):</span> <span class="s67-nw">\(x = 3\).</span> The point <span class="s67-nw">\((3,0)\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) AB: <span class="s67-nw">\(x-3y = -5\);</span> BC: \(3x-y = 9\) (b) \(5x+y = 7\) (c) \(G\left( \frac{4}{3},\frac{1}{3}\right)\) is on it: \(5\cdot\frac{4}{3}+\frac{1}{3} = 7\) (d) \((3,0)\)</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_v2",)) }}
+{% endblock %}

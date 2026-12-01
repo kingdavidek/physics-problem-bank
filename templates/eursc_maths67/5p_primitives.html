@@ -1,0 +1,479 @@
+{#- 5p_primitives: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_I1_Primitives_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-amber s67-alt-teal">
+
+{{ S.hero("How to find a primitive: the family of primitives F + C, the table of primitives, the reverse chain rule, rewriting a function before you integrate, and finding velocity and position from the acceleration.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Primitives: undoing the derivative", syllabus="5p.s7.AN04", checks=("primitive_value",),
+               graph=("explorer", "family", "s7_m5_i1"),
+               caption="Move <i>C</i> to move the curve <i>y</i> = <i>x</i>³ − 3<i>x</i> + <i>C</i> up or down, and find the <i>C</i> that makes it pass through the point (1, 0). Move <i>x</i>: at the same <i>x</i>, all the curves have the same slope <i>f</i>(<i>x</i>) = 3<i>x</i>² − 3, because they are all primitives of <i>f</i>.", open=True) %}
+  <ul>
+  <li>A <b>primitive</b> of <i>f</i> (also called an antiderivative) is a function <i>F</i> whose derivative is <i>f</i>. For example, <i>x</i>² is a primitive of 2<i>x</i>.</li>
+  <li>If <i>F</i> is one primitive, every other primitive is <i>F</i> + <i>C</i>, where <i>C</i> is a constant: the graphs are the same curve moved up or down. The <b>indefinite integral</b> is this whole family (box).</li>
+  <li>If you are asked for the primitive with a given value, such as <i>F</i>(1) = 0: <b>Step 1:</b> find a primitive and add + <i>C</i>. <b>Step 2:</b> put in the given <i>x</i> and set the result equal to the given value. <b>Step 3:</b> solve for <i>C</i> and write <i>F</i>(<i>x</i>) with this <i>C</i>.</li>
+  <li>Always check a primitive by differentiating it. If you are asked to show that <i>F</i> is a primitive of <i>f</i>, this is the whole method: differentiate <i>F</i> and show that you get <i>f</i>.</li>
+  <li>If <i>F</i> contains an unknown number <i>k</i>, differentiate <i>F</i>, then make the terms in <i>x</i> and the constant terms equal to those of <i>f</i> (the second Try it below).</li>
+  </ul>
+  <div class="s67-key">\(F'(x) = f(x)\)  \(\int f(x)\,dx = F(x)+C\) (all the primitives of <i>f</i>)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find all the primitives of \(f(x) = 3x^2-4x+5,\) then the one with \(F(1) = 0.\)</p>
+  <p>Step 1: \(F(x) = x^3-2x^2+5x+C.\) Check: \(F'(x) = 3x^2-4x+5.\)</p>
+  <p>Step 2: \(F(1) = 1-2+5+C = 4+C,\) and this must equal 0.</p>
+  <p>Step 3: \(C = -4,\) so \(F(x) = x^3-2x^2+5x-4.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> write + <i>C</i> before you use the given value. Without it there is nothing to solve for.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the primitive <i>F</i> of \(f(x) = 4x^3-6x\) with \(F(2) = 1.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(F(x) = x^4-3x^2+C.\) \(F(2) =\) \(16-12+C =\) \(4+C =\) \(1,\) so \(C = -3\) and \(F(x) = x^4-3x^2-3.\)</details></li>
+  <li>Find <i>k</i> so that \(F(x) = (x+k)e^x\) is a primitive of \((x+5)e^x.\) 
+  <details class="s67-ans"><summary>Answer</summary>Product rule: \(F'(x) =\) \(e^x+(x+k)e^x =\) \((x+k+1)e^x.\) This equals \((x+5)e^x\) when \(k+1 = 5,\) so \(k = 4.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "The table of primitives", syllabus="5p.s7.AN04", checks=("table_primitive",),
+               graph=("explorer", "table", "s7_m5_i1"),
+               caption="Choose a row of the table and move <i>a</i>. The orange curve is the primitive <i>F</i> (with <i>C</i> = 0) and the teal curve is <i>f</i>. Move <i>x</i>: the slope of the tangent to <i>F</i> is always the value <i>f</i>(<i>x</i>), and the 1/<i>a</i> in <i>F</i> is what makes this work.") %}
+  <ul>
+  <li>Each row of the table is a derivative read backwards. In the table <i>a</i> ≠ 0, and the + <i>C</i> is left out.</li>
+  <li>Find a primitive of each term separately, and keep any number in front of a term (last line of the box).</li>
+  <li>Before you use the table, write roots and fractions with <i>x</i> in the bottom as powers of <i>x</i>. Split a fraction whose bottom is a single power of <i>x</i> into one fraction per term, and expand products of brackets (the second Try it below).</li>
+  <li>In each row with <i>ax</i> + <i>b</i>, the primitive is the one for <i>x</i>, divided by <i>a</i>. A root √(<i>ax</i> + <i>b</i>) is the power (<i>ax</i> + <i>b</i>)<sup>1/2</sup>.</li>
+  <li>A primitive of a product is not the product of the primitives. Expand the product first, or see the lesson on substitution and integration by parts.</li>
+  </ul>
+  <div class="s67-key">
+  <div class="s67-tscroll">
+  <table class="s67-data s67-prim"><tbody>
+  <tr><th>function</th><th>a primitive</th></tr>
+  <tr><td>\(x^n\) (\(n\ne-1\))</td><td>\(\dfrac{x^{n+1}}{n+1}\)</td></tr>
+  <tr><td>\(\dfrac{1}{x}\)</td><td>\(\ln|x|\)</td></tr>
+  <tr><td>\(e^{ax+b}\)</td><td>\(\dfrac{1}{a}e^{ax+b}\)</td></tr>
+  <tr><td>\(\cos(ax+b)\)</td><td>\(\dfrac{1}{a}\sin(ax+b)\)</td></tr>
+  <tr><td>\(\sin(ax+b)\)</td><td>\(-\dfrac{1}{a}\cos(ax+b)\)</td></tr>
+  <tr><td>\((ax+b)^n\) (\(n\ne-1\))</td><td>\(\dfrac{(ax+b)^{n+1}}{a(n+1)}\)</td></tr>
+  <tr><td>\(\dfrac{1}{ax+b}\)</td><td>\(\dfrac{1}{a}\ln|ax+b|\)</td></tr>
+  </tbody></table></div>
+  \(\int(\lambda f(x)+\mu g(x))\,dx\) \(= \lambda\int f(x)\,dx+\mu\int g(x)\,dx\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find a primitive of \(f(x) = \frac{4}{x^3}+\sqrt{x}-2e^{3x}\) for \(x>0.\)</p>
+  <p>Step 1: write the terms as powers: \(f(x) = 4x^{-3}+x^{1/2}-2e^{3x}.\)</p>
+  <p>Step 2: use the table on each term: \(4\cdot\frac{x^{-2}}{-2} = -\frac{2}{x^2},\) \(\frac{x^{3/2}}{3/2} = \frac{2}{3}x\sqrt{x}\) (because \(x^{3/2} = x\sqrt{x}\)), and \(-2\cdot\frac{1}{3}e^{3x} = -\frac{2}{3}e^{3x}.\)</p>
+  <p>Step 3: \(F(x) = -\frac{2}{x^2}+\frac{2}{3}x\sqrt{x}-\frac{2}{3}e^{3x}+C.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the power rule does not work for <i>n</i> = −1: a primitive of 1/<i>x</i> is ln|<i>x</i>|.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find a primitive of \(\frac{2}{x^4}+3\cos 2x.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(2x^{-4}\) gives \(2\cdot\frac{x^{-3}}{-3} = -\frac{2}{3x^3},\) and \(3\cos 2x\) gives \(\frac{3}{2}\sin 2x.\) A primitive is \(-\frac{2}{3x^3}+\frac{3}{2}\sin 2x.\)</details></li>
+  <li>Find a primitive of \(\frac{3x-2}{x^3}.\) 
+  <details class="s67-ans"><summary>Answer</summary>Split: \(\frac{3x}{x^3}-\frac{2}{x^3} = 3x^{-2}-2x^{-3}.\) A primitive is \(-\frac{3}{x}+\frac{1}{x^2}.\)</details></li>
+  <li>Find a primitive of \(\frac{1}{(2x+3)^2}.\) 
+  <details class="s67-ans"><summary>Answer</summary>\((2x+3)^{-2}\) with \(a = 2\) and \(n = -2\): \(\frac{(2x+3)^{-1}}{2\cdot(-1)} = -\frac{1}{2(2x+3)}.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Reverse chain rule: spotting u′ times a function of u", syllabus="5p.s7.AN04", checks=("reverse_chain",),
+               graph=("explorer", "revchain", "s7_m5_i1"),
+               caption="Choose a form and move <i>m</i>, the number in front of <i>x</i>. The readout writes the function as a number times <i>u</i>′ times a function of <i>u</i>, then reads off the primitive <i>F</i> (orange). Move <i>x</i>: the slope of <i>F</i> is always <i>f</i>(<i>x</i>) (teal).") %}
+  <ul>
+  <li>Use it when the function is a product or a fraction, and one part is (a number times) the derivative of an expression inside the other part.</li>
+  <li>If you are asked for a primitive of such a function: <b>Step 1:</b> find the inside expression <i>u</i> (in a bracket, a power, an exponent, a sine or cosine, or the bottom of a fraction). <b>Step 2:</b> differentiate it and check that <i>u</i>′ is there, apart from a number in front. <b>Step 3:</b> write the function as a number times one of the forms in the box, and read off the primitive. <b>Step 4:</b> check by differentiating.</li>
+  <li>In the ln form, write ln|<i>u</i>|. If <i>u</i> is always positive, as with <i>x</i>² + 4, you can leave out the absolute value.</li>
+  </ul>
+  <div class="s67-key">\(\int u'u^n\,dx = \frac{u^{n+1}}{n+1}+C\) (\(n\ne-1\))<br>\(\int\frac{u'}{u}\,dx = \ln|u|+C\)<br>\(\int u'e^u\,dx = e^u+C\)<br>\(\int u'\cos u\,dx = \sin u+C\)  \(\int u'\sin u\,dx = -\cos u+C\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find a primitive of (a) \(x(x^2+1)^3,\) (b) \(\tan x\) on \(]-\frac{\pi}{2},\frac{\pi}{2}[,\) (c) \(xe^{x^2}.\)</p>
+  <p>(a) \(u = x^2+1\) and \(u' = 2x.\) \(x(x^2+1)^3 = \frac{1}{2}\cdot 2x(x^2+1)^3,\) so a primitive is \(\frac{1}{2}\cdot\frac{(x^2+1)^4}{4} = \frac{(x^2+1)^4}{8}.\)</p>
+  <p>(b) \(\tan x = \frac{\sin x}{\cos x}.\) \(u = \cos x\) and \(u' = -\sin x,\) so \(\tan x = -\frac{u'}{u}.\) A primitive is \(-\ln(\cos x)\): here \(\cos x>0,\) so no absolute value is needed.</p>
+  <p>(c) \(u = x^2\) and \(u' = 2x.\) \(xe^{x^2} = \frac{1}{2}\cdot 2xe^{x^2},\) so a primitive is \(\frac{1}{2}e^{x^2}.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>u</i>′ must really be there. \(xe^{x^2}\) works, but \(e^{x^2}\) on its own has no primitive you can find with the table.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find a primitive of \(x^2(x^3+2)^4.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(u = x^3+2\) and \(u' = 3x^2,\) so \(x^2(x^3+2)^4 = \frac{1}{3}u'u^4.\) A primitive is \(\frac{1}{3}\cdot\frac{(x^3+2)^5}{5} = \frac{(x^3+2)^5}{15}.\)</details></li>
+  <li>Find a primitive of \(\sin x\cos^3 x.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(u = \cos x\) and \(u' = -\sin x,\) so \(\sin x\cos^3 x = -u'u^3.\) A primitive is \(-\frac{\cos^4 x}{4}.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Rewriting before you integrate: linear over linear, and sums of exponentials", syllabus="5p.s7.AN04", checks=("linear_over_linear",),
+               graph=("explorer", "linlin", "s7_m5_i1"),
+               caption="Move <i>a</i>, <i>b</i>, <i>c</i> and <i>d</i> to change <i>f</i>(<i>x</i>) = (<i>ax</i> + <i>b</i>)/(<i>cx</i> + <i>d</i>) (teal). The readout follows the three steps. The orange curve is the primitive on the side of the asymptote <i>x</i> = −<i>d</i>/<i>c</i> that you choose; on the left side the absolute value in ln|<i>cx</i> + <i>d</i>| is needed.") %}
+  <ul>
+  <li>Some functions are not in the table as they stand. Rewrite them first.</li>
+  <li>If you are asked for a primitive of (<i>ax</i> + <i>b</i>)/(<i>cx</i> + <i>d</i>): <b>Step 1:</b> write the top as a number times the bottom, plus a number <i>k</i>. <b>Step 2:</b> split the fraction into a number plus <i>k</i>/(<i>cx</i> + <i>d</i>). <b>Step 3:</b> use the table: the second part gives a logarithm, divided by <i>c</i>.</li>
+  <li>Write ln|<i>cx</i> + <i>d</i>|. If <i>cx</i> + <i>d</i> is positive on the interval, you can write ln(<i>cx</i> + <i>d</i>).</li>
+  <li>For λ(e<sup><i>ax</i></sup> + e<sup>−<i>ax</i></sup>), use the table on each term: the minus sign in e<sup>−<i>ax</i></sup> gives a minus sign in the primitive (box).</li>
+  </ul>
+  <div class="s67-key">\(\frac{ax+b}{cx+d} = \frac{a}{c}+\frac{k}{cx+d}\) with \(k = b-\frac{ad}{c}\)<br>\(\int\frac{k}{cx+d}\,dx = \frac{k}{c}\ln|cx+d|+C\)<br>\(\int\lambda(e^{ax}+e^{-ax})\,dx\) \(= \frac{\lambda}{a}(e^{ax}-e^{-ax})+C\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find a primitive of (a) \(\frac{3x-1}{x+2}\) on \(]-2,+\infty[,\) (b) \(e^{2x}+e^{-2x}.\)</p>
+  <p>(a) Step 1: \(3x-1 = 3(x+2)-7.\)</p>
+  <p>Step 2: \(\frac{3x-1}{x+2} = 3-\frac{7}{x+2}.\)</p>
+  <p>Step 3: a primitive is \(3x-7\ln(x+2)\): here \(x+2>0.\)</p>
+  <p>(b) \(e^{2x}\) gives \(\frac{1}{2}e^{2x}\) and \(e^{-2x}\) gives \(-\frac{1}{2}e^{-2x},\) so a primitive is \(\frac{1}{2}(e^{2x}-e^{-2x}).\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the number in front of <i>x</i> in the bottom divides: a primitive of \(\frac{4}{5x+1}\) is \(\frac{4}{5}\ln|5x+1|,\) not \(4\ln|5x+1|.\)</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find a primitive of \(\frac{x-2}{x+3}\) on \(]-3,+\infty[.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(x-2 = (x+3)-5,\) so \(\frac{x-2}{x+3} = 1-\frac{5}{x+3}.\) A primitive is \(x-5\ln(x+3).\)</details></li>
+  <li>Find a primitive of \(3(e^x+e^{-x}).\) 
+  <details class="s67-ans"><summary>Answer</summary>\(e^x\) gives \(e^x\) and \(e^{-x}\) gives \(-e^{-x},\) so a primitive is \(3(e^x-e^{-x}).\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(5, "Velocity and position from acceleration", syllabus="5p.s7.AN04", checks=("velocity_from_a",),
+               graph=("explorer", "motion", "s7_m5_i1"),
+               caption="Change the acceleration <i>a</i> and the starting velocity <i>v</i>(0), then move <i>t</i>. The readout finds <i>v</i>(<i>t</i>) and <i>s</i>(<i>t</i>) with <i>s</i>(0) = 0, and the time when the object is at rest. On the graph of <i>v</i>, the position <i>s</i>(<i>t</i>) is the shaded area, where area below the <i>t</i>-axis counts as negative (see the lesson on the definite integral).") %}
+  <ul>
+  <li>The velocity is the derivative of the position, and the acceleration is the derivative of the velocity.</li>
+  <li>To go back, use primitives: the velocity is a primitive of the acceleration, and the position is a primitive of the velocity.</li>
+  <li>Each primitive has its own constant. Find it from the starting value: <i>v</i>(0) for <i>v</i>(<i>t</i>), <i>s</i>(0) for <i>s</i>(<i>t</i>).</li>
+  <li>The object is at rest when <i>v</i>(<i>t</i>) = 0. If you are asked when it is at rest, solve <i>v</i>(<i>t</i>) = 0.</li>
+  <li>If you are asked what happens to the position in the long run, find the limit of <i>s</i>(<i>t</i>) as <i>t</i> tends to +∞. For example, <i>t</i> e<sup>−<i>t</i></sup> tends to 0, because e<sup>−<i>t</i></sup> goes to 0 faster than <i>t</i> grows (see the lesson on limits and compared growth).</li>
+  </ul>
+  <div class="s67-key">\(v(t) = s'(t)\)  \(a(t) = v'(t)\)<br><span style="white-space:nowrap">\(v(t) = \int a(t)\,dt,\)</span> with \(v(0)\) given<br><span style="white-space:nowrap">\(s(t) = \int v(t)\,dt,\)</span> with \(s(0)\) given</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> An object has acceleration \(a(t) = 2\) m/s², with \(v(0) = 3\) m/s and \(s(0) = 0.\) Find <i>v</i>(<i>t</i>), <i>s</i>(<i>t</i>) and the position after 4 s.</p>
+  <p>\(v(t) = 2t+C\) and \(v(0) = 3,\) so \(C = 3\) and \(v(t) = 2t+3.\)</p>
+  <p>\(s(t) = t^2+3t+C\) and \(s(0) = 0,\) so \(C = 0\) and \(s(t) = t^2+3t.\)</p>
+  <p>After 4 s: \(s(4) = 16+12 = 28\) m.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> there are two different constants. Find the one in <i>v</i>(<i>t</i>) from <i>v</i>(0) before you integrate again.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A particle has acceleration \(a(t) = 4-2t,\) with \(v(0) = 0\) and \(s(0) = 1\) (<i>t</i> in seconds). Find <i>v</i>(<i>t</i>) and <i>s</i>(<i>t</i>), and the time <i>t</i> &gt; 0 when it is at rest. 
+  <details class="s67-ans"><summary>Answer</summary>\(v(t) = 4t-t^2+C\) and \(v(0) = 0,\) so \(v(t) = 4t-t^2.\) \(s(t) = 2t^2-\frac{t^3}{3}+C\) and \(s(0) = 1,\) so \(s(t) = 2t^2-\frac{t^3}{3}+1.\) At rest: \(t(4-t) = 0,\) so \(t = 4\) s.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Powers", syllabus="5p.s7.AN04") %}
+  <p>Find a primitive of each function.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(6x^2-2x+1\)</li>
+  <li><b class="pl">(b)</b>\(\dfrac{1}{x^2}\)</li>
+  <li><b class="pl">(c)</b>\(3\sqrt{x}\)</li>
+  <li><b class="pl">(d)</b>\(\dfrac{5}{x}\) (\(x>0\))</li>
+  <li><b class="pl">(e)</b>\(\dfrac{x+1}{x^2}\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(2x^3-x^2+x\)</span> <span class="s67-gp">(b) \(-\frac{1}{x}\)</span> <span class="s67-gp">(c) \(2x\sqrt{x}\)</span> <span class="s67-gp">(d) \(5\ln x\)</span> <span class="s67-gp">(e) \(\ln|x|-\frac{1}{x}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">primitives of powers</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(2x^3-x^2+x+C\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\frac{1}{x^2} = x^{-2}\):</p>
+  <div class="m">\(-x^{-1}+C = -\frac{1}{x}+C\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(3\sqrt{x} = 3x^{1/2}\):</p>
+  <div class="m">\(3\cdot\frac{2}{3}x^{3/2}+C = 2x\sqrt{x}+C\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(5\ln x+C\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>\(\frac{x+1}{x^2} = \frac{1}{x}+x^{-2}\):</p>
+  <div class="m">\(\ln|x|-\frac{1}{x}+C\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(2x^3-x^2+x\)</span> <span class="s67-gp">(b) \(-\frac{1}{x}\)</span> <span class="s67-gp">(c) \(2x\sqrt{x}\)</span> <span class="s67-gp">(d) \(5\ln x\)</span> <span class="s67-gp">(e) \(\ln|x|-\frac{1}{x}\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the power rule fails for <i>n</i> = −1: 1/<i>x</i> gives ln|<i>x</i>|.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Exponential and trigonometric", syllabus="5p.s7.AN04") %}
+  <p>Find a primitive of each function.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(e^{2x}\)</li>
+  <li><b class="pl">(b)</b>\(3e^{-x}\)</li>
+  <li><b class="pl">(c)</b>\(\cos 3x\)</li>
+  <li><b class="pl">(d)</b>\(\sin(2x-1)\)</li>
+  <li><b class="pl">(e)</b>\(e^{x/2}+e^{-x/2}\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\frac{1}{2}e^{2x}\)</span> <span class="s67-gp">(b) \(-3e^{-x}\)</span> <span class="s67-gp">(c) \(\frac{1}{3}\sin 3x\)</span> <span class="s67-gp">(d) \(-\frac{1}{2}\cos(2x-1)\)</span> <span class="s67-gp">(e) \(2(e^{x/2}-e^{-x/2})\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">exponential and trigonometric primitives</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\frac{1}{2}e^{2x}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(-3e^{-x}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\frac{1}{3}\sin 3x\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(-\frac{1}{2}\cos(2x-1)\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <div class="m">\(2e^{x/2}-2e^{-x/2} = 2(e^{x/2}-e^{-x/2})\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\frac{1}{2}e^{2x}\)</span> <span class="s67-gp">(b) \(-3e^{-x}\)</span> <span class="s67-gp">(c) \(\frac{1}{3}\sin 3x\)</span> <span class="s67-gp">(d) \(-\frac{1}{2}\cos(2x-1)\)</span> <span class="s67-gp">(e) \(2(e^{x/2}-e^{-x/2})\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> divide by the number in front of <i>x</i>, do not multiply.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "A linear expression inside", syllabus="5p.s7.AN04") %}
+  <p>Find a primitive of each function.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\((2x+1)^5\)</li>
+  <li><b class="pl">(b)</b>\(\dfrac{1}{3x-2}\) (\(x>\frac{2}{3}\))</li>
+  <li><b class="pl">(c)</b>\(\sqrt{4x+1}\)</li>
+  <li><b class="pl">(d)</b>\(\dfrac{1}{(1-x)^2}\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\frac{(2x+1)^6}{12}\)</span> <span class="s67-gp">(b) \(\frac{1}{3}\ln(3x-2)\)</span> <span class="s67-gp">(c) \(\frac{1}{6}(4x+1)^{3/2}\)</span> <span class="s67-gp">(d) \(\frac{1}{1-x}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">primitives of functions of ax + b</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\frac{(2x+1)^6}{2\times 6} = \frac{(2x+1)^6}{12}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\frac{1}{3}\ln(3x-2)\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\frac{(4x+1)^{3/2}}{4\times\frac{3}{2}} = \frac{1}{6}(4x+1)^{3/2}\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\((1-x)^{-2}\) with \(a = -1\):</p>
+  <div class="m">\(\frac{(1-x)^{-1}}{(-1)(-1)} = \frac{1}{1-x}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\frac{(2x+1)^6}{12}\)</span> <span class="s67-gp">(b) \(\frac{1}{3}\ln(3x-2)\)</span> <span class="s67-gp">(c) \(\frac{1}{6}(4x+1)^{3/2}\)</span> <span class="s67-gp">(d) \(\frac{1}{1-x}\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> check (d) by differentiating: the two minus signs cancel.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Reverse chain rule", syllabus="5p.s7.AN04") %}
+  <p>Find a primitive of each function.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(2x(x^2-3)^4\)</li>
+  <li><b class="pl">(b)</b>\(\dfrac{x}{x^2+1}\)</li>
+  <li><b class="pl">(c)</b>\(x^2 e^{x^3}\)</li>
+  <li><b class="pl">(d)</b>\(\cos x\sin^2 x\)</li>
+  <li><b class="pl">(e)</b>\(\dfrac{\ln x}{x}\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\frac{(x^2-3)^5}{5}\)</span> <span class="s67-gp">(b) \(\frac{1}{2}\ln(x^2+1)\)</span> <span class="s67-gp">(c) \(\frac{1}{3}e^{x^3}\)</span> <span class="s67-gp">(d) \(\frac{1}{3}\sin^3 x\)</span> <span class="s67-gp">(e) \(\frac{1}{2}(\ln x)^2\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">spotting u′ times a function of u</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(u = x^2-3,\) \(u' = 2x\):</p>
+  <div class="m">\(\frac{(x^2-3)^5}{5}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(\frac{1}{2}\ln(x^2+1)\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(u = x^3,\) \(u' = 3x^2\):</p>
+  <div class="m">\(\frac{1}{3}e^{x^3}\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(u = \sin x,\) \(u' = \cos x\):</p>
+  <div class="m">\(\frac{1}{3}\sin^3 x\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>\(u = \ln x,\) \(u' = \frac{1}{x}\):</p>
+  <div class="m">\(\frac{1}{2}(\ln x)^2\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\frac{(x^2-3)^5}{5}\)</span> <span class="s67-gp">(b) \(\frac{1}{2}\ln(x^2+1)\)</span> <span class="s67-gp">(c) \(\frac{1}{3}e^{x^3}\)</span> <span class="s67-gp">(d) \(\frac{1}{3}\sin^3 x\)</span> <span class="s67-gp">(e) \(\frac{1}{2}(\ln x)^2\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> identify <i>u</i> first, then check that <i>u</i>′ is present.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Linear over linear", syllabus="5p.s7.AN04") %}
+  <p>Write each fraction as a number plus a fraction with a number on top, then find a primitive on an interval where the function is defined.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\dfrac{x+3}{x+1}\)</li>
+  <li><b class="pl">(b)</b>\(\dfrac{4x-1}{2x+1}\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(x+2\ln|x+1|\)</span> <span class="s67-gp">(b) \(2x-\frac{3}{2}\ln|2x+1|\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">dividing linear by linear</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\frac{x+3}{x+1} = 1+\frac{2}{x+1}\)</div></li>
+  <li>
+  <p>So a primitive is</p>
+  <div class="m">\(x+2\ln|x+1|\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(4x-1 = 2(2x+1)-3\):</p>
+  <div class="m">\(\frac{4x-1}{2x+1} = 2-\frac{3}{2x+1}\)</div></li>
+  <li>
+  <p>So a primitive is</p>
+  <div class="m">\(2x-\frac{3}{2}\ln|2x+1|\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(x+2\ln|x+1|\)</span> <span class="s67-gp">(b) \(2x-\frac{3}{2}\ln|2x+1|\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> divide by 2, the number in front of <i>x</i> in 2<i>x</i> + 1: \(-3\times\frac{1}{2} = -\frac{3}{2}\) in front of ln.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "A given value", syllabus="5p.s7.AN04") %}
+  <p>Find the primitive <i>F</i> of \(f(x) = 2e^{2x}-1\) with \(F(0) = 3.\)</p>
+  {% call S.reveal("Answers") %}<p>\(F(x) = e^{2x}-x+2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a primitive with a given value</p>
+  <ol class="s67-steps">
+  <li>
+  <div class="m">\(F(x) = e^{2x}-x+C\)</div></li>
+  <li>
+  <div class="m">\(F(0) = 1+C = 3,\) so \(C = 2\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(F(x) = e^{2x}-x+2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> e⁰ = 1, not 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Check by differentiating", syllabus="5p.s7.AN04") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(F(x) = x\ln x-x\) is a primitive of \(\ln x\) on \(]0,+\infty[.\)</li>
+  <li><b class="pl">(b)</b>Show that \(G(x) = (x-1)e^x\) is a primitive of \(xe^x.\)</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(F'(x) = \ln x\) ✓</span> <span class="s67-gp">(b) \(G'(x) = xe^x\) ✓</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">checking primitives by differentiating</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(F'(x) =\) \(1\cdot\ln x+x\cdot\frac{1}{x}-1 =\) \(\ln x\) ✓</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(G'(x) = e^x+(x-1)e^x = xe^x\) ✓</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(F'(x) = \ln x\) ✓</span> <span class="s67-gp">(b) \(G'(x) = xe^x\) ✓</span></div>
+  <div class="s67-watch"><b>Watch out:</b> differentiate <i>x</i> ln <i>x</i> with the product rule, and do not forget the −1 that comes from −<i>x</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "A curve from its slope", syllabus="5p.s7.AN04") %}
+  <p>A curve has slope \(3x^2-2\) at every point and passes through the point (1, 4). Find its equation.</p>
+  {% call S.reveal("Answers") %}<p>\(y = x^3-2x+5\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a curve from its slope and a point</p>
+  <ol class="s67-steps">
+  <li>
+  <div class="m">\(y = x^3-2x+C\)</div></li>
+  <li>
+  <div class="m">\(4 = 1-2+C,\) so \(C = 5\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(y = x^3-2x+5\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the slope is <i>y</i>′: integrate it to get <i>y</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Motion", syllabus="5p.s7.AN04") %}
+  <p>A particle has acceleration \(a(t) = 6t-4,\) with \(v(0) = 1\) and \(s(0) = 0\) (<i>t</i> in seconds).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <i>v</i>(<i>t</i>) and <i>s</i>(<i>t</i>).</li>
+  <li><b class="pl">(b)</b>Find the times when the particle is at rest.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(v(t) = 3t^2-4t+1,\) \(s(t) = t^3-2t^2+t\)</span> <span class="s67-gp">(b) \(t = \frac{1}{3}\) s and \(t = 1\) s</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">from acceleration to position</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(v(0) = 1\):</p>
+  <div class="m">\(v(t) = 3t^2-4t+1\)</div></li>
+  <li>
+  <p>\(s(0) = 0\):</p>
+  <div class="m">\(s(t) = t^3-2t^2+t\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(3t^2-4t+1 = (3t-1)(t-1) = 0,\) so \(t = \frac{1}{3}\) or \(t = 1\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(v(t) = 3t^2-4t+1,\) \(s(t) = t^3-2t^2+t\)</span> <span class="s67-gp">(b) \(t = \frac{1}{3}\) s and \(t = 1\) s</span></div>
+  <div class="s67-watch"><b>Watch out:</b> use <i>v</i>(0) for the first constant and <i>s</i>(0) for the second.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Find k", syllabus="5p.s7.AN04") %}
+  <p>Find <i>k</i> so that \(F(x) = (kx+1)e^{-x}\) is a primitive of \(f(x) = (1-2x)e^{-x}.\)</p>
+  {% call S.reveal("Answers") %}<p>\(k = 2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">finding a number by differentiating</p>
+  <ol class="s67-steps">
+  <li>
+  <div class="m">\(F'(x) =\) \(ke^{-x}-(kx+1)e^{-x} =\) \((k-1-kx)e^{-x}\)</div></li>
+  <li>
+  <p>Compare with \((1-2x)e^{-x}\): \(-k = -2\) and \(k-1 = 1.\)</p>
+  <div class="m">\(k = 2\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> \(k = 2\)</div>
+  <div class="s67-watch"><b>Watch out:</b> both coefficients must match: the one of <i>x</i> and the constant.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "BAC-style: primitives and a particle", syllabus="5p.s7.AN04 5p.s7.AN02") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(F(x) = -(x+2)e^{-x}\) is a primitive of \(f(x) = (x+1)e^{-x}.\)</li>
+  <li><b class="pl">(b)</b>Find the primitive <i>G</i> of <i>f</i> with \(G(0) = 0.\)</li>
+  <li><b class="pl">(c)</b>Find a primitive of \(g(x) = \dfrac{2x+3}{x+1}\) on \(]-1,+\infty[.\)</li>
+  <li><b class="pl">(d)</b>Find a primitive of \(h(x) = \dfrac{x}{(x^2+1)^2}.\)</li>
+  <li><b class="pl">(e)</b>A particle moves with velocity \(v(t) = (t+1)e^{-t}\) (m/s), starting at \(s(0) = 0.\) Find <i>s</i>(<i>t</i>) and the limit of <i>s</i>(<i>t</i>) as <i>t</i> tends to +∞. Say what this limit tells you about the position of the particle.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(F'(x) = f(x)\) ✓</span> <span class="s67-gp">(b) \(G(x) = 2-(x+2)e^{-x}\)</span> <span class="s67-gp">(c) \(2x+\ln(x+1)\)</span> <span class="s67-gp">(d) \(-\frac{1}{2(x^2+1)}\)</span> <span class="s67-gp">(e) \(s(t) =\) <span class="s67-nw">\(2-(t+2)e^{-t}\to 2\) m</span></span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">primitives of several types and a moving particle</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(F'(x) =\) \(-e^{-x}+(x+2)e^{-x} =\) \((x+1)e^{-x} =\) \(f(x)\) ✓</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(G(x) = -(x+2)e^{-x}+C\)</div></li>
+  <li>
+  <div class="m">\(G(0) = -2+C = 0,\) so \(C = 2\) and \(G(x) = 2-(x+2)e^{-x}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(\frac{2x+3}{x+1} = 2+\frac{1}{x+1}\)</div></li>
+  <li>
+  <p>So a primitive is</p>
+  <div class="m">\(2x+\ln(x+1)\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(u = x^2+1\): \(h(x) = \frac{1}{2}u'u^{-2}\):</p>
+  <div class="m">\(\frac{1}{2}\cdot\frac{u^{-1}}{-1} = -\frac{1}{2(x^2+1)}\)</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p><i>s</i> is the primitive of <i>v</i> with \(s(0) = 0\): by (b),</p>
+  <div class="m">\(s(t) = 2-(t+2)e^{-t}\)</div></li>
+  <li>
+  <div class="m">\(\lim_{t\to+\infty}(t+2)e^{-t} = 0,\) so \(s(t)\) tends to 2</div></li>
+  <li>
+  <p>The particle slows down and never goes beyond 2 m from its start.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(F'(x) = f(x)\) ✓</span> <span class="s67-gp">(b) \(G(x) = 2-(x+2)e^{-x}\)</span> <span class="s67-gp">(c) \(2x+\ln(x+1)\)</span> <span class="s67-gp">(d) \(-\frac{1}{2(x^2+1)}\)</span> <span class="s67-gp">(e) \(s(t) =\) <span class="s67-nw">\(2-(t+2)e^{-t}\to 2\) m</span></span></div>
+  <div class="s67-watch"><b>Watch out:</b> \((t+2)e^{-t}\) tends to 0 as <i>t</i> tends to +∞, because \(e^{-t}\) goes to 0 faster than <i>t</i> grows.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_i1",)) }}
+{% endblock %}

@@ -1,0 +1,536 @@
+{#- 5p_sums_of_terms: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_Q2_Sums_Consecutive_Terms_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-teal s67-alt-red">
+
+{{ S.hero("Adding up the terms of a sequence: sigma notation, the sums of arithmetic and geometric sequences, the limit of the sums of a geometric sequence, and totals in real situations such as savings plans.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Sigma notation: reading and writing a sum", syllabus="5p.s7.AL07", checks=("count_terms",),
+               graph=("explorer", "sigma", "s7_m5_q2"),
+               caption="Choose a formula for the terms and move <i>p</i> and <i>m</i>, the first and the last value of <i>k</i>. Each box is one term. Count the terms with <i>m</i> − <i>p</i> + 1 and check the sum.", open=True) %}
+  <ul>
+  <li>A sum of consecutive terms can be written with the Greek capital letter sigma, Σ. Under the Σ is the first value of <i>k</i>, on top the last value, and after it the formula <i>u</i><sub><i>k</i></sub> for the terms (box).</li>
+  <li>If you are asked how many terms a sum has, take the last value of <i>k</i>, subtract the first and add 1 (box).</li>
+  <li>If you are asked to write a sum in sigma notation: <b>Step 1:</b> find a formula <i>u</i><sub><i>k</i></sub> for the terms. <b>Step 2:</b> find the value of <i>k</i> for the first term and for the last term. <b>Step 3:</b> write the sum with Σ, from the first value of <i>k</i> to the last.</li>
+  <li>You can split a sum into two sums and take a constant factor out in front. A number <i>b</i> added in each of <i>n</i> terms gives <i>nb</i> (last line of the box).</li>
+  </ul>
+  <div class="s67-key">\({\displaystyle\sum_{k = p}^m u_k = }\) \(u_p+u_{p+1}+\cdots+u_m\)<br>number of terms: \(m-p+1\)<br>\({\displaystyle\sum_{k = 1}^n(a\,u_k+b) = }\) \(a\sum_{k = 1}^n u_k+nb\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> (a) Write out and compute \({\displaystyle\sum_{k = 1}^4(2k+1).}\)</p>
+  <p>(b) Write \(1+4+9+\cdots+100\) in sigma notation.</p>
+  <p>(c) How many terms does \({\displaystyle\sum_{k = 3}^{12}u_k}\) have?</p>
+  <p>(a) <i>k</i> = 1, 2, 3, 4 gives \(3+5+7+9 = 24.\)</p>
+  <p>(b) The terms are the squares \(k^2,\) from \(1^2\) to \(10^2\): the sum is \({\displaystyle\sum_{k = 1}^{10}k^2.}\)</p>
+  <p>(c) \(12-3+1 = 10\) terms.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> count both ends: from <i>k</i> = 3 to <i>k</i> = 12 there are 10 terms, not 9.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write \(4+7+10+\cdots+31\) in sigma notation. 
+  <details class="s67-ans"><summary>Answer</summary>The terms go up by 3, so \(u_k = 3k+1\) with <i>k</i> = 1 for the first term. \(3k+1 = 31\) gives \(k = 10\): the sum is \({\displaystyle\sum_{k = 1}^{10}(3k+1).}\)</details></li>
+  <li>How many terms does \({\displaystyle\sum_{k = 5}^{30}u_k}\) have? 
+  <details class="s67-ans"><summary>Answer</summary>\(30-5+1 = 26\) terms.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "The sum of consecutive terms of an arithmetic sequence", syllabus="5p.s7.AL07", checks=("arith_sum",),
+               graph=("explorer", "arsum", "s7_m5_q2"),
+               caption="Move the first term <i>u</i><sub>1</sub>, the common difference <i>d</i> and the number of terms <i>n</i>. Then choose \"add the copy upside down\": every column is first term + last term, so twice the sum is <i>n</i> × (first term + last term).") %}
+  <ul>
+  <li>The sum of consecutive terms of an arithmetic sequence is the number of terms times the average of the first and the last term (box).</li>
+  <li>If you are asked for a sum like 3 + 7 + 11 + … + 99: <b>Step 1:</b> find the common difference <i>d</i>. <b>Step 2:</b> find which term the last number is: solve first term + (<i>n</i> − 1)<i>d</i> = last term for <i>n</i>. This <i>n</i> is the number of terms. <b>Step 3:</b> use the formula in the box.</li>
+  <li>If the sum is written with Σ, split it (Key idea 1) and use the formula for 1 + 2 + … + <i>n</i> in the box (Example, part (c)).</li>
+  <li>If the sum is given and you must find <i>n</i>: write the sum of the first <i>n</i> terms in terms of <i>n</i>, then solve the equation or inequality for <i>n</i> (often a quadratic). <i>n</i> must be a whole number: check the sums on each side (Example, part (d)).</li>
+  </ul>
+  <div class="s67-key">\(S = (\text{number of terms})\times\) \(\dfrac{\text{first term}+\text{last term}}{2}\)<br>\({\displaystyle\sum_{k = 1}^n k = }\) \(1+2+\cdots+n =\) \(\dfrac{n(n+1)}{2}\)<br>\(u_n = u_1+(n-1)d\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> (a) Find \(1+2+\cdots+100.\)</p>
+  <p>(b) Find \(3+7+11+\cdots+99.\)</p>
+  <p>(c) Write \({\displaystyle\sum_{k = 1}^n(2k+3)}\) in terms of <i>n</i>.</p>
+  <p>(d) How many terms of \(2+4+6+\ldots\) are needed for the sum to exceed 300?</p>
+  <p>(a) \(100\times\dfrac{1+100}{2} = 5050.\)</p>
+  <p>(b) Step 1: \(d = 4.\) Step 2: \(99 = 3+4(n-1)\) gives \(n = 25\) terms.</p>
+  <p>Step 3: \(S =\) \(25\times\dfrac{3+99}{2} =\) \(25\times 51 =\) \(1275.\)</p>
+  <p>(c) \({\displaystyle 2\sum_{k = 1}^n k+3n = }\) \(2\times\dfrac{n(n+1)}{2}+3n =\) \(n^2+4n.\)</p>
+  <p>(d) The sum of the first <i>n</i> terms is \(n\times\dfrac{2+2n}{2} = n(n+1).\)</p>
+  <p>\(n(n+1)>300\): the positive solution of \(n^2+n-300 = 0\) is \(n\approx 16.8.\)</p>
+  <p>Check: \(16\times 17 = 272\) and \(17\times 18 = 306.\) So 17 terms are needed.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> find the number of terms first: 3, 7, …, 99 has 25 terms, not 99 ÷ 4.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(5+8+11+\cdots+65.\) 
+  <details class="s67-ans"><summary>Answer</summary>\(d = 3\), and \(65 = 5+3(n-1)\) gives \(n = 21.\) \(S =\) \(21\times\dfrac{5+65}{2} =\) \(735.\)</details></li>
+  <li>How many terms of \(1+2+3+\ldots\) give the sum 210? 
+  <details class="s67-ans"><summary>Answer</summary>\(\dfrac{n(n+1)}{2} = 210,\) so \(n^2+n-420 = 0\) and \((n-20)(n+21) = 0.\) A number of terms is positive: \(n = 20.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "The sum of consecutive terms of a geometric sequence", syllabus="5p.s7.AL07", checks=("geom_sum",),
+               graph=("explorer", "geosum", "s7_m5_q2"),
+               caption="Move the first term <i>u</i><sub>1</sub>, the common ratio <i>q</i> and the target. The dots are the sums <i>S</i><sub><i>n</i></sub>. The readout uses the formula and logarithms to find the first <i>n</i> for which the sum passes the target.") %}
+  <ul>
+  <li>For a geometric sequence with common ratio <i>q</i> (not 1), use the formula in the box. You need the first term, <i>q</i> and the number of terms <i>n</i>.</li>
+  <li>If <i>q</i> is greater than 1, the second form in the box avoids negative signs. If <i>q</i> = 1, every term is the same, so the sum is <i>n</i> × first term.</li>
+  <li>Count the terms carefully: from <i>u</i><sub>0</sub> to <i>u</i><sub><i>n</i></sub> there are <i>n</i> + 1 terms.</li>
+  <li>If you are asked how many terms are needed for the sum to pass a value: <b>Step 1:</b> write the sum of <i>n</i> terms with the formula, greater than the value. <b>Step 2:</b> rearrange to get <i>q</i><sup><i>n</i></sup> on its own. <b>Step 3:</b> take ln of both sides and divide by ln <i>q</i>, as in the lesson on arithmetic and geometric sequences (if <i>q</i> &lt; 1, ln <i>q</i> is negative and the inequality reverses). <b>Step 4:</b> round up to the next whole number.</li>
+  </ul>
+  <div class="s67-key">\(S_n = \text{first term}\times\dfrac{1-q^n}{1-q}\)  (<i>n</i> terms, <i>q</i> ≠ 1)<br>or \(S_n = \text{first term}\times\dfrac{q^n-1}{q-1}\)<br>if \(q = 1\): \(S_n = n\times \text{first term}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> (a) Find \(3+6+12+\cdots+3\times 2^9.\)</p>
+  <p>(b) How many terms of \(5+10+20+\ldots\) are needed for the sum to exceed 10 000?</p>
+  <p>(a) First term 3, \(q = 2\), 10 terms (powers \(2^0\) to \(2^9\)).</p>
+  <p>\(S =\) \(3\times\dfrac{2^{10}-1}{2-1} =\) \(3\times 1023 =\) \(3069.\)</p>
+  <p>(b) Step 1: \(S_n =\) \(5\times\dfrac{2^n-1}{2-1} =\) \(5(2^n-1).\) We need \(5(2^n-1)>10\,000.\)</p>
+  <p>Step 2: \(2^n-1>2000,\) so \(2^n>2001.\)</p>
+  <p>Step 3: \(n>\dfrac{\ln 2001}{\ln 2}\approx 10.97.\) Step 4: 11 terms.</p>
+  <p>Check: \(S_{10} = 5115\) and \(S_{11} = 10\,235.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> count the terms: from 2<sup>0</sup> to 2<sup>9</sup> there are 10 terms, not 9.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(2+6+18+\cdots+2\times 3^5.\) 
+  <details class="s67-ans"><summary>Answer</summary>First term 2, \(q = 3\), 6 terms (powers \(3^0\) to \(3^5\)): \(2\times\dfrac{3^6-1}{3-1} = 728.\)</details></li>
+  <li>Find the sum of the first 8 terms of \(40,~20,~10,~\ldots\) 
+  <details class="s67-ans"><summary>Answer</summary>\(q = \dfrac{1}{2}\): \(40\times\dfrac{1-0.5^8}{1-0.5} =\) \(80\times\dfrac{255}{256} =\) \(79.6875.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "The limit of the sums of a geometric sequence", syllabus="5p.s7.AL07 5p.s7.AL06", checks=("sum_limit",),
+               graph=("explorer", "geolim", "s7_m5_q2"),
+               caption="Move <i>q</i> and <i>n</i> and watch the sums <i>S</i><sub><i>n</i></sub>. When <i>q</i> is between −1 and 1 they get closer and closer to the dashed line, first term ÷ (1 − <i>q</i>). Try <i>q</i> = 1, <i>q</i> = −1 and values beyond: then the sums have no finite limit.") %}
+  <ul>
+  <li>The sums <i>S</i><sub>1</sub>, <i>S</i><sub>2</sub>, <i>S</i><sub>3</sub>, … form a new sequence: <i>S</i><sub><i>n</i></sub> is the sum of the first <i>n</i> terms.</li>
+  <li>If the common ratio <i>q</i> is between −1 and 1, <i>q</i><sup><i>n</i></sup> tends to 0. So the sums get closer and closer to first term ÷ (1 − <i>q</i>). This number is the limit of the sums (box).</li>
+  <li>If <i>q</i> is 1 or more, or −1 or less, the sums have no finite limit (when the first term is not 0).</li>
+  <li>If you are asked to write a recurring decimal as a fraction: <b>Step 1:</b> write it as a sum, for example 0.777… = 0.7 + 0.07 + 0.007 + …. <b>Step 2:</b> find the first term and <i>q</i>. <b>Step 3:</b> use the box.</li>
+  </ul>
+  <div class="s67-key">if \(-1&lt;q&lt;1\): \({\displaystyle\lim_{n\to+\infty}S_n = \frac{\text{first term}}{1-q}}\)<br>otherwise: the sums have no finite limit</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> (a) Find the limit of the sums \(0.3+0.03+0.003+\ldots\)</p>
+  <p>(b) Write 0.272727… as a fraction.</p>
+  <p>(a) First term 0.3, \(q = 0.1\), between −1 and 1: the limit is \(\dfrac{0.3}{1-0.1} =\) \(\dfrac{0.3}{0.9} =\) \(\dfrac{1}{3}.\)</p>
+  <p>(b) Step 1: \(0.272727\ldots= 0.27+0.0027+\ldots\) Step 2: first term 0.27, \(q = 0.01.\)</p>
+  <p>Step 3: \(\dfrac{0.27}{1-0.01} =\) \(\dfrac{0.27}{0.99} =\) \(\dfrac{27}{99} =\) \(\dfrac{3}{11}.\)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> with <i>q</i> negative, 1 − <i>q</i> is bigger than 1: for <span style="white-space:nowrap"><i>q</i> = −0.5</span>, <span style="white-space:nowrap">1 − <i>q</i> = 1.5</span>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the limit of the sums \(6+2+\dfrac{2}{3}+\ldots\) 
+  <details class="s67-ans"><summary>Answer</summary>\(q = \dfrac{1}{3}\), between −1 and 1: \(\dfrac{6}{1-\frac{1}{3}} =\) \(\dfrac{6}{\frac{2}{3}} =\) \(9.\)</details></li>
+  <li>Write 0.363636… as a fraction. 
+  <details class="s67-ans"><summary>Answer</summary>\(0.36+0.0036+\ldots\): first term 0.36, \(q = 0.01\): \(\dfrac{0.36}{0.99} =\) \(\dfrac{36}{99} =\) \(\dfrac{4}{11}.\)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
+{% call S.idea(5, "Totals over several periods: arithmetic or geometric?", syllabus="5p.s7.AL07 5p.s7.AL08", checks=("which_total",)) %}
+  <ul>
+  <li>A total over several periods is a sum of consecutive terms. The same amount added each period gives an arithmetic sum; the same percentage each period gives a geometric sum (box).</li>
+  <li>If you are asked when an arithmetic total and a geometric total compare (which is bigger, or when one first passes the other), make a table of values on the calculator and find the first period where the order changes.</li>
+  <li>If you are not sure, write the first few terms: they show the first term, <i>q</i> and the number of terms.</li>
+  </ul>
+  <div class="s67-key">same amount added each period: arithmetic sum (Key idea 2)<br>same percentage each period (interest, growth): geometric sum (Key idea 3)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> Wage A starts at 2000 € a month and rises by 40 € each month; wage B starts at 2000 € and rises by 2 % each month. Compare the totals over 12 months.</p>
+  <p>A is arithmetic: the last wage is <span class="s67-nw">\(2000+11\times 40 = 2440\) €,</span> so the total is <span class="s67-nw">\(12\times\dfrac{2000+2440}{2} = 26\,640\) €.</span></p>
+  <p>B is geometric: <span class="s67-nw">\(2000\times\dfrac{1.02^{12}-1}{0.02}\approx 26\,824\) €.</span> B pays more over the year.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a geometric total can start smaller and still overtake: check later periods too, not only the first ones.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A monthly wage starts at 2000 € and rises by 50 € each month. Find the total paid in the first 12 months. 
+  <details class="s67-ans"><summary>Answer</summary>Arithmetic: the last wage is \(2000+11\times 50 = 2550\) €. \(S =\) \(12\times\dfrac{2000+2550}{2} =\) \(27\,300\) €.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, second part -#}
+{% call S.idea(6, "Savings plans: deposits that earn interest", syllabus="5p.s7.AL07 5p.s7.AL08", checks=("savings_total",),
+               graph=("explorer", "savings", "s7_m5_q2"),
+               caption="Move the deposit <i>P</i>, the rate <i>t</i> and the number of years <i>n</i>. Each bar is one deposit with its interest, the oldest on the left. The total is a geometric sum with first term <i>P</i> × <i>q</i>.") %}
+  <ul>
+  <li>A rate of <i>t</i> % per period gives the common ratio <i>q</i> = 1 + <i>t</i>/100 (see the lesson on arithmetic and geometric sequences). With a rate per month, <i>n</i> counts months.</li>
+  <li>If you are asked for the value of a savings plan (the same deposit at the start of each period): <b>Step 1:</b> each deposit earns interest for the number of periods it stays in the account: write what the last and the first deposit are worth at the end. <b>Step 2:</b> the total is a geometric sum: find its first term, <i>q</i> and the number of terms. <b>Step 3:</b> use the formula of Key idea 3.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">deposit <i>P</i> at the start of each period, rate <i>t</i> %, <span class="s67-nw">\(q = 1+\frac{t}{100}\):</span><br>total after <i>n</i> periods <span class="s67-nw">\(= Pq\times\dfrac{q^n-1}{q-1}\)</span></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> 1000 € is deposited at the start of each year in an account paying 5 % a year. Find the total after 10 years, and when it first exceeds 20 000 €.</p>
+  <p>Step 1: \(q = 1.05.\) After 10 years the last deposit is worth \(1000\times 1.05\) € and the first \(1000\times 1.05^{10}\) €.</p>
+  <p>Step 2: geometric sum: first term 1050, \(q = 1.05\), 10 terms.</p>
+  <p>Step 3: \(S_{10} =\) \(1050\times\dfrac{1.05^{10}-1}{0.05}\approx\) \(13\,206.79\) €.</p>
+  <p>When: \(1050\times\dfrac{1.05^n-1}{0.05}>20\,000,\) so \(1.05^n>\dfrac{41}{21}\approx 1.952.\)</p>
+  <p>\(n>\dfrac{\ln(41/21)}{\ln 1.05}\approx 13.7.\) Round up: after 14 years.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a deposit made at the start of a period earns interest for that period too.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>200 € is deposited at the start of each year at 3 % a year. Find the total after 5 years. 
+  <details class="s67-ans"><summary>Answer</summary>First term \(200\times 1.03 = 206\), \(q = 1.03\), 5 terms: \(206\times\dfrac{1.03^5-1}{0.03}\approx 1093.68\) €.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Sigma notation", syllabus="5p.s7.AL07") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write \(2+5+8+\cdots+62\) in sigma notation.</li>
+  <li><b class="pl">(b)</b>Write \(1+3+9+\cdots+729\) in sigma notation.</li>
+  <li><b class="pl">(c)</b>Compute \({\displaystyle\sum_{k = 2}^5 k^2.}\)</li>
+  <li><b class="pl">(d)</b>How many terms does \({\displaystyle\sum_{k = 4}^{20}u_k}\) have?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \({\displaystyle\sum_{k = 1}^{21}(3k-1)}\) (b) \({\displaystyle\sum_{k = 0}^6 3^k}\) (c) 54 (d) 17</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sigma notation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Arithmetic, \(d = 3\): general term \(3k-1\). \(3k-1 = 62\) gives \(k = 21\):</p>
+  <div class="m">\({\displaystyle\sum_{k = 1}^{21}(3k-1)}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Powers of 3 from \(3^0\) to \(3^6 = 729\):</p>
+  <div class="m">\({\displaystyle\sum_{k = 0}^6 3^k}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(4+9+16+25 = 54\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <div class="m">\(20-4+1 = 17\) terms</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \({\displaystyle\sum_{k = 1}^{21}(3k-1)}\) (b) \({\displaystyle\sum_{k = 0}^6 3^k}\) (c) 54 (d) 17</div>
+  <div class="s67-watch"><b>Watch out:</b> from <i>k</i> = 4 to <i>k</i> = 20 there are 17 terms, not 16.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "An arithmetic sum", syllabus="5p.s7.AL07") %}
+  <p>An arithmetic sequence has first term \(u_1 = 7\) and common difference \(d = -3.\) \(S_n = u_1+u_2+\cdots+u_n\) is the sum of the first <i>n</i> terms.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(S_{10}.\)</li>
+  <li><b class="pl">(b)</b>Show that \(S_n = \dfrac{n(17-3n)}{2}.\)</li>
+  <li><b class="pl">(c)</b>Find the smallest <i>n</i> for which \(S_n\) is negative.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(-65\) (b) shown (c) \(n = 6\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the sum of an arithmetic sequence</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(u_{10} = 7-27 = -20\):</p>
+  <div class="m">\(S_{10} =\) \(10\times\dfrac{7+(-20)}{2} =\) \(-65\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(u_n = 7-3(n-1) = 10-3n\):</p>
+  <div class="m">\(S_n =\) \(n\times\dfrac{7+10-3n}{2} =\) \(\dfrac{n(17-3n)}{2}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(n>0\), so \(S_n&lt;0\) when \(17-3n&lt;0\), that is \(n>\dfrac{17}{3}\approx 5.67\):</p>
+  <div class="m">\(n = 6\)  (\(S_5 = 5\), \(S_6 = -3\))</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(-65\) (b) shown (c) \(n = 6\)</div>
+  <div class="s67-watch"><b>Watch out:</b> write the last term <i>u</i><sub><i>n</i></sub> in terms of <i>n</i> before using (first + last)/2.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "From two terms (arithmetic)", syllabus="5p.s7.AL07") %}
+  <p>An arithmetic sequence has \(u_4 = 10\) and \(u_{10} = 28.\)</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <i>d</i> and \(u_1.\)</li>
+  <li><b class="pl">(b)</b>Find the sum of the first 20 terms.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(d = 3\), \(u_1 = 1\) (b) 590</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">arithmetic sequence from two terms; a sum</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>6 steps from \(u_4\) to \(u_{10}\):</p>
+  <div class="m">\(6d = 18\), so \(d = 3\); \(u_1 = u_4-3d = 1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(u_{20} = 1+19\times 3 = 58\):</p>
+  <div class="m">\(S =\) \(20\times\dfrac{1+58}{2} =\) \(590\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(d = 3\), \(u_1 = 1\) (b) 590</div>
+  <div class="s67-watch"><b>Watch out:</b> find the last term first, then use (first + last)/2.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "A geometric sum", calc=True, syllabus="5p.s7.AL07") %}
+  <p>A geometric sequence is given by \(u_n = 2\times 3^n\) for <i>n</i> ≥ 0.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(u_0+u_1+\cdots+u_7.\)</li>
+  <li><b class="pl">(b)</b>Show that \(u_0+u_1+\cdots+u_n = 3^{n+1}-1.\)</li>
+  <li><b class="pl">(c)</b>Find the smallest <i>n</i> for which this sum exceeds one million.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 6560 (b) shown (c) \(n = 12\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a geometric sum and the number of terms</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>8 terms, first 2, ratio 3:</p>
+  <div class="m">\(2\times\dfrac{3^8-1}{3-1} =\) \(3^8-1 =\) \(6560\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(n+1\) terms:</p>
+  <div class="m">\(2\times\dfrac{3^{n+1}-1}{3-1} = 3^{n+1}-1\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(3^{n+1}-1>10^6\), so \(3^{n+1}>1\,000\,001\)</div></li>
+  <li>
+  <div class="m">\(n+1>\dfrac{\ln 1\,000\,001}{\ln 3}\approx 12.58\)</div></li>
+  <li>
+  <p>So \(n+1 = 13\), \(n = 12\) (\(3^{13}-1 = 1\,594\,322\); \(3^{12}-1 = 531\,440\)).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 6560 (b) shown (c) \(n = 12\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <i>u</i><sub>0</sub> to <i>u</i><sub><i>n</i></sub> is <i>n</i> + 1 terms.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Sums", syllabus="5p.s7.AL07") %}
+  <p>Find:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(2+4+6+\cdots+200\)</li>
+  <li><b class="pl">(b)</b>\({\displaystyle\sum_{k = 1}^{20}(3k-1)}\)</li>
+  <li><b class="pl">(c)</b>\(1+2+4+\cdots+1024\)</li>
+  <li><b class="pl">(d)</b>\({\displaystyle\sum_{k = 0}^9 5\times 0.5^k}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 10 100 (b) 610 (c) 2047 (d) about 9.990</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">arithmetic and geometric sums; sigma notation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>100 terms:</p>
+  <div class="m">\(100\times\dfrac{2+200}{2} = 10\,100\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(3\times\dfrac{20\times 21}{2}-20 =\) \(630-20 =\) \(610\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>11 terms (\(2^0\) to \(2^{10}\)):</p>
+  <div class="m">\(\dfrac{2^{11}-1}{2-1} = 2047\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>10 terms, ratio 0.5:</p>
+  <div class="m">\(5\times\dfrac{1-0.5^{10}}{1-0.5} =\) \(10\left( 1-\dfrac{1}{1024}\right) \approx 9.990\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 10 100 (b) 610 (c) 2047 (d) about 9.990</div>
+  <div class="s67-watch"><b>Watch out:</b> count the terms carefully: 2<sup>0</sup> to 2<sup>10</sup> is 11 terms.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Limits of sums", syllabus="5p.s7.AL07 5p.s7.AL06") %}
+  <p>In (a) and (b), find the limit of the sums. In (c), write the number as a fraction.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(1+\dfrac{1}{3}+\dfrac{1}{9}+\ldots\)</li>
+  <li><b class="pl">(b)</b>\(8-4+2-1+\ldots\)</li>
+  <li><b class="pl">(c)</b>0.454545…</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\dfrac{3}{2}\) (b) \(\dfrac{16}{3}\) (c) \(\dfrac{5}{11}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the limit of the sums of a geometric sequence</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(q = \dfrac{1}{3}\):</p>
+  <div class="m">\(\dfrac{1}{1-\frac{1}{3}} = \dfrac{3}{2}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(q = -\dfrac{1}{2}\):</p>
+  <div class="m">\(\dfrac{8}{1+\frac{1}{2}} = \dfrac{16}{3}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(0.45+0.0045+\ldots\), \(q = 0.01\):</p>
+  <div class="m">\(\dfrac{0.45}{0.99} =\) \(\dfrac{45}{99} =\) \(\dfrac{5}{11}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\dfrac{3}{2}\) (b) \(\dfrac{16}{3}\) (c) \(\dfrac{5}{11}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> with <i>q</i> negative, 1 − <i>q</i> is bigger than 1.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Odd numbers", syllabus="5p.s7.AL07") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(1+3+5+\cdots+(2n-1) = n^2.\)</li>
+  <li><b class="pl">(b)</b>Find the sum of the first 50 odd numbers.</li>
+  <li><b class="pl">(c)</b>Find the sum of the odd numbers from 101 to 199.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) shown (b) 2500 (c) 7500</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a classic arithmetic sum</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Arithmetic, <i>n</i> terms, first 1, last \(2n-1\):</p>
+  <div class="m">\(n\times\dfrac{1+(2n-1)}{2} = n^2\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(50^2 = 2500\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>101 is the 51st odd number and 199 the 100th: from the 51st to the 100th.</p>
+  <div class="m">\(100^2-50^2 =\) \(10\,000-2500 =\) \(7500\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) shown (b) 2500 (c) 7500</div>
+  <div class="s67-watch"><b>Watch out:</b> the <i>k</i>th odd number is 2<i>k</i> − 1: 199 = 2 × 100 − 1.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "How many terms?", calc=True, syllabus="5p.s7.AL07") %}
+  <p>Consider the sum \(5+9+13+17+\ldots\)</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that the sum of the first <i>n</i> terms is \(n(2n+3).\)</li>
+  <li><b class="pl">(b)</b>How many terms are needed for the sum to exceed 1000?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) shown (b) 22 terms</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">solving for the number of terms</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Arithmetic, first 5, \(d = 4\), last \(5+4(n-1) = 4n+1\):</p>
+  <div class="m">\(S_n =\) \(n\times\dfrac{5+4n+1}{2} =\) \(n(2n+3)\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(2n^2+3n-1000>0\)</div></li>
+  <li>
+  <p>The positive root of \(2n^2+3n-1000 = 0\) is \(n\approx 21.6\). Check: \(S_{21} = 21\times 45 = 945\), \(S_{22} = 22\times 47 = 1034\).</p></li>
+  <li>
+  <p>22 terms are needed.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) shown (b) 22 terms</div>
+  <div class="s67-watch"><b>Watch out:</b> <i>n</i> must be a whole number: check the values on each side.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "A theatre", syllabus="5p.s7.AL07 5p.s7.AL08") %}
+  <p>The first row of a theatre has 20 seats, and each row has 2 more seats than the row in front. There are 25 rows.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many seats are in the last row?</li>
+  <li><b class="pl">(b)</b>How many seats are there in total?</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 68 seats (b) 1100 seats</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">an arithmetic model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(u_{25} = 20+24\times 2 = 68\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(25\times\dfrac{20+68}{2} = 1100\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 68 seats (b) 1100 seats</div>
+  <div class="s67-watch"><b>Watch out:</b> 24 steps from row 1 to row 25.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "A bouncing ball", calc=True, syllabus="5p.s7.AL07 5p.s7.AL06") %}
+  <p>A ball is dropped from 2 m. Each bounce takes it back up to 60 % of the previous height.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the height reached after the 5th bounce.</li>
+  <li><b class="pl">(b)</b>Find the total distance travelled by the ball (up and down) if it bounces for ever.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) about 0.156 m (b) 8 m</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a geometric model with the limit of the sums</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(2\times 0.6^5\approx 0.156\) m</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Down 2 m, then each bounce goes up and down the same height: \(2\times(1.2+0.72+\ldots)\).</p>
+  <div class="m">\(2+2\times\dfrac{1.2}{1-0.6} =\) \(2+6 =\) \(8\) m</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) about 0.156 m (b) 8 m</div>
+  <div class="s67-watch"><b>Watch out:</b> every bounce is travelled twice (up and down), except the first drop.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Monthly savings", calc=True, syllabus="5p.s7.AL07 5p.s7.AL08") %}
+  <p>Anna deposits 100 € at the start of every month in an account paying 0.5 % interest per month.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that after 12 months the first deposit is worth \(100\times 1.005^{12}\) € and the last \(100\times 1.005\) €.</li>
+  <li><b class="pl">(b)</b>Find the total value of the account after 12 months.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) shown (b) about 1239.72 €</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a geometric sum for savings</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The first deposit earns interest for 12 months, the last for 1 month.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(100(1.005+1.005^2+\cdots+1.005^{12})\)</div>
+  <div class="m">\(= 100\times 1.005\times\dfrac{1.005^{12}-1}{0.005}\approx\) <span class="s67-nw">\(1239.72\) €</span></div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) shown (b) about 1239.72 €</div>
+  <div class="s67-watch"><b>Watch out:</b> 12 terms, first term 100 × 1.005.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: three job offers", calc=True, syllabus="5p.s7.AL07 5p.s7.AL08 5p.s7.AL06") %}
+  <p>Offer A pays 30 000 € in year 1 and then 1000 € more each year. Offer B pays 30 000 € in year 1 and then 3 % more each year. \(a_n\) and \(b_n\) are the salaries in year <i>n</i>.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Express \(a_n\) and \(b_n\) in terms of <i>n</i>.</li>
+  <li><b class="pl">(b)</b>Find both salaries in year 10.</li>
+  <li><b class="pl">(c)</b>In which year does B first pay more than A?</li>
+  <li><b class="pl">(d)</b>Find the total paid by each offer over the first 10 years.</li>
+  <li><b class="pl">(e)</b>After how many years does the total paid by B first exceed the total paid by A?</li>
+  <li><b class="pl">(f)</b>Offer C pays 60 000 € in year 1, and each year 90 % of the year before. Find the total paid by C over the first 10 years.</li>
+  <li><b class="pl">(g)</b>Show that the total paid by C can never reach 600 000 €.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(a_n = 30\,000+1000(n-1)\), \(b_n = 30\,000\times 1.03^{n-1}\) (b) 39 000 € and about 39 143 € (c) year 9 (d) 345 000 € and about 343 916 € (e) after 13 years (f) about 390 793 € (g) the totals tend to 600 000 € without reaching it</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">arithmetic and geometric sums in a full problem, with the limit of the sums</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(a_n = 30\,000+1000(n-1)\), \(b_n = 30\,000\times 1.03^{n-1}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(a_{10} = 39\,000\), \(b_{10} = 30\,000\times 1.03^9\approx 39\,143\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Table: \(a_8 = 37\,000\), \(b_8\approx 36\,896\); \(a_9 = 38\,000\), \(b_9\approx 38\,003\). B first pays more in year 9, but only just (about 3 €): keep enough figures in \(1.03^8\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>A:</p>
+  <div class="m">\(10\times\dfrac{30\,000+39\,000}{2} = 345\,000\) €</div></li>
+  <li>
+  <p>B:</p>
+  <div class="m">\(30\,000\times\dfrac{1.03^{10}-1}{0.03}\approx 343\,916\) €</div></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Totals over <i>n</i> years: \(A_n = n\times\dfrac{60\,000+1000(n-1)}{2}\), \(B_n = 30\,000\times\dfrac{1.03^n-1}{0.03}\).</p></li>
+  <li>
+  <p>Table: \(A_{12} = 426\,000\), \(B_{12}\approx 425\,761\); \(A_{13} = 468\,000\), \(B_{13}\approx 468\,534\). After 13 years.</p></li>
+  <li class="part">(f)</li>
+  <li>
+  <p>Geometric, first 60 000, ratio 0.9:</p>
+  <div class="m">\(60\,000\times\dfrac{1-0.9^{10}}{1-0.9}\approx 390\,793\) €</div></li>
+  <li class="part">(g)</li>
+  <li>
+  <p>The total after <i>n</i> years is \(600\,000\,(1-0.9^n)\).</p></li>
+  <li>
+  <p>Since \(0.9^n>0\), it is always less than 600 000 €; it tends to 600 000 € as <i>n</i> tends to +∞.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(a_n = 30\,000+1000(n-1)\), \(b_n = 30\,000\times 1.03^{n-1}\) (b) 39 000 € and about 39 143 € (c) year 9 (d) 345 000 € and about 343 916 € (e) after 13 years (f) about 390 793 € (g) the totals tend to 600 000 € without reaching it</div>
+  <div class="s67-watch"><b>Watch out:</b> the salary of B overtakes in year 9, but its total only overtakes in year 13.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_q2",)) }}
+{% endblock %}

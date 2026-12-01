@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Averages and Spread – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Mean, median and mode and when to use each, averages from a frequency table, quartiles, range and interquartile range, and outliers.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.S05 6p.s4.S06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Mean, median and mode</summary>
+  <div class="lesson-section-body">
+    <ul>
+      <li><strong>Mean</strong>: the sum of the values divided by how many there are.</li>
+      <li><strong>Median</strong>: the middle value once the values are in order (the mean of the two middle ones for an even count).</li>
+      <li><strong>Mode</strong>: the value that occurs most often.</li>
+    </ul>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 3, 5, 5, 6, 8, 9, 13: mean \(\frac{49}{7} = 7\), median 6, mode 5.</p>
+    </div>
+    <p>The mode is the only one for categories; the median is not pulled by an extreme value; the mean uses every value.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>What is the median of 7, 2, 9, 3, 4?</p>
+        <button class="btn mcq-btn" data-letter="A">9</button>
+        <button class="btn mcq-btn" data-letter="B">4</button>
+        <button class="btn mcq-btn" data-letter="C">5</button>
+        <button class="btn mcq-btn" data-letter="D">3</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S05 6p.s4.S06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Averages from a frequency table</summary>
+  <div class="lesson-section-body">
+    <div class="lesson-table-wrap">
+    <table class="lesson-table">
+      <thead><tr><th>Siblings x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><th>Frequency f</th><td>5</td><td>9</td><td>4</td><td>2</td><td>20</td></tr>
+        <tr><th>f · x</th><td>0</td><td>9</td><td>8</td><td>6</td><td>23</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>Mode: the x with the largest frequency, here 1.</li>
+      <li>Mean: \(\frac{\sum f x}{\sum f} = \frac{23}{20} = 1.15\).</li>
+      <li>Median: the 10th and 11th values; the running totals 5, 14, … show both are 1, so the median is 1.</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>x = 1, 2, 3 with frequencies 2, 5, 3. What is the mean?</p>
+        <button class="btn mcq-btn" data-letter="A">2</button>
+        <button class="btn mcq-btn" data-letter="B">7</button>
+        <button class="btn mcq-btn" data-letter="C">2.1</button>
+        <button class="btn mcq-btn" data-letter="D">3.5</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S06 6p.s4.S06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Quartiles</summary>
+  <div class="lesson-section-body">
+    <p>The median splits the ordered data into a lower and an upper half. The <strong>lower quartile</strong> Q1 is the median of the lower half, the <strong>upper quartile</strong> Q3 the median of the upper half. With an odd count, leave the median itself out of both halves.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 2, 3, 5, 6, 7, <strong>8</strong>, 10, 11, 12, 14, 15: median 8; lower half 2, 3, 5, 6, 7 gives Q1 = 5; upper half 10, 11, 12, 14, 15 gives Q3 = 12.</p>
+    </div>
+    <p>Calculators and spreadsheets use slightly different rules for quartiles, so their answers can differ a little from the hand method.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>What is the lower quartile of 1, 3, 4, 6, 8, 9, 10, 12?</p>
+        <button class="btn mcq-btn" data-letter="A">3.5</button>
+        <button class="btn mcq-btn" data-letter="B">4</button>
+        <button class="btn mcq-btn" data-letter="C">3</button>
+        <button class="btn mcq-btn" data-letter="D">7</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S07 6p.s4.S07">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Range, interquartile range and outliers</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">range = largest − smallest &nbsp;·&nbsp; IQR = Q3 − Q1</p>
+    <p>The range depends on the two most extreme values; the IQR measures the spread of the middle half and ignores the extremes.</p>
+    <p>A common rule calls a value an <strong>outlier</strong> when it lies more than 1.5 × IQR below Q1 or above Q3. In the example above IQR = 7, so outliers would lie below \(5 - 10.5 = -5.5\) or above \(12 + 10.5 = 22.5\): there are none.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>Q1 = 20 and Q3 = 30. Which value is an outlier by the 1.5 × IQR rule?</p>
+        <button class="btn mcq-btn" data-letter="A">8</button>
+        <button class="btn mcq-btn" data-letter="B">41</button>
+        <button class="btn mcq-btn" data-letter="C">44</button>
+        <button class="btn mcq-btn" data-letter="D">47</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S05 4p.s4.S07 6p.s4.S06">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Adding or removing an extreme value</summary>
+  <div class="lesson-section-body">
+    <p>An extreme value moves the mean a lot, the median a little, and the mode and the quartiles hardly at all.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 4, 5, 5, 6, 7 has mean 5.4 and median 5. Add 40: the mean becomes \(\frac{67}{6} \approx 11.2\), the median 5.5, the mode stays 5.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>A value much larger than all the others is added to a data set. Which measure changes most?</p>
+        <button class="btn mcq-btn" data-letter="A">the mode</button>
+        <button class="btn mcq-btn" data-letter="B">the median</button>
+        <button class="btn mcq-btn" data-letter="C">the mean</button>
+        <button class="btn mcq-btn" data-letter="D">the interquartile range</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Averages</h4>
+      <ul>
+        <li>Mean \(= \frac{\sum fx}{\sum f}\)</li>
+        <li>Median: middle of the ordered values</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Spread</h4>
+      <ul>
+        <li>Range = max − min</li>
+        <li>IQR = Q3 − Q1</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Outliers</h4>
+      <ul>
+        <li>Beyond 1.5 × IQR from Q1 or Q3</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

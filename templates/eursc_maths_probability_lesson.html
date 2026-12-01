@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Probability – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Sample spaces and events, Venn and tree diagrams, the kinds of events, and probability from theory and from experiment.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.S15 6p.s4.S14">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>The sample space</summary>
+  <div class="lesson-section-body">
+    <p>The <strong>sample space</strong> Ω is the set of all possible outcomes of a random experiment. List them systematically so that none is missed: for two dice a 6 × 6 grid gives 36 outcomes; three coins give HHH, HHT, HTH, HTT, THH, THT, TTH, TTT.</p>
+    <p>A sample space can be infinite: throwing a die until the first six, the number of throws can be 1, 2, 3, … with no upper limit.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>Three coins are tossed. How many outcomes has the sample space?</p>
+        <button class="btn mcq-btn" data-letter="A">6</button>
+        <button class="btn mcq-btn" data-letter="B">8</button>
+        <button class="btn mcq-btn" data-letter="C">9</button>
+        <button class="btn mcq-btn" data-letter="D">3</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S16 6p.s4.S14">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Events as sets of outcomes</summary>
+  <div class="lesson-section-body">
+    <p>An <strong>event</strong> is a set of outcomes, a subset of Ω. For one die, "even" is A = {2, 4, 6}. When all outcomes are equally likely:</p>
+    <p class="lesson-callout lesson-callout--formula">\(P(A) = \frac{\text{number of outcomes in } A}{\text{number of outcomes in } \Omega}\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> Two dice, "the sum is 4" = {(1, 3), (2, 2), (3, 1)}, so its probability is \(\frac{3}{36} = \frac{1}{12}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>Two dice are rolled. How many outcomes are in the event "the sum is 10"?</p>
+        <button class="btn mcq-btn" data-letter="A">2</button>
+        <button class="btn mcq-btn" data-letter="B">4</button>
+        <button class="btn mcq-btn" data-letter="C">3</button>
+        <button class="btn mcq-btn" data-letter="D">6</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S17 6p.s4.S15">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Venn diagrams</summary>
+  <div class="lesson-section-body">
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="384" viewBox="0 0 320 190" role="img" aria-label="A Venn diagram of 30 pupils: 13 football only, 5 both, 7 tennis only, 5 neither.">
+        <rect x="10" y="10" width="300" height="170" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="125" cy="95" r="65" fill="#1a6fa8" fill-opacity="0.18" stroke="#1a6fa8" stroke-width="2"/>
+        <circle cx="200" cy="95" r="65" fill="#a13544" fill-opacity="0.15" stroke="#a13544" stroke-width="2"/>
+        <text x="95" y="100" font-size="16" text-anchor="middle" fill="currentColor">13</text>
+        <text x="162" y="100" font-size="16" text-anchor="middle" fill="currentColor">5</text>
+        <text x="232" y="100" font-size="16" text-anchor="middle" fill="currentColor">7</text>
+        <text x="290" y="170" font-size="14" text-anchor="middle" fill="currentColor">5</text>
+        <text x="80" y="28" font-size="12" fill="currentColor">F: football</text>
+        <text x="200" y="28" font-size="12" fill="currentColor">T: tennis</text>
+        <text x="22" y="170" font-size="12" fill="currentColor">Ω: 30 pupils</text>
+      </svg>
+    </figure>
+    <p>The overlap is \(F \cap T\) ("F and T"), everything inside the circles is \(F \cup T\) ("F or T"), and outside F is the complement \(F'\). Fill the overlap first, then the rest of each circle, then the outside.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 18 of 30 pupils play football, 12 play tennis, 5 play both: 13 football only, 7 tennis only, and \(30 - 25 = 5\) neither.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>In a class of 30, 14 like maths, 10 like art and 4 like both. How many like neither?</p>
+        <button class="btn mcq-btn" data-letter="A">10</button>
+        <button class="btn mcq-btn" data-letter="B">6</button>
+        <button class="btn mcq-btn" data-letter="C">2</button>
+        <button class="btn mcq-btn" data-letter="D">20</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S18 6p.s4.S16">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Tree diagrams</summary>
+  <div class="lesson-section-body">
+    <p>Each stage of the experiment is a set of branches. <strong>Multiply</strong> along a path for "this and then that"; <strong>add</strong> the paths that make up the event.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> A bag has 3 red and 2 blue counters; two are taken without putting the first back. P(both red) \(= \frac{3}{5} \cdot \frac{2}{4} = \frac{3}{10}\). P(one of each) \(= \frac{3}{5} \cdot \frac{2}{4} + \frac{2}{5} \cdot \frac{3}{4} = \frac{6}{10}\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>A fair coin is tossed and a fair die rolled. What is the probability of a head and a six?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{2}{3}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(\frac{1}{8}\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(\frac{7}{12}\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{1}{12}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S19 6p.s4.S17">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Kinds of events</summary>
+  <div class="lesson-section-body">
+    <ul>
+      <li><strong>Complementary</strong>: A′ is "not A", and \(P(A') = 1 - P(A)\).</li>
+      <li><strong>Mutually exclusive</strong>: A and B cannot both happen; then \(P(A \cup B) = P(A) + P(B)\).</li>
+      <li><strong>Exhaustive</strong>: together the events cover all of Ω, so one of them always happens.</li>
+      <li><strong>Independent</strong>: one happening does not change the probability of the other; then \(P(A \cap B) = P(A) \cdot P(B)\).</li>
+    </ul>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>A die is rolled; A = "even" and B = "odd". Which is true?</p>
+        <button class="btn mcq-btn" data-letter="A">A and B are independent.</button>
+        <button class="btn mcq-btn" data-letter="B">A and B share one outcome.</button>
+        <button class="btn mcq-btn" data-letter="C">A and B are mutually exclusive and exhaustive.</button>
+        <button class="btn mcq-btn" data-letter="D">P(A) + P(B) is 2.</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.S19 6p.s4.S17">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">6</span>Theoretical and experimental probability</summary>
+  <div class="lesson-section-body">
+    <p>When outcomes are not equally likely, or not known, repeat the experiment. The <strong>relative frequency</strong> \(\frac{\text{number of successes}}{\text{number of trials}}\) estimates the probability, and the estimate gets steadier as the number of trials grows. A spreadsheet or a calculator's random numbers can simulate many trials quickly.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>A drawing pin lands point up 132 times in 400 throws. What is the best estimate of P(point up)?</p>
+        <button class="btn mcq-btn" data-letter="A">0.132</button>
+        <button class="btn mcq-btn" data-letter="B">0.33</button>
+        <button class="btn mcq-btn" data-letter="C">0.5</button>
+        <button class="btn mcq-btn" data-letter="D">0.67</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Rules</h4>
+      <ul>
+        <li>\(P(A') = 1 - P(A)\)</li>
+        <li>Exclusive: add; independent: multiply</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Diagrams</h4>
+      <ul>
+        <li>Venn: overlap first</li>
+        <li>Tree: multiply along, add down</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Experiment</h4>
+      <ul>
+        <li>Relative frequency ≈ probability</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

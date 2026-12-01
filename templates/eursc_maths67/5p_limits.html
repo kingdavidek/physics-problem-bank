@@ -1,0 +1,454 @@
+{#- 5p_limits: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F8_Limits_Asymptotes_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson">
+
+{{ S.hero("What a limit means, one-sided limits and continuity, infinite limits and vertical asymptotes, limits at infinity and horizontal asymptotes, and limits at the end of a domain.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "What a limit means, and finding it by substituting", syllabus="5p.s6.AN10", checks=("substitute_limit",),
+               graph=("explorer", "limhole", "s6_m5_f8"),
+               caption="Move <i>x</i> towards 1 from the left and from the right and read <i>f</i>(<i>x</i>). Notice that <i>f</i>(<i>x</i>) gets close to the limit, although <i>f</i>(1) is not defined: the graph has a hole.", open=True) %}
+  <ul>
+  <li>The <b>limit</b> of <i>f</i>(<i>x</i>) as <i>x</i> tends to <i>a</i> is the value that <i>f</i>(<i>x</i>) gets closer and closer to when <i>x</i> gets closer and closer to <i>a</i>, from both sides.</li>
+  <li>The value <i>f</i>(<i>a</i>) itself does not matter: it may be different from the limit, or not exist at all. On a graph, an open circle is a missing point, and a filled circle shows the value <i>f</i>(<i>a</i>).</li>
+  <li>If you are asked for a limit as <i>x</i> tends to a number <i>a</i>:</li>
+  <li><b>Step 1:</b> put <i>x</i> = <i>a</i> into the function. If you get a number, that is the limit.</li>
+  </ul>
+  <div class="s67-key">\(\lim\limits_{x\to a}f(x) = L\): <i>f</i>(<i>x</i>) tends to <i>L</i> as <i>x</i> tends to <i>a</i></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> \(\lim\limits_{x\to-1}(2x^3-x+4) =\) \(-2+1+4 =\) <span class="s67-nw">\(3\):</span> putting \(x = -1\) in gives a number, so that is the limit.</p>
+  <p>If \(f(x) = x+1\) for \(x\ne 1\) and <span class="s67-nw">\(f(1) = 5\),</span> the limit at 1 is still 2: the value \(f(1)\) does not matter.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> “<i>x</i> tends to <i>a</i>” means from both sides. If the graph goes towards different heights on the two sides, there is no limit at <i>a</i> (Key idea 3).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li data-origin="added">Find <span class="s67-nw">\(\lim\limits_{x\to 2}(x^3-2x+1)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(8-4+1 = 5\).</span></details></li>
+  <li data-origin="added">\(f(x) = 3x-1\) for \(x\ne 2\), and <span class="s67-nw">\(f(2) = 0\).</span> Find \(\lim\limits_{x\to 2}f(x)\) and <span class="s67-nw">\(f(2)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>The limit is <span class="s67-nw">\(3\cdot 2-1 = 5\);</span> the value is <span class="s67-nw">\(f(2) = 0\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "Limits of the form 0/0: factorise and cancel", syllabus="5p.s6.AN10 5p.s6.AN07", checks=("zero_over_zero",)) %}
+  <ul>
+  <li>If putting <i>x</i> = <i>a</i> in (Key idea 1) gives 0/0, factorise the top and the bottom, cancel the common bracket, and put <i>x</i> = <i>a</i> in again. When a bracket cancels like this, the graph has a <b>hole</b> there (also called a removable discontinuity).</li>
+  <li>If <i>x</i> = <i>a</i> makes a polynomial equal to 0, then (<i>x</i> − <i>a</i>) is a factor: divide by (<i>x</i> − <i>a</i>) to find the other factor. With a square root, use the last line of the box (Example 2).</li>
+  </ul>
+  <div class="s67-key">\(\frac{0}{0}\): factorise and cancel, then substitute again<br>For \(a>0\): \(x-a = (\sqrt{x}-\sqrt{a})(\sqrt{x}+\sqrt{a})\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Find \(\lim\limits_{x\to 1}\frac{x^2-1}{x-1}\). Putting \(x = 1\) in gives \(\frac{0}{0}\), so factorise first.</p>
+  <p>\(\frac{x^2-1}{x-1} =\) \(\frac{(x-1)(x+1)}{x-1} =\) \(x+1\) for \(x\ne 1\), so the limit is \(1+1 = 2\).</p>
+  <p>The graph is the line \(y = x+1\) with a hole at \((1,2)\).</p>
+  <p><b>Example 2.</b> Find \(\lim\limits_{x\to 9}\frac{\sqrt{x}-3}{x-9}\). Putting \(x = 9\) in gives \(\frac{0}{0}\).</p>
+  <p>Write \(x-9 = (\sqrt{x}-3)(\sqrt{x}+3)\). Then \(\frac{\sqrt{x}-3}{x-9} = \frac{1}{\sqrt{x}+3}\), so the limit is \(\frac{1}{3+3} = \frac{1}{6}\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\frac{0}{0}\) is not an answer. It tells you to factorise and cancel first.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(\lim\limits_{x\to 3}\frac{x^2-x-6}{x-3}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\frac{(x-3)(x+2)}{x-3} = x+2\), so the limit is \(3+2 = 5\).</details></li>
+  <li>Find \(\lim\limits_{x\to 1}\frac{x^3-1}{x-1}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x = 1\) makes \(x^3-1 = 0\), so \(x^3-1 = (x-1)(x^2+x+1)\). The limit is \(1+1+1 = 3\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(3, "One-sided limits and continuity", syllabus="5p.s6.AN07", checks=("one_sided",),
+               graph=("explorer", "onesided", "s6_m5_f8"),
+               caption="Make <i>h</i> smaller to bring the two points towards <i>x</i> = 1, from the left (at 1 − <i>h</i>) and from the right (at 1 + <i>h</i>). Notice the jump, then find the value of <i>k</i> that makes the two limits equal.") %}
+  <ul>
+  <li>A limit <b>from the left</b> uses only <i>x</i>-values smaller than <i>a</i>; a limit <b>from the right</b> uses only <i>x</i>-values larger than <i>a</i>. The notation is in the box.</li>
+  <li>The limit at <i>a</i> exists only when the limit from the left and the limit from the right are equal.</li>
+  <li>Use one-sided limits when a function is given by two formulas (one for <i>x</i> &lt; <i>a</i>, one for <i>x</i> ≥ <i>a</i>), and next to a vertical asymptote (Key idea 4).</li>
+  <li>A function is <b>continuous</b> at <i>a</i> if you can draw its graph through <i>x</i> = <i>a</i> without lifting your pencil: the limit at <i>a</i> exists and is equal to <i>f</i>(<i>a</i>). It is not continuous at a hole, a jump or a vertical asymptote.</li>
+  <li>If you are asked to make a function given by two formulas continuous at <i>a</i>: <b>Step 1:</b> find the limit from the left and the limit from the right at <i>a</i>. <b>Step 2:</b> set them equal and solve.</li>
+  </ul>
+  <div class="s67-key">\(\lim\limits_{x\to a^{-}}f(x)\): the limit from the left (\(x&lt;a\))<br>\(\lim\limits_{x\to a^{+}}f(x)\): the limit from the right (\(x>a\))<br>Continuous at <i>a</i>: \(\lim\limits_{x\to a^{-}}f(x) =\) \(\lim\limits_{x\to a^{+}}f(x) =\) \(f(a)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = 2x+k\) for \(x&lt;1\), and \(f(x) = x^2\) for \(x\ge 1\). Find <i>k</i> so that <i>f</i> is continuous at 1.</p>
+  <p>Step 1: from the left, \(2\cdot 1+k = 2+k\). From the right, \(1^2 = 1\), and \(f(1) = 1\).</p>
+  <p>Step 2: \(2+k = 1\), so \(k = -1\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> where the two formulas meet, check which one has ≤ or ≥. That formula gives <i>f</i>(<i>a</i>).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(f(x) = x+1\) for \(x&lt;2\), and \(f(x) = 5-x\) for \(x\ge 2\). Find both one-sided limits at 2. Is <i>f</i> continuous at 2? 
+  <details class="s67-ans"><summary>Answer</summary>From the left \(2+1 = 3\), from the right \(5-2 = 3\), and \(f(2) = 3\). Yes, <i>f</i> is continuous at 2.</details></li>
+  <li>\(g(x) = kx\) for \(x&lt;2\), and \(g(x) = x^2-1\) for \(x\ge 2\). Find <i>k</i> so that <i>g</i> is continuous at 2. 
+  <details class="s67-ans"><summary>Answer</summary>From the left \(2k\), from the right \(4-1 = 3\). So \(2k = 3\) and \(k = 1.5\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(4, "Infinite limits and vertical asymptotes", syllabus="5p.s6.AN10 5p.s6.AN11", checks=("infinite_limit",),
+               graph=("explorer", "vasym", "s6_m5_f8"),
+               caption="Make <i>h</i> small to bring the point towards <i>x</i> = <i>a</i> from each side, and watch the sign of the bottom. Then set <i>p</i> = −<i>a</i>, so that the top is also 0 at <i>a</i>: the asymptote becomes a hole.") %}
+  <ul>
+  <li>If putting <i>x</i> = <i>a</i> in gives a number (not 0) divided by 0, the limit from each side is +∞ or −∞.</li>
+  <li>If you are asked for the limits on each side of <i>x</i> = <i>a</i>:</li>
+  <li><b>Step 1:</b> find the value of the top (the numerator) at <i>a</i>.</li>
+  <li><b>Step 2:</b> find the sign of the bottom (the denominator) just to the right of <i>a</i> (try <i>a</i> + 0.01) and just to the left (try <i>a</i> − 0.01).</li>
+  <li><b>Step 3:</b> combine the signs: a positive number divided by a small positive number gives +∞, and so on. If the two sides give different signs, the limit at <i>a</i> itself does not exist. If the bottom is squared, it is positive on both sides, so both sides give the same sign.</li>
+  <li>If the limit from the left or from the right at <i>a</i> is +∞ or −∞, the line <i>x</i> = <i>a</i> is a <b>vertical asymptote</b>. For tan <i>x</i>, write tan <i>x</i> = sin <i>x</i> / cos <i>x</i>: there is a vertical asymptote wherever cos <i>x</i> = 0.</li>
+  </ul>
+  <div class="s67-key">\(0^{+}\): a very small positive number; \(0^{-}\): a very small negative number<br>For \(k>0\): \(\frac{k}{0^{+}}\to+\infty\) and \(\frac{k}{0^{-}}\to-\infty\)<br>Vertical asymptote: the line \(x = a\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = \frac{x+1}{x-2}\). At \(x = 2\) the top is 3 and the bottom is 0.</p>
+  <p>Right of 2: \(x-2\to 0^{+}\), so \(\lim\limits_{x\to 2^{+}}f(x) = +\infty\).</p>
+  <p>Left of 2: \(x-2\to 0^{-}\), so \(\lim\limits_{x\to 2^{-}}f(x) = -\infty\).</p>
+  <p>The line \(x = 2\) is a vertical asymptote.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a zero of the bottom gives an asymptote only if its bracket does not cancel: \(\frac{x^2-1}{x-1}\) has a hole at <i>x</i> = 1, not an asymptote (Key idea 2).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(\lim\limits_{x\to 1^{-}}\frac{3}{x-1}\) and \(\lim\limits_{x\to 1^{+}}\frac{3}{x-1}\). 
+  <details class="s67-ans"><summary>Answer</summary>The top is 3. From the left the bottom tends to \(0^{-}\), so \(-\infty\). From the right it tends to \(0^{+}\), so \(+\infty\).</details></li>
+  <li>Find \(\lim\limits_{x\to 0}\frac{-2}{x^2}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(x^2\to 0^{+}\) on both sides and the top is \(-2\), so the limit is \(-\infty\).</details></li>
+  <li>Give the vertical asymptote of \(y = \frac{x}{x+4}\). 
+  <details class="s67-ans"><summary>Answer</summary>The bottom is 0 at \(x = -4\), and the top is \(-4\ne 0\) there. So \(x = -4\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(5, "Limits at infinity and horizontal asymptotes", syllabus="5p.s6.AN10 5p.s6.AN11", checks=("limit_infinity",),
+               graph=("explorer", "hasym", "s6_m5_f8"),
+               caption="Choose a case, then move <i>x</i> far to the right and far to the left and watch the gap to the asymptote. Notice that a graph may cross its horizontal asymptote (equal degrees, <i>a</i> = 2, <i>x</i> = −2).") %}
+  <ul>
+  <li>If you are asked for the limit of a fraction as <i>x</i> tends to +∞ or −∞:</li>
+  <li><b>Step 1:</b> divide the top and the bottom by the highest power of <i>x</i> in the bottom.</li>
+  <li><b>Step 2:</b> use the first line of the box (1/<i>x</i>, 1/<i>x</i>², … tend to 0) and simplify.</li>
+  <li>For a fraction of two polynomials you can check quickly with the <b>degrees</b> (the highest powers of <i>x</i>), as in the box. The leading coefficients are the numbers in front of the highest powers. Far away, a polynomial behaves like its highest-power term: <span style="white-space:nowrap"><i>x</i>³ − 4<i>x</i></span> behaves like <i>x</i>³.</li>
+  <li>If <i>f</i>(<i>x</i>) tends to a number <i>L</i> as <i>x</i> tends to +∞ or −∞, the line <i>y</i> = <i>L</i> is a <b>horizontal asymptote</b>.</li>
+  <li>If <i>f</i>(<i>x</i>) keeps going up and down and never settles near one value, there is no limit at infinity.</li>
+  </ul>
+  <div class="s67-key">\(\frac{1}{x^n}\to 0\) as \(x\to\pm\infty\) (<i>n</i> a positive whole number)<br>Top degree &lt; bottom degree: the limit is 0.<br>Equal degrees: the limit is the ratio of the leading coefficients.<br>Top degree &gt; bottom degree: the limit is +∞ or −∞, and there is no horizontal asymptote.</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find \(\lim\limits_{x\to+\infty}\frac{2x^2-x}{x^2+1}\).</p>
+  <p>Step 1: divide by \(x^2\): \(\frac{2x^2-x}{x^2+1} = \frac{2-\frac{1}{x}}{1+\frac{1}{x^2}}\).</p>
+  <p>Step 2: this tends to \(\frac{2-0}{1+0} = 2\). The horizontal asymptote is \(y = 2\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> keep the signs. \(\lim\limits_{x\to+\infty}\frac{3x+1}{2-x} =\) \(\frac{3}{-1} =\) \(-3\), not 3.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find \(\lim\limits_{x\to+\infty}\frac{5x-2}{2x+3}\). 
+  <details class="s67-ans"><summary>Answer</summary>Divide by <i>x</i>: \(\frac{5-\frac{2}{x}}{2+\frac{3}{x}}\to\frac{5}{2}\) (equal degrees).</details></li>
+  <li>Find \(\lim\limits_{x\to-\infty}\frac{x+4}{x^2+1}\). 
+  <details class="s67-ans"><summary>Answer</summary>Top degree 1 is smaller than bottom degree 2, so the limit is 0.</details></li>
+  <li>Find \(\lim\limits_{x\to-\infty}(x^3+2x)\). 
+  <details class="s67-ans"><summary>Answer</summary>It behaves like \(x^3\), so the limit is \(-\infty\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(6, "Limits at an end point of the domain", syllabus="5p.s6.AN11", checks=("end_point",),
+               graph=("explorer", "endpoint", "s6_m5_f8"),
+               caption="Choose a function and move <i>c</i> to place the end point. Move <i>x</i> towards the end point, then far to the right: √ and 1/√ do opposite things at each end, and there is no value outside the domain.") %}
+  <ul>
+  <li>A square root can only be calculated when the number inside is 0 or more, so the domain can stop at an <b>end point</b>.</li>
+  <li>To find the end point of √(<i>ax</i> + <i>b</i>), solve <i>ax</i> + <i>b</i> = 0, then check which side is in the domain.</li>
+  <li>If you are asked for a limit at an end point, approach it from inside the domain only: it is a one-sided limit.</li>
+  <li>If the limit at the end point is +∞ (as for 1/√<i>x</i> at 0), the vertical line through the end point is a vertical asymptote.</li>
+  <li><span class="s67-calc">extension</span> If <i>x</i> tends to +∞ and you have a difference of two square roots that both grow, multiply and divide by their sum (Example 2).</li>
+  </ul>
+  <div class="s67-key">As \(x\to 0^{+}\): \(\sqrt{x}\to 0\) and \(\frac{1}{\sqrt{x}}\to+\infty\)<br>As \(x\to+\infty\): \(\sqrt{x}\to+\infty\) and \(\frac{1}{\sqrt{x}}\to 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(g(x) = \sqrt{2-x}\). Solve \(2-x = 0\): the end point is 2. The inside \(2-x\) is 0 or more for \(x\le 2\), so the domain is \(]-\infty,2]\).</p>
+  <p>So \(\lim\limits_{x\to 2^{-}}g(x) =\) \(\sqrt{0} =\) \(0\), and \(\lim\limits_{x\to-\infty}g(x) = +\infty\).</p>
+  <p><b>Example 2</b> <span class="s67-calc">extension</span>. Find \(\lim\limits_{x\to+\infty}\left( \sqrt{x+4}-\sqrt{x}\right)\).</p>
+  <p>Multiply and divide by \(\sqrt{x+4}+\sqrt{x}\). The top becomes \((x+4)-x = 4\).</p>
+  <p>So \(\sqrt{x+4}-\sqrt{x} = \frac{4}{\sqrt{x+4}+\sqrt{x}}\), and this tends to 0 because the bottom tends to \(+\infty\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> do not take a limit from outside the domain: \(\lim\limits_{x\to 2^{+}}\sqrt{2-x}\) does not exist.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(h(x) = \frac{1}{\sqrt{x+3}}\). Give the domain of <i>h</i>, find \(\lim\limits_{x\to-3^{+}}h(x)\) and \(\lim\limits_{x\to+\infty}h(x)\), and give the asymptotes. 
+  <details class="s67-ans"><summary>Answer</summary>\(x+3>0\), so the domain is \(]-3,+\infty[\). The limits are \(+\infty\) and 0, so the asymptotes are \(x = -3\) and \(y = 0\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(7, "Which method? Choosing how to find a limit", syllabus="5p.s6.AN10 5p.s6.AN11 5p.s6.AN07", checks=("which_method",)) %}
+  <p>If you are asked to find a limit, first put the number in (or look at what happens as <i>x</i> tends to +∞ or −∞). Then use this table.</p>
+  <div class="s67-key">
+  <table class="s67-data s67-guide" style="width:100%"><tbody>
+  <tr><th>If you get …</th><th>then …</th><th>example</th></tr>
+  <tr><td>a number</td><td>that is the limit (Key idea 1)</td><td>\(\lim\limits_{x\to 1}(2x^2-x+3) =\) \(4\)</td></tr>
+  <tr><td>a number (not 0) divided by 0</td><td>the limit from each side is +∞ or −∞: check the sign on each side. There is a vertical asymptote (Key idea 4).</td><td>\(\lim\limits_{x\to-2^{+}}\frac{1}{x+2} = +\infty\)</td></tr>
+  <tr><td>\(\frac{0}{0}\)</td><td>factorise and cancel, then substitute again (Key idea 2)</td><td>\(\lim\limits_{x\to 3}\frac{x^2-5x+6}{x-3} =\) \(\lim\limits_{x\to 3}(x-2) =\) \(1\)</td></tr>
+  <tr><td><i>x</i> tends to +∞ or −∞ and <i>f</i> is a fraction</td><td>divide by the highest power of <i>x</i> in the bottom, or compare the degrees (Key idea 5)</td><td>\(\lim\limits_{x\to+\infty}\frac{3x+1}{x-5} =\) \(3\)</td></tr>
+  <tr><td><i>x</i> tends to +∞ or −∞ and <i>f</i> is a polynomial</td><td>use its highest-power term (Key idea 5)</td><td>\(\lim\limits_{x\to-\infty}(4x^2-x^3) = +\infty\), like \(-x^3\)</td></tr>
+  <tr><td>an end point of the domain</td><td>find the one-sided limit from inside the domain (Key idea 6)</td><td>\(\lim\limits_{x\to 3^{-}}\sqrt{3-x} =\) \(0\)</td></tr>
+  <tr><td><span class="s67-calc">extension</span> <i>x</i> tends to +∞ and <i>f</i> is a difference of two square roots</td><td> Multiply and divide by their sum.</td><td>Key idea 6, Example 2</td></tr>
+  </tbody></table></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a number (not 0) divided by 0 is not 0, and it is not “no answer”: look at the sign of the bottom on each side.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Say which row of the table you use, then find \(\lim\limits_{x\to 5}\frac{x^2-25}{x+5}\). 
+  <details class="s67-ans"><summary>Answer</summary>Putting 5 in gives \(\frac{0}{10} = 0\), a number (first row). The limit is 0.</details></li>
+  <li>Say which row of the table you use, then find \(\lim\limits_{x\to-\infty}\frac{6x+1}{3-2x}\). 
+  <details class="s67-ans"><summary>Answer</summary>A fraction as <i>x</i> tends to \(-\infty\), with equal degrees: \(\frac{6}{-2} = -3\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Limits from a graph", syllabus="5p.s6.AN07 5p.s6.AN10 5p.s6.AN11") %}
+  <p>The graph of a function <i>f</i> is shown.</p>
+  <figure class="s67-figure">{% include 'eursc_maths67/figures/5p_limits_q1.svg' %}</figure>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(\lim\limits_{x\to-2}f(x)\) and \(f(-2)\).</li>
+  <li><b class="pl">(b)</b>Find \(\lim\limits_{x\to 1^{-}}f(x)\) and \(\lim\limits_{x\to 1^{+}}f(x)\). Does \(\lim\limits_{x\to 1}f(x)\) exist?</li>
+  <li><b class="pl">(c)</b>Find \(\lim\limits_{x\to 3^{-}}f(x)\) and \(\lim\limits_{x\to 3^{+}}f(x)\).</li>
+  <li><b class="pl">(d)</b>Find \(\lim\limits_{x\to+\infty}f(x)\).</li>
+  <li><b class="pl">(e)</b>Give the equations of the asymptotes of the graph, and the <i>x</i>-values where <i>f</i> is not continuous.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) the limit is 1 and \(f(-2) = 3\) (b) 2 and <span class="s67-nw">\(-1\);</span> the limit at 1 does not exist (c) \(+\infty\) and \(-\infty\) (d) 0 (e) asymptotes \(x = 3\) and <span class="s67-nw">\(y = 0\);</span> not continuous at <span class="s67-nw">\(x = -2\),</span> 1 and 3</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">reading limits, continuity</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>From both sides the graph goes towards the open circle at \((-2,1)\), so \(\lim\limits_{x\to-2}f(x) = 1\).</p>
+  <p>The filled point is at \((-2,3)\), so \(f(-2) = 3\). The limit and the value are different.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>From the left the line goes towards the open circle \((1,2)\): \(\lim\limits_{x\to 1^{-}}f(x) = 2\).</p>
+  <p>From the right the curve starts at the filled point \((1,-1)\): \(\lim\limits_{x\to 1^{+}}f(x) = -1\).</p>
+  <p>They are different, so \(\lim\limits_{x\to 1}f(x)\) does not exist.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Just left of 3 the curve goes up without stopping: \(\lim\limits_{x\to 3^{-}}f(x) = +\infty\).</p>
+  <p>Just right of 3 it comes up from far below: \(\lim\limits_{x\to 3^{+}}f(x) = -\infty\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Far to the right the curve gets closer and closer to the <i>x</i>-axis, from below: \(\lim\limits_{x\to+\infty}f(x) = 0\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Vertical asymptote \(x = 3\). Horizontal asymptote \(y = 0\) (as \(x\to+\infty\)).</p>
+  <p><i>f</i> is not continuous at \(x = -2\) (a hole: the limit is 1 but \(f(-2) = 3\)), at \(x = 1\) (a jump) and at \(x = 3\) (a vertical asymptote).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Substitute or factorise", syllabus="5p.s6.AN10 5p.s6.AN07") %}
+  <p>Find each limit. Show the method you use.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\lim\limits_{x\to 2}(x^2+3x)\)</li>
+  <li><b class="pl">(b)</b>\(\lim\limits_{x\to 3}\frac{x^2-9}{x-3}\)</li>
+  <li><b class="pl">(c)</b>\(\lim\limits_{x\to-1}\frac{x^2+3x+2}{x^2-1}\)</li>
+  <li><b class="pl">(d)</b>\(\lim\limits_{x\to 2}\frac{x^3-8}{x-2}\)</li>
+  <li><b class="pl">(e)</b>\(\lim\limits_{x\to 4}\frac{\sqrt{x}-2}{x-4}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 10 (b) 6 (c) \(-\frac{1}{2}\) (d) 12 (e) \(\frac{1}{4}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">substituting, 0/0</p>
+  <ol class="s67-steps">
+  <li class="part">(a) \(\lim\limits_{x\to 2}(x^2+3x)\)</li>
+  <li>
+  <p>Substitute: \(2^2+3\cdot 2 = 4+6 = 10\).</p></li>
+  <li class="part">(b) \(\lim\limits_{x\to 3}\frac{x^2-9}{x-3}\)</li>
+  <li>
+  <p>Substituting gives \(\frac{0}{0}\), so factorise:</p>
+  <p>\(\frac{x^2-9}{x-3} =\) \(\frac{(x-3)(x+3)}{x-3} =\) \(x+3\). The limit is \(3+3 = 6\).</p></li>
+  <li class="part">(c) \(\lim\limits_{x\to-1}\frac{x^2+3x+2}{x^2-1}\)</li>
+  <li>
+  <p>At \(x = -1\): top \(1-3+2 = 0\), bottom \(1-1 = 0\). So factorise both:</p>
+  <p>\(\frac{(x+1)(x+2)}{(x+1)(x-1)} = \frac{x+2}{x-1}\). The limit is \(\frac{-1+2}{-1-1} = -\frac{1}{2}\).</p></li>
+  <li class="part">(d) \(\lim\limits_{x\to 2}\frac{x^3-8}{x-2}\)</li>
+  <li>
+  <p>\(x = 2\) makes \(x^3-8 = 0\), so \(x-2\) is a factor. Dividing: \(x^3-8 = (x-2)(x^2+2x+4)\).</p>
+  <p>So \(\frac{x^3-8}{x-2} = x^2+2x+4\), and the limit is \(4+4+4 = 12\).</p></li>
+  <li class="part">(e) \(\lim\limits_{x\to 4}\frac{\sqrt{x}-2}{x-4}\)</li>
+  <li>
+  <p>Substituting gives \(\frac{0}{0}\). Write \(x-4 = (\sqrt{x}-2)(\sqrt{x}+2)\).</p>
+  <p>So \(\frac{\sqrt{x}-2}{x-4} = \frac{1}{\sqrt{x}+2}\), and the limit is \(\frac{1}{2+2} = \frac{1}{4}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Infinite and one-sided limits", syllabus="5p.s6.AN10 5p.s6.AN11") %}
+  <p>Find each limit. Write \(+\infty\) or \(-\infty\) where the limit is infinite.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(\lim\limits_{x\to 0}\frac{1}{x^2}\) and \(\lim\limits_{x\to 0^{-}}\frac{1}{x}\)</li>
+  <li><b class="pl">(b)</b>\(\lim\limits_{x\to 3^{+}}\frac{2x}{x-3}\) and \(\lim\limits_{x\to 3^{-}}\frac{2x}{x-3}\)</li>
+  <li><b class="pl">(c)</b>\(\lim\limits_{x\to 1}\frac{x}{(x-1)^2}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(+\infty\) and \(-\infty\) (b) \(+\infty\) and \(-\infty\) (c) \(+\infty\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">sign of the bottom</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\frac{1}{x^2}\): the top is 1 and the bottom is squared, so \(x^2\to 0^{+}\) on both sides. \(\lim\limits_{x\to 0}\frac{1}{x^2} = +\infty\).</p>
+  <p>\(\frac{1}{x}\) from the left: \(x\to 0^{-}\), so \(\lim\limits_{x\to 0^{-}}\frac{1}{x} = -\infty\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>At \(x = 3\) the top is \(2\cdot 3 = 6\) and the bottom is 0.</p>
+  <p>Right of 3: \(x-3\to 0^{+}\), so \(\lim\limits_{x\to 3^{+}}\frac{2x}{x-3} = +\infty\). Left of 3: \(x-3\to 0^{-}\), so \(\lim\limits_{x\to 3^{-}}\frac{2x}{x-3} = -\infty\).</p>
+  <p>The line \(x = 3\) is a vertical asymptote.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>At \(x = 1\) the top is 1. The bottom is squared, so \((x-1)^2\to 0^{+}\) on both sides.</p>
+  <p>Both one-sided limits are \(+\infty\), so \(\lim\limits_{x\to 1}\frac{x}{(x-1)^2} = +\infty\). The line \(x = 1\) is a vertical asymptote.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Limits at infinity", syllabus="5p.s6.AN11 5p.s6.AN10") %}
+  <p>Find each limit.</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(\lim\limits_{x\to+\infty}\frac{3x^2-x}{x^2+5}\)</li>
+  <li><b class="pl">(b)</b>\(\lim\limits_{x\to+\infty}\frac{2x+1}{x^2-4}\)</li>
+  <li><b class="pl">(c)</b>\(\lim\limits_{x\to+\infty}\frac{x^3-1}{2x^2+x}\)</li>
+  <li><b class="pl">(d)</b>\(\lim\limits_{x\to-\infty}\frac{4x-1}{1-2x}\)</li>
+  <li><b class="pl">(e)</b>\(\lim\limits_{x\to-\infty}(x^3-5x^2)\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) 3 (b) 0 (c) \(+\infty\) (d) \(-2\) (e) \(-\infty\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">highest powers, degrees</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Divide by \(x^2\): \(\frac{3-\frac{1}{x}}{1+\frac{5}{x^2}}\to\frac{3}{1} = 3\) (equal degrees).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Divide by \(x^2\): \(\frac{\frac{2}{x}+\frac{1}{x^2}}{1-\frac{4}{x^2}}\to\frac{0}{1} = 0\) (top degree 1 is smaller than 2).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Top degree 3 is larger than bottom degree 2. The fraction behaves like \(\frac{x^3}{2x^2} = \frac{x}{2}\), so the limit is \(+\infty\). There is no horizontal asymptote.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Divide by <i>x</i>: \(\frac{4-\frac{1}{x}}{\frac{1}{x}-2}\to\frac{4}{-2} = -2\) (equal degrees; keep the sign of \(-2x\)).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>A polynomial behaves like its highest-power term, here \(x^3\). As \(x\to-\infty\), \(x^3\to-\infty\).</p>
+  <p>So \(\lim\limits_{x\to-\infty}(x^3-5x^2) = -\infty\).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (e), <i>x</i> tends to \(-\infty\): the answer is \(-\infty\), not \(+\infty\).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Hole or asymptote?", syllabus="5p.s6.AN07 5p.s6.AN10 5p.s6.AN11") %}
+  <p>\(f(x) = \frac{2x^2+x-1}{x^2-x-2}\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Give the domain of <i>f</i>.</li>
+  <li><b class="pl">(b)</b>Factorise and simplify \(f(x)\).</li>
+  <li><b class="pl">(c)</b>Find \(\lim\limits_{x\to-1}f(x)\). Does the graph have a hole or a vertical asymptote at \(x = -1\)? Give the coordinates of the hole if there is one.</li>
+  <li><b class="pl">(d)</b>Find the one-sided limits at \(x = 2\) and give the vertical asymptote.</li>
+  <li><b class="pl">(e)</b>Find the horizontal asymptote.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) every real number except \(-1\) and 2 (b) \(\frac{2x-1}{x-2}\) for \(x\ne-1\) (c) 1; a hole at \((-1,1)\) (d) \(+\infty\) from the right and \(-\infty\) from the left; \(x = 2\) (e) \(y = 2\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">factorise, hole, asymptotes</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The bottom is \(x^2-x-2 = (x-2)(x+1)\). It is 0 at \(x = 2\) and \(x = -1\).</p>
+  <p>The domain is all real numbers except \(-1\) and 2: \(]-\infty,-1[\,\cup\,]-1,2[\,\cup\,]2,+\infty[\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The top is \(2x^2+x-1 = (2x-1)(x+1)\).</p>
+  <p>So \(f(x) =\) \(\frac{(2x-1)(x+1)}{(x-2)(x+1)} =\) \(\frac{2x-1}{x-2}\) for \(x\ne-1\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\lim\limits_{x\to-1}f(x) =\) \(\frac{2\cdot(-1)-1}{-1-2} =\) \(\frac{-3}{-3} =\) \(1\).</p>
+  <p>The bracket \(x+1\) cancels, so the graph has a <b>hole</b> at \((-1,1)\), not a vertical asymptote.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>At \(x = 2\) the top of \(\frac{2x-1}{x-2}\) is 3 and the bottom is 0.</p>
+  <p>\(\lim\limits_{x\to 2^{+}}f(x) = +\infty\) (bottom \(\to 0^{+}\)) and \(\lim\limits_{x\to 2^{-}}f(x) = -\infty\) (bottom \(\to 0^{-}\)). The vertical asymptote is \(x = 2\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>Equal degrees: the limit at \(\pm\infty\) is \(\frac{2}{1} = 2\). The horizontal asymptote is \(y = 2\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Square roots and end points", syllabus="5p.s6.AN11") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(f(x) = \sqrt{4-x}\). Give the domain of <i>f</i>. Find \(\lim\limits_{x\to 4^{-}}f(x)\) and \(\lim\limits_{x\to-\infty}f(x)\).</li>
+  <li><b class="pl">(b)</b>\(g(x) = \frac{1}{\sqrt{x-1}}\). Find \(\lim\limits_{x\to 1^{+}}g(x)\) and \(\lim\limits_{x\to+\infty}g(x)\), and give the asymptotes.</li>
+  <li><b class="pl">(c)</b><span class="s67-calc">extension</span> Find \(\lim\limits_{x\to+\infty}\left( \sqrt{x+1}-\sqrt{x}\right)\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) <span class="s67-nw">\(]-\infty,4]\);</span> 0 and \(+\infty\) (b) \(+\infty\) and 0; asymptotes \(x = 1\) and \(y = 0\) (c) 0</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">domain, one-sided limits</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The root needs \(4-x\ge 0\), so \(x\le 4\). The domain is \(]-\infty,4]\).</p>
+  <p>The end point 4 is reached from the left: \(\lim\limits_{x\to 4^{-}}\sqrt{4-x} =\) \(\sqrt{0} =\) \(0\).</p>
+  <p>As \(x\to-\infty\), \(4-x\to+\infty\), so \(\lim\limits_{x\to-\infty}\sqrt{4-x} = +\infty\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The root is in the bottom, so \(x-1>0\): the domain is \(]1,+\infty[\).</p>
+  <p>As \(x\to 1^{+}\), \(\sqrt{x-1}\to 0^{+}\), so \(\lim\limits_{x\to 1^{+}}g(x) = +\infty\). As \(x\to+\infty\), \(\sqrt{x-1}\to+\infty\), so \(\lim\limits_{x\to+\infty}g(x) = 0\).</p>
+  <p>Asymptotes: \(x = 1\) (vertical) and \(y = 0\) (horizontal).</p></li>
+  <li class="part">(c) <span class="s67-calc">extension</span></li>
+  <li>
+  <p>Multiply and divide by \(\sqrt{x+1}+\sqrt{x}\). The top becomes \((x+1)-x = 1\).</p>
+  <p>So \(\sqrt{x+1}-\sqrt{x} = \frac{1}{\sqrt{x+1}+\sqrt{x}}\). The bottom tends to \(+\infty\), so the limit is 0.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Making a function continuous", syllabus="5p.s6.AN07") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(f(x) = \begin{cases}x^2+a, &amp; x&lt;2 \\ 3x-1, &amp; x\ge 2\end{cases}\). Find <i>a</i> so that <i>f</i> is continuous at \(x = 2\).</li>
+  <li><b class="pl">(b)</b>\(g(x) = \frac{x^2-4}{x-2}\) for \(x\ne 2\), and \(g(2) = k\). Find <i>k</i> so that <i>g</i> is continuous at 2.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(a = 1\) (b) \(k = 4\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">left and right limits</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Step 1: from the left, \(\lim\limits_{x\to 2^{-}}(x^2+a) = 4+a\). From the right, \(\lim\limits_{x\to 2^{+}}(3x-1) = 5\), and \(f(2) = 3\cdot 2-1 = 5\).</p>
+  <p>Step 2: \(4+a = 5\), so \(a = 1\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>For \(x\ne 2\): \(\frac{x^2-4}{x-2} =\) \(\frac{(x-2)(x+2)}{x-2} =\) \(x+2\), so \(\lim\limits_{x\to 2}g(x) = 4\).</p>
+  <p><i>g</i> is continuous at 2 when \(g(2)\) is equal to this limit, so \(k = 4\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Trigonometric functions", syllabus="5p.s6.AN10 5p.s6.AN11") %}
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(\lim\limits_{x\to{\frac{\pi}{2}}^{-}}\tan x\) and \(\lim\limits_{x\to{\frac{\pi}{2}}^{+}}\tan x\). Give all the vertical asymptotes of \(y = \tan x\).</li>
+  <li><b class="pl">(b)</b>Does \(\lim\limits_{x\to+\infty}\sin x\) exist? Explain.</li>
+  <li><b class="pl">(c)</b><span class="s67-calc">extension</span> Explain why \(\lim\limits_{x\to+\infty}\frac{\sin x}{x} = 0\). Use \(-1\le\sin x\le 1\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(+\infty\) and <span class="s67-nw">\(-\infty\);</span> <span class="s67-nw">\(x = \frac{\pi}{2}+k\pi\),</span> with <i>k</i> any integer (b) no: \(\sin x\) keeps going up and down between \(-1\) and 1 (c) shown: \(\frac{\sin x}{x}\) is trapped between \(-\frac{1}{x}\) and <span class="s67-nw">\(\frac{1}{x}\),</span> which both tend to 0</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tan, no limit, bounds</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\tan x = \frac{\sin x}{\cos x}\). At \(x = \frac{\pi}{2}\) the top is \(\sin\frac{\pi}{2} = 1\) and the bottom is \(\cos\frac{\pi}{2} = 0\).</p>
+  <p>Just left of \(\frac{\pi}{2}\), \(\cos x>0\), so \(\cos x\to 0^{+}\) and \(\lim\limits_{x\to{\frac{\pi}{2}}^{-}}\tan x = +\infty\).</p>
+  <p>Just right of \(\frac{\pi}{2}\), \(\cos x&lt;0\), so \(\lim\limits_{x\to{\frac{\pi}{2}}^{+}}\tan x = -\infty\).</p>
+  <p>The vertical asymptotes are where \(\cos x = 0\): \(x = \frac{\pi}{2}+k\pi\), with <i>k</i> any integer.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>No. As <i>x</i> grows, \(\sin x\) keeps going up and down between \(-1\) and 1. It never settles near one value, so \(\lim\limits_{x\to+\infty}\sin x\) does not exist.</p></li>
+  <li class="part">(c) <span class="s67-calc">extension</span></li>
+  <li>
+  <p>For \(x>0\): \(-1\le\sin x\le 1\). Divide by \(x>0\): \(-\frac{1}{x}\le\frac{\sin x}{x}\le\frac{1}{x}\).</p>
+  <p>Both \(-\frac{1}{x}\) and \(\frac{1}{x}\) tend to 0 as \(x\to+\infty\). \(\frac{\sin x}{x}\) is trapped between them, so it tends to 0 too.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m5_f8",)) }}
+{% endblock %}

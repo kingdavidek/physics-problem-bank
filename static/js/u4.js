@@ -129,6 +129,7 @@
 
     var groups = document.querySelectorAll('.topic-group[data-level]');
     var buttons = bar.querySelectorAll('[data-level-filter]');
+    var jumpRows = document.querySelectorAll('.topics-jump-row[data-jump-level]');
 
     function apply(level, persist) {
       buttons.forEach(function (btn) {
@@ -139,6 +140,9 @@
       groups.forEach(function (group) {
         var show = level === 'all' || group.dataset.level === level;
         group.hidden = !show;
+      });
+      jumpRows.forEach(function (row) {
+        row.hidden = !(level === 'all' || row.dataset.jumpLevel === level);
       });
       if (persist === false) return;
       if (window.history && window.history.replaceState) {
@@ -161,6 +165,21 @@
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         apply(btn.dataset.levelFilter);
+      });
+    });
+
+    // A subject link scrolls to its section and keeps the level filter (no hash: "All" stays "All").
+    document.querySelectorAll('.topics-jump-link[data-jump-target]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var target = document.getElementById(link.dataset.jumpTarget);
+        if (!target || target.hidden || !target.scrollIntoView) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+        var heading = target.querySelector('.topic-group-title');
+        if (heading) {
+          heading.setAttribute('tabindex', '-1');
+          heading.focus({ preventScroll: true });
+        }
       });
     });
 

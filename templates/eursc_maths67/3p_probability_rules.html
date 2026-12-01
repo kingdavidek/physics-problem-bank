@@ -1,0 +1,547 @@
+{#- 3p_probability_rules: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_P1_Probability_Rules_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
+
+{{ S.hero("How to calculate probabilities: equally likely outcomes, “not”, “and” and “or”, tree diagrams for experiments in stages, and “at least one”.") }}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(1, "Finding a probability by counting equally likely outcomes", syllabus="3p.s6.SP07", checks=("sum_ten",),
+               graph=("explorer", "dice", "s6_m3_p1"),
+               caption="Choose an event and move the slider. Count the shaded cells: the probability is always the number of shaded cells divided by 36.", open=True) %}
+  <ul>
+  <li>The <b>sample space</b> is the list of all the possible outcomes, for example the 36 pairs of numbers when two dice are thrown. An <b>event</b> is a group of these outcomes, for example “the sum is 8”.</li>
+  <li>If all the outcomes are equally likely, count the <b>favourable outcomes</b> (the outcomes in the event) and divide by the total number of outcomes.</li>
+  <li>If there are too many outcomes to list, count them with the methods of the lessons on counting and on combinations: permutations when the order matters (codes, podiums), combinations when it does not (teams, lottery numbers).</li>
+  </ul>
+  <div class="s67-key">\(P(A) =\) \(\dfrac{\text{number of favourable outcomes}}{\text{total number of outcomes}}\)<br>
+  always \(0\le P(A)\le 1\) (0: impossible, 1: certain)<br>
+  order matters: \(\dfrac{n!}{(n-k)!}\) ways<br>
+  order does not matter: \({\displaystyle\binom{n}{k}}\) ways</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> Two fair dice are thrown: 36 equally likely outcomes.</p>
+  <p>Sum 9: (3,6), (4,5), (5,4), (6,3), so 4 favourable outcomes and \(P =\) \(\tfrac{4}{36} =\) \(\tfrac{1}{9}\).</p>
+  <p>Sum at least 10: sums 10, 11 and 12 give \(3+2+1 = 6\) outcomes, so \(P =\) \(\tfrac{6}{36} =\) \(\tfrac{1}{6}\).</p>
+  <p><b>Example 2.</b> A committee of 3 is chosen at random from 4 girls and 5 boys. Find the probability of exactly 2 girls.</p>
+  <p>Total: \(\binom{9}{3} = 84\) committees. Favourable: choose 2 of the 4 girls and 1 of the 5 boys, \(\binom{4}{2}\times\binom{5}{1}\) \(= 6\times 5 = 30\).</p>
+  <p>So \(P =\) \(\tfrac{30}{84} =\) \(\tfrac{5}{14}\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> with two dice, use the 36 ordered pairs in a grid, not the 11 possible sums. The sums are not equally likely: a sum of 12 comes from one pair only.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Two fair dice are thrown. Find the probability that the sum is 5. 
+  <details class="s67-ans"><summary>Answer</summary>(1,4), (2,3), (3,2), (4,1): \(P =\) \(\tfrac{4}{36} =\) \(\tfrac{1}{9}\).</details></li>
+  <li>A team of 2 is chosen at random from Ana, Ben, Cleo and Dan. Find the probability that Ana is in the team. 
+  <details class="s67-ans"><summary>Answer</summary>\(\binom{4}{2} = 6\) teams, and 3 of them contain Ana: \(P = \tfrac{3}{6} = \tfrac{1}{2}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, second part -#}
+{% call S.idea(2, "Relative frequency and expected numbers", syllabus="3p.s6.SP07", checks=("coin_estimate",)) %}
+  <ul>
+  <li>If you are asked to estimate a probability from data, divide the number of times the event happened by the number of trials. This is called the <b>relative frequency</b>.</li>
+  <li>If you are asked how many times you expect an event in <i>n</i> trials, multiply <i>n</i> by the probability of the event.</li>
+  </ul>
+  <div class="s67-key">relative frequency: \(\dfrac{\text{times the event happened}}{\text{number of trials}}\)<br>
+  expected number in <i>n</i> trials: \(n\times P(A)\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> A drawing pin lands point up 132 times in 300 throws. The relative frequency is <span class="s67-nw">\(\tfrac{132}{300} = 0.44\).</span> In 50 more throws you expect about <span class="s67-nw">\(50\times 0.44 = 22\)</span> to land point up.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a relative frequency is an estimate, not the exact probability. It gets more reliable as the number of trials grows.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A spinner lands on red 46 times in 200 spins. Estimate the probability of red. If the probability of red were 0.25, how many reds would you expect in 200 spins? 
+  <details class="s67-ans"><summary>Answer</summary>Relative frequency: \(\tfrac{46}{200} = 0.23\). Expected number: \(200\times 0.25 = 50\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
+{% call S.idea(3, "“Not”, “and”, “or”: the complement and the addition rule", syllabus="3p.s6.SP08", checks=("addition_rule",)) %}
+  <ul>
+  <li>“Not <i>A</i>” is called the <b>complement</b> of <i>A</i>: it happens exactly when <i>A</i> does not. If “not <i>A</i>” is easier to count, find it first and subtract its probability from 1.</li>
+  <li>“<i>A</i> and <i>B</i>” means that both happen. “<i>A</i> or <i>B</i>” means that at least one of them happens.</li>
+  <li>If <i>A</i> and <i>B</i> cannot happen together, they are called <b>mutually exclusive</b>. There is no overlap, so you just add their probabilities.</li>
+  </ul>
+  <div class="s67-key">\(\bar{A}\): not <i>A</i><br>
+  \(A\cup B\): <i>A</i> or <i>B</i> (at least one)<br>
+  \(A\cap B\): <i>A</i> and <i>B</i> (both)<br>
+  \(P(\bar{A}) = 1-P(A)\)<br>
+  \(P(A\cup B) =\) \(P(A)+P(B)-P(A\cap B)\)<br>
+  mutually exclusive: \(P(A\cup B) = P(A)+P(B)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Complement with two dice (Example 1 of Key idea 1): the sum is not 9 with probability \(1-\tfrac{1}{9} = \tfrac{8}{9}\).</p>
+  <p data-origin="added">Mutually exclusive: a die shows 1 or 6 with probability <span class="s67-nw">\(\tfrac{1}{6}+\tfrac{1}{6} = \tfrac{1}{3}\),</span> because it cannot show both.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> subtract the overlap once. Adding <i>P</i>(<i>A</i>) and <i>P</i>(<i>B</i>) counts the outcomes in both <i>A</i> and <i>B</i> twice.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A card is drawn at random from a pack of 52. Find the probability that it is a heart or a spade. 
+  <details class="s67-ans"><summary>Answer</summary>No card is both, so the events are mutually exclusive: \(\tfrac{13}{52}+\tfrac{13}{52} =\) \(\tfrac{26}{52} =\) \(\tfrac{1}{2}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, second part -#}
+{% call S.idea(4, "Venn diagrams: both, only, neither", syllabus="3p.s6.SP08", checks=("venn_neither",),
+               graph=("explorer", "venn", "s6_m3_p1"),
+               caption="Change the numbers in each group and choose a region. Notice that “A or B” adds the three parts inside the circles, so the overlap is counted only once.") %}
+  <ul>
+  <li>If you are given the sizes of two groups and of their overlap, draw a <b>Venn diagram</b>. Step 1: write the number in both groups in the overlap. Step 2: subtract it from each group to fill in the rest of each circle. Step 3: subtract everything from the total to fill in the outside (neither).</li>
+  <li>If you are asked for the probability of “<i>A</i> but not <i>B</i>” (<i>A</i> only), take the overlap away from <i>A</i>.</li>
+  </ul>
+  <div class="s67-key"><i>A</i> but not <i>B</i>: \(P(A)-P(A\cap B)\)<br>
+  neither: \(1-P(A\cup B)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> In a class of 30, 12 students play football, 15 play music and 5 do both. A student is chosen at random.</p>
+  <p>Venn diagram: the overlap is 5. Football only: \(12-5 = 7\). Music only: \(15-5 = 10\). Neither: \(30-(7+5+10) = 8\).</p>
+  <p>Football or music: \(\tfrac{12}{30}+\tfrac{15}{30}-\tfrac{5}{30} =\) \(\tfrac{22}{30} =\) \(\tfrac{11}{15}\).</p>
+  <p>Neither (the complement): \(1-\tfrac{22}{30} =\) \(\tfrac{8}{30} =\) \(\tfrac{4}{15}\). Music but not football: \(\tfrac{15}{30}-\tfrac{5}{30} =\) \(\tfrac{10}{30} =\) \(\tfrac{1}{3}\).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> fill in the overlap first. “12 play football” includes the 5 who do both, so football only is 7.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(P(A) = 0.5\), \(P(B) = 0.4\) and \(P(A\cap B) = 0.1\). Find \(P(A\cup B)\), the probability that neither happens, and the probability of <i>B</i> but not <i>A</i>. 
+  <details class="s67-ans"><summary>Answer</summary>\(P(A\cup B) =\) \(0.5+0.4-0.1 =\) \(0.8\). Neither: \(1-0.8 = 0.2\). <i>B</i> but not <i>A</i>: \(0.4-0.1 = 0.3\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(5, "Experiments in stages: tree diagrams", syllabus="3p.s6.SP08", checks=("both_blue",),
+               graph=("explorer", "draws", "s6_m3_p1"),
+               caption="Change the numbers of red and blue balls and switch between with and without replacement. Notice that without replacement the second-stage branches change, and that the four paths always add up to 1.") %}
+  <ul>
+  <li>If an experiment happens in stages (two draws, three tosses), draw a <b>tree diagram</b>. On each branch write its probability.</li>
+  <li>With replacement (the first object is put back), and for coins and dice, the probabilities are the same at every stage.</li>
+  <li>Without replacement (the first object is not put back), there is one object fewer at the second stage, so the second-stage probabilities change.</li>
+  <li>If you are asked for a probability from a tree diagram, Step 1: multiply the probabilities along each path you want. Step 2: add the results of these paths.</li>
+  <li>The branches leaving one point add up to 1, and so do the probabilities of all the paths. Use this to check your tree.</li>
+  </ul>
+  <div class="s67-key">one path: multiply along its branches, e.g. \(P(\text{red, then blue})\) \(= P(\text{red})\times P(\text{blue after red})\)<br>
+  several paths: add them</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A bag holds 5 red and 3 blue balls. Two balls are taken without replacement.</p>
+  <p>First draw: red \(\tfrac{5}{8}\), blue \(\tfrac{3}{8}\). After a red, 4 red and 3 blue are left. After a blue, 5 red and 2 blue are left.</p>
+  <p>Two red: \(\tfrac{5}{8}\times\tfrac{4}{7} =\) \(\tfrac{20}{56} =\) \(\tfrac{5}{14}\).</p>
+  <p>One of each (paths RB and BR): \(\tfrac{5}{8}\times\tfrac{3}{7}+\tfrac{3}{8}\times\tfrac{5}{7} =\) \(\tfrac{15}{56}+\tfrac{15}{56} =\) \(\tfrac{30}{56} =\) \(\tfrac{15}{28}\).</p>
+  <p>The second ball is blue (paths RB and BB): \(\tfrac{15}{56}+\tfrac{3}{8}\times\tfrac{2}{7} =\) \(\tfrac{15}{56}+\tfrac{6}{56} =\) \(\tfrac{21}{56} =\) \(\tfrac{3}{8}\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> without replacement, change both the top and the bottom of the second fraction. After a red, the next red has probability \(\tfrac{4}{7}\), not \(\tfrac{5}{8}\) or \(\tfrac{4}{8}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A bag has 2 green and 4 yellow sweets. Two are taken without replacement. Find the probability that both are yellow. 
+  <details class="s67-ans"><summary>Answer</summary>\(\tfrac{4}{6}\times\tfrac{3}{5} =\) \(\tfrac{12}{30} =\) \(\tfrac{2}{5}\).</details></li>
+  <li>A fair coin is tossed twice. Find the probability of one head and one tail. 
+  <details class="s67-ans"><summary>Answer</summary>Paths HT and TH: \(\tfrac{1}{4}+\tfrac{1}{4} = \tfrac{1}{2}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(6, "Finding the probability of “at least one”", syllabus="3p.s6.SP08", checks=("four_throws",),
+               graph=("explorer", "atleast", "s6_m3_p1"),
+               caption="Change the probability <i>p</i> of success in one try and the number of tries <i>n</i>. Notice that “at least one” gets closer to 1 with every extra try, but never reaches it.") %}
+  <ul>
+  <li>If you are asked for the probability of “at least one”, find the probability of “none” and subtract it from 1.</li>
+  <li>“None” is a single path of the tree diagram: every stage fails, so multiply the probabilities of failing.</li>
+  <li>“At least one” is all the other paths, so it is the complement of “none” (Key idea 3).</li>
+  </ul>
+  <div class="s67-key">\(P(\text{at least one}) = 1-P(\text{none})\)<br>
+  <i>n</i> tries, each failing with probability \(1-p\): \(P(\text{none}) = (1-p)^n\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A fair die is thrown three times. Each throw: six \(\tfrac{1}{6}\), not six \(\tfrac{5}{6}\).</p>
+  <p>No six: \(\left( \tfrac{5}{6}\right)^3 = \tfrac{125}{216}\approx 0.579\).</p>
+  <p>At least one six: \(1-\tfrac{125}{216} = \tfrac{91}{216}\approx 0.421\).</p>
+  <p>Exactly one six: the six can come first, second or third, so 3 paths, each \(\tfrac{1}{6}\times\tfrac{5}{6}\times\tfrac{5}{6} = \tfrac{25}{216}\). So \(3\times\tfrac{25}{216} = \tfrac{75}{216}\approx 0.347\).</p>
+  <p>In the bag of Key idea 5: at least one blue \(= 1-P(\text{two red}) =\) \(1-\tfrac{5}{14} =\) \(\tfrac{9}{14}\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> “at least one six in 3 throws” is not \(3\times\tfrac{1}{6} = \tfrac{1}{2}\). Use 1 − <i>P</i>(no six).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Three alarms work independently, and each one works with probability 0.9. Find the probability that at least one works. 
+  <details class="s67-ans"><summary>Answer</summary>All three fail: \(0.1^3 = 0.001\), so \(P(\text{at least one works}) =\) \(1-0.001 =\) \(0.999\).</details></li>
+  <li>A fair coin is tossed 4 times. Find the probability of at least one tail. 
+  <details class="s67-ans"><summary>Answer</summary>\(P(\text{no tail}) =\) \(\left( \tfrac{1}{2}\right)^4 =\) \(\tfrac{1}{16}\), so \(P(\text{at least one tail}) =\) \(1-\tfrac{1}{16} =\) \(\tfrac{15}{16}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5 -#}
+{% call S.idea(7, "Choosing a method from the words in the question", syllabus="3p.s6.SP07 3p.s6.SP08", checks=("which_method",)) %}
+  <p>Read the question for these words:</p>
+  <ul>
+  <li>If the outcomes are all equally likely (fair dice, cards, a random choice of people), count the favourable outcomes: Key idea 1.</li>
+  <li>If the question gives the sizes of two groups, or says “or”, “both”, “neither” or “only”, draw a Venn diagram: Key idea 4.</li>
+  <li>If the question says “one after the other”, “first … then …”, “with replacement” or “without replacement”, draw a tree diagram: Key idea 5.</li>
+  <li>If the question says “at least one”, find “none” first: Key idea 6.</li>
+  <li>If the question says “estimate” or gives the results of many trials, use the relative frequency. If it says “expect”, multiply the number of trials by the probability: Key idea 2.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">equally likely: count (Key idea 1)<br>estimate, expect: relative frequency, \(n\times P\) (Key idea 2)<br>two groups, “or”, “both”, “neither”, “only”: Venn diagram (Key ideas 3 and 4)<br>“one after the other”, with or without replacement: tree diagram (Key idea 5)<br>“at least one”: \(1-P(\text{none})\) (Key idea 6)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> “Two cards are drawn one after the other without replacement. Find the probability that at least one is an ace.” “One after the other” points to a tree, and “at least one” to the complement: <span class="s67-nw">\(1-\tfrac{48}{52}\times\tfrac{47}{51}\approx 0.149\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> “or” means at least one of the two. Subtract the overlap, unless the events cannot happen together.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Say which method you would use. (a) Two balls are taken from a bag without replacement. (b) 40 students, some in a choir, some in a band, some in both. (c) A die is thrown 5 times: find the probability of at least one six. 
+  <details class="s67-ans"><summary>Answer</summary>(a) A tree diagram. (b) A Venn diagram and the addition rule. (c) “At least one”: \(1-\left( \tfrac{5}{6}\right)^5\approx 0.598\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Sample spaces", syllabus="3p.s6.SP07") %}
+  <p>A coin is tossed and a die is thrown.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>List the sample space. How many outcomes are there?</li>
+  <li><b class="pl">(b)</b>Find the probability of a head and an even number.</li>
+  <li><b class="pl">(c)</b>Find the probability of a tail or a six.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">list, then count</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6.</p></li>
+  <li>
+  <p>\(2\times 6 = 12\) equally likely outcomes.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Head and even: H2, H4, H6, so 3 favourable outcomes.</p>
+  <p>\(P =\) \(\tfrac{3}{12} =\) \(\tfrac{1}{4}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Tail or six: the 6 tails and H6, so 7 favourable outcomes.</p>
+  <p>\(P = \tfrac{7}{12}\).</p></li>
+  <li>
+  <p>Check with the addition rule: \(\tfrac{6}{12}+\tfrac{2}{12}-\tfrac{1}{12} = \tfrac{7}{12}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Two dice", syllabus="3p.s6.SP07") %}
+  <p>Two fair dice are thrown.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that the sum is 7.</li>
+  <li><b class="pl">(b)</b>Find the probability that the sum is at most 4.</li>
+  <li><b class="pl">(c)</b>Find the probability of a double.</li>
+  <li><b class="pl">(d)</b>Find the probability that the two numbers differ by 1.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the 6 × 6 grid</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Use the 6 × 6 grid: 36 equally likely outcomes.</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>Sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1), so 6 cells.</p>
+  <p>\(P =\) \(\tfrac{6}{36} =\) \(\tfrac{1}{6}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Sum 2: 1 cell. Sum 3: 2 cells. Sum 4: 3 cells. In total \(1+2+3 = 6\) cells.</p>
+  <p>\(P =\) \(\tfrac{6}{36} =\) \(\tfrac{1}{6}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Doubles: (1,1), (2,2), …, (6,6), so 6 cells.</p>
+  <p>\(P =\) \(\tfrac{6}{36} =\) \(\tfrac{1}{6}\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Differ by 1: (1,2), (2,3), (3,4), (4,5), (5,6) and the 5 reversed pairs, so 10 cells.</p>
+  <p>\(P =\) \(\tfrac{10}{36} =\) \(\tfrac{5}{18}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "A Venn diagram", syllabus="3p.s6.SP08") %}
+  <p>In a group of 40 students, 22 study Spanish, 15 study German and 6 study both.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Draw the Venn diagram.</li>
+  <li><b class="pl">(b)</b>A student is chosen at random. Find the probability that they study Spanish or German.</li>
+  <li><b class="pl">(c)</b>Find the probability that they study neither.</li>
+  <li><b class="pl">(d)</b>Find the probability that they study exactly one of the two languages.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">overlap first</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Both: 6. Spanish only: \(22-6 = 16\). German only: \(15-6 = 9\).</p></li>
+  <li>
+  <p>Neither: \(40-(16+6+9) = 40-31 = 9\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(S\cup G) =\) \(\tfrac{22}{40}+\tfrac{15}{40}-\tfrac{6}{40} =\) \(\tfrac{31}{40} =\) \(0.775\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Neither: \(1-\tfrac{31}{40} =\) \(\tfrac{9}{40} =\) \(0.225\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Exactly one language: Spanish only or German only, \(16+9 = 25\) students.</p>
+  <p>\(P =\) \(\tfrac{25}{40} =\) \(\tfrac{5}{8}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "The addition rule", syllabus="3p.s6.SP08") %}
+  <p>\(P(A) = 0.45\), \(P(B) = 0.35\) and \(P(A\cap B) = 0.15\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(P(A\cup B)\).</li>
+  <li><b class="pl">(b)</b>Find \(P(\overline{A})\).</li>
+  <li><b class="pl">(c)</b>Find the probability that \(A\) happens but not \(B\).</li>
+  <li><b class="pl">(d)</b>Find the probability that neither happens.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">or, not, only, neither</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(A\cup B) =\) \(0.45+0.35-0.15 =\) \(0.65\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(\bar{A}) = 1-0.45 = 0.55\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><i>A</i> but not <i>B</i>: take the overlap away from <i>A</i>.</p>
+  <p>\(P(A)-P(A\cap B) =\) \(0.45-0.15 =\) \(0.30\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Neither: \(1-P(A\cup B) = 1-0.65 = 0.35\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Cards", syllabus="3p.s6.SP08") %}
+  <p>A card is drawn at random from a standard pack of 52.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that it is a king or a heart.</li>
+  <li><b class="pl">(b)</b>Find the probability that it is a king or a queen.</li>
+  <li><b class="pl">(c)</b>Explain why, when you use the addition rule, you subtract a probability in (a) but not in (b).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">overlap or mutually exclusive</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>4 kings and 13 hearts. The king of hearts is in both groups.</p></li>
+  <li>
+  <p>\(\tfrac{4}{52}+\tfrac{13}{52}-\tfrac{1}{52} =\) \(\tfrac{16}{52} =\) \(\tfrac{4}{13}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>4 kings and 4 queens, and no card is both.</p></li>
+  <li>
+  <p>\(\tfrac{4}{52}+\tfrac{4}{52} =\) \(\tfrac{8}{52} =\) \(\tfrac{2}{13}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>In (a) the king of hearts is counted with the kings and again with the hearts, so you subtract it once.</p></li>
+  <li>
+  <p>In (b) no card is both a king and a queen: the events are mutually exclusive, so there is no overlap to subtract.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Codes at random", syllabus="3p.s6.SP07") %}
+  <p>A code of 3 different letters is made at random from A, B, C, D, E.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many codes are possible?</li>
+  <li><b class="pl">(b)</b>Find the probability that the code starts with A.</li>
+  <li><b class="pl">(c)</b>Find the probability that the code contains the letter A.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">order matters</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The order matters and the letters are different: \(5\times 4\times 3 = 60\) codes.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>A first, then any 2 of the other 4 letters in order: \(1\times 4\times 3 = 12\) codes.</p>
+  <p>\(P =\) \(\tfrac{12}{60} =\) \(\tfrac{1}{5}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Codes without A, from B, C, D, E: \(4\times 3\times 2 = 24\).</p></li>
+  <li>
+  <p>Complement: \(P(\text{contains A}) =\) \(1-\tfrac{24}{60} =\) \(\tfrac{36}{60} =\) \(\tfrac{3}{5}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "A small lottery", syllabus="3p.s6.SP07") %}
+  <p>In a game you choose 3 numbers from 1 to 10; then 3 numbers are drawn at random.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that all 3 of your numbers are drawn.</li>
+  <li><b class="pl">(b)</b>Find the probability that exactly 2 of your numbers are drawn.</li>
+  <li><b class="pl">(c)</b>Find the probability that none of your numbers is drawn.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">combinations</p>
+  <ol class="s67-steps">
+  <li>
+  <p>The order of the draw does not matter: \(\binom{10}{3} = 120\) equally likely draws.</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>Only 1 draw is your 3 numbers: \(P = \tfrac{1}{120}\approx 0.00833\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Choose 2 of your 3 numbers and 1 of the 7 other numbers: \(\binom{3}{2}\times\binom{7}{1} =\) \(3\times 7 =\) \(21\).</p>
+  <p>\(P =\) \(\tfrac{21}{120} =\) \(\tfrac{7}{40} =\) \(0.175\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>All 3 numbers come from the 7 others: \(\binom{7}{3} = 35\).</p>
+  <p>\(P =\) \(\tfrac{35}{120} =\) \(\tfrac{7}{24}\approx 0.292\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Three coins", syllabus="3p.s6.SP08") %}
+  <p>A fair coin is tossed three times.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Draw a tree diagram.</li>
+  <li><b class="pl">(b)</b>Find the probability of exactly two heads.</li>
+  <li><b class="pl">(c)</b>Find the probability of at least one head.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tree diagram, at least one</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Three stages, each branch H \(\tfrac{1}{2}\) or T \(\tfrac{1}{2}\). The tree has 8 paths, each with probability \(\tfrac{1}{2}\times\tfrac{1}{2}\times\tfrac{1}{2} = \tfrac{1}{8}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Exactly two heads: HHT, HTH, THH, so 3 paths.</p>
+  <p>\(P =\) \(3\times\tfrac{1}{8} =\) \(\tfrac{3}{8}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>“None” is the path TTT: \(P(\text{no head}) = \tfrac{1}{8}\).</p>
+  <p>\(P(\text{at least one head}) =\) \(1-\tfrac{1}{8} =\) \(\tfrac{7}{8}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "Socks in a drawer", syllabus="3p.s6.SP08") %}
+  <p>A drawer contains 4 black and 6 white socks. Two are taken at random without replacement.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Draw a tree diagram.</li>
+  <li><b class="pl">(b)</b>Find the probability that both socks are black.</li>
+  <li><b class="pl">(c)</b>Find the probability that the two socks have the same colour.</li>
+  <li><b class="pl">(d)</b>Find the probability of at least one white sock.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">without replacement</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>First sock: black \(\tfrac{4}{10}\), white \(\tfrac{6}{10}\).</p></li>
+  <li>
+  <p>After a black sock (3 black, 6 white left): black \(\tfrac{3}{9}\), white \(\tfrac{6}{9}\).</p></li>
+  <li>
+  <p>After a white sock (4 black, 5 white left): black \(\tfrac{4}{9}\), white \(\tfrac{5}{9}\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(\text{BB}) =\) \(\tfrac{4}{10}\times\tfrac{3}{9} =\) \(\tfrac{12}{90} =\) \(\tfrac{2}{15}\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(\text{WW}) =\) \(\tfrac{6}{10}\times\tfrac{5}{9} =\) \(\tfrac{30}{90}\).</p></li>
+  <li>
+  <p>Same colour: \(\tfrac{12}{90}+\tfrac{30}{90} =\) \(\tfrac{42}{90} =\) \(\tfrac{7}{15}\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>“None white” is BB: \(P(\text{at least one white}) =\) \(1-\tfrac{2}{15} =\) \(\tfrac{13}{15}\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Guessing a quiz", syllabus="3p.s6.SP08") %}
+  <p>A quiz has 4 questions, each with 4 possible answers of which exactly one is correct. A student guesses every answer at random.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that all 4 answers are correct.</li>
+  <li><b class="pl">(b)</b>Find the probability that none is correct.</li>
+  <li><b class="pl">(c)</b>Find the probability that at least one is correct.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">same probability at every stage</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Each guess is correct with probability \(\tfrac{1}{4}\) and wrong with probability \(\tfrac{3}{4}\), the same for every question.</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>\(\left( \tfrac{1}{4}\right)^4 = \tfrac{1}{256}\approx 0.00391\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(\left( \tfrac{3}{4}\right)^4 = \tfrac{81}{256}\approx 0.316\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(\text{at least one correct}) =\) \(1-\tfrac{81}{256} =\) \(\tfrac{175}{256}\approx 0.684\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Is the die fair?", calc=True, syllabus="3p.s6.SP07") %}
+  <p>A die is thrown 600 times and shows a six 130 times.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many sixes would you expect with a fair die?</li>
+  <li><b class="pl">(b)</b>Estimate the probability of a six with this die.</li>
+  <li><b class="pl">(c)</b>Do you think the die is fair? What could you do to be more confident?</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expected number, relative frequency</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Expected number \(= n\times P(\text{six}) =\) \(600\times\tfrac{1}{6} =\) \(100\) sixes.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Relative frequency: \(\tfrac{130}{600}\approx 0.217\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>130 sixes is 30 more than the expected 100, and 0.217 is well above \(\tfrac{1}{6}\approx 0.167\). After 600 throws this is a large difference, so the die is probably not fair: it seems to favour six.</p></li>
+  <li>
+  <p>To be more confident, throw the die many more times and see whether the relative frequency of a six stays near 0.22 or moves towards 0.167.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: a game with two draws", syllabus="3p.s6.SP08") %}
+  <p>A box contains 5 red and 7 white balls. A player takes two balls, one after the other, without replacement, and wins if they have the same colour.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Draw a tree diagram with all the probabilities.</li>
+  <li><b class="pl">(b)</b>Find the probability of taking two red balls.</li>
+  <li><b class="pl">(c)</b>Find the probability of winning.</li>
+  <li><b class="pl">(d)</b>Find the probability of taking at least one red ball.</li>
+  <li><b class="pl">(e)</b>The rules change: the first ball is put back before the second is taken. Find the new probability of winning and say which version is better for the player.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">tree diagram, with and without replacement</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>12 balls. First ball: red \(\tfrac{5}{12}\), white \(\tfrac{7}{12}\).</p></li>
+  <li>
+  <p>After a red (4 red, 7 white left): red \(\tfrac{4}{11}\), white \(\tfrac{7}{11}\).</p></li>
+  <li>
+  <p>After a white (5 red, 6 white left): red \(\tfrac{5}{11}\), white \(\tfrac{6}{11}\).</p></li>
+  <li>
+  <p>Paths: RR \(\tfrac{20}{132}\), RW \(\tfrac{35}{132}\), WR \(\tfrac{35}{132}\), WW \(\tfrac{42}{132}\). Check: \(20+35+35+42 = 132\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(\text{RR}) =\) \(\tfrac{5}{12}\times\tfrac{4}{11} =\) \(\tfrac{20}{132} =\) \(\tfrac{5}{33}\approx 0.152\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Win = same colour = RR or WW: \(\tfrac{20}{132}+\tfrac{42}{132} =\) \(\tfrac{62}{132} =\) \(\tfrac{31}{66}\approx 0.470\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>“No red” is WW: \(P(\text{at least one red}) =\) \(1-\tfrac{42}{132} =\) \(\tfrac{90}{132} =\) \(\tfrac{15}{22}\approx 0.682\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>With replacement the second draw is the same as the first: red \(\tfrac{5}{12}\), white \(\tfrac{7}{12}\).</p></li>
+  <li>
+  <p>\(P(\text{win}) =\) \(\left( \tfrac{5}{12}\right)^2+\left( \tfrac{7}{12}\right)^2 =\) \(\tfrac{25}{144}+\tfrac{49}{144} =\) \(\tfrac{74}{144} =\) \(\tfrac{37}{72}\approx 0.514\).</p></li>
+  <li>
+  <p>\(0.514>0.470\), so the version with replacement is better for the player.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_p1",)) }}
+{% endblock %}

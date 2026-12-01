@@ -1,7 +1,8 @@
 {# European School maths course (docs/EURSC_MATHS_S4_S5_PLAN.md, decision M3): asked once, then a switch.
-   `mc` is app._maths_course_view(): chosen, current, next, options [{id, label, blurb, active}]. #}
+   `mc` is app._maths_course_view() (S4-S5) or app._maths67_course_view() (S6-S7): chosen, current, next, action,
+   default_note, options [{id, label, blurb, active}]. #}
 {% macro course_choice(mc) %}
-<form method="POST" action="/eursc/maths/course" class="maths-course-form">
+<form method="POST" action="{{ mc.action or '/eursc/maths/course' }}" class="maths-course-form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="next" value="{{ mc.next }}">
     {% if not mc.chosen %}
@@ -18,7 +19,7 @@
                 <button type="submit" name="course" value="{{ o.id }}">{{ o.label }}</button>
                 {% endfor %}
             </div>
-            <p class="page-intro">Until you choose, you see the 6-period course.</p>
+            <p class="page-intro">{{ mc.default_note }}</p>
         </div>
     </div>
     {% else %}

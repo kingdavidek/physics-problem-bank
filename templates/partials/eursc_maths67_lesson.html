@@ -1,0 +1,107 @@
+{# European School maths S6-S7 lessons (docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md, section 3): the parts every lesson
+   shares. Import with context; the macros read app._maths67_topic_context (topic_cfg, topic, course_label, year_label,
+   supports_lesson_quiz, quick_check). Wrap the lesson in <div class="lesson-shell s67-lesson">.
+
+   idea()     a key idea: a lesson section (on the progress rail through its Quick Checks), the sheet's text beside its
+              figure; call it with {% call %}, the text is the body
+   figure()   a sheet drawing from templates/eursc_maths67/figures/<name>.svg, with both captions (an animation) or one
+   graph()    an interactive sheet's graph, drawn by the sheet's ported script (static/js/s67/<sheet>.js, loaded by
+              practise(graphs=...)): kind "explorer" (interactive) or "fig" (scripted)
+   card()     a practice question card; reveal() folds an answer or a step-by-step solution under it
+   Blocks carry data-origin: "sheet" for the sheet's material, "added" for the enrichment pass (decision D8). #}
+
+{% macro hero(summary) -%}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/s67-lesson.css') }}?v=2">
+<div class="lesson-hero">
+  <h1>{{ topic_cfg.name }}</h1>
+  <p class="hero-sub">{{ summary }}</p>
+  <div class="pill-row"><span class="pill pill--hero">{{ year_label }} · {{ course_label }}</span></div>
+</div>
+{% if supports_lesson_quiz %}
+<div class="lesson-quiz-cta">
+  <a class="btn btn-primary" href="{{ url_for('lesson_mcq_quiz', level='eursc', subject='maths67', topic=topic) }}">▶ Practice Quiz</a>
+</div>
+{% endif %}
+{%- endmacro %}
+
+
+{% macro figure(name, caption_anim='', caption_still='', caption='') -%}
+<figure class="s67-figure"{% if not caption %} data-s67-anim{% endif %}>
+  {% include 'eursc_maths67/figures/' ~ name ~ '.svg' %}
+  {% if caption %}<figcaption>{{ caption|safe }}</figcaption>
+  {% else %}<figcaption><span class="cap-anim">{{ caption_anim }}</span><span class="cap-still">{{ caption_still }}</span></figcaption>{% endif %}
+</figure>
+{%- endmacro %}
+
+
+{% macro graph(kind, name, src, caption='') -%}
+<figure class="s67-figure s67-explore">
+  {% if kind == 'explorer' %}<div class="explorer" data-x="{{ name }}" data-s67="{{ src }}"></div>
+  {% else %}<div class="s67-graph" data-fig="{{ name }}" data-s67="{{ src }}"></div>{% endif %}
+  {% if caption %}<figcaption>{{ caption|safe }}</figcaption>{% endif %}
+</figure>
+{%- endmacro %}
+
+
+{% macro quickcheck(item_id) -%}
+{% set item = quick_check(item_id) %}
+<div class="lesson-quickcheck">
+  <p class="lesson-quickcheck-title">Quick Check</p>
+  <div class="mcq-inline" data-correct="{{ 'ABCD'[item.answer] }}" data-item="{{ item.id }}">
+    <p>{{ item.stem|safe }}</p>
+    {% for option in item.options %}<button type="button" class="btn mcq-btn" data-letter="{{ 'ABCD'[loop.index0] }}"{% if loop.index0 in item.notes %} data-note="{{ item.notes[loop.index0] }}"{% endif %}><span class="s67-opt">{{ option|safe }}</span></button>
+    {% endfor %}<p class="mcq-feedback"></p>
+  </div>
+</div>
+{%- endmacro %}
+
+
+{% macro idea(n, title, syllabus='', figure_name=None, caption_anim='', caption_still='', checks=(), open=False, origin='sheet',
+               graph=None, caption='', src='') -%}
+<details class="lesson-section s67-section" id="idea-{{ n }}"{% if open %} open{% endif %}{% if syllabus %} data-syllabus="{{ syllabus }}"{% endif %} data-origin="{{ origin }}">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">{{ n }}</span>{{ title }}</summary>
+  <div class="lesson-section-body">
+    <div class="s67-idea{% if not figure_name and not graph %} s67-idea--text{% endif %}">
+      <div class="s67-itext">{{ caller() }}</div>
+      {% if figure_name %}{{ figure(figure_name, caption_anim, caption_still, caption) }}{% endif %}
+      {% if graph %}{{ graph_figure(graph, src, caption) }}{% endif %}
+    </div>
+    {% for item_id in checks %}{{ quickcheck(item_id) }}{% endfor %}
+  </div>
+</details>
+{%- endmacro %}
+
+
+{% macro practice_heading() -%}
+<h2 class="s67-part" id="practice">Practice</h2>
+{%- endmacro %}
+
+
+{% macro card(n, tag, calc=False, syllabus='', origin='sheet') -%}
+<section class="s67-card" id="practice-{{ n }}"{% if syllabus %} data-syllabus="{{ syllabus }}"{% endif %} data-origin="{{ origin }}">
+  <div class="s67-qhead"><span class="s67-qn">{{ n }}</span><span class="s67-tag">{{ tag }}</span>{% if calc %}<span class="s67-calc" title="A calculator is needed">calc</span>{% endif %}</div>
+  {{ caller() }}
+</section>
+{%- endmacro %}
+
+
+{% macro reveal(label) -%}
+<details class="s67-reveal"><summary>{{ label }}</summary><div class="s67-reveal-body">{{ caller() }}</div></details>
+{%- endmacro %}
+
+
+{% macro graph_figure(spec, src, caption) -%}{{ graph(spec[0], spec[1], spec[2] if spec|length > 2 else src, caption) }}{%- endmacro %}
+
+
+{% macro practise(graphs=()) -%}
+<div class="lesson-practice-cta">
+  <p>Ready to practise?</p>
+  {% if supports_lesson_quiz %}
+  <a class="btn btn-primary" href="{{ url_for('lesson_mcq_quiz', level='eursc', subject='maths67', topic=topic) }}">Start Practice Quiz</a>
+  {% endif %}
+  <a class="btn btn-secondary" href="/?level=eursc&amp;subject=maths67&amp;topic={{ topic }}">Practise {{ topic_cfg.name }}</a>
+</div>
+<script src="{{ url_for('static', filename='js/s67-lesson.js') }}?v=1" defer></script>
+{% for src in graphs %}<script src="{{ url_for('static', filename='js/s67/' ~ src ~ '.js') }}?v=2" defer></script>
+{% endfor %}
+{%- endmacro %}

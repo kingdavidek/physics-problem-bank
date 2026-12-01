@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Direct and Inverse Proportion – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Two quantities that change together: in direct proportion they keep the same ratio, in inverse proportion the same product. Tables, graphs and formulas for both.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s4.A10 6p.s4.A11">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Direct proportion: y = k·x</summary>
+  <div class="lesson-section-body">
+    <p>y is <strong>directly proportional</strong> to x when \(y = kx\) for a fixed number k. Doubling x doubles y, and the ratio \(\frac{y}{x}\) is always k.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> At a rate of 1 € = 1.25 Canadian dollars, the amount in dollars is \(d = 1.25e\). 80 € buy \(1.25 \times 80 = 100\) dollars, and 60 dollars cost \(60 \div 1.25 = 48\) €.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>y is directly proportional to x, and y = 12 when x = 4. What is y when x = 10?</p>
+        <button class="btn mcq-btn" data-letter="A">18</button>
+        <button class="btn mcq-btn" data-letter="B">30</button>
+        <button class="btn mcq-btn" data-letter="C">3</button>
+        <button class="btn mcq-btn" data-letter="D">40</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A11 6p.s4.A11">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Inverse proportion: y = k/x</summary>
+  <div class="lesson-section-body">
+    <p>y is <strong>inversely proportional</strong> to x when \(y = \frac{k}{x}\): the product \(xy = k\) stays the same. Doubling x halves y.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 6 workers need 10 days for a job, so the job is \(6 \times 10 = 60\) worker-days. 4 workers need \(60 \div 4 = 15\) days.</p>
+    </div>
+    <p>Near x = 0 the value of y becomes very large; for large x it comes close to 0 without reaching it. There is no value for x = 0.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>y is inversely proportional to x, and y = 8 when x = 3. What is y when x = 6?</p>
+        <button class="btn mcq-btn" data-letter="A">16</button>
+        <button class="btn mcq-btn" data-letter="B">5</button>
+        <button class="btn mcq-btn" data-letter="C">4</button>
+        <button class="btn mcq-btn" data-letter="D">11</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A12 6p.s4.A11">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Is it proportional? Tables and graphs</summary>
+  <div class="lesson-section-body">
+    <figure class="lesson-figure">
+      <svg class="lesson-diagram" width="504" viewBox="0 0 420 200" role="img" aria-label="The graph of y = 2x is a straight line through the origin; the graph of y = 4/x is a curve that comes close to both axes.">
+        <line x1="30" y1="180" x2="200" y2="180" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="30" y1="180" x2="30" y2="15" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="30" y1="180" x2="190" y2="20" stroke="#1a6fa8" stroke-width="2.5"/>
+        <text x="115" y="196" font-size="13" text-anchor="middle" fill="currentColor">direct: y = 2x</text>
+        <line x1="240" y1="180" x2="410" y2="180" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="240" y1="180" x2="240" y2="15" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M252,20 Q262,140 300,155 Q350,170 405,172" fill="none" stroke="#a13544" stroke-width="2.5"/>
+        <text x="325" y="196" font-size="13" text-anchor="middle" fill="currentColor">inverse: y = 4/x</text>
+      </svg>
+    </figure>
+    <ul>
+      <li>Direct proportion: the graph is a straight line <strong>through the origin</strong>; in a table, \(\frac{y}{x}\) is the same in every column.</li>
+      <li>Inverse proportion: the graph is a curve that never meets the axes; in a table, \(x \cdot y\) is the same in every column.</li>
+    </ul>
+    <p>A straight line that does not pass through the origin, such as a taxi fare with a fixed charge, is <em>not</em> direct proportion. A conversion graph between two units (euros and dollars, litres and gallons) is a direct-proportion line, read across from one axis and down to the other.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>Which table shows inverse proportion?</p>
+        <button class="btn mcq-btn" data-letter="A">x: 1, 2, 4 &nbsp;→&nbsp; y: 12, 6, 3</button>
+        <button class="btn mcq-btn" data-letter="B">x: 1, 2, 4 &nbsp;→&nbsp; y: 3, 6, 12</button>
+        <button class="btn mcq-btn" data-letter="C">x: 1, 2, 4 &nbsp;→&nbsp; y: 12, 10, 6</button>
+        <button class="btn mcq-btn" data-letter="D">x: 1, 2, 4 &nbsp;→&nbsp; y: 12, 8, 4</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s4.A10 6p.s4.A11">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>One formula, three forms</summary>
+  <div class="lesson-section-body">
+    <p>Many formulas from the sciences have the same structure as \(s = v \cdot t\): one quantity is the product of two others. Each form answers a different question.</p>
+    <p class="lesson-callout lesson-callout--formula">\(s = v \cdot t\) &nbsp;⇔&nbsp; \(v = \frac{s}{t}\) &nbsp;⇔&nbsp; \(t = \frac{s}{v}\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> At 90 km/h for 2.5 h a car covers \(s = 90 \times 2.5 = 225\) km. To cover 315 km at the same speed takes \(t = \frac{315}{90} = 3.5\) h.</p>
+    </div>
+    <p>The same works for \(m = \rho V\) (mass, density, volume) and \(U = R \cdot I\) (voltage, resistance, current). For a fixed s, v and t are inversely proportional; for a fixed v, s and t are directly proportional.</p>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>From \(U = R \cdot I\), what is I?</p>
+        <button class="btn mcq-btn" data-letter="A">\(\frac{R}{U}\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(U \cdot R\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(U - R\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(\frac{U}{R}\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Direct</h4>
+      <ul>
+        <li>\(y = kx\), \(\frac{y}{x} = k\)</li>
+        <li>Line through the origin</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Inverse</h4>
+      <ul>
+        <li>\(y = \frac{k}{x}\), \(xy = k\)</li>
+        <li>Curve that never meets the axes</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Three forms</h4>
+      <ul>
+        <li>\(s = vt\), \(v = \frac{s}{t}\), \(t = \frac{s}{v}\)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

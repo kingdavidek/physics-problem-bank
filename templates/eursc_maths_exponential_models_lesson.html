@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% import "partials/eursc_maths_lesson.html" as L with context %}
+{% block title %}Exponential Growth and Decay – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell">
+
+{{ L.hero("Models y = C·aˣ for growth and decay, the link between a and a percentage change, telling exponential from linear, and solving exponential equations with a table or a graph.") }}
+
+<details class="lesson-section" open data-syllabus="4p.s5.A13 6p.s5.A09">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">1</span>Growth and decay: y = C·aˣ</summary>
+  <div class="lesson-section-body">
+    <p>C is the starting value (at x = 0) and a the <strong>growth factor</strong>: each step multiplies by a. If a &gt; 1 the quantity grows; if 0 &lt; a &lt; 1 it decays.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 500 bacteria double every hour: \(N = 500 \cdot 2^t\). After 5 hours \(N = 500 \cdot 32 = 16\,000\).</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="B">
+        <p>\(y = 200 \cdot 0.8^x\). What is y when x = 2?</p>
+        <button class="btn mcq-btn" data-letter="A">120</button>
+        <button class="btn mcq-btn" data-letter="B">128</button>
+        <button class="btn mcq-btn" data-letter="C">160</button>
+        <button class="btn mcq-btn" data-letter="D">320</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A13 6p.s5.A09">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">2</span>Percentages and the factor a</summary>
+  <div class="lesson-section-body">
+    <p class="lesson-callout lesson-callout--formula">increase by r%: \(a = 1 + \frac{r}{100}\) &nbsp;·&nbsp; decrease by r%: \(a = 1 - \frac{r}{100}\)</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 3% interest a year: a = 1.03, and 2000 € grow to \(2000 \cdot 1.03^{10} \approx 2688\) € in 10 years. A value that falls by 15% a year has a = 0.85.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>A car loses 12% of its value each year. What is the factor a?</p>
+        <button class="btn mcq-btn" data-letter="A">0.12</button>
+        <button class="btn mcq-btn" data-letter="B">1.12</button>
+        <button class="btn mcq-btn" data-letter="C">0.88</button>
+        <button class="btn mcq-btn" data-letter="D">0.988</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A13 6p.s5.A09">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">3</span>Linear or exponential?</summary>
+  <div class="lesson-section-body">
+    <p>For equal steps in x, a <strong>linear</strong> model adds the same amount each time; an <strong>exponential</strong> model multiplies by the same factor. Check the differences, then the ratios.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> 5, 8, 11, 14: differences all 3, linear. 5, 10, 20, 40: ratios all 2, exponential. However slowly it starts, exponential growth eventually overtakes any linear growth.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="A">
+        <p>For x = 0, 1, 2, 3, which values of y fit an exponential model?</p>
+        <button class="btn mcq-btn" data-letter="A">3, 6, 12, 24</button>
+        <button class="btn mcq-btn" data-letter="B">3, 6, 9, 12</button>
+        <button class="btn mcq-btn" data-letter="C">3, 5, 9, 15</button>
+        <button class="btn mcq-btn" data-letter="D">24, 18, 12, 6</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="4p.s5.A14 6p.s5.A09">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">4</span>Solving exponential equations</summary>
+  <div class="lesson-section-body">
+    <p>An unknown in the exponent is found with a table or a graph:</p>
+    <ul>
+      <li><strong>Trial and improvement</strong>: try values and close in.</li>
+      <li><strong>A spreadsheet</strong>: a column of x-values and a column of \(C \cdot a^x\); read where it passes the target.</li>
+      <li><strong>A graph</strong>: in GeoGebra, intersect \(y = C \cdot a^x\) with the horizontal line.</li>
+    </ul>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(500 \cdot 2^t = 10\,000\): t = 4 gives 8000 and t = 5 gives 16 000; t = 4.3 gives about 9850 and t = 4.33 about 10 060, so \(t \approx 4.32\) hours.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="D">
+        <p>\(1000 \cdot 1.05^n = 2000\). Between which two whole numbers does n lie?</p>
+        <button class="btn mcq-btn" data-letter="A">10 and 11</button>
+        <button class="btn mcq-btn" data-letter="B">19 and 20</button>
+        <button class="btn mcq-btn" data-letter="C">20 and 21</button>
+        <button class="btn mcq-btn" data-letter="D">14 and 15</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="lesson-section" data-syllabus="6p.s5.A09" data-course="6p">
+  <summary class="lesson-section-summary"><span class="lesson-section-chip">5</span>Exponential inequalities <span class="lesson-tag lesson-tag--warn">6P</span></summary>
+  <div class="lesson-section-body">
+    {{ L.only('6p') }}
+    <p>"When does the value fall below …?" is an inequality. Solve the equation first, then read from the graph which side of the solution satisfies the inequality.</p>
+    <div class="lesson-callout">
+      <p><strong>Example.</strong> \(2000 \cdot 0.9^t \lt 1000\): \(0.9^6 \approx 0.531\) and \(0.9^7 \approx 0.478\), so for whole years \(t \ge 7\). On the graph, the curve lies below y = 1000 to the right of the crossing.</p>
+    </div>
+    <div class="lesson-quickcheck">
+      <p class="lesson-quickcheck-title">Quick Check</p>
+      <div class="mcq-inline" data-correct="C">
+        <p>For which whole numbers n is \(800 \cdot 0.75^n \lt 200\)?</p>
+        <button class="btn mcq-btn" data-letter="A">\(n \ge 4\)</button>
+        <button class="btn mcq-btn" data-letter="B">\(n \ge 3\)</button>
+        <button class="btn mcq-btn" data-letter="C">\(n \ge 5\)</button>
+        <button class="btn mcq-btn" data-letter="D">\(n \ge 8\)</button>
+        <p class="mcq-feedback"></p>
+      </div>
+    </div>
+  </div>
+</details>
+
+<div class="lesson-quickref">
+  <h3>Quick reference</h3>
+  <div class="quickref-grid">
+    <div>
+      <h4>Model</h4>
+      <ul>
+        <li>\(y = C \cdot a^x\), C the start</li>
+        <li>a &gt; 1 growth, 0 &lt; a &lt; 1 decay</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Percentages</h4>
+      <ul>
+        <li>+r%: \(a = 1 + \frac{r}{100}\)</li>
+        <li>−r%: \(a = 1 - \frac{r}{100}\)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Spotting</h4>
+      <ul>
+        <li>Equal differences: linear</li>
+        <li>Equal ratios: exponential</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{{ L.practise() }}
+{% endblock %}

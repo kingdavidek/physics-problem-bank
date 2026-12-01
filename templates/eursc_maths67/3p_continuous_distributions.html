@@ -1,0 +1,392 @@
+{#- 3p_continuous_distributions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_S2_Normal_Distribution_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-teal">
+
+{{ S.hero("Probabilities as areas under a density curve, and the most important density of all: the bell curve. When it is a good model, and how to find probabilities and values with it.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Continuous random variables and density functions", syllabus="3p.s7.SP09 3p.s7.SP14", checks=("density_k",),
+               graph=("explorer", "density", "s7_m3_s2"),
+               caption="Choose “the constant k” and move <i>k</i> until the total area is 1. Then choose “a probability” and move <i>a</i> and <i>b</i>: the probability is the shaded area, and the same width gives more where the graph is higher.", open=True) %}
+  <ul>
+  <li>A <b>continuous</b> random variable, such as a time, a length or a mass, can take any value in an interval. Its probabilities are areas under the graph of a function <i>f</i>, called its <b>probability density function</b> (density function for short).</li>
+  <li>If you are asked for a probability such as <span style="white-space:nowrap">P(1 ≤ <i>X</i> ≤ 2),</span> find the area under <i>f</i> from 1 to 2: integrate <i>f</i> from 1 to 2, by hand or with the GDC.</li>
+  <li>If you are asked to show that <i>f</i> is a probability density function, check the first two lines of the box.</li>
+  <li>If <i>f</i> contains an unknown number <i>k</i>: Step 1: integrate <i>f</i> over the whole interval where it is not 0. Step 2: set the result equal to 1 and solve for <i>k</i>.</li>
+  <li>If <i>f</i> is constant on an interval (every value is equally likely), the area is a rectangle: probability = width × height.</li>
+  </ul>
+  <div class="s67-key">\(f(x)\ge 0\) for every \(x\)<br>the total area under \(f\) is 1<br>\(P(a\le X\le b) = \int_a^b f(x)\,dx\)<br>\(P(X = a) = 0\), so \(&lt;\) and \(\le\) give the same probability</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = kx(4-x)\) for \(0\le x\le 4\), and 0 elsewhere. Find \(k\) and \(P(1\le X\le 2)\).</p>
+  <p>Total area: \(\int_0^4 kx(4-x)\,dx\) \(= k\left[ 2x^2-\frac{x^3}{3}\right]_0^4\) \(= \frac{32}{3}k\).</p>
+  <p>Set it equal to 1: \(\frac{32}{3}k = 1\), so \(k = \frac{3}{32}\).</p>
+  <p>\(P(1\le X\le 2) = \frac{3}{32}\left[ 2x^2-\frac{x^3}{3}\right]_1^2\) \(= \frac{3}{32}\times\frac{11}{3}\) \(= \frac{11}{32}\approx 0.344\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the probability is an area under <i>f</i>, not the value <i>f</i>(<i>x</i>); <i>f</i>(<i>x</i>) can even be larger than 1.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(f(x) = kx\) for \(0\le x\le 2\), and 0 elsewhere. Find \(k\). 
+  <details class="s67-ans"><summary>Answer</summary>\(\int_0^2 kx\,dx =\) \(\left[ \frac{kx^2}{2}\right]_0^2 =\) \(2k\). \(2k = 1\), so \(k = \frac{1}{2}\).</details></li>
+  <li>For this density function, find \(P(X\le 1)\). 
+  <details class="s67-ans"><summary>Answer</summary>\(P(X\le 1) =\) \(\int_0^1\frac{x}{2}\,dx =\) \(\left[ \frac{x^2}{4}\right]_0^1 =\) \(\frac{1}{4}\).</details></li>
+  <li>\(X\) has a constant density on \([0,5]\). Find \(f(x)\) on this interval and \(P(X>4)\). 
+  <details class="s67-ans"><summary>Answer</summary>Width 5, so the height is \(f(x) = \frac{1}{5}\). \(P(X>4) =\) \(1\times\frac{1}{5} =\) \(0.2\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
+{% call S.idea(2, "The normal distribution N(μ, σ²)", syllabus="3p.s7.SP10 3p.s7.SP13", checks=("sigma_from_n",)) %}
+  <ul>
+  <li>Many measurements, such as heights, masses and test marks, have a histogram with one peak that is symmetric and shaped like a bell. They can be modelled by a <b>normal distribution</b>.</li>
+  <li>A normal distribution is given by its expected value μ (the mean) and its standard deviation σ. It is written N(μ, σ²): the second number is σ², the square of the standard deviation (the variance).</li>
+  <li>The bell is symmetric about μ, where its peak is. A larger σ makes the bell wider and lower; the total area under it is always 1.</li>
+  <li data-origin="added">A binomial distribution <span class="s67-nw">B(<i>n</i>, <i>p</i>)</span> with a large <i>n</i> has a bell-shaped bar chart, close to the normal curve with <span class="s67-nw">\(\mu = np\)</span> and <span class="s67-nw">\(\sigma = \sqrt{np(1-p)}\)</span>. A common rule for a good fit: <span class="s67-nw"><i>np</i> ≥ 5</span> and <span class="s67-nw"><i>n</i>(1 − <i>p</i>) ≥ 5</span> (books give different rules).</li>
+  </ul>
+  <div class="s67-key">\(X\sim N(\mu,\sigma^2)\): expected value \(\mu\), standard deviation \(\sigma\)<br><span data-origin="added">B(<i>n</i>, <i>p</i>) is close to <i>N</i>(<i>np</i>, <i>np</i>(1 − <i>p</i>)) for large <i>n</i></span></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> Eggs have a mean mass of 60 g and a standard deviation of 5 g: <span class="s67-nw">\(X\sim N(60,5^2) = N(60,25)\)</span>. The bell peaks at 60 g.</p>
+  <p>A coin is tossed 100 times. The number of heads is <span class="s67-nw">\(B(100,\,0.5)\)</span>, close to <i>N</i>(50, 25): <span class="s67-nw">\(\mu = 50\)</span> and <span class="s67-nw">\(\sigma = \sqrt{100\times 0.5\times 0.5} = 5\)</span>.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> in \(N(150,12^2)\) the standard deviation is 12, not 144.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li data-origin="added">Masses follow a normal distribution with mean 30 kg and standard deviation 4 kg. Write the distribution, and give σ². 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(X\sim N(30,4^2)\)</span>, with <span class="s67-nw">\(\sigma^2 = 16\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, second part -#}
+{% call S.idea(3, "The empirical rule, and checking a normal model", syllabus="3p.s7.SP11 3p.s7.SP10", checks=("empirical_above",),
+               graph=("explorer", "model", "s7_m3_s2"),
+               caption="Move μ and σ: μ moves the bell sideways and a larger σ makes it wider and lower. Choose 1, 2 or 3 standard deviations and notice that the shaded share is always about 68 %, 95 % or 99.7 %.") %}
+  <ul>
+  <li>The <b>empirical rule</b> in the box gives quick estimates without the GDC. Use it with the symmetry: about 95 % of the values lie within 2σ of μ, so about 5 % lie outside and about 2.5 % lie above μ + 2σ.</li>
+  <li>If you are asked whether a normal model fits data: Step 1: use the mean and the standard deviation of the data as μ and σ. Step 2: find the proportions of the data from μ − σ to μ + σ and from μ − 2σ to μ + 2σ. Step 3: compare them with 68 % and 95 %, and check that the histogram is roughly symmetric with one peak.</li>
+  </ul>
+  <div class="s67-key">Empirical rule:<br>\(P(\mu-\sigma\le X\le\mu+\sigma)\approx 0.68\)<br>\(P(\mu-2\sigma\le X\le\mu+2\sigma)\approx 0.95\)<br>\(P(\mu-3\sigma\le X\le\mu+3\sigma)\approx 0.997\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> 200 apples have mean mass 150 g and standard deviation 12 g; 132 of them weigh between 138 and 162 g, and 192 between 126 and 174 g. Is a normal model reasonable?</p>
+  <p>138 to 162 is \(\mu-\sigma\) to \(\mu+\sigma\). The model gives about 68 % of 200, so about 136 apples; the data have 132 (66 %).</p>
+  <p>126 to 174 is \(\mu-2\sigma\) to \(\mu+2\sigma\). The model gives about 95 %, so about 190 apples; the data have 192 (96 %).</p>
+  <p>Both proportions are close, so \(N(150,12^2)\) is a reasonable model, if the histogram is also roughly symmetric.</p></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Test marks follow \(N(60,10^2)\). Without the GDC, estimate the percentage of marks above 80. 
+  <details class="s67-ans"><summary>Answer</summary>\(80 = \mu+2\sigma\). About 95 % lie from 40 to 80, so about 5 % lie outside and about 2.5 % lie above 80.</details></li>
+  <li>For the same marks, estimate \(P(50\le X\le 60)\). 
+  <details class="s67-ans"><summary>Answer</summary>50 to 60 is \(\mu-\sigma\) to \(\mu\), half of the 68 %: about 0.34.</details></li>
+  <li>Heights follow \(N(160,5^2)\) (cm). Between which two heights do about 95 % of the people lie? 
+  <details class="s67-ans"><summary>Answer</summary>\(160-2\times 5 = 150\) and \(160+2\times 5 = 170\): from about 150 cm to 170 cm.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(4, "Finding normal probabilities with the GDC", syllabus="3p.s7.SP12", checks=("normal_above",),
+               graph=("explorer", "prob", "s7_m3_s2"),
+               caption="Choose the kind of probability and move the ends <i>a</i> and <i>b</i>. The readout gives the shaded area and the normal cdf entries; notice that a region on one side of μ always has a probability below 0.5.") %}
+  <ul>
+  <li>If you are asked for a probability for a normal variable, use the <b>normal cdf</b> command of the GDC. You enter the lower end, the upper end, μ and σ, as in the box.</li>
+  <li>Step 1: sketch a bell with μ in the middle and shade the region you want. Step 2: write the probability, for example <span style="white-space:nowrap">P(<i>X</i> &lt; 182).</span> Step 3: use normal cdf. Check with the sketch: a region that lies on one side of μ has a probability below 0.5.</li>
+  <li>If you are asked how many of <i>n</i> items are expected in a range, multiply: expected number = <i>n</i> × probability.</li>
+  <li>If you are asked for the probability that a number of the <i>n</i> items are in the range (for example at least 5 of 50), use the binomial distribution B(<i>n</i>, <i>p</i>), where <i>p</i> is the probability from the normal model. Keep the unrounded <i>p</i>.</li>
+  </ul>
+  <div class="s67-key">\(P(X\le b)\): normal cdf, lower \(-10^{99}\), upper \(b\), \(\mu\), \(\sigma\)<br>\(P(X\ge a)\): lower \(a\), upper \(10^{99}\)<br>\(P(a\le X\le b)\): lower \(a\), upper \(b\)<br>expected number \(= n\times\) probability</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Heights of adults are modelled by \(X\sim N(170,8^2)\) (cm). Find \(P(X&lt;182)\) and \(P(160&lt;X&lt;175)\). How many of 500 adults are expected between 160 cm and 175 cm?</p>
+  <p>Normal cdf, lower \(-10^{99}\), upper 182, \(\mu= 170\), \(\sigma= 8\). This gives \(P(X&lt;182)\approx 0.933\).</p>
+  <p>Lower 160, upper 175: \(P(160&lt;X&lt;175)\approx 0.628\).</p>
+  <p>Expected number: \(500\times 0.628\approx 314\) adults.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> enter σ, not σ². For \(N(170,8^2)\) enter 8.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(X\sim N(20,3^2)\). Find \(P(X>24)\). 
+  <details class="s67-ans"><summary>Answer</summary>Normal cdf, lower 24, upper \(10^{99}\), \(\mu= 20\), \(\sigma= 3\): \(P(X>24)\approx 0.0912\).</details></li>
+  <li>Out of 500 values of this \(X\), how many are expected above 24? 
+  <details class="s67-ans"><summary>Answer</summary>\(500\times 0.0912\approx 45.6\), so about 46.</details></li>
+  <li>Without the GDC, explain why \(P(X>18)\) is more than 0.5. 
+  <details class="s67-ans"><summary>Answer</summary>18 is below \(\mu= 20\), so the region contains all the values above \(\mu\), which is already half. (The GDC gives about 0.748.)</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, first part (split, rubric: over 260 words) -#}
+{% call S.idea(5, "Finding a value when the probability is given: inverse normal", syllabus="3p.s7.SP12", checks=("inverse_right",),
+               graph=("explorer", "quant", "s7_m3_s2"),
+               caption="Choose where the given area lies and move the area slider. Notice that for an area to the right the GDC needs 1 minus that area, and that an area of 0.5 gives <i>a</i> = μ.") %}
+  <ul>
+  <li>If you know a probability and are asked for the value <i>a</i> with <span style="white-space:nowrap">P(<i>X</i> ≤ <i>a</i>) = <i>k</i>,</span> use the <b>inverse normal</b> command of the GDC. You enter the area to the left of <i>a</i>, μ and σ.</li>
+  <li>You use it for questions such as a guaranteed lifetime, the mark needed to be in the top 10 %, or the mass below which 1 % of bags lie.</li>
+  <li>If you are given the area to the right of a value: Step 1: subtract it from 1 to get the area to the left. Step 2: use inverse normal.</li>
+  </ul>
+  <div class="s67-key">\(P(X\le a) = k\): inverse normal (area \(k\), \(\mu\), \(\sigma\)) gives \(a\)<br>area \(r\) to the right: use \(k = 1-r\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(X\sim N(170,8^2)\) (cm). Find the height above which the tallest 10 % lie.</p>
+  <p>The area to the right is 0.1, so the area to the left is 0.9. Inverse normal (0.9, 170, 8) gives \(a\approx 180.3\): the tallest 10 % are taller than about 180.3 cm.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the GDC needs the area to the left. For the top 10 % enter 0.9, not 0.1.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(X\sim N(40,3^2)\). Find \(a\) with \(P(X\le a) = 0.2\). 
+  <details class="s67-ans"><summary>Answer</summary>Inverse normal (0.2, 40, 3): \(a\approx 37.5\).</details></li>
+  <li>Find the value that 30 % of the values of this \(X\) exceed. 
+  <details class="s67-ans"><summary>Answer</summary>The area to the left is \(1-0.3 = 0.7\). Inverse normal (0.7, 40, 3): about 41.6.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4, second part -#}
+{% call S.idea(6, "The interval that holds the middle p %", syllabus="3p.s7.SP12", checks=("middle_interval",)) %}
+  <ul>
+  <li>If you are asked for the interval, symmetric about μ, that holds the middle 80 %: the other 20 % is split into two tails of 10 %, so use inverse normal with the areas 0.1 and 0.9.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">middle area \(p\): each tail has \(\frac{1-p}{2}\)<br>then inverse normal with the areas \(\frac{1-p}{2}\) and \(\frac{1+p}{2}\)</div>
+  <div class="s67-ex">
+  <p data-origin="added"><b>Example.</b> <span class="s67-nw">\(X\sim N(170,8^2)\)</span> (cm). Find the interval, symmetric about \(\mu\), that contains the middle 50 %.</p>
+  <p>For the middle 50 %, each tail has 0.25. Inverse normal with the areas 0.25 and 0.75 gives 164.6 and 175.4: the middle 50 % lie from about 164.6 cm to 175.4 cm.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> for the middle 80 %, each tail is 10 %: use the areas 0.1 and 0.9, not 0.2 and 0.8.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(X\sim N(40,3^2)\).</span> Find the interval, symmetric about \(\mu\), that contains the middle 80 % of the values. 
+  <details class="s67-ans"><summary>Answer</summary>Each tail has 0.1. Inverse normal with the areas 0.1 and 0.9: from about 36.2 to 43.8.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Checking a density", syllabus="3p.s7.SP09") %}
+  <p>\(f(x) = \frac{x}{8}\) for \(0\le x\le 4\), 0 elsewhere.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that \(f\) is a probability density function.</li>
+  <li><b class="pl">(b)</b>Find \(P(X\le 2)\) and \(P(1\le X\le 3)\).</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> \(f(x)\ge 0\) and total area 1 <b>(b)</b> \(\frac{1}{4}\) and \(\frac{1}{2}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">probabilities as integrals</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(f(x)\ge 0\) on \([0,4]\) and</p>
+  <div class="m">\(\int_0^4\frac{x}{8}\,dx =\) \(\left[ \frac{x^2}{16}\right]_0^4 =\) \(1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(P(X\le 2) =\) \(\left[ \frac{x^2}{16}\right]_0^2 =\) \(\frac{4}{16} =\) \(\frac{1}{4}\)</div>
+  <div class="m">\(P(1\le X\le 3) =\) \(\frac{9-1}{16} =\) \(\frac{1}{2}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(f(x)\ge 0\) and the total area is 1 (b) \(\frac{1}{4}\) and \(\frac{1}{2}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> both conditions are needed: <i>f</i> ≥ 0 and total area 1.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "A waiting time", syllabus="3p.s7.SP09 3p.s7.SP14") %}
+  <p>A bus arrives at a random time \(X\) between 2 and 10 minutes after you reach the stop, and every time in this interval is equally likely: \(f(x) = k\) on \([2,10]\), 0 elsewhere.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(k\).</li>
+  <li><b class="pl">(b)</b>Find \(P(3\le X\le 6)\).</li>
+  <li><b class="pl">(c)</b>Find \(P(X>8)\).</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">\(\frac{1}{8}\);</span> <span style="white-space:nowrap">\(\frac{3}{8}\);</span> \(\frac{1}{4}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a constant density</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Total area 1: a rectangle of width 8 and height \(k\).</p>
+  <div class="m">\(8k = 1\), so \(k = \frac{1}{8}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(P(3\le X\le 6) =\) \(\frac{6-3}{8} =\) \(\frac{3}{8}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(P(X>8) =\) \(\frac{10-8}{8} =\) \(\frac{1}{4}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{1}{8}\) (b) \(\frac{3}{8}\) (c) \(\frac{1}{4}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> for a constant density, probability = length of the interval × height.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Finding k", syllabus="3p.s7.SP09") %}
+  <p>\(f(x) = kx^2\) for \(0\le x\le 3\), 0 elsewhere.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(k\).</li>
+  <li><b class="pl">(b)</b>Find \(P(X>2)\).</li></ul>
+  {% call S.reveal("Answers") %}<p><span style="white-space:nowrap">\(\frac{1}{9}\);</span> \(\frac{19}{27}\approx 0.704\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">finding a constant; a tail probability</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(\int_0^3 kx^2\,dx =\) \(\left[ \frac{kx^3}{3}\right]_0^3 =\) \(9k\)</div>
+  <div class="m">\(9k = 1\), so \(k = \frac{1}{9}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(P(X>2) = \frac{1}{9}\left[ \frac{x^3}{3}\right]_2^3\) \(= \frac{27-8}{27}\) \(= \frac{19}{27}\approx 0.704\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\frac{1}{9}\) (b) \(\frac{19}{27}\approx 0.704\)</div>
+  <div class="s67-watch"><b>Watch out:</b> <i>P</i>(<i>X</i> &gt; 2) is the area from 2 to 3, the end of the interval.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "The empirical rule", syllabus="3p.s7.SP11") %}
+  <p>IQ scores follow \(N(100,15^2)\). Without the GDC, use the empirical rule to estimate:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(P(85&lt;X&lt;115)\)</li>
+  <li><b class="pl">(b)</b>\(P(X>130)\)</li>
+  <li><b class="pl">(c)</b>\(P(70&lt;X&lt;100)\)</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> ≈ 0.68 <b>(b)</b> ≈ 0.025 <b>(c)</b> ≈ 0.475</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">estimates without the GDC</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>85 to 115 is \(\mu-\sigma\) to \(\mu+\sigma\):</p>
+  <div class="m">\(\approx 0.68\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(130 = \mu+2\sigma\); outside \(\mu-2\sigma\) to \(\mu+2\sigma\) there is about 5 %, half of it above:</p>
+  <div class="m">\(\approx 0.025\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>70 to 100 is \(\mu-2\sigma\) to \(\mu\), half of \(\mu-2\sigma\) to \(\mu+2\sigma\):</p>
+  <div class="m">\(\approx 0.475\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) ≈ 0.68 (b) ≈ 0.025 (c) ≈ 0.475</div>
+  <div class="s67-watch"><b>Watch out:</b> the empirical rule gives approximations; the GDC gives 0.683, 0.023, 0.477.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Probabilities", calc=True, syllabus="3p.s7.SP12") %}
+  <p>\(X\sim N(50,4^2)\). Find:</p>
+  <ul class="s67-parts s67-parts--inline">
+  <li><b class="pl">(a)</b>\(P(X&lt;55)\)</li>
+  <li><b class="pl">(b)</b>\(P(X>47)\)</li>
+  <li><b class="pl">(c)</b>\(P(45&lt;X&lt;52)\)</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 0.894 <b>(b)</b> 0.773 <b>(c)</b> 0.586</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">normal probabilities with the GDC</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(P(X&lt;55)\approx 0.894\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(P(X>47) = 1-P(X\le 47)\) \(\approx 0.773\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(P(45&lt;X&lt;52)\approx 0.586\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.894 (b) 0.773 (c) 0.586</div>
+  <div class="s67-watch"><b>Watch out:</b> sketch: 47 is below the mean, so <i>P</i>(<i>X</i> &gt; 47) must be more than 0.5.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Finding values", calc=True, syllabus="3p.s7.SP12") %}
+  <p>The mass of a packet of rice follows \(N(250,6^2)\) (grams).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the mass below which 5 % of packets lie.</li>
+  <li><b class="pl">(b)</b>Find the interval, symmetric about the mean, that contains the middle 90 % of packets.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> about 240.1 g <b>(b)</b> from about 240.1 g to 259.9 g</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the inverse normal</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Inverse normal, area to the left 0.05, \(\mu= 250\), \(\sigma= 6\):</p>
+  <div class="m">\(a\approx 240.1\text{ g}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Middle 90 %: 5 % in each tail. Areas to the left 0.05 and 0.95:</p>
+  <div class="m">\(240.1\text{ g}\le X\le 259.9\text{ g}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) about 240.1 g (b) from about 240.1 g to 259.9 g</div>
+  <div class="s67-watch"><b>Watch out:</b> the middle 90 % leaves 5 % in each tail, not 10 %.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "A guarantee", calc=True, syllabus="3p.s7.SP12") %}
+  <p>Battery lifetimes follow \(N(500,30^2)\) hours. The maker wants only 2 % of batteries to fail before the guaranteed time.</p>
+  <p>Find the guaranteed time.</p>
+  {% call S.reveal("Answers") %}<p>about 438 hours</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">inverse normal for a guarantee</p>
+  <ol class="s67-steps">
+  <li>
+  <p>Inverse normal, area to the left 0.02, \(\mu= 500\), \(\sigma= 30\):</p>
+  <div class="m">\(a\approx 438.4\text{ h}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> about 438 hours</div>
+  <div class="s67-watch"><b>Watch out:</b> a small left tail gives a value below the mean.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "Expected counts", calc=True, syllabus="3p.s7.SP12") %}
+  <p>The lengths of 200 bolts are modelled by \(N(12,0.5^2)\) cm.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>How many bolts are expected between 11.5 cm and 12.5 cm?</li>
+  <li><b class="pl">(b)</b>How many are expected below 11 cm?</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> about 137 bolts <b>(b)</b> about 5 bolts</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expected numbers from a normal model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>11.5 to 12.5 is \(\mu-\sigma\) to \(\mu+\sigma\):</p>
+  <div class="m">\(200\times 0.6827\approx 136.5\approx 137\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(11 = \mu-2\sigma\):</p>
+  <div class="m">\(200\times 0.02275\approx 4.6\approx 5\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) about 137 bolts (b) about 5 bolts</div>
+  <div class="s67-watch"><b>Watch out:</b> expected number = <i>n</i> × probability.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "BAC-style: filling bottles", calc=True, syllabus="3p.s7.SP12 3p.s7.SP11 3p.s7.SP14") %}
+  <p>A machine fills bottles; the volume \(V\) (ml) follows \(N(750,4^2)\). A bottle is underfilled if \(V&lt;745\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that a bottle is underfilled.</li>
+  <li><b class="pl">(b)</b>Find the proportion of bottles between 742 and 758 ml. Which rule from Key idea 3 gives this value approximately?</li>
+  <li><b class="pl">(c)</b>Find the volume that 95 % of the bottles exceed.</li>
+  <li><b class="pl">(d)</b>A pack has 50 bottles. Find the probability that at least 5 are underfilled.</li></ul>
+  {% call S.reveal("Answers") %}<p><b>(a)</b> 0.106 <b>(b)</b> 0.954, the empirical rule <b>(c)</b> about 743.4 ml <b>(d)</b> 0.619</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">normal model, inverse normal and binomial</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <div class="m">\(P(V&lt;745)\approx 0.1056\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\(P(742&lt;V&lt;758)\approx 0.954\)</div>
+  <p>742 to 758 is \(\mu-2\sigma\) to \(\mu+2\sigma\): the empirical rule gives about 95 %.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>95 % exceed it, so 5 % lie below. Inverse normal, area to the left 0.05, gives the volume \(v\) with \(P(V\le v) = 0.05\):</p>
+  <div class="m">\(v\approx 743.4\text{ ml}\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Bottles independent, each underfilled with \(p\approx 0.1056\) from (a), not rounded to 0.106: \(X\sim B(50,0.1056)\).</p>
+  <div class="m">\(P(X\ge 5) = 1-P(X\le 4)\approx 0.619\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) 0.106 (b) 0.954, the empirical rule (c) about 743.4 ml (d) 0.619</div>
+  <div class="s67-watch"><b>Watch out:</b> in (d) use the unrounded <i>p</i> from (a): with <i>p</i> = 0.106 you get 0.623 instead of 0.619.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m3_s2",)) }}
+{% endblock %}

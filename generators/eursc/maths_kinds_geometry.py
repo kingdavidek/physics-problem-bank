@@ -213,10 +213,12 @@ def n57_tan(tier):
     o_, a_, h = _tan_setup(tier)
     sn, cs = F(o_, h), F(a_, h)
     if tier == D_:
-        q = (rf"x is an acute angle with \(\sin x = {tex_frac(sn)}\). Use \(\sin^2 x + \cos^2 x = 1\) and "
-             rf"\(\tan x = \frac{{\sin x}}{{\cos x}}\) to find tan x as a fraction.")
-        s = (rf"\(\cos^2 x = 1 - {tex_frac(sn * sn)} = {tex_frac(cs * cs)}\), so \(\cos x = {tex_frac(cs)}\) (x is acute). "
-             rf"\(\tan x = {tex_frac(sn)} \div {tex_frac(cs)} = {tex_frac(sn / cs)}\).")
+        # Pythagoras, not sin² x + cos² x = 1: the identity is 6P S5 (6p.s5.G03), this is S4 for both courses
+        q = (rf"x is an acute angle in a right-angled triangle with \(\sin x = {tex_frac(sn)}\). Draw a triangle with "
+             rf"these sides, find the adjacent side with Pythagoras' theorem, and give tan x as a fraction.")
+        s = (rf"Take the opposite side {sn.numerator} and the hypotenuse {sn.denominator}: the adjacent side is "
+             rf"\(\sqrt{{{sn.denominator}^2 - {sn.numerator}^2}} = {(cs * sn.denominator)}\), so "
+             rf"\(\cos x = {tex_frac(cs)}\) and \(\tan x = {tex_frac(sn)} \div {tex_frac(cs)} = {tex_frac(sn / cs)}\).")
         record('es_tan_from_sin', num=sn.numerator, den=sn.denominator)
     else:
         q = (rf"In a right-angled triangle, \(\sin x = {tex_frac(sn)}\) and \(\cos x = {tex_frac(cs)}\). "
@@ -261,9 +263,17 @@ def _exact(*vals):
     return all((F(v) * 100).denominator == 1 for v in vals)
 
 
-@practice_kind('N58', 'enlargement', 'fi')
+@practice_kind('N58', 'enlargement', 'fid')
 def n58_angle(tier):
     k = _factor(tier)
+    if tier == D_:          # two angles kept, the third from the angle sum (Phase 6: 4P S4 difficult had 3 slots)
+        p_, q_ = random.randint(30, 80), random.randint(30, 80)
+        q = (f"Triangle PQR is enlarged with scale factor <strong>{num(k)}</strong> to make triangle P'Q'R'. "
+             f"Angle P = <strong>{p_}°</strong> and angle Q = <strong>{q_}°</strong>. Find angle R', in degrees.")
+        s = (f"An enlargement keeps every angle, so P' = {p_}° and Q' = {q_}°; the angles of a triangle add up to 180°, "
+             f"so R' = 180° − {p_}° − {q_}° = {180 - p_ - q_}°.")
+        record('es_enl_third_angle', p=p_, q=q_, k=k)
+        return practice(q, s, 'The angles do not change. What do the three angles of a triangle add up to?', 2, 180 - p_ - q_)
     angle = random.randint(25, 115)
     side = random.randint(4, 12)
     q = (f"Triangle PQR is enlarged with scale factor <strong>{num(k)}</strong> to make triangle P'Q'R'. "

@@ -1,0 +1,417 @@
+{#- 5p_continuous_distributions: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("Continuous random variables: probabilities as areas, probability density functions, the cumulative distribution function, and the expected value, variance and standard deviation by integration.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "Continuous random variables", syllabus="5p.s7.SP06", checks=("continuous_rv",), origin="written",
+               graph=("explorer", "histo", "5p_continuous_distributions"),
+               caption="Change the number of classes. Each bar’s area is the probability of its class; with narrower classes the bars approach the density curve.", open=True) %}
+  <ul>
+  <li>A <b>discrete</b> random variable takes separate values (a number of goals, the score on a die), each with its own probability. A <b>continuous</b> random variable can take any value in an interval: a time, a length, a mass.</li>
+  <li>For a continuous variable, probabilities are <b>areas</b> under a curve, the probability density function <i>f</i> (box). A histogram of many measurements, drawn with areas as relative frequencies, looks more and more like this curve.</li>
+  <li>A single value has no width, so its probability is 0. This is why \(P(X\le b)\) and \(P(X &lt; b)\) are equal.</li>
+  </ul>
+  <div class="s67-key">\(P(a\le X\le b)\) = the area under <i>f</i> from <i>a</i> to <i>b</i><br>\(P(X = a) = 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Which are continuous: the number of emails received in a day, the time between two emails, the mass of a parcel?</p>
+  <p>The number of emails is 0, 1, 2, …: discrete.</p>
+  <p>A time and a mass can take any value in an interval: both are continuous.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> for a continuous variable <span class="s67-nw">\(P(X &lt; b) = P(X\le b)\);</span> for a discrete one they can differ.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><i>X</i> is continuous and <span class="s67-nw">\(P(X\le 3) = 0.4\).</span> Find \(P(X &lt; 3)\) and <span class="s67-nw">\(P(X > 3)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(P(X &lt; 3) = 0.4\),</span> since <span class="s67-nw">\(P(X = 3) = 0\),</span> and <span class="s67-nw">\(P(X > 3) = 1-0.4 = 0.6\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "The probability density function", syllabus="5p.s7.SP07", checks=("density_props",), origin="written",
+               graph=("explorer", "density", "5p_continuous_distributions"),
+               caption="Change <i>k</i>: the curve keeps its shape, but only one value of <i>k</i> makes the total area 1.") %}
+  <ul>
+  <li>A function <i>f</i> is a <b>probability density function</b> on an interval \([a,\,b]\) when \(f(x)\ge 0\) and the total area under it is 1 (box). Outside <span class="s67-nw">\([a,\,b]\),</span> <span class="s67-nw">\(f(x) = 0\).</span></li>
+  <li>If you are asked to find a constant <i>k</i>: <b>Step 1:</b> write the integral of <i>f</i> over the whole interval. <b>Step 2:</b> set it equal to 1 and solve for <i>k</i>. <b>Step 3:</b> check that <span class="s67-nw">\(f(x)\ge 0\).</span></li>
+  <li>\(f(x)\) is not a probability: it can be greater than 1, as long as the total area is 1.</li>
+  </ul>
+  <div class="s67-key">\(f(x)\ge 0\)<br>\(\int_a^b f(x)\,dx = 1\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = kx(2-x)\) on <span class="s67-nw">\([0,\,2]\).</span> Find <i>k</i>.</p>
+  <p>\(\int_0^2 (2x-x^2)\,dx\) \(= \left[x^2-\frac{x^3}{3}\right]_0^2\) <span class="s67-nw">\(= 4-\frac{8}{3} = \frac{4}{3}\).</span></p>
+  <p><span class="s67-nw">\(\frac{4}{3}k = 1\),</span> so <span class="s67-nw">\(k = \frac{3}{4}\);</span> and \(f(x)\ge 0\) on \([0,\,2]\) ✓.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> a density can take values above 1: only the total area must be 1.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(f(x) = kx^2\) on <span class="s67-nw">\([0,\,3]\).</span> Find <i>k</i>. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\int_0^3 x^2\,dx = 9\),</span> so \(9k = 1\) and <span class="s67-nw">\(k = \frac{1}{9}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "Probabilities by integration", syllabus="5p.s7.SP07", checks=("prob_integral",), origin="written",
+               graph=("explorer", "prob", "5p_continuous_distributions"),
+               caption="Move <i>a</i> and <i>b</i>: the shaded area is the probability that <i>X</i> lies between them, for the density 3<i>x</i>²/8 on [0, 2].") %}
+  <ul>
+  <li>If you are asked for <span class="s67-nw">\(P(c\le X\le d)\):</span> integrate the density from <i>c</i> to <i>d</i> (box).</li>
+  <li>Use the complement when it is quicker: <span class="s67-nw">\(P(X > c) = 1-P(X\le c)\).</span></li>
+  <li>In this lesson <i>X</i> has the density \(f(x) = \frac{3}{8}x^2\) on <span class="s67-nw">\([0,\,2]\),</span> unless another one is given.</li>
+  </ul>
+  <div class="s67-key">\(P(c\le X\le d) = \int_c^d f(x)\,dx\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find \(P(1\le X\le 2)\) and <span class="s67-nw">\(P(X &lt; 1)\).</span></p>
+  <p>\(P(1\le X\le 2) = \int_1^2 \frac{3}{8}x^2\,dx\) \(= \left[\frac{x^3}{8}\right]_1^2\) <span class="s67-nw">\(= 1-\frac{1}{8} = \frac{7}{8}\).</span></p>
+  <p><span class="s67-nw">\(P(X &lt; 1) = 1-\frac{7}{8} = \frac{1}{8}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> integrate only over the part of \([c,\,d]\) where <i>f</i> is not 0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find <span class="s67-nw">\(P(0.5\le X\le 1.5)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\frac{1.5^3-0.5^3}{8} = \frac{3.25}{8} = \frac{13}{32}\approx 0.406\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "The cumulative distribution function", syllabus="5p.s7.SP08", checks=("cdf",), origin="written",
+               graph=("explorer", "cdf", "5p_continuous_distributions"),
+               caption="Move <i>x</i>: the shaded area under <i>f</i> is <i>F</i>(<i>x</i>), the height of the teal curve. The median is where <i>F</i> reaches 0.5.") %}
+  <ul>
+  <li>The <b>cumulative distribution function</b> \(F(x) = P(X\le x)\) is the area under <i>f</i> up to <i>x</i> (box). It increases from 0 to 1, and <span class="s67-nw">\(F'(x) = f(x)\).</span></li>
+  <li>With <i>F</i>, probabilities need no new integral: <span class="s67-nw">\(P(c\le X\le d) = F(d)-F(c)\).</span></li>
+  <li>The <b>median</b> <i>m</i> is the value with <span class="s67-nw">\(F(m) = \frac{1}{2}\):</span> half of the probability lies on each side.</li>
+  </ul>
+  <div class="s67-key">\(F(x) = \int_a^x f(t)\,dt\)<br>\(P(c\le X\le d) = F(d)-F(c)\)<br>median: \(F(m) = \frac{1}{2}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> For \(f(x) = \frac{3}{8}x^2\) on <span class="s67-nw">\([0,\,2]\),</span> find <i>F</i> and the median.</p>
+  <p>\(F(x) = \int_0^x \frac{3}{8}t^2\,dt = \frac{x^3}{8}\) for \(0\le x\le 2\) (0 before, 1 after).</p>
+  <p><span class="s67-nw">\(\frac{m^3}{8} = \frac{1}{2}\),</span> so \(m^3 = 4\) and <span class="s67-nw">\(m = \sqrt[3]{4}\approx 1.59\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>F</i> is 0 before the interval and 1 after it.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use <i>F</i> to find <span class="s67-nw">\(P(1\le X\le 1.5)\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(F(1.5)-F(1) = \frac{3.375-1}{8}\) <span class="s67-nw">\(= \frac{19}{64}\approx 0.297\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "The expected value", syllabus="5p.s7.SP09", checks=("expectation",), origin="written",
+               graph=("explorer", "balance", "5p_continuous_distributions"),
+               caption="Change <i>a</i> to change the density on [0, 2] (<i>a</i> = 2 is the lesson’s density). The region under the curve balances on the triangle at E(<i>X</i>).") %}
+  <ul>
+  <li>The <b>expected value</b> E(<i>X</i>) is the mean of the distribution: the integral of \(x\,f(x)\) (box). It is the <i>x</i>-coordinate of the centre of gravity of the region under <i>f</i>, the point where it would balance.</li>
+  <li>When <i>f</i> is symmetric about a value, E(<i>X</i>) is that value.</li>
+  </ul>
+  <div class="s67-key">\(E(X) = \int_a^b x\,f(x)\,dx\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find E(<i>X</i>) for \(f(x) = \frac{3}{8}x^2\) on <span class="s67-nw">\([0,\,2]\).</span></p>
+  <p><span class="s67-nw">\(E(X) = \int_0^2 \frac{3}{8}x^3\,dx = \left[\frac{3x^4}{32}\right]_0^2 = \frac{48}{32}\).</span></p>
+  <p><span class="s67-nw">\(E(X) = \frac{3}{2}\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> multiply by <i>x</i> before you integrate: \(\int f(x)\,dx\) is always 1.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find E(<i>X</i>) for \(f(x) = \frac{3}{4}x(2-x)\) on <span class="s67-nw">\([0,\,2]\),</span> without integrating. 
+  <details class="s67-ans"><summary>Answer</summary><i>f</i> is symmetric about <span class="s67-nw">\(x = 1\),</span> so <span class="s67-nw">\(E(X) = 1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 6 -#}
+{% call S.idea(6, "Variance and standard deviation", syllabus="5p.s7.SP09", checks=("variance",), origin="written",
+               graph=("explorer", "spread", "5p_continuous_distributions"),
+               caption="Change <i>a</i>: the teal band runs from one standard deviation below the mean to one above it.") %}
+  <ul>
+  <li>The variance measures the spread of <i>X</i> around its mean <span class="s67-nw">\(\mu = E(X)\).</span> Compute it from \(E(X^2) = \int x^2 f(x)\,dx\) with the formula in the box; the standard deviation σ is its square root.</li>
+  <li>If you are asked for Var(<i>X</i>): <b>Step 1:</b> E(<i>X</i>). <b>Step 2:</b> <span class="s67-nw">\(E(X^2)\).</span> <b>Step 3:</b> <span class="s67-nw">\(\text{Var}(X) = E(X^2)-E(X)^2\),</span> then <span class="s67-nw">\(\sigma = \sqrt{\text{Var}(X)}\).</span></li>
+  </ul>
+  <div class="s67-key">\(\text{Var}(X) = E(X^2)-E(X)^2\)<br>\(\sigma = \sqrt{\text{Var}(X)}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Find Var(<i>X</i>) and σ for \(f(x) = \frac{3}{8}x^2\) on <span class="s67-nw">\([0,\,2]\).</span></p>
+  <p><span class="s67-nw">\(E(X^2) = \int_0^2 \frac{3}{8}x^4\,dx = \left[\frac{3x^5}{40}\right]_0^2 = \frac{12}{5}\).</span></p>
+  <p>\(\text{Var}(X) = \frac{12}{5}-\left(\frac{3}{2}\right)^2 = 0.15\) and <span class="s67-nw">\(\sigma\approx 0.387\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> subtract the square of E(<i>X</i>): a variance is never negative.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(f(x) = 2x\) on <span class="s67-nw">\([0,\,1]\),</span> with <span class="s67-nw">\(E(X) = \frac{2}{3}\).</span> Find Var(<i>X</i>). 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(E(X^2) = \int_0^1 2x^3\,dx = \frac{1}{2}\),</span> so <span class="s67-nw">\(\text{Var}(X) = \frac{1}{2}-\frac{4}{9} = \frac{1}{18}\approx 0.056\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "Discrete or continuous?", syllabus="5p.s7.SP06", origin="written") %}
+  <p>A pupil’s height <i>H</i>, the number <i>N</i> of pupils in a class, the time <i>T</i> to run 100 m, and the score <i>S</i> on a die.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Which variables are continuous?</li>
+  <li><b class="pl">(b)</b>Explain why \(P(H = 1.80) = 0\) for the height in metres.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <i>H</i> and <i>T</i></span> <span class="s67-gp">(b) a single value has no width, so its probability is 0</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">continuous variables</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><i>H</i> and <i>T</i> can take any value in an interval: continuous. <i>N</i> and <i>S</i> are counts or scores: discrete.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(H = 1.80)\) is the area under the density over an interval of width 0, which is 0. Only intervals such as \(1.795\le H &lt; 1.805\) have a probability.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <i>H</i> and <i>T</i></span> <span class="s67-gp">(b) a single value has no width, so its probability is 0</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a measured height of “1.80 m” means an interval of heights, rounded.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "Finding k", syllabus="5p.s7.SP07", origin="written") %}
+  <p>\(f(x) = k(4-x^2)\) on <span class="s67-nw">\([0,\,2]\),</span> and 0 elsewhere.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <i>k</i> so that <i>f</i> is a density.</li>
+  <li><b class="pl">(b)</b>Find <span class="s67-nw">\(P(X\le 1)\).</span></li>
+  <li><b class="pl">(c)</b>Is \(g(x) = x-1\) on \([0,\,2]\) a density?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(k = \frac{3}{16}\)</span> <span class="s67-gp">(b) \(\frac{11}{16}\)</span> <span class="s67-gp">(c) no</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">densities</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\int_0^2 (4-x^2)\,dx = 8-\frac{8}{3} = \frac{16}{3}\),</span> so <span class="s67-nw">\(k = \frac{3}{16}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{3}{16}\int_0^1 (4-x^2)\,dx = \frac{3}{16}\left(4-\frac{1}{3}\right) = \frac{11}{16}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>No: \(g(x) &lt; 0\) for \(x &lt; 1\) (and its total area is 0).</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(k = \frac{3}{16}\)</span> <span class="s67-gp">(b) \(\frac{11}{16}\)</span> <span class="s67-gp">(c) no</span></div>
+  <div class="s67-watch"><b>Watch out:</b> check both conditions: \(f\ge 0\) and a total area of 1.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "The uniform distribution", syllabus="5p.s7.SP07 5p.s7.SP09", origin="written") %}
+  <p><i>X</i> is uniform on <span class="s67-nw">\([2,\,6]\):</span> \(f(x) = \frac{1}{4}\) there, and 0 elsewhere.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(P(3\le X\le 4.5)\).</span></li>
+  <li><b class="pl">(b)</b>Find E(<i>X</i>).</li>
+  <li><b class="pl">(c)</b>Find Var(<i>X</i>).</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\frac{3}{8}\)</span> <span class="s67-gp">(b) 4</span> <span class="s67-gp">(c) \(\frac{4}{3}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the uniform distribution</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A rectangle: <span class="s67-nw">\(1.5\times\frac{1}{4} = \frac{3}{8}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>f</i> is symmetric about 4, so <span class="s67-nw">\(E(X) = 4\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(E(X^2) = \int_2^6 \frac{x^2}{4}\,dx = \frac{216-8}{12} = \frac{52}{3}\),</span> so <span class="s67-nw">\(\text{Var}(X) = \frac{52}{3}-16 = \frac{4}{3}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\frac{3}{8}\)</span> <span class="s67-gp">(b) 4</span> <span class="s67-gp">(c) \(\frac{4}{3}\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> for a uniform density the probabilities are areas of rectangles: no integral needed.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "Probabilities by integration", syllabus="5p.s7.SP07", origin="written") %}
+  <p>\(f(x) = \frac{2}{x^2}\) on <span class="s67-nw">\([1,\,2]\),</span> and 0 elsewhere.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <i>f</i> is a density.</li>
+  <li><b class="pl">(b)</b>Find <span class="s67-nw">\(P(X\le 1.5)\).</span></li>
+  <li><b class="pl">(c)</b>Find <span class="s67-nw">\(P(X > 1.25)\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(f\ge 0\)</span> and the total area is 1</span> <span class="s67-gp">(b) \(\frac{2}{3}\)</span> <span class="s67-gp">(c) \(\frac{3}{5}\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">probabilities by integration</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(f\ge 0\),</span> and <span class="s67-nw">\(\int_1^2 \frac{2}{x^2}\,dx = \left[-\frac{2}{x}\right]_1^2 = -1+2 = 1\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\left[-\frac{2}{x}\right]_1^{1.5} = -\frac{4}{3}+2 = \frac{2}{3}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\left[-\frac{2}{x}\right]_{1.25}^2 = -1+1.6 = \frac{3}{5}\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(f\ge 0\)</span> and the total area is 1</span> <span class="s67-gp">(b) \(\frac{2}{3}\)</span> <span class="s67-gp">(c) \(\frac{3}{5}\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a primitive of \(\frac{2}{x^2}\) is <span class="s67-nw">\(-\frac{2}{x}\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "From F to f", syllabus="5p.s7.SP08", origin="written") %}
+  <p><i>X</i> has the cumulative distribution function \(F(x) = \frac{x^2}{9}\) for <span class="s67-nw">\(0\le x\le 3\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(P(1\le X\le 2)\).</span></li>
+  <li><b class="pl">(b)</b>Find the density <i>f</i>.</li>
+  <li><b class="pl">(c)</b>Find the median.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\frac{1}{3}\)</span> <span class="s67-gp">(b) \(f(x) = \frac{2x}{9}\)</span> <span class="s67-gp">(c) \(\frac{3}{\sqrt{2}}\approx 2.12\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the cumulative distribution function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(F(2)-F(1) = \frac{4}{9}-\frac{1}{9} = \frac{1}{3}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f(x) = F'(x) = \frac{2x}{9}\) on <span class="s67-nw">\([0,\,3]\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{m^2}{9} = \frac{1}{2}\),</span> so <span class="s67-nw">\(m = \frac{3}{\sqrt{2}}\approx 2.12\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\frac{1}{3}\)</span> <span class="s67-gp">(b) \(f(x) = \frac{2x}{9}\)</span> <span class="s67-gp">(c) \(\frac{3}{\sqrt{2}}\approx 2.12\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the median solves <span class="s67-nw">\(F(m) = \frac{1}{2}\);</span> it is not the middle of the interval.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "Expected value and variance", syllabus="5p.s7.SP09", origin="written") %}
+  <p>\(f(x) = \frac{3}{4}x(2-x)\) on <span class="s67-nw">\([0,\,2]\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find E(<i>X</i>) by integration.</li>
+  <li><b class="pl">(b)</b>Find <span class="s67-nw">\(E(X^2)\).</span></li>
+  <li><b class="pl">(c)</b>Find Var(<i>X</i>) and σ.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 1</span> <span class="s67-gp">(b) \(\frac{6}{5}\)</span> <span class="s67-gp">(c) <span class="s67-nw">\(\text{Var}(X) = \frac{1}{5}\),</span> σ ≈ 0.447</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">expected value and variance</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{3}{4}\int_0^2 (2x^2-x^3)\,dx = \frac{3}{4}\left(\frac{16}{3}-4\right) = 1\),</span> as the symmetry says.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{3}{4}\int_0^2 (2x^3-x^4)\,dx = \frac{3}{4}\left(8-\frac{32}{5}\right) = \frac{6}{5}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\text{Var}(X) = \frac{6}{5}-1 = \frac{1}{5}\) and <span class="s67-nw">\(\sigma = \frac{1}{\sqrt{5}}\approx 0.447\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) 1</span> <span class="s67-gp">(b) \(\frac{6}{5}\)</span> <span class="s67-gp">(c) <span class="s67-nw">\(\text{Var}(X) = \frac{1}{5}\),</span> σ ≈ 0.447</span></div>
+  <div class="s67-watch"><b>Watch out:</b> \(E(X^2)\) uses <span class="s67-nw">\(x^2 f(x)\),</span> not <span class="s67-nw">\((x\,f(x))^2\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "A waiting time", syllabus="5p.s7.SP07 5p.s7.SP08 5p.s7.SP09", origin="written") %}
+  <p>The waiting time <i>X</i> (minutes) for a bus has the density \(f(x) = \frac{10-x}{50}\) on <span class="s67-nw">\([0,\,10]\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <span class="s67-nw">\(P(X\le 2)\).</span></li>
+  <li><b class="pl">(b)</b>Find <i>F</i>(<i>x</i>) on <span class="s67-nw">\([0,\,10]\).</span></li>
+  <li><b class="pl">(c)</b>Find E(<i>X</i>).</li>
+  <li><b class="pl">(d)</b>Find the median waiting time.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 0.36</span> <span class="s67-gp">(b) \(F(x) = \frac{20x-x^2}{100}\)</span> <span class="s67-gp">(c) \(\frac{10}{3}\approx 3.33\) min</span> <span class="s67-gp">(d) about 2.93 min</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a continuous model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{1}{50}\left[10x-\frac{x^2}{2}\right]_0^2 = \frac{18}{50} = 0.36\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(F(x) = \frac{1}{50}\left(10x-\frac{x^2}{2}\right) = \frac{20x-x^2}{100}\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(\frac{1}{50}\int_0^{10} (10x-x^2)\,dx\) \(= \frac{1}{50}\left(500-\frac{1000}{3}\right)\) \(= \frac{10}{3}\approx 3.33\) min.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{20m-m^2}{100} = \frac{1}{2}\):</span> <span class="s67-nw">\(m^2-20m+50 = 0\),</span> and in <span class="s67-nw">\([0,\,10]\):</span> \(m = 10-\sqrt{50}\approx 2.93\) min.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) 0.36</span> <span class="s67-gp">(b) \(F(x) = \frac{20x-x^2}{100}\)</span> <span class="s67-gp">(c) \(\frac{10}{3}\approx 3.33\) min</span> <span class="s67-gp">(d) about 2.93 min</span></div>
+  <div class="s67-watch"><b>Watch out:</b> keep the root of the quadratic that lies in <span class="s67-nw">\([0,\,10]\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "The centre of gravity", syllabus="5p.s7.SP09", origin="written") %}
+  <p>\(f(x) = 2x\) on <span class="s67-nw">\([0,\,1]\).</span> The region under <i>f</i> is the triangle with vertices (0, 0), (1, 0) and (1, 2).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find E(<i>X</i>) by integration.</li>
+  <li><b class="pl">(b)</b>Check with the centre of gravity of the triangle, the mean of its vertices.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(\frac{2}{3}\)</span> <span class="s67-gp">(b) \(\frac{0+1+1}{3} = \frac{2}{3}\) ✓</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the expected value</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\int_0^1 2x^2\,dx = \frac{2}{3}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The <i>x</i>-coordinate of the centre of gravity is \(\frac{0+1+1}{3} = \frac{2}{3}\) ✓.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(\frac{2}{3}\)</span> <span class="s67-gp">(b) \(\frac{0+1+1}{3} = \frac{2}{3}\) ✓</span></div>
+  <div class="s67-watch"><b>Watch out:</b> E(<i>X</i>) is a balance point, not the middle of the interval: here it is to the right of 0.5.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "A triangular density", syllabus="5p.s7.SP07 5p.s7.SP09", origin="written") %}
+  <p>\(f(x) = x\) on <span class="s67-nw">\([0,\,1]\),</span> \(f(x) = 2-x\) on <span class="s67-nw">\([1,\,2]\),</span> and 0 elsewhere.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that the total area is 1.</li>
+  <li><b class="pl">(b)</b>Find <span class="s67-nw">\(P(X\le 0.5)\).</span></li>
+  <li><b class="pl">(c)</b>Find E(<i>X</i>) and <span class="s67-nw">\(P(0.5\le X\le 1.5)\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) a triangle of area 1</span> <span class="s67-gp">(b) 0.125</span> <span class="s67-gp">(c) <i>E</i>(<i>X</i>) = 1 and 0.75</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">densities</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The region is a triangle with base 2 and height 1: area <span class="s67-nw">\(\frac{1}{2}\times 2\times 1 = 1\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\int_0^{0.5} x\,dx = 0.125\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><i>f</i> is symmetric about 1, so <span class="s67-nw">\(E(X) = 1\).</span> By symmetry <span class="s67-nw">\(P(X\ge 1.5) = 0.125\),</span> so <span class="s67-nw">\(P(0.5\le X\le 1.5) = 1-0.25 = 0.75\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) a triangle of area 1</span> <span class="s67-gp">(b) 0.125</span> <span class="s67-gp">(c) <i>E</i>(<i>X</i>) = 1 and 0.75</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a density can be given by different formulas on different intervals.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "BAC-style: a lifetime", calc=True, syllabus="5p.s7.SP07 5p.s7.SP08 5p.s7.SP09", origin="written") %}
+  <p>The lifetime <i>X</i> (years) of a component has the density \(f(x) = \frac{k}{x^2}\) on <span class="s67-nw">\([1,\,4]\),</span> and 0 elsewhere.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <span class="s67-nw">\(k = \frac{4}{3}\).</span></li>
+  <li><b class="pl">(b)</b>Find <i>F</i>(<i>x</i>) on <span class="s67-nw">\([1,\,4]\).</span></li>
+  <li><b class="pl">(c)</b>Find the median lifetime.</li>
+  <li><b class="pl">(d)</b>Find E(<i>X</i>).</li>
+  <li><b class="pl">(e)</b>Find Var(<i>X</i>) and σ.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(k = \frac{4}{3}\)</span> <span class="s67-gp">(b) \(F(x) = \frac{4}{3}\left(1-\frac{1}{x}\right)\)</span> <span class="s67-gp">(c) 1.6 years</span> <span class="s67-gp">(d) \(\frac{4}{3}\ln 4\approx 1.85\) years</span> <span class="s67-gp">(e) <span class="s67-nw">\(\text{Var}(X)\approx 0.583\),</span> σ ≈ 0.764</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">a continuous model</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\int_1^4 \frac{dx}{x^2} = 1-\frac{1}{4} = \frac{3}{4}\),</span> so <span class="s67-nw">\(k = \frac{4}{3}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(F(x) = \frac{4}{3}\int_1^x \frac{dt}{t^2} = \frac{4}{3}\left(1-\frac{1}{x}\right)\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(\frac{4}{3}\left(1-\frac{1}{m}\right) = \frac{1}{2}\):</span> <span class="s67-nw">\(1-\frac{1}{m} = \frac{3}{8}\),</span> so \(m = \frac{8}{5} = 1.6\) years.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(E(X) = \frac{4}{3}\int_1^4 \frac{dx}{x} = \frac{4}{3}\ln 4\approx 1.85\) years.</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p><span class="s67-nw">\(E(X^2) = \frac{4}{3}\int_1^4 dx = 4\),</span> so \(\text{Var}(X) = 4-\left(\frac{4}{3}\ln 4\right)^2\approx 0.583\) and <span class="s67-nw">\(\sigma\approx 0.764\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(k = \frac{4}{3}\)</span> <span class="s67-gp">(b) \(F(x) = \frac{4}{3}\left(1-\frac{1}{x}\right)\)</span> <span class="s67-gp">(c) 1.6 years</span> <span class="s67-gp">(d) \(\frac{4}{3}\ln 4\approx 1.85\) years</span> <span class="s67-gp">(e) <span class="s67-nw">\(\text{Var}(X)\approx 0.583\),</span> σ ≈ 0.764</span></div>
+  <div class="s67-watch"><b>Watch out:</b> keep \(\frac{4}{3}\ln 4\) exact until the last step of (e).</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("5p_continuous_distributions",)) }}
+{% endblock %}

@@ -1,0 +1,416 @@
+{#- 5p_bivariate_statistics: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-blue s67-alt-teal">
+
+{{ S.hero("Scatter diagrams and the mean point, the least squares line of <i>y</i> on <i>x</i>, Pearson’s <i>r</i> and the coefficient of determination, other models, and predictions from real data.") }}
+
+{#- written: key idea 1 -#}
+{% call S.idea(1, "The scatter diagram and the mean point", syllabus="5p.s7.SP01", checks=("mean_point",), origin="written",
+               graph=("explorer", "scatter", "5p_bivariate_statistics"),
+               caption="Place a ninth car: change its age and price, and watch the mean point G move and when the new car becomes an outlier.", open=True) %}
+  <ul>
+  <li>Bivariate data are pairs \((x_i,\,y_i)\) measured on the same individuals. Plot each pair as a point: this is a <b>scatter diagram</b>. Put the variable that explains the other on the horizontal axis.</li>
+  <li>The <b>mean point</b> G has the mean of the <i>x</i>-values and the mean of the <i>y</i>-values as its coordinates (box). It is the centre of the cloud of points; it is usually not one of the data points.</li>
+  <li>With the GDC: enter the <i>x</i>-values and the <i>y</i>-values in two lists and use two-variable statistics.</li>
+  </ul>
+  <div class="s67-key">\(G(\bar x,\ \bar y)\)<br><span class="s67-nw">\(\bar x = \frac{1}{n}\sum x_i\),</span> \(\bar y = \frac{1}{n}\sum y_i\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Eight cars have ages 1 to 8 years and prices 18.6, 16.4, 15.8, 13.2, 12.0, 11.4, 8.8 and 7.8 (thousand €). Find the mean point.</p>
+  <p>\(\bar x = \frac{36}{8} = 4.5\) and <span class="s67-nw">\(\bar y = \frac{104}{8} = 13\).</span></p>
+  <p>G(4.5, 13).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\bar x\) uses only the <i>x</i>-values and \(\bar y\) only the <i>y</i>-values.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the mean point of (2, 3), (4, 7), (6, 8), (8, 12) and (10, 15). 
+  <details class="s67-ans"><summary>Answer</summary>\(\bar x = \frac{30}{5} = 6\) and <span class="s67-nw">\(\bar y = \frac{45}{5} = 9\):</span> G(6, 9).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 2 -#}
+{% call S.idea(2, "Reading a scatter diagram; a line by eye", syllabus="5p.s7.SP02", checks=("line_by_eye",), origin="written",
+               graph=("explorer", "eyeline", "5p_bivariate_statistics"),
+               caption="Turn your line about G. The dashed line is the least squares line (Key idea 3): no line gives a smaller sum of squares.") %}
+  <ul>
+  <li>Describe a scatter diagram by its <b>form</b> (along a line, along a curve, no pattern), its <b>direction</b> (positive when <i>y</i> tends to increase with <i>x</i>, negative when it tends to decrease) and its <b>strength</b> (how close the points are to the line or curve).</li>
+  <li>When the points lie close to a line, draw a <b>line of best fit by eye</b>: it passes through G and leaves about as many points above it as below it.</li>
+  <li>A correlation, even a strong one, does not show that <i>x</i> causes <i>y</i>: a third variable can drive both (ice-cream sales and drownings both rise in summer), or the link can be chance.</li>
+  </ul>
+  <div class="s67-key">form, direction, strength<br>a line by eye passes through G</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Describe the scatter diagram of the cars, and draw a line by eye.</p>
+  <p>The points fall from left to right, close to a line: a strong negative linear correlation. Older cars tend to be cheaper.</p>
+  <p>A line through G(4.5, 13) with slope −1.5 follows the points: <span class="s67-nw">\(y = -1.5x+19.75\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> a strong correlation never proves that one variable causes the other.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Countries with more mobile phones per person have a higher life expectancy. Do phones make people live longer? 
+  <details class="s67-ans"><summary>Answer</summary>No: richer countries have more phones and better health care. Wealth drives both: correlation is not causation.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 3 -#}
+{% call S.idea(3, "The least squares line of y on x", syllabus="5p.s7.SP03", checks=("lsq_line",), origin="written",
+               graph=("explorer", "lsq", "5p_bivariate_statistics"),
+               caption="Move the price of the 8-year-old car. Each point makes a rectangle with G; the signed areas give the covariance, and so the slope of the line.") %}
+  <ul>
+  <li>The <b>least squares line</b> of <i>y</i> on <i>x</i> is the line that makes the sum of the squared vertical distances from the points to the line as small as possible.</li>
+  <li>It is found from the <b>covariance</b> \(s_{xy}\) and the variance \(s_x^2\) (box), and it always passes through G. In practice the GDC gives <i>m</i> and <i>p</i>.</li>
+  <li>\(s_{xy}\) is positive when the points rise (most products \((x_i-\bar x)(y_i-\bar y)\) are positive) and negative when they fall.</li>
+  <li>An <b>outlier</b> can pull the line strongly: look at the diagram before you trust the line.</li>
+  </ul>
+  <div class="s67-key">\(s_{xy} = \frac{1}{n}\sum x_iy_i-\bar x\,\bar y\)<br><span class="s67-nw">\(m = \frac{s_{xy}}{s_x^2}\),</span> \(p = \bar y-m\,\bar x\)<br><span class="s67-nw">\(y = mx+p\),</span> through G</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> For the cars, \(\sum x_iy_i = 404\) and <span class="s67-nw">\(s_x^2 = 5.25\).</span> Find the least squares line of <i>y</i> on <i>x</i>.</p>
+  <p><span class="s67-nw">\(s_{xy} = \frac{404}{8}-4.5\times 13 = -8\),</span> so <span class="s67-nw">\(m = \frac{-8}{5.25}\approx -1.524\).</span></p>
+  <p><span class="s67-nw">\(p = 13-m\times 4.5\approx 19.857\):</span> <span class="s67-nw">\(y\approx -1.524x+19.86\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> keep the unrounded <i>m</i> when you compute <i>p</i>, and round only at the end.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(\bar x = 3\),</span> <span class="s67-nw">\(\bar y = 4\),</span> \(s_{xy} = 1.2\) and <span class="s67-nw">\(s_x^2 = 2\).</span> Find the least squares line. 
+  <details class="s67-ans"><summary>Answer</summary>\(m = \frac{1.2}{2} = 0.6\) and <span class="s67-nw">\(p = 4-0.6\times 3 = 2.2\):</span> <span class="s67-nw">\(y = 0.6x+2.2\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 4 -#}
+{% call S.idea(4, "Pearson’s r and the coefficient of determination", syllabus="5p.s7.SP03 5p.s7.SP04", checks=("r_squared",), origin="written",
+               graph=("explorer", "rdet", "5p_bivariate_statistics"),
+               caption="Change the spread of the points around the line, and watch <i>r</i> and <i>r</i>² fall as the points scatter.") %}
+  <ul>
+  <li><b>Pearson’s correlation coefficient</b> <i>r</i> measures how close the points are to a line (box). It has the sign of <span class="s67-nw">\(s_{xy}\),</span> and \(r = \pm 1\) only when all the points are on the line.</li>
+  <li>As a guide: \(|r| > 0.8\) strong, \(0.5\le|r|\le 0.8\) moderate, \(|r| &lt; 0.5\) weak linear correlation.</li>
+  <li>The <b>coefficient of determination</b> \(r^2\) is the proportion of the variation of <i>y</i> that the linear model explains: \(r^2 = 0.81\) means that 81 % of the variation of <i>y</i> is explained by the line.</li>
+  </ul>
+  <div class="s67-key"><span class="s67-nw">\(r = \frac{s_{xy}}{s_x\,s_y}\),</span> \(-1\le r\le 1\)<br><span class="s67-nw">\(r^2\):</span> the proportion of the variation of <i>y</i> explained</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> For the cars, <span class="s67-nw">\(s_x^2 = 5.25\),</span> \(s_y^2 = 12.38\) and <span class="s67-nw">\(s_{xy} = -8\).</span> Find <i>r</i> and <span class="s67-nw">\(r^2\).</span></p>
+  <p><span class="s67-nw">\(r = \frac{-8}{\sqrt{5.25}\times\sqrt{12.38}}\approx -0.992\):</span> a strong negative linear correlation.</p>
+  <p><span class="s67-nw">\(r^2\approx 0.985\):</span> about 98.5 % of the variation of the price is explained by the age.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> <i>r</i> only measures a linear link: points on a curve can give <i>r</i> close to 0.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(s_x = 2\),</span> \(s_y = 5\) and <span class="s67-nw">\(s_{xy} = 9\).</span> Find <i>r</i> and <span class="s67-nw">\(r^2\).</span> 
+  <details class="s67-ans"><summary>Answer</summary>\(r = \frac{9}{2\times 5} = 0.9\) and <span class="s67-nw">\(r^2 = 0.81\):</span> 81 % of the variation of <i>y</i> is explained by the line.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 5 -#}
+{% call S.idea(5, "Other models", syllabus="5p.s7.SP03", checks=("other_model",), origin="written",
+               graph=("explorer", "models", "5p_bivariate_statistics"),
+               caption="Choose the model and move <i>t</i>: the exponential model follows the points, and its forecasts are very different from the linear one.") %}
+  <ul>
+  <li>When the points follow a curve, try another model and compare: for example an exponential model \(y = a\,e^{bx}\) or a power model <span class="s67-nw">\(y = a\,x^b\).</span> The GDC fits these too.</li>
+  <li>For an exponential model, \(\ln y = bx+\ln a\) is a linear function of <i>x</i>: find the least squares line of ln <i>y</i> on <i>x</i>, then \(b = m\) and <span class="s67-nw">\(a = e^{p}\).</span></li>
+  <li>Choose the model whose \(r^2\) is closest to 1 and that makes sense in the context.</li>
+  </ul>
+  <div class="s67-key">\(y = a\,e^{bx}\iff\ln y = bx+\ln a\)<br>compare the \(r^2\) of the models</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A population (thousands) at \(t = 0, 1, \dots, 6\) hours: 3.0, 4.4, 6.9, 10.1, 15.6, 23.0, 35.2. Compare a linear and an exponential model.</p>
+  <p>Linear: <span class="s67-nw">\(N\approx 5.09t-1.24\),</span> with <span class="s67-nw">\(r^2\approx 0.893\).</span></p>
+  <p>ln <i>N</i> on <i>t</i>: <span class="s67-nw">\(\ln N\approx 0.411t+1.091\),</span> so <span class="s67-nw">\(N\approx 2.98\,e^{0.411t}\),</span> with <span class="s67-nw">\(r^2\approx 0.9997\).</span> The exponential model fits much better.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> even a model with \(r^2\) close to 1 can give poor forecasts far outside the data.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The least squares line of ln <i>y</i> on <i>x</i> is <span class="s67-nw">\(\ln y = 0.5x+0.7\).</span> Write <i>y</i> as a function of <i>x</i>. 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(y = e^{0.7}\,e^{0.5x}\approx 2.01\,e^{0.5x}\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 6 -#}
+{% call S.idea(6, "Using the model: interpolation and extrapolation", syllabus="5p.s7.SP05", checks=("interpolation",), origin="written",
+               graph=("explorer", "predict", "5p_bivariate_statistics"),
+               caption="Move the age: inside the shaded range of the data the line gives an interpolation; outside it gives an extrapolation, which soon becomes nonsense.") %}
+  <ul>
+  <li>Use the model to estimate <i>y</i> for a given <i>x</i>. Inside the range of the data this is an <b>interpolation</b>; outside it is an <b>extrapolation</b>, or forecast.</li>
+  <li>An interpolation is reliable when the correlation is strong. An extrapolation assumes that the trend goes on: the further from the data, the less you can trust it.</li>
+  <li>The line of <i>y</i> on <i>x</i> is made to estimate <i>y</i> from <i>x</i>, not <i>x</i> from <i>y</i>.</li>
+  </ul>
+  <div class="s67-key">inside the data: interpolation<br>outside the data: extrapolation, less reliable</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> With <span class="s67-nw">\(y\approx -1.524x+19.86\),</span> estimate the price of a car aged 5.5 years and of a car aged 15 years.</p>
+  <p><span class="s67-nw">\(x = 5.5\):</span> \(y\approx 11.5\) thousand €. An interpolation with <span class="s67-nw">\(r\approx -0.99\):</span> reliable.</p>
+  <p><span class="s67-nw">\(x = 15\):</span> <span class="s67-nw">\(y\approx -3.0\).</span> A negative price is nonsense: the trend cannot go on that far.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> give the range of the data when you comment on a prediction.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For the cars, estimate the price at 3 years and at 12 years. Which estimate is more reliable? 
+  <details class="s67-ans"><summary>Answer</summary>About 15.3 and 1.6 thousand €. The first is an interpolation (3 is between 1 and 8); the second is an extrapolation, less reliable.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- written: question 1 -#}
+{% call S.card(1, "Mean point and a line by eye", syllabus="5p.s7.SP01 5p.s7.SP02", origin="written") %}
+  <p>The points (2, 3), (4, 7), (6, 8), (8, 12) and (10, 15).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the mean point G.</li>
+  <li><b class="pl">(b)</b>Describe the correlation.</li>
+  <li><b class="pl">(c)</b>A line by eye passes through G and (0, 1). Find its equation, and estimate <i>y</i> for <span class="s67-nw">\(x = 5\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) G(6, 9)</span> <span class="s67-gp">(b) strong positive linear</span> <span class="s67-gp">(c) <span class="s67-nw">\(y = \frac{4}{3}x+1\),</span> \(y\approx 7.7\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the mean point</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\bar x = \frac{30}{5} = 6\),</span> <span class="s67-nw">\(\bar y = \frac{45}{5} = 9\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The points rise, close to a line: a strong positive linear correlation.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Slope <span class="s67-nw">\(\frac{9-1}{6-0} = \frac{4}{3}\):</span> <span class="s67-nw">\(y = \frac{4}{3}x+1\).</span> At <span class="s67-nw">\(x = 5\):</span> <span class="s67-nw">\(y = \frac{23}{3}\approx 7.7\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) G(6, 9)</span> <span class="s67-gp">(b) strong positive linear</span> <span class="s67-gp">(c) <span class="s67-nw">\(y = \frac{4}{3}x+1\),</span> \(y\approx 7.7\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a line by eye is a choice: another sensible line through G is also right.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 2 -#}
+{% call S.card(2, "The line passes through G", syllabus="5p.s7.SP03", origin="written") %}
+  <p>The least squares line of <i>y</i> on <i>x</i> is <span class="s67-nw">\(y = 2.5x+p\),</span> and the mean point is G(4, 13).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find <i>p</i>.</li>
+  <li><b class="pl">(b)</b>Estimate <i>y</i> for <span class="s67-nw">\(x = 6\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(p = 3\)</span> <span class="s67-gp">(b) 18</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the least squares line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>G is on the line: <span class="s67-nw">\(13 = 2.5\times 4+p\),</span> so <span class="s67-nw">\(p = 3\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(y = 2.5\times 6+3 = 18\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(p = 3\)</span> <span class="s67-gp">(b) 18</span></div>
+  <div class="s67-watch"><b>Watch out:</b> the least squares line always passes through the mean point.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 3 -#}
+{% call S.card(3, "The least squares line by hand", syllabus="5p.s7.SP03 5p.s7.SP04", origin="written") %}
+  <p><span class="s67-nw">\(x\):</span> 1, 2, 3, 4, 5 and <span class="s67-nw">\(y\):</span> 2, 4, 5, 4, 5.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(\bar x\) and <span class="s67-nw">\(\bar y\).</span></li>
+  <li><b class="pl">(b)</b>Find \(s_{xy}\) and <span class="s67-nw">\(s_x^2\).</span></li>
+  <li><b class="pl">(c)</b>Find the least squares line of <i>y</i> on <i>x</i>.</li>
+  <li><b class="pl">(d)</b>Given <span class="s67-nw">\(s_y^2 = 1.2\),</span> find <i>r</i> and <span class="s67-nw">\(r^2\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(\bar x = 3\),</span> \(\bar y = 4\)</span> <span class="s67-gp">(b) <span class="s67-nw">\(s_{xy} = 1.2\),</span> \(s_x^2 = 2\)</span> <span class="s67-gp">(c) \(y = 0.6x+2.2\)</span> <span class="s67-gp">(d) <span class="s67-nw">\(r\approx 0.775\),</span> \(r^2 = 0.6\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the least squares line</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\bar x = \frac{15}{5} = 3\),</span> <span class="s67-nw">\(\bar y = \frac{20}{5} = 4\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The deviations are −2, −1, 0, 1, 2 and −2, 0, 1, 0, 1. Products: 4, 0, 0, 0, 2, so <span class="s67-nw">\(s_{xy} = \frac{6}{5} = 1.2\).</span> Squares of the <i>x</i>-deviations: <span class="s67-nw">\(s_x^2 = \frac{10}{5} = 2\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(m = \frac{1.2}{2} = 0.6\) and <span class="s67-nw">\(p = 4-0.6\times 3 = 2.2\):</span> <span class="s67-nw">\(y = 0.6x+2.2\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(r = \frac{1.2}{\sqrt{2}\times\sqrt{1.2}}\approx 0.775\) and <span class="s67-nw">\(r^2 = \frac{1.44}{2.4} = 0.6\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(\bar x = 3\),</span> \(\bar y = 4\)</span> <span class="s67-gp">(b) <span class="s67-nw">\(s_{xy} = 1.2\),</span> \(s_x^2 = 2\)</span> <span class="s67-gp">(c) \(y = 0.6x+2.2\)</span> <span class="s67-gp">(d) <span class="s67-nw">\(r\approx 0.775\),</span> \(r^2 = 0.6\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw">\(r^2 = 0.6\):</span> the line explains 60 % of the variation of <i>y</i>, a moderate fit.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 4 -#}
+{% call S.card(4, "From summary statistics", syllabus="5p.s7.SP03 5p.s7.SP04", origin="written") %}
+  <p>For \(n = 10\) points: <span class="s67-nw">\(\sum x = 50\),</span> <span class="s67-nw">\(\sum y = 120\),</span> <span class="s67-nw">\(\sum xy = 680\),</span> <span class="s67-nw">\(\sum x^2 = 290\),</span> <span class="s67-nw">\(\sum y^2 = 1630\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(\bar x\) and <span class="s67-nw">\(\bar y\).</span></li>
+  <li><b class="pl">(b)</b>Find <span class="s67-nw">\(s_{xy}\),</span> \(s_x^2\) and <span class="s67-nw">\(s_y^2\).</span></li>
+  <li><b class="pl">(c)</b>Find the least squares line.</li>
+  <li><b class="pl">(d)</b>Find <i>r</i> and <span class="s67-nw">\(r^2\).</span></li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) <span class="s67-nw">\(\bar x = 5\),</span> \(\bar y = 12\)</span> <span class="s67-gp">(b) <span class="s67-nw">\(s_{xy} = 8\),</span> <span class="s67-nw">\(s_x^2 = 4\),</span> \(s_y^2 = 19\)</span> <span class="s67-gp">(c) \(y = 2x+2\)</span> <span class="s67-gp">(d) <span class="s67-nw">\(r\approx 0.918\),</span> \(r^2\approx 0.842\)</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">summary statistics</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\bar x = 5\),</span> <span class="s67-nw">\(\bar y = 12\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(s_{xy} = 68-5\times 12 = 8\),</span> <span class="s67-nw">\(s_x^2 = 29-25 = 4\),</span> <span class="s67-nw">\(s_y^2 = 163-144 = 19\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(m = \frac{8}{4} = 2\),</span> <span class="s67-nw">\(p = 12-2\times 5 = 2\):</span> <span class="s67-nw">\(y = 2x+2\).</span></p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(r = \frac{8}{2\sqrt{19}}\approx 0.918\) and <span class="s67-nw">\(r^2 = \frac{64}{76}\approx 0.842\).</span></p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) <span class="s67-nw">\(\bar x = 5\),</span> \(\bar y = 12\)</span> <span class="s67-gp">(b) <span class="s67-nw">\(s_{xy} = 8\),</span> <span class="s67-nw">\(s_x^2 = 4\),</span> \(s_y^2 = 19\)</span> <span class="s67-gp">(c) \(y = 2x+2\)</span> <span class="s67-gp">(d) <span class="s67-nw">\(r\approx 0.918\),</span> \(r^2\approx 0.842\)</span></div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw">\(s_x^2 = \frac{1}{n}\sum x^2-\bar x^2\):</span> divide by <i>n</i> before you subtract.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 5 -#}
+{% call S.card(5, "Interpreting r and r²", syllabus="5p.s7.SP02 5p.s7.SP03 5p.s7.SP04", origin="written") %}
+  <p>For 30 pupils, \(r = -0.6\) between daily screen time and hours of sleep.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Interpret <i>r</i>.</li>
+  <li><b class="pl">(b)</b>Find \(r^2\) and interpret it.</li>
+  <li><b class="pl">(c)</b>Does this show that screen time causes less sleep?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) moderate negative</span> <span class="s67-gp">(b) <span class="s67-nw">\(r^2 = 0.36\):</span> 36 % of the variation of sleep is explained</span> <span class="s67-gp">(c) no</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">interpreting r</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(r &lt; 0\) and <span class="s67-nw">\(0.5\le|r|\le 0.8\):</span> a moderate negative linear correlation. Pupils with more screen time tend to sleep less.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(r^2 = 0.36\):</span> 36 % of the variation of sleep is explained by the linear model in screen time.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>No: correlation is not causation. Other variables (age, homework, sport) may affect both.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) moderate negative</span> <span class="s67-gp">(b) <span class="s67-nw">\(r^2 = 0.36\):</span> 36 % of the variation of sleep is explained</span> <span class="s67-gp">(c) no</span></div>
+  <div class="s67-watch"><b>Watch out:</b> interpret in the context: say which variable increases and what the other tends to do.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 6 -#}
+{% call S.card(6, "An outlier", syllabus="5p.s7.SP03", origin="written") %}
+  <p>The points (1, 2), (2, 4), (3, 6), (4, 8) and (5, 20).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the least squares line of the first four points.</li>
+  <li><b class="pl">(b)</b>Show that with the five points, \(s_{xy} = 8\) and <span class="s67-nw">\(s_x^2 = 2\),</span> and find the line.</li>
+  <li><b class="pl">(c)</b>With the five points <span class="s67-nw">\(r\approx 0.894\).</span> Comment.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(y = 2x\)</span> <span class="s67-gp">(b) \(y = 4x-4\)</span> <span class="s67-gp">(c) the outlier doubles the slope and lowers <i>r</i>: check it before using the line</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">outliers</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The four points are on the line \(y = 2x\) (\(r = 1\)).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(\bar x = 3\),</span> <span class="s67-nw">\(\bar y = 8\).</span> Products of deviations: 12, 4, 0, 0, 24, so <span class="s67-nw">\(s_{xy} = \frac{40}{5} = 8\);</span> <span class="s67-nw">\(s_x^2 = \frac{10}{5} = 2\).</span> <span class="s67-nw">\(m = 4\),</span> <span class="s67-nw">\(p = 8-12 = -4\):</span> <span class="s67-nw">\(y = 4x-4\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>One point doubles the slope and lowers <i>r</i> from 1 to 0.894: check whether (5, 20) is an error before using the line.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(y = 2x\)</span> <span class="s67-gp">(b) \(y = 4x-4\)</span> <span class="s67-gp">(c) the outlier doubles the slope and lowers <i>r</i>: check it before using the line</span></div>
+  <div class="s67-watch"><b>Watch out:</b> always look at the diagram: one outlier can change <i>m</i>, <i>p</i> and <i>r</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 7 -#}
+{% call S.card(7, "Correlation and causation", syllabus="5p.s7.SP02", origin="written") %}
+  <p>In a town, the number of firefighters sent to a fire and the damage it causes are strongly positively correlated.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Do the firefighters cause the damage?</li>
+  <li><b class="pl">(b)</b>Name a third variable that explains the correlation.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) no</span> <span class="s67-gp">(b) the size of the fire</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">correlation and causation</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>No: a strong correlation does not show causation.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The size of the fire: big fires need more firefighters and cause more damage.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) no</span> <span class="s67-gp">(b) the size of the fire</span></div>
+  <div class="s67-watch"><b>Watch out:</b> look for a variable that drives both quantities.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 8 -#}
+{% call S.card(8, "An exponential model", calc=True, syllabus="5p.s7.SP03 5p.s7.SP05", origin="written") %}
+  <p>For data <span class="s67-nw">\((t, y)\),</span> the least squares line of ln <i>y</i> on <i>t</i> is <span class="s67-nw">\(\ln y = 0.35t+1.2\),</span> with <span class="s67-nw">\(r^2 = 0.998\).</span> A linear model gives <span class="s67-nw">\(r^2 = 0.91\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Write <i>y</i> as a function of <i>t</i>.</li>
+  <li><b class="pl">(b)</b>Forecast <i>y</i> for <span class="s67-nw">\(t = 10\).</span></li>
+  <li><b class="pl">(c)</b>Which model should you use?</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) \(y\approx 3.32\,e^{0.35t}\)</span> <span class="s67-gp">(b) about 110</span> <span class="s67-gp">(c) the exponential model</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">other models</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(y = e^{1.2}\,e^{0.35t}\approx 3.32\,e^{0.35t}\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><span class="s67-nw">\(y = e^{0.35\times 10+1.2} = e^{4.7}\approx 110\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The exponential model: its \(r^2\) is much closer to 1.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) \(y\approx 3.32\,e^{0.35t}\)</span> <span class="s67-gp">(b) about 110</span> <span class="s67-gp">(c) the exponential model</span></div>
+  <div class="s67-watch"><b>Watch out:</b> <span class="s67-nw">\(e^{p+mt} = e^{p}\,e^{mt}\):</span> the constant <i>a</i> is <span class="s67-nw">\(e^{p}\),</span> not <i>p</i>.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 9 -#}
+{% call S.card(9, "Interpolation and extrapolation", syllabus="5p.s7.SP05", origin="written") %}
+  <p>For a house in winter, the energy used <i>E</i> (kWh) and the mean temperature <i>T</i> (°C) give the line <span class="s67-nw">\(E = -12T+400\),</span> for <i>T</i> from −5 to 10 and <span class="s67-nw">\(r = -0.95\).</span></p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Estimate <i>E</i> for <span class="s67-nw">\(T = 4\).</span></li>
+  <li><b class="pl">(b)</b>Estimate <i>E</i> for <span class="s67-nw">\(T = 30\),</span> and comment.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) 352 kWh</span> <span class="s67-gp">(b) 40 kWh, an unreliable extrapolation</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">predictions</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(E = -48+400 = 352\) kWh: an interpolation, reliable as \(|r|\) is close to 1.</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(E = -360+400 = 40\) kWh. 30 °C is far outside the data: in summer, cooling may make the use rise again.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) 352 kWh</span> <span class="s67-gp">(b) 40 kWh, an unreliable extrapolation</span></div>
+  <div class="s67-watch"><b>Watch out:</b> a forecast outside the data assumes that the trend goes on.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- written: question 10 -#}
+{% call S.card(10, "BAC-style: with the GDC", calc=True, syllabus="5p.s7.SP01 5p.s7.SP03 5p.s7.SP04 5p.s7.SP05", origin="written") %}
+  <p>Hours of sunshine <i>x</i> and visitors <i>y</i> at a beach on six days: (2, 120), (4, 190), (5, 210), (7, 280), (8, 300), (10, 380).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the mean point.</li>
+  <li><b class="pl">(b)</b>Find the least squares line of <i>y</i> on <i>x</i>.</li>
+  <li><b class="pl">(c)</b>Find <i>r</i> and <span class="s67-nw">\(r^2\),</span> and interpret them.</li>
+  <li><b class="pl">(d)</b>Estimate the number of visitors for 9 hours of sunshine.</li></ul>
+  {% call S.reveal("Answers") %}<p><span class="s67-gp">(a) G(6, 246.7)</span> <span class="s67-gp">(b) \(y\approx 31.7x+56.7\)</span> <span class="s67-gp">(c) <span class="s67-nw">\(r\approx 0.997\),</span> <span class="s67-nw">\(r^2\approx 0.995\):</span> a strong positive linear correlation</span> <span class="s67-gp">(d) about 342</span></p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">regression with the GDC</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p><span class="s67-nw">\(\bar x = 6\),</span> <span class="s67-nw">\(\bar y = \frac{1480}{6}\approx 246.7\).</span></p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>The GDC: <span class="s67-nw">\(m\approx 31.67\),</span> <span class="s67-nw">\(p\approx 56.67\),</span> so <span class="s67-nw">\(y\approx 31.7x+56.7\).</span></p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p><span class="s67-nw">\(r\approx 0.997\):</span> a strong positive linear correlation; <span class="s67-nw">\(r^2\approx 0.995\):</span> 99.5 % of the variation of the visitors is explained by the sunshine.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p><span class="s67-nw">\(y\approx 31.67\times 9+56.67\approx 342\):</span> an interpolation.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> <span class="s67-gp">(a) G(6, 246.7)</span> <span class="s67-gp">(b) \(y\approx 31.7x+56.7\)</span> <span class="s67-gp">(c) <span class="s67-nw">\(r\approx 0.997\),</span> <span class="s67-nw">\(r^2\approx 0.995\):</span> a strong positive linear correlation</span> <span class="s67-gp">(d) about 342</span></div>
+  <div class="s67-watch"><b>Watch out:</b> check (a) with (b): at \(x = 6\) the line gives <span class="s67-nw">\(\bar y\approx 246.7\).</span></div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("5p_bivariate_statistics",)) }}
+{% endblock %}

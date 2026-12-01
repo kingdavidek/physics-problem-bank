@@ -1,0 +1,483 @@
+{#- 3p_binomial: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_B1_Binomial_Distribution_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
+
+{{ S.hero("Counting successes in repeated independent trials: when the binomial model applies, the formula, probabilities with the GDC, the expected value and the standard deviation, and why it also works for small samples from a large population.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Recognising a binomial distribution and using its formula", syllabus="3p.s6.SP16 3p.s6.SP17 3p.s6.SP18 3p.s6.SP19 3p.s6.SP21", checks=("formula_one_success",),
+               graph=("explorer", "binom_tree", "s6_m3_b1"),
+               caption="Choose <i>n</i>, <i>p</i> and <i>k</i>. All the highlighted paths have the same probability, so P(<i>X</i> = <i>k</i>) is the number of paths times the probability of one path.", open=True) %}
+  <p>If <i>X</i> is the number of <b>successes</b> in a series of trials, <i>X</i> follows the <b>binomial distribution</b> B(<i>n</i>, <i>p</i>) when:</p>
+  <ul>
+  <li>there is a fixed number <i>n</i> of trials;</li>
+  <li>each trial has only two outcomes, success or failure (a trial like this is called a <b>Bernoulli trial</b>);</li>
+  <li>the probability of success <i>p</i> is the same for every trial;</li>
+  <li>the trials are independent.</li>
+  </ul>
+  <ul>
+  <li>A series of Bernoulli trials that are independent and have the same <i>p</i> is called a <b>Bernoulli process</b>. The numbers <i>n</i> and <i>p</i> are called the <b>parameters</b> of B(<i>n</i>, <i>p</i>).</li>
+  <li>In a tree diagram, every path with <i>k</i> successes has the same probability. So <span style="white-space:nowrap">P(<i>X</i> = <i>k</i>)</span> is the number of these paths times the probability of one path.</li>
+  <li><b>Step 1:</b> say what <i>X</i> counts and give <i>n</i> and <i>p</i>. <b>Step 2:</b> use the formula in the box, or binomial pdf on the GDC (Key idea 2).</li>
+  </ul>
+  <div class="s67-key">\(P(X = k) =\) \(\binom{n}{k}\,p^k\,(1-p)^{n-k}\)<br>\(\binom{n}{k}\): the number of paths with \(k\) successes (GDC key nCr)<br>\(p^k(1-p)^{n-k}\): the probability of one of these paths</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A spinner lands on blue with probability 0.3. It is spun 6 times. Find the probability that it lands on blue exactly 2 times.</p>
+  <p>Step 1: <i>X</i> = number of blues. The spins are independent, \(n = 6\), \(p = 0.3\), so \(X\sim B(6,\,0.3)\).</p>
+  <p>Step 2: number of paths \(\binom{6}{2} = 15\). One path: \(0.3^2\times 0.7^4 =\) \(0.09\times 0.2401 =\) \(0.021609\).</p>
+  <p>\(P(X = 2) =\) \(15\times 0.021609\approx 0.3241\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> do not forget \(\binom{n}{k}\). Without it, \(0.3^2\times 0.7^4\) is the probability of only one order, such as SSFFFF.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A die is thrown 10 times and <i>X</i> is the number of sixes. Is <i>X</i> binomial? If it is, give its parameters. 
+  <details class="s67-ans"><summary>Answer</summary>Yes: 10 independent throws, each a six or not, with the same \(p = \tfrac{1}{6}\). \(X\sim B(10,\,\tfrac{1}{6})\).</details></li>
+  <li>A bag has 3 red and 2 blue balls. Two balls are taken without replacement and <i>X</i> is the number of red balls. Is <i>X</i> binomial? Explain. 
+  <details class="s67-ans"><summary>Answer</summary>No. Without replacement <i>p</i> changes: \(\tfrac{3}{5}\) for the first ball, then \(\tfrac{2}{4}\) or \(\tfrac{3}{4}\).</details></li>
+  <li>\(X\sim B(4,\,0.3)\). Find \(P(X = 1)\) with the formula. 
+  <details class="s67-ans"><summary>Answer</summary>\(\binom{4}{1}\times 0.3\times 0.7^3 =\) \(4\times 0.3\times 0.343 =\) \(0.4116\).</details></li>
+  <li data-origin="added">How many shortest paths go from the bottom left to the top right corner of a grid 4 squares wide and 2 squares high? What has this to do with \(B(6,p)\)? 
+  <details class="s67-ans"><summary>Answer</summary>A path has 6 steps, 2 of them up: <span class="s67-nw">\(\binom{6}{2} = 15\)</span> paths. In the same way, \(\binom{6}{2}\) counts the paths of a tree with 2 successes in 6 trials.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
+{% call S.idea(2, "“At most”, “at least”, “between”: using the GDC", syllabus="3p.s6.SP20", checks=("which_cdf",),
+               graph=("explorer", "binom_cdf", "s6_m3_b1"),
+               caption="Choose <i>n</i>, <i>p</i>, a question and the numbers <i>a</i> and <i>b</i>. The shaded bars are the values of <i>X</i> you add up, and the readout shows what to use on the GDC.") %}
+  <ul>
+  <li>The GDC gives two things. <b>Binomial pdf</b> gives the probability of exactly <i>k</i> successes, <span style="white-space:nowrap">P(<i>X</i> = <i>k</i>)</span>. <b>Binomial cdf</b> gives the probability of at most <i>k</i> successes, <span style="white-space:nowrap">P(<i>X</i> ≤ <i>k</i>)</span>. (Some GDCs call them binompdf and binomcdf.)</li>
+  <li>If you are asked for any other probability, <b>Step 1:</b> write it with =, ≤ or ≥, as in the table. <b>Step 2:</b> turn it into pdf or cdf, as in the last column.</li>
+  </ul>
+  <div class="s67-key">
+  <table class="s67-data" style="width:100%"><tbody>
+  <tr><th>words</th><th>in symbols</th><th>on the GDC</th></tr>
+  <tr><td>exactly 3</td><td>\(X = 3\)</td><td>pdf at 3</td></tr>
+  <tr><td>at most 3</td><td>\(X\le 3\)</td><td>cdf at 3</td></tr>
+  <tr><td>fewer than 3</td><td>\(X\le 2\)</td><td>cdf at 2</td></tr>
+  <tr><td>at least 3</td><td>\(X\ge 3\)</td><td>1 − cdf at 2</td></tr>
+  <tr><td>more than 3</td><td>\(X\ge 4\)</td><td>1 − cdf at 3</td></tr>
+  <tr><td>between 3 and 6 (both included)</td><td>\(3\le X\le 6\)</td><td>cdf at 6 − cdf at 2</td></tr>
+  <tr><td>at least one</td><td>\(X\ge 1\)</td><td>\(1-(1-p)^n\)</td></tr></tbody></table>
+  between \(a\) and \(b\): \(P(a\le X\le b) =\) \(P(X\le b)-P(X\le a-1)\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A player scores a free throw with probability 0.7, independently. She takes 8 free throws. Find the probability that she scores (a) all 8, (b) at least 6, (c) between 4 and 6 (both included).</p>
+  <p><i>X</i> = number of free throws scored, \(X\sim B(8,\,0.7)\).</p>
+  <p>(a) \(P(X = 8) = 0.7^8\approx 0.0576\).</p>
+  <p>(b) \(P(X\ge 6) = 1-P(X\le 5)\) \(\approx 1-0.4482 = 0.5518\).</p>
+  <p>(c) \(P(4\le X\le 6) =\) \(P(X\le 6)-P(X\le 3)\) \(\approx 0.7447-0.0580 = 0.6867\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> “at least 3” is \(1-P(X\le 2)\), not \(1-P(X\le 3)\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Write each in symbols and say what you calculate: (a) more than 6, (b) fewer than 4, (c) between 2 and 5 (both included). 
+  <details class="s67-ans"><summary>Answer</summary>(a) \(X\ge 7\): 1 − cdf at 6. (b) \(X\le 3\): cdf at 3. (c) \(2\le X\le 5\): cdf at 5 − cdf at 1.</details></li>
+  <li>\(X\sim B(10,\,0.4)\). Find \(P(X\ge 3)\) and \(P(2\le X\le 5)\). 
+  <details class="s67-ans"><summary>Answer</summary>\(P(X\ge 3) =\) \(1-P(X\le 2)\approx 1-0.1673 =\) \(0.8327\). \(P(2\le X\le 5) =\) \(P(X\le 5)-P(X\le 1)\) \(\approx 0.8338-0.0464 = 0.7874\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2, second part -#}
+{% call S.idea(3, "How many trials are needed?", syllabus="3p.s6.SP20 3p.s6.SP19", checks=("at_least_one_faulty",)) %}
+  <ul>
+  <li>If you are asked how many trials are needed for the probability of at least one success to be more than a given value, use a table of values on the GDC (see the example).</li>
+  </ul>
+  <div class="s67-key" data-origin="added">at least one success in \(n\) trials: \(1-(1-p)^n\)<br>“more than 0.9”: solve \((1-p)^n&lt;0.1\) with a table of values</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> Each part made by a machine is faulty with probability 0.2, independently. How many parts must be checked so that the probability of finding at least one faulty part is more than 0.9?</p>
+  <p>\(1-0.8^n>0.9\) means \(0.8^n&lt;0.1\). Table of values of \(0.8^n\): \(n = 10\): 0.1074, \(n = 11\): 0.0859. So at least 11 parts.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the inequality turns round. \(1-0.8^n>0.9\) means <span class="s67-nw">\(0.8^n&lt;0.1\),</span> so look for the first \(n\) that makes \(0.8^n\) small enough.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A die is thrown <i>n</i> times. Find the smallest <i>n</i> for which the probability of at least one six is more than 0.5. 
+  <details class="s67-ans"><summary>Answer</summary>\(1-(\tfrac{5}{6})^n>0.5\) means \((\tfrac{5}{6})^n&lt;0.5\). \(n = 3\): 0.5787, \(n = 4\): 0.4823. So \(n = 4\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(4, "Expected value and standard deviation of B(n, p)", syllabus="3p.s6.SP22 3p.s6.SP19 3p.s6.SP23", checks=("mean_sd",),
+               graph=("explorer", "binom_shape", "s6_m3_b1"),
+               caption="Change <i>n</i> and <i>p</i>. The highest bars stay near <i>np</i> (the dashed line), and the graph is symmetric only when <i>p</i> = 0.5.") %}
+  <ul>
+  <li>If you are asked for the expected value or the standard deviation of a binomial <i>X</i>, you do not need a table of values: use the formulas in the box.</li>
+  <li>The expected value <i>np</i> is the average number of successes over many repeats.</li>
+  <li>The bars of the graph are highest near <i>np</i>. The graph is symmetric when <i>p</i> = 0.5, and not symmetric when <i>p</i> is close to 0 or 1.</li>
+  <li data-origin="added">Different distributions can have the same expected value: \(B(10,\,0.5)\) and \(B(20,\,0.25)\) both have <span class="s67-nw">\(E(X) = 5\),</span> but \(\sigma\approx 1.58\) and <span class="s67-nw">\(\sigma\approx 1.94\):</span> the second is more spread out.</li>
+  </ul>
+  <div class="s67-key">expected value: \(E(X) = np\)<br>standard deviation: \(\sigma(X) = \sqrt{np(1-p)}\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> A test has 20 questions with 4 possible answers each. A student guesses every answer. Find the expected value and the standard deviation of the number of correct answers.</p>
+  <p><i>X</i> = number of correct answers, \(X\sim B(20,\,0.25)\).</p>
+  <p>\(E(X) = 20\times 0.25 = 5\).</p>
+  <p>\(\sigma(X) = \sqrt{20\times 0.25\times 0.75}\) \(= \sqrt{3.75}\approx 1.94\).</p>
+  <p>On average a student who guesses gets 5 answers right.</p></div>
+  <div class="s67-watch"><b>Watch out:</b> take the square root at the end: \(np(1-p) = 3.75\) is not σ; \(\sigma= \sqrt{3.75}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(X\sim B(50,\,0.2)\). Find \(E(X)\) and \(\sigma(X)\). 
+  <details class="s67-ans"><summary>Answer</summary>\(E(X) = 50\times 0.2 = 10\). \(\sigma(X) =\) \(\sqrt{50\times 0.2\times 0.8} =\) \(\sqrt{8}\approx 2.83\).</details></li>
+  <li>For which value of <i>p</i> is the graph of B(10, <i>p</i>) symmetric? Where are its highest bars? 
+  <details class="s67-ans"><summary>Answer</summary>\(p = 0.5\). The highest bar is at \(np = 5\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(5, "Sampling from a large population", syllabus="3p.s6.SP24 3p.s6.SP25", checks=("binomial_situation",),
+               graph=("explorer", "sample_pop", "s6_m3_b1"),
+               caption="Make the population larger and change the sample size. The bars (exact, without replacement) move onto the dots (binomial): for a small sample from a large population the binomial is almost exact.") %}
+  <ul>
+  <li>If you choose people or objects <b>without replacement</b>, the trials are not exactly independent: after each choice the proportion left changes a little.</li>
+  <li>If a small sample is taken from a large population, this change is tiny, so you can use the binomial distribution, with <i>p</i> = the proportion in the population.</li>
+  <li>If the sample is a large part of the population, the binomial is not suitable: count with combinations instead (see the lesson on combinations).</li>
+  </ul>
+  <div class="s67-key">small sample from a large population (less than about 10 % of the population): use \(B(n,p)\), \(p\) = the proportion in the population</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> 25 % of the students own a dog. 4 students are chosen at random. Find the probability that exactly 2 own a dog (a) in a class of 20 (5 own a dog), (b) in a school of 1000 (250 own a dog).</p>
+  <p>(a) 4 is 20 % of the class, so count with combinations: \(\dfrac{\binom{5}{2}\binom{15}{2}}{\binom{20}{4}} = \dfrac{10\times 105}{4845}\approx 0.2167\).</p>
+  <p>(b) 4 is 0.4 % of the school, so use \(B(4,\,0.25)\): \(P(X = 2) =\) \(\binom{4}{2}\times 0.25^2\times 0.75^2\approx 0.2109\). (Counting exactly gives 0.2111, almost the same.)</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the binomial needs a large population, not a large sample. Choosing 20 students from a class of 30 is not binomial.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>20 % of a school’s 1200 students wear glasses. 8 students are chosen at random. Explain why a binomial model is suitable, and find the probability that exactly 2 wear glasses. 
+  <details class="s67-ans"><summary>Answer</summary>8 is less than 1 % of 1200, a small sample from a large population. \(X\sim B(8,\,0.2)\): \(P(X = 2) =\) \(\binom{8}{2}\times 0.2^2\times 0.8^6\approx 0.2936\).</details></li>
+  <li>5 people are chosen from a club of 12. Can you use a binomial model for the number of women chosen? 
+  <details class="s67-ans"><summary>Answer</summary>No: 5 is about 42 % of the club. Count with combinations.</details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Binomial or not?", syllabus="3p.s6.SP16 3p.s6.SP18 3p.s6.SP24") %}
+  <p>Say whether \(X\) is binomial. If it is, give \(n\) and \(p\); if not, say which condition fails.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>A coin is tossed 12 times; \(X\) is the number of tails.</li>
+  <li><b class="pl">(b)</b>Three cards are drawn without replacement from 10 cards, 4 of which are hearts; \(X\) is the number of hearts.</li>
+  <li><b class="pl">(c)</b>A die is thrown until a six appears; \(X\) is the number of throws.</li>
+  <li><b class="pl">(d)</b>15 % of a large town’s inhabitants are over 70; 10 inhabitants are chosen at random; \(X\) is the number over 70.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the four conditions</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>12 tosses (fixed <i>n</i>), each a tail or not, the same \(p = 0.5\), independent tosses. Binomial: \(X\sim B(12,\,0.5)\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Not binomial. Without replacement <i>p</i> changes: \(\tfrac{4}{10}\) for the first card, then \(\tfrac{3}{9}\) or \(\tfrac{4}{9}\). The trials are not independent, and 3 cards is 30 % of the 10 cards, not a small sample.</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Not binomial. The number of trials is not fixed, and <i>X</i> counts throws, not successes.</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Binomial: a small sample from a large town, so <i>p</i> stays (almost) 0.15 for each person. \(X\sim B(10,\,0.15)\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Using the formula", calc=True, syllabus="3p.s6.SP19 3p.s6.SP20") %}
+  <p>\(X\sim B(5,\,0.4)\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(P(X = 2)\) with the formula.</li>
+  <li><b class="pl">(b)</b>Find \(P(X\ge 4)\).</li>
+  <li><b class="pl">(c)</b>Find \(P(X\le 3)\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">P(X = k), at least, at most</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(X = 2) =\) \(\binom{5}{2}\times 0.4^2\times 0.6^3\) \(= 10\times 0.16\times 0.216 =\) \(0.3456\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X\ge 4) =\) \(1-P(X\le 3)\approx 1-0.9130 =\) \(0.0870\).</p>
+  <p>Or with the formula: \(5\times 0.4^4\times 0.6+0.4^5 =\) \(0.0768+0.01024\approx\) \(0.0870\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(X\le 3)\): cdf at 3 \(\approx 0.9130\). (It is \(1-0.0870\), the complement of (b).)</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "A third of the time", calc=True, syllabus="3p.s6.SP19 3p.s6.SP20 3p.s6.SP22") %}
+  <p>\(X\sim B\left( 10,\tfrac{1}{3}\right)\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(P(X = 2)\).</li>
+  <li><b class="pl">(b)</b>Find \(P(X\ge 5)\).</li>
+  <li><b class="pl">(c)</b>Find \(E(X)\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">formula, cdf, E(X)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(X = 2) =\) \(\binom{10}{2}\times(\tfrac{1}{3})^2\times(\tfrac{2}{3})^8\) \(= 45\times\tfrac{1}{9}\times\tfrac{256}{6561}\approx 0.1951\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X\ge 5) =\) \(1-P(X\le 4)\approx 1-0.7869 =\) \(0.2131\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(E(X) =\) \(np =\) \(10\times\tfrac{1}{3} =\) \(\tfrac{10}{3}\approx 3.33\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Penalties", calc=True, syllabus="3p.s6.SP18 3p.s6.SP20 3p.s6.SP22") %}
+  <p>A player scores a penalty with probability 0.8, independently. She takes 6 penalties.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that she scores all 6.</li>
+  <li><b class="pl">(b)</b>Find the probability that she scores at least 5.</li>
+  <li><b class="pl">(c)</b>Find the expected number of goals.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">all, at least, E(X)</p>
+  <ol class="s67-steps">
+  <li>
+  <p><i>X</i> = number of goals, \(X\sim B(6,\,0.8)\).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(X = 6) = 0.8^6\approx 0.2621\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X\ge 5) =\) \(1-P(X\le 4)\approx 1-0.3446 =\) \(0.6554\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(E(X) = 6\times 0.8 = 4.8\) goals.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Expected value and spread", calc=True, syllabus="3p.s6.SP22 3p.s6.SP20") %}
+  <p>\(X\sim B(20,\,0.7)\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(E(X)\) and \(\sigma(X)\).</li>
+  <li><b class="pl">(b)</b>Find \(P(X = 14)\).</li>
+  <li><b class="pl">(c)</b>Find \(P(12\le X\le 16)\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">E, σ, between</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(E(X) = 20\times 0.7 = 14\).</p>
+  <p>\(\sigma(X) = \sqrt{20\times 0.7\times 0.3}\) \(= \sqrt{4.2}\approx 2.05\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>pdf at 14: \(P(X = 14)\approx 0.1916\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(12\le X\le 16) =\) \(P(X\le 16)-P(X\le 11)\)</p>
+  <p>\(\approx 0.8929-0.1133 = 0.7796\).</p></li>
+  </ol>
+  <div class="s67-watch"><b>Watch out:</b> in (c) subtract the cdf at 11, not at 12, because 12 is included.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "Seeds", calc=True, syllabus="3p.s6.SP20 3p.s6.SP22") %}
+  <p>90 % of the seeds in a packet germinate. 12 seeds are sown.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that all 12 germinate.</li>
+  <li><b class="pl">(b)</b>Find the probability that at least 10 germinate.</li>
+  <li><b class="pl">(c)</b>Find the expected number of seeds that do not germinate.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">all, at least, E(X)</p>
+  <ol class="s67-steps">
+  <li>
+  <p><i>X</i> = number of seeds that germinate, \(X\sim B(12,\,0.9)\).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(X = 12) =\) \(0.9^{12}\approx 0.2824\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X\ge 10) =\) \(1-P(X\le 9)\approx 1-0.1109 =\) \(0.8891\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>The number that do not germinate is \(Y\sim B(12,\,0.1)\), so \(E(Y) = 12\times 0.1 = 1.2\) seeds.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 7 -#}
+{% call S.card(7, "Faulty bulbs", calc=True, syllabus="3p.s6.SP20 3p.s6.SP22") %}
+  <p>3 % of the bulbs made by a factory are faulty. A box contains 25 bulbs.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that no bulb is faulty.</li>
+  <li><b class="pl">(b)</b>Find the probability that at most one bulb is faulty.</li>
+  <li><b class="pl">(c)</b>Find the expected number of faulty bulbs.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">none, at most one, E(X)</p>
+  <ol class="s67-steps">
+  <li>
+  <p><i>X</i> = number of faulty bulbs, \(X\sim B(25,\,0.03)\).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(X = 0) =\) \(0.97^{25}\approx 0.4670\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X\le 1) = P(X = 0)+P(X = 1)\) \(= 0.97^{25}+25\times 0.03\times 0.97^{24}\) \(\approx 0.8280\) (cdf at 1).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(E(X) = 25\times 0.03 = 0.75\) faulty bulbs.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 8 -#}
+{% call S.card(8, "A rainy week", calc=True, syllabus="3p.s6.SP19 3p.s6.SP20") %}
+  <p>In a town it rains on 20 % of the days in summer, independently from day to day. Consider one week.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the probability that it does not rain at all.</li>
+  <li><b class="pl">(b)</b>Find the probability that it rains on exactly one day.</li>
+  <li><b class="pl">(c)</b>Find the probability that it rains on at least two days.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">none, exactly one, at least two</p>
+  <ol class="s67-steps">
+  <li>
+  <p><i>X</i> = number of rainy days in the week, \(X\sim B(7,\,0.2)\).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <p>\(P(X = 0) = 0.8^7\approx 0.2097\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X = 1) =\) \(7\times 0.2\times 0.8^6\approx 0.3670\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(X\ge 2) =\) \(1-P(X\le 1)\approx 1-0.5767 =\) \(0.4233\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 9 -#}
+{% call S.card(9, "An opinion poll", calc=True, syllabus="3p.s6.SP24 3p.s6.SP20 3p.s6.SP22") %}
+  <p>35 % of the voters in a large city support a candidate. 10 voters are chosen at random.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Explain why a binomial model is suitable.</li>
+  <li><b class="pl">(b)</b>Find the probability that exactly 3 support the candidate.</li>
+  <li><b class="pl">(c)</b>Find the probability that at most 2 support the candidate.</li>
+  <li><b class="pl">(d)</b>Find the expected number of supporters.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">model, pdf, cdf, E(X)</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A fixed number of voters, \(n = 10\). Each one supports the candidate or not (two outcomes). The city is large and the sample is small, so <i>p</i> stays (almost) 0.35 for each choice and the choices are (almost) independent. So \(X\sim B(10,\,0.35)\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X = 3) =\) \(\binom{10}{3}\times 0.35^3\times 0.65^7\approx 0.2522\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(X\le 2)\): cdf at 2 \(\approx 0.2616\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(E(X) = 10\times 0.35 = 3.5\) supporters.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 10 -#}
+{% call S.card(10, "Is the binomial model good?", calc=True, syllabus="3p.s6.SP24 3p.s6.SP25") %}
+  <p>30 % of students walk to school. 10 students are chosen at random.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>In a school of 800 students, use a binomial model to find the probability that exactly 3 walk.</li>
+  <li><b class="pl">(b)</b>In a group of 20 students, 6 walk. 10 of the 20 are chosen at random. Find the exact probability that exactly 3 of them walk.</li>
+  <li><b class="pl">(c)</b>Compare and explain the difference.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">binomial against counting</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>10 of 800 is a small sample: \(X\sim B(10,\,0.3)\).</p>
+  <p>\(P(X = 3) =\) \(\binom{10}{3}\times 0.3^3\times 0.7^7\approx 0.2668\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Count with combinations: choose 3 of the 6 who walk and 7 of the 14 who do not.</p>
+  <div class="m">\(\dfrac{\binom{6}{3}\binom{14}{7}}{\binom{20}{10}} = \dfrac{20\times 3432}{184\,756}\approx 0.3715\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>0.2668 and 0.3715 are very different. In the group of 20 the sample is half the group, so each choice changes the proportion of walkers a lot and the binomial model is poor. In the school of 800 the sample is only 1.25 %, so the binomial model is good.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 11 -#}
+{% call S.card(11, "Eight coins", calc=True, syllabus="3p.s6.SP19 3p.s6.SP20") %}
+  <p>Eight fair coins are tossed and \(X\) is the number of heads.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Complete the table of \(P(X = k)\) (4 decimal places).
+  <table class="s67-data"><tbody>
+  <tr><th>\(k\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+  <tr><th>\(P(X = k)\)</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></li>
+  <li><b class="pl">(b)</b>Which number of heads is the most likely?</li>
+  <li><b class="pl">(c)</b>Explain why \(P(X\le 3) = P(X\ge 5)\).</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">table, most likely value, symmetry</p>
+  <ol class="s67-steps">
+  <li>
+  <p>\(X\sim B(8,\,0.5)\), so \(P(X = k) =\) \(\binom{8}{k}\times 0.5^8 =\) \(\dfrac{\binom{8}{k}}{256}\).</p></li>
+  <li class="part">(a)</li>
+  <li>
+  <table class="s67-data"><tbody>
+  <tr><th>\(k\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+  <tr><th>\(P\)</th><td>0.0039</td><td>0.0313</td><td>0.1094</td><td>0.2188</td><td>0.2734</td><td>0.2188</td><td>0.1094</td><td>0.0313</td><td>0.0039</td></tr></tbody></table></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>4 heads, with probability \(\tfrac{70}{256}\approx 0.2734\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>With \(p = 0.5\), heads and tails are equally likely, so \(P(X = k) = P(X = 8-k)\): the table is symmetric.</p>
+  <p>So \(P(0)+P(1)+P(2)+P(3) =\) \(P(8)+P(7)+P(6)+P(5)\), that is \(P(X\le 3) = P(X\ge 5)\approx 0.3633\).</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 12 -#}
+{% call S.card(12, "BAC-style: damaged fruit", calc=True, syllabus="3p.s6.SP18 3p.s6.SP20 3p.s6.SP22 3p.s6.SP24") %}
+  <p>15 % of the apples delivered to a shop are damaged. A customer buys a bag of 8 apples chosen at random from a large delivery. \(X\) is the number of damaged apples in the bag.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Explain why \(X\) follows a binomial distribution and give its parameters.</li>
+  <li><b class="pl">(b)</b>Find the probability that no apple is damaged.</li>
+  <li><b class="pl">(c)</b>Find the probability that exactly 2 apples are damaged.</li>
+  <li><b class="pl">(d)</b>The customer complains if at least 2 apples are damaged. Find the probability of a complaint.</li>
+  <li><b class="pl">(e)</b>Find \(E(X)\) and \(\sigma(X)\).</li>
+  <li><b class="pl">(f)</b>Find the smallest number of apples that must be checked so that the probability of finding at least one damaged apple is more than 0.9.</li></ul>
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">model, pdf, cdf, E, σ, how many</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>A fixed number of apples, \(n = 8\). Each apple is damaged or not (a Bernoulli trial). The delivery is large and the bag is a small sample, so <i>p</i> stays (almost) 0.15 and the apples are (almost) independent: a Bernoulli process.</p>
+  <p>\(X\sim B(8,\,0.15)\), with parameters \(n = 8\) and \(p = 0.15\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(P(X = 0) = 0.85^8\approx 0.2725\).</p></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(P(X = 2) =\) \(\binom{8}{2}\times 0.15^2\times 0.85^6\approx 0.2376\).</p></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>\(P(X\ge 2) =\) \(1-P(X\le 1)\approx 1-0.6572 =\) \(0.3428\).</p></li>
+  <li class="part">(e)</li>
+  <li>
+  <p>\(E(X) = 8\times 0.15 = 1.2\).</p>
+  <p>\(\sigma(X) = \sqrt{8\times 0.15\times 0.85}\) \(= \sqrt{1.02}\approx 1.01\).</p></li>
+  <li class="part">(f)</li>
+  <li>
+  <p>With <i>n</i> apples: \(1-0.85^n>0.9\), so \(0.85^n&lt;0.1\).</p>
+  <p>Table of values of \(0.85^n\): \(n = 14\): 0.1028 (not enough), \(n = 15\): 0.0874.</p>
+  <p>At least 15 apples must be checked.</p></li>
+  </ol>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s6_m3_b1",)) }}
+{% endblock %}

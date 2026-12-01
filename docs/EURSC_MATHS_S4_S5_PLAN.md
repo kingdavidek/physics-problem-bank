@@ -1,6 +1,6 @@
 # European School mathematics, S4 and S5: plan
 
-**Status:** planned 2026-11-14 on `d9596df`. All decisions taken (M1 to M8, David, 2026-11-14: section 1 and section 9). Phase 0 complete (section 11): the line-by-line map, the slot-by-slot reuse list and its smoke, built 2026-11-14, and the check against the printed syllabuses, done 2026-11-15. Phase 1 built 2026-11-14 (section 12): the platform and the S4 topics of both courses by reuse. Phase 2 built 2026-11-15 (section 13): the S4 new kinds, every S4 band at its floor. Phase 3 built 2026-11-15 (section 14): S5 for both courses by reuse and 24 new kinds, every 4P S5 band at its floor. Phase 4 built 2026-11-15 (section 15): the 6P-only S5 kinds and logarithms, every band of both courses at its floor. Not committed.
+**Status:** planned 2026-11-14 on `d9596df`. All decisions taken (M1 to M8, David, 2026-11-14: section 1 and section 9). Phase 0 complete (section 11): the line-by-line map, the slot-by-slot reuse list and its smoke, built 2026-11-14, and the check against the printed syllabuses, done 2026-11-15. Phase 1 built 2026-11-14 (section 12): the platform and the S4 topics of both courses by reuse. Phase 2 built 2026-11-15 (section 13): the S4 new kinds, every S4 band at its floor. Phase 3 built 2026-11-15 (section 14): S5 for both courses by reuse and 24 new kinds, every 4P S5 band at its floor. Phase 4 built 2026-11-15 (section 15): the 6P-only S5 kinds and logarithms, every band of both courses at its floor; committed (`7373e79`). Phase 5 built 2026-11-15 (section 16): a lesson page for each of the 33 topics. Phase 6 built 2026-11-15 (section 17): the independent review and its fixes, and the question of the day for European School maths (M6). The question of the day per course built 2026-11-16 (section 18), replacing M6's shared question. Phases 5 and 6 and section 18 not committed.
 
 **Goal.** A European School mathematics option for S4 and S5, beside the GCSE one, that follows the two official syllabuses (4 periods and 6 periods), reuses the GCSE maths generators wherever a syllabus line is already served, and adds what is missing. Pupils pick their course (4P or 6P) once; the topic list, the years and the questions follow it.
 
@@ -158,7 +158,7 @@ Imperial units (miles, pounds as a mass, inches) are not converted: slots that u
 
 **Features that are GCSE maths only today and must also cover `eursc/maths`:** the named-slip hint on a wrong answer (`app.py` answer check, `misconceptions.py` lines 1494 and 2097), the whole-pool Quick Test and set work (`whole_pool.py`) and the lesson-quiz kind check (`lesson_quiz.uses_kind_check`). The question of the day leaves out every `eursc` topic (`models/qotd.py`); keep it so until both S4 courses are complete (decision M6).
 
-**Lessons.** Until Phase 5, `/topic/eursc/maths/<slug>` shows `templates/eursc_maths_topic.html`: the topic's syllabus lines for the pupil's course and the ways to practise it. Phase 5 writes one lesson page per topic, `templates/eursc_maths_<slug>_lesson.html`, written for the European School course (no GCSE references), with a 6P section where the course adds content. GCSE lesson pages are not reused as they are (they are written for GCSE and its notation).
+**Lessons.** Until Phase 5, `/topic/eursc/maths/<slug>` showed `templates/eursc_maths_topic.html`: the topic's syllabus lines for the pupil's course and the ways to practise it (it stays as the fallback for a topic with no lesson). Phase 5 writes one lesson page per topic, `templates/eursc_maths_<slug>_lesson.html`, written for the European School course (no GCSE references), with a 6P section where the course adds content. GCSE lesson pages are not reused as they are (they are written for GCSE and its notation).
 
 **Badges and progress** follow from the registry (topic master per topic, subject completion per course list: `topic_status.course_slug_groups`) and need only labels.
 
@@ -183,8 +183,8 @@ Imperial units (miles, pounds as a mass, inches) are not converted: slots that u
 | 2 | S4 new kinds: N1 to N4, N8, N8b, N9 to N12, N13 and N15 (6P), N31 to N33, N43 to N47, N56 to N58, N61, N66, N67, N69, N70 | every S4 band at its floor; notes and hints as section 7 (done 2026-11-15, section 13; typed-answer hint rules for the new kinds deferred) |
 | 3 | S5 for both courses: reuse, then N5 to N7, N13 to N16 (4P), N20 to N22, N26 to N29, N34, N35, N48 to N54, N64, N65 | every S5 band of 4P at its floor (done 2026-11-15, section 14; the 6P S5 bands of the topics that wait for a Phase 4 kind are below it) |
 | 4 | 6P-only S5: N17, N19, N23 to N25, N36 to N42, N55, N71 | every 6P band at its floor (done 2026-11-15, section 15; N71b added) |
-| 5 | Lesson pages, S4 then S5 | one page per topic, checked by the lesson smokes |
-| 6 | Independent review of the whole option; the question-of-the-day decision | review findings fixed; M6 decided |
+| 5 | Lesson pages, S4 then S5 | one page per topic, checked by the lesson smokes (done 2026-11-15, section 16) |
+| 6 | Independent review of the whole option; the question-of-the-day decision | review findings fixed; M6 decided (done 2026-11-15, section 17) |
 
 Each phase ends with the full suite and a drift report (GCSE outputs unchanged; any European School slot whose output moved, with the reason).
 
@@ -199,7 +199,7 @@ All six were taken as recommended (David, 2026-11-14).
 | M3 | Course when a pupil has not chosen one | Ask once on the first European School maths page (4P or 6P, with one line on each), remember it; until then show 6P |
 | M4 | Topics whose year differs by course (Pascal, scientific notation, power equations) | Show them under the course's own year |
 | M5 | Lesson pages for shared topics | One page with a 6P section, not two pages |
-| M6 | Question of the day | Keep European School topics out until both S4 courses are complete, then include maths |
+| M6 | Question of the day | Keep European School topics out until both S4 courses are complete, then include maths (done in Phase 6, section 17: from 2026-11-16, the topics both courses share, written for 4P; replaced the same day, at David's request, by a question from each pupil's own course and year, section 18) |
 | M7 | Language sections | English only for now; the decimal comma and other languages are a later step |
 | M8 | S1 to S3 maths | Out of scope; the course key leaves room for it (`eursc_maths_s3`) |
 
@@ -432,3 +432,172 @@ No band borrows any more. The one reviewed lower floor (6P powers and scientific
 2. Typed-answer hint rules for the `es_*` families are still deferred (Phase 2, change 2), now for all 287 native functions.
 
 **Notes for later phases.** Inequalities are written in LaTeX (`\lt`, `\gt`), in the question and in the options: a bare < in the HTML reads as the start of a tag to the verification's tag stripper (and so would hide part of an option). An option whose unit is not plain letters (cm²) is not read as a number by the slip reader, so the area options print the number only and the question names the unit.
+
+---
+
+## 16. Phase 5 build notes (2026-11-15)
+
+**Built** (nothing committed): one lesson page for each of the 33 topics, `templates/eursc_maths_<slug>_lesson.html`, S4 (19) then S5 (14), written for the European School course: no GCSE references, the European School's names and notation (y = mx + p, scientific notation, cumulative frequency polygon, Ω, P(A|B) beside P_B(A)), and the tool a class would use where the syllabus expects technology (GeoGebra and its CAS, a spreadsheet, the calculator's modes). 164 Quick Checks in all, 4 to 8 sections a lesson, each section with a worked example where it fits and one Quick Check, and a quick reference at the end. 12 lessons carry diagrams, 14 in all (inline SVG with attributes only, no inline style; colours from `currentColor` so they follow the theme).
+
+* **One page, two courses (decision M5).** A section that only one course studies carries `data-course="4p"` or `"6p"`, a 4P or 6P tag in its title, and `L.only('<course>')`, which prints "In the 6P course only." for a pupil of the other course; the section stays readable. A topic of one course only (the six 6P-only topics, such as logarithms and circles) says so once under the title for a pupil of the other course. The course switch sits under the title, as on the topics page.
+* **Shared parts.** `templates/partials/eursc_maths_lesson.html`: `hero(summary)` (title, a pill per course with its year, the course switch, the one-course note, the Practice Quiz button), `only(course)` and `practise()` (the practice quiz and the topic's generator). The sections and Quick Checks are written in each lesson, so the lesson-unify smoke can count them in the source.
+* **App.** `_lesson_render_spec` gives a European School maths lesson the topic context of `_eursc_maths_topic_context` (the pupil's course, the switch, the quiz flag), which now also lists `lesson_courses` (short name and year of each course that has the topic). No route, static file or script changed, so no cache bump.
+* **Syllabus.** Every section names the syllabus lines it teaches (`data-syllabus`); together a lesson's sections cover every line of its topic in both courses.
+
+**Checks.** New `scripts/test_eursc_maths_lessons_smoke.py`: every registered topic has its lesson and no lesson names another topic; the shared parts are used and there is no inline style; every section names valid lines of its topic, the sections cover them all, and a one-course section holds only that course's lines and says so; every section has a Quick Check with options A to D in order, four distinct options and no length give-away, the keys spread over the letters; no GCSE wording (`conventions.SCAN`), no talk about the lesson itself, balanced `\(` and `\)`; and, for a 4P pupil and a 6P pupil, every lesson renders with the switch, all its Quick Checks, the quiz and practise links, and the right number of other-course notes. `scripts/test_lesson_unify_smoke.py` passes on the new pages. Every formula of the 33 pages was typeset with the vendored MathJax with no error, and the diagrams were checked by eye. Every Quick Check key was checked again from a list of all 164.
+
+**Changed from the plan:** nothing. The syllabus-lines panel of the Phase 1 topic page is not on the lessons: each section names its lines in the page source, and the practise links are kept.
+
+---
+
+## 17. Phase 6: the independent review and the question of the day (2026-11-15)
+
+**Built** (nothing committed). Three reviewers who had not seen the build read the whole option against the plan:
+- generators and verification: every native kind at 200 seeds per tier, with mutation tests of the solvers;
+- the app, the platform, the lessons and the new question of the day;
+- the fit with the two printed syllabuses and the wording of generated questions, read as a European School teacher would.
+
+Between them they reported 52 issues, 17 of them major (a few were found by two reviewers). All are fixed except the four listed at the end. Reviewers' scripts are in `/tmp/claude-0/review_a`, `_b` and `_c` of the build session (not kept).
+
+**The question of the day (decision M6).** *Replaced by section 18 before it was committed: the shared pool, `daily_question_paths`, `EURSC_MATHS_FROM` and the `qotd_questions` table are gone.*
+- From 2026-11-16 the daily pool (`models/qotd.py`, `daily_question_paths`) also holds the 27 European School maths topics both courses study. The question is written for 4P, which every European School pupil of that year can answer, and is named "<topic> (European School maths)". The 6P-only topics stay out, because one question is shared by everyone.
+- Days before 2026-11-16 keep their old pool. So does a day already answered before the release: if a day has answers but no stored question, it is generated from the old pool.
+- European School science stays out, and friend challenges keep their topic list. On a European School day the buddy does not offer "Challenge a friend to today's topic", since that topic cannot be picked there.
+- **Each day's question is now stored once** (`daily_question`, new table `qotd_questions`, created at start-up; not personal data). Before, the page, the API and the answer check each generated the day's question again. A cold build and a warm one, or two worker processes with different hash seeds, could give different questions. That happened on some days even for GCSE topics (statistics, graphical simultaneous equations), so a pupil could be marked against the key of a question they never saw. Storing the question fixes this for every topic.
+- European School maths pools that are built lazily now leave the global random state as they found it (`_keeps_random` in `generators/eursc/maths.py`, and the slot probe).
+
+**Platform.**
+- `_safe_redirect_target` refuses a target with control characters or inner spaces (`/<tab>/evil.example` became `//evil.example`), and any target with a scheme or a host. The course switch checks CSRF before it reads `next`.
+- A signed-in pupil's own setting decides the course. The session only copies it, so a shared computer no longer hands one pupil's course to the next.
+- A visitor's choice is saved to a new account at sign-in when the account has none, and it is cleared at sign-out.
+- A reroll after a course switch reports "Could not reroll this question" instead of a server error.
+
+**Courses and years: content that reached the wrong pool**, removed in the map (`maths_syllabus.py`, pools regenerated). A new smoke check, `check_leaks`, keeps each item out.
+
+| Course and topic | Removed | Why |
+|---|---|---|
+| 4P roots and surds | the conjugate bank item | 4p.s4.A09: division by √a only |
+| 4P calculations | recurring decimals | 6P (N3) |
+| 4P linear models | four algebraic-fraction equation slots | 6p.s4.A13 |
+| 4P enlargement | the map-area and model-volume slots | 4P S5 |
+| 4P periodic models | solving sin x = a | 6P |
+| 4P angles and radians | sin² + cos² = 1 | 6P |
+| 4P quadratic models | a slot that needs completing the square | 6P only |
+| 4P exponential models | N22 "first year it is worth more than…" | an inequality, 6P |
+| 6P solid geometry | the cone volume and surface-area slots | the map's own limit |
+| 6P S4 power equations | factored-quadratic roots | S5 |
+| 6P S4 coordinates and vectors | the length of a vector | S5 |
+| S4 probability, both courses | the Venn conditional-probability slot | S5 |
+
+Also:
+- N57's difficult S4 tier now uses Pythagoras, not sin² + cos² = 1.
+- The negative-bases slot moved from rational indices to calculations.
+
+**Lessons.**
+- Averages and spread: "adding or removing an extreme value" is now shared, since 4P practises it.
+- Sampling: stratified sampling moved into a 4P section, and the shared section has its own Quick Check.
+- Scientific notation: accuracy and precision moved into a 4P section. The prefix tables now run from femto to exa, as the 4P syllabus lists them.
+- Rational indices: the shared sections keep to the 4P indices; −½ moved to the 6P section.
+- Similar triangles and the sine rule now also show the questions' notation: O, A, B, A′, B′ for the intercept theorem, and the angle A for α.
+- Diagram labels are drawn in the text colour, since coloured labels failed contrast in one theme or the other.
+- The lessons now hold 166 Quick Checks.
+
+**Questions and their verification.**
+- N71, "Which step comes next?": a later step is a distractor only when it needs a step not yet shown. Four states had two right answers.
+- N71, "put the proof in order": it now accepts every valid order (`after=`). The solver checks the stored prerequisites against its own model of each proof.
+- N7: the index of a root, formula or unit is now read from the form shown. The solver used to echo the generator's table, and a mutation test showed it could not fail.
+- N26: a drawing check reads the drawn wave, so a period or a height that disagrees with the question is caught.
+- N6 accuracy and precision now has a solver.
+- The harness lets native practice kinds draw real table rows; with three runs it used to see rows 0 to 2 only.
+- Practice choice items are shuffled. Some had always been keyed A or always D.
+- N71b's foundational multiple-choice questions use 30° (area) and whole-number 60°/120° triangles (cosine rule), as the plan says.
+- N14 now also asks for the coefficient of x².
+- Smaller fixes:
+  - radians-to-degrees solution text;
+  - "1x" in N27;
+  - realistic heights in N51;
+  - an N49 example whose answers overlapped;
+  - five notes reworded to fit every question they serve;
+  - y = d for the midline and x = h for the axis, since c is the phase.
+
+**Wording.** These rewording rules now apply to European School questions; the GCSE output is unchanged:
+- "cumulative frequency graph" becomes "polygon";
+- "two-way table" becomes "contingency table";
+- "turning point" becomes "vertex";
+- a numbered ice-cream "flavours" list becomes goals scored;
+- "\(a\) p each" and "\(a = 44\)p" become cents;
+- y = −2x + c and "undo +c" become p.
+
+`conventions.SCAN` also looks for "y = …x + c", ") p each" and "turning point". The SOH CAH TOA bank item is excluded.
+
+**New questions for objectives that had none.** 12 functions in `generators/eursc/maths_kinds_review.py`, verified like the rest:
+- N27: where y = sin(b(x − c)) crosses or peaks, and which way it moves;
+- N26: the asymptote and the period of y = tan(bx);
+- N38 (6P), in radians on ℝ: equations with a shifted argument such as cos(x + π/4) = −½, and how many solutions an interval holds;
+- N37 (6P): a quadratic in sin x reached through sin² + cos² = 1;
+- N7 (6P): any rational index m/n;
+- N52 (6P): the phases of the enquiry cycle;
+- the new N72 (both courses, S4): exhaustive and mutually exclusive events;
+- N8: y = k/x near 0 and for large x;
+- N31 (6P): tangent or secant from the distance to the centre.
+
+N5 now uses pico, femto, peta and exa. That makes 298 native functions, 179 solvers and 67 new kinds.
+
+**Not fixed, with the reason:**
+1. Complements are still written A′, where the syllabus writes Ā, and a few reused questions write "P(French and German)" rather than P(A ∩ B). Rewording these in every question, option and answer check is a larger change than the notation is worth; both forms are read the same way.
+2. 80 multi-tier functions still give the same question at every tier; N71b, the one the plan named, is fixed. Giving each its own tier ranges is content work for later.
+3. `_keeps_random` restores the process-wide random state. Under threads it could rewind another request's sequence during a cold build. The app runs a request per worker, and stored daily questions no longer depend on it.
+4. The set-work list shows the topic name without the course. The frozen questions carry it, but the list page does not read them.
+
+**Checks.**
+- The European School maths smoke covers the daily question, the course across sign-in and sign-out, the redirects and the leaks.
+- The lessons smoke, the syllabus smoke, the notes smoke and the voice smoke (Appendix A regenerated) all pass.
+- Every native kind passes at 30 seeds per tier (23,370 questions, 31,374 notes), and so do the reviewers' re-check scripts.
+- The full suite passes, and GCSE output is byte-identical (per-slot hash of all 1,845 slots).
+
+## 18. The question of the day per course (2026-11-16)
+
+**Built** at David's request (not committed). Each pupil now answers a question from their own course, not one question for the whole site. David's answers: the welcome track decides, else recent practice; one leaderboard, each friend on their own question; European School science stays out; a pupil's year and the years before it.
+
+**Tracks** (`models/qotd.py`, `daily_tracks`). GCSE Mathematics, GCSE Computer Science, A-Level Physics, and European School S4 and S5 Mathematics for each course. The keys are the welcome tracks' (`eursc_maths_s5_4p`). A European School track holds its course's topics of its year and of S4:
+
+| Track | Topics |
+|---|---|
+| S4 4P | 14 |
+| S4 6P | 19 |
+| S5 4P | 27 (13 S5) |
+| S5 6P | 33 (14 S5) |
+
+An S5 track draws an S5 topic two days in three and an S4 topic on the third (`OWN_YEAR_SHARE`, David, 2026-11-16); within a year, topics are drawn evenly. European School science has no track.
+
+**Which track** (`daily_track_for`):
+1. the course picked with the switch on the Daily page (guide_json `daily_track`, `set_daily_track`, `POST /qotd/track`);
+2. else the welcome track. A European School maths track follows the course the pupil takes now: switching to 6P on a topic page moves them to the 6P question of the same year;
+3. else the subject practised most in the last 28 days (the home page's recent-practice events). For European School maths: the pupil's course, at the latest year among the topics practised;
+4. else GCSE Mathematics.
+
+A European School science pupil falls through to rules 3 and 4.
+
+**Questions and answers.**
+- A track's question is drawn as before: difficult, one topic a day from the track's list (on an S5 track, from S5 or S4 as above), seeded by the day and the track. European School questions are built in the track's course.
+- It is stored once per day and track, in the new table `qotd_track_questions` (not personal data; section 17 explains why it is stored).
+- An answer is saved with its track (new column `qotd_attempts.track`). The page form and the answer API send the track the question was shown for, so a switch in another tab cannot mark a pupil against another question.
+- Once answered, the day keeps that question. A switch takes effect the next day, and the page says so.
+- An answer saved before tracks (no track) keeps the old site-wide question (`get_daily_question`, the GCSE and A-level pool). So does a form shown before the release.
+
+**Leaderboards** are unchanged: one board of the pupil and the friends they follow, each friend's result on their own course's question. The Daily page says so.
+
+**Elsewhere.**
+- The bot's feed card and the buddy's friend-challenge prompt read the pupil's own question. The buddy still offers no friend challenge on a European School question.
+- `GET /api/v1/qotd/today` and the answer reply gain `track` and `track_label`. `POST /api/v1/qotd/today/answer` takes an optional `track`.
+
+**Checks.**
+- The European School maths smoke's daily checks are rewritten:
+  - the tracks and their topics;
+  - 40 days of each European School track: the course, the years, the viewer's course making no difference, and the wording scan; over a year, an S5 track's share of S5 topics;
+  - the welcome track, the course switch and the Daily switch;
+  - an answer marked on the form's track;
+  - a science pupil's fallbacks;
+  - one board across tracks;
+  - an answer saved before tracks.
+- The Phase E smoke compares the API with the default track's stored question.

@@ -1,0 +1,50 @@
+{# European School maths lessons (docs/EURSC_MATHS_S4_S5_PLAN.md, Phase 5): the parts every lesson page shares.
+   Import with context; the macros read the topic context of app._eursc_maths_topic_context (topic_cfg, topic, course,
+   lesson_courses, maths_course, other_course_only, supports_lesson_quiz). The sections and their Quick Checks are
+   written in each lesson itself; a section that only one course studies carries data-course and calls only(). #}
+{% from "partials/maths_course.html" import course_choice with context %}
+
+{% macro hero(summary) -%}
+<div class="lesson-hero">
+  <h1>{{ topic_cfg.name }}</h1>
+  <p class="hero-sub">{{ summary }}</p>
+  <div class="pill-row">
+    {% for c in lesson_courses %}<span class="pill pill--hero">{{ c.short }} · {{ c.year }}</span>
+    {% endfor %}
+  </div>
+</div>
+
+{{ course_choice(maths_course) }}
+
+{% if other_course_only %}
+<p class="lesson-callout lesson-callout--note">This topic is in the {{ lesson_courses[0].short }} course only.</p>
+{% endif %}
+
+{% if supports_lesson_quiz %}
+<div class="lesson-quiz-cta">
+  <a class="btn btn-primary" href="{{ url_for('lesson_mcq_quiz', level='eursc', subject='maths', topic=topic) }}">
+    ▶ Practice Quiz
+  </a>
+</div>
+{% endif %}
+{%- endmacro %}
+
+
+{% macro only(c) -%}
+{% if course != c %}
+<p class="lesson-callout lesson-callout--note">In the {{ c|upper }} course only.</p>
+{% endif %}
+{%- endmacro %}
+
+
+{% macro practise() -%}
+<div class="lesson-practice-cta">
+  <p>Ready to practise?</p>
+  {% if supports_lesson_quiz %}
+  <a class="btn btn-primary" href="{{ url_for('lesson_mcq_quiz', level='eursc', subject='maths', topic=topic) }}">
+    Start Practice Quiz
+  </a>
+  {% endif %}
+  <a class="btn btn-secondary" href="/?level=eursc&amp;subject=maths&amp;topic={{ topic }}">Practise {{ topic_cfg.name }}</a>
+</div>
+{%- endmacro %}

@@ -1,0 +1,401 @@
+{#- 5p_composite_inverse: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F2_Composite_Inverse_v2.html. Phase 4 (plan, section 18):
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+{% extends "base.html" %}
+{% import "partials/eursc_maths67_lesson.html" as S with context %}
+{% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
+
+{% block content %}
+<div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
+
+{{ S.hero("Composite functions (and why the order matters), the domain of a composite, the chain rule, and inverse functions: when they exist, how to find them and how to draw their graphs.") }}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(1, "Composite functions: the order matters", syllabus="5p.s7.AN01", checks=("compose_number",),
+               graph=("explorer", "compose", "s7_m5_f2"),
+               caption="Choose an order and an input <i>x</i>. The inner function acts first and the outer function acts on its result. Compare <i>f</i>∘<i>g</i> with <i>g</i>∘<i>f</i>: the order matters.", open=True) %}
+  <ul>
+  <li>\(f\circ g\) means: apply <i>g</i> first, then apply <i>f</i> to the result. <i>g</i> is the <b>inner function</b> and <i>f</i> is the <b>outer function</b>.</li>
+  <li>If you are asked for \((f\circ g)(x)\), replace every <i>x</i> in the formula of <i>f</i> by <i>g</i>(<i>x</i>), in brackets, then simplify.</li>
+  <li>If you are asked for \(f\circ g\) at a number, work from the inside out. <b>Step 1:</b> find <i>g</i> at that number. <b>Step 2:</b> put the result into <i>f</i>.</li>
+  <li>A function can also be composed with itself: \((f\circ f)(x) = f\big(f(x)\big)\).</li>
+  <li>Usually \(f\circ g\) and \(g\circ f\) are different functions, so keep the order.</li>
+  </ul>
+  <div class="s67-key">\((f\circ g)(x) = f\big(g(x)\big)\): <i>g</i> first, then <i>f</i></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(f(x) = x^2\) and \(g(x) = x+2\).</p>
+  <p>\((f\circ g)(x) =\) \(f(x+2) =\) \((x+2)^2\), but \((g\circ f)(x) = g(x^2) = x^2+2\).</p>
+  <p>\((f\circ f)(x) =\) \(f(x^2) =\) \((x^2)^2 =\) \(x^4\).</p>
+  <p>At a number: \((f\circ g)(1) = f(3) = 9\), but \((g\circ f)(1) = g(1) = 3\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \((f\circ g)(x)\) is not the product \(f(x)\cdot g(x)\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Let \(f(x) = 3x+1\) and \(g(x) = x^2\). Find \((g\circ f)(x)\) and \((f\circ g)(-2)\). 
+  <details class="s67-ans"><summary>Answer</summary>\((g\circ f)(x) =\) \(g(3x+1) =\) \((3x+1)^2\). \((f\circ g)(-2) = f(4) = 13\).</details></li>
+  <li>For the same <i>f</i>, find \((f\circ f)(x)\). 
+  <details class="s67-ans"><summary>Answer</summary>\((f\circ f)(x) =\) \(3(3x+1)+1 =\) \(9x+4\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 2 -#}
+{% call S.idea(2, "The domain of a composite function", syllabus="5p.s7.AN01", checks=("composite_domain",),
+               graph=("explorer", "domain", "s7_m5_f2"),
+               caption="Move <i>x</i>. It is in the domain only if it gets through both functions: for ln(<i>x</i>² − 1), the inner value <i>x</i>² − 1 must be positive. The green part of the <i>x</i>-axis is the domain.") %}
+  <ul>
+  <li>If you are asked for the domain of <i>f</i>(<i>g</i>(<i>x</i>)):</li>
+  <li><b>Step 1:</b> write the condition for <i>g</i>(<i>x</i>) to exist: <i>x</i> must be in the domain of <i>g</i>.</li>
+  <li><b>Step 2:</b> write the condition for <i>f</i> to accept <i>g</i>(<i>x</i>) as its input (the box gives the usual ones).</li>
+  <li><b>Step 3:</b> solve the conditions and keep the <i>x</i>-values that satisfy both.</li>
+  <li>Find the domain before you simplify the formula (see the Watch out).</li>
+  </ul>
+  <div class="s67-key">The domain of \(f\circ g\): <i>x</i> is in the domain of <i>g</i>, <b>and</b> <i>g</i>(<i>x</i>) is in the domain of <i>f</i><br>\(\ln u\) needs \(u>0\)<br>\(\sqrt{u}\) needs \(u\ge 0\)<br>\(\dfrac{1}{u}\) needs \(u\ne 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(h(x) = \ln(x^2-1)\): the inner function is \(x^2-1\), the outer function is ln.</p>
+  <p>Step 1: \(x^2-1\) exists for every <i>x</i>. Step 2: ln needs \(x^2-1>0\).</p>
+  <p>Step 3: \(x^2>1\), so \(x&lt;-1\) or \(x>1\). The domain is \(]-\infty,-1[\;\cup\;]1,+\infty[\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> find the domain before you simplify. \(\big(\sqrt{x-2}\big)^2 = x-2\) only for \(x\ge 2\), so its domain is \([2,+\infty[\), not \(\mathbb{R}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the domain of \(h(x) = \ln(9-x^2)\). 
+  <details class="s67-ans"><summary>Answer</summary>ln needs \(9-x^2>0\), so \(x^2&lt;9\), so \(-3&lt;x&lt;3\). The domain is \(]-3,3[\).</details></li>
+  <li>Find the domain of \(h(x) = \sqrt{\ln x}\). 
+  <details class="s67-ans"><summary>Answer</summary>Step 1: ln needs \(x>0\). Step 2: the square root needs \(\ln x\ge 0\), so \(x\ge 1\). Both: the domain is \([1,+\infty[\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 3 -#}
+{% call S.idea(3, "Writing a function as a composite; the chain rule", syllabus="5p.s7.AN01", checks=("chain_ln",),
+               graph=("explorer", "chain", "s7_m5_f2"),
+               caption="Choose a function and move <i>x</i>. The readout follows the three steps, and the result is the slope of the tangent drawn at <i>x</i>.") %}
+  <ul>
+  <li>Most S7 functions are made of two basic functions, one inside the other. To find a domain, a limit or a derivative, first name the inner function and the outer function.</li>
+  <li>If you are asked to differentiate <i>f</i>(<i>g</i>(<i>x</i>)):</li>
+  <li><b>Step 1:</b> name the inner function <i>g</i>(<i>x</i>) and the outer function <i>f</i>.</li>
+  <li><b>Step 2:</b> differentiate the outer function, and keep the inner function unchanged inside it.</li>
+  <li><b>Step 3:</b> multiply by the derivative of the inner function, <i>g</i>′(<i>x</i>).</li>
+  </ul>
+  <div class="s67-key">Chain rule: \(\big(f(g(x))\big)' = f'\big(g(x)\big)\cdot g'(x)\)<br>With <i>u</i> the inner function:<br>\((e^u)' = u'e^u\)   \((\ln u)' = \dfrac{u'}{u}\)<br>\((\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}\)   \((u^n)' = nu^{n-1}u'\)</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(h(x) = \sqrt{3x-1}\). Step 1: the inner function is \(3x-1\), the outer function is \(\sqrt{u}\).</p>
+  <p>Step 2: \(\dfrac{1}{2\sqrt{3x-1}}\). Step 3: multiply by 3: \(h'(x) = \dfrac{3}{2\sqrt{3x-1}}\).</p>
+  <p><b>Example 2.</b> \(h(x) = \cos^3 x = (\cos x)^3\). Step 1: the inner function is \(\cos x\), the outer function is \(u^3\).</p>
+  <p>Step 2: \(3\cos^2 x\). Step 3: multiply by \(-\sin x\): \(h'(x) = -3\cos^2 x\,\sin x\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> do not forget Step 3, the factor \(g'(x)\): \(\big(\sqrt{3x-1}\big)'\) is not \(\dfrac{1}{2\sqrt{3x-1}}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Differentiate \(h(x) = \ln(3x^2+1)\). 
+  <details class="s67-ans"><summary>Answer</summary>The inner function is \(3x^2+1\), with derivative \(6x\). So \(h'(x) = \dfrac{6x}{3x^2+1}\).</details></li>
+  <li>Differentiate \(k(x) = e^{\sin x}\). 
+  <details class="s67-ans"><summary>Answer</summary>The inner function is \(\sin x\), with derivative \(\cos x\). So \(k'(x) = \cos x\cdot e^{\sin x}\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 4 -#}
+{% call S.idea(4, "Inverse functions: when they exist, and their graph", syllabus="5p.s7.AN01", checks=("inverse_point",),
+               graph=("explorer", "reflect", "s7_m5_f2"),
+               caption="Choose a function and move the point P along its graph. Its mirror image P′ in the line <i>y</i> = <i>x</i> is on the graph of <i>f</i>⁻¹: the coordinates swap.") %}
+  <ul>
+  <li>The inverse function \(f^{-1}\) undoes <i>f</i>: if <i>f</i> takes <i>a</i> to <i>b</i>, then \(f^{-1}\) takes <i>b</i> back to <i>a</i>.</li>
+  <li>A function has an inverse only if no two <i>x</i>-values give the same <i>y</i>-value. We then say that <i>f</i> is <b>one-to-one</b>. To decide, use the horizontal line test in the box.</li>
+  <li>If <i>f</i> is strictly increasing or strictly decreasing on its domain, it has an inverse.</li>
+  <li>If you are asked to draw the graph of \(f^{-1}\), reflect the graph of <i>f</i> in the line <i>y</i> = <i>x</i>: each point (<i>a</i>, <i>b</i>) becomes (<i>b</i>, <i>a</i>).</li>
+  </ul>
+  <div class="s67-key">If \(f(a) = b\), then \(f^{-1}(b) = a\).<br>\(f^{-1}\big(f(x)\big) = x\) and \(f\big(f^{-1}(x)\big) = x\)<br><b>Horizontal line test:</b> <i>f</i> has an inverse when every horizontal line meets its graph at most once.<br>Domain of \(f^{-1}\) = range of <i>f</i>; range of \(f^{-1}\) = domain of <i>f</i><br>\(e^{\ln x} = x\) for \(x>0\), and \(\ln(e^x) = x\) for every <i>x</i><br>\(\big(\sqrt{x}\big)^2 = x\) for \(x\ge 0\)</div>
+  <div class="s67-ex">
+  <p><b>Example.</b> \(e^x\) and \(\ln x\) are inverse functions. The point \((0,1)\) on \(y = e^x\) becomes \((1,0)\) on \(y = \ln x\), and \((1,e)\) becomes \((e,1)\).</p>
+  <p>The range of \(e^x\) is \(]0,+\infty[\), so this is the domain of \(\ln x\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(f^{-1}(x)\) is the inverse function, not \(\dfrac{1}{f(x)}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><i>f</i> is one-to-one and \(f(1) = 4\). Find \(f^{-1}(4)\). 
+  <details class="s67-ans"><summary>Answer</summary>\(f(1) = 4\), so \(f^{-1}(4) = 1\).</details></li>
+  <li>Explain why \(f(x) = x^2+1\) has no inverse on \(\mathbb{R}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(f(-1) = f(1) = 2\): two <i>x</i>-values give the same <i>y</i>-value, so the line \(y = 2\) meets the graph twice.</details></li>
+  <li>The point \((2,7)\) is on the graph of <i>f</i>. Which point is on the graph of \(f^{-1}\)? 
+  <details class="s67-ans"><summary>Answer</summary>Swap the coordinates: \((7,2)\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
+{% call S.idea(5, "Finding the formula of an inverse function", syllabus="5p.s7.AN01", checks=("inverse_formula",)) %}
+  <ul>
+  <li>If you are asked to find \(f^{-1}(x)\):</li>
+  <li><b>Step 1:</b> check that <i>f</i> is one-to-one. If it is not, keep only a part of the domain where <i>f</i> is strictly increasing or strictly decreasing. For a parabola, start at the vertex.</li>
+  <li><b>Step 2:</b> write <i>y</i> = <i>f</i>(<i>x</i>) and solve for <i>x</i>. If <i>x</i> is in an exponent, first get the power of <i>e</i> alone on one side, then take ln of both sides.</li>
+  <li><b>Step 3:</b> swap the letters <i>x</i> and <i>y</i>. The new <i>y</i> is \(f^{-1}(x)\).</li>
+  <li><b>Step 4:</b> give the domain of \(f^{-1}\): it is the range of <i>f</i> (Key idea 4).</li>
+  </ul>
+  <div class="s67-key">\(e^u = k\), with \(k>0\): take ln of both sides, \(u = \ln k\)<br>\((x-h)^2 = k\), with \(k\ge 0\): \(x-h = \sqrt{k}\) or \(x-h = -\sqrt{k}\); keep the sign that fits the domain</div>
+  <div class="s67-ex">
+  <p><b>Example 1.</b> \(f(x) = x^2-4x+1 = (x-2)^2-3\) for \(x\ge 2\).</p>
+  <p>Step 1: the vertex is at \(x = 2\), so <i>f</i> is strictly increasing on \([2,+\infty[\).</p>
+  <p>Step 2: \(y = (x-2)^2-3\), so \((x-2)^2 = y+3\). Here \(x-2\ge 0\), so \(x-2 = \sqrt{y+3}\) and \(x = 2+\sqrt{y+3}\).</p>
+  <p>Step 3: \(f^{-1}(x) = 2+\sqrt{x+3}\). Step 4: the range of <i>f</i> is \([-3,+\infty[\), so this is the domain of \(f^{-1}\).</p>
+  <p><b>Example 2.</b> \(g(x) = \dfrac{x+1}{x-2}\). Step 2: \(y(x-2) = x+1\), so \(xy-2y = x+1\), so \(xy-x = 2y+1\).</p>
+  <p>So \(x(y-1) = 2y+1\) and \(x = \dfrac{2y+1}{y-1}\). Step 3: \(g^{-1}(x) = \dfrac{2x+1}{x-1}\), for \(x\ne 1\).</p></div>
+  <div class="s67-watch"><b>Watch out:</b> the part of the domain you keep decides the sign of the square root. For \(x\le 2\), Example 1 would give \(f^{-1}(x) = 2-\sqrt{x+3}\).</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Find the inverse of \(f(x) = e^{x+2}\) and give its domain. 
+  <details class="s67-ans"><summary>Answer</summary>\(y = e^{x+2}\), so \(x+2 = \ln y\) and \(x = \ln y-2\). So \(f^{-1}(x) = \ln x-2\), with domain \(]0,+\infty[\), the range of <i>f</i>.</details></li>
+  <li>Find the inverse of \(f(x) = \dfrac{3x-2}{x+1}\). 
+  <details class="s67-ans"><summary>Answer</summary>\(y(x+1) = 3x-2\), so \(xy-3x = -y-2\), so \(x(y-3) = -y-2\). So \(f^{-1}(x) = \dfrac{x+2}{3-x}\), for \(x\ne 3\).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 5, second part -#}
+{% call S.idea(6, "Restricting the domain, and where f and its inverse meet", syllabus="5p.s7.AN01", checks=("meet_on_line",),
+               graph=("explorer", "restrict", "s7_m5_f2"),
+               caption="Move the horizontal line. When <i>f</i> is defined for all <i>x</i>, a line above the vertex meets the parabola twice, so there is no inverse. Keep <i>x</i> ≥ 2 (or <i>x</i> ≤ 2) and it meets the graph once: the inverse appears as the mirror image in <i>y</i> = <i>x</i>.") %}
+  <ul>
+  <li>To show that <i>f</i> is strictly increasing on an interval, show that \(f'(x)>0\) there (it may be 0 at an end point; see the lesson on derivatives and the study of a function).</li>
+  <li>If <i>f</i> is strictly increasing, the graphs of <i>f</i> and \(f^{-1}\) can meet only on the line <i>y</i> = <i>x</i>. To find where they meet, solve <i>f</i>(<i>x</i>) = <i>x</i> and keep the solutions in the domain of <i>f</i>.</li>
+  </ul>
+  <div class="s67-key" data-origin="added"><i>f</i> strictly increasing on an interval: <span class="s67-nw">\(f^{\prime}(x)>0\)</span> there<br><i>f</i> and \(f^{-1}\) meet on <span class="s67-nw"><i>y</i> = <i>x</i>:</span> solve <span class="s67-nw"><i>f</i>(<i>x</i>) = <i>x</i></span> in the domain of <i>f</i></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> For <span class="s67-nw">\(f(x) = x^2-4x+1\),</span> \(x\ge 2\) (Example 1 of Key idea 5), <span class="s67-nw">\(f^{\prime}(x) = 2x-4>0\)</span> for \(x>2\). <span class="s67-nw">\(f(x) = x\)</span> gives <span class="s67-nw">\(x^2-5x+1 = 0\),</span> so <span class="s67-nw">\(x = \frac{5\pm\sqrt{21}}{2}\).</span> Only <span class="s67-nw">\(\frac{5+\sqrt{21}}{2}\approx 4.79\)</span> is at least 2: the graphs meet at about (4.79, 4.79).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> keep only the solutions of <span class="s67-nw"><i>f</i>(<i>x</i>) = <i>x</i></span> that lie in the domain of <i>f</i>.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li data-origin="added">\(f(x) = x^2\) for <span class="s67-nw">\(x\ge 0\).</span> Where do the graphs of <i>f</i> and \(f^{-1}\) meet? 
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(x^2 = x\)</span> gives \(x = 0\) or <span class="s67-nw">\(x = 1\):</span> the points (0, 0) and (1, 1).</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 6 -#}
+{% call S.idea(7, "Choosing the method", syllabus="5p.s7.AN01", checks=("which_method",)) %}
+  <p>If you are asked for:</p>
+  <div class="s67-key">
+  <ul>
+  <li>\((f\circ g)(x)\) or \(f\circ g\) at a number: put <i>g</i>(<i>x</i>) into <i>f</i>, and work from the inside out (Key idea 1).</li>
+  <li>the domain of a composite: write the condition for the inner function, then the condition for the outer function, before you simplify (Key idea 2).</li>
+  <li>the derivative of a composite: use the chain rule, and multiply by the derivative of the inner function (Key idea 3).</li>
+  <li>whether <i>f</i> has an inverse, or the graph of \(f^{-1}\): use the horizontal line test, and reflect the graph in <i>y</i> = <i>x</i> (Key idea 4).</li>
+  <li>the formula of \(f^{-1}\) and its domain: solve <i>y</i> = <i>f</i>(<i>x</i>) for <i>x</i>, swap the letters, and use the range of <i>f</i> (Key idea 5).</li>
+  <li>where the graphs of a strictly increasing <i>f</i> and \(f^{-1}\) meet: solve <i>f</i>(<i>x</i>) = <i>x</i> (Key idea 6).</li>
+  </ul></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> <span class="s67-nw">\(h(x) = \ln(x^2-1)\).</span> “Find the domain of <i>h</i>” is Key idea 2: <span class="s67-nw">\(x^2-1>0\).</span> “Find \(h^{\prime}(x)\)” is Key idea 3: the inner function is <span class="s67-nw">\(x^2-1\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> one question often needs two methods: find the domain first, then differentiate or invert.</div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li data-origin="added">Which key idea gives the derivative of <span class="s67-nw">\(\sqrt{x^3+2}\)?</span> 
+  <details class="s67-ans"><summary>Answer</summary>Key idea 3, the chain rule: the inner function is <span class="s67-nw">\(x^3+2\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{{ S.practice_heading() }}
+
+{#- sheet question 1 -#}
+{% call S.card(1, "Composing", syllabus="5p.s7.AN01") %}
+  <p>\(f(x) = 2x-3\) and \(g(x) = x^2+1\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \((f\circ g)(x)\) and \((g\circ f)(x)\).</li>
+  <li><b class="pl">(b)</b>Find \((f\circ f)(x)\).</li>
+  <li><b class="pl">(c)</b>Calculate \((g\circ f)(2)\) and \((f\circ g)(-1)\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(2x^2-1\) and \(4x^2-12x+10\) (b) \(4x-9\) (c) \((g\circ f)(2) = 2\), \((f\circ g)(-1) = 1\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">composing in both orders; evaluating inside out</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Replace the <i>x</i> of the outer function by the whole inner function.</p>
+  <div class="m">\((f\circ g)(x) =\) \(2(x^2+1)-3 =\) \(2x^2-1\)</div>
+  <div class="m">\((g\circ f)(x) =\) \((2x-3)^2+1 =\) \(4x^2-12x+10\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <div class="m">\((f\circ f)(x) =\) \(2(2x-3)-3 =\) \(4x-9\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Work out the inner function first.</p>
+  <div class="m">\((g\circ f)(2) =\) \(g\big(f(2)\big) =\) \(g(1) =\) \(2\)</div>
+  <div class="m">\((f\circ g)(-1) =\) \(f\big(g(-1)\big) =\) \(f(2) =\) \(1\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(2x^2-1\) and \(4x^2-12x+10\) (b) \(4x-9\) (c) \((g\circ f)(2) = 2\), \((f\circ g)(-1) = 1\)</div>
+  <div class="s67-watch"><b>Watch out:</b> (<i>f</i>∘<i>g</i>)(<i>x</i>) means <i>f</i> applied to <i>g</i>(<i>x</i>), so <i>g</i> is used first even though it is written second.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 2 -#}
+{% call S.card(2, "Domains of composites", syllabus="5p.s7.AN01") %}
+  <p>\(f(x) = \sqrt{x}\) and \(g(x) = 1-x^2\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \((f\circ g)(x)\) and its domain.</li>
+  <li><b class="pl">(b)</b>Find \((g\circ f)(x)\) and its domain.</li>
+  <li><b class="pl">(c)</b>Give the range of \(f\circ g\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\sqrt{1-x^2}\), domain \([-1,1]\) (b) \(1-x\), domain \([0,+\infty[\) (c) \([0,1]\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">the domain of a composite and the “simplification” trap</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>The square root needs an input that is 0 or positive.</p>
+  <div class="m">\((f\circ g)(x) = \sqrt{1-x^2}\)</div>
+  <div class="m">\(1-x^2\ge 0\iff-1\le x\le 1\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p><i>g</i> is applied to \(\sqrt{x}\), which exists only for \(x\ge 0\).</p>
+  <div class="m">\((g\circ f)(x) =\) \(1-\big(\sqrt{x}\big)^2 =\) \(1-x\), domain \([0,+\infty[\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>On \([-1,1]\), \(1-x^2\) takes every value from 0 (at \(\pm 1\)) to 1 (at 0).</p>
+  <div class="m">\(\sqrt{1-x^2}\in[0,1]\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\sqrt{1-x^2}\), domain \([-1,1]\) (b) \(1-x\), domain \([0,+\infty[\) (c) \([0,1]\)</div>
+  <div class="s67-watch"><b>Watch out:</b> 1 − <i>x</i> looks defined everywhere, but (<i>g</i>∘<i>f</i>)(<i>x</i>) is only defined where √<i>x</i> is, that is for <i>x</i> ≥ 0.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 3 -#}
+{% call S.card(3, "Chain rule", syllabus="5p.s7.AN01") %}
+  <p>Write each function as a composite: name the inner function and the outer function. Then find the derivative.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>\(h(x) = \ln(x^2+4)\)</li>
+  <li><b class="pl">(b)</b>\(k(x) = e^{-x^2}\)</li>
+  <li><b class="pl">(c)</b>\(m(x) = \sin^2 x\)</li>
+  <li><b class="pl">(d)</b>\(n(x) = \sqrt{5-2x}\)</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(\dfrac{2x}{x^2+4}\) (b) \(-2xe^{-x^2}\) (c) \(2\sin x\cos x = \sin 2x\) (d) \(-\dfrac{1}{\sqrt{5-2x}}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">writing a function as a composite and using the chain rule</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Inner function \(g(x) = x^2+4\), outer function \(\ln u\).</p>
+  <div class="m">\(h'(x) =\) \(\dfrac{g'(x)}{g(x)} =\) \(\dfrac{2x}{x^2+4}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Inner function \(-x^2\), outer function \(e^u\).</p>
+  <div class="m">\(k'(x) = -2xe^{-x^2}\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>Inner function \(\sin x\), outer function \(u^2\).</p>
+  <div class="m">\(m'(x) =\) \(2\sin x\cos x\;( = \sin 2x)\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Inner function \(5-2x\), outer function \(\sqrt{u}\).</p>
+  <div class="m">\(n'(x) =\) \(\dfrac{-2}{2\sqrt{5-2x}} =\) \(-\dfrac{1}{\sqrt{5-2x}}\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(\dfrac{2x}{x^2+4}\) (b) \(-2xe^{-x^2}\) (c) \(2\sin x\cos x = \sin 2x\) (d) \(-\dfrac{1}{\sqrt{5-2x}}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the most common error is forgetting the factor <i>g</i>′(<i>x</i>), e.g. writing −1/(2√(5 − 2<i>x</i>)) instead of −1/√(5 − 2<i>x</i>).</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 4 -#}
+{% call S.card(4, "Inverse of a rational function", syllabus="5p.s7.AN01") %}
+  <p>\(f(x) = \dfrac{2x+1}{x-3}\), \(x\ne 3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find \(f^{-1}(x)\).</li>
+  <li><b class="pl">(b)</b>State the domain of \(f^{-1}\) and the range of <i>f</i>.</li>
+  <li><b class="pl">(c)</b>Check that \(f^{-1}\big(f(0)\big) = 0\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(f^{-1}(x) = \dfrac{3x+1}{x-2}\) (b) \(\mathbb{R}\setminus\{2\}\) for both (c) \(f^{-1}\big(f(0)\big) = 0\) ✓</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">inverting a rational function</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Solve \(y = \dfrac{2x+1}{x-3}\) for <i>x</i>.</p>
+  <div class="m">\(y(x-3) = 2x+1\iff\) \(xy-2x = 3y+1\)</div>
+  <div class="m">\(\iff\) \(x(y-2) = 3y+1\iff\) \(x = \dfrac{3y+1}{y-2}\)</div></li>
+  <li>
+  <p>Swap the letters.</p>
+  <div class="m">\(f^{-1}(x) = \dfrac{3x+1}{x-2}\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>\(f^{-1}\) is defined for \(x\ne 2\); this is also the range of <i>f</i> (the value 2 is never reached).</p>
+  <div class="m">domain of \(f^{-1} =\) \(\mathbb{R}\setminus\{2\} =\) range of <i>f</i></div></li>
+  <li class="part">(c)</li>
+  <li>
+  <div class="m">\(f(0) =\) \(\dfrac{1}{-3} =\) \(-\dfrac{1}{3}\)</div>
+  <div class="m">\(f^{-1}\!\left( -\dfrac{1}{3}\right) =\) \(\dfrac{-1+1}{-\frac{1}{3}-2} =\) \(0\) ✓</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(f^{-1}(x) = \dfrac{3x+1}{x-2}\) (b) \(\mathbb{R}\setminus\{2\}\) for both (c) \(f^{-1}\big(f(0)\big) = 0\) ✓</div>
+  <div class="s67-watch"><b>Watch out:</b> collect the <i>x</i>-terms on one side before factorising <i>x</i> out.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 5 -#}
+{% call S.card(5, "Inverse of an exponential", syllabus="5p.s7.AN01") %}
+  <p>\(f(x) = e^{2x-1}+3\), for every real number <i>x</i>.</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Find the range of <i>f</i>.</li>
+  <li><b class="pl">(b)</b>Find \(f^{-1}(x)\) and its domain.</li>
+  <li><b class="pl">(c)</b>Solve \(f(x) = 8\).</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(]3,+\infty[\) (b) \(f^{-1}(x) = \dfrac{1+\ln(x-3)}{2}\), domain \(]3,+\infty[\) (c) \(x = \dfrac{1+\ln 5}{2}\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">inverting with ln; domain from the range</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>\(e^{2x-1}\) takes every positive value.</p>
+  <div class="m">\(e^{2x-1}>0 \Rightarrow f(x)>3\): range \(]3,+\infty[\)</div></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Solve \(y = e^{2x-1}+3\).</p>
+  <div class="m">\(e^{2x-1} = y-3\iff\) \(2x-1 = \ln(y-3)\)</div>
+  <div class="m">\(\iff\) \(x = \dfrac{1+\ln(y-3)}{2}\)</div></li>
+  <li>
+  <p>Swap the letters.</p>
+  <div class="m">\(f^{-1}(x) = \dfrac{1+\ln(x-3)}{2}\), \(x>3\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>\(f(x) = 8\) means \(x = f^{-1}(8)\).</p>
+  <div class="m">\(x = \dfrac{1+\ln 5}{2}\approx 1.30\)</div></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(]3,+\infty[\) (b) \(f^{-1}(x) = \dfrac{1+\ln(x-3)}{2}\), domain \(]3,+\infty[\) (c) \(x = \dfrac{1+\ln 5}{2}\)</div>
+  <div class="s67-watch"><b>Watch out:</b> take ln only after isolating the exponential: ln(e<sup>2<i>x</i> − 1</sup> + 3) is not 2<i>x</i> − 1 + ln 3.</div>
+  {% endcall %}
+{% endcall %}
+
+{#- sheet question 6 -#}
+{% call S.card(6, "BAC-style: restricting the domain", syllabus="5p.s7.AN01") %}
+  <p>\(f(x) = x^2-6x+5\) for \(x\ge 3\).</p>
+  <ul class="s67-parts">
+  <li><b class="pl">(a)</b>Show that <i>f</i> is strictly increasing on \([3,+\infty[\).</li>
+  <li><b class="pl">(b)</b>Find the range of <i>f</i>.</li>
+  <li><b class="pl">(c)</b>Find \(f^{-1}(x)\) and its domain.</li>
+  <li><b class="pl">(d)</b>Because <i>f</i> is increasing, the graphs of <i>f</i> and \(f^{-1}\) meet only on the line \(y = x\). Find the point where they meet.</li></ul>
+  {% call S.reveal("Answers") %}<p>(a) \(f'(x) = 2x-6>0\) for \(x>3\) (b) \([-4,+\infty[\) (c) \(f^{-1}(x) = 3+\sqrt{x+4}\), \(x\ge-4\) (d) \(\left( \dfrac{7+\sqrt{29}}{2},\dfrac{7+\sqrt{29}}{2}\right) \approx\) \((6.19,\,6.19)\)</p>{% endcall %}
+  {% call S.reveal("Step-by-step solution") %}
+  <p class="s67-skill">strictly increasing, range, inverse and the line y = x</p>
+  <ol class="s67-steps">
+  <li class="part">(a)</li>
+  <li>
+  <p>Differentiate.</p>
+  <div class="m">\(f'(x) = 2x-6\)</div></li>
+  <li>
+  <p>\(f'(x)>0\) for \(x>3\), and \(f'(3) = 0\) only at the end point, so <i>f</i> is strictly increasing on \([3,+\infty[\).</p></li>
+  <li class="part">(b)</li>
+  <li>
+  <p>Complete the square: \(f(x) = (x-3)^2-4\). It starts at \(f(3) = -4\) and increases without bound.</p>
+  <div class="m">range \([-4,+\infty[\)</div></li>
+  <li class="part">(c)</li>
+  <li>
+  <p>For \(x\ge 3\), \(x-3\ge 0\), so take the positive root.</p>
+  <div class="m">\(y = (x-3)^2-4\iff\) \(x-3 = \sqrt{y+4}\)</div>
+  <div class="m">\(\iff x = 3+\sqrt{y+4}\)</div></li>
+  <li>
+  <p>Swap the letters.</p>
+  <div class="m">\(f^{-1}(x) = 3+\sqrt{x+4}\), \(x\ge-4\)</div></li>
+  <li class="part">(d)</li>
+  <li>
+  <p>Solve \(f(x) = x\).</p>
+  <div class="m">\(x^2-6x+5 = x\iff\) \(x^2-7x+5 = 0\)</div>
+  <div class="m">\(x = \dfrac{7\pm\sqrt{29}}{2}\)</div></li>
+  <li>
+  <p>\(\dfrac{7-\sqrt{29}}{2}\approx 0.81\) is not \(\ge 3\): rejected. \(\dfrac{7+\sqrt{29}}{2}\approx 6.19\) is valid. The point is on <i>y</i> = <i>x</i>, so both coordinates are equal.</p></li>
+  </ol>
+  <div class="s67-answer"><b>Answer:</b> (a) \(f'(x) = 2x-6>0\) for \(x>3\) (b) \([-4,+\infty[\) (c) \(f^{-1}(x) = 3+\sqrt{x+4}\), \(x\ge-4\) (d) \(\left( \dfrac{7+\sqrt{29}}{2},\dfrac{7+\sqrt{29}}{2}\right) \approx\) \((6.19,\,6.19)\)</div>
+  <div class="s67-watch"><b>Watch out:</b> the root (7 − √29)/2 solves the quadratic but is outside the domain <i>x</i> ≥ 3.</div>
+  {% endcall %}
+{% endcall %}
+
+</div>
+
+{{ S.practise(graphs=("s7_m5_f2",)) }}
+{% endblock %}

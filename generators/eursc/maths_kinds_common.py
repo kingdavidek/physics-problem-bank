@@ -30,9 +30,13 @@ def practice(q, s, hint, marks, raw, atype='number', fmt=None, **extra):
     return {'q': q, 's': s, 'hint': hint, 'marks': marks, 'extra': fields}
 
 
-def choice(q, s, hint, marks, texts, correct):
-    """A practice question answered by picking one of ``texts`` (kept in this order); ``correct`` is one of them."""
+def choice(q, s, hint, marks, texts, correct, *, keep_order=False):
+    """A practice question answered by picking one of ``texts``; ``correct`` is one of them. The texts are shuffled
+    (Phase 6 review: kept in order, some kinds always keyed A or always D) unless ``keep_order`` (a natural order)."""
     letters = 'ABCDEF'
+    texts = list(texts)
+    if not keep_order:
+        random.shuffle(texts)
     options = [f'{letters[i]}  {t}' for i, t in enumerate(texts)]
     return {'q': q, 's': s.replace('{L}', letters[texts.index(correct)]), 'hint': hint, 'marks': marks,
             'extra': {'options': options, 'correct_answer': letters[texts.index(correct)], 'choice_no_shuffle': True}}
