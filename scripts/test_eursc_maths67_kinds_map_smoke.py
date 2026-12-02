@@ -8,6 +8,8 @@ of the years mapped so far:
   lesson's own course (nothing leaks from 5P into 3P), and every line of the lesson is named by a kind or a slot;
 * the floors: at least 5 kinds of its own per lesson; per band at least 3 kinds, 2 of them typed, and one concept kind
   at most;
+* the first wave (WAVE1) holds kinds of the lesson, one per section: as many as the lesson has sections, and every
+  section practised by one of them;
 * every reused slot exists (an S4/S5 kind function with that number, or a GCSE function) and serves the tiers given;
 * `docs/EURSC_MATHS_S6_S7_KINDS_MAP.md` is up to date.
 """
@@ -50,7 +52,7 @@ def check_numbers():
 
 def check_lessons():
     slugs = {lesson.slug for lesson in MAP.mapped_lessons()}
-    for slug in set(KM.KINDS) | set(KM.REUSE) | set(KM.SECTION_GAPS):
+    for slug in set(KM.KINDS) | set(KM.REUSE) | set(KM.SECTION_GAPS) | set(KM.WAVE1):
         if slug not in MAP.LESSONS:
             issue(slug, 'not a lesson')
         elif slug not in slugs:
@@ -98,6 +100,16 @@ def check_lesson(lesson):
     for line in SY.lines_for(slug):
         if line.id not in named:
             issue(slug, f'line {line.id} is named by no kind or slot')
+    first = KM.WAVE1.get(slug, ())
+    own_refs = {r['ref'] for r in rows if not r['reuse']}
+    for k in first:
+        if k not in own_refs:
+            issue(slug, f'first wave names {k}, which is not a kind of this lesson')
+    if len(first) != len(set(first)) or len(first) != len(secs):
+        issue(slug, f'first wave has {len(first)} kinds for {len(secs)} sections (one per section)')
+    first_secs = {n for r in rows if r['ref'] in first for n in r['sections']}
+    for n in sorted(set(secs) - first_secs):
+        issue(slug, f'section {n} has no first-wave kind')
     own = [r for r in rows if not r['reuse']]
     if len(own) < KM.FLOOR_LESSON:
         issue(slug, f'{len(own)} kinds of its own, under the floor of {KM.FLOOR_LESSON}')

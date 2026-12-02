@@ -10640,7 +10640,8 @@ def test_set_work_keeps_server_side_checker_fields():
         strip_problem_keys,
     )
 
-    assert set(SERVER_ONLY_KEYS) == {'answer_form', 'answer_step_prereqs', 'answer_record', 'option_notes'}
+    # 2026-12-02: answer_slips, the named slips of an S6-S7 typed answer (docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md)
+    assert set(SERVER_ONLY_KEYS) == {'answer_form', 'answer_step_prereqs', 'answer_record', 'option_notes', 'answer_slips'}
     expand = gcse_maths_algebra('intermediate', 'practice', variant_name='algebra_practice_expand_binomial')
     assert expand['answer_form'] == 'expanded'
     m_ = re.search(r'\(([^()]+)\)\s*\(([^()]+)\)', expand['question'])

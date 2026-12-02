@@ -1,6 +1,6 @@
 # European School mathematics, S6 and S7: question generators (plan)
 
-**Status:** planned 2026-12-01 on the Phase 6 tree of `docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md` (the phase marked "Later" there). David took decisions G1 to G8 on 2026-12-01 (section 1). Phase 0a (the S7 map) is written and waits for his approval (section 6). Not committed: the last commit is `7373e79`; the lessons work since then waits for David's commit from his laptop.
+**Status:** planned 2026-12-01 on the Phase 6 tree of `docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md` (the phase marked "Later" there). David took decisions G1 to G8 on 2026-12-01 (section 1) and approved the S7 map on 2026-12-02, with a first wave of one kind per section (section 6). Phase 1, the platform, is built (2026-12-02, section 7; full suite 137 of 137), and so is Phase 2a, the 129 first-wave kinds of S7 5P (2026-12-02, section 8; full suite 137 of 137). Next: Phase 3a, the S7 3P first wave. The work up to the map is committed as `ca1799d` on the laptop (David pushes it); Phases 1 and 2a are not committed.
 
 **Goal.** Practice for the 75 S6 and S7 lessons that does not run out. Each lesson's Practice Quiz, Quick Test and set work draw freshly generated questions (new numbers and contexts each time) at three tiers, checked to the standard of GCSE and S4/S5: every computed answer re-solved by an independent solver, every wrong option a computed slip with a note. The lessons' own banks stay in use beside them.
 
@@ -53,14 +53,15 @@ The S4/S5 harness (`scripts/gcse_verify/eursc_harness.py`) is extended to `eursc
 | Phase | Content | Done when |
 |---|---|---|
 | 0 | **The map**: each of the 194 lines gets its reused slots (with the rewording they need) or its numbered new kinds (K1, K2, …), lesson by lesson; the coverage smoke. 0a is S7 (written, section 6); 0b is S6, written before Phase 4 | David approves the list |
-| 1 | **Platform**: the kinds registry and records (`maths67_kinds.py`), bands that mix kinds and bank questions, the new checkers (section 6), the gates GCSE maths has (named-slip hints, whole-pool Quick Test and set work, the lesson-quiz kind check), the harness. No question-of-the-day tracks (G7) | the smokes and the full suite pass; GCSE and S4/S5 unchanged |
-| 2 | S7 5P kinds (23 lessons; can be split: analysis, then complex numbers and geometry, then statistics) | every S7 5P band at its floor |
-| 3 | S7 3P kinds (11 lessons) | every S7 3P band at its floor |
+| 1 | **Platform**: the kinds registry and records (`maths67_kinds.py`), bands that mix kinds and bank questions, the new checkers (section 6), the gates GCSE maths has (named-slip hints, whole-pool Quick Test and set work, the lesson-quiz kind check), the harness. No question-of-the-day tracks (G7) | the smokes and the full suite pass; GCSE and S4/S5 unchanged (done 2026-12-02, section 7) |
+| 2a | S7 5P, first wave: one kind per section, 129 kinds, and the 8 reused slots (can be split: analysis, then complex numbers and geometry, then statistics) | every section of every S7 5P lesson practised by its first-wave kind |
+| 3a | S7 3P, first wave: 63 kinds and the 6 reused slots | every section of every S7 3P lesson practised by its first-wave kind |
+| 2b, 3b | S7 second wave: the other 71 kinds for 5P and 33 for 3P | every S7 band at its floor |
 | 4 | S6 5P kinds (27 lessons) | every S6 5P band at its floor |
 | 5 | S6 3P kinds (14 lessons) | every S6 3P band at its floor |
 | 6 | An independent review, as in Phase 6 of the lessons | findings fixed or listed |
 
-Phases 2 to 5 follow G1. Each phase ends with the full suite and a drift report.
+Phases 2 to 5 follow G1, in the order 2a, 3a, 2b, 3b, then 4 and 5 (each S6 phase also in two waves). Each phase ends with the full suite and a drift report.
 
 ---
 
@@ -140,10 +141,151 @@ The wording each slot needs is listed beside it.
 
 The smoke caught one reused slot (`n27_min`) that has no foundational tier.
 
-**For David's approval.**
-- The list itself: `docs/EURSC_MATHS_S6_S7_KINDS_MAP.md`.
-- Whether 7 to 11 kinds per lesson is the right size, or whether to keep one kind per section for now (about 200 for S7) and add the rest later.
+**David's answers (2026-12-02).**
+- The list is approved.
+- Build one kind per section first, then the rest. `WAVE1` in the map names the first-wave kind of each section: 192 for S7 (129 for 5P, 63 for 3P), with the 14 reused slots. Where a section has several kinds, the choice favours a typed answer and a kind that serves all three tiers. The other 104 kinds are the second wave. The smoke checks that the first wave has one kind per section and practises every section; the readable list marks each kind 1 or 2.
+- In the first wave, every band has at least 3 kinds, 2 of them typed, except the foundational band of `3p_test_errors`: 2 kinds, both typed. That lesson has no foundational kind for sections 2 and 4. The lesson's bank questions fill the band until the second wave.
+- Order (my reading of "then add the rest"): the S7 first wave (5P, then 3P), then the S7 second wave, then S6. S7 pupils sit the BAC this year, so S7 is finished before S6 begins.
 
 **Next.**
 - Phase 1, the platform: the kinds registry, mixed bands, the six new checkers and two extensions, the gates and the harness.
 - Phase 0b (S6) before Phase 4.
+
+---
+
+## 7. Phase 1: the platform (2026-12-02)
+
+**Answer checkers** (`generators/shared/answer_checkers_s67.py`, imported at the end of `answer_checkers.py`, so no GCSE or S4/S5 answer is graded differently):
+- **Eleven checkers:**
+  - `exact_value` (a decimal close to the value gets "give the exact value"; a terminating decimal of a rational key is accepted);
+  - `rounded`, for answers rounded by hand and for GDC values: key `value|unit`, accepted within one unit of the last place, more digits accepted, too few gets a note on the accuracy;
+  - `limit` (+∞, −∞ or a value);
+  - `expression`, compared at sample points where the key is defined, so ln(2x) and ln 2 + ln x are the same; a "+ C" gets its own note, and `e^2x` gets "put the power in brackets";
+  - `complex` (`|alg` or `|exp` asks for a form: r > 0 and θ in ]−π, π]);
+  - `point`, `vector3` and `direction` (any non-zero multiple);
+  - `exact_list` (any order; "x = 1 or x = 2" accepted);
+  - `plane` (any non-zero multiple);
+  - `interval` (]a, b], (a, b], ℝ, ℝ∖{1}, unions with ∪ or U, inequalities in x).
+- **One parser for pupil text:**
+  - it reads the usual signs: −, ×, π, √, ∞, superscripts, and a decimal comma;
+  - it handles implicit multiplication (2x, xe^x, sin 2x, ln x) and splits glued names (ipi, xlnx, sinx);
+  - it never runs Python: identifiers are whitelisted;
+  - it refuses any tree too large to compute before SymPy evaluates it (9^9^9^9, (x+1)^9999).
+- **Registration:** all eleven are SymPy types, so their keys are session-bound only.
+- **Smoke:** `scripts/test_eursc_maths67_checkers_smoke.py` checks 82 answers in pupils' forms, 7 wrong-form notes and 220 hostile texts (none raises or is slow), and that the GCSE checkers are untouched.
+
+**Answer rows.**
+- One row for the eleven types (`free-response-row--s67`): a text box with the right keyboard and insert buttons for the symbols each type needs (√, π, e, ln, i, ∞, ∪, brackets).
+- It is in the partial and in `site.js` (`S67_ROWS`); no new CSS.
+- `site.js` is now `?v=42`, with a dated ledger line for its byte cap (+2,286 B).
+- Set work keeps its plain text box, which these checkers read.
+
+**Kinds registry** (`generators/eursc/maths67_kinds.py`):
+- `@practice_kind('K3')` and `@mcq_kind('K25')` take the K-number and check the function against its map row: lesson, tiers, and mode against the answer format. A concept row registers with `concept=True`.
+- Domain modules are listed in `MODULES` (since Phase 2a, four for S7 5P: `maths67_kinds_s7_5p_algebra`, `_analysis`, `_geometry` and `_stats`).
+- The smoke checks that the functions of a K-number together serve every tier of its row.
+
+**Bands** (`generators/eursc/maths67.py`):
+- A lesson with kinds serves every kind of the tier and its reused slots (G3), plus one bank slot for every two kinds (G6). Each bank slot draws one of the tier's bank questions at random, so a quiz is mostly generated.
+- Multiple-choice mode takes only the kinds whose questions have options.
+- A band with no kind serves its bank exactly as before.
+- Reused slots go through `_Reused`:
+  - the S4/S5 exact values are called at their intermediate tier, so they are in radians;
+  - "scatter graph" becomes "scatter diagram";
+  - "bell-shaped" becomes "normally distributed".
+
+**Gates**, as GCSE maths has them, now on for `maths67`:
+- the lesson-quiz kind check;
+- the whole-pool Quick Test and set work;
+- named slips:
+  - a typed kind lists its own slips on the problem (`answer_slips`, server-only);
+  - a wrong answer that the checker accepts for exactly one slip gets that slip's note, in practice and in the graded results;
+  - a wrong option gets its note: the kind's named slip (`k67.*` ids, texts in `generators/eursc/maths67_notes.py`), or the bank's own note, which the banks always had but practice never showed until now;
+  - no GCSE rule runs on S6-S7 answers, and nothing is reworded.
+- S6 and S7 stay out of the question of the day (G7): the smoke checks it.
+
+**Verification.**
+- `scripts/gcse_verify/solvers_eursc_maths67.py` re-solves every kind from its recorded inputs, written from the maths and importing no generator. It reads keys with `solvers_eursc67_read.py`, an eval-free recursive-descent reader (the GCSE independence rule forbids `sympify` and `parse_expr`), and also re-derives every typed slip (`TYPED_SLIPS`).
+- `scripts/gcse_verify/mcq_notes_s67.py` registers the slips behind the S6-S7 option notes into `mcq_notes.SLIPS`, so `verify_option` checks them as it checks GCSE and S4/S5 notes.
+- `core.split_key` reads the value of an S6-S7 key (`value|option`).
+- `scripts/test_eursc_maths67_kinds_smoke.py` runs every kind at 200 seeds per tier. It checks labels, wording, the key accepted by its own checker, the re-solve, the slips and notes, and a mutation test (a wrong key must fail). Then the bands, the reused slots (re-solved by the GCSE or S4/S5 engine), the gates, and the app: practice, answer check with a slip's note, topic page, lesson quiz, Quick Test.
+
+**Smokes updated.**
+- `test_answer_check_smoke` now lists `answer_slips` among the server-only keys.
+- The two `site.js` caps carry the new ledger line.
+- The lessons smoke accepts a typed question in a Practice Quiz of a lesson with kinds, and follows the quiz's redirect.
+- The lessons smoke caught one real repeat: K182's question was word for word the lesson's Quick Check, so it was reworded.
+
+**Pilots** (first in `maths67_kinds_s7_5p.py`; Phase 2a moved them to their domain modules), written to prove the platform. All are first-wave kinds:
+- K1, a complex sum, difference or product, with two named slips;
+- K3, a modulus as an exact value, with two named slips;
+- K25, compared growth, multiple choice with a noted slip;
+- K56, a period as a multiple of π. With it, `5p_trig_functions` gains its three reused S4/S5 slots.
+- K182, continuous or discrete, a concept question.
+
+The smoke at 200 seeds per tier:
+- 2,200 problems;
+- 2,000 computed answers re-solved;
+- 2,000 planted wrong keys caught;
+- 2,638 typed slips and 400 option notes re-derived;
+- 80 reused-slot problems verified.
+
+Full suite: 137 of 137 smokes pass (the two new ones included); GCSE output unchanged (correctness and verification smokes), S4/S5 unchanged (its smoke, twins included).
+
+---
+
+## 8. Phase 2a: the S7 5P first wave (2026-12-02)
+
+All 129 first-wave kinds of the 23 S7 5P lessons are written: the 124 new ones and the five pilots. Every lesson now serves one generated kind per section at each of its tiers, beside its reused slots and its bank.
+
+**Modules.** One generator module per domain, each kind under its K-number:
+- `generators/eursc/maths67_kinds_s7_5p_algebra.py`: 22 kinds (complex numbers, roots, sequences, sums of terms);
+- `generators/eursc/maths67_kinds_s7_5p_analysis.py`: 66 kinds in 12 lessons (functions to improper integrals and volumes);
+- `generators/eursc/maths67_kinds_s7_5p_geometry.py`: 22 kinds (lines, the vector product, planes, distances and angles);
+- `generators/eursc/maths67_kinds_s7_5p_stats.py`: 19 kinds (bivariate data, continuous distributions, the normal distribution).
+
+The pilot module `maths67_kinds_s7_5p.py` is gone. Shared helpers are in `generators/eursc/maths67_kinds_tools.py`: keys and TeX, angles, the exponential form, intervals and sets, rounded keys, and `chain()`, which writes a chain of equal expressions as separate formulas so that a phone can wrap it.
+
+**Verification.** One solver module per domain:
+- `scripts/gcse_verify/solvers_eursc67_algebra.py`, `_analysis.py`, `_geometry.py` and `_stats.py`;
+- on top of `solvers_eursc_maths67.py` (tests for sets, functions, points, vectors and planes) and the reader `solvers_eursc67_read.py` (now also intervals, tuples and equations).
+
+Each solver works the answer out by another route than its kind:
+- limits by SymPy's `limit` on the rebuilt function;
+- primitives and integrals by `integrate`;
+- domains and signs from a sign table with a test value in each part;
+- an inverse by composing it with f both ways;
+- geometry with SymPy matrices; the line where two planes meet from two of its points, not from n₁ × n₂;
+- normal probabilities from the error function;
+- the solutions counted from a table of variations by rebuilding a cubic that fits the table.
+
+**Named slips.** 167 notes in `maths67_notes.py`; 185 typed-slip rules re-derive the slip values. The slips behind option notes (parity, all the asymptotes, the bounds of an integral, two lines in space, the line of best fit) are in `mcq_notes_s67.py`.
+
+**One drawn graph.** K174, the line of best fit, draws a scatter diagram with four numbered lines as SVG (decision G8). Its solver finds the line through G whose slope is near the least squares slope.
+
+**The kinds smoke** at 200 seeds per tier, all 129 kinds:
+- 65,000 problems: 64,800 computed answers re-solved (the rest are concept questions) and 64,798 planted wrong keys caught;
+- 62,936 typed slips and 4,459 option notes re-derived;
+- 160 reused-slot problems verified by the GCSE and S4/S5 engines.
+- It takes about 22 minutes, most of it in the analysis solvers (SymPy limits and integrals).
+
+New checks in the smoke:
+- typed slips that are sets, functions or points (the slip's test is run on the value shown);
+- a mutation for interval keys;
+- a `<` before a letter inside `\( \)`, which the page would read as an HTML tag.
+
+**Browser check.** 650 sample problems (every kind and tier, two seeds) were rendered with the site's MathJax at 390 px:
+- no MathJax error;
+- no formula wider than the screen;
+- no sideways scroll.
+
+**Found and fixed on the way.**
+- The verification smoke bans `sympy.S` in solver modules: the interval reader used `sympy.S.Reals` (now `sympy.Reals`).
+- Every module now parses under Python 3.11: three algebra lines and one geometry line had a backslash inside an f-string expression.
+- `nsimplify` turned exact values such as −3 + 8 ln 2 into products of fractional powers: kinds now keep SymPy's exact result.
+- The checkers' sample points now go up to 12.9 and down to −12.7, so `ln(x − 4)` has enough points where it is defined.
+- Reading samples found display slips that the solvers had passed: a wrong factor in one solution (K89), a wrong reason for a rejected solution (K53), `1x` and `+0` forms, and three `<x` chains.
+
+**Full suite:** 137 of 137 smokes pass. The first run failed the kinds smoke on two of 62,801 slips (a slip defined only for x < −3 had three sample points), so the sample points were extended and the kinds smoke, the checkers smoke and the answer-check smoke were run again.
+
+**Next.** Phase 3a, the S7 3P first wave (63 kinds, 11 lessons), then the S7 second wave.

@@ -339,7 +339,14 @@ def split_key(answer_type, raw):
         return [p for p in raw.split(',')]
     if answer_type == 'number_estimate' and '~' in raw:
         return [raw.split('~')[0]]      # 'value~tolerance': the value is compared, the band is the pupil's allowance
+    if answer_type in S67_TYPES:
+        return [raw.split('|')[0]]      # S6-S7 'value|option' (a form, a unit of rounding, a letter): the value
     return [raw]
+
+
+# The European School S6-S7 answer types (generators/shared/answer_checkers_s67.py), whose keys are 'value|option'.
+S67_TYPES = frozenset({'exact_value', 'rounded', 'limit', 'expression', 'complex', 'point', 'vector3', 'direction',
+                       'exact_list', 'plane', 'interval'})
 
 
 # ─────────────────────────────────────────────────────────────────────────────

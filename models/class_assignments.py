@@ -30,6 +30,7 @@ SERVER_ONLY_KEYS = (
     'answer_step_prereqs',  # which proof steps may swap places
     'answer_record',        # the question's inputs for the misconception rules (session only; see NOT_FROZEN_KEYS)
     'option_notes',         # notes on multiple-choice distractors, keyed by option text (shown only after grading)
+    'answer_slips',         # S6-S7 maths: [value, note id] pairs of a typed answer's named slips (shown only after grading)
 )
 
 # Server-only keys that are never copied into a frozen set-work problem, because they must not reach a database:

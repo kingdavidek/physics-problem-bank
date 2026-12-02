@@ -1494,8 +1494,35 @@ def diagnose(problem, user_answer, result, *, answer_type, correct_raw, accepts,
         return None
 
 
+def s67_diagnosis(problem, user_answer, result, answer_type):
+    """European School S6-S7 maths (docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md, Phase 1): a generated question names its
+    own slips, ``problem['answer_slips']`` = [[value, note id], ...] (server-only). A wrong typed answer that the
+    checker accepts for exactly one slip value gets that slip's note; no GCSE rule runs, since S6-S7 kinds are not GCSE
+    slots. None for a right answer, a wrong form, text the checker could not read, or no single slip."""
+    if not isinstance(problem, dict) or not isinstance(result, dict) or result.get('correct') or result.get('wrong_form'):
+        return None
+    if str(user_answer or '').strip() == '':
+        return None
+    hits = set()
+    for pair in problem.get('answer_slips') or ():
+        try:
+            raw, note_id = pair
+            if _ac.check_answer(answer_type, str(raw), user_answer).get('correct'):
+                hits.add(str(note_id))
+        except Exception:  # noqa: BLE001 - a slip that cannot be read is no slip
+            continue
+    if len(hits) != 1:
+        return None
+    note_id = hits.pop()
+    from generators.shared.option_notes import note_text
+    text = note_text(note_id)
+    return Diagnosis(note_id, text, 'misconception') if text else None
+
+
 def _diagnose(problem, user_answer, result, answer_type, correct_raw, accepts, level, subject, topic, form,
               part=None):
+    if (level, subject) == ('eursc', 'maths67'):
+        return s67_diagnosis(problem, user_answer, result, answer_type)
     if level not in MATHS_LEVELS or subject != 'maths' or not isinstance(result, dict):
         return None
     if result.get('correct'):
@@ -2099,6 +2126,18 @@ def graded_message(problem, user_answer, *, level, subject, topic=''):
     Called only after the answer has been graded; never raises.
     """
     try:
+        if (level, subject) == ('eursc', 'maths67') and isinstance(problem, dict):
+            # S6-S7 maths: the picked option's note, or the typed answer's named slip (s67_diagnosis)
+            if problem.get('options'):
+                from generators.shared import option_notes
+                return option_notes.picked_note(problem, user_answer)
+            answer_type = problem.get('answer_type') or 'number'
+            raw = problem.get('correct_answer_raw')
+            if raw is None or user_answer is None or not str(user_answer).strip():
+                return ''
+            result = _ac.check_answer(answer_type, str(raw), user_answer)
+            found = s67_diagnosis(problem, user_answer, result, answer_type)
+            return found.message if found else ''
         if level not in MATHS_LEVELS or subject != 'maths' or not isinstance(problem, dict):
             return ''
         if level == 'eursc':

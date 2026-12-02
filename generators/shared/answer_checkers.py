@@ -33,7 +33,10 @@ from generators.shared.text_keywords import text_keyword_aliases, text_keyword_l
 CHECKERS: dict[str, callable] = {}
 
 # Answer types that use SymPy expression parsing — require session-bound keys on the API.
-SYMPY_ANSWER_TYPES = frozenset({'algebraic', 'quadratic_roots', 'formula_fraction'})
+SYMPY_ANSWER_TYPES = frozenset({'algebraic', 'quadratic_roots', 'formula_fraction',
+                                # European School maths S6-S7 (answer_checkers_s67, registered at the end of this file)
+                                'exact_value', 'rounded', 'limit', 'expression', 'complex', 'point', 'vector3',
+                                'direction', 'exact_list', 'plane', 'interval'})
 
 MAX_USER_ANSWER_LEN = 2000
 MAX_UNIT_ECHO_LEN = 80            # the typed text echoed back in a unit refusal
@@ -5389,3 +5392,8 @@ def check_hex(correct_raw, user_answer):
         'normalized_correct': normalized_correct.split('|', 1)[1],
         'feedback': 'Correct!' if correct else 'Not quite — check your hex digits.',
     }
+
+
+# European School maths S6-S7 checkers (docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md, Phase 1): a module of their own, so
+# no GCSE or S4/S5 answer is graded differently; importing it registers them in CHECKERS.
+from generators.shared import answer_checkers_s67  # noqa: E402,F401

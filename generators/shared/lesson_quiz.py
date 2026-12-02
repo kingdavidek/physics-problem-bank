@@ -34,8 +34,10 @@ _SOURCE_CHECK_ATTEMPTS = 30
 
 def uses_kind_check(level, subject):
     """GCSE maths quizzes do not ask two questions of one kind (variety plan decision V7), nor do European School maths
-    quizzes, built from the same slots (docs/EURSC_MATHS_S4_S5_PLAN.md, section 6); no other subject does."""
-    return level in ("gcse", "eursc") and subject == "maths"
+    quizzes, built from the same slots (docs/EURSC_MATHS_S4_S5_PLAN.md, section 6), nor S6-S7 maths quizzes, whose
+    generated kinds come round with new numbers (docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md, Phase 1); no other subject
+    does."""
+    return (level in ("gcse", "eursc") and subject == "maths") or (level, subject) == ("eursc", "maths67")
 
 
 def _question_key(problem):

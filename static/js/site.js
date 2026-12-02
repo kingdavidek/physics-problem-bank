@@ -1490,6 +1490,7 @@
 
   function freeResponseRowKind(row) {
     if (!row) return 'number';
+    if (row.classList.contains('free-response-row--s67')) return row.getAttribute('data-s67-type');
     if (row.classList.contains('free-response-row--standard-form')) return 'standard_form';
     if (row.classList.contains('free-response-row--number-pair')) return 'number_pair';
     if (row.classList.contains('free-response-row--coordinate-pairs')) return 'coordinate_pairs';
@@ -2872,6 +2873,20 @@
         '</div>'
       );
     }
+    if (S67_ROWS[answerType]) {
+      var s67 = S67_ROWS[answerType];
+      return (
+        '<div class="free-response-row free-response-row--s67" data-s67-type="' + answerType + '">' +
+        '<input type="text" class="free-response-input" placeholder="' +
+        esc(formatHint && !isCoachingAnswerHint(formatHint) ? formatHint : s67[0]) +
+        '" autocomplete="off" inputmode="' + s67[1] + '" aria-label="Your answer">' +
+        s67[2].map(function (t) {
+          return '<button type="button" class="btn btn-secondary free-response-s67-insert" data-insert="' + esc(t) +
+            '" aria-label="Insert ' + esc(t.trim()) + '">' + esc(t.trim()) + '</button>';
+        }).join('') +
+        '<button type="button" class="btn free-response-check-btn">Check</button></div>'
+      );
+    }
     var placeholder = freeResponsePlaceholder(answerType, formatHint);
     var numberInputMode = freeResponseInputMode(answerType, formatHint);
     return (
@@ -2929,6 +2944,33 @@
         insertAtCursor(input, '^2');
       });
     }
+  }
+
+  // European School S6-S7 answers (docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md, Phase 1): [placeholder, inputmode, inserts]
+  var S67_ROWS = {
+    exact_value: ['e.g. ln 3 / 2', 'text', ['√', 'π', 'e', 'ln ']],
+    rounded: ['e.g. 4.62', 'decimal', []],
+    limit: ['e.g. +∞ or 3/2', 'text', ['+∞', '−∞', '√']],
+    expression: ['e.g. 2x e^(3x)', 'text', ['√', 'e^(', 'ln(', '²']],
+    complex: ['e.g. 3 − 4i', 'text', ['i', '√', 'π', 'e^(i']],
+    point: ['e.g. (1, −2, 3)', 'text', ['√']],
+    vector3: ['e.g. (2, −1, 3)', 'text', ['√']],
+    direction: ['e.g. (1, 2, −2)', 'text', []],
+    exact_list: ['Separate the values with commas', 'text', ['√', 'π', 'ln ']],
+    plane: ['e.g. 2x − y + 3z = 7', 'text', []],
+    interval: ['e.g. ]−2, 3] ∪ ]4, +∞[', 'text', [']', '[', '∞', '∪']]
+  };
+
+  function wireS67InsertButtons(block) {
+    var input = block.querySelector('.free-response-row--s67 .free-response-input');
+    if (!input) return;
+    block.querySelectorAll('.free-response-s67-insert').forEach(function (btn) {
+      if (btn.dataset.s67Init === '1') return;
+      btn.dataset.s67Init = '1';
+      btn.addEventListener('click', function () {
+        if (!input.disabled) insertAtCursor(input, btn.getAttribute('data-insert') || '');
+      });
+    });
   }
 
   function wireQuadraticRootsInsertButtons(block) {
@@ -3124,6 +3166,9 @@
     }
     if (answerType === 'quadratic_roots') {
       wireQuadraticRootsInsertButtons(block);
+    }
+    if (S67_ROWS[answerType]) {
+      wireS67InsertButtons(block);
     }
     if (answerType === 'number_line') {
       wireNumberLineWidget(block);

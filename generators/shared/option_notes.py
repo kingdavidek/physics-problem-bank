@@ -166,6 +166,13 @@ def bank_notes(problem):
 
 
 def _resolve(note_id):
+    if note_id.startswith('text:'):
+        # an S6-S7 lesson bank's own note, written in the bank (generators/eursc/maths67_banks)
+        return note_id[5:]
+    if note_id.startswith('k67.'):
+        # an S6-S7 kind's named slip (docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md)
+        from generators.eursc import maths67_notes
+        return maths67_notes.NOTES.get(note_id, '')
     from generators.shared import mcq_notes
     if note_id in mcq_notes.BANK_NOTES:
         return mcq_notes.BANK_NOTES[note_id]
@@ -209,7 +216,7 @@ def picked_note(problem, letter):
             opt = str(opt)
             if _LABEL.match(opt) and opt[0] == pick:
                 text = note_text(notes.get(opt[3:], '')) if notes.get(opt[3:]) else ''
-                if text and problem.get('level') == 'eursc':
+                if text and problem.get('level') == 'eursc' and problem.get('subject', 'maths') == 'maths':
                     # European School maths reuses GCSE notes in its own wording (docs/EURSC_MATHS_S4_S5_PLAN.md)
                     from generators.shared.conventions import eursc_text
                     text = eursc_text(text)

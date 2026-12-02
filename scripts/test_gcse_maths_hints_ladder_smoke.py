@@ -52,8 +52,10 @@ SITE_JS_CARD_MAX_ADD = 1_250        # 2026-11-04: hint card and greyed Show answ
 SITE_JS_NOTE_MAX_ADD = 800         # 2026-11-07: the wrong-answer note folded behind an "Add a note" toggle (docs/GCSE_MATHS_HINTS.md, 'Folded wrong-answer note')
 SITE_JS_COACH_MAX_ADD = 300        # 2026-11-08: E10 phase 3 coach events (pb-answer-checked, pb-answer-unlocked, pb-hint-shown, pb-hint-bigger), +269 B
 SITE_JS_RECOVERY_MAX_ADD = 1300    # 2026-11-10: E11 Phase 2 Recovery badges (bigger_hint on typed checks, MCQ retry after Try again), +804 B; 2026-11-11: answer_seen (Show answer opened earns no Recovery badge), +466 B
+SITE_JS_S67_MAX_ADD = 2300         # 2026-12-02: the S6-S7 answer rows (S67_ROWS: one text box with insert buttons for the eleven answer types of answer_checkers_s67), docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md Phase 1, +2,286 B
 SITE_JS_MAX_BYTES = (SITE_JS_BASE_BYTES + SITE_JS_PHASE3_MAX_ADD + SITE_JS_PHASE4_MAX_ADD + SITE_JS_CARD_MAX_ADD
-                     + SITE_JS_NOTE_MAX_ADD + SITE_JS_COACH_MAX_ADD + SITE_JS_RECOVERY_MAX_ADD)      # 212,796; raise only with a dated ledger line
+                     + SITE_JS_NOTE_MAX_ADD + SITE_JS_COACH_MAX_ADD + SITE_JS_RECOVERY_MAX_ADD
+                     + SITE_JS_S67_MAX_ADD)      # 216,396; raise only with a dated ledger line
 PRACTICE_CSS_BASE_BYTES = 31_381
 PRACTICE_CSS_PHASE3_MAX_ADD = 600
 PRACTICE_CSS_CARD_MAX_ADD = 900     # 2026-11-04: hint card and locked Show answer styles (the old ladder lines went)
@@ -940,7 +942,7 @@ def check_client():
     expect('client', 'css core', core <= CORE_CSS_CAP, f'core CSS {core} B, cap {CORE_CSS_CAP}')
     # cache pins
     base = read('templates/base.html')
-    expect('client', 'pins', "js/site.js') }}?v=41" in base, 'site.js must be ?v=41 (2026-11-10: E11 Phase 2 Recovery badges)')
+    expect('client', 'pins', "js/site.js') }}?v=42" in base, 'site.js must be ?v=42 (2026-12-02: the S6-S7 answer rows)')
     expect('client', 'pins', "css/practice.css') }}?v=32" in base, 'practice.css must be ?v=32')
     expect('client', 'pins', "css/pages.css') }}?v=62" in base, 'pages.css must be ?v=62 (2026-11-16: the subject links on /topics; 2026-11-16: the Daily course switch; 2026-11-13: E10 Phase 9 review, contrast; 2026-11-08: E10 phase 7 fixed the results ring token)')
     expect('client', 'pins', f"CACHE_VERSION = '{SERVICE_WORKER_CACHE}'" in read('static/js/sw.js'), f'sw.js must be {SERVICE_WORKER_CACHE}')

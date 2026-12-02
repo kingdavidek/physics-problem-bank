@@ -290,17 +290,18 @@ def check_course_setting(A):
 
 
 def check_practice(A, slug):
-    from generators.shared.lesson_quiz import build_lesson_quiz
+    from generators.shared.lesson_quiz import build_lesson_quiz, is_lesson_quiz_problem
 
     cfg = TOPICS['eursc']['maths67'][slug]
     quiz = build_lesson_quiz('eursc', 'maths67', slug, cfg, seed=7)
-    if len(quiz) != 10 or any(not p.get('options') or not p.get('correct_answer') for p in quiz):
-        issue(f'quiz {slug}', f'{len(quiz)} questions, or one without options and a key')
+    # a question is multiple choice, or (since the generators' Phase 1, a lesson with kinds) a typed answer with a key
+    if len(quiz) != 10 or any(not is_lesson_quiz_problem(p) for p in quiz):
+        issue(f'quiz {slug}', f'{len(quiz)} questions, or one that cannot be graded')
     quick = {item.stem for item in B.BANKS[slug] if item.quick}
     if any(p['question'] in quick for p in quiz):
         issue(f'quiz {slug}', 'a Quick Check repeated in the Practice Quiz')
     client = A.app.test_client()
-    if client.get(f'/lesson-quiz/eursc/maths67/{slug}').status_code != 200:
+    if client.get(f'/lesson-quiz/eursc/maths67/{slug}', follow_redirects=True).status_code != 200:
         issue(f'quiz {slug}', 'no Practice Quiz page')
     if client.get(f'/?level=eursc&subject=maths67&topic={slug}').status_code != 200:
         issue(f'practice {slug}', 'no practice page')

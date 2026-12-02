@@ -1,4 +1,18 @@
 {% if problem.correct_answer_raw or fr_shell or fr_collect_only %}
+{# European School S6-S7 answers (docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md, Phase 1), as S67_ROWS in site.js #}
+{% set s67_rows = {
+    'exact_value': ('e.g. ln 3 / 2', 'text', ['√', 'π', 'e', 'ln ']),
+    'rounded': ('e.g. 4.62', 'decimal', []),
+    'limit': ('e.g. +∞ or 3/2', 'text', ['+∞', '−∞', '√']),
+    'expression': ('e.g. 2x e^(3x)', 'text', ['√', 'e^(', 'ln(', '²']),
+    'complex': ('e.g. 3 − 4i', 'text', ['i', '√', 'π', 'e^(i']),
+    'point': ('e.g. (1, −2, 3)', 'text', ['√']),
+    'vector3': ('e.g. (2, −1, 3)', 'text', ['√']),
+    'direction': ('e.g. (1, 2, −2)', 'text', []),
+    'exact_list': ('Separate the values with commas', 'text', ['√', 'π', 'ln ']),
+    'plane': ('e.g. 2x − y + 3z = 7', 'text', []),
+    'interval': ('e.g. ]−2, 3] ∪ ]4, +∞[', 'text', [']', '[', '∞', '∪']),
+} %}
 <div class="free-response-inline{% if fr_collect_only %} is-collect-only{% endif %}"
      {% if fr_id %}id="{{ fr_id }}"{% endif %}
      {% if fr_collect_only %}data-collect-only="1"{% elif not problem.correct_answer_raw %}hidden{% endif %}
@@ -853,6 +867,18 @@
             <ol class="free-response-proof-selected" aria-live="polite"></ol>
             <button type="button" class="btn btn-secondary free-response-proof-clear">Clear</button>
         </div>
+        <button type="button" class="btn free-response-check-btn">Check</button>
+    </div>
+    {% elif problem.answer_type in s67_rows %}
+    {% set s67 = s67_rows[problem.answer_type] %}
+    <div class="free-response-row free-response-row--s67" data-s67-type="{{ problem.answer_type }}">
+        <input type="text"
+               class="free-response-input"
+               placeholder="{{ problem.answer_format_hint or s67[0] }}"
+               autocomplete="off"
+               inputmode="{{ s67[1] }}"
+               aria-label="Your answer">
+        {% for t in s67[2] %}<button type="button" class="btn btn-secondary free-response-s67-insert" data-insert="{{ t }}" aria-label="Insert {{ t|trim }}">{{ t|trim }}</button>{% endfor %}
         <button type="button" class="btn free-response-check-btn">Check</button>
     </div>
     {% else %}

@@ -22,27 +22,28 @@ slip with a note. REUSE lists the GCSE and S4/S5 slots that join a lesson as the
 they need.
 """
 
-# Answer formats (decision G4) and the checker of `generators/shared/answer_checkers.py` that marks each one.
+# Answer formats (decision G4) and the checker that marks each one: GCSE's (`answer_checkers.py`) for numbers, fractions,
+# multiples of π, 2D vectors and multiple choice, and otherwise those of `answer_checkers_s67.py` (Phase 1).
 ANSWERS = {
     'num': ('an exact number: a whole number, a decimal or a fraction', 'number, fraction'),
     'approx': ('a value rounded as the question says (decimal places or significant figures), accepted within half a '
-               'unit of the last digit', 'number_estimate'),
+               'unit of the last digit', 'rounded'),
     'gdc': ('a value from the GDC, to 3 significant figures, accepted within the rounding; the question is marked GDC '
-            '(decision G5)', 'number_estimate'),
-    'exact': ('an exact value with a root, π, e or ln', 'algebraic'),
+            '(decision G5)', 'rounded'),
+    'exact': ('an exact value with a root, π, e or ln', 'exact_value'),
     'pi': ('a multiple of π', 'pi_multiple'),
     'expr': ('an expression in x: a derivative, a primitive fixed by a value, an inverse, a line y = mx + p',
-             'algebraic'),
-    'pt': ('a point, (x, y) or (x, y, z)', 'new: point (2D and 3D)'),
-    'vec': ('a vector with exact components, in the plane or in space', 'vector, extended to 3 components'),
-    'list': ('several exact values, in any order', 'number_list, extended to exact values'),
+             'expression'),
+    'pt': ('a point, (x, y) or (x, y, z)', 'point'),
+    'vec': ('a vector with exact components, in the plane or in space', 'vector (2D), vector3 (3D)'),
+    'list': ('several exact values, in any order', 'exact_list'),
     'cplx': ('a complex number; where the question asks for a form (a + bi or r·e^{iθ}) the form is checked too',
-             'new: complex'),
+             'complex'),
     'intv': ('an interval or a union of intervals, in the lessons\' notation ]a, b] (the (a, b] notation accepted)',
-             'new: interval'),
-    'lim': ('a limit: a number, +∞ or −∞', 'new: limit'),
-    'dir': ('a direction or normal vector in space, any non-zero multiple accepted', 'new: direction'),
-    'plane': ('a Cartesian equation ax + by + cz = d, any non-zero multiple accepted', 'new: plane'),
+             'interval'),
+    'lim': ('a limit: a number, +∞ or −∞', 'limit'),
+    'dir': ('a direction or normal vector in space, any non-zero multiple accepted', 'direction'),
+    'plane': ('a Cartesian equation ax + by + cz = d, any non-zero multiple accepted', 'plane'),
     'mcq': ('multiple choice, each wrong option a computed slip with a note', 'mcq'),
     'svg': ('multiple choice on a graph the generator draws as SVG (decision G8)', 'mcq'),
     'concept': ('multiple choice on a meaning or a method that no solver can work out again; at most one per band',
@@ -729,6 +730,45 @@ KINDS = {
         ('K296', 'te_two_tailed_mean', (4,), 'SP16', 'd', 'gdc',
          'The upper critical value of a two-tailed test on a mean'),
     ),
+}
+
+# The first wave (David, 2026-12-02): one kind per section, built first; the other kinds follow in a second wave.
+# Chosen to favour typed answers and kinds that serve all three tiers. Reused slots join with the first wave.
+WAVE1 = {
+    '5p_complex_numbers': ('K1', 'K3', 'K5', 'K6', 'K7', 'K10'),
+    '5p_complex_roots': ('K11', 'K14', 'K15', 'K18'),
+    '5p_arithmetic_geometric_sequences': ('K20', 'K22', 'K24', 'K25', 'K26', 'K28'),
+    '5p_sums_of_terms': ('K30', 'K32', 'K33', 'K34', 'K36', 'K37'),
+    '5p_functions_review': ('K39', 'K40', 'K41', 'K42', 'K44'),
+    '5p_composite_inverse': ('K47', 'K48', 'K49', 'K50', 'K52', 'K53', 'K54'),
+    '5p_trig_functions': ('K55', 'K56', 'K58', 'K59', 'K61', 'K62'),
+    '5p_exp_log_functions': ('K63', 'K64', 'K65', 'K68', 'K69', 'K70', 'K71'),
+    '5p_limits_growth': ('K72', 'K74', 'K75', 'K76', 'K77'),
+    '5p_asymptotes': ('K80', 'K82', 'K84', 'K85', 'K86'),
+    '5p_function_study': ('K87', 'K89', 'K90', 'K92', 'K95', 'K93', 'K94'),
+    '5p_optimisation': ('K96', 'K97', 'K98', 'K100', 'K102', 'K103'),
+    '5p_primitives': ('K104', 'K106', 'K107', 'K109', 'K110'),
+    '5p_definite_integral': ('K112', 'K114', 'K116', 'K117', 'K118'),
+    '5p_integration_techniques': ('K120', 'K121', 'K122', 'K124', 'K125', 'K126'),
+    '5p_improper_volumes': ('K127', 'K130', 'K132'),
+    '5p_lines_3d': ('K135', 'K138', 'K140', 'K141', 'K143'),
+    '5p_vector_product': ('K145', 'K147', 'K148', 'K150', 'K152'),
+    '5p_planes_intersections': ('K153', 'K154', 'K157', 'K158', 'K160', 'K162'),
+    '5p_distances_angles_3d': ('K164', 'K165', 'K166', 'K168', 'K169', 'K170'),
+    '5p_bivariate_statistics': ('K173', 'K174', 'K175', 'K177', 'K179', 'K180'),
+    '5p_continuous_distributions': ('K182', 'K183', 'K184', 'K185', 'K188', 'K189'),
+    '5p_normal_distribution': ('K191', 'K193', 'K194', 'K196', 'K198', 'K199'),
+    '3p_functions_review': ('K201', 'K202', 'K203', 'K205', 'K207', 'K209', 'K210', 'K211'),
+    '3p_exponential_function': ('K213', 'K214', 'K215', 'K217', 'K218'),
+    '3p_natural_logarithm': ('K220', 'K222', 'K223', 'K224', 'K227'),
+    '3p_exp_log_models': ('K228', 'K230', 'K232', 'K233', 'K234'),
+    '3p_area_approximation': ('K237', 'K238', 'K239', 'K241', 'K243'),
+    '3p_integration': ('K244', 'K245', 'K246', 'K248', 'K249', 'K250', 'K253'),
+    '3p_integration_applications': ('K254', 'K255', 'K257', 'K258', 'K259', 'K260'),
+    '3p_bivariate_statistics': ('K262', 'K263', 'K264', 'K265', 'K267', 'K268'),
+    '3p_continuous_distributions': ('K271', 'K273', 'K275', 'K276', 'K278', 'K279'),
+    '3p_hypothesis_testing': ('K281', 'K282', 'K284', 'K286', 'K287', 'K288'),
+    '3p_test_errors': ('K290', 'K292', 'K293', 'K295'),
 }
 
 # GCSE and S4/S5 slots that join a lesson as they are (decision G3), through the European School wording layer.

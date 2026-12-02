@@ -401,7 +401,7 @@ The tool's report and this rubric decide what to add. For every syllabus line of
 | 4 | Each new sheet translated as it arrives (section 10), one patch per sheet | the per-sheet checks pass (S6 done 2026-11-28, section 18; S7 done 2026-11-28, section 19) |
 | 5 | The 12 lessons no sheet covers (section 8, "to write"), written in the same format: key ideas with figures, practice with solutions, Quick Checks | every line of the four course-years sits in a lesson (done 2026-11-29, section 20) |
 | 6 | An independent review of each completed course-year, as in S4/S5 Phase 6 | findings fixed or listed (done 2026-11-30, section 21) |
-| Later | S6/S7 generators (a separate plan) | `docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md`: decisions G1 to G8 taken 2026-12-01 (no question-of-the-day tracks); Phase 0a, the S7 map, written and waiting for approval |
+| Later | S6/S7 generators (a separate plan) | `docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md`: decisions G1 to G8 taken 2026-12-01 (no question-of-the-day tracks); Phase 0a, the S7 map, approved 2026-12-02 (one kind per section first) |
 
 ---
 

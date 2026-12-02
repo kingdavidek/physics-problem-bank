@@ -8672,14 +8672,16 @@ def api_v1_problems_check():
         return _api_error(message, 400, 'invalid_correct_answer')
 
     response = {'ok': True, **result}
-    if session_bound and level in ('gcse', 'eursc') and subject == 'maths':
+    if session_bound and level in ('gcse', 'eursc') and subject in ('maths', 'maths67'):
         # A named slip instead of a bare "Not quite" (docs/GCSE_MATHS_HINTS.md, Phase 1). Session problem only,
         # computed from the stored key now and kept nowhere: no row, event, stat or log holds it.
         # European School maths reuses GCSE slots: the rules read the GCSE topic the question came from and the
-        # message is reworded for the European School (docs/EURSC_MATHS_S4_S5_PLAN.md, section 6).
+        # message is reworded for the European School (docs/EURSC_MATHS_S4_S5_PLAN.md, section 6). S6-S7 maths
+        # (subject maths67) names its own slips on the problem and needs no rewording
+        # (docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md, Phase 1).
         from generators.shared.misconceptions import diagnose
 
-        eursc = level == 'eursc'
+        eursc = level == 'eursc' and subject == 'maths'
         rules_topic = (problem.get('source_topic') or topic) if eursc else topic
 
         whole = not partial_field
