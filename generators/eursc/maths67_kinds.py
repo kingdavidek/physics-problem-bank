@@ -29,7 +29,8 @@ TIER_LETTERS = KM.TIERS
 MODES = ('practice', 'mcq')
 # Domain modules, phase by phase (2a: S7 5P, 3a: S7 3P, ...).
 MODULES = ('maths67_kinds_s7_5p_algebra', 'maths67_kinds_s7_5p_analysis', 'maths67_kinds_s7_5p_geometry',
-           'maths67_kinds_s7_5p_stats')
+           'maths67_kinds_s7_5p_stats', 'maths67_kinds_s7_3p_analysis', 'maths67_kinds_s7_3p_stats',
+           'maths67_kinds_s7_5p_analysis2', 'maths67_kinds_s7_3p_analysis2')
 
 # The checker each typed answer format is marked with; the map's own list (ANSWERS) says the same in words.
 CHECKER = {

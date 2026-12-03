@@ -517,3 +517,429 @@ def _slip_savings_end(i):
 @typed_slip('k67.savings_no_interest', 'm67_savings')
 def _slip_savings_none(i):
     return [sympy.Integer(int(i['n']) * int(i['p']))]
+
+
+# =====================================================================================================================
+# Second wave (Phase 2b)
+# =====================================================================================================================
+
+import re  # noqa: E402
+
+from .latex import plain as _plain  # noqa: E402
+
+
+def point_map(pts):
+    """{'P': (x, y), ...} from 'P:2,3;Q:...'."""
+    out = {}
+    for part in str(pts).split(';'):
+        name, xy = part.split(':')
+        x, y = xy.split(',')
+        out[name.strip().upper()] = (int(x), int(y))
+    return out
+
+
+def point_of(i, what):
+    """The point of z (and w) the question names, by complex arithmetic."""
+    z = _z(i['a'], i['b'])
+    w = _z(i['c'], i['d']) if i.get('c') is not None else None
+    v = {'conj': sympy.conjugate(z), 'neg': -z, 'iz': sympy.expand(I * z), 'negconj': -sympy.conjugate(z),
+         'sum': (z + w) if w is not None else None, 'zminusw': (z - w) if w is not None else None,
+         'wminusz': (w - z) if w is not None else None, 'negsum': -(z + w) if w is not None else None}[what]
+    if v is None:
+        raise core.Cannot('no w')
+    v = sympy.expand(v)
+    return int(sympy.re(v)), int(sympy.im(v))
+
+
+def label_pick(i, target, what):
+    pts = point_map(i['pts'])
+
+    def test(text):
+        return pts.get(str(_plain(str(text))).strip().upper()) == target
+    return core.Pick(test, what)
+
+
+@solver('m67_cplx_point')
+def _cplx_point(ask, a, b, pts, c=None, d=None):
+    i = {'ask': ask, 'a': a, 'b': b, 'pts': pts, 'c': c, 'd': d}
+    return [label_pick(i, point_of(i, ask), f'the point of {ask}')]
+
+
+def _arg_pi(z):
+    return F(str(sympy.nsimplify(sympy.arg(z) / PI)))
+
+
+@solver('m67_cplx_argument')
+def _cplx_argument(a, b):
+    return [_arg_pi(_r(a) + _r(b) * I)]
+
+
+@typed_slip('k67.arg_quadrant', 'm67_cplx_argument')
+def _slip_arg_quadrant(i):
+    a, b = _r(i['a']), _r(i['b'])
+    return [sympy.atan(b / a) / PI] if a != 0 else []
+
+
+@typed_slip('k67.arg_range', 'm67_cplx_argument')
+def _slip_arg_range(i):
+    return [_rat(_arg_pi(_r(i['a']) + _r(i['b']) * I) + 2)]
+
+
+@solver('m67_cplx_quotient')
+def _cplx_quotient(a, b, c, d):
+    return [value_pick((fr(a) + fr(b) * I) / (fr(c) + fr(d) * I), 'the quotient', test_form=alg_form)]
+
+
+@typed_slip('k67.conj_denominator_minus', 'm67_cplx_quotient')
+def _slip_conj_minus(i):
+    a, b, c, d = (fr(i[k]) for k in 'abcd')
+    return [sympy.expand((a + b * I) * (c - d * I)) / (c * c - d * d)]
+
+
+@typed_slip('k67.quotient_parts', 'm67_cplx_quotient')
+def _slip_quotient_parts(i):
+    a, b, c, d = (fr(i[k]) for k in 'abcd')
+    return [_rat(a / c) + _rat(b / d) * I]
+
+
+def _arg_rule(i, slip=None):
+    z1 = _cis(1, _rat(q_frac(i['t1'])))
+    z2 = _cis(1, _rat(q_frac(i['t2']))) if i.get('t2') is not None else None
+    op = i['op']
+    if slip == 'unreduced':
+        raw = {'mul': q_frac(i['t1']) + q_frac(i.get('t2') or 0), 'pow': int(i.get('n') or 1) * q_frac(i['t1'])}[op]
+        return _rat(raw)
+    if slip == 'added':
+        v = z1 * z2
+    elif slip == 'z1':
+        v = z1
+    else:
+        v = {'mul': lambda: z1 * z2, 'div': lambda: z1 / z2, 'inv': lambda: 1 / z1, 'conj': lambda: sympy.conjugate(z1),
+             'pow': lambda: z1 ** int(i['n'])}[op]()
+    return _rat(_arg_pi(sympy.nsimplify(sympy.expand(sympy.radsimp(v)))))
+
+
+@solver('m67_cplx_arg_rule')
+def _cplx_arg_rule(op, t1, t2=None, n=None):
+    return [F(str(_arg_rule({'op': op, 't1': t1, 't2': t2, 'n': n})))]
+
+
+@typed_slip('k67.arg_not_reduced', 'm67_cplx_arg_rule')
+def _slip_arg_unreduced(i):
+    return [_arg_rule(i, 'unreduced')]
+
+
+@typed_slip('k67.exp_quot_add', 'm67_cplx_arg_rule')
+def _slip_arg_added(i):
+    return [_arg_rule(i, 'added')]
+
+
+@typed_slip('k67.arg_sign_kept', 'm67_cplx_arg_rule')
+@typed_slip('k67.power_arg_not_multiplied', 'm67_cplx_arg_rule')
+def _slip_arg_z1(i):
+    return [_arg_rule(i, 'z1')]
+
+
+def _in_half_plane(w):
+    t = float(sympy.N(sympy.arg(w) / PI))
+    return -0.5 + 1e-12 < t <= 0.5 + 1e-12
+
+
+@solver('m67_sqroot_exp')
+def _sqroot_exp(R, t):
+    a = int(R) * sympy.exp(I * PI * _rat(q_frac(t)))
+    w = sympy.sqrt(int(R)) * sympy.exp(I * PI * _rat(q_frac(t)) / 2)
+    if not _in_half_plane(w):
+        w = -w
+    if abs(complex(sympy.N(w ** 2 - a))) > 1e-9 or not _in_half_plane(w):
+        raise core.Cannot('no square root in the half-plane')
+    return [value_pick(w, 'the square root', test_form=exp_form)]
+
+
+@typed_slip('k67.sqroot_arg_not_halved', 'm67_sqroot_exp')
+def _slip_sqroot_arg(i):
+    return [sympy.sqrt(int(i['R'])) * sympy.exp(I * PI * _rat(q_frac(i['t'])))]
+
+
+@typed_slip('k67.sqroot_mod_halved', 'm67_sqroot_exp')
+def _slip_sqroot_mod(i):
+    return [sympy.Rational(int(i['R']), 2) * sympy.exp(I * PI * _rat(q_frac(i['t'])) / 2)]
+
+
+_EXP_OPT = re.compile(r'^(?P<r>\d*)e\^(?P<s>-?)i(?:π|\((?P<k>\d*)π\)/\((?P<d>\d+)\))$')
+
+
+def exp_option_value(text):
+    """r·e^{iθ} from an option written in TeX (plain text: 2e^-i(π)/(3), e^iπ)."""
+    t = _plain(str(text)).replace(' ', '')
+    m = _EXP_OPT.match(t)
+    if not m:
+        raise core.Cannot(f'not an exponential form: {text!r}')
+    r = int(m.group('r')) if m.group('r') else 1
+    if m.group('d') is None:
+        theta = sympy.Integer(1)
+    else:
+        theta = sympy.Rational(int(m.group('k') or 1), int(m.group('d')))
+    if m.group('s'):
+        theta = -theta
+    return r * sympy.exp(I * PI * theta)
+
+
+@solver('m67_unity_which')
+def _unity_which(n, k):
+    n = int(n)
+
+    def test(text):
+        try:
+            v = exp_option_value(text)
+        except core.Cannot:
+            return False
+        return abs(complex(sympy.N(v ** n - 1))) < 1e-9
+    return [core.Pick(test, f'a solution of z^{n} = 1')]
+
+
+def _roots(n, R, phi):
+    """The n solutions of zⁿ = R·e^{iφπ}: modulus the nth root of R, arguments (φ + 2k)π/n, each checked."""
+    n, R, phi = int(n), int(R), _rat(q_frac(phi))
+    a = R * sympy.exp(I * PI * phi)
+    out = []
+    for k in range(n):
+        z = sympy.root(R, n) * sympy.exp(I * PI * (phi + 2 * k) / n)
+        if abs(complex(sympy.N(z ** n - a))) > 1e-9:
+            raise core.Cannot('a root does not check')
+        out.append(z)
+    return out
+
+
+@solver('m67_root_solve')
+def _root_solve(n, R, phi, lo, hi):
+    lo_, hi_ = float(q_frac(lo)), float(q_frac(hi))
+    inside = [z for z in _roots(n, R, phi) if lo_ - 1e-12 <= float(sympy.N(sympy.arg(z) / PI)) < hi_ - 1e-12]
+    if len(inside) != 1:
+        raise core.Cannot(f'{len(inside)} solutions in the interval')
+    return [value_pick(inside[0], 'the solution in the interval', test_form=exp_form)]
+
+
+@typed_slip('k67.root_mod_unchanged', 'm67_root_solve')
+def _slip_root_solve_mod(i):
+    lo_, hi_ = float(q_frac(i['lo'])), float(q_frac(i['hi']))
+    z = next(z for z in _roots(i['n'], i['R'], i['phi']) if lo_ - 1e-12 <= float(sympy.N(sympy.arg(z) / PI)) < hi_)
+    return [int(i['R']) * z / sympy.Abs(z)]
+
+
+@typed_slip('k67.root_first_solution', 'm67_root_solve')
+def _slip_root_first(i):
+    return [_roots(i['n'], i['R'], i['phi'])[0]]
+
+
+@solver('m67_root_angle')
+def _root_angle(n, R, phi, ask):
+    n = int(n)
+    _roots(n, R, phi)                                         # the roots exist and are listed as given
+    if ask == 'gap':
+        return [F(2, n)]                                      # neighbours on the circle: a full turn shared n ways
+    return [F(str(sympy.nsimplify(q_frac(phi) / n)))]
+
+
+@typed_slip('k67.unity_forgot_2', 'm67_root_angle')
+def _slip_root_gap(i):
+    return [sympy.Rational(1, int(i['n']))]
+
+
+@typed_slip('k67.root_arg_not_divided', 'm67_root_angle')
+def _slip_root_not_divided(i):
+    return [_rat(q_frac(i['phi']))]
+
+
+def _shifted(i):
+    c = read_value(str(i['c']))
+    ws = _roots(i['n'], i['R'], i['phi'])
+    zs = [sympy.expand(c + sympy.expand_complex(w)) for w in ws]
+    best = max(range(len(zs)), key=lambda j: float(sympy.N(sympy.re(zs[j]))))
+    tops = [j for j in range(len(zs)) if abs(float(sympy.N(sympy.re(zs[j] - zs[best])))) < 1e-9]
+    if len(tops) != 1:
+        raise core.Cannot('two solutions share the largest real part')
+    return zs[best], sympy.expand_complex(ws[best])
+
+
+@solver('m67_root_shift')
+def _root_shift(n, R, phi, c):
+    return [value_pick(_shifted({'n': n, 'R': R, 'phi': phi, 'c': c})[0], 'the solution', test_form=alg_form)]
+
+
+@typed_slip('k67.shift_forgotten', 'm67_root_shift')
+def _slip_shift(i):
+    return [_shifted(i)[1]]
+
+
+def _rank(i):
+    value = F(i['value'])
+    if i.get('u1') is not None:
+        n = (value - F(i['u1'])) / F(i['d']) + 1
+    else:
+        d = (F(i['uq']) - F(i['up'])) / (int(i['q']) - int(i['p']))
+        n = int(i['p']) + (value - F(i['up'])) / d
+    if n.denominator != 1 or n < 1:
+        raise core.Cannot('not a term of the sequence')
+    return n
+
+
+@solver('m67_arith_rank')
+def _arith_rank(value, u1=None, d=None, p=None, up=None, q=None, uq=None):
+    return [_rank({'value': value, 'u1': u1, 'd': d, 'p': p, 'up': up, 'q': q, 'uq': uq})]
+
+
+@typed_slip('k67.arith_steps', 'm67_arith_rank')
+def _slip_rank(i):
+    return [_rat(_rank(i) - 1)]
+
+
+def seq_terms(i):
+    if i.get('terms') is not None:
+        return [q_frac(t) for t in str(i['terms']).split(',')]
+    form = i['form']
+    if form == 'lin':
+        return [F(i['a']) * n + F(i['b']) for n in range(1, 6)]
+    if form == 'geo':
+        return [F(i['c']) * q_frac(i['q']) ** n for n in range(1, 6)]
+    if form == 'square':
+        return [F(i['c']) * n * n + F(i['b']) for n in range(1, 6)]
+    if form == 'power_plus':
+        return [F(2) ** n + F(i['b']) for n in range(1, 6)]
+    raise core.Cannot(f'unknown form {form!r}')
+
+
+def seq_kind(terms):
+    diffs = {b - a for a, b in zip(terms, terms[1:])}
+    if len(diffs) == 1:
+        return 'arithmetic'
+    if all(t != 0 for t in terms) and len({b / a for a, b in zip(terms, terms[1:])}) == 1:
+        return 'geometric'
+    return 'neither'
+
+
+@solver('m67_seq_type')
+def _seq_type(terms=None, form=None, a=None, b=None, c=None, q=None):
+    kind = seq_kind(seq_terms({'terms': terms, 'form': form, 'a': a, 'b': b, 'c': c, 'q': q}))
+    return [core.Pick(lambda t, k=kind: core.norm_text(_plain(str(t))) == k, kind)]
+
+
+def _threshold(i):
+    c0, t, target = q_frac(i['c0']), q_frac(i['t']), q_frac(i['target'])
+    qf = 1 + t / 100 if i['kind'] == 'grow' else 1 - t / 100
+    n, v = 0, c0
+    while (v < target) if i['kind'] == 'grow' else (v >= target):
+        n, v = n + 1, v * qf
+        if n > 1000:
+            raise core.Cannot('never reached')
+    return n, math.log(float(target / c0)) / math.log(float(qf))
+
+
+@solver('m67_seq_threshold')
+def _seq_threshold(kind, c0, t, target):
+    return [F(_threshold({'kind': kind, 'c0': c0, 't': t, 'target': target})[0])]
+
+
+@typed_slip('k67.threshold_not_rounded_up', 'm67_seq_threshold')
+def _slip_threshold(i):
+    return [sympy.Integer(math.floor(_threshold(i)[1]))]
+
+
+def interest_kind(values):
+    v = [q_frac(x) for x in str(values).split(',')]
+    if len({b - a for a, b in zip(v, v[1:])}) == 1:
+        return 'simple'
+    if len({b / a for a, b in zip(v, v[1:])}) == 1:
+        return 'compound'
+    return 'neither'
+
+
+@solver('m67_simple_compound')
+def _simple_compound(values):
+    kind = interest_kind(values)
+    return [core.Pick(lambda t, k=kind: core.norm_text(_plain(str(t))).startswith(k), kind)]
+
+
+_SIGMA = re.compile(r'sum_\s*k\s*=\s*(-?\d+)\s*\^\s*(-?\d+)\s*(.+)$')
+_LIN = re.compile(r'^\((-?\d*)k([+-]\d+)?\)$')
+_GEO = re.compile(r'^(?:(\d+)·)?(\d+)\^k$')
+
+
+def sigma_terms(text):
+    """The terms of a Σ option: Σ from k = p to m of (ak + b) or c·q^k."""
+    t = _plain(str(text))
+    m = _SIGMA.search(t)
+    if not m:
+        raise core.Cannot(f'not a sum: {text!r}')
+    p, top = int(m.group(1)), int(m.group(2))
+    body = m.group(3).replace(' ', '')
+    lin, geo = _LIN.match(body), _GEO.match(body)
+    if lin:
+        a = int(lin.group(1)) if lin.group(1) not in ('', '-') else (-1 if lin.group(1) == '-' else 1)
+        b = int(lin.group(2) or 0)
+        return [a * k + b for k in range(p, top + 1)]
+    if geo:
+        c, q = int(geo.group(1) or 1), int(geo.group(2))
+        return [c * q ** k for k in range(p, top + 1)]
+    raise core.Cannot(f'unknown general term: {body!r}')
+
+
+@solver('m67_sigma_read')
+def _sigma_read(terms):
+    want = [int(x) for x in str(terms).split(',')]
+
+    def test(text):
+        try:
+            return sigma_terms(text) == want
+        except core.Cannot:
+            return False
+    return [core.Pick(test, 'the sum of the written terms')]
+
+
+_KIND = re.compile(r'(arithmetic|geometric) sum: first term ([\d.]+), (difference|ratio) ([\d.]+)')
+
+
+def kind_of(text):
+    m = _KIND.search(core.norm_text(_plain(str(text))))
+    if not m:
+        raise core.Cannot(f'not a kind of sum: {text!r}')
+    return m.group(1), q_frac(m.group(2)), q_frac(m.group(4))
+
+
+def sum_kind_want(i):
+    if i['form'] == 'fixed':                                 # the same amount added: a constant difference
+        return 'arithmetic', q_frac(i['u1']), q_frac(i['step'])
+    return 'geometric', q_frac(i['u1']), 1 + q_frac(i['p']) / 100   # the same percentage: a constant ratio
+
+
+@solver('m67_sum_kind')
+def _sum_kind(form, u1, n, step=None, p=None):
+    want = sum_kind_want({'form': form, 'u1': u1, 'step': step, 'p': p})
+
+    def test(text):
+        try:
+            return kind_of(text) == want
+        except core.Cannot:
+            return False
+    return [core.Pick(test, 'the kind of sum')]
+
+
+def _find_n(i):
+    target, a = q_frac(i['target']), q_frac(i['a'])
+    total, n = F(0), 0
+    while total <= target:
+        n += 1
+        total += a + (n - 1) * q_frac(i['d']) if i['kind'] == 'arith' else a * q_frac(i['q']) ** (n - 1)
+        if n > 10000:
+            raise core.Cannot('never passes')
+    return n
+
+
+@solver('m67_sum_find_n')
+def _sum_find_n(kind, a, target, d=None, q=None):
+    return [F(_find_n({'kind': kind, 'a': a, 'target': target, 'd': d, 'q': q}))]
+
+
+@typed_slip('k67.threshold_not_rounded_up', 'm67_sum_find_n')
+def _slip_find_n(i):
+    return [sympy.Integer(_find_n(i) - 1)]

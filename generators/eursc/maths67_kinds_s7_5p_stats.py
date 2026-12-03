@@ -505,7 +505,7 @@ def nd_exponential(tier):
         value = sp.exp(-_R(lam * a)) - sp.exp(-_R(lam * b))
         what = rf"P({a} < X < {b})"
         slip = 1 - value
-        s = rf"\({what} = P(X>{a})-P(X>{b}) = {tex(value)}\)."
+        s = rf"\({what} = P(X>{a})-P(X>{b})\) \(= e^{{-{_dec(lam * a)}}}-e^{{-{_dec(lam * b)}}}\)."
         record('m67_nd_exponential', form=form, lam=frac_key(lam), a=a, b=b)
     else:
         value = sp.log(2) / _R(lam)
@@ -540,3 +540,514 @@ def nd_fit_data(tier):
     record('m67_nd_fit', xbar=_dec(xbar), s=_dec(s_), c=_dec(c), above=int(above))
     return practice(q, s, "Model the data with N(x̄, s²) and use the normal cumulative distribution.", 1, key_,
                     atype='rounded', fmt='e.g. 0.0668', answer_slips=_slips((_sig3_key(1 - p)[0], 'k67.normal_wrong_tail')))
+
+
+# =====================================================================================================================
+# Phase 2b: the second-wave kinds of the three 5P statistics lessons
+# =====================================================================================================================
+
+def _fixed(texts, correct, notes):
+    """Options in the given order with the key's letter; notes {text: id} on the wrong ones."""
+    letters = 'ABCDEF'
+    option_notes.register({t: n for t, n in notes.items() if t != correct and t in texts})
+    return [f'{letters[i]}  {t}' for i, t in enumerate(texts)], letters[texts.index(correct)]
+
+
+def _lsq_r(P):
+    """(m, p, r) of the least squares line of y on x."""
+    n = len(P)
+    gx, gy = sum(x for x, _ in P) / n, sum(y for _, y in P) / n
+    sxy = sum((x - gx) * (y - gy) for x, y in P)
+    sxx = sum((x - gx) ** 2 for x, _ in P)
+    syy = sum((y - gy) ** 2 for _, y in P)
+    m = sxy / sxx
+    return m, gy - m * gx, float(sxy) / math.sqrt(float(sxx * syy)), sxy / syy, gx - sxy / syy * gy
+
+
+@practice_kind('K176')
+def bv_gdc_line(tier):
+    n = random.choice((5, 6)) if tier == I_ else random.choice((6, 7))
+    while True:
+        xs = sorted(random.sample(range(1, 16), n))
+        m0 = random.choice((F(3, 2), F(2), F(5, 2), F(3), F(-3, 2), F(-2), F(-5, 2), F(4)))
+        p0 = random.randint(5, 20) if m0 > 0 else random.randint(45, 60)
+        ys = [int(m0 * x + p0 + random.randint(-4, 4)) for x in xs]
+        if min(ys) < 1:
+            continue
+        P = [(F(x), F(y)) for x, y in zip(xs, ys)]
+        m, p, r, m_swap, p_swap = _lsq_r(P)
+        if abs(p) >= 1 and abs(m) >= F(1, 5) and 0.6 <= abs(r) <= 0.995:
+            break
+    ask = random.choice(('m', 'p')) if tier == I_ else random.choice(('p', 'r'))
+    value = {'m': m, 'p': p, 'r': r}[ask]
+    k, text = _sig3_key(value)
+    what = {'m': r'the slope \(m\)', 'p': r'the intercept \(p\)', 'r': r"Pearson's correlation coefficient \(r\)"}[ask]
+    table = table_html([('\\(x\\)',) + tuple(xs), ('\\(y\\)',) + tuple(ys)])
+    q = (rf"Use your calculator: the least squares line of \(y\) on \(x\) for these data is \(y = mx+p\). Find {what}, "
+         rf"to 3 significant figures.{table}")
+    s = (rf"Enter the \(x\)-values in the first list and the \(y\)-values in the second, then use linear regression: "
+         rf"\(m\approx {sig3(m)}\), \(p\approx {sig3(p)}\) and \(r\approx {sig3(r)}\). So {what} \(\approx {text}\).")
+    record('m67_bv_gdc_line', pts=_pts_str(P), ask=ask)
+    slips = {'m': (_sig3_key(m_swap)[0], 'k67.gdc_lists_swapped'), 'p': (_sig3_key(p_swap)[0], 'k67.gdc_lists_swapped'),
+             'r': (_sig3_key(r * r)[0], 'k67.r_squared_given')}[ask]
+    return practice(q, s, "Use the linear regression of your calculator, with the x-values in the first list.", 1, k,
+                    atype='rounded', fmt='e.g. 2.47', answer_slips=_slips(slips))
+
+
+def _corr5(strength, direction):
+    return f'{strength.capitalize()} {direction} linear correlation'
+
+
+def _corr5_options(strength, direction, extra=None):
+    """The key, the other direction (same strength) and the other strengths (same direction), with notes."""
+    right = _corr5(strength, direction)
+    other_dir = 'negative' if direction == 'positive' else 'positive'
+    notes = {_corr5(strength, other_dir): 'k67.correlation_direction'}
+    for s_ in ('strong', 'moderate', 'weak'):
+        if s_ != strength:
+            notes[_corr5(s_, direction)] = 'k67.correlation_strength'
+    for t, n_ in (extra or {}).items():
+        if t != right:
+            notes[t] = n_
+    texts = [right] + [t for t in notes if t != right]
+    order = {'Strong': 0, 'Moderate': 1, 'Weak': 2}
+    texts.sort(key=lambda t: (t.split()[1], order[t.split()[0]]))
+    return _fixed(texts, right, notes)
+
+
+def _strength5(r):
+    a = abs(r)
+    return 'strong' if a > 0.8 else ('moderate' if a >= 0.5 else 'weak')
+
+
+@mcq_kind('K178')
+def bv_describe_r(tier):
+    sign = random.choice((1, -1))
+    direction = 'positive' if sign > 0 else 'negative'
+    if tier == F_:
+        a = random.choice((F(random.randint(85, 98), 100), F(random.randint(55, 75), 100), F(random.randint(12, 42), 100)))
+        r = sign * a
+        o, letter = _corr5_options(_strength5(float(r)), direction)
+        q = rf"For a data set, Pearson's correlation coefficient is \(r = {_dec(r)}\). Describe the correlation."
+        rel = '>' if sign > 0 else r'\lt'
+        s = (rf"\(r {rel} 0\): the correlation is {direction}. \(|r| = {_dec(a)}\) is "
+             + {'strong': 'above 0.8: strong', 'moderate': 'between 0.5 and 0.8: moderate',
+                'weak': 'below 0.5: weak'}[_strength5(float(r))] + rf". Answer: <strong>{letter}</strong>")
+        record('m67_bv_describe_r', form='r', r=_dec(r))
+        return q, s, "The sign of r gives the direction; |r| > 0.8 strong, 0.5 to 0.8 moderate, below 0.5 weak.", 1, o, letter
+    while True:
+        sx, sy = random.choice((2, 3, 4, 5)), random.choice((2, 3, 4, 5, 6, 10))
+        a = F(random.choice((95, 90, 85, 75, 70, 65, 60, 40, 30, 25)), 100)
+        r = sign * a
+        sxy = r * sx * sy
+        if sx != sy and sxy.denominator in (1, 2, 4, 5, 10, 20, 25, 50, 100):
+            break
+    strength = _strength5(float(r))
+    slip_r = sxy / (sx * sx * sy * sy)
+    extra = {_corr5(_strength5(float(slip_r)), direction): 'k67.r_variances_not_rooted'}
+    o, letter = _corr5_options(strength, direction, extra)
+    q = (rf"For a data set, \(s_x^2 = {sx * sx}\), \(s_y^2 = {sy * sy}\) and \(s_{{xy}} = {_dec(sxy)}\). Find \(r\) and "
+         rf"describe the correlation.")
+    s = (rf"\(r = \dfrac{{s_{{xy}}}}{{s_x\,s_y}} = \dfrac{{{_dec(sxy)}}}{{{sx}\times {sy}}} = {_dec(r)}\): the correlation "
+         rf"is {direction}, and \(|r| = {_dec(a)}\) makes it {strength}. Answer: <strong>{letter}</strong>")
+    record('m67_bv_describe_r', form='summary', sxy=_dec(sxy), sx2=sx * sx, sy2=sy * sy)
+    return q, s, "r = s_xy / (s_x s_y): take the square roots of the variances first.", 1, o, letter
+
+
+_IE_CONTEXTS = (
+    # (sentence with {lo} {hi} {r} {x0}, sign of r, x range choices, unit step)
+    ("For cars aged from {lo} to {hi} years, the least squares line of the price \\(y\\) (thousand €) on the age \\(x\\) "
+     "(years) has \\(r = {r}\\). The line is used to estimate the price of a car aged {x0} years.", -1, ((1, 8), (2, 10))),
+    ("For pupils who studied from {lo} to {hi} hours, the least squares line of the test mark \\(y\\) on the hours of study "
+     "\\(x\\) has \\(r = {r}\\). The line is used to estimate the mark of a pupil who studied {x0} hours.", 1, ((2, 12), (1, 9))),
+    ("For winter days with a mean temperature from {lo} to {hi} °C, the least squares line of the energy used \\(y\\) (kWh) "
+     "on the temperature \\(x\\) has \\(r = {r}\\). The line is used to estimate the energy used on a day at {x0} °C.", -1,
+     ((2, 11), (3, 12))),
+    ("For trees from {lo} to {hi} years old, the least squares line of the height \\(y\\) (m) on the age \\(x\\) (years) "
+     "has \\(r = {r}\\). The line is used to estimate the height of a tree aged {x0} years.", 1, ((5, 20), (4, 16))),
+)
+_IE_IN_OK = 'An interpolation: reliable, as the correlation is strong'
+_IE_IN_NO = 'An interpolation: not reliable, as the correlation is weak'
+_IE_EX = 'An extrapolation: less reliable, as the trend may not go on'
+_IE_EX_OK = 'An extrapolation: reliable, as the correlation is strong'
+
+
+@mcq_kind('K181')
+def bv_inter_extra(tier):
+    sentence, sign, ranges = random.choice(_IE_CONTEXTS)
+    lo, hi = random.choice(ranges)
+    strong = True if tier == F_ else random.choice((True, True, False))
+    a = F(random.randint(85, 98), 100) if strong else F(random.randint(15, 42), 100)
+    r = sign * a
+    inside = random.choice((True, False))
+    if inside:
+        x0 = random.choice([F(v, 2) for v in range(2 * lo + 1, 2 * hi)])
+    elif tier == F_:
+        x0 = F(hi + random.randint(10, 20))
+    else:
+        x0 = F(hi + random.randint(2, 4)) if random.random() < 0.7 or lo <= 2 else F(lo - random.randint(1, lo - 1))
+    q = sentence.format(lo=lo, hi=hi, r=_dec(r), x0=_dec(x0)) + ' Which statement is right?'
+    texts = [_IE_IN_OK, _IE_IN_NO, _IE_EX, _IE_EX_OK]
+    if inside:
+        right = _IE_IN_OK if strong else _IE_IN_NO
+        notes = {_IE_IN_NO if strong else _IE_IN_OK: 'k67.reliability_from_r', _IE_EX: 'k67.inside_outside',
+                 _IE_EX_OK: 'k67.inside_outside'}
+    else:
+        right = _IE_EX
+        notes = {_IE_IN_OK: 'k67.inside_outside', _IE_IN_NO: 'k67.inside_outside', _IE_EX_OK: 'k67.extrapolation_trusted'}
+    o, letter = _fixed(texts, right, notes)
+    where = (rf"{_dec(x0)} is inside the range of the data, from {lo} to {hi}: an interpolation" if inside else
+             rf"{_dec(x0)} is outside the range of the data, from {lo} to {hi}: an extrapolation")
+    trust = ((r", reliable as \(|r| = " + _dec(a) + r"\) is close to 1" if strong else
+              r", not reliable as \(|r| = " + _dec(a) + r"\) is small: the points are far from the line")
+             if inside else ", which assumes that the trend goes on outside the data: less reliable, however strong the "
+                            "correlation")
+    s = f"{where}{trust}. Answer: <strong>{letter}</strong>"
+    record('m67_bv_inter_extra', lo=lo, hi=hi, x0=_dec(x0), r=_dec(r))
+    return q, s, 'Inside the range of the data: interpolation; outside it: extrapolation.', 1, o, letter
+
+
+def _mixed_tex(a, c, v='x'):
+    """(v² + cv)/(a² + ca) as one fraction."""
+    return rf"\dfrac{{{v}^2+{'' if c == 1 else c}{v}}}{{{a * a + c * a}}}"
+
+
+@practice_kind('K186')
+def cd_density_from_cdf(tier):
+    X = sp.Symbol('x', real=True)
+    t = sp.Symbol('t', real=True)
+    way = random.choice(('f_from_F', 'F_from_f'))
+    if way == 'f_from_F':
+        if tier == I_:
+            a, n = random.choice((2, 3, 4, 5)), random.choice((2, 3))
+            Fx = X ** n / a ** n
+            rec = {'form': 'power', 'a': a, 'n': n}
+        else:
+            a, c = random.choice((2, 3, 4)), random.choice((1, 2, 3))
+            Fx = (X ** 2 + c * X) / (a * a + c * a)
+            rec = {'form': 'mixed', 'a': a, 'c': c}
+        f = sp.diff(Fx, X)
+        F_tex = tex(Fx) if rec['form'] == 'power' else _mixed_tex(a, c)
+        q = (rf"The cumulative distribution function of \(X\) is \(F(x) = {F_tex}\) for \(0\leq x\leq {a}\) (0 before, "
+             rf"1 after). Find the probability density function \(f(x)\) for \(0\leq x\leq {a}\).")
+        s = rf"\(f(x) = F'(x) = {tex(f)}\) on \([0,\,{a}]\), and 0 elsewhere."
+        record('m67_cd_density_cdf', way=way, **rec)
+        slip = sp.integrate(Fx.subs(X, t), (t, 0, X))
+        return practice(q, s, "f is the derivative of F.", 1, key(f), atype='expression', fmt='e.g. 2x/9',
+                        answer_slips=_slips((key(sp.expand(slip)), 'k67.cdf_integrated')))
+    form = 'kx' if tier == I_ else random.choice(('kx2', 'k_a_minus_x'))
+    a = random.choice((2, 3, 4))
+    k = _k_for(form, a)
+    g, _ = _density(form, a)
+    f = sp.expand(k * g)
+    Fx = sp.expand(sp.integrate(f.subs(X, t), (t, 0, X)))
+    q = (rf"\(X\) has the density {_f_tex(f, a)}. Find its cumulative distribution function \(F(x)\) for "
+         rf"\(0\leq x\leq {a}\).")
+    s = (rf"\(F(x) = \displaystyle\int_0^x f(t)\,dt = {tex(Fx)}\) for \(0\leq x\leq {a}\) (0 before, 1 after). Check: "
+         rf"\(F({a}) = 1\).")
+    record('m67_cd_density_cdf', way=way, form=form, a=a)
+    slip = sp.diff(f, X)
+    return practice(q, s, "F(x) is the area under f from 0 to x.", 1, key(Fx), atype='expression', fmt='e.g. x²/9',
+                    answer_slips=_slips((key(slip), 'k67.cdf_differentiated')))
+
+
+@practice_kind('K187')
+def cd_median(tier):
+    X = sp.Symbol('x', real=True)
+    form = random.choice(('F_power', 'f_kx', 'f_a_minus_x', 'F_mixed'))
+    a = random.choice((2, 3, 4, 5, 6, 8)) if form != 'F_mixed' else random.choice((2, 3, 4))
+    c = random.choice((1, 2, 3)) if form == 'F_mixed' else None
+    if form == 'F_power':
+        Fx = X ** 2 / a ** 2
+        given = rf"The cumulative distribution function of \(X\) is \(F(x) = {tex(Fx)}\) for \(0\leq x\leq {a}\)."
+        how = ''
+    elif form == 'F_mixed':
+        Fx = (X ** 2 + c * X) / (a * a + c * a)
+        given = rf"The cumulative distribution function of \(X\) is \(F(x) = {_mixed_tex(a, c)}\) for \(0\leq x\leq {a}\)."
+        how = ''
+    else:
+        f = 2 * X / a ** 2 if form == 'f_kx' else 2 * (a - X) / sp.Integer(a) ** 2
+        Fx = sp.expand(sp.integrate(f, (X, 0, X)))
+        given = rf"\(X\) has the density {_f_tex(sp.expand(f), a)}."
+        how = rf"\(F(x) = \displaystyle\int_0^x f(t)\,dt = {tex(Fx)}\). "
+    roots = sp.solve(sp.Eq(Fx, sp.Rational(1, 2)), X)
+    inside = [v for v in roots if 0 <= v <= a]
+    outside = [v for v in roots if not 0 <= v <= a]
+    m = sp.radsimp(inside[0])
+    q = rf"{given} Find the median \(m\) of \(X\), as an exact value."
+    F_m = _mixed_tex(a, c, 'm') if form == 'F_mixed' else tex(Fx.subs(X, sp.Symbol('m')))
+    s = (rf"{how}The median solves \(F(m) = \tfrac12\): \({F_m} = \tfrac12\). Of its solutions only "
+         rf"\(m = {tex(sp.together(m))}\) is in \([0,\,{a}]\).")
+    record('m67_cd_median', form=form, a=a, **({'c': c} if c else {}))
+    mid = sp.Rational(a, 2)
+    slips = [(key(mid) if mid != m else None, 'k67.median_midpoint'),
+             (key(sp.radsimp(outside[0])) if outside else None, 'k67.median_root_outside')]
+    return practice(q, s, "The median m solves F(m) = 1/2, with m in the interval.", 1, key(m), atype='exact_value',
+                    fmt='e.g. 3√2/2', answer_slips=_slips(*slips))
+
+
+@practice_kind('K190')
+def cd_uniform(tier):
+    a = random.randint(-2, 6)
+    b = a + random.choice((2, 3, 4, 5, 6, 8, 10))
+    ask = random.choice(('between', 'mean')) if tier == F_ else random.choice(('variance', 'above', 'below', 'between'))
+    w = F(b - a)
+    q0 = rf"\(X\) is uniform on \([{a},\,{b}]\)."
+    if ask == 'mean':
+        value, slip = F(a + b, 2), (w / 2 if a != 0 else None, 'k67.uniform_mean_width')
+        q = rf"{q0} Find \(E(X)\)."
+        s = rf"The density is constant, so \(E(X)\) is the middle of the interval: \(\dfrac{{{a}+{b}}}{{2}} = {frac_tex(value)}\)."
+        s = s.replace('+-', '-')
+        record('m67_cd_uniform', a=a, b=b, ask=ask)
+    elif ask == 'variance':
+        value, slip = w * w / 12, (w / 12, 'k67.uniform_var_not_squared')
+        q = rf"{q0} Find \(\text{{Var}}(X)\)."
+        s = rf"\(\text{{Var}}(X) = \dfrac{{(b-a)^2}}{{12}} = \dfrac{{{b - a}^2}}{{12}} = {frac_tex(value)}\)."
+        record('m67_cd_uniform', a=a, b=b, ask=ask)
+    else:
+        step = F(1) if tier == F_ and w >= 4 else F(1, 2)
+        grid = [a + step * i for i in range(1, int(w / step))]
+        if ask == 'between':
+            c, d = sorted(random.sample(grid, 2))
+            what = rf"P({_dec(c)}\leq X\leq {_dec(d)})"
+        elif ask == 'above':
+            c, d = random.choice(grid), F(b)
+            what = rf"P(X>{_dec(c)})"
+        else:
+            c, d = F(a), random.choice(grid)
+            what = rf"P(X\leq {_dec(d)})"
+        value = (d - c) / w
+        slip = ((d - c) if w != 1 else None, 'k67.uniform_not_divided')
+        q = rf"{q0} Find \({what}\)."
+        s = (rf"The density is \(f(x) = {frac_tex(1 / w)}\) on \([{a},\,{b}]\): the area is a rectangle, "
+             rf"\(({_dec(d)}-{_dec(c)})\times {frac_tex(1 / w)} = {frac_tex(value)}\).").replace('--', '+')
+        record('m67_cd_uniform', a=a, b=b, ask=ask, c=_dec(c), d=_dec(d))
+    return practice(q, s, "f(x) = 1/(b − a) on [a, b]; E(X) = (a + b)/2 and Var(X) = (b − a)²/12.", 1, frac_key(value),
+                    atype='fraction', answer_slips=_slips((frac_key(slip[0]) if slip[0] is not None else None, slip[1])))
+
+
+def _inv_phi(p):
+    lo, hi = -10.0, 10.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if _phi(mid) < p else (lo, mid)
+    return (lo + hi) / 2
+
+
+_INV_P = (F(5, 100), F(10, 100), F(15, 100), F(20, 100), F(25, 100), F(30, 100), F(70, 100), F(75, 100), F(80, 100),
+          F(85, 100), F(90, 100), F(95, 100), F(975, 1000), F(99, 100))
+
+
+@practice_kind('K192')
+def nd_inverse(tier):
+    mu = random.choice((20, 50, 64, 75, 100, 120))
+    sd = random.choice((2, 3, 4, 5, 6, 8, 10, 12))
+    p = random.choice(_INV_P)
+    side = 'le' if tier == I_ else random.choice(('gt', 'gt', 'le'))
+    area = p if side == 'le' else 1 - p
+    z = _inv_phi(float(area))
+    value = mu + sd * z
+    k, text = _sig3_key(value)
+    cond = rf"P(X\leq a) = {_dec(p)}" if side == 'le' else rf"P(X>a) = {_dec(p)}"
+    q = rf"\(X\sim N({mu},\,{sd * sd})\). Find the value \(a\) with \({cond}\), to 3 significant figures."
+    s = (rf"\(\sigma = \sqrt{{{sd * sd}}} = {sd}\). " +
+         (rf"\(P(X>a) = {_dec(p)}\) means an area of \(1-{_dec(p)} = {_dec(area)}\) to the left of \(a\). " if side == 'gt'
+          else '') +
+         rf"The inverse normal of the calculator (area \({_dec(area)}\), mean \({mu}\), standard deviation \({sd}\)) gives "
+         rf"\(a\approx {text}\).")
+    record('m67_nd_inverse', mu=mu, var=sd * sd, p=_dec(p), side=side)
+    slips = [(_sig3_key(mu + sd * sd * z)[0], 'k67.normal_variance_as_sd')]
+    if side == 'gt':
+        slips.append((_sig3_key(mu + sd * _inv_phi(float(p)))[0], 'k67.inverse_area_above'))
+    return practice(q, s, "The inverse normal takes the area to the left of a; σ is the square root of the variance.", 1,
+                    k, atype='rounded', fmt='e.g. 56.6', answer_slips=_slips(*slips))
+
+
+_BOTH_P = (F(5, 100), F(10, 100), F(15, 100), F(20, 100), F(25, 100), F(30, 100))
+
+
+@practice_kind('K195')
+def nd_find_both(tier):
+    while True:
+        mu0 = random.choice((40, 50, 60, 80, 120, 150))
+        sd0 = random.choice((4, 5, 6, 8, 10, 12, 15))
+        p1, p2 = random.sample(_BOTH_P, 2)
+        x1 = round(mu0 + sd0 * _inv_phi(float(p1)))
+        x2 = round(mu0 + sd0 * _inv_phi(1 - float(p2)))
+        z1, z2 = _inv_phi(float(p1)), _inv_phi(1 - float(p2))
+        sd = (x2 - x1) / (z2 - z1)
+        mu = x1 - z1 * sd
+        if x2 - x1 >= 4:
+            break
+    want = random.choice(('sigma', 'mu'))
+    value = sd if want == 'sigma' else mu
+    k, text = _sig3_key(value)
+    q = (rf"\(X\sim N(\mu,\,\sigma^2)\), with \(P(X\lt {x1}) = {_dec(p1)}\) and \(P(X>{x2}) = {_dec(p2)}\). Find "
+         + (r"\(\sigma\)" if want == 'sigma' else r"\(\mu\)") + ", to 3 significant figures.")
+    s = (rf"The inverse normal of \(N(0,\,1)\): area \({_dec(p1)}\) gives \(z_1\approx {z1:.4f}\), and area "
+         rf"\(1-{_dec(p2)} = {_dec(1 - p2)}\) gives \(z_2\approx {z2:.4f}\). So \({x1} = \mu{z1:+.4f}\sigma\) and "
+         rf"\({x2} = \mu{z2:+.4f}\sigma\). Subtracting: \(\sigma = \dfrac{{{x2}-{x1}}}{{{z2:.4f}{-z1:+.4f}}}\approx "
+         rf"{sig3(sd)}\), then \(\mu = {x1}{-z1:+.4f}\sigma\approx {sig3(mu)}\).")
+    record('m67_nd_both', x1=x1, p1=_dec(p1), x2=x2, p2=_dec(p2), want=want)
+    if want == 'mu':
+        slip_mu = x1 + z1 * sd
+        slips = [(_sig3_key(slip_mu)[0] if slip_mu >= 1 else None, 'k67.normal_z_sign')]
+    else:
+        z2_slip = _inv_phi(float(p2))
+        sd_slip = (x2 - x1) / (z2_slip - z1) if z2_slip - z1 > 0.05 else None
+        slips = [(_sig3_key(sd_slip)[0] if sd_slip else None, 'k67.inverse_area_above')]
+    return practice(q, s, "Find both z-values, write x = μ + zσ twice and solve the two equations.", 1, k,
+                    atype='rounded', fmt='e.g. 10.3', answer_slips=_slips(*slips))
+
+
+def _p_tex(rel, k):
+    k = _dec(k)
+    return {'le': rf"\(P(Y\leq {k})\)", 'ge': rf"\(P(Y\geq {k})\)", 'lt': rf"\(P(Y\lt {k})\)", 'gt': rf"\(P(Y>{k})\)",
+            'eq': rf"\(P(Y = {k})\)"}[rel]
+
+
+def _p_between(lo, hi):
+    return rf"\(P({_dec(lo)}\leq Y\leq {_dec(hi)})\)"
+
+
+_CONT_B = ((100, F(3, 10)), (80, F(2, 5)), (200, F(1, 10)), (150, F(1, 5)), (60, F(1, 2)), (120, F(1, 4)), (90, F(1, 2)))
+
+
+@mcq_kind('K197')
+def nd_continuity(tier):
+    n, p = random.choice(_CONT_B)
+    mu, var = n * p, n * p * (1 - p)
+    k = int(mu) + random.choice((-6, -5, -4, -3, -2, 2, 3, 4, 5, 6))
+    rel = random.choice(('le', 'ge')) if tier == I_ else random.choice(('lt', 'gt', 'eq'))
+    h = F(1, 2)
+    if rel == 'le':
+        right, notes = _p_tex('le', k + h), {_p_tex('le', k - h): 'k67.continuity_wrong_way',
+                                             _p_tex('le', k): 'k67.continuity_missing',
+                                             _p_between(k - h, k + h): 'k67.continuity_interval'}
+    elif rel == 'ge':
+        right, notes = _p_tex('ge', k - h), {_p_tex('ge', k + h): 'k67.continuity_wrong_way',
+                                             _p_tex('ge', k): 'k67.continuity_missing',
+                                             _p_between(k - h, k + h): 'k67.continuity_interval'}
+    elif rel == 'lt':
+        right, notes = _p_tex('le', k - h), {_p_tex('le', k + h): 'k67.continuity_strict',
+                                             _p_tex('le', k): 'k67.continuity_missing',
+                                             _p_between(k - h, k + h): 'k67.continuity_interval'}
+    elif rel == 'gt':
+        right, notes = _p_tex('ge', k + h), {_p_tex('ge', k - h): 'k67.continuity_strict',
+                                             _p_tex('ge', k): 'k67.continuity_missing',
+                                             _p_between(k - h, k + h): 'k67.continuity_interval'}
+    else:
+        right, notes = _p_between(k - h, k + h), {_p_tex('eq', k): 'k67.continuity_equal_zero',
+                                                  _p_tex('le', k + h): 'k67.continuity_cumulative',
+                                                  _p_between(k, k + 1): 'k67.continuity_whole_unit'}
+    texts = [right] + list(notes)
+    random.shuffle(texts)
+    o, letter = _fixed(texts, right, notes)
+    asked = {'le': rf"P(X\leq {k})", 'ge': rf"P(X\geq {k})", 'lt': rf"P(X\lt {k})", 'gt': rf"P(X>{k})",
+             'eq': rf"P(X = {k})"}[rel]
+    p_text = _dec(p)
+    q = (rf"\(X\sim B({n},\,{p_text})\) is approximated by \(Y\sim N({_dec(mu)},\,{_dec(var)})\). With the continuity "
+         rf"correction, which probability approximates \({asked}\)?")
+    why = {'le': rf"\(X\leq {k}\) keeps all of {k}, which stands for the interval up to \({_dec(k + h)}\)",
+           'ge': rf"\(X\geq {k}\) keeps all of {k}, which stands for the interval from \({_dec(k - h)}\)",
+           'lt': rf"\(X\lt {k}\) means \(X\leq {k - 1}\): it stops before {k}, at \({_dec(k - h)}\)",
+           'gt': rf"\(X>{k}\) means \(X\geq {k + 1}\): it starts after {k}, at \({_dec(k + h)}\)",
+           'eq': rf"the whole number {k} stands for the interval from \({_dec(k - h)}\) to \({_dec(k + h)}\)"}[rel]
+    s = f"Each whole number k stands for the interval from k − 0.5 to k + 0.5. Here {why}: {right}. Answer: <strong>{letter}</strong>"
+    record('m67_nd_continuity', n=n, p=p_text, k=k, rel=rel)
+    return q, s, 'Each whole number k stands for the interval from k − 0.5 to k + 0.5.', 1, o, letter
+
+
+# The histograms of K200: bar heights (shapes) with one roughly symmetric bell among them.
+def _bell(n):
+    c, s = (n - 1) / 2, random.uniform(1.1, 1.5)
+    top = random.randint(16, 22)
+    half = [max(1, round(top * math.exp(-((i - c) ** 2) / (2 * s * s)))) for i in range(n)]
+    return [h + (random.choice((0, 0, 1)) if 0 < i < n - 1 and h > 3 else 0) for i, h in enumerate(half)]
+
+
+def _skewed(n, right, mild):
+    peak = random.choice((1, 2)) if not mild else 2
+    top = random.randint(16, 22)
+    out = []
+    for i in range(n):
+        if i <= peak:
+            out.append(max(2, round(top * (0.45 + 0.55 * i / peak)) if peak else top))
+        else:
+            out.append(max(1, round(top * (0.62 if mild else 0.5) ** (i - peak))))
+    return out if right else out[::-1]
+
+
+def _two_peaks(n):
+    top = random.randint(14, 20)
+    a, b = random.choice(((1, n - 2), (2, n - 2), (1, n - 3)))
+    out = []
+    for i in range(n):
+        d = min(abs(i - a), abs(i - b))
+        out.append(max(2, round(top * (1, 0.55, 0.3, 0.2)[min(d, 3)])) + random.choice((0, 1)))
+    return out
+
+
+def _flat(n):
+    base = random.randint(9, 13)
+    return [base + random.choice((-1, 0, 1)) for _ in range(n)]
+
+
+def _skewness(h):
+    tot = sum(h)
+    mean = sum(i * v for i, v in enumerate(h)) / tot
+    m2 = sum((i - mean) ** 2 * v for i, v in enumerate(h)) / tot
+    m3 = sum((i - mean) ** 3 * v for i, v in enumerate(h)) / tot
+    return m3 / m2 ** 1.5
+
+
+def _histograms_svg(bars):
+    W, H, PW, PH, G = 440, 300, 200, 120, 20
+    out = []
+    for k, h in enumerate(bars):
+        ox, oy = 10 + (k % 2) * (PW + G), 22 + (k // 2) * (PH + 30)
+        bw = PW / len(h)
+        top = max(max(b) for b in bars)
+        rects = ''.join(
+            f'<rect x="{ox + i * bw:.1f}" y="{oy + PH - v / top * PH:.1f}" width="{bw:.1f}" height="{v / top * PH:.1f}" '
+            f'fill="#6aa9ad" stroke="#01696f" stroke-width="1"/>' for i, v in enumerate(h))
+        out.append(f'<text x="{ox + PW / 2:.0f}" y="{oy - 6}" font-size="13" font-weight="bold" text-anchor="middle" '
+                   f'fill="#333">Histogram {k + 1}</text>{rects}'
+                   f'<line x1="{ox}" y1="{oy + PH}" x2="{ox + PW}" y2="{oy + PH}" stroke="#333"/>')
+    return (f'<div style="text-align:center;margin:10px 0;"><svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+            f'style="background:#f9f8f5;border-radius:8px;display:block;margin:0 auto;max-width:100%;" role="img" '
+            f'aria-label="Four histograms numbered 1 to 4">{"".join(out)}</svg></div>')
+
+
+@mcq_kind('K200')
+def nd_histogram(tier):
+    n = random.choice((7, 9))
+    while True:
+        shapes = {'bell': _bell(n)}
+        if tier == F_:
+            others = random.sample(('skew_right', 'skew_left', 'two_peaks', 'flat'), 3)
+        else:
+            others = ['skew_right', 'skew_left', 'two_peaks']
+        for o_ in others:
+            shapes[o_] = {'skew_right': lambda: _skewed(n, True, tier != F_), 'skew_left': lambda: _skewed(n, False, tier != F_),
+                          'two_peaks': lambda: _two_peaks(n), 'flat': lambda: _flat(n)}[o_]()
+        if abs(_skewness(shapes['bell'])) < 0.1 and all(abs(_skewness(shapes[s_])) > 0.45 for s_ in shapes
+                                                       if s_.startswith('skew')):
+            break
+    order = random.sample(tuple(shapes), 4)
+    bars = [shapes[s_] for s_ in order]
+    svg = _histograms_svg(bars)
+    texts = [f'Histogram {i + 1}' for i in range(4)]
+    right = texts[order.index('bell')]
+    note_of = {'skew_right': 'k67.histogram_skewed', 'skew_left': 'k67.histogram_skewed',
+               'two_peaks': 'k67.histogram_two_peaks', 'flat': 'k67.histogram_flat'}
+    notes = {texts[i]: note_of[s_] for i, s_ in enumerate(order) if s_ != 'bell'}
+    o, letter = _fixed(texts, right, notes)
+    words = {'skew_right': 'is skewed (a long tail to the right)', 'skew_left': 'is skewed (a long tail to the left)',
+             'two_peaks': 'has two peaks', 'flat': 'is flat, with no peak'}
+    others_text = '; '.join(f'histogram {i + 1} {words[s_]}' for i, s_ in enumerate(order) if s_ != 'bell')
+    q = f"A normal curve is to be fitted to a data set. For which histogram is a normal model suitable?{svg}"
+    s = (f"A normal curve is symmetric, with one peak in the middle and low tails: {right.lower()} is. By contrast, "
+         f"{others_text}. Answer: <strong>{letter}</strong>")
+    record('m67_nd_histogram', **{f'h{i + 1}': ','.join(str(v) for v in b) for i, b in enumerate(bars)})
+    return q, s, 'Look for a histogram that is roughly symmetric, with one peak in the middle.', 1, o, letter

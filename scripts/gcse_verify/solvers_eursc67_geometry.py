@@ -386,3 +386,278 @@ def _da_angle_line_plane(d, **i):
 @typed_slip('k67.line_plane_normal_angle', 'm67_da_angle_line_plane')
 def _slip_angle_line_plane(i):
     return [sympy.Float(90 - _line_plane_angle(i), 30)]
+
+
+# =====================================================================================================================
+# Second wave (Phase 2b)
+# =====================================================================================================================
+
+from .latex import plain as _plain  # noqa: E402
+from .solvers_eursc67_read import tuple_of as _read_tuple  # noqa: E402
+from .solvers_eursc_maths67 import list_pick, plane_pick  # noqa: E402
+
+
+def option_point(text):
+    return M([sympy.nsimplify(x) for x in _read_tuple(_plain(str(text)).replace(' ', ''))])
+
+
+def _text_is(word):
+    return core.Pick(lambda t, w=word: core.norm_text(_plain(str(t))) == core.norm_text(w), word)
+
+
+@solver('m67_l3_unit')
+def _l3_unit(**i):
+    v = vec(i, 'v')
+    return [_pick(v / v.norm(), 'the unit vector')]
+
+
+@typed_slip('k67.unit_by_square', 'm67_l3_unit')
+def _slip_unit(i):
+    v = vec(i, 'v')
+    return [_pick(v / v.dot(v), 'divided by |v|^2')]
+
+
+def on_line(A, u, P):
+    t = sympy.Symbol('t')
+    return bool(sympy.solve(list(A + t * u - P), t, dict=True))
+
+
+@solver('m67_l3_on_line')
+def _l3_on_line(**i):
+    A, u = vec(i, 'a'), vec(i, 'u')
+
+    def test(text):
+        try:
+            return on_line(A, u, option_point(text))
+        except (core.Cannot, TypeError, ValueError):
+            return False
+    return [core.Pick(test, 'a point of the line')]
+
+
+@solver('m67_l3_two_points')
+def _l3_two_points(**i):
+    return [_pick(vec(i, 'b') - vec(i, 'a'), 'AB', direction=True)]
+
+
+@typed_slip('k67.direction_sum', 'm67_l3_two_points')
+def _slip_two_points(i):
+    return [_pick(vec(i, 'b') + vec(i, 'a'), 'A + B', direction=True)]
+
+
+def collinear_answer(i):
+    if i['form'] == 'points':
+        A, B, C = vec(i, 'a'), vec(i, 'b'), vec(i, 'c')
+        return 'They lie on one line' if all(x == 0 for x in (B - A).cross(C - A)) else 'They do not lie on one line'
+    A, u, B, v = vec(i, 'a'), vec(i, 'u'), vec(i, 'b'), vec(i, 'v')
+    if any(x != 0 for x in u.cross(v)):
+        return 'They are neither parallel nor the same'
+    return 'They are the same line' if all(x == 0 for x in (B - A).cross(u)) else 'They are parallel (and different)'
+
+
+@solver('m67_l3_collinear')
+def _l3_collinear(form, **i):
+    return [_text_is(collinear_answer(dict(i, form=form)))]
+
+
+def right_angle_answer(i):
+    P = {n: vec(i, n.lower()) for n in 'ABC'}
+    hits = [n for n in 'ABC' if (P[[m for m in 'ABC' if m != n][0]] - P[n]).dot(P[[m for m in 'ABC' if m != n][1]] - P[n]) == 0]
+    if len(hits) > 1:
+        raise core.Cannot('two right angles')
+    return f'The right angle is at {hits[0]}' if hits else 'There is no right angle'
+
+
+@solver('m67_l3_right_angle')
+def _l3_right_angle(**i):
+    return [_text_is(right_angle_answer(i))]
+
+
+def vp_answer(i):
+    u, v = vec(i, 'u'), vec(i, 'v')
+    if all(x == 0 for x in u.cross(v)):
+        return 'u and v are parallel (u × v = 0)'
+    if u.dot(v) == 0:
+        return 'u and v are perpendicular (u · v = 0)'
+    return 'u and v are neither parallel nor perpendicular'
+
+
+@solver('m67_vp_meaning')
+def _vp_meaning(form, **i):
+    if form == 'which':
+        return [_text_is(vp_answer(i))]
+    u, v = vec(i, 'u'), vec(i, 'v')
+
+    def test(text):
+        try:
+            w = option_point(text)
+        except (core.Cannot, TypeError, ValueError):
+            return False
+        return any(x != 0 for x in w) and w.dot(u) == 0 and w.dot(v) == 0
+    return [core.Pick(test, 'perpendicular to both')]
+
+
+@solver('m67_vp_height')
+def _vp_height(**i):
+    A, B, D = vec(i, 'a'), vec(i, 'b'), vec(i, 'd')
+    return [exact((B - A).cross(D - A).norm() / (B - A).norm(), 'the height')]
+
+
+@typed_slip('k67.height_area', 'm67_vp_height')
+def _slip_height(i):
+    A, B, D = vec(i, 'a'), vec(i, 'b'), vec(i, 'd')
+    return [(B - A).cross(D - A).norm()]
+
+
+def _triple(i):
+    A = vec(i, 'a')
+    return (vec(i, 'b') - A).cross(vec(i, 'c') - A).dot(vec(i, 'd') - A)
+
+
+@solver('m67_vp_volume')
+def _vp_volume(shape, **i):
+    t = abs(_triple(i))
+    return [exact(t if shape == 'box' else t / 6, 'the volume')]
+
+
+@typed_slip('k67.tetra_sixth', 'm67_vp_volume')
+def _slip_tetra(i):
+    return [abs(_triple(i))]
+
+
+@typed_slip('k67.volume_negative', 'm67_vp_volume')
+def _slip_vol_neg(i):
+    return [_triple(i)]
+
+
+@solver('m67_pl_normal')
+def _pl_normal(d, **i):
+    return [_pick(vec(i, 'n'), 'n', direction=True)]
+
+
+@typed_slip('k67.normal_missing_term', 'm67_pl_normal')
+def _slip_pl_normal(i):
+    n = vec(i, 'n')
+    return [_pick([x for x in n if x != 0] + [_r(i['d'])], 'the coefficients present and d', direction=True)]
+
+
+def _three_points(i, slip=False):
+    A, B, C = vec(i, 'a'), vec(i, 'b'), vec(i, 'c')
+    n = (B - A).cross(C - A)
+    if slip:
+        n = M([n[0], -n[1], n[2]])
+    return n, n.dot(A)
+
+
+@solver('m67_pl_three_points')
+def _pl_three_points(**i):
+    n, d = _three_points(i)
+    return [plane_pick(list(n) + [d], 'the plane')]
+
+
+@typed_slip('k67.cross_middle_sign', 'm67_pl_three_points')
+def _slip_three_points(i):
+    n, d = _three_points(i, slip=True)
+    return [plane_pick(list(n) + [d], 'the middle sign kept')]
+
+
+def _meet(i):
+    A, u, B, v = vec(i, 'a'), vec(i, 'u'), vec(i, 'b'), vec(i, 'v')
+    t, s = sympy.symbols('t s')
+    sol = sympy.solve(list(A + t * u - B - s * v), [t, s], dict=True)
+    if len(sol) != 1:
+        raise core.Cannot('the lines do not meet once')
+    return A, u, sol[0][t], sol[0][s]
+
+
+@solver('m67_pl_lines_meet')
+def _pl_lines_meet(**i):
+    A, u, t, _ = _meet(i)
+    return [_pick(A + t * u, 'the meeting point')]
+
+
+@typed_slip('k67.meet_wrong_parameter', 'm67_pl_lines_meet')
+def _slip_meet(i):
+    A, u, _, s = _meet(i)
+    return [_pick(A + s * u, 's put into the first line')]
+
+
+def relation_answer(i):
+    if i['form'] == 'line':
+        n, A, u, d = vec(i, 'n'), vec(i, 'a'), vec(i, 'u'), _r(i['d'])
+        if n.dot(u) != 0:
+            return 'The line meets the plane at one point'
+        return 'The line lies in the plane' if n.dot(A) == d else 'The line is parallel to the plane'
+    n, m, d, e = vec(i, 'n'), vec(i, 'm'), _r(i['d']), _r(i['e'])
+    if any(x != 0 for x in n.cross(m)):
+        return 'The planes meet in a line'
+    k = next(mm / nn for nn, mm in zip(n, m) if nn != 0)
+    return 'The planes are the same plane' if e == k * d else 'The planes are parallel (and different)'
+
+
+@solver('m67_pl_relation')
+def _pl_relation(form, **i):
+    return [_text_is(relation_answer(dict(i, form=form)))]
+
+
+def _reflection(i):
+    n, P, d = vec(i, 'n'), vec(i, 'p'), _r(i['d'])
+    k = (n.dot(P) - d) / n.dot(n)
+    H = P - k * n
+    return 2 * H - P, H
+
+
+@solver('m67_pl_reflection')
+def _pl_reflection(d, **i):
+    return [_pick(_reflection(dict(i, d=d))[0], "P'")]
+
+
+@typed_slip('k67.reflection_half', 'm67_pl_reflection')
+def _slip_reflection(i):
+    return [_pick(_reflection(i)[1], 'the projection H')]
+
+
+@solver('m67_da_parallel_lines')
+def _da_parallel_lines(**i):
+    A, u, B, v = vec(i, 'a'), vec(i, 'u'), vec(i, 'b'), vec(i, 'v')
+    if any(x != 0 for x in u.cross(v)):
+        raise core.Cannot('the lines are not parallel')
+    return [exact((B - A).cross(u).norm() / u.norm(), 'the distance')]
+
+
+@typed_slip('k67.parallel_lines_points', 'm67_da_parallel_lines')
+def _slip_parallel_lines(i):
+    return [(vec(i, 'b') - vec(i, 'a')).norm()]
+
+
+def pp_answer(i):
+    a, b = vec(i, 'a'), vec(i, 'b')
+    multiples = all(x == 0 for x in a.cross(b))
+    if i['form'] == 'line_plane':                 # b is the normal of the plane
+        if a.dot(b) == 0:
+            return 'Parallel'
+        return 'Perpendicular' if multiples else 'Neither'
+    if multiples:
+        return 'Parallel'
+    return 'Perpendicular' if a.dot(b) == 0 else 'Neither'
+
+
+@solver('m67_da_parallel_perp')
+def _da_parallel_perp(form, **i):
+    return [_text_is(pp_answer(dict(i, form=form)))]
+
+
+def _points_dist(i):
+    n, A, u = vec(i, 'n'), vec(i, 'a'), vec(i, 'u')
+    t = sympy.Symbol('t', real=True)
+    expr = (n.dot(A + t * u) - _r(i['d'])) / n.norm()
+    return sorted(sympy.solve(sympy.Eq(expr ** 2, _r(i['k']) ** 2), t), key=float)
+
+
+@solver('m67_da_points_dist')
+def _da_points_dist(k, d, **i):
+    return [list_pick(_points_dist(dict(i, k=k, d=d)), 'the two values of t')]
+
+
+@typed_slip('k67.distance_two_sides', 'm67_da_points_dist')
+def _slip_points_dist(i):
+    return [list_pick([t], 'one value only') for t in _points_dist(i)]

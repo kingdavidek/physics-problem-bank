@@ -342,3 +342,346 @@ def _nd_fit(xbar, s, c, above):
 def _slip_fit(i):
     z = (float(q_frac(i['c'])) - float(q_frac(i['xbar']))) / float(q_frac(i['s']))
     return [sympy.Float(Phi(z) if int(i['above']) else 1 - Phi(z), 30)]
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Phase 2b: the second-wave 5P statistics kinds
+# ---------------------------------------------------------------------------------------------------------------------
+
+import re  # noqa: E402
+
+from .latex import plain  # noqa: E402
+from .solvers_eursc_maths67 import function_pick  # noqa: E402
+
+
+def lsq_all(P):
+    """(m, p, r, slope of x on y, intercept of x on y) for the points P."""
+    m, p, gx, gy = lsq(P)
+    sxy = sum((x - gx) * (y - gy) for x, y in P)
+    sxx = sum((x - gx) ** 2 for x, _ in P)
+    syy = sum((y - gy) ** 2 for _, y in P)
+    r = float(sxy) / math.sqrt(float(sxx) * float(syy))
+    m_xy = sxy / syy
+    return m, p, r, m_xy, gx - m_xy * gy
+
+
+@solver('m67_bv_gdc_line')
+def _bv_gdc_line(pts, ask):
+    m, p, r, _, _ = lsq_all(_points(pts))
+    return [approx_sf({'m': m, 'p': p, 'r': r}[ask], 3)]
+
+
+@typed_slip('k67.gdc_lists_swapped', 'm67_bv_gdc_line')
+def _slip_gdc_swapped(i):
+    _, _, _, m_xy, p_xy = lsq_all(_points(i['pts']))
+    if i['ask'] not in ('m', 'p'):
+        raise core.Cannot('swapped lists keep r')
+    return [float(m_xy if i['ask'] == 'm' else p_xy)]
+
+
+@typed_slip('k67.r_squared_given', 'm67_bv_gdc_line')
+def _slip_gdc_r2(i):
+    return [lsq_all(_points(i['pts']))[2] ** 2]
+
+
+def bv_r(i):
+    """r from the recorded r, or r = s_xy / (s_x s_y) from the variances."""
+    if i['form'] == 'r':
+        return float(q_frac(i['r']))
+    return float(q_frac(i['sxy'])) / math.sqrt(float(q_frac(i['sx2'])) * float(q_frac(i['sy2'])))
+
+
+@solver('m67_bv_describe_r')
+def _bv_describe_r(form, r=None, sxy=None, sx2=None, sy2=None):
+    from .solvers_eursc67_3p_stats import classify, corr_pick
+    return [corr_pick(classify(bv_r({'form': form, 'r': r, 'sxy': sxy, 'sx2': sx2, 'sy2': sy2})), 'the correlation')]
+
+
+def ie_of(text):
+    """('interpolation' or 'extrapolation', reliable?) read from a statement."""
+    t = core.norm_text(plain(str(text)))
+    kinds = [w for w in ('interpolation', 'extrapolation') if w in t]
+    if len(kinds) != 1:
+        raise core.Cannot(f'not an estimate: {text!r}')
+    return kinds[0], not re.search(r'\b(not|less) reliable', t)
+
+
+def ie_want(i):
+    lo, hi, x0, r = q_frac(i['lo']), q_frac(i['hi']), q_frac(i['x0']), abs(float(q_frac(i['r'])))
+    if x0 in (lo, hi):
+        raise core.Cannot('the value is an end of the data')
+    if not lo < x0 < hi:
+        return 'extrapolation', False
+    if r > 0.8:
+        return 'interpolation', True
+    if r < 0.5:
+        return 'interpolation', False
+    raise core.Cannot('a moderate correlation')
+
+
+@solver('m67_bv_inter_extra')
+def _bv_inter_extra(lo, hi, x0, r):
+    want = ie_want({'lo': lo, 'hi': hi, 'x0': x0, 'r': r})
+
+    def test(text):
+        try:
+            return ie_of(text) == want
+        except core.Cannot:
+            return False
+    return [core.Pick(test, f'{want[0]}, reliable: {want[1]}')]
+
+
+def cdf_given(form, a, n=None, c=None):
+    a = sympy.Integer(int(a))
+    if form == 'power':
+        Fx = (X / a) ** int(n)
+    elif form == 'mixed':
+        c = sympy.Integer(int(c))
+        Fx = (X ** 2 + c * X) / (a ** 2 + c * a)
+    else:
+        raise core.Cannot(f'unknown F: {form}')
+    if Fx.subs(X, 0) != 0 or Fx.subs(X, a) != 1:
+        raise core.Cannot('not a cumulative distribution function')
+    return Fx
+
+
+def cdf_of(f):
+    t = sympy.Symbol('t', real=True)
+    return sympy.integrate(f.subs(X, t), (t, 0, X))
+
+
+@solver('m67_cd_density_cdf')
+def _cd_density_cdf(way, form, a, n=None, c=None):
+    if way == 'f_from_F':
+        return [function_pick(sympy.diff(cdf_given(form, a, n, c), X), "f = F'")]
+    return [function_pick(cdf_of(density(form, a)), 'F')]
+
+
+@typed_slip('k67.cdf_integrated', 'm67_cd_density_cdf')
+def _slip_cdf_integrated(i):
+    return [function_pick(cdf_of(cdf_given(i['form'], i['a'], i.get('n'), i.get('c'))), 'F integrated')]
+
+
+@typed_slip('k67.cdf_differentiated', 'm67_cd_density_cdf')
+def _slip_cdf_differentiated(i):
+    return [function_pick(sympy.diff(density(i['form'], i['a']), X), 'f differentiated')]
+
+
+def _median_cdf(form, a, c=None):
+    a_ = sympy.Integer(int(a))
+    if form == 'F_power':
+        return cdf_given('power', a, 2)
+    if form == 'F_mixed':
+        return cdf_given('mixed', a, c=c)
+    f = {'f_kx': 2 * X / a_ ** 2, 'f_a_minus_x': 2 * (a_ - X) / a_ ** 2}[form]
+    if sympy.integrate(f, (X, 0, a_)) != 1:
+        raise core.Cannot('not a density')
+    return cdf_of(f)
+
+
+def median_roots(form, a, c=None):
+    """(the median, the other solution of F(m) = 1/2)."""
+    Fx = _median_cdf(form, a, c)
+    roots = sympy.solve(sympy.Eq(Fx, sympy.Rational(1, 2)), X)
+    a = int(a)
+    inside = [v for v in roots if 0 <= v <= a]
+    outside = [v for v in roots if not 0 <= v <= a]
+    if len(inside) != 1:
+        raise core.Cannot(f'{len(inside)} medians')
+    return inside[0], (outside[0] if outside else None)
+
+
+@solver('m67_cd_median')
+def _cd_median(form, a, c=None):
+    return [exact(median_roots(form, a, c)[0], 'm')]
+
+
+@typed_slip('k67.median_midpoint', 'm67_cd_median')
+def _slip_median_mid(i):
+    return [sympy.Rational(int(i['a']), 2)]
+
+
+@typed_slip('k67.median_root_outside', 'm67_cd_median')
+def _slip_median_out(i):
+    other = median_roots(i['form'], i['a'], i.get('c'))[1]
+    if other is None:
+        raise core.Cannot('one solution only')
+    return [exact(other, 'the other solution')]
+
+
+def _uniform(i):
+    a, b = _r(i['a']), _r(i['b'])
+    f = 1 / (b - a)
+    ask = i['ask']
+    if ask == 'mean':
+        return sympy.integrate(X * f, (X, a, b))
+    if ask == 'variance':
+        E = sympy.integrate(X * f, (X, a, b))
+        return sympy.integrate(X ** 2 * f, (X, a, b)) - E ** 2
+    c, d = _r(i['c']), _r(i['d'])
+    if not a <= c < d <= b:
+        raise core.Cannot('the interval is not inside [a, b]')
+    return sympy.integrate(f, (X, c, d))
+
+
+@solver('m67_cd_uniform')
+def _cd_uniform(a, b, ask, c=None, d=None):
+    return [exact(_uniform({'a': a, 'b': b, 'ask': ask, 'c': c, 'd': d}), ask)]
+
+
+@typed_slip('k67.uniform_mean_width', 'm67_cd_uniform')
+def _slip_uniform_mean(i):
+    return [(_r(i['b']) - _r(i['a'])) / 2]
+
+
+@typed_slip('k67.uniform_var_not_squared', 'm67_cd_uniform')
+def _slip_uniform_var(i):
+    return [(_r(i['b']) - _r(i['a'])) / 12]
+
+
+@typed_slip('k67.uniform_not_divided', 'm67_cd_uniform')
+def _slip_uniform_prob(i):
+    return [_r(i['d']) - _r(i['c'])]
+
+
+def _inverse5(i, sd=None, flip=False):
+    from .solvers_eursc67_3p_stats import inv_phi
+    p = float(q_frac(i['p']))
+    area = p if (i['side'] == 'le') != flip else 1 - p
+    sd = math.sqrt(float(q_frac(i['var']))) if sd is None else sd
+    return float(q_frac(i['mu'])) + sd * inv_phi(area)
+
+
+@solver('m67_nd_inverse')
+def _nd_inverse(mu, var, p, side):
+    return [approx_sf(_inverse5({'mu': mu, 'var': var, 'p': p, 'side': side}), 3)]
+
+
+@typed_slip('k67.normal_variance_as_sd', 'm67_nd_inverse')
+def _slip_inverse_var(i):
+    return [_inverse5(i, sd=float(q_frac(i['var'])))]
+
+
+@typed_slip('k67.inverse_area_above', 'm67_nd_inverse')
+def _slip_inverse_area(i):
+    return [_inverse5(i, flip=True)]
+
+
+def _both(i, z2_area=None):
+    from .solvers_eursc67_3p_stats import inv_phi
+    x1, x2 = float(q_frac(i['x1'])), float(q_frac(i['x2']))
+    z1 = inv_phi(float(q_frac(i['p1'])))
+    z2 = inv_phi(1 - float(q_frac(i['p2'])) if z2_area is None else z2_area)
+    if z2 <= z1:
+        raise core.Cannot('no positive sigma')
+    sd = (x2 - x1) / (z2 - z1)
+    return sd, x1 - z1 * sd, z1
+
+
+@solver('m67_nd_both')
+def _nd_both(x1, p1, x2, p2, want):
+    sd, mu, _ = _both({'x1': x1, 'p1': p1, 'x2': x2, 'p2': p2})
+    return [approx_sf(sd if want == 'sigma' else mu, 3)]
+
+
+@typed_slip('k67.normal_z_sign', 'm67_nd_both')
+def _slip_both_sign(i):
+    sd, _, z1 = _both(i)
+    return [float(q_frac(i['x1'])) + z1 * sd]
+
+
+@typed_slip('k67.inverse_area_above', 'm67_nd_both')
+def _slip_both_area(i):
+    return [_both(i, z2_area=float(q_frac(i['p2'])))[0]]
+
+
+_REGION_SUBS = ((r'\leq', '≤'), (r'\le', '≤'), ('<=', '≤'), (r'\geq', '≥'), (r'\ge', '≥'), ('>=', '≥'), (r'\lt', '<'),
+                (r'\gt', '>'), (r'\(', ''), (r'\)', ''), (r'\,', ''), ('−', '-'))
+
+
+def region_of(text):
+    """A probability for Y as a region: (None, b) for Y ≤ b or Y < b, (a, None) for Y ≥ a or Y > a, (a, b) for
+    a ≤ Y ≤ b, ('point', k) for Y = k."""
+    t = str(text)
+    for a, b in _REGION_SUBS:
+        t = t.replace(a, b)
+    t = re.sub(r'\s+', '', t)
+    m = re.fullmatch(r'P\(Y([≤≥<>=])(-?[\d.]+)\)', t)
+    if m:
+        v = F(m.group(2))
+        return {'≤': (None, v), '<': (None, v), '≥': (v, None), '>': (v, None), '=': ('point', v)}[m.group(1)]
+    m = re.fullmatch(r'P\((-?[\d.]+)[≤<]Y[≤<](-?[\d.]+)\)', t)
+    if m:
+        return F(m.group(1)), F(m.group(2))
+    raise core.Cannot(f'not a probability for Y: {text!r}')
+
+
+def continuity_want(i):
+    k, h = F(int(i['k'])), F(1, 2)
+    n, p = int(i['n']), q_frac(i['p'])
+    if n * p * (1 - p) <= 9:
+        raise core.Cannot('npq is too small for the normal approximation')
+    return {'le': (None, k + h), 'ge': (k - h, None), 'lt': (None, k - h), 'gt': (k + h, None),
+            'eq': (k - h, k + h)}[i['rel']]
+
+
+@solver('m67_nd_continuity')
+def _nd_continuity(n, p, k, rel):
+    want = continuity_want({'n': n, 'p': p, 'k': k, 'rel': rel})
+
+    def test(text):
+        try:
+            return region_of(text) == want
+        except core.Cannot:
+            return False
+    return [core.Pick(test, f'the region {want}')]
+
+
+def skewness(h):
+    tot = sum(h)
+    mean = sum(i * v for i, v in enumerate(h)) / tot
+    m2 = sum((i - mean) ** 2 * v for i, v in enumerate(h)) / tot
+    m3 = sum((i - mean) ** 3 * v for i, v in enumerate(h)) / tot
+    return m3 / m2 ** 1.5
+
+
+def hist_shape(text):
+    """'flat', 'two_peaks', 'bell', 'skew_right' or 'skew_left' for the bar heights 'h1,h2,...'."""
+    h = [int(v) for v in str(text).split(',')]
+    top, low = max(h), min(h)
+    if top < 2 * low:
+        return 'flat'
+    ext = [0] + h + [0]
+    peaks = [i for i in range(1, len(ext) - 1) if ext[i] > ext[i - 1] and ext[i] >= ext[i + 1] and ext[i] >= 0.6 * top]
+    if len(peaks) >= 2:
+        return 'two_peaks'
+    g = skewness(h)
+    if abs(g) < 0.15 and max(h[0], h[-1]) <= 0.4 * top:
+        return 'bell'
+    if g > 0.3:
+        return 'skew_right'
+    if g < -0.3:
+        return 'skew_left'
+    raise core.Cannot(f'an unclear shape: {text}')
+
+
+def histogram_of(text):
+    m = re.fullmatch(r'histogram (\d)', core.norm_text(plain(str(text))))
+    if not m:
+        raise core.Cannot(f'not a histogram: {text!r}')
+    return int(m.group(1))
+
+
+@solver('m67_nd_histogram')
+def _nd_histogram(**bars):
+    shapes = {int(k[1:]): hist_shape(v) for k, v in bars.items()}
+    bells = [k for k, s in shapes.items() if s == 'bell']
+    if len(bells) != 1:
+        raise core.Cannot(f'{len(bells)} bell-shaped histograms')
+
+    def test(text, k=bells[0]):
+        try:
+            return histogram_of(text) == k
+        except core.Cannot:
+            return False
+    return [core.Pick(test, f'histogram {bells[0]}')]

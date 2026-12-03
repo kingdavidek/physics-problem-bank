@@ -1,6 +1,6 @@
 # European School mathematics, S6 and S7: question generators (plan)
 
-**Status:** planned 2026-12-01 on the Phase 6 tree of `docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md` (the phase marked "Later" there). David took decisions G1 to G8 on 2026-12-01 (section 1) and approved the S7 map on 2026-12-02, with a first wave of one kind per section (section 6). Phase 1, the platform, is built (2026-12-02, section 7; full suite 137 of 137), and so is Phase 2a, the 129 first-wave kinds of S7 5P (2026-12-02, section 8; full suite 137 of 137). Next: Phase 3a, the S7 3P first wave. The work up to the map is committed as `ca1799d` on the laptop (David pushes it); Phases 1 and 2a are not committed.
+**Status:** planned 2026-12-01 on the Phase 6 tree of `docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md` (the phase marked "Later" there). David took decisions G1 to G8 on 2026-12-01 (section 1) and approved the S7 map on 2026-12-02, with a first wave of one kind per section (section 6). Phase 1, the platform, is built (2026-12-02, section 7; full suite 137 of 137), and so are Phase 2a, the 129 first-wave kinds of S7 5P (2026-12-02, section 8; full suite 137 of 137), Phase 3a, the 63 first-wave kinds of S7 3P (2026-12-02, section 9; full suite 137 of 137), and Phases 2b and 3b, the 104 second-wave kinds of S7 (2026-12-02, section 10; full suite 136 of 137, the one failure fixed and the kinds smoke passing when run again), so all 296 S7 kinds of the map are built. Next: Phase 0b, the S6 map. The work up to the map is committed as `ca1799d` and Phases 1 and 2a as `d7c1de1`, both on the laptop (David pushes them); Phases 3a, 2b and 3b are committed together (2026-12-03, on the laptop; David pushes).
 
 **Goal.** Practice for the 75 S6 and S7 lessons that does not run out. Each lesson's Practice Quiz, Quick Test and set work draw freshly generated questions (new numbers and contexts each time) at three tiers, checked to the standard of GCSE and S4/S5: every computed answer re-solved by an independent solver, every wrong option a computed slip with a note. The lessons' own banks stay in use beside them.
 
@@ -54,9 +54,9 @@ The S4/S5 harness (`scripts/gcse_verify/eursc_harness.py`) is extended to `eursc
 |---|---|---|
 | 0 | **The map**: each of the 194 lines gets its reused slots (with the rewording they need) or its numbered new kinds (K1, K2, …), lesson by lesson; the coverage smoke. 0a is S7 (written, section 6); 0b is S6, written before Phase 4 | David approves the list |
 | 1 | **Platform**: the kinds registry and records (`maths67_kinds.py`), bands that mix kinds and bank questions, the new checkers (section 6), the gates GCSE maths has (named-slip hints, whole-pool Quick Test and set work, the lesson-quiz kind check), the harness. No question-of-the-day tracks (G7) | the smokes and the full suite pass; GCSE and S4/S5 unchanged (done 2026-12-02, section 7) |
-| 2a | S7 5P, first wave: one kind per section, 129 kinds, and the 8 reused slots (can be split: analysis, then complex numbers and geometry, then statistics) | every section of every S7 5P lesson practised by its first-wave kind |
-| 3a | S7 3P, first wave: 63 kinds and the 6 reused slots | every section of every S7 3P lesson practised by its first-wave kind |
-| 2b, 3b | S7 second wave: the other 71 kinds for 5P and 33 for 3P | every S7 band at its floor |
+| 2a | S7 5P, first wave: one kind per section, 129 kinds, and the 8 reused slots (can be split: analysis, then complex numbers and geometry, then statistics) | every section of every S7 5P lesson practised by its first-wave kind (done 2026-12-02, section 8) |
+| 3a | S7 3P, first wave: 63 kinds and the 6 reused slots | every section of every S7 3P lesson practised by its first-wave kind (done 2026-12-02, section 9) |
+| 2b, 3b | S7 second wave: the other 71 kinds for 5P and 33 for 3P | every S7 band at its floor (done 2026-12-02, section 10) |
 | 4 | S6 5P kinds (27 lessons) | every S6 5P band at its floor |
 | 5 | S6 3P kinds (14 lessons) | every S6 3P band at its floor |
 | 6 | An independent review, as in Phase 6 of the lessons | findings fixed or listed |
@@ -182,7 +182,7 @@ The smoke caught one reused slot (`n27_min`) that has no foundational tier.
 
 **Kinds registry** (`generators/eursc/maths67_kinds.py`):
 - `@practice_kind('K3')` and `@mcq_kind('K25')` take the K-number and check the function against its map row: lesson, tiers, and mode against the answer format. A concept row registers with `concept=True`.
-- Domain modules are listed in `MODULES` (since Phase 2a, four for S7 5P: `maths67_kinds_s7_5p_algebra`, `_analysis`, `_geometry` and `_stats`).
+- Domain modules are listed in `MODULES` (since Phase 2a, four for S7 5P: `maths67_kinds_s7_5p_algebra`, `_analysis`, `_geometry` and `_stats`; since Phase 3a, two for S7 3P: `maths67_kinds_s7_3p_analysis` and `_stats`).
 - The smoke checks that the functions of a K-number together serve every tier of its row.
 
 **Bands** (`generators/eursc/maths67.py`):
@@ -289,3 +289,92 @@ New checks in the smoke:
 **Full suite:** 137 of 137 smokes pass. The first run failed the kinds smoke on two of 62,801 slips (a slip defined only for x < −3 had three sample points), so the sample points were extended and the kinds smoke, the checkers smoke and the answer-check smoke were run again.
 
 **Next.** Phase 3a, the S7 3P first wave (63 kinds, 11 lessons), then the S7 second wave.
+
+## 9. Phase 3a: the S7 3P first wave (2026-12-02)
+
+All 63 first-wave kinds of the 11 S7 3P lessons are written. Every 3P lesson now serves one generated kind per section at each of its tiers, beside its reused slots and its bank.
+
+**Modules.**
+- `generators/eursc/maths67_kinds_s7_3p_analysis.py`: 41 kinds in 7 lessons (functions review, the exponential function, the natural logarithm, models, area approximation, integration and its applications);
+- `generators/eursc/maths67_kinds_s7_3p_stats.py`: 22 kinds in 4 lessons (bivariate statistics, continuous distributions, hypothesis testing, test errors).
+
+Where a 3P line asks for exactly the calculation of a 5P kind, the 3P kind serves the 5P generator: K248 (a definite integral of a polynomial), K249 (combining integrals), K250 (an area split at a zero), K263 (the mean point) and K273 (σ of the normal curve close to B(n, p)). K207, K209, K259, K268 and K276 are written for 3P but recorded in the 5P families, so the 5P solvers re-solve them.
+
+**The 3P conventions**, from the lessons: GDC values to 3 significant figures; N(μ, σ²) written with σ² as a square, N(170, 8²); the five steps of a test with "accept H₀" or "reject H₀"; the correlation strong for |r| > 0.8, moderate from 0.5 to 0.8, weak below 0.5; the critical value of a test on a mean to 2 decimal places.
+
+**Drawn graphs (decision G8).** K201 and K202 draw a function on a grid (its range, where it rises or falls, how many solutions f(x) = k has); K237 draws a speed-time graph made of straight pieces; K262 draws a scatter diagram.
+
+**Verification.** Two solver modules, `scripts/gcse_verify/solvers_eursc67_3p_analysis.py` and `_3p_stats.py`, each working the answer out by another route than its kind:
+- turning points and counts of solutions from the exact real roots of the polynomial;
+- primitives, integrals and limits by SymPy;
+- the time a model (power, rise to a limit, logistic) first reaches a value by bisection on the model itself;
+- the area between two graphs by bisection for the meeting points and Simpson's rule;
+- binomial tail probabilities summed exactly with fractions, and the critical value from its definition;
+- inverse normal values by bisection on the error function, and the empirical rule from its three numbers;
+- multiple-choice options read in words: the strength and direction of a correlation, what a slope or an intercept means, a pair of hypotheses, a conclusion (with "Accept H₀: this shows..." read as its own slip).
+
+**Named slips.** 66 new notes (233 in `maths67_notes.py`) and 71 new typed-slip rules (256). The option slips for a primitive, a correlation, a slope or intercept reading, hypotheses and conclusions are in `mcq_notes_s67.py`.
+
+**The kinds smoke** at 200 seeds per tier, the 63 kinds of the 11 3P lessons:
+- 31,800 problems: 31,400 computed answers re-solved (the rest are concept questions) and 31,400 planted wrong keys caught;
+- 26,630 typed slips and 9,000 option notes re-derived;
+- 280 reused-slot problems verified by the GCSE and S4/S5 engines.
+- It takes about 5 minutes; the whole kinds smoke (5P and 3P) about 28.
+
+**Browser check.** 318 sample problems (every 3P kind and tier, two seeds) rendered with the site's MathJax at 390 px: no MathJax error, no formula wider than the screen, no sideways scroll (one two-tailed type 1 solution was split to get there).
+
+**Found and fixed on the way.**
+- A `<` in a question with HTML after it (a table) hides text from the presence check's tag stripper: such questions write `\lt` (as the S4/S5 kinds do).
+- `e^{3x}` in an option flattens to `e^3x` in plain text, which reads as x·e³: the option readers put the power back in brackets.
+- SymPy writes ³⁄₂x³ as `\frac{3 x^{3}}{2}`, which the plain-text reader cannot open: options write the number first, `\frac{3}{2}x^{3}`.
+- A model solver that searched up to t = 10,000 overflowed on 1.2ᵗ: it now doubles its bracket from t = 1.
+- A question that shows p₀ as a percentage (30 %) records the percentage, so that the presence check finds it.
+- Reading samples: an estimate with centred rectangles of 12/x gave 1984/105 (reciprocals removed from the estimates), "x − (−1)" in a tangent, "μ + 1σ", a duplicated "= 4√2", a slip time below 0 (dropped), and one sentence on a domain that said the same thing twice.
+
+**Full suite:** 137 of 137 smokes pass. In it the whole kinds smoke (5P and 3P, 192 kinds at 200 seeds per tier) re-solved 96,200 of 96,800 problems (the rest are concept questions), caught 96,194 planted wrong keys and re-derived 89,474 typed slips and 13,504 option notes; it takes about 30 minutes.
+
+**Next.** The S7 second wave (the remaining 104 S7 kinds), then Phase 0b and S6.
+
+## 10. Phases 2b and 3b: the S7 second wave (2026-12-02)
+
+All 104 second-wave kinds of S7 are written: 71 for 5P and 33 for 3P. With the first wave, all 296 kinds of the S7 map are built, each for the lesson and the tiers the map gives it, and every S7 band is at its floor.
+
+**Modules.**
+- 5P algebra (16 kinds: complex numbers, roots, sequences, sums), geometry (16: lines, the vector product, planes, distances) and statistics (10: bivariate data, continuous distributions, the normal distribution) are added to their first-wave modules.
+- 5P analysis has a second module, `generators/eursc/maths67_kinds_s7_5p_analysis2.py` (29 kinds in 12 lessons), as the first one already holds 66.
+- 3P: `generators/eursc/maths67_kinds_s7_3p_analysis2.py` (20 kinds in 7 lessons, new), and 13 statistics kinds added to `maths67_kinds_s7_3p_stats.py`.
+- K266 (the regression line with the GDC) and K269 (interpolation or extrapolation) are served by the 5P kinds K176 and K181: the same calculation and the same thresholds for r. K272 is written for 3P (a probability as the area of a rectangle or a trapezium) but recorded in the 5P family of K184.
+
+**Drawn graphs (decision G8).** K2 marks points on an Argand diagram, K57 draws four sine and cosine graphs to match with an equation, and K200 draws four histograms, of which one suits a normal model.
+
+**Verification.** Two new solver modules, `scripts/gcse_verify/solvers_eursc67_analysis2.py` and `solvers_eursc67_3p_analysis2.py`; the algebra, geometry and statistics ones (5P and 3P) are extended. Each works the answer out by another route than its kind:
+- complex roots from r^(1/n)·e^(i(θ + 2kπ)/n), checked by raising them to the power n; arguments with the quadrant read from the signs;
+- sequences classified from their terms; sums read back from a Σ;
+- limits, asymptotes (a hole or an asymptote), primitives and improper integrals by SymPy; whether a 4-strip estimate is too big or too small by comparing it with the integral;
+- in space: a point on a line from all three coordinates, the relation of a line and a plane from n · u and a point, reflections through the foot of the perpendicular;
+- least squares and r from the data; the median from F(m) = ½; inverse normal values by bisection; the continuity correction read from the options as a region; a histogram's shape from its bars (peaks, skewness, flatness);
+- 3P: eˣ against xⁿ by bisection on x = n ln x, each statement tested on a grid with the rounded ends given one unit of play; the sign of ln by `solveset`; a transformation read from its words; how a model changes from the signs of N′ and N″ on a grid (with the switch of a logistic model found by bisection); the GDC integrals of an area evaluated and compared with the region's area; type 2 errors from exact binomial sums.
+
+**Named slips.** 146 new notes (379 in `maths67_notes.py`) and 98 new typed-slip rules (354). The option slips of the new choice kinds are in `mcq_notes_s67.py` (141 option-slip rules in all).
+
+**The kinds smoke** at 200 seeds per tier, all 296 S7 kinds (first and second wave; the clean run after the fix below):
+- 135,400 problems: 134,800 computed answers re-solved (the rest are concept questions) and 134,788 planted wrong keys caught;
+- 115,915 typed slips and 54,703 option notes re-derived;
+- 280 reused-slot problems verified by the GCSE and S4/S5 engines.
+- It takes about 45 minutes. One choice kind had made it much slower: K252 worked out its integrals of |f(x)| numerically (63 seconds for 5 seeds of its lesson); they are now exact, piece by piece between the roots (8 seconds).
+
+**Browser check.** 2,031 sample problems (every S7 kind and tier, three seeds) rendered with the site's MathJax at 390 px: no MathJax error, no formula wider than the screen, no sideways scroll, after three long inline formulas were split (K111, K156 and the first-wave K198).
+
+**Found and fixed on the way.**
+- K16: roots at angles that are not multiples of π/12 gave keys the checker refused as too big to check; the angles are kept on multiples of π/12.
+- Values shown only in the options or worked out in the solution (K27, K73, K131, K236) are declared derived, so that the presence check does not look for them in the question.
+- A `\dfrac` with braces inside does not open in plain text: the limit options write a flat fraction.
+- K105: a slip that differs from a primitive only by a constant is compared by its derivative.
+- K219: a GDC crossing at 12.71, shown as 12.7, was refused with 0.01 of play; the play is now half a unit of the last digit shown.
+- K195: two equal probabilities made one slip divide by zero; the two probabilities now differ.
+- "bell-shaped" is wording the kinds smoke bans: K200 says "symmetric, with one peak in the middle and low tails".
+- Reading samples: signs and brackets in tangents (K206), "in in" (K242), an integral from 0 to 0 (K252), a step that named the wrong probability (K285), a double "so" (K280), "(−2)k" (K111), and other display fixes.
+
+**Full suite:** 136 of 137 smokes pass. The kinds smoke failed on 23 of its 135,400 problems: K113, in the form 2x/(x² + b), recorded a constant a that the question does not show. It now records the 2 of 2x; the kinds of that lesson pass at 200 seeds per tier, and the whole kinds smoke was run again: it passes (the numbers above).
+
+**Next.** Phase 0b, the map of the 41 S6 lessons, then Phases 4 and 5 (S6 5P and 3P).
