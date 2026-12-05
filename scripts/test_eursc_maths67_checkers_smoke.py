@@ -41,7 +41,7 @@ TABLE = [
 ('vector3','(2, -1, 3)','(2,-1,3)',True),('vector3','(2, -1, 3)','(-2,1,-3)',False),
 ('direction','(1, 2, -2)','(-2, -4, 4)',True),('direction','(1, 2, -2)','(0,0,0)',False),('direction','(1, 2, -2)','(1, 2, 2)',False),
 ('plane','2*x-y+3*z=7','2x − y + 3z = 7',True),('plane','2*x-y+3*z=7','-4x+2y-6z+14=0',True),('plane','2*x-y+3*z=7','2x-y+3z=8',False),('plane','2*x-y+3*z=7','2x-y+3z',False),
-('exact_list','pi/6, 5*pi/6','5π/6, π/6',True),('exact_list','pi/6, 5*pi/6','x = π/6 or x = 5π/6',True),('exact_list','pi/6, 5*pi/6','π/6',False),('exact_list','0, ln(3)','ln 3; 0',True),
+('exact_list','pi/6, 5*pi/6','5π/6, π/6',True),('exact_list','pi/6, 5*pi/6','x = π/6 or x = 5π/6',True),('exact_list','pi/6, 5*pi/6','π/6',False),('exact_list','0, ln(3)','ln 3; 0',True),('exact_list','2+3i, 2-3i|cplx','z = 2 − 3i or z = 2 + 3i',True),('exact_list','2+3i, 2-3i|cplx','2+3i',False),('exact_list','2+3i, 2-3i|cplx','2+3i, -2-3i',False),
 ('interval',']-2, 3]',']−2, 3]',True),('interval',']-2, 3]','(-2,3]',True),('interval',']-2, 3]','[-2,3]',False),('interval',']-2, 3]','-2 < x ≤ 3',True),
 ('interval',']-oo, 1[ U ]2, +oo[',']-∞,1[∪]2,+∞[',True),('interval',']-oo, 1[ U ]2, +oo[','(-oo,1)U(2,oo)',True),('interval',']-oo, 1[ U ]2, +oo[',']-∞,1[',False),
 ('interval','[ln(2), +oo[','[ln 2, +∞[',True),('interval','[ln(2), +oo[','x ≥ ln2',True),('interval','R','ℝ',True),('interval','R\\{1}','ℝ∖{1}',True),('interval','R\\{1}',']-∞,1[∪]1,+∞[',True),

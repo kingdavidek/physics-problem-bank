@@ -76,14 +76,15 @@ def _short(lid):
 def render():
     out = ['# European School mathematics, S6 and S7: the kinds map (Phase 0)', '',
            'Written by `scripts/eursc_maths67_kinds_map.py` from `generators/eursc/maths67_kinds_map.py`; do not edit by '
-           'hand. Plan: `docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md` (decisions G1 to G8, section 6). '
+           'hand. Plan: `docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md` (decisions G1 to G8; the S7 map in section 6, the S6 '
+           'map in section 11). '
            f'Mapped so far: {", ".join(y.upper() for y in KM.MAPPED_YEARS)}.', '',
            'Each lesson gets numbered question kinds (K1, K2, ...), each written for one or more syllabus lines and for '
            'the sections of the lesson it practises, at the tiers it serves (f foundational, i intermediate, '
            'd difficult). Reused GCSE and S4/S5 slots are listed under their lesson. The lesson\'s bank stays in the '
            'practice pool beside them (G6).', '',
            'The **first wave** (column 1) is one kind per section, built first; the kinds marked 2 follow '
-           '(David, 2026-12-02). Reused slots join with the first wave.', '',
+           '(David, 2026-12-02, for S7; the same rule for S6). Reused slots join with the first wave.', '',
            '## Answer formats', '', '| Code | The pupil gives | Checker |', '|---|---|---|']
     for code, (text, checker) in KM.ANSWERS.items():
         out.append(f'| `{code}` | {text} | {checker} |')

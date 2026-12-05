@@ -534,23 +534,25 @@ def check_direction(correct_raw, user_answer):
     return _tuple_check(correct_raw, user_answer, 'components', direction=True)
 
 
-def _items(text):
+def _items(text, complex_unit=False):
     s = normalize(text)
     s = re.sub(r'(?i)\b(or|and)\b', ',', s)
     s = re.sub(r'\b[A-Za-z]\s*=\s*', '', s)                # x = 1, x = 2
     parts = [p for p in re.split(r'[;,]', s) if p.strip()]
     if not parts:
         raise Unreadable('Enter the values separated by commas.')
-    return [parse_math(p) for p in parts]
+    return [parse_math(p, complex_unit=complex_unit) for p in parts]
 
 
 @register_checker('exact_list')
 def check_exact_list(correct_raw, user_answer):
-    """Several exact values in any order (the solutions of an equation): '1, ln 3', 'π/6, 5π/6'."""
-    key_text, _ = _split_key(correct_raw)
-    key = _items(key_text)
+    """Several exact values in any order (the solutions of an equation): '1, ln 3', 'π/6, 5π/6'. A key marked
+    ``|cplx`` holds complex numbers ('2+3i, 2-3i|cplx': the two roots of a quadratic), and i is read as the unit."""
+    key_text, form = _split_key(correct_raw)
+    cu = form == 'cplx'
+    key = _items(key_text, cu)
     try:
-        user = _items(user_answer)
+        user = _items(user_answer, cu)
     except Unreadable as exc:
         return _unreadable(user_answer, key_text, exc)
     left = list(key)

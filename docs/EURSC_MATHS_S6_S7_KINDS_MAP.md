@@ -1,10 +1,10 @@
 # European School mathematics, S6 and S7: the kinds map (Phase 0)
 
-Written by `scripts/eursc_maths67_kinds_map.py` from `generators/eursc/maths67_kinds_map.py`; do not edit by hand. Plan: `docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md` (decisions G1 to G8, section 6). Mapped so far: S7.
+Written by `scripts/eursc_maths67_kinds_map.py` from `generators/eursc/maths67_kinds_map.py`; do not edit by hand. Plan: `docs/EURSC_MATHS_S6_S7_GENERATORS_PLAN.md` (decisions G1 to G8; the S7 map in section 6, the S6 map in section 11). Mapped so far: S6, S7.
 
 Each lesson gets numbered question kinds (K1, K2, ...), each written for one or more syllabus lines and for the sections of the lesson it practises, at the tiers it serves (f foundational, i intermediate, d difficult). Reused GCSE and S4/S5 slots are listed under their lesson. The lesson's bank stays in the practice pool beside them (G6).
 
-The **first wave** (column 1) is one kind per section, built first; the kinds marked 2 follow (David, 2026-12-02). Reused slots join with the first wave.
+The **first wave** (column 1) is one kind per section, built first; the kinds marked 2 follow (David, 2026-12-02, for S7; the same rule for S6). Reused slots join with the first wave.
 
 ## Answer formats
 
@@ -22,7 +22,7 @@ The **first wave** (column 1) is one kind per section, built first; the kinds ma
 | `cplx` | a complex number; where the question asks for a form (a + bi or r·e^{iθ}) the form is checked too | complex |
 | `intv` | an interval or a union of intervals, in the lessons' notation ]a, b] (the (a, b] notation accepted) | interval |
 | `lim` | a limit: a number, +∞ or −∞ | limit |
-| `dir` | a direction or normal vector in space, any non-zero multiple accepted | direction |
+| `dir` | a direction or normal vector, in the plane or in space, any non-zero multiple accepted | direction |
 | `plane` | a Cartesian equation ax + by + cz = d, any non-zero multiple accepted | plane |
 | `mcq` | multiple choice, each wrong option a computed slip with a note | mcq |
 | `svg` | multiple choice on a graph the generator draws as SVG (decision G8) | mcq |
@@ -32,10 +32,536 @@ The **first wave** (column 1) is one kind per section, built first; the kinds ma
 
 | Course and year | Lessons | Kinds | First wave | Typed | Multiple choice | Reused slots |
 |---|---|---|---|---|---|---|
+| S6 5P | 27 | 209 | 158 | 170 | 39 | 16 |
 | S7 5P | 23 | 200 | 129 | 165 | 35 | 8 |
+| S6 3P | 14 | 103 | 91 | 84 | 19 | 13 |
 | S7 3P | 11 | 96 | 63 | 74 | 22 | 6 |
 
-By answer format: `num` 93, `approx` 21, `gdc` 22, `exact` 27, `pi` 8, `expr` 27, `pt` 9, `vec` 3, `list` 4, `cplx` 11, `intv` 12, `lim` 5, `dir` 4, `plane` 1, `mcq` 52, `svg` 9, `concept` 2.
+By answer format: `num` 226, `approx` 32, `gdc` 32, `exact` 40, `pi` 12, `expr` 51, `pt` 35, `vec` 7, `list` 13, `cplx` 16, `intv` 37, `lim` 13, `dir` 5, `plane` 1, `mcq` 101, `svg` 19, `concept` 11.
+
+## S6 5P
+
+### `5p_complex_numbers_intro`: Introduction to complex numbers
+
+Lines: AL01 z = a + bi: real part, imaginary part, conjugate and inverse; AL02 sums, products and quotients of complex numbers; AL03 quadratic equations with real coefficients and a negative discriminant; AL04 other equations with complex solutions.
+
+Sections: 1 Powers of i and the form a + bi; 2 Adding, subtracting and multiplying; 3 The conjugate, division and the inverse; 4 Quadratic equations with a negative discriminant; 5 Solving equations with z and z̄.
+
+Bands (kinds, of which typed): f 6 (5), i 7 (6), d 5 (5); first wave f 4 (4), i 5 (5), d 4 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K297 `ci6_power_i` | 1 | 1 | AL01 | fi | `cplx` | A power of i, from the remainder of the power divided by 4 |
+| K298 `ci6_arith` | 1 | 2 | AL02 | fid | `cplx` | A sum, difference or product of complex numbers, written as a + bi |
+| K299 `ci6_divide` | 1 | 3 | AL01 AL02 | fid | `cplx` | A quotient or an inverse written as a + bi, multiplying by the conjugate of the bottom |
+| K300 `ci6_quadratic` | 1 | 4 | AL03 | fid | `list` | The two non-real roots of a quadratic with real coefficients and a negative discriminant |
+| K301 `ci6_conj_equation` | 1 | 5 | AL04 AL01 | id | `cplx` | Solve an equation with z and its conjugate: put z = x + yi and match the real and imaginary parts |
+| K302 `ci6_parts` | 2 | 1, 2 | AL01 | fi | `cplx` | The real or the imaginary part of an expression in z (slip: the imaginary part given with i, which the complex answer box can read) |
+| K303 `ci6_conjugate_mcq` | 2 | 3 | AL01 | fi | `mcq` | Which number is the conjugate or the inverse of z (slips: the real part negated, 1/a + 1/(bi)) |
+| K304 `ci6_from_roots` | 2 | 4 | AL03 | d | `expr` | The quadratic with real coefficients that has a given non-real root (its conjugate is the other root) |
+
+### `5p_sequences`: Sequences
+
+Lines: AL05 sequences from examples; growth and decay; AL06 explicit and recursive notation, first term u0 or u1; AL07 terms of explicit and recursive sequences, with or without technology; AL08 the graph of a sequence; AL09 whether an explicit sequence is increasing or decreasing; AL10 the limit of an explicit sequence; (-1)^n, (-1)^n/n and 1/n.
+
+Sections: 1 Finding terms: explicit and recursive rules; 2 Showing that a sequence is increasing or decreasing; 3 Finding the limit of a sequence given by a formula; 4 Exploring a recursive rule with the GDC.
+
+Bands (kinds, of which typed): f 5 (2), i 7 (3), d 5 (3); first wave f 3 (2), i 4 (3), d 4 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K305 `sq6_term` | 1 | 1 | AL05 AL06 AL07 | fid | `num` | A term of a sequence from its explicit formula or its recursive rule (first term u0 or u1) |
+| K306 `sq6_monotone` | 1 | 2 | AL09 AL08 | fid | `mcq` | Whether an explicit sequence increases or decreases, from the sign of u(n+1) − u(n) |
+| K307 `sq6_limit` | 1 | 3 | AL10 | fid | `lim` | The limit of a fraction in n (divide by the highest power), or +∞ |
+| K308 `sq6_recursive_gdc` | 1 | 4 | AL07 AL10 | id | `gdc` | A term far along a recursive sequence with the GDC, or the value its terms approach |
+| K309 `sq6_find_rule` | 2 | 1 | AL05 AL06 | fi | `mcq` | Which explicit or recursive rule gives the terms listed |
+| K310 `sq6_graph` | 2 | 2 | AL08 | fi | `svg` | Which drawn graph of the points (n, uₙ) belongs to a sequence |
+| K311 `sq6_oscillating` | 2 | 3 | AL10 | id | `mcq` | Whether (−1)ⁿ, (−1)ⁿ/n, 1/n or a fraction in n converges, and to what |
+
+### `5p_functions_domain_range`: Functions, domain and range
+
+Lines: AN01 real situations modelled by functions and graphs; AN02 domain and range.
+
+Sections: 1 Is it a function? Lists, equations and graphs; 2 Function notation: finding f(3), f(a + 1) and solving f(x) = k; 3 Domain and range from a graph; 4 The domain from a formula; 5 The range from a formula; 6 Functions as models: the domain from the context.
+
+Bands (kinds, of which typed): f 6 (4), i 7 (6), d 5 (5); first wave f 6 (4), i 6 (5), d 4 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K312 `fd6_is_function` | 1 | 1 | AN01 | fi | `mcq` | Which list of pairs, equation or graph gives y as a function of x (the vertical line test) |
+| K313 `fd6_evaluate` | 1 | 2 | AN01 | fi | `num` | f(3) or f(−2) for a quadratic or a fraction |
+| K314 `fd6_domain_graph` | 1 | 3 | AN02 | fid | `intv` | The domain or the range of a drawn function as an interval, filled and open ends read |
+| K315 `fd6_domain_formula` | 1 | 4 | AN02 | fid | `intv` | The domain of a formula with a square root and a denominator |
+| K316 `fd6_range_formula` | 1 | 5 | AN02 | fid | `intv` | The range of a quadratic from its vertex, of √(x − a) + b or of a/x + b |
+| K317 `fd6_model_domain` | 1 | 6 | AN01 AN02 | id | `intv` | The domain of a model from its context: every length or time positive |
+| K318 `fd6_solve_value` | 2 | 2 | AN01 | id | `list` | The x-values with f(x) = k for a quadratic |
+| reused `eursc:N10/n10_m_which_function` | 1 | 1 | AN01 | f | `mcq` | Which set of pairs (x, y) gives y as a function of x |
+
+### `5p_function_properties`: Properties of functions
+
+Lines: AN03 parity and periodicity; AN04 domain, range, zeros, sign, parity and periodicity by graph, numbers or algebra.
+
+Sections: 1 The x-intercepts and the sign of a function; 2 Solving an inequality with a sign table; 3 Even, odd or neither: testing f(−x); 4 Periodic functions: finding and using the period; 5 Combining even and odd functions.
+
+Bands (kinds, of which typed): f 6 (3), i 7 (4), d 4 (3); first wave f 5 (3), i 5 (3), d 3 (2).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K319 `fp6_zeros_sign` | 1 | 1 | AN04 | fid | `intv` | Where a factorised polynomial is positive or negative (a squared factor keeps its sign) |
+| K320 `fp6_sign_table` | 1 | 2 | AN04 | fid | `intv` | Solve a polynomial or fraction inequality with a sign table |
+| K321 `fp6_parity` | 1 | 3 | AN03 AN04 | fid | `mcq` | Even, odd or neither, from f(−x), with a domain that is not symmetric as a trap |
+| K322 `fp6_period` | 1 | 4 | AN03 | fi | `pi` | The period of λ·sin(ax + b) + c, λ·cos(ax + b) + c or tan(ax) |
+| K323 `fp6_combine_parity` | 1 | 5 | AN03 | fi | `mcq` | Whether a sum or a product of known even and odd functions is even or odd (x²·cos x, x·sin x) |
+| K324 `fp6_periodic_value` | 2 | 4 | AN03 AN04 | id | `num` | f at a large or negative x for a periodic function known on one period |
+| K325 `fp6_parity_graph` | 2 | 3 | AN03 | fi | `svg` | Which drawn graph is of an even or an odd function (symmetric in the y-axis, or about the origin) |
+
+### `5p_combining_functions`: Combining functions
+
+Lines: AN05 sum, product, quotient and composition, and their domains; AN06 inverse functions and composition.
+
+Sections: 1 Adding, subtracting, multiplying and dividing functions, and their domain; 2 Composition: one function after another; 3 Finding the domain of a composite; 4 Writing a function as a composite f(g(x)); 5 Finding an unknown function, and inverses.
+
+Bands (kinds, of which typed): f 6 (4), i 7 (5), d 4 (4); first wave f 4 (3), i 5 (4), d 4 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K326 `cf6_operations` | 1 | 1 | AN05 | fid | `intv` | The domain of f + g, f·g or f/g: the overlap, without the zeros of g for f/g |
+| K327 `cf6_compose` | 1 | 2 | AN05 | fid | `expr` | (f ∘ g)(x) or (g ∘ f)(x), simplified |
+| K328 `cf6_comp_domain` | 1 | 3 | AN05 | id | `intv` | The domain of f ∘ g with a root or a fraction, from both conditions |
+| K329 `cf6_decompose` | 1 | 4 | AN05 | fi | `mcq` | Which pair f, g gives h = f ∘ g (the inner function first) |
+| K330 `cf6_unknown` | 1 | 5 | AN05 AN06 | id | `expr` | The inner or the outer function, from f and f ∘ g |
+| K331 `cf6_compose_value` | 2 | 2 | AN05 | fi | `num` | (f ∘ g)(a): g first, then f |
+| K332 `cf6_order` | 2 | 2 | AN05 | fi | `mcq` | Whether a formula is f ∘ g or g ∘ f (slip: the order) |
+| reused `gcse:functions/_fn_i_composite_linear` | 1 | 2 | AN05 | f | `num` | f(g(a)) for two linear functions |
+
+### `5p_inverse_functions`: Inverse functions
+
+Lines: AN06 inverse functions and composition.
+
+Sections: 1 Deciding whether a function has an inverse: the horizontal line test; 2 Finding the formula of the inverse and checking it; 3 The graph of the inverse: reflect in the line y = x; 4 Functions that are their own inverse, and the notation f⁻¹.
+
+Bands (kinds, of which typed): f 5 (4), i 6 (4), d 5 (4); first wave f 4 (3), i 4 (2), d 3 (2).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K333 `if6_has_inverse` | 1 | 1 | AN06 | fi | `mcq` | Which function has an inverse on its domain (the horizontal line test, strictly monotone) |
+| K334 `if6_formula` | 1 | 2 | AN06 | fid | `expr` | The formula of f⁻¹ for a linear function, (ax + b)/(cx + d) or a root function |
+| K335 `if6_graph_point` | 1 | 3 | AN06 | fid | `pt` | A point of the graph of f⁻¹ from a point or a value of f (the coordinates swap) |
+| K336 `if6_self_inverse` | 1 | 4 | AN06 | id | `mcq` | Which function is its own inverse: f(f(x)) = x |
+| K337 `if6_inverse_value` | 2 | 2 | AN06 | fi | `num` | f⁻¹(b), by solving f(x) = b |
+| K338 `if6_domain` | 2 | 2, 3 | AN06 | id | `intv` | The domain of f⁻¹: the range of f |
+| K339 `if6_restrict` | 2 | 1 | AN06 | d | `intv` | The largest domain [h, +∞[ or ]−∞, h] on which a quadratic has an inverse |
+| reused `gcse:functions/_fn_i_inverse_linear` | 1 | 2 | AN06 | f | `expr` | The inverse of a linear function |
+
+### `5p_graph_transformations`: Graph transformations
+
+Lines: AN08 graphs of the basic functions, and the graphs of inverse functions; AN09 transformations f(x) + k, f(x + k), k f(x) and f(kx).
+
+Sections: 1 Vertex form as a transformation of y = x²; 2 Moving a graph: f(x) + k and f(x + k); 3 Stretching a graph: k · f(x) and f(k · x); 4 Reflecting a graph: −f(x) and f(−x); 5 Combining transformations: take b out of the bracket first; 6 Rational functions: y = 1/x moved and stretched; 7 Sine and cosine graphs: amplitude, period, move and range.
+
+Bands (kinds, of which typed): f 7 (5), i 9 (7), d 5 (4); first wave f 5 (4), i 7 (6), d 5 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K340 `gt6_vertex_form` | 1 | 1 | AN09 AN08 | fid | `pt` | The vertex of y = ax² + bx + c from its vertex form, by completing the square |
+| K341 `gt6_translate` | 1 | 2 | AN09 | fi | `expr` | The equation of y = f(x) moved up or down and left or right, for a given f |
+| K342 `gt6_stretch` | 1 | 3 | AN09 | fid | `mcq` | Which description fits k·f(x) or f(k·x): a vertical or a horizontal stretch, by k or 1/k |
+| K343 `gt6_reflect` | 1 | 4 | AN09 AN08 | fi | `pt` | The image of a point of the graph under −f(x), f(−x) or k·f(x) |
+| K344 `gt6_combined` | 1 | 5 | AN09 | id | `pt` | The image of a point or of the vertex under a·f(b(x + h)) + k, with b taken out of the bracket first |
+| K345 `gt6_rational` | 1 | 6 | AN08 AN09 | id | `pt` | The centre where the asymptotes of (ax + b)/(x + d) cross, from k/(x − h) + v |
+| K346 `gt6_sine_range` | 1 | 7 | AN08 AN09 | fid | `intv` | The range of a·sin(bx + c) + d or a·cos(bx + c) + d |
+| K347 `gt6_sine_period` | 2 | 7 | AN09 | fi | `pi` | The period 2π/|b| of a·sin(bx + c) + d |
+| K348 `gt6_which_graph` | 2 | 2, 3, 4 | AN09 | fi | `svg` | Which drawn graph is y = f(x) moved, stretched or reflected as the equation says |
+
+### `5p_rational_functions`: Rational functions and inequalities
+
+Lines: AN04 domain, range, zeros, sign, parity and periodicity by graph, numbers or algebra; AN08 graphs of the basic functions, and the graphs of inverse functions; AN17 asymptotes, increase and decrease, local and global extrema, convexity and inflection points; optimisation.
+
+Sections: 1 Rational functions y = (ax + b)/(cx + d): domain, asymptotes and intercepts; 2 Where two graphs meet, and solving f(x) > g(x); 3 Solving inequalities with a fraction: the sign table; 4 Tables of variations: where a function increases and decreases.
+
+Bands (kinds, of which typed): f 6 (5), i 7 (6), d 4 (4); first wave f 3 (3), i 4 (4), d 4 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K349 `rf6_asymptote` | 1 | 1 | AN08 AN17 AN04 | fid | `num` | The number in x = … or y = … for the vertical or the horizontal asymptote of (ax + b)/(cx + d) |
+| K350 `rf6_meet_inequality` | 1 | 2 | AN04 | fid | `intv` | Where f(x) > g(x) for a line and a parabola or a fraction, from where the graphs meet |
+| K351 `rf6_fraction_ineq` | 1 | 3 | AN04 | fid | `intv` | Solve a fraction inequality such as (ax + b)/(cx + d) ≥ k with a sign table |
+| K352 `rf6_variations` | 1 | 4 | AN17 AN08 | id | `intv` | Where a function increases, from its formula or its table of variations (an asymptote splits the intervals) |
+| K353 `rf6_meet_point` | 2 | 2 | AN04 | fi | `pt` | A point where the graphs of a line and a fraction or a parabola meet |
+| K354 `rf6_intercepts` | 2 | 1 | AN04 | fi | `pt` | The x- or y-intercept of (ax + b)/(cx + d) |
+| K355 `rf6_asymptotes_mcq` | 2 | 1 | AN08 | fi | `mcq` | Which pair of asymptotes belongs to (ax + b)/(cx + d) (slips: −d/c and a/c mixed up) |
+
+### `5p_limits`: Limits and asymptotes
+
+Lines: AN07 continuity, removable discontinuities, left and right limits; AN10 finite and infinite limits at a point and at infinity; AN11 limits at infinity, one-sided limits and limits at the ends of the domain.
+
+Sections: 1 What a limit means, and finding it by substituting; 2 Limits of the form 0/0: factorise and cancel; 3 One-sided limits and continuity; 4 Infinite limits and vertical asymptotes; 5 Limits at infinity and horizontal asymptotes; 6 Limits at an end point of the domain; 7 Which method? Choosing how to find a limit.
+
+Bands (kinds, of which typed): f 6 (5), i 8 (7), d 6 (6); first wave f 6 (5), i 7 (6), d 5 (5).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K356 `lm6_substitute` | 1 | 1 | AN10 | fi | `lim` | A limit found by putting the value in |
+| K357 `lm6_factor` | 1 | 2 | AN10 AN07 | fid | `lim` | A limit of the form 0/0: factorise, cancel and put the value in |
+| K358 `lm6_one_sided` | 1 | 3 | AN07 | fid | `lim` | The left or right limit at a of a function given by two formulas |
+| K359 `lm6_infinite` | 1 | 4 | AN10 AN11 | fid | `lim` | The limit from one side at a vertical asymptote: +∞ or −∞ from the sign of the bottom |
+| K360 `lm6_infinity` | 1 | 5 | AN10 AN11 | fid | `lim` | The limit at +∞ or −∞ of a fraction of polynomials (divide by the highest power) |
+| K361 `lm6_endpoint` | 1 | 6 | AN11 | id | `lim` | The limit at the end point of the domain of a function with √(ax + b) |
+| K362 `lm6_method` | 1 | 7 | AN10 AN11 AN07 | fi | `mcq` | Which method finds a given limit: put the value in, factorise, the sign of the bottom, the highest power |
+| K363 `lm6_continuity_k` | 2 | 3 | AN07 | id | `num` | The value of k that makes a two-piece function continuous at a |
+
+### `5p_derivative`: The derivative
+
+Lines: AN12 the derivative at a point as the gradient of the curve; AN13 derivatives from first principles; AN16 the gradient and the equation of a tangent.
+
+Sections: 1 Average rate of change and the derivative at a point; 2 Finding a derivative from first principles; 3 Finding the equation of a tangent; 4 Reading the graph of f′; 5 Differentiating powers, sums and multiples.
+
+Bands (kinds, of which typed): f 5 (4), i 7 (6), d 4 (4); first wave f 4 (3), i 5 (4), d 3 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K364 `dv6_average_rate` | 1 | 1 | AN12 | fi | `num` | The slope of PQ from x = a to x = a + h: the average rate of change |
+| K365 `dv6_first_principles` | 1 | 2 | AN13 | id | `expr` | f′(x) from first principles for a quadratic or 1/x: the limit of (f(x + h) − f(x))/h |
+| K366 `dv6_tangent` | 1 | 3 | AN16 | fid | `expr` | The equation y = mx + p of the tangent at x = a |
+| K367 `dv6_read_fprime` | 1 | 4 | AN12 | fi | `svg` | Which drawn graph is f′ for a drawn f: zeros at the turning points, above the axis where f increases |
+| K368 `dv6_power_rule` | 1 | 5 | AN13 AN14 | fid | `expr` | The derivative of a sum of powers, with fractions and roots written as powers first |
+| K369 `dv6_value` | 2 | 1, 5 | AN12 | fi | `num` | f′(a), the slope of the tangent at x = a |
+| K370 `dv6_given_slope` | 2 | 3 | AN16 | id | `pt` | The point where the tangent has a given slope |
+
+### `5p_differentiation_rules`: Rules of differentiation
+
+Lines: AN14 the sum, product, quotient and chain rules on the basic functions; AN15 first, second and higher derivatives and what they mean.
+
+Sections: 1 The product rule: one function times another; 2 The quotient rule: one function divided by another; 3 The chain rule: a function of a function; 4 Derivatives of sine and cosine; 5 Which rule? Combining the rules; 6 The second derivative.
+
+Bands (kinds, of which typed): f 7 (6), i 7 (6), d 6 (6); first wave f 6 (5), i 6 (5), d 5 (5).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K371 `dr6_product` | 1 | 1 | AN14 | fid | `expr` | The derivative of a product with the product rule |
+| K372 `dr6_quotient` | 1 | 2 | AN14 | fid | `expr` | The derivative of a quotient with the quotient rule, simplified |
+| K373 `dr6_chain` | 1 | 3 | AN14 | fid | `expr` | The derivative of (ax + b)ⁿ or √(u) with the chain rule |
+| K374 `dr6_trig` | 1 | 4 | AN14 | fid | `expr` | The derivative of k·sin(ax + b) or k·cos(ax + b), x in radians |
+| K375 `dr6_which_rule` | 1 | 5 | AN14 | fi | `mcq` | Which rule to use first for a function: the last operation |
+| K376 `dr6_second` | 1 | 6 | AN15 | fid | `num` | f″(a) for a polynomial or a product, or the acceleration s″(t) |
+| K377 `dr6_combined` | 2 | 5 | AN14 | d | `expr` | The derivative of a function that needs two rules, such as x(2x + 1)³ or sin x / x |
+| K378 `dr6_slope_value` | 2 | 1, 2, 3 | AN14 | fi | `num` | The slope f′(a) of a product, a quotient or a composite |
+
+### `5p_derivative_applications`: Applications of the derivative
+
+Lines: AN17 asymptotes, increase and decrease, local and global extrema, convexity and inflection points; optimisation; AN18 a function's features from the graph of its derivative, and the reverse.
+
+Sections: 1 Where f increases and decreases: the sign of f′; 2 The table of variations; 3 Stationary points: local maximum, local minimum or neither?; 4 Where the graph is convex or concave, and points of inflexion; 5 Reading a function from the graph of its derivative; 6 Optimisation: the largest or smallest value in a problem; 7 Motion on a line: velocity, acceleration and distance; 8 How many solutions does f(x) = k have?.
+
+Bands (kinds, of which typed): f 5 (3), i 9 (7), d 9 (8); first wave f 5 (3), i 8 (6), d 7 (6).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K379 `da6_monotone` | 1 | 1 | AN17 | fid | `intv` | Where a polynomial increases or decreases, from the sign of f′ |
+| K380 `da6_extremum_value` | 1 | 2 | AN17 | fid | `num` | The local maximum or minimum value, from the table of variations |
+| K381 `da6_nature` | 1 | 3 | AN17 | fid | `mcq` | Whether a stationary point is a local maximum, a local minimum or neither (the signs of f′ or f″) |
+| K382 `da6_inflexion` | 1 | 4 | AN17 | id | `pt` | The point of inflexion of a cubic or a quartic, from f″ |
+| K383 `da6_from_fprime` | 1 | 5 | AN18 | fi | `svg` | Read a drawn graph of f′: where f increases, its extrema or its points of inflexion |
+| K384 `da6_optimise` | 1 | 6 | AN17 | id | `num` | The largest or smallest value of a quantity in a problem (a fence, a box, a cost) |
+| K385 `da6_motion` | 1 | 7 | AN17 AN15 | fid | `num` | The velocity, the acceleration or the time an object turns round, from its position s(t) |
+| K386 `da6_count_solutions` | 1 | 8 | AN17 | id | `num` | The number of solutions of f(x) = k, from the table of variations |
+| K387 `da6_convex` | 2 | 4 | AN17 | id | `intv` | Where the graph is convex: f″(x) > 0 |
+| K388 `da6_optimise_two` | 2 | 6 | AN17 | d | `num` | The largest value of an expression in two numbers with a condition, such as x²y with x + y = 20 |
+
+### `5p_exp_log`: Exponentials and logarithms
+
+Lines: AN19 exponential functions reviewed; logarithmic functions, their properties and graphs; AN22 the definitions of ln and of e^x; AN23 the index laws and the logarithm rules (product, quotient, power, root); AN24 exponential and logarithmic equations and inequalities, rejecting invalid solutions; AN26 domain, intercepts, limits, asymptotes, derivatives, extrema, curvature and inflection, and the sketch.
+
+Sections: 1 Exponential functions y = aˣ and the number e; 2 The natural logarithm ln x; 3 Logarithms in other bases: log x and log₂ x; 4 Laws of logarithms; 5 Equations and inequalities with logarithms; 6 Derivatives of eˣ and ln x; 7 Exponential growth and decay: the models; 8 Finding k, and when an amount is reached.
+
+Bands (kinds, of which typed): f 9 (7), i 9 (8), d 7 (7); first wave f 9 (7), i 8 (7), d 5 (5).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K389 `el6_exp_graph` | 1 | 1 | AN19 AN22 AN23 | fi | `svg` | Which drawn graph is y = aˣ, y = a⁻ˣ or y = eˣ + k (through (0, 1), above its asymptote) |
+| K390 `el6_ln_solve` | 1 | 2 | AN22 AN19 AN24 | fid | `exact` | Solve e^(ax) = b or ln(x − a) = b exactly |
+| K391 `el6_log_value` | 1 | 3 | AN19 AN23 | fi | `num` | log x or log₂ x of a power of 10 or of 2, without a calculator |
+| K392 `el6_log_laws` | 1 | 4 | AN23 | fid | `exact` | An expression with ln or log written as one logarithm with the laws |
+| K393 `el6_log_equation` | 1 | 5 | AN24 | id | `list` | Solve an equation with several logarithms and reject the solutions outside the domain |
+| K394 `el6_derivative` | 1 | 6 | AN26 | fid | `expr` | The derivative of a function with eˣ or ln x, with the product, quotient or chain rule |
+| K395 `el6_model` | 1 | 7 | AN19 | fi | `approx` | A value of N₀e^(kt) or N₀e^(−kt) at a given time |
+| K396 `el6_find_k` | 1 | 8 | AN24 AN19 | id | `exact` | k in N₀e^(kt) from a second value, exactly |
+| K397 `el6_when` | 2 | 8 | AN24 | id | `approx` | The time when N₀e^(kt) reaches a value, to 3 significant figures |
+| K398 `el6_inequality` | 2 | 5 | AN24 | d | `intv` | Solve an inequality with eˣ or ln x: the domain first, the direction kept |
+| reused `eursc:N23/n23_value` | 1 | 3 | AN19 | f | `num` | A logarithm of a power, without a calculator |
+| reused `eursc:N24/n24_m_rule` | 1 | 4 | AN23 | f | `mcq` | Which expression equals log x + log y |
+| reused `eursc:N25/n25_log_eq` | 1 | 5 | AN24 | f | `num` | Solve logₐ x = k |
+
+### `5p_exp_log_methods`: Euler's and Newton's methods, and the full study of a function
+
+Lines: AN20 e^x as the solution of y' = y with y(0) = 1, and ln as its inverse; AN21 Euler's method for y' = y, as an algorithm with several step sizes; AN25 Newton's tangent method, as an algorithm for roots; AN26 domain, intercepts, limits, asymptotes, derivatives, extrema, curvature and inflection, and the sketch.
+
+Sections: 1 eˣ: the function equal to its own derivative; 2 Euler's method: building eˣ step by step; 3 Newton's method: finding a root with tangents; 4 Limits with eˣ and ln x: which one wins; 5 The full study of a function, from the domain to the sketch; 6 Models: reading a situation from the study of a function.
+
+Bands (kinds, of which typed): f 5 (5), i 7 (7), d 6 (6); first wave f 4 (4), i 6 (6), d 5 (5).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K399 `em6_own_derivative` | 1 | 1 | AN20 | fi | `exact` | The slope of y = k·eˣ at a point, or the point where the slope has a given value (slope = height) |
+| K400 `em6_euler` | 1 | 2 | AN21 | fid | `approx` | Euler's estimate of eᵃ for y′ = y, y(0) = 1 with step h: (1 + h)ⁿ |
+| K401 `em6_newton` | 1 | 3 | AN25 | fid | `approx` | One or two steps of Newton's method xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ) |
+| K402 `em6_limits` | 1 | 4 | AN26 | fid | `lim` | A limit mixing eˣ, ln x and powers: which one wins |
+| K403 `em6_extremum` | 1 | 5 | AN26 | id | `exact` | The extremum of ln x / x or a similar product or quotient with eˣ or ln x, exactly |
+| K404 `em6_model` | 1 | 6 | AN26 | id | `approx` | A model read from its study: the highest value, when it is reached, or the level it settles to |
+| K405 `em6_domain` | 2 | 5 | AN26 | fi | `intv` | The domain of a function with ln and a fraction |
+| K406 `em6_euler_error` | 2 | 2 | AN21 | d | `approx` | The error of Euler's estimate against eᵃ, for two step sizes |
+
+### `5p_vectors_distance`: Vectors in 2D and distance
+
+Lines: GE02 the distance between two points.
+
+Sections: 1 The vector from A to B, and equal vectors; 2 Adding vectors and multiplying by a number; 3 Length of a vector and distance between two points; 4 Midpoint and a point part of the way from A to B; 5 Parallel vectors and points on one line.
+
+Bands (kinds, of which typed): f 8 (7), i 7 (6), d 4 (4); first wave f 7 (7), i 5 (5), d 3 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K407 `vd6_vector_ab` | 1 | 1 | GE02 GE01 | fi | `vec` | The vector AB from the coordinates of A and B |
+| K408 `vd6_combination` | 1 | 2 | GE01 | fi | `vec` | A combination such as 2u − 3v, component by component |
+| K409 `vd6_distance` | 1 | 3 | GE02 | fid | `exact` | The distance AB or the length of a vector: a whole number or a simplified root |
+| K410 `vd6_division_point` | 1 | 4 | GE02 GE01 | fid | `pt` | The midpoint of AB, the end B from the midpoint and A, or the point a fraction of the way from A to B |
+| K411 `vd6_parallel_k` | 1 | 5 | GE01 GE04 | fid | `num` | The value of k that makes two vectors parallel: ad − bc = 0 |
+| K412 `vd6_collinear` | 2 | 5 | GE01 | fi | `mcq` | Whether three points lie on one line: AB a multiple of AC |
+| K413 `vd6_parallelogram` | 2 | 4 | GE02 GE01 | id | `pt` | The fourth vertex of a parallelogram ABCD |
+| reused `eursc:N40/n40_k` | 1 | 5 | GE01 | f | `num` | The value of k that makes two vectors linearly dependent |
+| reused `eursc:N69/n69_fourth` | 1 | 4 | GE02 | f | `vec` | The point D with AB = CD |
+
+### `5p_line_equations`: Equations of a line
+
+Lines: GE01 vector, parametric and Cartesian equations of a line; loci.
+
+Sections: 1 Writing the vector and parametric equations of a line; 2 Cartesian equation of a line: ax + by = c; 3 Slope and y-intercept: y = mx + p, and horizontal and vertical lines; 4 Finding the line through two points.
+
+Bands (kinds, of which typed): f 6 (5), i 6 (5), d 4 (4); first wave f 5 (5), i 4 (4), d 3 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K414 `le6_param_point` | 1 | 1 | GE01 | fid | `pt` | The point of the line A + t·u for a given t, or the point where t takes a given value |
+| K415 `le6_to_cartesian` | 1 | 2 | GE01 | fid | `expr` | The Cartesian equation of a line from its parametric equations, written as y = mx + p |
+| K416 `le6_slope` | 1 | 3 | GE01 | fi | `num` | The slope of a line from ax + by = c or from a direction vector |
+| K417 `le6_two_points` | 1 | 4 | GE01 | fid | `expr` | The line through two points, as y = mx + p |
+| K418 `le6_on_line` | 2 | 2 | GE01 | fi | `mcq` | Which point lies on a line given by ax + by = c or by its parametric form |
+| K419 `le6_direction` | 2 | 1, 3 | GE01 | id | `dir` | A direction vector of ax + by = c, or a normal vector |
+| reused `eursc:N9/n9_to_slope_form` | 1 | 3 | GE01 | f | `num` | ax + by + c = 0 written as y = mx + p: m and p |
+
+### `5p_circles`: Circles
+
+Lines: GE03 the equation of a circle; centre and radius from the equation.
+
+Sections: 1 Writing the equation of a circle from its centre and radius; 2 Where a circle cuts the axes; 3 Finding the centre and radius by completing the square; 4 Deciding whether an equation is a circle, a point or no points; 5 Deciding whether a point is inside, on or outside a circle; 6 Where a line meets a circle; tangents.
+
+Bands (kinds, of which typed): f 6 (4), i 8 (6), d 5 (4); first wave f 5 (3), i 6 (4), d 4 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K420 `cr6_radius` | 1 | 1 | GE03 | fi | `exact` | The radius of a circle with a given centre through a given point, or read from its equation |
+| K421 `cr6_axes` | 1 | 2 | GE03 | fid | `list` | Where a circle cuts the x-axis or the y-axis |
+| K422 `cr6_centre` | 1 | 3 | GE03 | fid | `pt` | The centre of x² + y² + Dx + Ey + F = 0, by completing the square |
+| K423 `cr6_circle_or_not` | 1 | 4 | GE03 | id | `mcq` | Whether an equation is a circle, a single point or no points: the sign of k |
+| K424 `cr6_inside` | 1 | 5 | GE03 GE02 | fi | `mcq` | Whether a point is inside, on or outside a circle |
+| K425 `cr6_contact` | 1 | 6 | GE03 | id | `pt` | The point of contact of a line that touches a circle |
+| K426 `cr6_radius_general` | 2 | 3 | GE03 | id | `exact` | The radius of x² + y² + Dx + Ey + F = 0, after dividing by a if needed |
+| K427 `cr6_meet_count` | 2 | 6 | GE03 | fi | `num` | How many points a line and a circle have in common, from the discriminant |
+| reused `eursc:N31/n31_line_circle` | 1 | 6 | GE03 | f | `mcq` | Whether a line at a given distance from the centre is a tangent, a secant or neither |
+
+### `5p_intersecting_lines`: Intersecting lines
+
+Lines: GE04 intersecting, coincident or parallel lines, and the point of intersection.
+
+Sections: 1 How two lines lie: intersecting, parallel or coincident; 2 Where two lines meet: solving the Cartesian equations; 3 Where lines meet when they are given in parametric form; 4 Three lines: concurrent lines and triangles.
+
+Bands (kinds, of which typed): f 5 (3), i 6 (3), d 5 (4); first wave f 3 (2), i 4 (2), d 3 (2).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K428 `il6_position` | 1 | 1 | GE04 | fi | `mcq` | Whether two lines intersect, are parallel or coincide, from their equations |
+| K429 `il6_meet_cartesian` | 1 | 2 | GE04 | fid | `pt` | The point where two lines ax + by = c meet |
+| K430 `il6_meet_param` | 1 | 3 | GE04 GE01 | fid | `pt` | The point where a parametric line meets a Cartesian line, or two parametric lines meet |
+| K431 `il6_concurrent` | 1 | 4 | GE04 | id | `mcq` | Whether three lines are concurrent: the point where two meet put into the third |
+| K432 `il6_parallel_k` | 2 | 1 | GE04 | fi | `num` | The value of k for which two lines are parallel |
+| K433 `il6_check_point` | 2 | 2 | GE04 | fi | `mcq` | Which point lies on both lines |
+| K434 `il6_triangle_vertex` | 2 | 4 | GE04 | d | `pt` | A vertex of the triangle formed by three lines |
+| K435 `il6_triangle_area` | 2 | 4 | GE04 | d | `num` | The area of the triangle formed by three lines, one side on an axis |
+
+### `5p_scalar_product`: Scalar product, angles, parallel and perpendicular lines
+
+Lines: GE05 the scalar product, orthogonal vectors and the angle between two lines; GE06 recognise them from their equations; the line through a point parallel or perpendicular to a line.
+
+Sections: 1 Calculating the scalar product and reading its sign; 2 Perpendicular vectors and the normal vector of a line; 3 Finding the angle between two vectors; 4 Finding the angle between two lines; 5 Recognising parallel and perpendicular lines; 6 The line through a point, parallel or perpendicular to a line; 7 Right angles and altitudes in a triangle.
+
+Bands (kinds, of which typed): f 8 (6), i 8 (6), d 5 (5); first wave f 7 (6), i 7 (6), d 5 (5).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K436 `sp6_dot` | 1 | 1 | GE05 | fi | `num` | The scalar product of two vectors, and the type of angle from its sign |
+| K437 `sp6_perp_k` | 1 | 2 | GE05 GE06 | fid | `num` | The value of k that makes two vectors perpendicular |
+| K438 `sp6_angle_vectors` | 1 | 3 | GE05 | fid | `approx` | The angle between two vectors in degrees, to 1 decimal place |
+| K439 `sp6_angle_lines` | 1 | 4 | GE05 | id | `approx` | The acute angle between two lines, from direction or normal vectors |
+| K440 `sp6_parallel_perp` | 1 | 5 | GE06 | fi | `mcq` | Whether two lines are parallel, perpendicular or neither, from their equations |
+| K441 `sp6_line_through` | 1 | 6 | GE06 | fid | `expr` | The line through a point, parallel or perpendicular to ax + by = c, as y = mx + p |
+| K442 `sp6_right_triangle` | 1 | 7 | GE05 GE06 | id | `num` | The area of a triangle with a right angle shown by a zero scalar product, or k for a right angle |
+| K443 `sp6_normal` | 2 | 2 | GE06 | fi | `mcq` | Which vector is normal to the line ax + by = c |
+| reused `eursc:N41/n41_dot` | 1 | 1 | GE05 | f | `num` | The scalar product of two vectors in components |
+| reused `eursc:N42/n42_perp_k` | 1 | 2 | GE05 | f | `num` | The value of k that makes two vectors perpendicular |
+
+### `5p_projection_distances`: Projection and distances
+
+Lines: GE07 the perpendicular projection of a point on a line; GE08 the distance from a point to a line, and between two parallel lines.
+
+Sections: 1 Projection on a line given by a vector equation; 2 Projection on a line given by a Cartesian equation, and the distance PH; 3 The distance from a point to a line, and which side of the line a point is on; 4 The distance between two parallel lines; 5 Reflections and areas with the projection and the distance.
+
+Bands (kinds, of which typed): f 4 (3), i 5 (4), d 6 (6); first wave f 3 (3), i 4 (4), d 5 (5).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K444 `pd6_projection_vector` | 1 | 1 | GE07 | fid | `pt` | The projection H of a point P on a line A + t·u |
+| K445 `pd6_projection_cartesian` | 1 | 2 | GE07 GE08 | fid | `pt` | The projection H of a point on ax + by = c, along the normal vector |
+| K446 `pd6_distance` | 1 | 3 | GE08 | fid | `exact` | The distance from a point to ax + by = c |
+| K447 `pd6_parallel_distance` | 1 | 4 | GE08 | id | `exact` | The distance between two parallel lines (the same a and b first) |
+| K448 `pd6_reflection` | 1 | 5 | GE07 GE08 | d | `pt` | The reflection of a point in a line: H is the midpoint |
+| K449 `pd6_side` | 2 | 3 | GE08 | fi | `mcq` | Whether two points are on the same side of a line: the sign of ax + by − c |
+| K450 `pd6_triangle_area` | 2 | 5 | GE08 | d | `num` | The area of a triangle: a base times the distance from the third vertex, halved |
+
+### `5p_velocity_vectors`: Velocity vectors and motion
+
+Lines: GE09 the velocity vector and the speed of a moving object.
+
+Sections: 1 Position and velocity of a moving object; 2 Finding the speed, and a velocity with a given speed; 3 The path of an object, and when it reaches a line or a point; 4 Deciding whether two objects collide; 5 Finding when two objects are closest.
+
+Bands (kinds, of which typed): f 3 (3), i 6 (5), d 5 (4); first wave f 3 (3), i 4 (3), d 3 (2).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K451 `vv6_position` | 1 | 1 | GE09 GE01 | fi | `pt` | The position r₀ + t·v of an object at a time t |
+| K452 `vv6_speed` | 1 | 2 | GE09 | fi | `exact` | The speed of an object, the length of its velocity vector |
+| K453 `vv6_path` | 1 | 3 | GE09 GE01 | fid | `num` | The time when an object crosses an axis or reaches a line |
+| K454 `vv6_collide` | 1 | 4 | GE09 GE04 | id | `mcq` | Whether two objects collide (the same time for x and y) or only their paths cross |
+| K455 `vv6_closest` | 1 | 5 | GE09 GE02 | d | `num` | The time when two objects are closest, from the quadratic d(t)² |
+| K456 `vv6_velocity_speed` | 2 | 2 | GE09 | id | `vec` | The velocity with a given speed in the direction of a vector |
+| K457 `vv6_path_equation` | 2 | 3 | GE09 GE01 | id | `expr` | The Cartesian equation y = mx + p of the path of an object |
+
+### `5p_counting`: Counting principles and permutations
+
+Lines: SP01 tree diagrams and their limits; SP02 permutations and combinations, with and without repetition.
+
+Sections: 1 Counting choices made in stages: multiply; 2 Restrictions and “at least one”: count all, then subtract; 3 Counting separate cases: add; 4 Simplifying factorials and solving equations with them; 5 Permutations: choosing k of n in order; 6 Next to each other, or not: blocks and gaps; 7 Arranging objects when some are identical; 8 Choosing the right count.
+
+Bands (kinds, of which typed): f 7 (6), i 9 (8), d 6 (6); first wave f 7 (6), i 8 (7), d 5 (5).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K458 `co6_stages` | 1 | 1 | SP02 SP01 | fi | `num` | The number of ways to choose in stages (multiply), also when the options shrink |
+| K459 `co6_restriction` | 1 | 2 | SP02 | fid | `num` | A count with a restriction or "at least one": all minus the ones not wanted |
+| K460 `co6_cases` | 1 | 3 | SP02 SP01 | fi | `num` | A count split into separate cases that are added |
+| K461 `co6_factorial` | 1 | 4 | SP02 | fid | `num` | A fraction of factorials simplified, or n from an equation such as n!/(n − 2)! = 56 |
+| K462 `co6_permutations` | 1 | 5 | SP02 | fid | `num` | nPk: k of n chosen in order (a podium, a code without repeats) |
+| K463 `co6_blocks` | 1 | 6 | SP02 | id | `num` | Arrangements with some objects together (a block) or apart (the gaps) |
+| K464 `co6_identical` | 1 | 7 | SP02 | fid | `num` | Arrangements of a word or of objects with identical ones |
+| K465 `co6_which_count` | 1 | 8 | SP02 SP01 | fi | `concept` | Which count fits a situation: nᵏ, n!, nPk or a combination |
+| K466 `co6_digits` | 2 | 1, 2 | SP02 | id | `num` | How many numbers made from given digits meet a condition (even, above 500, no repeats) |
+
+### `5p_combinations`: Combinations
+
+Lines: SP02 permutations and combinations, with and without repetition.
+
+Sections: 1 Combinations: when the order does not matter; 2 A member who must be in; choosing, then arranging; grid routes; 3 Solving equations with combinations; 4 Choosing from groups, and splitting into groups; 5 “At least” and “at most”; 6 Combinations with repetition; 7 Choosing the right count.
+
+Bands (kinds, of which typed): f 5 (4), i 7 (6), d 6 (6); first wave f 5 (4), i 7 (6), d 5 (5).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K467 `cb6_choose` | 1 | 1 | SP02 | fi | `num` | C(n, k): a team, a committee or a hand where the order does not matter |
+| K468 `cb6_must_in` | 1 | 2 | SP02 | fid | `num` | A choice with a member who must be in, choose then arrange, or a shortest grid route |
+| K469 `cb6_equation` | 1 | 3 | SP02 | id | `num` | n from an equation such as C(n, 2) = 45 |
+| K470 `cb6_groups` | 1 | 4 | SP02 | fid | `num` | Choose from two groups and multiply, or split people into groups |
+| K471 `cb6_at_least` | 1 | 5 | SP02 | fid | `num` | At least or at most k of one kind: add the cases, or all minus none |
+| K472 `cb6_repetition` | 1 | 6 | SP02 | id | `num` | Combinations with repetition C(n + k − 1, k): scoops, x + y + z = 10 |
+| K473 `cb6_which_count` | 1 | 7 | SP02 | fi | `concept` | Which formula fits: nᵏ, nPk, C(n, k) or C(n + k − 1, k) |
+| K474 `cb6_cards` | 2 | 4, 5 | SP02 | d | `num` | A card-hand or lottery count with two conditions, split into cases |
+
+### `5p_binomial_theorem`: Pascal's triangle and the binomial theorem
+
+Lines: SP03 the identities: (n 0) = (n n) = 1, (n 1) = n, symmetry, Pascal's rule; SP04 Pascal's triangle and the expansion of (x + y)^n; a row adds up to 2^n; SP05 finite and infinite sums in sigma notation.
+
+Sections: 1 Building Pascal’s triangle and reading combinations from it; 2 Proving formulas with factorials; 3 Proving formulas by counting; 4 The binomial theorem; 5 Sum notation; 6 The general term; 7 Using the binomial theorem.
+
+Bands (kinds, of which typed): f 5 (4), i 7 (5), d 6 (4); first wave f 5 (4), i 7 (5), d 6 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K475 `bt6_pascal` | 1 | 1 | SP03 SP04 | fi | `num` | A number of Pascal's triangle C(n, k) from the row above (Pascal's rule) |
+| K476 `bt6_factorial_proof` | 1 | 2 | SP03 | id | `mcq` | The missing step in a proof of a combination identity with factorials |
+| K477 `bt6_counting_proof` | 1 | 3 | SP03 SP04 | id | `concept` | Which counting story proves an identity such as k·C(n, k) = n·C(n − 1, k − 1) |
+| K478 `bt6_coefficient` | 1 | 4 | SP04 | fid | `num` | A coefficient in the expansion of (ax + b)ⁿ |
+| K479 `bt6_sigma` | 1 | 5 | SP05 | fid | `num` | The value of a finite sum in Σ notation, or of a geometric sum to infinity |
+| K480 `bt6_general_term` | 1 | 6 | SP04 | id | `num` | The coefficient of the term in xᵏ, or the constant term, of (ax + b/x)ⁿ |
+| K481 `bt6_use` | 1 | 7 | SP04 SP05 | id | `num` | A sum of combinations from (1 + x)ⁿ: x = 1 gives 2ⁿ, x = −1 the alternating sum |
+| reused `eursc:N13/n13_m_next_row` | 1 | 1 | SP03 | f | `mcq` | The next row of Pascal's triangle |
+| reused `eursc:N13/n13_coeff` | 1 | 4 | SP04 | f | `num` | A coefficient of (x + 1)ⁿ |
+
+### `5p_probability`: Probability
+
+Lines: SP06 the complement and the addition rules; SP07 the conditional probability rule and its notation; SP08 identify independent events with the equivalent formulas; SP09 the total probability law and Bayes' theorem for two events.
+
+Sections: 1 Probability with equally likely outcomes; 2 “Not”, “or” and “and”: the complement and the addition rule; 3 Conditional probability: the probability of A given B; 4 Testing whether two events are independent; 5 Tree diagrams and the total probability formula; 6 Bayes’ theorem: from P(D | M) to P(M | D).
+
+Bands (kinds, of which typed): f 7 (5), i 7 (6), d 5 (5); first wave f 7 (5), i 6 (5), d 4 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K482 `pb6_equally_likely` | 1 | 1 | SP06 SP02 | fi | `num` | A probability by counting equally likely outcomes, with combinations for hands |
+| K483 `pb6_addition` | 1 | 2 | SP06 | fid | `num` | P(not A) or P(A or B) from P(A), P(B) and P(A and B) |
+| K484 `pb6_conditional` | 1 | 3 | SP07 | fid | `num` | P(A | B) from a two-way table, or from P(A and B) and P(B) |
+| K485 `pb6_independent` | 1 | 4 | SP08 | fi | `mcq` | Whether two events are independent: P(A and B) against P(A)·P(B) |
+| K486 `pb6_total` | 1 | 5 | SP09 | fid | `num` | The total probability of an event from a two-stage tree |
+| K487 `pb6_bayes` | 1 | 6 | SP09 | id | `num` | P(first stage | second stage) with Bayes' theorem |
+| K488 `pb6_independent_value` | 2 | 4 | SP08 | id | `num` | The P(B) that makes A and B independent |
+| reused `eursc:N48/n48_product` | 1 | 4 | SP08 | f | `num` | P(A ∩ B) for independent events |
+| reused `eursc:N48/n48_test` | 1 | 4 | SP08 | f | `mcq` | Whether two events are independent, from P(A), P(B) and P(A ∩ B) |
+
+### `5p_random_variables`: Discrete random variables
+
+Lines: SP10 a finite discrete random variable and its probabilities; SP11 the probability function P(X = x_i); SP12 probabilities add up to 1; F(x) = P(X <= x); SP13 the expected value and what it means; SP14 variance and standard deviation; Var(X) = E(X^2) - E(X)^2; the uniform case; linear combinations.
+
+Sections: 1 The probability distribution of a random variable; 2 Two dice, and unknown probabilities; 3 The cumulative distribution function F(x) = P(X ≤ x); 4 From F back to the probabilities; 5 The expected value E(X); 6 Fair games: the expected gain; 7 Variance and standard deviation: how spread out X is.
+
+Bands (kinds, of which typed): f 5 (5), i 8 (8), d 8 (8); first wave f 5 (5), i 7 (7), d 6 (6).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K489 `rv6_missing` | 1 | 1 | SP10 SP11 SP12 | fi | `num` | A missing probability in a distribution table: they add up to 1 |
+| K490 `rv6_two_dice` | 1 | 2 | SP11 SP12 | fid | `num` | P(X = x) for the sum, the difference or the larger of two dice, or k in P(X = x) = k·x |
+| K491 `rv6_cdf` | 1 | 3 | SP12 | fid | `num` | F(x) = P(X ≤ x) at a value, from the table |
+| K492 `rv6_from_cdf` | 1 | 4 | SP12 | id | `num` | P(X = x) from the values of F: the height of a jump |
+| K493 `rv6_expectation` | 1 | 5 | SP13 SP14 | fid | `num` | E(X) from the table |
+| K494 `rv6_fair_game` | 1 | 6 | SP13 | fid | `num` | The fair stake, or the expected gain of a game |
+| K495 `rv6_variance` | 1 | 7 | SP14 | id | `num` | Var(X) = E(X²) − E(X)² |
+| K496 `rv6_sd` | 2 | 7 | SP14 | id | `exact` | σ(X) as an exact root |
+| K497 `rv6_linear` | 2 | 7 | SP14 | d | `num` | Var(aX + b) or σ(aX + b) from Var(X) or σ(X) |
+
+### `5p_binomial`: The binomial distribution
+
+Lines: SP15 Bernoulli trials and the binomial conditions; binomial probabilities; SP16 E(X) = np and Var(X) = np(1 - p); the Poisson approximation; SP17 recognise and model binomial situations; SP18 the binomial distribution for small samples from a large population.
+
+Sections: 1 When is X binomial?; 2 The Bernoulli formula: exactly k successes; 3 “At most”, “at least”, “between”: cumulative probabilities; 4 At least one success: the smallest number of trials; 5 Expected value, variance and standard deviation; 6 The most likely value and the shape of the graph; 7 The Poisson approximation: many trials, a small p.
+
+Bands (kinds, of which typed): f 4 (3), i 7 (6), d 7 (7); first wave f 4 (3), i 7 (6), d 6 (6).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K498 `bn6_is_binomial` | 1 | 1 | SP17 SP15 SP18 | fi | `concept` | Whether a situation is binomial: a fixed n, two outcomes, the same p, independent trials |
+| K499 `bn6_exact` | 1 | 2 | SP15 | fid | `approx` | P(X = k) for B(n, p), to 3 significant figures |
+| K500 `bn6_cumulative` | 1 | 3 | SP15 | fid | `gdc` | P(X ≤ k), P(X ≥ k) or P(a ≤ X ≤ b) with the calculator |
+| K501 `bn6_at_least_one` | 1 | 4 | SP15 SP17 | id | `num` | The smallest n with P(at least one success) at least a given value |
+| K502 `bn6_mean_var` | 1 | 5 | SP16 | fid | `num` | E(X) = np or Var(X) = np(1 − p) |
+| K503 `bn6_mode` | 1 | 6 | SP16 | id | `num` | The most likely value of X ~ B(n, p) |
+| K504 `bn6_poisson` | 1 | 7 | SP16 | id | `approx` | A Poisson approximation of a binomial probability, with λ = np |
+| K505 `bn6_find_n_p` | 2 | 5 | SP16 | d | `num` | n or p from E(X) and Var(X) |
 
 ## S7 5P
 
@@ -499,6 +1025,278 @@ Bands (kinds, of which typed): f 6 (5), i 9 (7), d 8 (7); first wave f 5 (5), i 
 | K199 `nd_fit_data` | 1 | 6 | SP12 | id | `gdc` | A normal estimate of a probability from a small data set's mean and standard deviation |
 | K200 `nd_histogram` | 2 | 6 | SP12 | fi | `svg` | Which drawn histogram a normal curve fits (symmetric, one peak) |
 | reused `eursc:N54/n54_rule` | 1 | 1 | SP10 | f | `num` | A percentage from the 68-95-99.7 rule (wording: "normally distributed" for "bell-shaped") |
+
+## S6 3P
+
+### `3p_functions_from_graphs`: Functions from graphs
+
+Lines: AN01 the concept of a function; domain and range read from a graph; sketch the graph of |f|; AN02 find graphically where a function increases or decreases, and why; AN03 find graphically where a function is positive or negative, and why.
+
+Sections: 1 Reading f(a), solving f(x) = k, and the vertical-line test; 2 Domain and range from a graph; 3 Where f increases and decreases; maximum and minimum; 4 x-intercepts and the sign of f; 5 Solving f(x) = k from a graph; 6 The graph of |f| and solving |f(x)| = k.
+
+Bands (kinds, of which typed): f 7 (5), i 8 (7), d 4 (4); first wave f 6 (5), i 6 (6), d 3 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K506 `fg6_read_value` | 1 | 1 | AN01 | fi | `num` | f(a) read from a drawn graph, or the x where f(x) = k |
+| K507 `fg6_domain_range` | 1 | 2 | AN01 | fi | `intv` | The domain or the range of a drawn function, as an interval |
+| K508 `fg6_monotone` | 1 | 3 | AN02 | fid | `intv` | Where a drawn function increases or decreases |
+| K509 `fg6_sign` | 1 | 4 | AN03 | fid | `intv` | Where a drawn function is positive or negative |
+| K510 `fg6_count` | 1 | 5 | AN03 | fi | `num` | How many solutions f(x) = k has, from a drawn graph |
+| K511 `fg6_abs` | 1 | 6 | AN01 | id | `list` | The solutions of |f(x)| = k for a linear f |
+| K512 `fg6_inequality` | 2 | 5 | AN03 | id | `intv` | The x-values with f(x) > k, read from a drawn graph |
+| K513 `fg6_abs_graph` | 2 | 6 | AN01 | fi | `svg` | Which drawn graph is y = |f(x)| |
+| reused `eursc:N10/n10_function_table` | 1 | 1 | AN01 | f | `mcq` | Whether a table gives y as a function of x |
+
+### `3p_quadratic_functions`: Quadratic functions
+
+Lines: AN04 revisit the S5 models: linear, quadratic, inverse proportionality, exponential.
+
+Sections: 1 The general form: y = ax² + bx + c; 2 Vertex form of a quadratic: y = a(x − h)² + k; 3 Finding the coordinates of the vertex; 4 x-intercepts: factorising and the discriminant; 5 Solving quadratic inequalities; 6 Quadratic models; 7 Where a line meets a parabola.
+
+Bands (kinds, of which typed): f 9 (8), i 8 (8), d 5 (5); first wave f 8 (7), i 7 (7), d 5 (5).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K514 `qf6_value` | 1 | 1 | AN04 | fi | `num` | The value of y = ax² + bx + c at a point, or its y-intercept c |
+| K515 `qf6_vertex_form` | 1 | 2 | AN04 | fi | `pt` | The vertex (h, k) read from y = a(x − h)² + k (the sign in the bracket) |
+| K516 `qf6_vertex` | 1 | 3 | AN04 | fid | `pt` | The vertex of y = ax² + bx + c, with x = −b/(2a) |
+| K517 `qf6_intercepts` | 1 | 4 | AN04 | fid | `list` | The x-intercepts, by factorising or with the quadratic formula |
+| K518 `qf6_inequality` | 1 | 5 | AN04 | id | `intv` | Solve ax² + bx + c > 0 from the x-intercepts and a sketch |
+| K519 `qf6_model` | 1 | 6 | AN04 | fid | `num` | The greatest height, when it is reached, or when a ball lands, from a quadratic model |
+| K520 `qf6_line_meets` | 1 | 7 | AN04 | id | `list` | The x-coordinates where a line meets a parabola |
+| K521 `qf6_discriminant` | 2 | 4 | AN04 | fi | `num` | The number of x-intercepts, from the discriminant |
+| reused `eursc:N16/n16_vertex` | 1 | 2 | AN04 | f | `pt` | The vertex of y = (x − h)² + k |
+| reused `eursc:N19/n19_m_interval` | 1 | 5 | AN04 | f | `mcq` | Where a factorised quadratic is negative |
+| reused `gcse:quadratic_simultaneous_equations/_qsim_i_full_solve` | 1 | 7 | AN04 | f | `list` | The points where a line meets y = x² |
+
+### `3p_linear_inverse_exponential`: Linear, inverse and exponential models
+
+Lines: AN04 revisit the S5 models: linear, quadratic, inverse proportionality, exponential.
+
+Sections: 1 Linear models: finding and using y = mx + p; 2 Inverse proportionality: y = k/x (x·y stays the same); 3 Exponential models: y = a·bˣ from a percentage or two points; 4 Comparing linear and exponential growth; 5 Solving exponential equations with a table or a GDC; 6 Which model? Testing a table.
+
+Bands (kinds, of which typed): f 9 (7), i 6 (5), d 4 (4); first wave f 9 (7), i 6 (5), d 3 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K522 `li6_linear` | 1 | 1 | AN04 | fi | `num` | The slope or a value of a linear model from two data points |
+| K523 `li6_inverse` | 1 | 2 | AN04 | fi | `num` | A value of an inverse proportion y = k/x from one pair (x·y stays the same) |
+| K524 `li6_exponential` | 1 | 3 | AN04 | fid | `num` | The factor b of y = a·bˣ from a percentage, or a value of the model |
+| K525 `li6_overtake` | 1 | 4 | AN04 | id | `num` | The first whole x where an exponential model overtakes a linear one |
+| K526 `li6_solve` | 1 | 5 | AN04 | fid | `gdc` | Solve a·bˣ = c with a table or the GDC |
+| K527 `li6_which_model` | 1 | 6 | AN04 | fi | `mcq` | Which model fits a table: equal differences, equal second differences, equal ratios or equal products |
+| K528 `li6_two_points` | 2 | 3 | AN04 | d | `num` | a and b of y = a·bˣ through two points |
+| reused `eursc:N8/n8_missing` | 1 | 2 | AN04 | f | `num` | A missing value of a direct or inverse proportion |
+| reused `eursc:N20/n20_factor` | 1 | 3 | AN04 | f | `num` | The growth factor for p % a year |
+| reused `eursc:N22/n22_solve` | 1 | 5 | AN04 | f | `num` | Solve aˣ = b with a table of powers |
+| reused `eursc:N21/n21_table_kind` | 1 | 6 | AN04 | f | `mcq` | Whether a table is linear, exponential or neither |
+
+### `3p_rate_of_change`: Rates of change: secants and tangents
+
+Lines: AN05 compare the average rate of change with the rate of change at a point, and see that a tangent is needed; AN06 sketch a secant through two points of a graph and find its equation; AN07 programs that give the equation of a line through two points (vertical lines included) and rates of change near a point (S5 review); AN08 the tangent line: definition and idea; AN09 sketch the tangent at a point of a graph and find its equation; AN10 the gradient of the tangent is the rate of change at that point.
+
+Sections: 1 Finding an average rate of change; 2 The average rate of change is the slope of a secant; 3 The rate of change at one point: the slope of the tangent; 4 The slope of PQ as an expression in h; 5 The equation of a tangent and estimating with it; 6 Reading the slope of a tangent from a graph; 7 Reading a rate of change in context; 8 Estimating a rate of change from a table.
+
+Bands (kinds, of which typed): f 6 (5), i 9 (8), d 5 (5); first wave f 6 (5), i 8 (7), d 4 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K529 `rc6_average` | 1 | 1 | AN05 | fi | `num` | The average rate of change of f between a and b |
+| K530 `rc6_secant` | 1 | 2 | AN06 AN05 | fid | `expr` | The equation y = mx + p of the secant through two points of a graph |
+| K531 `rc6_estimate` | 1 | 3 | AN05 AN08 AN10 | fi | `num` | An estimate of f′(a) from the slopes of PQ as Q gets closer to P |
+| K532 `rc6_slope_h` | 1 | 4 | AN05 AN10 | id | `num` | f′(a) as the value the slope of PQ, an expression in h, approaches |
+| K533 `rc6_tangent` | 1 | 5 | AN08 AN09 | fid | `expr` | The equation of the tangent at x = a, from f(a) and f′(a) |
+| K534 `rc6_read_tangent` | 1 | 6 | AN09 | fi | `num` | The slope of a drawn tangent, from two grid points on it |
+| K535 `rc6_context` | 1 | 7 | AN10 AN05 | fi | `mcq` | What a rate of change means in context, with its units |
+| K536 `rc6_table` | 1 | 8 | AN10 AN07 | id | `num` | An estimate of the rate of change at t = a from a table: the values just before and after |
+| K537 `rc6_tangent_estimate` | 2 | 5 | AN09 | id | `num` | An estimate of f near a with the tangent line |
+
+### `3p_derivative`: The derivative function
+
+Lines: AN11 discover the graph of the derivative by plotting gradients; link distance, velocity and acceleration graphs; AN12 the derivative as the gradient function, dy/dx = f'(x); velocity and acceleration as derivatives, average and instantaneous; AN13 the derivative of a constant is 0; AN14 the power rules for x^n and a x^n (n a positive integer, a real); AN15 explore the power rules and ax^2 + bx + c with a tool; AN16 differentiate polynomials term by term; AN17 the link between the graphs of y = f(x) and y = f'(x).
+
+Sections: 1 The derivative f′: the slope of the tangent at every point; 2 Differentiating powers of x: the power rule; 3 Differentiating a polynomial term by term; 4 Sketching the graph of f′ from the graph of f; 5 Reading the graph of f′ to describe f; 6 Motion on a line: velocity and acceleration from the position.
+
+Bands (kinds, of which typed): f 5 (4), i 6 (5), d 3 (3); first wave f 5 (4), i 6 (5), d 3 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K538 `de6_gradient` | 1 | 1 | AN11 AN12 | fi | `num` | The gradient f′(a) of a polynomial at a point |
+| K539 `de6_power` | 1 | 2 | AN13 AN14 AN15 | fi | `expr` | The derivative of axⁿ or of a constant |
+| K540 `de6_polynomial` | 1 | 3 | AN16 AN15 | fid | `expr` | The derivative of a polynomial, after expanding brackets or splitting a fraction by a number |
+| K541 `de6_sketch_fprime` | 1 | 4 | AN17 AN11 | fi | `svg` | Which drawn graph is f′ for a drawn f |
+| K542 `de6_read_fprime` | 1 | 5 | AN17 | id | `intv` | Where f increases or decreases, from a drawn graph of f′ |
+| K543 `de6_motion` | 1 | 6 | AN12 AN11 | fid | `num` | The velocity or the acceleration at a time, from the position s(t) |
+
+### `3p_derivative_applications`: Using derivatives
+
+Lines: AN18 the gradient and the equation of the tangent at a point (and a program for it); AN19 find the point where the function has a given gradient; AN20 f' > 0 increasing, f' < 0 decreasing, f' = 0 a stationary point; AN21 extrema and their nature from a graph, a sign table or the second derivative; optimisation; AN22 interpret the rate of change of a model (velocity to acceleration).
+
+Sections: 1 Finding the equation of a tangent; 2 Where a function increases or decreases: the sign of f′; 3 Local maxima and minima: the sign of f′ or the second derivative; 4 Greatest and least values on an interval; 5 Optimisation: finding the best value; 6 The meaning of f′(a) in a model: rate and units; 7 Gradients, and where a graph is steepest; 8 Choosing the right method.
+
+Bands (kinds, of which typed): f 5 (3), i 9 (7), d 7 (7); first wave f 5 (3), i 8 (6), d 6 (6).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K544 `ap6_tangent` | 1 | 1 | AN18 AN19 | fid | `expr` | The tangent at x = a, as y = mx + p |
+| K545 `ap6_monotone` | 1 | 2 | AN20 | fid | `intv` | Where a quadratic or a cubic increases or decreases, from the sign of f′ |
+| K546 `ap6_extremum` | 1 | 3 | AN21 AN20 | fid | `pt` | A local maximum or minimum point of a cubic |
+| K547 `ap6_interval` | 1 | 4 | AN21 | id | `num` | The greatest or least value on a closed interval |
+| K548 `ap6_optimise` | 1 | 5 | AN21 | id | `num` | The best value in a problem: the largest area, volume or profit |
+| K549 `ap6_meaning` | 1 | 6 | AN22 | fi | `mcq` | What f′(a) means in a model, with its units |
+| K550 `ap6_steepest` | 1 | 7 | AN22 AN21 | id | `num` | A gradient as a percentage, or where a graph is steepest |
+| K551 `ap6_method` | 1 | 8 | AN18 AN20 AN21 AN22 | fi | `mcq` | Which method answers a question: a tangent, the sign of f′, the extrema, the ends of an interval |
+| K552 `ap6_given_slope` | 2 | 1 | AN19 | id | `pt` | The point where the graph has a given gradient |
+
+### `3p_periodic_models`: Periodic models
+
+Lines: AN23 how a, b, c, d change the graph of f(x) = a sin(b(x - c)) + d; AN24 the period 2pi/b as the distance between consecutive matching positions; AN25 read the amplitude, period, phase and vertical shift; fit the parameters to a real situation; AN26 interpret a sine model and use it to predict; AN27 periodic models that are not sine curves still have an amplitude, a period and a phase.
+
+Sections: 1 The graph of y = sin x and its key values; 2 Amplitude and midline: y = a sin x + d; 3 The period of y = sin(bx); 4 The phase shift: y = sin(b(x − c)); 5 Finding a sine model from data or a graph; 6 Using a model: values, largest and smallest, levels; 7 How long above a level, and the limits of a model.
+
+Bands (kinds, of which typed): f 7 (6), i 7 (6), d 5 (5); first wave f 6 (6), i 6 (6), d 5 (5).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K553 `pm6_key_values` | 1 | 1 | AN23 | fi | `exact` | sin x at a key value in radians (0, π/6, π/2, ...) |
+| K554 `pm6_amplitude` | 1 | 2 | AN23 AN25 | fi | `num` | The amplitude or the midline of y = a·sin x + d |
+| K555 `pm6_period` | 1 | 3 | AN24 AN23 | fid | `pi` | The period 2π/b of y = sin(bx) |
+| K556 `pm6_phase` | 1 | 4 | AN23 AN25 | id | `num` | The phase shift c of a·sin(b(x − c)) + d, read from the equation |
+| K557 `pm6_fit` | 1 | 5 | AN25 | id | `num` | a, d, b or c of a sine model from the maximum, the minimum and their times |
+| K558 `pm6_use` | 1 | 6 | AN26 | fid | `gdc` | A value of a sine model at a time, or the time of its first maximum |
+| K559 `pm6_above_level` | 1 | 7 | AN26 AN27 | d | `gdc` | How long a sine model stays above a level in one period |
+| K560 `pm6_other_periodic` | 2 | 7 | AN27 | fi | `svg` | The amplitude and the period read from a drawn periodic graph that is not a sine curve |
+| reused `eursc:N34/n34_deg_to_rad` | 1 | 1 | AN23 | f | `pi` | An angle in degrees written in radians |
+| reused `eursc:N27/n27_max` | 1 | 6 | AN26 | f | `num` | The greatest value of a·sin(bx) + d |
+
+### `3p_counting`: Counting and ordered choices
+
+Lines: SP01 ordered arrangements of k from n with repetition: n^k; SP02 permutations of n distinct objects: n!; SP03 permutations of k from n without repetition: n!/(n - k)!; SP06 counting passwords, barcodes, number plates, bank numbers, shelves, lotteries and card hands.
+
+Sections: 1 Trees and the multiplication principle; 2 Adding separate cases: either … or …; 3 Ordered arrangements with repetition: nᵏ; 4 Permutations of n different objects: n!; 5 Permutations of k objects from n: podiums and officers; 6 Choosing the right count.
+
+Bands (kinds, of which typed): f 6 (5), i 7 (6), d 4 (4); first wave f 6 (5), i 6 (5), d 3 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K561 `ct6_multiply` | 1 | 1 | SP01 SP06 | fi | `num` | The number of outcomes of choices in stages: the multiplication principle |
+| K562 `ct6_cases` | 1 | 2 | SP06 | fid | `num` | A count split into separate cases that are added (codes of 2 or 3 characters) |
+| K563 `ct6_repetition` | 1 | 3 | SP01 | fid | `num` | nᵏ arrangements with repetition: codes, PINs, number plates |
+| K564 `ct6_factorial` | 1 | 4 | SP02 | fi | `num` | n! orders of n different objects, or a fraction of factorials simplified |
+| K565 `ct6_permutation` | 1 | 5 | SP03 | fid | `num` | nPk: a podium, officers, a code without a repeated digit |
+| K566 `ct6_which_count` | 1 | 6 | SP01 SP02 SP03 | fi | `concept` | Which count fits a situation: nᵏ, n! or nPk |
+| K567 `ct6_restricted` | 2 | 2, 3, 5 | SP06 | id | `num` | A count with a condition: a code that starts with a letter, an even number, no repeated digit |
+
+### `3p_combinations`: Combinations and Pascal's triangle
+
+Lines: SP04 combinations of k from n: n choose k (tree diagrams for the first levels); SP05 compute the counts by hand for small values (Pascal's triangle) and with technology otherwise; SP06 counting passwords, barcodes, number plates, bank numbers, shelves, lotteries and card hands; SP07 classical probability with counts from arrangements, permutations and combinations.
+
+Sections: 1 Combinations: choosing when order does not matter; 2 A member who must be in; choosing, then arranging; grid routes; 3 Pascal’s triangle: combinations by hand; 4 Choosing from groups and counting “at least one”; 5 Permutation or combination?.
+
+Bands (kinds, of which typed): f 6 (5), i 6 (5), d 4 (4); first wave f 6 (5), i 5 (4), d 3 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K568 `cm6_choose` | 1 | 1 | SP04 SP05 | fid | `num` | C(n, k): a team, a committee or a hand of cards, by hand or with nCr |
+| K569 `cm6_must_in` | 1 | 2 | SP04 | fid | `num` | A choice with one member who must be in, choose then arrange, or a grid route |
+| K570 `cm6_pascal` | 1 | 3 | SP05 SP04 | fi | `num` | A number of Pascal's triangle, from the row above |
+| K571 `cm6_groups` | 1 | 4 | SP04 SP07 SP06 | fid | `num` | Choose from two groups and multiply, or "at least one" as all minus none |
+| K572 `cm6_perm_or_comb` | 1 | 5 | SP04 | fi | `concept` | Permutation or combination: does the order matter in a situation |
+| K573 `cm6_probability` | 2 | 4 | SP07 | id | `num` | A lottery or card-hand probability from combinations |
+| reused `eursc:N13/n13_next_row` | 1 | 3 | SP05 | f | `list` | The next row of Pascal's triangle |
+
+### `3p_probability_rules`: Probability rules
+
+Lines: SP07 classical probability with counts from arrangements, permutations and combinations; SP08 derive the complement, addition and conditional probability formulas from contingency tables, tree diagrams and Venn diagrams.
+
+Sections: 1 Finding a probability by counting equally likely outcomes; 2 Relative frequency and expected numbers; 3 “Not”, “and”, “or”: the complement and the addition rule; 4 Venn diagrams: both, only, neither; 5 Experiments in stages: tree diagrams; 6 Finding the probability of “at least one”; 7 Choosing a method from the words in the question.
+
+Bands (kinds, of which typed): f 6 (5), i 7 (6), d 4 (4); first wave f 6 (5), i 7 (6), d 4 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K574 `pr6_count` | 1 | 1 | SP07 | fi | `num` | A probability by counting equally likely outcomes (two dice, cards) |
+| K575 `pr6_frequency` | 1 | 2 | SP07 | fi | `num` | A relative frequency, or the expected number n × p |
+| K576 `pr6_complement_or` | 1 | 3 | SP08 | fid | `num` | P(not A) or P(A or B) with the addition rule |
+| K577 `pr6_venn` | 1 | 4 | SP08 | fid | `num` | A probability from a Venn diagram of two groups: both, only one, neither |
+| K578 `pr6_tree` | 1 | 5 | SP08 | fid | `num` | A probability from a two-stage tree, with or without replacement |
+| K579 `pr6_at_least_one` | 1 | 6 | SP08 | id | `num` | P(at least one) = 1 − P(none) over several stages |
+| K580 `pr6_method` | 1 | 7 | SP07 SP08 | fi | `concept` | Which method the words of a question call for: count, Venn diagram, tree, complement |
+
+### `3p_conditional_probability`: Conditional probability and Bayes
+
+Lines: SP08 derive the complement, addition and conditional probability formulas from contingency tables, tree diagrams and Venn diagrams; SP09 identify independent events: P(A and B) = P(A) P(B), or P(A|B) = P(A); SP10 apply Bayes' theorem for A and B with P(B) not 0; SP11 sensitivity, specificity and accuracy of a test.
+
+Sections: 1 Conditional probability: “given that”; 2 Independent events: checking and multiplying; 3 Tree diagrams and the total probability law; 4 Bayes’ theorem: turning a condition around; 5 Sensitivity, specificity and accuracy of a test; 6 Choosing a method from the words in the question.
+
+Bands (kinds, of which typed): f 6 (3), i 7 (5), d 4 (4); first wave f 5 (2), i 6 (4), d 4 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K581 `cp6_given` | 1 | 1 | SP08 | fid | `num` | P(A | B) from a table of counts or two dice: only the outcomes in B count |
+| K582 `cp6_independent` | 1 | 2 | SP09 | fi | `mcq` | Whether A and B are independent: P(A ∩ B) against P(A)·P(B) |
+| K583 `cp6_total` | 1 | 3 | SP08 SP10 | fid | `num` | The total probability of the second stage, from a tree |
+| K584 `cp6_bayes` | 1 | 4 | SP10 SP11 | id | `num` | P(first stage | result) with Bayes' theorem |
+| K585 `cp6_test` | 1 | 5 | SP11 SP10 | id | `num` | The sensitivity, specificity or accuracy of a test from a table, or P(ill | positive) |
+| K586 `cp6_method` | 1 | 6 | SP08 SP09 SP10 | fi | `concept` | Which method the words of a question call for |
+| K587 `cp6_and_independent` | 2 | 2 | SP09 | fi | `num` | P(A and B) for independent events |
+| reused `eursc:N48/n48_test` | 1 | 2 | SP09 | f | `mcq` | Whether two events are independent, from P(A), P(B) and P(A ∩ B) |
+
+### `3p_random_variables`: Random variables
+
+Lines: SP12 a finite discrete random variable and its probabilities; SP13 expected value and standard deviation, by hand and with technology, including the discrete uniform distribution; SP14 compare games and insurance by expected value; is it fair?; SP15 programs for the expected value, the standard deviation and the mean gain over repeated games (S5 review).
+
+Sections: 1 The probability distribution of a random variable; 2 An unknown probability, and probabilities such as P(X ≥ 2); 3 The expected value: the long-run mean; 4 Fair games: the expected gain; 5 Standard deviation: how spread out the values are; 6 Comparing two games: expected value and standard deviation.
+
+Bands (kinds, of which typed): f 4 (4), i 6 (5), d 5 (4); first wave f 4 (4), i 6 (5), d 5 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K588 `rq6_distribution` | 1 | 1 | SP12 SP13 | fi | `num` | A probability read from the distribution table, or a missing one |
+| K589 `rq6_unknown` | 1 | 2 | SP12 | fid | `num` | k in a table with k, 2k, …, or P(X ≥ 2) from the table |
+| K590 `rq6_expectation` | 1 | 3 | SP13 | fid | `num` | E(X) from the table |
+| K591 `rq6_fair` | 1 | 4 | SP14 SP13 | fid | `num` | The fair stake, or the expected gain of a game |
+| K592 `rq6_sd` | 1 | 5 | SP13 SP15 | id | `gdc` | σ(X) from the table, by hand or with the GDC |
+| K593 `rq6_compare` | 1 | 6 | SP14 | id | `mcq` | Which of two games is better or safer, from E(X) and σ |
+
+### `3p_binomial`: The binomial distribution
+
+Lines: SP16 a Bernoulli trial has exactly two outcomes, success and failure; SP17 recognise a Bernoulli process and find the probability of a sequence of successes and failures (tree diagram); SP18 B(n, p) is the distribution of the number of successes; SP19 P(X = k) = (n choose k) p^k (1 - p)^(n - k); how n and p change the symmetry; SP20 P(X <= k), P(X >= k) and P(k <= X <= k') with technology; SP21 the number of paths in a grid; SP22 E(X) = np and sigma = sqrt(np(1 - p)); SP23 when different distributions have the same expected value; SP24 recognise when the binomial distribution models a situation, including small samples from large populations; SP25 simulate to measure the error of the binomial approximation; its probabilities, expected value and standard deviation.
+
+Sections: 1 Recognising a binomial distribution and using its formula; 2 “At most”, “at least”, “between”: using the GDC; 3 How many trials are needed?; 4 Expected value and standard deviation of B(n, p); 5 Sampling from a large population.
+
+Bands (kinds, of which typed): f 5 (4), i 7 (6), d 5 (5); first wave f 4 (3), i 5 (4), d 4 (4).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K594 `bi6_formula` | 1 | 1 | SP16 SP17 SP18 SP19 | fid | `gdc` | P(X = k) for B(n, p), with the formula or the GDC |
+| K595 `bi6_cumulative` | 1 | 2 | SP20 | fid | `gdc` | P(X ≤ k), P(X ≥ k) or P(a ≤ X ≤ b) with the binomial cdf |
+| K596 `bi6_trials` | 1 | 3 | SP20 SP19 | id | `num` | The smallest n with P(at least one success) above a level |
+| K597 `bi6_mean_sd` | 1 | 4 | SP22 SP19 SP23 | fid | `approx` | E(X) = np or σ = √(np(1 − p)), to 3 significant figures |
+| K598 `bi6_sampling` | 1 | 5 | SP24 SP25 | fi | `concept` | Whether a binomial model fits a sample: independent trials, or a small sample from a large population |
+| K599 `bi6_grid` | 2 | 1 | SP21 | fi | `num` | The number of shortest paths on a grid, C(n, k) |
+| K600 `bi6_sample_probability` | 2 | 5 | SP24 | id | `gdc` | A binomial probability for a small sample from a large population |
+
+### `3p_models_overview`: Overview of models: fitting functions to data
+
+Lines: SP26 analyse an unfamiliar problem and choose a model: linear, quadratic, periodic, exponential or statistical; SP27 categorise the models, and use several to check or improve a fit with technology.
+
+Sections: 1 Which model fits a table?; 2 Which model fits a graph or a situation?; 3 Fitting a model with the GDC; 4 What the numbers in a model mean; 5 Checking a model: the errors; 6 Choosing the better of two models; 7 Making predictions: inside or outside the data; 8 Models in context: the spread of a virus.
+
+Bands (kinds, of which typed): f 7 (2), i 8 (3), d 4 (3); first wave f 7 (2), i 8 (3), d 4 (3).
+
+| Kind | Wave | Sections | Lines | Tiers | Answer | The question |
+|---|---|---|---|---|---|---|
+| K601 `mo6_table` | 1 | 1 | SP26 | fi | `mcq` | Which model fits a table: differences, second differences, ratios or a repeating pattern |
+| K602 `mo6_graph` | 1 | 2 | SP26 SP27 | fi | `svg` | Which model fits a drawn graph or a described situation |
+| K603 `mo6_gdc_fit` | 1 | 3 | SP27 SP26 | id | `gdc` | A parameter of a linear or exponential model fitted with the GDC to a small table |
+| K604 `mo6_meaning` | 1 | 4 | SP26 SP27 | fi | `mcq` | What a number in a model means in context, with its units |
+| K605 `mo6_error` | 1 | 5 | SP27 | fid | `num` | The error of a model at a data point: the data value minus the model value |
+| K606 `mo6_better` | 1 | 6 | SP27 | id | `mcq` | Which of two models fits better, from their errors |
+| K607 `mo6_predict` | 1 | 7 | SP26 SP27 | fi | `mcq` | Whether a prediction is inside or outside the data, and how far to trust it |
+| K608 `mo6_virus` | 1 | 8 | SP27 SP26 | fid | `num` | The new cases in generation n, N₀·Rⁿ, or the total over n generations |
+| reused `eursc:N21/n21_table_kind` | 1 | 1 | SP26 | f | `mcq` | Whether a table is linear, exponential or neither |
 
 ## S7 3P
 

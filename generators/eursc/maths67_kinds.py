@@ -27,10 +27,12 @@ from generators.eursc import maths67_kinds_map as KM
 
 TIER_LETTERS = KM.TIERS
 MODES = ('practice', 'mcq')
-# Domain modules, phase by phase (2a: S7 5P, 3a: S7 3P, ...).
+# Domain modules, phase by phase (2a: S7 5P, 3a: S7 3P, 2b/3b: the S7 second wave, 4a: S6 5P, ...).
 MODULES = ('maths67_kinds_s7_5p_algebra', 'maths67_kinds_s7_5p_analysis', 'maths67_kinds_s7_5p_geometry',
            'maths67_kinds_s7_5p_stats', 'maths67_kinds_s7_3p_analysis', 'maths67_kinds_s7_3p_stats',
-           'maths67_kinds_s7_5p_analysis2', 'maths67_kinds_s7_3p_analysis2')
+           'maths67_kinds_s7_5p_analysis2', 'maths67_kinds_s7_3p_analysis2', 'maths67_kinds_s6_5p_algebra',
+           'maths67_kinds_s6_5p_functions', 'maths67_kinds_s6_5p_calculus',
+           'maths67_kinds_s6_5p_geometry', 'maths67_kinds_s6_5p_probability')
 
 # The checker each typed answer format is marked with; the map's own list (ANSWERS) says the same in words.
 CHECKER = {

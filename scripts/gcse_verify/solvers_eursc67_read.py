@@ -106,8 +106,12 @@ class _Parser:
         if self.peek() == ('op', '^'):
             self.take()
             exponent = self.unary()
-            if base != sympy.E and (not exponent.is_number or abs(exponent) > MAX_EXP):
-                raise Cannot(f'exponent {exponent} not allowed')
+            if base != sympy.E:
+                if exponent.is_number:
+                    if abs(exponent) > MAX_EXP:
+                        raise Cannot(f'exponent {exponent} not allowed')
+                elif not (base.is_number and base.is_positive):      # 2^x and (1/2)^x read; x^x does not
+                    raise Cannot(f'exponent {exponent} not allowed')
             return sympy.exp(exponent) if base == sympy.E else base ** exponent
         return base
 

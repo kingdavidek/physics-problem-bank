@@ -1238,3 +1238,696 @@ def _tm_direction(i):
     decision, evidence, direction, _ = mean_decision_want(i)
     other = 'lower' if direction == 'higher' else 'higher'
     return [_reads_as(conclusion_of, (decision, evidence, other, False), 'the other direction')]
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S6 5P (Phase 4a): 5p_sequences
+# ---------------------------------------------------------------------------------------------------------------------
+
+from .solvers_eursc67_s6_algebra import mono_word  # noqa: E402
+
+_MONO_WORDS = ('Increasing', 'Decreasing', 'Neither increasing nor decreasing')
+
+
+def _mono(i, slip):
+    right = mono_word(i['form'], i['p'], i['q'], i['start'])
+    return [] if slip == right else [_is(slip)]
+
+
+@slip('k67.mono_minus_fraction', 'm67_s6_monotone')
+def _mono_minus_fraction(i):
+    # a − b/(n + 1) read as decreasing: the fraction shrinks, but it is subtracted
+    return _mono(i, 'Decreasing') if i['form'] == 'minus_frac' else []
+
+
+@slip('k67.mono_plus_fraction', 'm67_s6_monotone')
+def _mono_plus_fraction(i):
+    return _mono(i, 'Increasing') if i['form'] == 'plus_frac' else []
+
+
+@slip('k67.mono_every_n', 'm67_s6_monotone')
+def _mono_every_n(i):
+    # u(n+1) − u(n) = 2n + 1 − p judged from large n only
+    return _mono(i, 'Increasing') if i['form'] == 'quad' else []
+
+
+@slip('k67.mono_ratio', 'm67_s6_monotone')
+def _mono_ratio(i):
+    # the ratio compared the wrong way round with 1: the other monotone word
+    if i['form'] not in ('n_over_q', 'q_over_n'):
+        return []
+    right = mono_word(i['form'], i['p'], i['q'], i['start'])
+    return [_is('Increasing' if right == 'Decreasing' else 'Decreasing')]
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S6 5P (Phase 4a): functions
+# ---------------------------------------------------------------------------------------------------------------------
+
+from .solvers_eursc67_s6_functions import (  # noqa: E402
+    combine_parity as s6_combine_parity, decompose_pair as s6_decompose_pair, describe_stretch as s6_describe_stretch, monotone_on_domain as s6_monotone_on_domain,
+    option_fn as s6_option_fn, parity6 as s6_parity6, relation_kind as s6_relation_kind, self_inverse as s6_self_inverse,
+)
+
+
+def _pred(fn, why):
+    def test(opt):
+        try:
+            return bool(fn(opt.raw))
+        except Exception:  # noqa: BLE001 - an option the reader cannot read is not the slip
+            return False
+    return [Pred(test, why)]
+
+
+@slip('k67.func_x_twice', 'm67_s6_is_function')
+def _func_x_twice(i):
+    return _pred(lambda t: s6_relation_kind(t) == 'x_twice', 'a list with an x twice')
+
+
+@slip('k67.func_two_y', 'm67_s6_is_function')
+def _func_two_y(i):
+    return _pred(lambda t: s6_relation_kind(t) == 'two_y', 'an equation where one x gives two y')
+
+
+def _s6_parity_slip(i, note):
+    right = s6_parity6(i['fn'], i.get('lo'), i.get('hi'))
+    plain = s6_parity6(i['fn'])
+    if note == 'k67.parity_domain':
+        return [] if 'lo' not in i or plain == right else [_is(plain)]
+    if note == 'k67.parity_product':
+        return [_is('Even' if right == 'Odd' else 'Odd')] if right != 'Neither' else []
+    if note == 'k67.parity_constant':
+        return [_is('Odd')] if right == 'Neither' else []
+    return [_is('Even')] if right == 'Neither' else []
+
+
+@slip('k67.parity_product', 'm67_s6_parity')
+def _s6_parity_product(i):
+    return _s6_parity_slip(i, 'k67.parity_product')
+
+
+@slip('k67.parity_constant', 'm67_s6_parity')
+def _s6_parity_constant(i):
+    return _s6_parity_slip(i, 'k67.parity_constant')
+
+
+@slip('k67.parity_mixed', 'm67_s6_parity')
+def _s6_parity_mixed(i):
+    return _s6_parity_slip(i, 'k67.parity_mixed')
+
+
+@slip('k67.parity_domain', 'm67_s6_parity')
+def _s6_parity_domain(i):
+    # the formula's parity, read without checking that the domain is symmetric
+    return _s6_parity_slip(i, 'k67.parity_domain')
+
+
+@slip('k67.parity_product', 'm67_s6_combine_parity')
+def _s6_combine_product(i):
+    # even × odd taken as even, or odd × odd taken as odd: the other of Even and Odd
+    right = s6_combine_parity(i)
+    return [_is('Even' if right == 'Odd' else 'Odd')] if right != 'Neither' else []
+
+
+@slip('k67.parity_mixed', 'm67_s6_combine_parity')
+def _s6_combine_mixed(i):
+    return [_is('Even')] if s6_combine_parity(i) == 'Neither' else []
+
+
+@slip('k67.decompose_swapped', 'm67_s6_decompose')
+def _decompose_swapped(i):
+    h = read_value(i['fn'])
+
+    def test(t):
+        g, f = s6_decompose_pair(t)
+        return same_function(g.subs(X, f), h) and not same_function(f.subs(X, g), h)
+    return _pred(test, 'g(f(x)) = h')
+
+
+@slip('k67.decompose_bracket', 'm67_s6_decompose')
+@slip('k67.decompose_outer', 'm67_s6_decompose')
+def _decompose_wrong(i):
+    h = read_value(i['fn'])
+
+    def test(t):
+        g, f = s6_decompose_pair(t)
+        return not same_function(f.subs(X, g), h)
+    return _pred(test, 'a pair that does not compose to h')
+
+
+@slip('k67.inverse_not_monotonic', 'm67_s6_has_inverse')
+def _has_inverse_turns(i):
+    return _pred(lambda t: not s6_monotone_on_domain(s6_option_fn(t)) and 'sin' not in t and 'cos' not in t,
+                 'a function that turns')
+
+
+@slip('k67.inverse_periodic', 'm67_s6_has_inverse')
+def _has_inverse_periodic(i):
+    return _pred(lambda t: ('sin' in t or 'cos' in t) and not s6_monotone_on_domain(s6_option_fn(t)), 'a periodic function')
+
+
+@slip('k67.self_inverse_ff', 'm67_s6_self_inverse')
+def _self_inverse_ff(i):
+    return _pred(lambda t: not s6_self_inverse(s6_option_fn(t)), 'f(f(x)) is not x')
+
+
+@slip('k67.stretch_direction', 'm67_s6_stretch')
+def _stretch_direction(i):
+    from fractions import Fraction as _F
+    k = _F(i['k'])
+    other = 'in' if i['where'] == 'out' else 'out'
+    shown = s6_describe_stretch(other, k if i['where'] == 'out' else 1 / k)
+    return [Pred(lambda o, w=shown: core_norm(o.raw) == core_norm(w), shown)]
+
+
+@slip('k67.stretch_factor_inverse', 'm67_s6_stretch')
+def _stretch_factor(i):
+    from fractions import Fraction as _F
+    shown = s6_describe_stretch(i['where'], 1 / _F(i['k']))
+    return [Pred(lambda o, w=shown: core_norm(o.raw) == core_norm(w), shown)]
+
+
+@slip('k67.reflect_axis', 'm67_s6_stretch')
+def _stretch_axis(i):
+    from fractions import Fraction as _F
+    shown = s6_describe_stretch(i['where'], _F(i['k']))
+    flip = shown.replace('x-axis', 'TMP').replace('y-axis', 'x-axis').replace('TMP', 'y-axis')
+    return [Pred(lambda o, w=flip: core_norm(o.raw) == core_norm(w), flip)] if flip != shown else []
+
+
+def core_norm(t):
+    from .core import norm_text
+    return norm_text(t)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S6 5P (Phase 4a): calculus
+# ---------------------------------------------------------------------------------------------------------------------
+
+from .solvers_eursc67_s6_calculus import (  # noqa: E402
+    exp_drawn as s6_exp_drawn, from_fprime_answer as s6_from_fprime_answer, limit_method as s6_limit_method,
+    nature_word as s6_nature_word, option_curve as s6_option_curve, option_x as s6_option_x, which_rule as s6_which_rule,
+)
+
+
+def _not_word(right):
+    return [Pred(lambda o, w=right: core_norm(o.raw) != core_norm(w), f'not {right}')]
+
+
+@slip('k67.limit_method_check', 'm67_s6_lim_method')
+def _s6_lim_method(i):
+    return _not_word(s6_limit_method(i))
+
+
+@slip('k67.rule_last_operation', 'm67_s6_which_rule')
+def _s6_which_rule(i):
+    return _not_word(s6_which_rule(i['fn']))
+
+
+def _panel_of(i, text):
+    t = core_norm(text)
+    for n in range(4):
+        if t == core_norm(f'Graph {n + 1}'):
+            return read_value(i[f'p{n}'])
+    return None
+
+
+def _s6_fprime_parts(i):
+    from fractions import Fraction as _F
+    k, r, s_ = (sympy.Rational(str(_F(i[n]))) for n in ('k', 'r', 's'))
+    fp = k * (X - r) * (X - s_)
+    g = sympy.integrate(fp, X)
+    return fp, g - g.subs(X, 0) + sympy.Rational(str(_F(i['c'])))
+
+
+@slip('k67.fprime_sign', 'm67_s6_read_fprime')
+def _s6_fprime_sign(i):
+    fp, _f = _s6_fprime_parts(i)
+    return _pred(lambda t: same_function(_panel_of(i, t), -fp), 'the graph of −f′')
+
+
+@slip('k67.fprime_zeros', 'm67_s6_read_fprime')
+def _s6_fprime_zeros(i):
+    fp, _f = _s6_fprime_parts(i)
+
+    def test(t):
+        g = _panel_of(i, t)
+        if g is None or not g.is_polynomial(X) or sympy.degree(g, X) != 2:
+            return False
+        return not same_function(g, fp) and not same_function(g, -fp) and \
+            set(sympy.solve(g, X)) != set(sympy.solve(fp, X))
+    return _pred(test, 'a parabola with other zeros')
+
+
+@slip('k67.fprime_is_f', 'm67_s6_read_fprime')
+def _s6_fprime_is_f(i):
+    _fp, f = _s6_fprime_parts(i)
+    return _pred(lambda t: same_function(_panel_of(i, t), f), 'the graph of f')
+
+
+@slip('k67.nature_fpp_sign', 'm67_s6_nature')
+def _s6_nature_sign(i):
+    right = s6_nature_word(i['fn'], i['c'])
+    other = {'A local maximum': 'A local minimum', 'A local minimum': 'A local maximum'}.get(right)
+    return [_is(other)] if other else []
+
+
+@slip('k67.nature_fpp_zero', 'm67_s6_nature')
+def _s6_nature_zero(i):
+    from fractions import Fraction as _F
+    f = read_value(i['fn'])
+    c = sympy.Rational(str(_F(i['c'])))
+    if sympy.diff(f, X, 2).subs(X, c) != 0:
+        return []
+    return _not_word(s6_nature_word(i['fn'], i['c']))
+
+
+@slip('k67.fprime_max_min_swapped', 'm67_s6_from_fprime')
+def _s6_fprime_swapped(i):
+    right = s6_from_fprime_answer(i)
+    zeros = {f"x = {v}" for v in (i['r'], i['s'])}
+    return [Pred(lambda o, w=right, z=zeros: s6_option_x(o.raw) in {core_norm(v) for v in z} and
+                 s6_option_x(o.raw) != core_norm(w), 'the other zero of f′')]
+
+
+@slip('k67.fprime_turning_is_inflexion', 'm67_s6_from_fprime')
+def _s6_fprime_turning(i):
+    from fractions import Fraction as _F
+    m = (_F(i['r']) + _F(i['s'])) / 2
+    shown = f'x = {m.numerator}' if m.denominator == 1 else f'x = {m}'
+    return [Pred(lambda o, w=shown: s6_option_x(o.raw) == core_norm(w), 'where f′ turns')]
+
+
+def _exp_parts(g):
+    """(increasing?, the level as x → −∞ or +∞ where g levels off, g(1) − that level)."""
+    up = bool(g.subs(X, 1) > g.subs(X, 0))
+    # far out on the side where aˣ tends to 0 (SymPy 1.14 gets lim 3ˣ at −∞ wrong, so read it at x = ∓40)
+    level = round(float(g.subs(X, -40 if up else 40)) * 2) / 2
+    return up, level, float(g.subs(X, 1)) - level
+
+
+@slip('k67.exp_increasing', 'm67_s6_exp_graph')
+def _s6_exp_up(i):
+    up, _l, _v = _exp_parts(s6_exp_drawn(i))
+    return _pred(lambda t: _exp_parts(s6_option_curve(t))[0] != up, 'the other direction')
+
+
+@slip('k67.exp_point_1', 'm67_s6_exp_graph')
+def _s6_exp_point(i):
+    up, level, v1 = _exp_parts(s6_exp_drawn(i))
+
+    def test(t):
+        u, lv, w = _exp_parts(s6_option_curve(t))
+        return u == up and lv == level and abs(w - v1) > 1e-9
+    return _pred(test, 'another base')
+
+
+@slip('k67.exp_asymptote', 'm67_s6_exp_graph')
+def _s6_exp_asym(i):
+    up, level, _v = _exp_parts(s6_exp_drawn(i))
+
+    def test(t):
+        u, lv, _w = _exp_parts(s6_option_curve(t))
+        return u == up and lv != level
+    return _pred(test, 'another asymptote')
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S6 5P (Phase 4a): geometry in the plane
+# ---------------------------------------------------------------------------------------------------------------------
+
+from .solvers_eursc67_s6_geometry import (  # noqa: E402
+    circle_word as s6_circle_word, collide_word as s6_collide_word, concurrent_word as s6_concurrent_word,
+    inside_word as s6_inside_word, par_perp_word as s6_par_perp_word, position_word as s6_position_word,
+)
+
+
+@slip('k67.circle_sign_k', 'm67_s6_circle_or_not')
+def _s6_circle_sign(i):
+    return [_is('A circle')] if s6_circle_word(i) != 'A circle' else []
+
+
+@slip('k67.inside_compare_r', 'm67_s6_inside')
+def _s6_inside_r(i):
+    w = s6_inside_word(i, compare_r=True)
+    return [_is(w)] if w != s6_inside_word(i) else []
+
+
+@slip('k67.lines_check_c', 'm67_s6_position')
+def _s6_lines_c(i):
+    right = s6_position_word(i)
+    other = {'They are parallel (no common point)': 'They are the same line',
+             'They are the same line': 'They are parallel (no common point)'}.get(right)
+    return [_is(other)] if other else []
+
+
+@slip('k67.concurrent_check_third', 'm67_s6_concurrent')
+def _s6_concurrent(i):
+    right = s6_concurrent_word(i)
+    other = {'They form a triangle': 'They are concurrent (they meet at one point)',
+             'They are concurrent (they meet at one point)': 'They form a triangle'}.get(right)
+    return [_is(other)] if other else []
+
+
+@slip('k67.perp_negative_slope', 'm67_s6_par_perp')
+def _s6_perp_negative(i):
+    from fractions import Fraction as _F
+    a1, b1, a2, b2 = (_F(i[n]) for n in ('a1', 'b1', 'a2', 'b2'))
+    if s6_par_perp_word(i) != 'Neither' or not b1 or not b2 or -a1 / b1 != a2 / b2:
+        return []
+    return [_is('Perpendicular')]
+
+
+@slip('k67.collide_same_time', 'm67_s6_collide')
+def _s6_collide(i):
+    return [_is('They collide')] if s6_collide_word(i) == 'Their paths cross, but they do not collide' else []
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S6 5P (Phase 4a): counting and probability
+# ---------------------------------------------------------------------------------------------------------------------
+
+from .solvers_eursc67_s6_probability import gap_ok as s6_gap_ok, independent_word as s6_independent_word  # noqa: E402
+
+
+@slip('k67.factorial_step', 'm67_s6_factorial_proof')
+def _s6_factorial_step(i):
+    return [Pred(lambda o: not s6_gap_ok(o.raw), 'a step that is not equal')]
+
+
+@slip('k67.independent_product', 'm67_s6_independent')
+def _s6_independent(i):
+    right = s6_independent_word(i)
+    return [_is('Not independent' if right == 'Independent' else 'Independent')]
+
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S6 5P second wave (Phase 4b): complex numbers and sequences
+# ---------------------------------------------------------------------------------------------------------------------
+
+from .solvers_eursc67_s6_algebra import (  # noqa: E402
+    option_is as s6_option_is, osc_answer as s6_osc_answer, panel_points as s6_panel_points,
+    rule_of_option as s6_rule_of_option, seq_rule_value as s6_seq_rule_value,
+)
+
+
+def _cz(i):
+    from fractions import Fraction as _F
+    return _F(i['a']), _F(i['b'])
+
+
+@slip('k67.conj_real_negated', 'm67_s6_conj_mcq')
+def _s6_conj_real(i):
+    a, b = _cz(i)
+    return _pred(s6_option_is(-a + b * sympy.I), '−a + bi') if i['form'] == 'conj' else []
+
+
+@slip('k67.conj_both_negated', 'm67_s6_conj_mcq')
+def _s6_conj_both(i):
+    a, b = _cz(i)
+    return _pred(s6_option_is(-a - b * sympy.I), '−a − bi') if i['form'] == 'conj' else []
+
+
+@slip('k67.conj_swapped', 'm67_s6_conj_mcq')
+def _s6_conj_swapped(i):
+    a, b = _cz(i)
+    return _pred(s6_option_is(b + a * sympy.I), 'b + ai') if i['form'] == 'conj' else []
+
+
+@slip('k67.inverse_parts', 'm67_s6_conj_mcq')
+def _s6_inv_parts(i):
+    a, b = _cz(i)
+    return _pred(s6_option_is(sympy.Rational(1) / a + 1 / (b * sympy.I)), '1/a + 1/(bi)') if i['form'] == 'inv' else []
+
+
+@slip('k67.inverse_no_division', 'm67_s6_conj_mcq')
+def _s6_inv_no_division(i):
+    a, b = _cz(i)
+    return _pred(s6_option_is(a - b * sympy.I), 'z̄ not divided') if i['form'] == 'inv' else []
+
+
+@slip('k67.inverse_conj_sign', 'm67_s6_conj_mcq')
+def _s6_inv_conj_sign(i):
+    a, b = _cz(i)
+    return _pred(s6_option_is((a + b * sympy.I) / (a * a + b * b)), 'z/(zz̄)') if i['form'] == 'inv' else []
+
+
+def _rule_values(text, start, count):
+    f = s6_rule_of_option(text)
+    return [f(n) for n in range(start, start + count)]
+
+
+def _given_terms(i, count):
+    from fractions import Fraction as _F
+    return [_F(i[f't{k}']) for k in range(count)]
+
+
+@slip('k67.seq_rule_first_terms', 'm67_s6_find_rule')
+def _s6_rule_first(i):
+    t, st = _given_terms(i, 4), int(i['start'])
+    return _pred(lambda raw: (lambda v: v[0] == t[0] and v != t)(_rule_values(raw, st, 4)), 'the first term only')
+
+
+@slip('k67.seq_rule_index', 'm67_s6_find_rule')
+def _s6_rule_index(i):
+    t, st = _given_terms(i, 4), int(i['start'])
+    return _pred(lambda raw: _rule_values(raw, st, 3) == t[1:], 'the terms one index out')
+
+
+def _graph_want(i):
+    return [s6_seq_rule_value(i, n) for n in range(5)]
+
+
+@slip('k67.seq_rule_first_terms', 'm67_s6_seq_graph')
+def _s6_graph_first(i):
+    want = _graph_want(i)
+    return _pred(lambda raw: (lambda v: v is not None and v[0] == want[0] and v != want)(s6_panel_points(i, raw)),
+                 'the first point only')
+
+
+@slip('k67.seq_rule_index', 'm67_s6_seq_graph')
+def _s6_graph_index(i):
+    want = _graph_want(i)
+    return _pred(lambda raw: (lambda v: v is not None and v[:4] == want[1:])(s6_panel_points(i, raw)),
+                 'the points one index out')
+
+
+@slip('k67.oscillate_converges', 'm67_s6_oscillating')
+def _s6_osc_converges(i):
+    if s6_osc_answer(i['form'], i.get('a'), i.get('c')) != 'It has no limit':
+        return []
+    return _pred(lambda raw: core_norm(raw).startswith(core_norm('It converges')), 'a limit for an oscillation')
+
+
+@slip('k67.oscillate_shrinks', 'm67_s6_oscillating')
+def _s6_osc_shrinks(i):
+    if 'alt' not in i['form'] or s6_osc_answer(i['form'], i.get('a'), i.get('c')) == 'It has no limit':
+        return []
+    return [_is('It has no limit')]
+
+
+@slip('k67.seqlim_constants', 'm67_s6_oscillating')
+def _s6_osc_constants(i):
+    from fractions import Fraction as _F
+    if i['form'] != 'frac':
+        return []
+    return [_is(f"It converges to {_F(1) / _F(i['c'])}")]
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S6 5P second wave (Phase 4b): functions
+# ---------------------------------------------------------------------------------------------------------------------
+
+from .solvers_eursc67_s6_functions import (  # noqa: E402
+    asymptote_pair as s6_asymptote_pair, asymptotes_of as s6_asymptotes_of, combo_of_option as s6_combo_of_option,
+    graph_number as s6_graph_number, panel_fn as s6_panel_fn, symmetric_elsewhere as s6_symmetric_elsewhere,
+    transformed as s6_transformed,
+)
+
+
+def _panel_parity(i, raw):
+    k = s6_graph_number(raw)
+    return None if k is None else s6_parity6(i[f'p{k}'])
+
+
+@slip('k67.parity_graph_odd', 'm67_s6_parity_graph')
+def _s6_pg_odd(i):
+    return _pred(lambda raw: _panel_parity(i, raw) == 'Odd', 'an odd graph') if i['want'] == 'Even' else []
+
+
+@slip('k67.parity_graph_even', 'm67_s6_parity_graph')
+def _s6_pg_even(i):
+    return _pred(lambda raw: _panel_parity(i, raw) == 'Even', 'an even graph') if i['want'] == 'Odd' else []
+
+
+@slip('k67.parity_graph_shifted', 'm67_s6_parity_graph')
+def _s6_pg_shifted(i):
+    return _pred(lambda raw: _panel_parity(i, raw) == 'Neither' and s6_symmetric_elsewhere(s6_panel_fn(i, raw)),
+                 'symmetric in another line or point')
+
+
+@slip('k67.compose_order', 'm67_s6_order')
+def _s6_order_swapped(i):
+    from .solvers_eursc67_s6_functions import combo_value as _cv
+    h = read_value(i['h_fn'])
+    right = 'fg' if same_function(_cv(i, 'fg'), h) else 'gf'
+    return _pred(lambda raw: s6_combo_of_option(raw) == ('gf' if right == 'fg' else 'fg'), 'the other order')
+
+
+@slip('k67.compose_product', 'm67_s6_order')
+def _s6_order_product(i):
+    return _pred(lambda raw: s6_combo_of_option(raw) == 'prod', 'the product')
+
+
+def _is_panel(i, kind, k=None, k2=None):
+    targets = [s6_transformed(i['base'], kind, k)] + ([s6_transformed(i['base'], kind, k2)] if k2 is not None else [])
+
+    def fn(raw):
+        g = s6_panel_fn(i, raw)
+        return g is not None and any(same_function(g, t) for t in targets)
+    return fn
+
+
+def _neg(k):
+    from fractions import Fraction as _F
+    return str(-_F(k))
+
+
+def _inv(k):
+    from fractions import Fraction as _F
+    return str(1 / _F(k))
+
+
+@slip('k67.translate_inside_sign', 'm67_s6_which_graph')
+def _s6_wg_inside_sign(i):
+    return _pred(_is_panel(i, 'shift_x', _neg(i['k'])), 'f(x + k)') if i['kind'] == 'shift_x' else []
+
+
+@slip('k67.transform_inside_outside', 'm67_s6_which_graph')
+def _s6_wg_inside_outside(i):
+    if i['kind'] == 'shift_x':
+        return _pred(_is_panel(i, 'shift_y', i['k']), 'f(x) + k')
+    if i['kind'] == 'shift_y':
+        return _pred(_is_panel(i, 'shift_x', i['k'], _neg(i['k'])), 'f(x ∓ k)')
+    return []
+
+
+@slip('k67.stretch_direction', 'm67_s6_which_graph')
+def _s6_wg_stretch_dir(i):
+    if i['kind'] == 'stretch_y':
+        return _pred(_is_panel(i, 'stretch_x', i['k']), 'f(kx)')
+    if i['kind'] == 'stretch_x':
+        return _pred(_is_panel(i, 'stretch_y', i['k']), 'k f(x)')
+    return []
+
+
+@slip('k67.stretch_as_shift', 'm67_s6_which_graph')
+def _s6_wg_stretch_shift(i):
+    return _pred(_is_panel(i, 'shift_y', i['k']), 'f(x) + k') if i['kind'] == 'stretch_y' else []
+
+
+@slip('k67.stretch_factor_inverse', 'm67_s6_which_graph')
+def _s6_wg_stretch_inverse(i):
+    return _pred(_is_panel(i, 'stretch_x', _inv(i['k'])), 'f(x/k)') if i['kind'] == 'stretch_x' else []
+
+
+@slip('k67.reflect_axis', 'm67_s6_which_graph')
+def _s6_wg_reflect(i):
+    if i['kind'] == 'reflect_x':
+        return _pred(_is_panel(i, 'reflect_y'), 'f(−x)')
+    if i['kind'] == 'reflect_y':
+        return _pred(_is_panel(i, 'reflect_x'), '−f(x)')
+    return []
+
+
+def _asym_is(i, fn):
+    def test(raw):
+        x0, y0 = s6_asymptote_pair(raw)
+        v, hz = s6_asymptotes_of(i)
+        want_x, want_y = fn(v, hz)
+        return same(x0, want_x) and same(y0, want_y)
+    return test
+
+
+@slip('k67.asym_v_sign', 'm67_s6_asymptotes_mcq')
+def _s6_am_sign(i):
+    return _pred(_asym_is(i, lambda v, hz: (-v, hz)), 'x = d/c')
+
+
+@slip('k67.asym_swapped', 'm67_s6_asymptotes_mcq')
+def _s6_am_swapped(i):
+    return _pred(_asym_is(i, lambda v, hz: (hz, v)), 'the two swapped')
+
+
+@slip('k67.asym_h_constants', 'm67_s6_asymptotes_mcq')
+def _s6_am_constants(i):
+    return _pred(_asym_is(i, lambda v, hz: (v, sympy.Rational(int(i['b']), int(i['d'])))), 'y = b/d')
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S6 5P second wave (Phase 4b): geometry
+# ---------------------------------------------------------------------------------------------------------------------
+
+from .solvers_eursc67_s6_geometry import (  # noqa: E402
+    collinear_test as s6_collinear_test, normal_test as s6_normal_test, on_both as s6_on_both,
+    on_line as s6_on_line, option_point as s6_option_point, side_word as s6_side_word,
+)
+
+
+def _cross2(u, v):
+    return u[0] * v[1] - u[1] * v[0]
+
+
+@slip('k67.collinear_swapped', 'm67_s6_collinear')
+def _s6_col_swapped(i):
+    return _pred(s6_collinear_test(i, lambda ab, ac: _cross2(ab, (ac[1], ac[0])) == 0), 'AC with x and y swapped')
+
+
+@slip('k67.collinear_sign', 'm67_s6_collinear')
+def _s6_col_sign(i):
+    return _pred(s6_collinear_test(i, lambda ab, ac: _cross2(ab, (ac[0], -ac[1])) == 0), 'AC with a sign changed')
+
+
+@slip('k67.collinear_one_coordinate', 'm67_s6_collinear')
+def _s6_col_one(i):
+    return _pred(s6_collinear_test(i, lambda ab, ac: ac[1] == ab[1] and ac[0] != ab[0] and ab[0] != 0
+                                   and (ac[0] / ab[0]) != 1), 'only the x-step multiplied')
+
+
+@slip('k67.on_line_swapped', 'm67_s6_on_line')
+def _s6_on_line_swapped(i):
+    return _pred(lambda raw: (lambda p: not s6_on_line(i, p) and s6_on_line(i, (p[1], p[0])))(s6_option_point(raw)),
+                 '(y, x) is on the line')
+
+
+@slip('k67.meet_swapped', 'm67_s6_check_point')
+def _s6_check_swapped(i):
+    return _pred(lambda raw: (lambda p: not all(s6_on_both(i, p)) and all(s6_on_both(i, (p[1], p[0]))))(
+        s6_option_point(raw)), '(y, x) is the meeting point')
+
+
+@slip('k67.check_one_line', 'm67_s6_check_point')
+def _s6_check_one(i):
+    return _pred(lambda raw: sum(s6_on_both(i, s6_option_point(raw))) == 1, 'on one line only')
+
+
+@slip('k67.normal_is_direction', 'm67_s6_normal')
+def _s6_normal_dir(i):
+    return _pred(s6_normal_test(i, lambda a, b, v: v[0] * a + v[1] * b == 0 and any(v)), 'a direction vector')
+
+
+@slip('k67.normal_sign', 'm67_s6_normal')
+def _s6_normal_sign(i):
+    return _pred(s6_normal_test(i, lambda a, b, v: _cross2((a, -b), v) == 0 and _cross2((a, b), v) != 0), '(a, −b)')
+
+
+@slip('k67.normal_swapped', 'm67_s6_normal')
+def _s6_normal_swapped(i):
+    return _pred(s6_normal_test(i, lambda a, b, v: _cross2((b, a), v) == 0 and _cross2((a, b), v) != 0), '(b, a)')
+
+
+@slip('k67.side_sign_c', 'm67_s6_side')
+def _s6_side_c(i):
+    wrong = s6_side_word(i, plus_c=True)
+    return [_is(wrong)] if wrong != s6_side_word(i) else []

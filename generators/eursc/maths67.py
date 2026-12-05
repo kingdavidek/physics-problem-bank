@@ -137,7 +137,17 @@ class _Reused:
             return fn(tier)
         import importlib
         module = self.ref.split(':', 1)[1].split('/')[0]
-        return getattr(importlib.import_module(f'generators.gcse.{module}'), self.name)()
+        mod = importlib.import_module(f'generators.gcse.{module}')
+        out = getattr(mod, self.name)()
+        if self.mode == 'practice' and isinstance(out, tuple) and len(out) == 5:
+            # a GCSE typed slot (q, s, hint, marks, answer): its topic's own converter gives the answer fields
+            convert = next(getattr(mod, n) for n in dir(mod) if n.endswith('_problem_from_output'))
+            made = convert(out, tier)
+            base = {'question', 'solution', 'hint', 'difficulty', 'marks', 'topic_url', 'topic_name', 'level',
+                    'subject', 'topic'}
+            return {'q': made['question'], 's': made['solution'], 'hint': made['hint'], 'marks': made['marks'],
+                    'extra': {k: v for k, v in made.items() if k not in base}}
+        return out
 
 
 def _reword(text, words):

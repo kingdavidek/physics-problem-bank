@@ -1,6 +1,6 @@
 # European School mathematics, S6 and S7: question generators (plan)
 
-**Status:** planned 2026-12-01 on the Phase 6 tree of `docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md` (the phase marked "Later" there). David took decisions G1 to G8 on 2026-12-01 (section 1) and approved the S7 map on 2026-12-02, with a first wave of one kind per section (section 6). Phase 1, the platform, is built (2026-12-02, section 7; full suite 137 of 137), and so are Phase 2a, the 129 first-wave kinds of S7 5P (2026-12-02, section 8; full suite 137 of 137), Phase 3a, the 63 first-wave kinds of S7 3P (2026-12-02, section 9; full suite 137 of 137), and Phases 2b and 3b, the 104 second-wave kinds of S7 (2026-12-02, section 10; full suite 136 of 137, the one failure fixed and the kinds smoke passing when run again), so all 296 S7 kinds of the map are built. Next: Phase 0b, the S6 map. The work up to the map is committed as `ca1799d` and Phases 1 and 2a as `d7c1de1`, both on the laptop (David pushes them); Phases 3a, 2b and 3b are committed together (2026-12-03, on the laptop; David pushes).
+**Status:** planned 2026-12-01 on the Phase 6 tree of `docs/EURSC_MATHS_S6_S7_LESSONS_PLAN.md` (the phase marked "Later" there). David took decisions G1 to G8 on 2026-12-01 (section 1) and approved the S7 map on 2026-12-02, with a first wave of one kind per section (section 6). Phase 1, the platform, is built (2026-12-02, section 7; full suite 137 of 137), and so are Phase 2a, the 129 first-wave kinds of S7 5P (2026-12-02, section 8; full suite 137 of 137), Phase 3a, the 63 first-wave kinds of S7 3P (2026-12-02, section 9; full suite 137 of 137), and Phases 2b and 3b, the 104 second-wave kinds of S7 (2026-12-02, section 10; full suite 136 of 137, the one failure fixed and the kinds smoke passing when run again), so all 296 S7 kinds of the map are built. Phase 0b, the S6 map, is written (2026-12-03, section 11); David will review it later and asked for Phase 4 to start. Phase 4, the 209 kinds of S6 5P, is built: 4a, the 158 first-wave kinds (2026-12-03, section 12), and 4b, the 51 second-wave kinds (2026-12-03, section 13); full suite on the 4b tree: 137 smokes, two failures, both fixed and their smokes run again and passing (section 13). The work up to the map is committed as `ca1799d` and Phases 1 and 2a as `d7c1de1`, both on the laptop (David pushes them); Phases 3a, 2b and 3b are committed together as `cf61ff2` (2026-12-03, on the laptop; David pushes); Phases 0b, 4a and 4b are not committed.
 
 **Goal.** Practice for the 75 S6 and S7 lessons that does not run out. Each lesson's Practice Quiz, Quick Test and set work draw freshly generated questions (new numbers and contexts each time) at three tiers, checked to the standard of GCSE and S4/S5: every computed answer re-solved by an independent solver, every wrong option a computed slip with a note. The lessons' own banks stay in use beside them.
 
@@ -52,12 +52,12 @@ The S4/S5 harness (`scripts/gcse_verify/eursc_harness.py`) is extended to `eursc
 
 | Phase | Content | Done when |
 |---|---|---|
-| 0 | **The map**: each of the 194 lines gets its reused slots (with the rewording they need) or its numbered new kinds (K1, K2, …), lesson by lesson; the coverage smoke. 0a is S7 (written, section 6); 0b is S6, written before Phase 4 | David approves the list |
+| 0 | **The map**: each of the 194 lines gets its reused slots (with the rewording they need) or its numbered new kinds (K1, K2, …), lesson by lesson; the coverage smoke. 0a is S7 (section 6, approved 2026-12-02); 0b is S6 (section 11, written 2026-12-03) | David approves the list |
 | 1 | **Platform**: the kinds registry and records (`maths67_kinds.py`), bands that mix kinds and bank questions, the new checkers (section 6), the gates GCSE maths has (named-slip hints, whole-pool Quick Test and set work, the lesson-quiz kind check), the harness. No question-of-the-day tracks (G7) | the smokes and the full suite pass; GCSE and S4/S5 unchanged (done 2026-12-02, section 7) |
 | 2a | S7 5P, first wave: one kind per section, 129 kinds, and the 8 reused slots (can be split: analysis, then complex numbers and geometry, then statistics) | every section of every S7 5P lesson practised by its first-wave kind (done 2026-12-02, section 8) |
 | 3a | S7 3P, first wave: 63 kinds and the 6 reused slots | every section of every S7 3P lesson practised by its first-wave kind (done 2026-12-02, section 9) |
 | 2b, 3b | S7 second wave: the other 71 kinds for 5P and 33 for 3P | every S7 band at its floor (done 2026-12-02, section 10) |
-| 4 | S6 5P kinds (27 lessons) | every S6 5P band at its floor |
+| 4 | S6 5P kinds (27 lessons): 4a the first wave (158 kinds), 4b the second wave (51) | every S6 5P band at its floor (4a done 2026-12-03, section 12; 4b done 2026-12-03, section 13) |
 | 5 | S6 3P kinds (14 lessons) | every S6 3P band at its floor |
 | 6 | An independent review, as in Phase 6 of the lessons | findings fixed or listed |
 
@@ -377,4 +377,137 @@ All 104 second-wave kinds of S7 are written: 71 for 5P and 33 for 3P. With the f
 
 **Full suite:** 136 of 137 smokes pass. The kinds smoke failed on 23 of its 135,400 problems: K113, in the form 2x/(x² + b), recorded a constant a that the question does not show. It now records the 2 of 2x; the kinds of that lesson pass at 200 seeds per tier, and the whole kinds smoke was run again: it passes (the numbers above).
 
-**Next.** Phase 0b, the map of the 41 S6 lessons, then Phases 4 and 5 (S6 5P and 3P).
+**Next.** Phase 0b, the map of the 41 S6 lessons (section 11), then Phases 4 and 5 (S6 5P and 3P).
+
+## 11. Phase 0b: the S6 map (2026-12-03)
+
+**Built.**
+- The S6 rows of `generators/eursc/maths67_kinds_map.py`: K297 to K608, one row per kind as for S7, with the S6 first wave in `WAVE1` and the S6 reused slots in `REUSE`. `MAPPED_YEARS` is now S6 and S7.
+- `docs/EURSC_MATHS_S6_S7_KINDS_MAP.md`, the readable list, now has the 41 S6 lessons too.
+- The coverage smoke checks both years with the same rules (section 6). Planted faults in S6 lessons (a line from another lesson, a section that is not in the lesson, a first wave one kind short) each make it fail.
+- One answer format is widened: `dir`, a direction or normal vector up to a multiple, now also covers vectors in the plane (one kind, K419). The checker already compares any number of components.
+
+**Totals.**
+
+| | Lessons | Kinds | First wave | Typed | Multiple choice | Reused slots |
+|---|---|---|---|---|---|---|
+| S6 5P | 27 | 209 | 158 | 170 | 39 | 16 |
+| S6 3P | 14 | 103 | 91 | 84 | 19 | 13 |
+
+- Each lesson has 6 to 10 kinds of its own: one per section in the first wave (249 sections), and 63 second-wave kinds.
+- Every band has at least 3 kinds, 2 of them typed, **in the first wave alone**. In S7 one band had to wait for the second wave; in S6 none does. To get there, six first-wave kinds serve all three tiers instead of two: a parametric line meeting a Cartesian one, a point of the graph of f⁻¹, C(n, k), a point of a parametric line, a projection on a Cartesian line, and a fraction inequality.
+- Graphs drawn as SVG (G8): 10 multiple-choice kinds (graphs of sequences, even and odd functions, transformations, f and f′, eˣ, |f|, periodic graphs, model types). Several typed kinds also draw the graph they ask about: a domain or a range, where f increases or is positive, how many solutions f(x) = k has, the slope of a drawn tangent.
+- Questions marked GDC (G5): 10 kinds, mostly in 3P (binomial probabilities, standard deviations, sine models, model fitting).
+- Concept kinds: 9, one at most per band: choosing a count (nᵏ, n!, nPk or a combination), choosing a method in probability, the binomial conditions, a counting proof.
+
+**Reuse (G3).** S6 is closer to S4/S5 than S7 is, so 29 slots join the S6 lessons (14 joined S7). All are at the foundational tier and need no change of wording:
+
+| Slots | Used in |
+|---|---|
+| N8, N20, N21, N22: proportion, growth factor, a table's model, an exponential equation | `3p_linear_inverse_exponential`, `3p_models_overview` |
+| N9, N40, N41, N42, N69: lines and vectors in the plane | `5p_line_equations`, `5p_vectors_distance`, `5p_scalar_product` |
+| N10: is it a function? | `5p_functions_domain_range`, `3p_functions_from_graphs` |
+| N13: Pascal's triangle and a coefficient | `5p_binomial_theorem`, `3p_combinations` |
+| N16, N19: the vertex, where a quadratic is negative | `3p_quadratic_functions` |
+| N23, N24, N25: logarithms | `5p_exp_log` |
+| N27, N34: the greatest value of a sine, radians | `3p_periodic_models` |
+| N31: a line and a circle | `5p_circles` |
+| N48: independent events | `5p_probability`, `3p_conditional_probability` |
+| GCSE: f(g(a)), the inverse of a linear function, a line meeting y = x² | `5p_combining_functions`, `5p_inverse_functions`, `3p_quadratic_functions` |
+
+The S4/S5 slots that work in degrees (N26 and N35) are left out: S6 works in radians.
+
+**Checked against the lessons.** Each kind was read against its section (the steps, the box and the examples). Four asked for more than the lesson teaches and were brought back to it:
+- the greatest value on a closed interval (`5p_derivative_applications` teaches local extrema and optimisation) became an optimisation with a condition, from the lesson's practice;
+- the k that makes a line a tangent to a circle became the point of contact, which the lesson finds;
+- the k that makes three lines concurrent became the check the lesson teaches, with the vertices and the area of the triangle in the second wave;
+- E(aX + b) was dropped: the lesson gives Var(aX + b) and σ(aX + b).
+
+**For David to decide.**
+- Whether the S6 list is approved, as the S7 list was.
+- The order is unchanged: Phase 4 (S6 5P, 27 lessons) and then Phase 5 (S6 3P, 14 lessons), each in two waves.
+
+**Next.** David's review of the S6 list, then Phase 4.
+
+**Update (2026-12-03).** David asked for Phase 4 to start before his review of the list ("I will check the list later and we can edit if necessary"). Phase 4a follows the map as written (section 12); a change to the list later means a change to the kinds of that row.
+
+## 12. Phase 4a: the S6 5P first wave (2026-12-03)
+
+All 158 first-wave kinds of the 27 S6 5P lessons are written. Every S6 5P lesson now serves one generated kind per section at each of its tiers, beside its reused slots and its bank.
+
+**Modules.** One generator module per domain, each kind under its K-number:
+- `generators/eursc/maths67_kinds_s6_5p_algebra.py`: 9 kinds (complex numbers, sequences);
+- `generators/eursc/maths67_kinds_s6_5p_functions.py`: 31 kinds in 6 lessons (domain and range, properties, combining, inverses, transformations, rational functions);
+- `generators/eursc/maths67_kinds_s6_5p_calculus.py`: 40 kinds in 6 lessons (limits, the derivative and its rules and applications, exponentials and logarithms);
+- `generators/eursc/maths67_kinds_s6_5p_geometry.py`: 36 kinds in 7 lessons (vectors, lines, circles, the scalar product, projections and distances, velocity vectors);
+- `generators/eursc/maths67_kinds_s6_5p_probability.py`: 42 kinds in 6 lessons (counting, combinations, the binomial theorem, probability, random variables, the binomial distribution).
+
+The drawings are in `generators/eursc/maths67_kinds_s6_tools.py`: `graph_svg` (a graph on a numbered grid, with filled and open end points and dashed asymptotes; a curve that leaves the frame is cut) and `panels_svg` (four small graphs numbered 1 to 4, so that their numbers are not confused with the shuffled option letters).
+
+**Answer formats.** 132 typed kinds (50 numbers, 16 points, 15 expressions, 13 intervals, 10 exact values, 8 limits, 8 rounded values, 4 complex numbers, 3 lists, 2 GDC values, 2 vectors, 1 multiple of π), 22 multiple choice (3 on drawn graphs) and 4 concept questions (choosing a count twice, a counting proof, the binomial conditions).
+
+**Drawn graphs (G8).** K314 asks for the domain or the range of a drawn function with filled and open end points; K367 draws f and four candidate graphs of f′; K383 draws f′ and asks where f has an extremum; K389 draws an exponential graph with its asymptote.
+
+**Verification.** One solver module per domain: `scripts/gcse_verify/solvers_eursc67_s6_algebra.py`, `_s6_functions.py`, `_s6_calculus.py`, `_s6_geometry.py` and `_s6_probability.py` (154 families). Each works the answer out by another route than its kind:
+- inequalities with a sign table built in the solver (a test value in each part), domains with SymPy's `continuous_domain`, ranges with `function_range`;
+- limits with SymPy's `limit`, derivatives with `diff`, extrema from the sign of f′ on each side;
+- options read back from their text: equations (is it a function?), pairs of functions (f(g(x)) = h), exponential curves, factorial steps (evaluated at test values);
+- counts by listing where that is small enough (arrangements of a word, committees, seats in a row), probabilities with fractions.
+
+**Named slips.** 173 new notes in `maths67_notes.py` (552 in all), 194 new typed-slip rules and 41 option-slip rules (`mcq_notes_s67.py`; the S6 imports there are aliased `s6_*`, so they cannot replace an S7 helper of the same name).
+
+**Changes to shared code.**
+- `exact_list` reads complex values when the key ends in `|cplx` (the two roots of a quadratic, K300); three cases added to the checkers smoke.
+- The key reader of the solvers (`solvers_eursc67_read.py`) reads aˣ for a positive number a (2ˣ, (1/2)ˣ); xˣ is still refused.
+- `maths67._Reused` serves a GCSE typed slot through its topic's own converter (`*_problem_from_output`), so the three GCSE slots of the S6 map (f(g(a)), the inverse of a linear function, a line meeting y = x²) are now served and verified.
+- SymPy 1.14 gives lim 3ˣ = +∞ as x → −∞; the option check of K389 reads the asymptote at x = ∓40 instead.
+
+**The kinds smoke** on the 27 lessons at 20 seeds per tier passes for each domain (a few thousand problems each, every computed answer re-solved, a wrong key planted in each). The whole kinds smoke at 200 seeds runs in the full suite.
+
+**Browser check.** 1,179 sample problems (every kind and tier, three seeds) rendered with the site's MathJax at 390 px: no MathJax error and no sideways scroll. Seven kinds had a formula wider than the screen; their chains are now split (`\(a\) \(= b\)`).
+
+**Found and fixed on the way.**
+- Recorded inputs that the question shows only in another form (k² for k, a table instead of the numbers) are declared derived.
+- Set slips that collapse to a single point are dropped (no key for {−5}); questions whose answer would be a single point are drawn again.
+- SymPy writes sin(−4x − 1) as −sin(4x + 1), so a slip worked out from the generator's numbers differed from the one the pupil reads: the inside of a chain-rule kind now has a positive coefficient.
+- Display: −1y, +0, 2 × −5, −3 + −2, (x)², x+-2 forms; the slope of f′ was labelled with a straight quote; K367 now scales f to its turning points.
+
+**Full suite:** see the status line (one run on the 4b tree covers 4a and 4b).
+
+## 13. Phase 4b: the S6 5P second wave (2026-12-03)
+
+The other 51 kinds of the S6 5P map are written, so all 209 S6 5P kinds are built. They are appended to the five domain modules of section 12, each under a "Phase 4b" heading, with their solvers at the end of the matching solver module:
+- algebra: K302 K303 K304 (complex numbers), K309 K310 K311 (sequences);
+- functions: K318 K324 K325 K331 K332 K337 K338 K339 K347 K348 K353 K354 K355;
+- calculus: K363 K369 K370 K377 K378 K387 K388 K397 K398 K405 K406;
+- geometry: K412 K413 K418 K419 K426 K427 K432 K433 K434 K435 K443 K449 K450 K456 K457;
+- probability: K466 K474 K488 K496 K497 K505.
+
+**Answer formats.** 38 typed kinds (16 numbers, 5 intervals, 5 points, 3 expressions, 2 rounded values, 2 exact values, 1 complex number, 1 list, 1 multiple of π, 1 direction, 1 vector) and 13 multiple choice, 3 of them on drawn graphs:
+- K310: four graphs of the points (n, uₙ) for one rule (`panels_svg` now also draws dots);
+- K325: four graphs, one even (or odd) function, with an odd one, one symmetric in another line or point, and one with no symmetry;
+- K348: the graph of f, then four graphs of f moved, stretched or reflected; the wrong ones are the usual mix-ups (the sign inside the bracket, inside and outside, the direction of a stretch, the two reflections).
+
+**One map change.** K302 (the real or the imaginary part) is marked `cplx` instead of `num`: its row names the slip "the imaginary part given with i", and only the complex answer box can read an answer such as −4i, so the slip can reach its note.
+
+**Verification.** 51 new solver families, 69 typed-slip rules and 37 option-slip rules (78 S6 option-slip rules in all). New readers in the solvers:
+- the rule of a sequence from an option, explicit (uₙ = 5 × 2ⁿ) or recursive (u₀ = 3, uₙ₊₁ = 2uₙ − 3), from its TeX or its plain reading;
+- a point C(5, −7) and a column vector from an option;
+- the combination an option names (f(g(x)), g(f(x)), f(x) × g(x), f(x) + g(x));
+- a pair of asymptotes from "x = … and y = …".
+
+Counts with digits are listed one by one in the solver; committees and hands are summed case by case; the domains with ln are worked out from the ln arguments and the bottoms (not SymPy's domain).
+
+**Named slips.** 72 new notes (624 in all). Three earlier ids did not fit the new questions and got new ids instead of a forced reuse: `k67.intercept_other_axis`, `k67.triangle_area_half` and `k67.sd_mean_square`.
+
+**The kinds smoke** at 12 to 25 seeds per tier passes for every lesson of the 27 (about 8,000 problems, each re-solved and each with a wrong key planted). Two faults were found and fixed: K412 with the direction (1, −1) made the swapped point lie on the line too, and K325's "symmetric about another point" missed a point on the y-axis.
+
+**Browser check.** 270 sample problems of the 51 kinds (every tier, three seeds) at 390 px: no MathJax error and no sideways scroll, after three long chains were split (K304, K387, K474). The three drawn-graph kinds were looked at in screenshots.
+
+**Full suite (2026-12-03).** The 136 other smokes ran in one pass, and the kinds smoke ran at its full 200 seeds per tier in six lesson groups (four for S6, two for S7, two at a time on the two cores of the cloud workspace: about 225,000 problems, each re-solved, with a wrong key planted in each). Two failures, both fixed:
+- K347 (and, by the same cause, K322): SymPy's `periodicity` sometimes returns a multiple of the period (2π for cos(−2x), 6π for sin(2x/3 + 1)). The solver now finds the period from its definition, the smallest T among the multiples of π/60 with f(x + T) = f(x) at six test points (`smallest_period` in `solvers_eursc67_s6_functions.py`). 5p_function_properties and 5p_graph_transformations then passed at 200 seeds.
+- The verification smoke's independence check: the new calculus solver used `sympy.S.Reals`; it now uses `sympy.Reals`. That smoke, and 5p_exp_log and 5p_exp_log_methods at 200 seeds, then passed.
+
+Everything else passed the first time, the S7 kinds included (about 135,000 problems), so the shared changes of Phase 4a broke nothing there.
+
+**Next.** Phase 5, S6 3P (14 lessons), once David has looked at the S6 list.
