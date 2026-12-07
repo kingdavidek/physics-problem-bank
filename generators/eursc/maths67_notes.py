@@ -12,7 +12,7 @@ NOTES = {
     # 5p_complex_numbers
     'k67.cplx_i2': 'Remember i² = −1: the product of the two imaginary parts is a real number with its sign changed.',
     'k67.cplx_sign': 'Subtract both parts: the imaginary part of the second number changes sign too.',
-    'k67.mod_sum': 'The modulus of a + bi is √(a² + b²), not a + b.',
+    'k67.mod_sum': 'The modulus of a + bi is √(a² + b²), not |a| + |b|.',
     'k67.mod_no_root': 'That is a² + b²: the modulus is its square root.',
     'k67.cplx_cos_sin_swap': 'The real part is r cos θ and the imaginary part is r sin θ: here cos and sin are swapped.',
     'k67.cplx_forgot_r': 'Multiply by r: cos θ + i sin θ alone is the point on the unit circle.',
@@ -32,18 +32,18 @@ NOTES = {
     'k67.polygon_side_radius': 'That is the radius of the circle; a side joins two neighbouring solutions.',
     'k67.polygon_area_half': 'Each triangle at O has area ½r² sin(2π/n): the ½ is missing.',
     # 5p_arithmetic_geometric_sequences
-    'k67.growth_linear_wins': 'For q > 1, qⁿ grows faster than any an + b: the geometric part decides the limit.',
-    'k67.arith_steps': 'Count the steps again: from u₁ to uₙ there are n − 1 steps, from u₀ to uₙ there are n.',
+    'k67.growth_linear_wins': 'The geometric part decides the limit: for q > 1, qⁿ grows faster than any an + b, and for 0 < q < 1 it tends to 0 faster than an + b grows.',
+    'k67.arith_steps': 'Count the steps again: from uₚ to u_q there are q − p steps (from u₁ to uₙ, n − 1 of them).',
     'k67.geom_steps': 'Count the steps again: the power of q is the number of steps from the first term given.',
     'k67.geom_as_arith': 'The sequence is geometric: multiply by q at each step, do not add it.',
     'k67.limit_qn_to_0': 'For q > 1, qⁿ does not tend to 0: it grows without bound.',
     'k67.limit_qn_to_1': 'For −1 < q < 1, qⁿ tends to 0, not to 1.',
     'k67.compound_for_simple': 'Simple interest is worked out on the starting capital: the same amount every year.',
-    'k67.simple_for_compound': 'With compound interest the interest earns interest too: multiply by q each year.',
+    'k67.simple_for_compound': 'With compound interest the interest earns interest too: multiply by the same factor (1 + rate) each year.',
     'k67.decay_linear': 'A fall of t % each time multiplies by 1 − t/100 each time: the falls get smaller.',
     'k67.decay_rate_as_factor': 'Multiply by what is left, 1 − t/100, not by t/100.',
     # 5p_sums_of_terms
-    'k67.count_off_by_one': 'Check the number of terms: last − first + 1, counting both ends.',
+    'k67.count_off_by_one': 'Check the number of terms, counting both ends: from k = p to k = m there are m − p + 1; in a list going up by d there are (last − first) ÷ d + 1.',
     'k67.sum_arith_no_half': 'The sum is the number of terms × (first + last) ÷ 2: the ÷ 2 is missing.',
     'k67.sum_limit_sign': 'The limit is the first term ÷ (1 − q): check the sign in front of q.',
     'k67.total_last_only': 'That is the number of months × the last wage: the wages differ, so use the geometric sum.',
@@ -64,26 +64,26 @@ NOTES = {
     'k67.parity_product': 'Even × odd is odd and odd × odd is even: work out f(−x) to check.',
     'k67.parity_constant': 'The constant term does not change sign: f(−x) is then neither f(x) nor −f(x).',
     'k67.parity_mixed': 'One term is even and the other is odd: f(−x) is then neither f(x) nor −f(x).',
-    'k67.sign_reversed': 'Check which sign the question asks for: read the rows of the sign table where it holds.',
+    'k67.sign_reversed': 'Check what the question asks for (positive or negative, above or below): you gave the other part.',
     'k67.sign_pole_included': 'A value that makes the bottom 0 is never a solution: its bracket is always open.',
     'k67.bisection_wrong_half': 'Keep the half where f changes sign: f must have opposite signs at its two ends.',
     # 5p_composite_inverse
-    'k67.compose_order': 'f∘g applies g first, then f: the order matters.',
-    'k67.compose_product': 'f∘g means f applied to g(x), not f(x) × g(x).',
+    'k67.compose_order': 'Check the order: in f∘g, g acts first and then f; in g∘f, f acts first and then g.',
+    'k67.compose_product': 'Composing is not multiplying: put the whole inner function in place of x in the outer one.',
     'k67.chain_forgot_inner': 'Chain rule: multiply by the derivative of the inner function too.',
     'k67.inverse_point_same': 'The graph of f⁻¹ is the mirror image of the graph of f in y = x: the coordinates swap.',
     'k67.inverse_reciprocal': 'f⁻¹ is the inverse function, not 1/f(x): solve y = f(x) for x.',
     'k67.meet_check': 'Check each solution against the domain and in the equation itself: one of them does not work.',
     # 5p_trig_functions
-    'k67.period_times': 'The period of sin(ax + b) is 2π divided by a, not multiplied by a.',
-    'k67.period_half_turn': 'One full turn is 2π, not π: the period of sin(ax + b) is 2π/a.',
+    'k67.period_times': 'The period is 2π divided by the number in front of x (for sin or cos), not multiplied by it.',
+    'k67.period_half_turn': 'One full turn is 2π, not π: for sin or cos the period is 2π divided by the number in front of x.',
     'k67.exact_sign': 'Check the sign with the quadrant of the angle.',
     'k67.exact_sin_cos': 'On the unit circle cos gives the x-coordinate and sin the y-coordinate: here they are swapped.',
     'k67.tan_zero_not_asymptote': 'tan x is 0 there; the asymptotes are where cos x = 0.',
     'k67.count_forgot_a': 'With ax inside, u = ax makes a full turns while x goes from 0 to 2π: count over all of them.',
     'k67.cos_derivative_sign': 'The derivative of cos is −sin: check the sign.',
     'k67.limit_ratio_flipped': 'Check which number goes on top: write the limit with sin u / u, u being the inside of sin.',
-    'k67.limit_sinx_x_1': 'sin u / u tends to 1 only when the bottom is the same u as inside sin: a factor is left over.',
+    'k67.limit_sinx_x_1': 'sin u / u (or tan u / u) tends to 1 only when the bottom is the same u as inside the function: a factor is left over.',
     # 5p_exp_log_functions
     'k67.power_of_power_add': 'A power of a power multiplies the exponents: (eᵃˣ)ᵇ = eᵃᵇˣ.',
     'k67.ln_sum_not_product': 'ln a + ln b = ln(ab), not ln(a + b).',
@@ -94,7 +94,7 @@ NOTES = {
     'k67.product_rule_one_term': '(uv)′ = u′v + uv′, not u′v′.',
     'k67.cosh_min_lambda': 'At x = 0, e⁰ + e⁰ = 2: the 2 is missing.',
     # 5p_limits_growth
-    'k67.limit_side': 'Check the sign of the bottom on this side of the value: it decides between +∞ and −∞.',
+    'k67.limit_side': 'Check the signs of the top and of the bottom on this side of the value: together they decide between +∞ and −∞.',
     'k67.limit_ln_zero': 'Compared growth is for products and quotients that are indeterminate: here ln x → −∞ and the '
                          'bottom → 0⁺, which is not an indeterminate form.',
     'k67.limit_exp_left': 'As x tends to −∞, eˣ tends to 0 (it is always positive), not to −∞.',
@@ -111,7 +111,7 @@ NOTES = {
     'k67.inf_minus_inf_zero': '∞ − ∞ is not 0: rewrite first (take out the term that grows faster, or use the '
                               'conjugate).',
     # 5p_asymptotes
-    'k67.limit_square_sign': 'A square is never negative: (x − c)² tends to 0⁺ from both sides.',
+    'k67.limit_square_sign': 'A square is never negative, so (x − c)² tends to 0⁺ from both sides: the sign comes from the top.',
     'k67.asymptote_constant_ratio': 'As x tends to ±∞ the highest powers decide: use the leading coefficients, not the '
                                     'constant terms.',
     'k67.asymptote_wrong_end': 'Check which end: as x tends to −∞, eˣ tends to 0; as x tends to +∞, divide by eˣ.',
@@ -167,7 +167,7 @@ NOTES = {
     'k67.trapezium_ends_doubled': 'Only the inner values are doubled: the first and the last count once.',
     # 5p_lines_3d
     'k67.distance_no_root': 'That is AB²: take the square root.',
-    'k67.param_forgot_point': 'Start from the point: r = OA + t u, not t u alone.',
+    'k67.param_forgot_point': 'Start from the point A: add OA to the multiples of the direction vectors, not the multiples alone.',
     'k67.cartesian_point_not_direction': 'The numbers subtracted from x, y and z give a point; the direction is in the '
                                          'bottoms.',
     'k67.parallel_not_multiple': 'Parallel means a multiple: v = m u, with the same factor m for every component.',
@@ -202,7 +202,7 @@ NOTES = {
     # 5p_continuous_distributions
     'k67.density_k_reciprocal': 'The integral times k equals 1: k is 1 divided by the integral.',
     'k67.density_not_integrated': 'A probability is an area under f: integrate, do not subtract values of f.',
-    'k67.cdf_one_end': 'That is P(X ≤ d): subtract F at the lower end too.',
+    'k67.cdf_one_end': 'That uses the upper end only: take away the part below the lower end too.',
     'k67.expectation_midpoint': 'E(X) is the middle only when f is symmetric: integrate x f(x).',
     'k67.variance_not_squared': 'Var(X) = E(X²) − E(X)²: square E(X) before you subtract.',
     # 5p_normal_distribution
@@ -270,7 +270,7 @@ NOTES = {
     # 3p_bivariate_statistics
     'k67.correlation_direction': 'Points that rise from left to right (r > 0) show a positive correlation; points that '
                                  'fall (r < 0) a negative one.',
-    'k67.correlation_strength': 'Judge the strength by |r|: above 0.8 strong, from 0.5 to 0.8 moderate, below 0.5 weak.',
+    'k67.correlation_strength': 'Judge the strength by how closely the points follow a straight line (|r| above 0.8 strong, from 0.5 to 0.8 moderate, below 0.5 weak).',
     'k67.r_squared_as_r': 'That judges r² as if it were r: take the square root first, r = ±√(r²).',
     'k67.slope_direction': 'A positive slope means y goes up as x goes up; a negative one means it goes down.',
     'k67.slope_units_swapped': 'The slope is in units of y for each unit of x: the units are the wrong way round.',
@@ -279,19 +279,18 @@ NOTES = {
     'k67.intercept_axes_swapped': 'The intercept is a value of y (when x = 0), not a value of x.',
     # 3p_continuous_distributions
     'k67.empirical_not_halved': 'The 68 %, 95 % and 99.7 % are split evenly on the two sides of μ: take half for one side.',
-    'k67.inverse_area_above': 'The inverse normal of the GDC takes the area to the left of the value: use 1 − p for the '
-                              'top p %.',
+    'k67.inverse_area_above': 'The inverse normal of the GDC takes the area to the left of the value: for the top p % enter 1 − p, for the lowest p % enter p itself.',
     'k67.middle_not_halved': 'Below the upper end lies the middle p % plus half of the rest: the area is (1 + p)/2.',
     # 3p_hypothesis_testing
     'k67.h1_direction': 'H₁ says what is suspected: check the direction of the inequality.',
     'k67.h1_two_tailed': 'The suspicion has a direction, so the test is one-tailed: H₁ uses > or <, not ≠.',
     'k67.h1_one_tailed': 'A change either way is suspected, so the test is two-tailed: H₁ uses ≠.',
     'k67.hypotheses_swapped': 'H₀ is the old value, p = p₀; H₁ is the suspicion.',
-    'k67.tail_k_excluded': 'P(X ≥ k) = 1 − P(X ≤ k − 1): the observed value k itself belongs to the tail.',
+    'k67.tail_k_excluded': 'The value at the edge belongs to the tail: P(X ≥ k) = 1 − P(X ≤ k − 1), and P(X ≤ k) includes k.',
     'k67.critical_first_above': 'The critical region needs a probability at or below the level: at this value it is above.',
     'k67.actual_level_nominal': 'The actual level is the probability of the critical region under H₀, not the level chosen.',
     'k67.two_tailed_not_doubled': 'For a two-tailed test, double the tail probability (or compare it with half the level).',
-    'k67.decision_reversed': 'Reject H₀ when the p-value is below the level, and only then.',
+    'k67.decision_reversed': 'Reject H₀ only when the result is in the critical region (a p-value below the level); otherwise accept H₀.',
     'k67.h0_proved_true': 'Not rejecting H₀ does not show that it is true: there is just not enough evidence against it.',
     'k67.conclusion_direction': 'The evidence is for H₁ in its own direction: check higher or lower.',
     # 3p_test_errors
@@ -337,7 +336,7 @@ NOTES = {
     'k67.ln_undo_with_exp': 'Undo ln with e: ln u = k gives u = eᵏ, not u = k.',
     'k67.ln_outsider_kept': 'Check each solution in the domain: what is inside each ln must be positive.',
     'k67.not_indeterminate': 'Work out the limits of the parts: this form gives a number or ±∞ at once.',
-    'k67.inverse_not_monotonic': 'f turns inside this interval, so two x-values give the same y: there is no inverse there.',
+    'k67.inverse_not_monotonic': 'f has a turning point there, so two x-values give the same y: there is no inverse on that set.',
     'k67.graph_amplitude': 'The amplitude is the height from the middle line to the top, half the distance from the lowest '
                            'to the highest value.',
     'k67.graph_period': 'One full wave has length 2π/a: read the period on the graph.',
@@ -351,7 +350,7 @@ NOTES = {
     'k67.odd_doubled': 'The function is odd: its integral over [−a, a] is 0, because the two halves cancel.',
     'k67.unknown_end_negative': 'The question asks for b > 0: that is the other, negative, solution.',
     'k67.improper_other_end': 'At +∞, xᵖ needs p < −1 to converge; at 0, it needs p > −1.',
-    'k67.improper_dropped_infinity': 'The term with the infinite end does not tend to 0 here: the integral diverges.',
+    'k67.improper_dropped_infinity': 'The primitive does not tend to a number at the improper end (+∞, or 0 for x → 0⁺): the integral diverges.',
     'k67.rect_wrong_ends': 'Check which end of each strip gives the height: left ends start at a, right ends finish at b.',
     'k67.estimate_side': 'Compare each strip with the curve: increasing or decreasing for rectangles, convex or concave '
                          'for trapezia and centred rectangles.',
@@ -414,8 +413,8 @@ NOTES = {
     'k67.growth_decay_coefficient': 'The number in front only sets the start value: the factor for each step decides '
                                     'growth or decay.',
     'k67.growth_negative_exponent': 'A minus in the exponent turns the factor round: A^(−x) = (1/A)^x.',
-    'k67.power_beats_exp': 'In the long run eˣ is above any power xⁿ: the power is only larger between the two meeting '
-                           'points.',
+    'k67.power_beats_exp': 'The exponential decides: as x → +∞, eˣ grows faster than any power xⁿ (and as x → −∞, '
+                           'xⁿeˣ still tends to 0).',
     'k67.between_crossings': 'Between the two meeting points the power xⁿ is above eˣ: check a value there.',
     'k67.ln_domain_forgotten': 'ln is only defined for a positive number: the bracket must be above 0.',
     'k67.ln_negative_input': 'ln of a negative number does not exist: ln is negative when the bracket is between 0 and 1.',
@@ -443,7 +442,7 @@ NOTES = {
     'k67.logistic_switch': 'A logistic model grows faster and faster at first, then more and more slowly as it nears its '
                            'limit.',
     'k67.narrower_strips': 'Narrower strips follow the curve more closely: the estimate gets closer to the area.',
-    'k67.primitive_point_value': 'The constant comes from F(x₀) = y₀: C = y₀ − G(x₀), not y₀ itself.',
+    'k67.primitive_point_value': 'The constant comes from F(x₀) = y₀: C is y₀ minus the value of the primitive (without C) at x₀, not y₀ itself.',
     'k67.area_part_missed': 'The region goes on past that point: integrate over the whole region.',
     'k67.area_one_graph': 'The region lies between the two graphs: integrate |f(x) − g(x)|.',
     'k67.average_not_divided': 'That is the distance: divide it by the time for the average speed.',
@@ -464,12 +463,12 @@ NOTES = {
     'k67.middle_area_outside': 'That is the area outside the middle interval: the area to the left of the upper end is '
                                '(1 + p)/2.',
     'k67.test_proves': 'A test gives evidence, never proof: rejecting H₀ does not prove it false.',
-    'k67.error_types_swapped': 'Type 1: rejecting a true H₀. Type 2: accepting a false H₀.',
+    'k67.error_types_swapped': 'Type I: rejecting a true H₀. Type II: accepting a false H₀.',
     'k67.error_missed': 'The decision does not match the truth: that is an error.',
     'k67.error_when_right': 'The decision matches the truth: no error is made.',
-    'k67.type2_power': 'That is the probability of rejecting H₀: a type 2 error is NOT rejecting it.',
-    'k67.type2_under_h0': 'Use the true p, not p₀: a type 2 error happens when H₀ is false.',
-    'k67.type2_boundary': 'The critical value itself is in the critical region: the type 2 error stops just before it.',
+    'k67.type2_power': 'That is the probability of rejecting H₀: a type II error is NOT rejecting it.',
+    'k67.type2_under_h0': 'Use the true p, not p₀: a type II error happens when H₀ is false.',
+    'k67.type2_boundary': 'The critical value itself is in the critical region: the type II error stops just before it.',
     'k67.two_tailed_half_level': 'Two-tailed: each tail holds half the level, so the area to the left of the upper '
                                  'critical value is 1 − level/2.',
     # S6 5P (Phase 4a): 5p_complex_numbers_intro
@@ -510,13 +509,11 @@ NOTES = {
     'k67.model_both_sides': 'Every length must be positive: the smaller side of the card runs out first.',
     'k67.square_sign_change': 'A squared factor is never negative: the sign does not change at its x-intercept.',
     'k67.parity_domain': 'The domain is not symmetric (x is in it but −x is not), so f is neither even nor odd.',
-    'k67.period_lambda': 'The number in front of sin or cos changes the height of the wave, not its period: use the '
-                         'number in front of x.',
+    'k67.period_lambda': 'The number in front of the function (sin, cos or tan) stretches the graph up or down, not '
+                         'along: the period comes from the number in front of x.',
     'k67.period_tan_2pi': 'tan repeats every π, not 2π: the period of tan(ax) is π/|a|.',
     'k67.domain_union': 'f and g must both be calculated: keep the x-values in both domains (the overlap), not in '
                         'either.',
-    'k67.compose_order': 'Check the order: f∘g means g first, then f.',
-    'k67.compose_product': 'f∘g is not f times g: put the whole of g(x) in place of x in f.',
     'k67.comp_domain_inner_only': 'g(x) must also be in the domain of f: add the condition from f.',
     'k67.decompose_swapped': 'That pair gives g(f(x)): the inner function g is what you calculate first.',
     'k67.decompose_bracket': 'Everything inside the bracket (or under the root) belongs to the inner function g.',
@@ -534,7 +531,7 @@ NOTES = {
     'k67.translate_inside_sign': 'Inside the bracket the move is the opposite way: to the right by h is f(x − h).',
     'k67.stretch_direction': 'A number outside the bracket acts on y (vertical); a number inside acts on x '
                              '(horizontal).',
-    'k67.stretch_factor_inverse': 'Inside the bracket the factor works the opposite way: f(kx) stretches by 1/k.',
+    'k67.stretch_factor_inverse': 'A factor inside the bracket works the opposite way, f(kx) stretches sideways by 1/k; a factor outside acts as written, k·f(x) stretches up by k.',
     'k67.reflect_axis': 'A minus outside the bracket changes y (a reflection in the x-axis); a minus inside changes x '
                         '(in the y-axis).',
     'k67.bracket_b_first': 'Take b out of the bracket first: f(bx + c) = f(b(x + c/b)), so the move is c/b, not c.',
@@ -592,19 +589,19 @@ NOTES = {
     'k67.slope_factor_missed': 'The slope of c·eˣ is c·eˣ: keep the number in front.',
     'k67.euler_one_step_short': 'Count the steps: from 0 to a with step h there are a/h steps.',
     'k67.newton_plus': "Newton's method subtracts: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ).",
-    'k67.ln_beats_power': 'ln x grows more slowly than any power of x: the power decides.',
+    'k67.ln_beats_power': 'The power of x decides: at +∞ ln x grows more slowly than any power of x, and at 0⁺ xⁿ ln x still tends to 0.',
     'k67.model_room_temp_missed': 'Subtract the room temperature first: the exponential part is T − R.',
     # 5p_vectors_distance, 5p_line_equations, 5p_circles, 5p_intersecting_lines (S6)
     'k67.vector_start_end': 'A vector from A to B is end minus start: B − A, not A − B.',
-    'k67.vector_combo_sign': 'Check the sign in front of the second vector: subtract its components where the '
-                             'question subtracts.',
+    'k67.vector_combo_sign': 'Check the sign in front of the second vector: add its components where the question adds, '
+                             'subtract them where it subtracts.',
     'k67.distance_no_root': 'That is the square of the length: take the square root.',
     'k67.distance_add': 'The length is √(a² + b²), not a + b: square the components first.',
     'k67.midpoint_difference': 'The midpoint is the mean of the coordinates: add them and halve, do not subtract.',
     'k67.midpoint_end': 'That is the midpoint of A and M: B is as far beyond M as A is before it, so B = 2M − A.',
     'k67.fraction_from_b': 'Start from A: P = A + t·AB. That point is the same fraction of the way from B.',
     'k67.parallel_cross_sign': 'Parallel vectors (a, b) and (c, d) have ad − bc = 0: a minus, not a plus.',
-    'k67.param_t_missing': 'Multiply the direction vector by the value of t (the time) before adding it.',
+    'k67.param_t_missing': 'Multiply the direction vector by the value of t (the parameter, or the time) before adding it.',
     'k67.param_t_sign': 'Check the sign of t: solve the x-equation x = 0 carefully.',
     'k67.slope_inverted': 'The slope is the change in y divided by the change in x: the second number over the first.',
     'k67.slope_sign_ax_by': 'Make y the subject: by = −ax + c, so the slope is −a/b.',
@@ -675,7 +672,7 @@ NOTES = {
     'k67.independent_product': 'Compare P(A and B) with P(A) × P(B): equal means independent.',
     'k67.total_one_path': 'The event can happen in two ways: add the two paths of the tree.',
     'k67.bayes_reversed': 'That is P(D | M): the question asks for P(M | D), so divide the path by P(D).',
-    'k67.k_equal_shares': 'The probabilities are kx, not all equal: add k + 2k + … and set the sum equal to 1.',
+    'k67.k_equal_shares': 'The probabilities are not all equal: add all the multiples of k and set the sum equal to 1.',
     'k67.cdf_point': 'F(x) = P(X ≤ x): add the probabilities of all the values up to x, not only x.',
     'k67.cdf_not_jump': 'That is F(x): P(X = x) is the jump, F(x) minus F at the value before.',
     'k67.expectation_mean_values': 'Weight each value by its probability: E(X) = Σ x·P(X = x).',
@@ -714,7 +711,7 @@ NOTES = {
     'k67.restrict_vertex_sign': 'The vertex is at x = −b/(2a): check the sign.',
     'k67.restrict_open': 'The vertex can be in the interval: f is still one-to-one there, and the largest interval includes it.',
     'k67.transform_inside_outside': 'A number inside the bracket moves the graph sideways; a number outside moves it up or down.',
-    'k67.meet_other_point': 'That is the other meeting point: the question asks for the one with the other x-coordinate.',
+    'k67.meet_other_point': 'That is the other meeting point: check which one the question asks for (the larger or the smaller x).',
     'k67.intercept_bottom': 'Where the bottom is 0 there is a vertical asymptote: the graph meets the x-axis where the top is 0.',
     'k67.intercept_asymptote': 'a/c is the horizontal asymptote: the y-intercept is f(0) = b/d.',
     'k67.asym_swapped': 'The vertical asymptote comes from the bottom (x = −d/c); the horizontal one from the x-terms (y = a/c).',
@@ -765,4 +762,241 @@ NOTES = {
     'k67.sd_linear_squared': 'σ(aX + b) = |a| σ(X): square a for the variance, not for the standard deviation.',
     'k67.sd_linear_negative': 'A standard deviation is never negative: σ(aX + b) = |a| σ(X).',
     'k67.find_np_q_for_p': 'Var(X)/E(X) = 1 − p, not p: subtract it from 1.',
+    # S6 3P (Phase 5): counting, probability, models
+    'k67.count_symbols_repeat': 'No symbol may be used twice: each place has one symbol fewer to choose from.',
+    'k67.count_total_not_subtracted': 'That is all the settings: subtract the ones with no symbol repeated.',
+    'k67.count_no_repeat_assumed': 'Here a digit or a letter may repeat: every place has all the choices, nᵏ.',
+    'k67.power_swapped': 'n choices in each of k places gives nᵏ, not kⁿ: the number of choices is the base.',
+    'k67.cases_some_missed': 'Each length is a separate case: count every case and add them.',
+    'k67.hand_other_part_missed': 'Choose the rest of the hand too: multiply by the number of ways to fill the other places.',
+    'k67.relfreq_other_count': 'Divide by the number of trials, not by the number of times it did not happen.',
+    'k67.expected_complement': 'That is the expected number that do not happen: use n × p with the probability of the event.',
+    'k67.venn_both_twice': 'The people in both groups are counted twice in n(A) + n(B): subtract n(A and B) once.',
+    'k67.venn_only_includes_both': 'n(A) includes the people in both: "A only" is n(A) − n(A and B).',
+    'k67.tree_replacement': 'Without putting back, the second draw has one object fewer: the fractions change.',
+    'k67.tree_one_path': 'One of each can happen in two orders (red then green, green then red): add both paths.',
+    'k67.at_least_one_added': 'Adding the probabilities counts some outcomes twice: use 1 − P(none).',
+    'k67.complement_wrong_event': '1 − pⁿ is "not all of them": "at least one" is 1 − P(none) = 1 − (1 − p)ⁿ.',
+    'k67.test_given_swapped': 'Check which group is the whole: "of those who are ill" uses the ill row, "of those who test positive" the positive column.',
+    'k67.test_accuracy_half': 'The right results are the ill who test positive and the well who test negative: add both.',
+    'k67.and_added': 'For "A and B" with independent events, multiply the probabilities: adding them does not give the probability of both.',
+    'k67.k_coefficients_missed': "That is the total of the k-cells: divide it by the number of k's they hold together (for example k + 3k = 4k).",
+    'k67.inequality_strict': '"At least" includes the value itself: X ≥ t counts t too.',
+    'k67.binom_mean_q': 'E(X) = np uses the probability of success p, not 1 − p.',
+    'k67.grid_all_paths': 'Not every list of steps is a shortest route: it must have exactly the right number of steps of each kind.',
+    'k67.grid_product': 'Multiplying the sides does not count routes: choose the places of the steps to the right among all the steps.',
+    'k67.binom_cdf_point': 'That is P(X = k): "at most k" adds P(X = 0), P(X = 1), …, P(X = k) (the binomial cdf).',
+    'k67.model_ratios': 'The differences grow, but by a constant factor: look at the ratios of the values.',
+    'k67.fit_a_b_swapped': 'That is the other parameter: check which number the GDC gives for a and which for b.',
+    'k67.compare_spread_for_mean': '"On average" is about the expected value E(X), not about the spread.',
+    'k67.compare_mean_for_spread': '"Safer" is about the spread: the smaller standard deviation, not the larger mean.',
+    'k67.meaning_slope_intercept': 'The number on its own is the value at the start; the number with the variable is the rate (or the factor).',
+    'k67.meaning_factor_added': 'b in a·bᵗ multiplies: each step the value is multiplied by b, it does not go up by b.',
+    'k67.meaning_percent': 'A factor b = 1.05 means +5% per step (multiplied by 1.05), not 105%.',
+    'k67.error_sign': 'The error is the data value minus the model value, in that order.',
+    'k67.errors_cancel': 'Positive and negative errors cancel in a plain sum: square the errors before adding.',
+    'k67.virus_linear': 'Each generation multiplies by R: the cases grow as N₀·Rⁿ, not N₀·R·n.',
+    'k67.virus_index': 'Generation 0 is the start: generation n has N₀·Rⁿ cases.',
+    'k67.virus_total_last': 'That is the last generation only: the total adds all the generations.',
+    # S6 3P (Phase 5): functions and calculus
+    'k67.graph_up_down_swapped': 'You gave the pieces where the graph goes the other way: follow it from left to right (going up: increasing; going down: decreasing).',
+    'k67.read_value_axes': 'Read the right axis: f(a) is a height (a y-value); the solution of f(x) = k is an x-value.',
+    'k67.sign_zero_included': 'At a zero f(x) = 0, which is neither positive nor negative: the brackets at the zeros are open.',
+    'k67.abs_one_case': '|u| = c has two cases: u = c and u = −c. Solve both.',
+    'k67.abs_inside': 'That is f(|x|), the right half reflected to the left: |f(x)| reflects the parts below the x-axis.',
+    'k67.abs_negated': 'That is −|f(x)|, which is never above the axis: |f(x)| is never below it.',
+    'k67.abs_reflect_all': 'That reflects the whole graph: |f(x)| reflects only the parts below the x-axis.',
+    'k67.intercept_leading': 'The y-intercept is the value at x = 0: the constant term c, not the coefficient of x².',
+    'k67.formula_minus_b': 'The formula starts with −b: x = (−b ± √Δ)/(2a).',
+    'k67.model_negative_time': 'A time before the throw makes no sense here: keep the positive solution.',
+    'k67.model_time_not_height': 'That is the greatest height: the question asks when, the t of the vertex.',
+    'k67.discriminant_sign': 'Δ = b² − 4ac, with a minus: check the sign of 4ac.',
+    'k67.linear_start_missed': 'Start from a known point: y = y₁ + m(x − x₁), not m·x alone.',
+    'k67.inverse_as_direct': 'In inverse proportion x·y stays the same: when x is larger, y is smaller.',
+    'k67.factor_percent_only': 'The factor includes the 1: up by p% is × (1 + p/100).',
+    'k67.factor_sign': 'Check the direction: a decrease of p% multiplies by 1 − p/100, an increase by 1 + p/100.',
+    'k67.exp_as_linear': 'A percentage of the new value each year: multiply by the factor each year, do not add the same amount.',
+    'k67.overtake_off_by_one': 'At that x model A is not yet greater: take the first x where it is.',
+    'k67.exp_solve_divide': 'Dividing by b does not undo bˣ: use the GDC, or x = ln(c/a)/ln b.',
+    'k67.two_points_linear': 'That is the slope of the straight line: for a·bˣ divide the y-values, b^(x₂ − x₁) = y₂/y₁.',
+    'k67.secant_point_missed': 'The secant passes through the two points: find p from one of them, y = m(x − x₁) + y₁.',
+    'k67.estimate_first_value': 'Use the slopes as h gets smaller: the value they approach, not the first one.',
+    'k67.limit_h_one': 'Let h go to 0, not 1: the terms with h disappear.',
+    'k67.tangent_a_missed': 'The tangent goes through (a, f(a)): y = f′(a)(x − a) + f(a), with the bracket (x − a).',
+    'k67.rate_as_value': 'f′(a) is a rate of change (units per unit of x), not the value of the quantity.',
+    'k67.rate_sign': 'A negative derivative means the quantity is going down; a positive one, going up.',
+    'k67.rate_one_side': 'Use the values on both sides of t: (y(t + h) − y(t − h)) ÷ 2h is a better estimate.',
+    'k67.tangent_estimate_change_only': 'That is the change along the tangent: add it to f(a).',
+    'k67.power_rule_exponent': 'Lower the power by one: (axⁿ)′ = n·a·xⁿ⁻¹.',
+    'k67.extremum_other_point': 'That is the other turning point: check the sign of f′ on each side (+ to − is a maximum).',
+    'k67.interval_ends_missed': 'On a closed interval the greatest or least value can be at an end: compare f at the ends too.',
+    'k67.percent_not_100': 'As a percentage, multiply the gradient by 100.',
+    'k67.steepest_highest': 'The steepest point is where f′ is greatest (the zero of f″), not where f is greatest.',
+    'k67.method_ends_missed': 'On an interval, the stationary points are not enough: compare the values at the ends too.',
+    'k67.sin_cos_swapped': 'Check the function: sin is the height on the unit circle, cos the distance across.',
+    'k67.trig_sign_quadrant': 'Check the sign in that quadrant: the reference angle gives the size, the quadrant the sign.',
+    'k67.amplitude_negative': 'The amplitude is a size: |a|, never negative (a negative a reflects the graph).',
+    'k67.amplitude_midline_swapped': 'The number in front of sin (or cos) is the amplitude; the number added at the end is the midline.',
+    'k67.phase_sign': 'sin(b(x − c)) moves the graph c to the right: (x − 2) gives c = 2, (x + 2) gives c = −2.',
+    'k67.phase_not_factored': 'Take b out of the bracket first: sin(bx − e) = sin(b(x − e/b)), so c = e/b.',
+    'k67.amplitude_full_range': 'The amplitude is half the distance from the minimum to the maximum.',
+    'k67.midline_half_range': 'The midline is halfway between: d = (max + min)/2, the average, not half the difference.',
+    'k67.phase_at_max': 'For a sine model, the maximum is a quarter period after c, not at c.',
+    'k67.calc_degrees': 'Set the GDC to radians: the model uses 2π/P, an angle in radians.',
+    'k67.above_level_half': 'The level is not the midline: the time above it is not half the period.',
+    'k67.period_half_read': 'One repeat is from a point to the next point at the same height going the same way: that is half of it.',
+    # Phase 6 review (2026-12-05)
+    'k67.distance_square_norm': 'Divide by √(a² + b²), the length of the normal vector, not by a² + b².',
+    'k67.directions_not_multiples': 'The direction vectors are not multiples of each other, so the lines are neither parallel nor the same.',
+    'k67.normals_not_multiples': 'The normals are not multiples of each other, so the planes are not parallel: they meet in a line.',
+    'k67.count_turning_twice': 'k is the value at a turning point: that solution ends two parts of the table, so count it once.',
+    'k67.area_between_order': 'Between two graphs, subtract in the right order: integrate top minus bottom (or |f(x) − g(x)|). An area is never negative.',
+    'k67.area_given_ends': 'The question gives the ends of the region: integrate from the first given x-value to the second.',
+    'k67.parity_product_h': 'Even × odd is odd and odd × odd is even: work out h(−x) to check.',
+    'k67.parity_mixed_h': 'One part is even and the other is odd: h(−x) is then neither h(x) nor −h(x).',
+    'k67.product_not_derivative': 'The derivative of a product is not the product of the derivatives: expand the brackets first, then differentiate term by term.',
+    'k67.product_rule_term_missing': 'Use both terms of the product rule: (uv)′ = u′v + uv′. One of them is missing here.',
+    'k67.binom_between_lower': 'P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a − 1): the value a itself is included.',
+    'k67.rect_side': 'Compare each rectangle with the curve: when f increases, left rectangles lie below it and right ones stick out above (the other way round when f decreases).',
+    'k67.rise_first_year': 'The first year is paid at the starting salary: the rises begin in the second year.',
+    # Phase 7 (2026-12-06)
+    'k67.k_expression_not_solved': 'That is the value of the whole component: now solve the expression in k for k.',
+    # Phase 7 (2026-12-06)
+    'k67.distance_other_root': 'That value of k is negative: the equation has two solutions and the question asks for the positive one.',
+    'k67.distance_k_offset': 'That is k minus the y-coordinate of A: add the coordinate of A back to get k.',
+    'k67.length_not_scaled': 'That is the unit vector: multiply it by the length the question asks for.',
+    'k67.length_not_unit': 'Multiply the unit vector, not v itself: divide v by its length first.',
+    # Phase 7 (2026-12-06)
+    'k67.cross_order': 'The first component of u × v is u₂v₃ − u₃v₂, in that order: swapping the two products changes its sign.',
+    'k67.cross_position_vectors': 'Use the vectors AB and AC (end point minus start point), not the coordinates of B and C.',
+    'k67.parallelogram_not_half': 'The parallelogram has the whole of |u × v|: only a triangle takes half of it.',
+    # Phase 7 (2026-12-06)
+    'k67.axis_z_not_found': 'That is the z of the point in the equation: on the z-axis x = 0 and y = 0, so find s and t from these first, then z.',
+    # Phase 7 (2026-12-06)
+    'k67.mean_frequencies_ignored': 'Each point counts as often as its frequency: multiply by the frequencies and divide by their total.',
+    'k67.mean_missing_count': 'There are n points with P: the totals are n × x̄ and n × ȳ, counting P too.',
+    'k67.lsq_sums_not_centred': 'Σxy / Σx² is not the slope: use s_xy = Σxy/n − x̄ȳ and s_x² = Σx²/n − x̄².',
+    'k67.exp_x_forgot_p': 'Subtract p before you divide by m: ln y = mx + p.',
+    'k67.predict_year_not_x': 'x is the number of years after the start year, not the year itself.',
+    # Phase 7 (2026-12-06)
+    'k67.density_k_forgotten': 'Find k first: the total area under f is 1, and f includes k.',
+    'k67.cdf_complement': 'That is P(X > d): P(X ≤ d) is F(d) itself.',
+    'k67.conditional_not_divided': 'Given X ≥ c, divide by P(X ≥ c) = 1 − F(c).',
+    'k67.expectation_linear': 'E(aX + b) = aE(X) + b: add b too.',
+    'k67.cdf_lower_limit': 'F starts at the lower end of the interval: integrate from there, so that F is 0 at that end.',
+    'k67.uniform_quantile_from_0': 'Start from the lower end a: c = a + p(b − a).',
+    # Phase 7 (2026-12-06)
+    'k67.normal_conditional': 'That is P(X > b) alone: given X > a, divide it by P(X > a).',
+    'k67.inverse_symmetric_split': 'The middle area p leaves (1 − p)/2 in each tail: use the area (1 + p)/2 to the left of the upper end.',
+    'k67.binomial_q_for_p': 'σ²/μ is 1 − p, not p: subtract it from 1.',
+    # Phase 7 (2026-12-06)
+    'k67.mod_power_times': '|zⁿ| = |z|ⁿ: raise the modulus to the power n; do not multiply it by n.',
+    'k67.mod_quotient_times': 'For a quotient divide the moduli: |z₁/z₂| = |z₁|/|z₂|.',
+    'k67.exp_negative_modulus': 'A modulus is never negative: −1 = e^(iπ), so add π to the argument instead of keeping the minus sign.',
+    # Phase 7 (2026-12-06)
+    'k67.quadratic_other_root': 'That is the other solution: the question asks for the one with the larger real part.',
+    'k67.unity_args_multiplied': 'Multiplying adds the arguments: e^(ia) × e^(ib) = e^(i(a + b)), not e^(iab).',
+    # Phase 7 (2026-12-06)
+    'k67.limit_ratio_constants': 'The constant terms do not decide the limit: divide the top and the bottom by qⁿ, the term that grows fastest.',
+    'k67.limit_ratio_infinite': 'Top and bottom both grow like qⁿ: their quotient tends to the ratio of the coefficients of qⁿ.',
+    'k67.decay_factor_as_rate': 'That is the factor q as a percentage: the fall is (1 − q) × 100 %.',
+    # Phase 7 (2026-12-06)
+    'k67.window_from_start': 'That is the total from year 1: the sum starts at year a, so leave out the years before it.',
+    # Phase 7 (2026-12-06)
+    'k67.range_endpoints_only': 'The vertex is inside the interval: the least (or greatest) value is at the vertex, not at an end.',
+    # Phase 7 (2026-12-06)
+    'k67.period_sum_one_wave': 'That is the period of one wave only: the sum repeats when both waves have done whole numbers of waves.',
+    'k67.period_sum_product': 'Multiplying the periods overshoots: look for the smallest length that is a whole number of both periods.',
+    'k67.tan_asymptote_not_halved': 'That is where 2x is an asymptote value: solve 2x = π/2 + kπ for x, so divide by 2.',
+    'k67.chain_power_only': 'Multiply by the derivative of the inside too: the derivative of sinⁿu is n sinⁿ⁻¹u × (sin u)′.',
+    'k67.product_rule_missing': 'A product needs the product rule: (uv)′ = u′v + uv′, not u′v′.',
+    'k67.cosh_min_at_zero': 'The two factors are not equal, so the least value is not at x = 0: solve f′(x) = 0 first.',
+    'k67.trig_double_one_turn': 'u = 2x runs over [0, 4π]: go round the circle twice before dividing by 2.',
+    'k67.graph_sign': 'Check where the wave starts: a minus sign in front turns the graph upside down.',
+    # Phase 7 (2026-12-06)
+    'k67.extremum_k_sign': 'Check the sign when you solve f′(x₀) = 0 for k.',
+    # Phase 7 (2026-12-06)
+    'k67.motion_second_time': 'The velocity is 0 twice: the question asks for the first positive time.',
+    'k67.bounds_ends_only': 'f is not monotonic here: its least value is at the vertex inside the interval, not at an end.',
+    # Phase 7 (2026-12-06)
+    'k67.division_remainder_dropped': 'The division leaves a remainder: keep the term k/(x + c), which gives k ln(x + c).',
+    'k67.volume_square_terms': '(kx² + c)² has a middle term 2kcx² too: expand the square fully before integrating.',
+    # Phase 7 (2026-12-06)
+    'k67.rate_value_for_end': 'That is the average rate itself: write the average rate with b in it and solve for b.',
+    'k67.derivative_product_of_derivatives': 'The derivative of a product is not the product of the derivatives: expand the brackets first.',
+    'k67.speed_constant_dropped': 'Keep every term of s′(t) when you solve s′(t) = v.',
+    'k67.tangent_is_the_line': 'That is the given line: the tangent has the same slope but goes through the point of the curve.',
+    # Phase 7 (2026-12-06)
+    'k67.predict_g_as_intercept': 'ȳ is not the intercept p: find p from p = ȳ − m·x̄ first.',
+    'k67.normal_middle_for_tails': 'That is the middle part: the two tails together are 1 minus it.',
+    # Phase 7 (2026-12-06)
+    'k67.conj_skipped': 'w̄ is the conjugate of w: change the sign of the imaginary part of w before you multiply.',
+    'k67.solve_term_not_moved': 'Move the added number to the other side first (subtract it), then divide by the factor in front of z.',
+    # Phase 7 (2026-12-06)
+    'k67.func_vertical_line': 'A vertical line meets this graph twice: one x gives two values of y, so it is not a function of x.',
+    # Phase 7 (2026-12-06)
+    'k67.leading_negative': 'Here f(x) − g(x) starts with −x²: it is positive between its two roots and negative outside them, not the other way round.',
+    # Phase 7 (2026-12-06)
+    'k67.extremum_k_other_point': 'That is the other turning point: use the x where f has the kind of extremum the question names, then solve for k.',
+    # Phase 7 (2026-12-06)
+    'k67.count_turning_points': 'That is the number of turning points (the zeros of f′), not the number of solutions: compare the number with the values of f at the turning points.',
+    # Phase 7 (2026-12-06)
+    'k67.model_time_difference': 'N(t₂) − N(t₁) is not N(t₂ − t₁) − N(0): the model does not grow by the same amount in every hour. Work out N at both times and subtract.',
+    # Phase 7 (2026-12-06)
+    'k67.limit_k_term_dropped': 'From the right the limit is m·a + k, not k: solve m·a + k = (the limit from the left).',
+    # Phase 7 (2026-12-06)
+    'k67.inside_sign_general': 'The left side x² + y² + Dx + Ey + F is (distance from the centre)² − r²: it is negative inside the circle and positive outside.',
+    # Phase 7 (2026-12-06)
+    'k67.dot_points_not_vectors': 'Use the vectors AB and AC (end minus start), not the coordinates of B and C.',
+    'k67.angle_points_not_vectors': 'The angle at A is between AB and AC: work out these vectors from A first, not from the coordinates of B and C.',
+    'k67.angle_normal_direction': 'A normal vector is perpendicular to its line: use two direction vectors (or two normals), not one of each, or you get 90° minus the angle.',
+    'k67.direction_vs_normal': 'The direction vector of one line and the normal vector of the other: u·n = 0 means the lines are parallel, and u a multiple of n means they are perpendicular.',
+    # Phase 7 (2026-12-06)
+    'k67.path_other_root': 'That is the second time the object is at that distance: the question asks for the first time, the smaller positive root.',
+    'k67.collide_delay': 'The second object starts later: at time t it is at B + (t − d)w, not B + tw. Compare the two positions at the same time t.',
+    # Phase 7 (2026-12-06)
+    'k67.count_option_none': '"Or no dessert" is one more choice: that stage has (number of desserts + 1) choices.',
+    'k67.groups_k_not_split': 'The committee has k members in all: if i are teachers, only k − i are pupils.',
+    'k67.at_most_missing_case': 'At most one means none or exactly one: add the case with no woman too.',
+    'k67.at_most_as_at_least': 'At most one is not at least one: it allows none or one woman, not one or more.',
+    'k67.repetition_at_least_one': 'That counts solutions with 0 allowed: here each unknown is at least 1, so give each its 1 first.',
+    # Phase 7 (2026-12-06)
+    'k67.pascal_one_row': "That number is in the next row only: Pascal's rule takes you one row down at a time, so apply it twice.",
+    # Phase 7 (2026-12-06)
+    'k67.conditional_union_not_intersection': 'The top of P(A | B) is P(A and B), not P(A or B): find P(A and B) = P(A) + P(B) − P(A or B) first.',
+    'k67.total_back_not_divided': "That is (1 − m) times N's rate: divide by the share of N's items to get the rate itself.",
+    'k67.total_average_rates': "The machines do not make the same share of the items: weight each rate by its machine's share, then add.",
+    'k67.bayes_path_missing': 'P(D) has a path for every machine: add all three paths that end in "defective".',
+    # Phase 7 (2026-12-06)
+    'k67.missing_kp_ignored': 'That is p + kp together: the cells p and kp make (1 + k)p, so divide by 1 + k.',
+    'k67.missing_kp_as_p': 'The second cell is kp, not p: together the two cells make (1 + k)p.',
+    'k67.gt_includes_value': 'P(X > x) leaves out x itself: that answer is P(X ≥ x).',
+    'k67.cdf_complement_not_taken': 'That is P(X ≤ x) = F(x): the question asks for the other side, 1 − F(x).',
+    'k67.ge_excludes_value': 'P(X ≥ x) includes x itself: subtract F at the value before x, not F(x).',
+    'k67.expectation_missing_p': 'One value was left out: find its probability first (they add up to 1), then include its term.',
+    'k67.fair_prize_others_missed': 'The other prizes count too: E(X) is the sum over all the prizes, so subtract their part first.',
+    # Phase 7 (2026-12-06)
+    'k67.binom_fail_count': 'X counts the successes: exactly k failures means exactly n − k successes.',
+    'k67.binom_gt_off_by_one': 'P(X > k) leaves out k itself: it is 1 − P(X ≤ k), not 1 − P(X ≤ k − 1).',
+    'k67.poisson_cum_one_term': 'P(X ≤ k) adds every term from P(X = 0) to P(X = k), not only the last one.',
+    # Phase 7 (2026-12-06)
+    'k67.both_only_positive': 'That is where f(x) > 0 only: keep just the x-values where f is also increasing.',
+    'k67.both_only_increasing': 'That is where f increases only: keep just the x-values where f(x) is also positive.',
+    'k67.between_one_line': 'That is where the graph is above the lower line only: it must also be below the upper line.',
+    # Phase 7 (2026-12-06)
+    'k67.sign_zero_excluded': '≥ (or ≤) includes the zeros: where the graph meets the x-axis, f(x) = 0 counts, so close the brackets there.',
+    # Phase 7 (2026-12-06)
+    'k67.touch_c_forgot_a': 'Δ = b² − 4ac: the 4 is multiplied by a too, so c = b²/(4a).',
+    'k67.exp_solve_order': 'Undo the steps in reverse order: take away the added number first, then divide by a.',
+    # Phase 7 (2026-12-06)
+    'k67.b_is_period': 'b is not the period: b = 2π ÷ (the period).',
+    # Phase 7 (2026-12-06)
+    'k67.at_least_one_only_both': 'At least one red also counts red–green and green–red, not only red–red: take green–green from 1.',
+    # Phase 7 (2026-12-06)
+    'k67.grid_via_added': 'Each route to the point can go on by each route from it: multiply the two counts, do not add them.',
+    'k67.grid_via_ignored': 'That counts every shortest route: only the ones through the given point count.',
+    # Phase 7 (2026-12-06)
+    'k67.start_multiplied': 'The value after n years is the start times bⁿ: to go back to the start, divide by bⁿ, do not multiply.',
+    # Phase 7 (2026-12-06)
+    'k67.binomial_sign_lost': 'b is negative here: (a + b)ⁿ with b < 0, so the bracket is a minus a number, not a plus.',
 }

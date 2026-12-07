@@ -67,6 +67,12 @@ def _arith(i, slip=None):
             return sympy.Integer(fr(i['a']) ** 2 - fr(i['b']) ** 2)
         return sympy.expand(z * z)
     w = fr(i['c']) + fr(i['d']) * I
+    if i['op'] == 'mulconj':
+        return sympy.expand(z * (w if slip == 'conj' else sympy.conjugate(w)))
+    if i['op'] == 'sqplus':
+        if slip == 'middle':
+            return sympy.Integer(fr(i['a']) ** 2 - fr(i['b']) ** 2) + w
+        return sympy.expand(z * z + w)
     if i['op'] == 'add':
         return z + w
     if i['op'] == 'sub':
@@ -94,18 +100,34 @@ def _slip_arith_i2(i):
 
 @typed_slip('k67.square_no_middle', 'm67_s6_cplx_arith')
 def _slip_arith_square(i):
-    return [_arith(i, 'middle')] if i['op'] == 'sq' else []
+    return [_arith(i, 'middle')] if i['op'] in ('sq', 'sqplus') else []
 
 
-def _top(i):
+@typed_slip('k67.conj_skipped', 'm67_s6_cplx_arith')
+def _slip_arith_conj(i):
+    return [_arith(i, 'conj')] if i['op'] == 'mulconj' else []
+
+
+def _top(i, slip=None):
+    if i['form'] == 'solve':
+        if slip == 'not_moved':
+            return fr(i['g']) + fr(i['h']) * I
+        return (fr(i['g']) - fr(i['e'])) + (fr(i['h']) - fr(i['f'])) * I
     return (fr(i['a']) + fr(i['b']) * I) if i['form'] == 'quot' else sympy.Integer(1)
 
 
 @solver('m67_s6_divide')
-def _divide(form, c, d, a=None, b=None):
-    i = {'form': form, 'a': a, 'b': b}
+def _divide(form, c, d, a=None, b=None, e=None, f=None, g=None, h=None):
+    i = {'form': form, 'a': a, 'b': b, 'e': e, 'f': f, 'g': g, 'h': h}
     w = fr(c) + fr(d) * I
     return [value_pick(sympy.expand_complex(_top(i) / w), 'the quotient', test_form=alg_form)]
+
+
+@typed_slip('k67.solve_term_not_moved', 'm67_s6_divide')
+def _slip_solve_not_moved(i):
+    if i['form'] != 'solve':
+        return []
+    return [sympy.expand_complex(_top(i, 'not_moved') / (fr(i['c']) + fr(i['d']) * I))]
 
 
 @typed_slip('k67.inverse_parts', 'm67_s6_divide')

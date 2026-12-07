@@ -125,6 +125,13 @@ def rounded(value, places):
     return fmt_dp(value, places)
 
 
+def exact_note(value, text=' Give the exact value.'):
+    """``text`` when the 3 s.f. rounding of ``value`` is not ``value`` itself: 3P answers are 3 s.f. unless the question
+    asks for the exact value (Phase 6 review), so a question with an exact key longer than that says so."""
+    from fractions import Fraction
+    return '' if Fraction(sig3(value)) == Fraction(value) else text
+
+
 def sig3(value):
     """``value`` to 3 significant figures, as text (GDC answers): 4.62, 0.0347, 1230."""
     v = float(sp.N(value, 30))

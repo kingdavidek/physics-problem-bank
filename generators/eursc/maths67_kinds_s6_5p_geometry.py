@@ -85,7 +85,7 @@ def vd6_vector_ab(tier):
         A, B = _pair(), _pair()
         if A != B:
             break
-    rev = tier == I_ and random.random() < 0.5
+    rev = tier == I_                        # intermediate: the vector BA, from the point named second
     start, end, name = (B, A, 'BA') if rev else (A, B, 'AB')
     v = (end[0] - start[0], end[1] - start[1])
     q = rf"\({_pt('A', A)}\) and \({_pt('B', B)}\). Find the vector \(\vec{{{name}}}\) as a column vector (top, bottom)."
@@ -99,7 +99,8 @@ def vd6_vector_ab(tier):
 @practice_kind('K408')
 def vd6_combination(tier):
     u, v = _pair(), _pair()
-    a, b = random.choice((2, 3, -2, 4)), random.choice((2, 3, -1, -3)) if tier == I_ else random.choice((2, 3))
+    # foundational: au − bv; intermediate: a negative number in front of v as well (signs to combine)
+    a, b = random.choice((2, 3, -2, 4)), random.choice((-1, -3)) if tier == I_ else random.choice((2, 3))
     sign = -1 if tier == F_ or random.random() < 0.5 else 1
     w = (a * u[0] + sign * b * v[0], a * u[1] + sign * b * v[1])
     op = '-' if sign < 0 else '+'
@@ -133,6 +134,8 @@ def vd6_distance(tier):
         if tier != F_ and whole:
             continue
         if tier == D_ and sp.sqrt(n).is_Pow:          # d: a root that simplifies, such as √72 = 6√2
+            continue
+        if tier == I_ and not sp.sqrt(n).is_Pow:      # i: a root that does not simplify
             continue
         break
     B = (A[0] + dx, A[1] + dy)
@@ -329,10 +332,19 @@ def le6_two_points(tier):
             break
     p = A[1] - m * A[0]
     k_, t_ = _line_y(m, p)
-    q = rf"Find the equation of the line through \({_pt('A', A)}\) and \({_pt('B', B)}\), in the form \(y = mx+p\)."
     s = (rf"\(m = \dfrac{{{B[1]}-({A[1]})}}{{{B[0]}-({A[0]})}} = {frac_tex(m)}\). Then \(p = {A[1]}-{frac_tex(m)}\times({A[0]}) = "
          rf"{frac_tex(p)}\), so \(y = {t_}\).")
-    record('m67_s6_two_points', ax=A[0], ay=A[1], bx=B[0], by=B[1])
+    if tier == D_:
+        # difficult: B is not given; it is the midpoint of CD
+        d_ = (random.randint(-6, 6), random.randint(-6, 6))
+        C_ = (2 * B[0] - d_[0], 2 * B[1] - d_[1])
+        q = (rf"\(M\) is the midpoint of \({_pt('C', C_)}\) and \({_pt('D', d_)}\). Find the equation of the line through "
+             rf"\({_pt('A', A)}\) and \(M\), in the form \(y = mx+p\).")
+        s = rf"First \(M = \left(\dfrac{{{C_[0]}+{par(d_[0])}}}{{2}},\,\dfrac{{{C_[1]}+{par(d_[1])}}}{{2}}\right) = ({B[0]},\,{B[1]})\). " + s
+        record('m67_s6_two_points', ax=A[0], ay=A[1], bx=B[0], by=B[1], derived=('bx', 'by'))
+    else:
+        q = rf"Find the equation of the line through \({_pt('A', A)}\) and \({_pt('B', B)}\), in the form \(y = mx+p\)."
+        record('m67_s6_two_points', ax=A[0], ay=A[1], bx=B[0], by=B[1])
     mi = 1 / m
     return practice(q, s, 'Slope m = (y_B − y_A)/(x_B − x_A); then put A into y = mx + p to find p.', 2, k_,
                     atype='expression', fmt='e.g. y = 2x − 3',
@@ -352,7 +364,7 @@ def _circle_tex(a, b, rhs):
 @practice_kind('K420')
 def cr6_radius(tier):
     C = _pair()
-    if tier == F_:
+    if tier == I_:                          # intermediate: the radius as a distance; foundational: read off
         dx, dy = random.choice(_TRIPLES + ((1, 2), (2, 3), (1, 3)))
         P = (C[0] + dx * random.choice((1, -1)), C[1] + dy * random.choice((1, -1)))
         n = (P[0] - C[0]) ** 2 + (P[1] - C[1]) ** 2
@@ -380,19 +392,31 @@ def cr6_axes(tier):
         r2 = off * off + (random.choice((1, 4, 9, 16, 25)) if tier == F_ else random.choice((2, 3, 5, 7, 8, 12, 13)))
         k = r2 - off * off
         cen = a if axis == 'x' else b
-        if cen != 0 or tier != F_:
+        if (cen != 0 or tier != F_) and (cen != 0 or tier != D_):   # difficult: a square to complete
             break
     roots = [cen + sp.sqrt(k), cen - sp.sqrt(k)]
     other = 'y' if axis == 'x' else 'x'
-    q = (rf"Find the \({axis}\)-coordinates of the points where the circle \({_circle_tex(a, b, r2)}\) cuts the "
-         rf"\({axis}\)-axis. Give exact values, separated by a comma.")
     sq = rf"({axis}{-cen:+d})^2" if cen else rf"{axis}^2"
     pm = rf"\pm{tex(sp.sqrt(k))}" if cen == 0 else rf"{cen}\pm{tex(sp.sqrt(k))}"
-    s = (rf"Put \({other} = 0\): \({sq}+{off * off} = {r2}\), so \({sq} = {k}\) and "
-         rf"\({axis} = {pm}\): \({tex(roots[0])}\) and \({tex(roots[1])}\).")
-    record('m67_s6_axes', a=a, b=b, r2=r2, axis=axis)
+    if tier == D_:
+        # the circle written out as x² + y² + Dx + Ey + F = 0: put the other letter = 0 and solve the quadratic
+        y = sp.Symbol('y')
+        full = X ** 2 + y ** 2 - 2 * a * X - 2 * b * y + a * a + b * b - r2
+        v = sp.Symbol(axis)
+        quad = sp.expand(full.subs({X: v, y: 0}) if axis == 'x' else full.subs({X: 0, y: v}))
+        q = (rf"Find the \({axis}\)-coordinates of the points where the circle \({tex(full)} = 0\) cuts the "
+             rf"\({axis}\)-axis. Give exact values, separated by a comma.")
+        s = (rf"Put \({other} = 0\): \({tex(quad)} = 0\). Complete the square: \({sq} = {k}\), so "
+             rf"\({axis} = {pm}\): \({tex(roots[0])}\) and \({tex(roots[1])}\).")
+        record('m67_s6_axes', a=a, b=b, r2=r2, axis=axis, derived=('a', 'b', 'r2'))
+    else:
+        q = (rf"Find the \({axis}\)-coordinates of the points where the circle \({_circle_tex(a, b, r2)}\) cuts the "
+             rf"\({axis}\)-axis. Give exact values, separated by a comma.")
+        s = (rf"Put \({other} = 0\): \({sq}+{off * off} = {r2}\), so \({sq} = {k}\) and "
+             rf"\({axis} = {pm}\): \({tex(roots[0])}\) and \({tex(roots[1])}\).")
+        record('m67_s6_axes', a=a, b=b, r2=r2, axis=axis)
     key_ = ', '.join(key(r) for r in roots)
-    return practice(q, s, 'On the x-axis y = 0 (on the y-axis x = 0): put it in and solve the square.', 2, key_,
+    return practice(q, s, 'On the x-axis y = 0 (on the y-axis x = 0): put it in, then solve (x − a)² = k by taking ± square roots.', 2, key_,
                     atype='exact_list', fmt='e.g. 2 + √3, 2 − √3', answer_slips=_slips((key(roots[0]), 'k67.axes_one_root')))
 
 
@@ -432,12 +456,14 @@ def cr6_circle_or_not(tier):
     k = random.choice((-9, -4, -1, 0, 0, 4, 9, 13))
     Fc = a * a + b * b - k
     y = sp.Symbol('y')
-    eq = tex(X ** 2 + y ** 2 - 2 * a * X - 2 * b * y + Fc)
+    lead = 1 if tier == I_ else random.choice((2, 3, -2))   # difficult: divide by the leading number first
+    eq = tex(lead * (X ** 2 + y ** 2 - 2 * a * X - 2 * b * y + Fc))
     right = _CIRCLE_WORDS[0] if k > 0 else _CIRCLE_WORDS[1] if k == 0 else _CIRCLE_WORDS[2]
     notes = {} if k > 0 else {'A circle': 'k67.circle_sign_k'}
     o, letter = _fixed_options(list(_CIRCLE_WORDS), right, notes)
     q = rf"What does the equation \({eq} = 0\) describe?"
-    s = (rf"Complete the squares: \({_circle_tex(a, b, k)}\). A sum of two squares is never negative, and it is 0 only "
+    first = '' if lead == 1 else rf"Divide by \({lead}\) first: \({tex(X ** 2 + y ** 2 - 2 * a * X - 2 * b * y + Fc)} = 0\). "
+    s = first + (rf"Complete the squares: \({_circle_tex(a, b, k)}\). A sum of two squares is never negative, and it is 0 only "
          rf"when both are 0. The right side is {'positive' if k > 0 else '0' if k == 0 else 'negative'}, so: "
          f"{right.lower()}. Answer: <strong>{letter}</strong>")
     record('m67_s6_circle_or_not', D=-2 * a, E=-2 * b, Fc=Fc, derived=('D', 'E', 'Fc'))
@@ -449,6 +475,8 @@ _SIDE_WORDS = ('Inside the circle', 'On the circle', 'Outside the circle')
 
 @mcq_kind('K424')
 def cr6_inside(tier):
+    if tier == I_:
+        return _inside_general()
     while True:
         a, b = random.randint(-4, 4), random.randint(-4, 4)
         r = random.choice((2, 3, 4, 5))
@@ -461,10 +489,35 @@ def cr6_inside(tier):
     o, letter = _fixed_options(list(_SIDE_WORDS), right, {wrong: 'k67.inside_compare_r'} if wrong != right else {})
     q = rf"Is the point \({_pt('P', P)}\) inside, on or outside the circle \({_circle_tex(a, b, r * r)}\)?"
     s = (rf"Put \(P\) into the left side: \(({P[0]}{-a:+d})^2+({P[1]}{-b:+d})^2 = {d2}\), and compare with \(r^2 = {r * r}\): "
-         rf"{d2} {'<' if d2 < r * r else '=' if d2 == r * r else '>'} {r * r}. So \(P\) is {right.lower()}. "
+         rf"\({d2} {'<' if d2 < r * r else '=' if d2 == r * r else '>'} {r * r}\). So \(P\) is {right.lower()}. "
          f"Answer: <strong>{letter}</strong>")
     record('m67_s6_inside', a=a, b=b, r2=r * r, px=P[0], py=P[1])
     return q, s, 'Put the point into the left side and compare with r² (the number on the right).', 1, o, letter
+
+
+def _inside_general():
+    """The circle as x² + y² + Dx + Ey + F = 0: the left side at P is d² − r², negative inside."""
+    a, b = random.randint(-4, 4), random.randint(-4, 4)
+    r = random.choice((2, 3, 4, 5))
+    while True:
+        P = (a + random.randint(-r - 1, r + 1), b + random.randint(-r - 1, r + 1))
+        d2 = (P[0] - a) ** 2 + (P[1] - b) ** 2
+        if d2 != r * r or random.random() < 0.3:
+            break
+    y = sp.Symbol('y')
+    left = X ** 2 + y ** 2 - 2 * a * X - 2 * b * y + a * a + b * b - r * r
+    val = d2 - r * r
+    right = _SIDE_WORDS[0] if val < 0 else _SIDE_WORDS[1] if val == 0 else _SIDE_WORDS[2]
+    flip = {_SIDE_WORDS[0]: _SIDE_WORDS[2], _SIDE_WORDS[2]: _SIDE_WORDS[0]}.get(right)
+    o, letter = _fixed_options(list(_SIDE_WORDS), right, {flip: 'k67.inside_sign_general'} if flip else {})
+    q = rf"Is the point \({_pt('P', P)}\) inside, on or outside the circle \({tex(left)} = 0\)?"
+    s = (rf"Complete the squares: the left side is \({_circle_tex(a, b, r * r).replace(' = ', '-')}\), that is "
+         r"(distance from the centre)\(^2-r^2\): negative inside the circle, 0 on it, positive outside. "
+         rf"At \(P\) the left side is \({left.subs({X: P[0], y: P[1]})}\), "
+         + ('negative' if val < 0 else '0' if val == 0 else 'positive')
+         + f", so \\(P\\) is {right.lower()}. Answer: <strong>{letter}</strong>")
+    record('m67_s6_inside', form='general', a=a, b=b, r2=r * r, px=P[0], py=P[1], derived=('a', 'b', 'r2'))
+    return q, s, 'Put the point into the left side: it is negative inside the circle and positive outside.', 2, o, letter
 
 
 _CONTACT = ((3, 4), (4, 3), (0, 5), (5, 0), (0, 2), (2, 0), (0, 3), (3, 0), (6, 8), (8, 6))
@@ -473,18 +526,30 @@ _CONTACT = ((3, 4), (4, 3), (0, 5), (5, 0), (0, 2), (2, 0), (0, 3), (3, 0), (6, 
 @practice_kind('K425')
 def cr6_contact(tier):
     a, b = random.randint(-4, 4), random.randint(-4, 4)
-    p, q0 = random.choice(_CONTACT)
+    if tier == I_:                          # a horizontal or vertical tangent: the contact point is beside the centre
+        p, q0 = random.choice(((random.randint(2, 5), 0), (0, random.randint(2, 5))))
+    else:
+        p, q0 = random.choice([c for c in _CONTACT if 0 not in c])
     p, q0 = p * random.choice((1, -1)), q0 * random.choice((1, -1))
     r2 = p * p + q0 * q0
     T = (a + p, b + q0)
     g = math.gcd(abs(p), abs(q0)) or 1
     la, lb = p // g, q0 // g
+    if la < 0 or (la == 0 and lb < 0):                 # x = 6 rather than −x = −6
+        la, lb = -la, -lb
     lc = la * T[0] + lb * T[1]
     q = (rf"The line \({_eq(la, lb, lc)}\) touches the circle \({_circle_tex(a, b, r2)}\) at one point (it is a tangent). "
          rf"Find the point of contact.")
-    s = (r"Make \(x\) or \(y\) the subject of the line's equation and put it into the circle's equation: the quadratic has "
-         rf"one (double) solution, which gives the point of contact \({_pt('T', T)}\). (Check: \(\vec{{CT}} = {_col((p, q0))}\) is "
-         r"a normal vector of the line.)")
+    if p == 0 or q0 == 0:
+        along = 'x' if q0 == 0 else 'y'
+        s = (rf"The line \({_eq(la, lb, lc)}\) is {'vertical' if q0 == 0 else 'horizontal'}, and the radius to the point "
+             rf"of contact is perpendicular to it, so the point of contact has the same "
+             rf"{'y' if q0 == 0 else 'x'}-coordinate as the centre \(({a},\,{b})\): put "
+             rf"\({along} = {T[0] if q0 == 0 else T[1]}\) into the circle, and the double solution gives \({_pt('T', T)}\).")
+    else:
+        s = (r"Make \(x\) or \(y\) the subject of the line's equation and put it into the circle's equation: the "
+             rf"quadratic has one (double) solution, which gives the point of contact \({_pt('T', T)}\). (Check: "
+             rf"\(\vec{{CT}} = {_col((p, q0))}\) is a normal vector of the line.)")
     record('m67_s6_contact', a=a, b=b, r2=r2, la=la, lb=lb, lc=lc)
     return practice(q, s, 'Substitute the line into the circle: the quadratic has a double root at the point of contact.',
                     3, _k(T), atype='point', fmt='e.g. (3, −1)')
@@ -503,6 +568,8 @@ def il6_position(tier):
     c = random.randint(-9, 9)
     k = random.choice((2, 3, -2, -1))
     case = random.choice(('meet', 'parallel', 'same'))
+    if tier == I_:
+        return _position_slope_form(case, k)
     if case == 'meet':
         a2, b2, c2 = k * a + random.choice((1, -1)), k * b, random.randint(-9, 9)
     elif case == 'parallel':
@@ -521,12 +588,41 @@ def il6_position(tier):
     return q, s, 'Compare the left sides: if they are multiples, compare the right sides too.', 1, o, letter
 
 
+def _position_slope_form(case, k):
+    """One line as y = mx + p, the other as ax + by = c: rewrite one of them first."""
+    m, p = random.choice(NONUNIT), random.randint(-6, 6)
+    b2 = random.choice((1, -1, 2, -2, 3))
+    a2 = -m * b2 if case != 'meet' else -m * b2 + random.choice((1, -1))
+    if case == 'same':
+        c2 = p * b2
+    elif case == 'parallel':
+        c2 = p * b2 + random.choice((1, 2, -3))
+    else:
+        c2 = random.randint(-9, 9)
+    right = _POS_WORDS[('meet', 'parallel', 'same').index(case)]
+    notes = {_POS_WORDS[2]: 'k67.lines_check_c'} if case == 'parallel' else {_POS_WORDS[1]: 'k67.lines_check_c'} if case == 'same' else {}
+    o, letter = _fixed_options(list(_POS_WORDS), right, notes)
+    line1 = rf"y = {_line_y(F(m), F(p))[1]}"
+    q = rf"How do the lines \({line1}\) and \({_eq(a2, b2, c2)}\) lie?"
+    m2 = F(-a2, b2)
+    p2 = F(c2, b2)
+    rew = rf"Rewrite the second line as \(y = {_line_y(m2, p2)[1]}\): its slope is \({frac_tex(m2)}\)"
+    why = {'meet': rf"{rew}, and the first slope is \({m}\). The slopes differ, so the lines meet at one point.",
+           'parallel': rf"{rew}, the same as the first, but \(p\) differs (\({frac_tex(p2)}\) and \({p}\)): parallel.",
+           'same': rf"{rew}, the same slope and the same \(p\) as the first: the same line."}[case]
+    s = f"{why} Answer: <strong>{letter}</strong>"
+    record('m67_s6_position', a1=-m, b1=1, c1=p, a2=a2, b2=b2, c2=c2, derived=('a1', 'b1'))
+    return q, s, 'Write both lines as y = mx + p and compare the slopes, then p.', 2, o, letter
+
+
 @practice_kind('K429')
 def il6_meet_cartesian(tier):
     while True:
         P = (random.randint(-5, 5), random.randint(-5, 5)) if tier != D_ else (F(random.randint(-9, 9), random.choice((2, 3))),
                                                                               F(random.randint(-9, 9), random.choice((2, 3))))
         a1, b1, a2, b2 = (random.choice(NONUNIT) for _ in range(4))
+        if tier == F_:
+            a1 = 1                          # foundational: x is ready to be made the subject of the first equation
         if a1 * b2 - a2 * b1 == 0:
             continue
         c1, c2 = a1 * P[0] + b1 * P[1], a2 * P[0] + b2 * P[1]
@@ -534,8 +630,13 @@ def il6_meet_cartesian(tier):
             break
     c1, c2 = int(c1), int(c2)
     q = rf"Find the point where the lines \({_eq(a1, b1, c1)}\) and \({_eq(a2, b2, c2)}\) meet."
-    s = (rf"Solve the two equations together (eliminate \(x\) or \(y\)): \(x = {frac_tex(F(P[0]))}\) and "
-         rf"\(y = {frac_tex(F(P[1]))}\). Check in both equations. The point is \({_pt('', P)}\).")
+    if tier == F_:
+        s = (rf"From the first equation, \(x = {c1}{-b1:+d}y\). Put it into the second: "
+             rf"\({a2}({c1}{-b1:+d}y){b2:+d}y = {c2}\), so \(y = {P[1]}\). Then \(x = {c1}{-b1:+d}\times({P[1]}) = {P[0]}\). "
+             rf"The point is \({_pt('', P)}\).")
+    else:
+        s = (rf"Solve the two equations together (eliminate \(x\) or \(y\)): \(x = {frac_tex(F(P[0]))}\) and "
+             rf"\(y = {frac_tex(F(P[1]))}\). Check in both equations. The point is \({_pt('', P)}\).")
     record('m67_s6_meet', a1=a1, b1=b1, c1=c1, a2=a2, b2=b2, c2=c2)
     return practice(q, s, 'Multiply the equations so that x (or y) has opposite numbers, then add them.', 2, _k(P),
                     atype='point', fmt='e.g. (3, −1)', answer_slips=_slips((_k((P[1], P[0])), 'k67.meet_swapped')))
@@ -547,8 +648,17 @@ def il6_meet_param(tier):
         A, u = _pair(), _dir()
         t0 = random.randint(-3, 3)
         P = (A[0] + t0 * u[0], A[1] + t0 * u[1])
-        form = 'cart' if tier != D_ else random.choice(('cart', 'param'))
-        if form == 'cart':
+        form = {F_: 'axis', I_: 'cart', D_: 'param'}[tier]
+        if form == 'axis':                  # foundational: the other line is x = k or y = k
+            which = random.choice((0, 1))
+            a, b, c = (1, 0, P[0]) if which == 0 else (0, 1, P[1])
+            var = 'xy'[which]
+            q = rf"Find the point where the line \({_param_tex(A, u)}\) meets the line \({_eq(a, b, c)}\)."
+            s = (rf"On the line \({var} = {c}\): \({A[which]}{u[which]:+d}t = {c}\), so \(t = {t0}\). Put it back: "
+                 rf"the point is \(({P[0]},\,{P[1]})\).").replace('+1t', '+t').replace('-1t', '-t')
+            record('m67_s6_meet_param', form='cart', ax=A[0], ay=A[1], u1=u[0], u2=u[1], a=a, b=b, c=c,
+                   derived=('a', 'b'))
+        elif form == 'cart':
             a, b = random.choice(NONUNIT), random.choice(NONUNIT)
             if a * u[0] + b * u[1] == 0:
                 continue
@@ -586,8 +696,10 @@ def il6_concurrent(tier):
         (a1, b1, _c1), (a2, b2, _c2) = lines
         if a1 * b2 - a2 * b1 == 0:
             continue
-        case = random.choice(('conc', 'tri', 'par'))
+        case = random.choice(('conc', 'tri') if tier == I_ else ('par', 'conc', 'tri'))
         a3, b3 = random.choice(NONUNIT), random.choice(NONUNIT)
+        if tier == D_ and case != 'par':
+            b3 = -1                         # difficult: the third line is given as y = mx + p
         if case == 'par':
             a3, b3 = 2 * a1, 2 * b1
             c3 = a3 * P[0] + b3 * P[1] + random.choice((1, 3, -2))
@@ -601,10 +713,19 @@ def il6_concurrent(tier):
     notes = {_CONC_WORDS[0]: 'k67.concurrent_check_third'} if case == 'tri' else \
         ({_CONC_WORDS[1]: 'k67.concurrent_check_third'} if case == 'conc' else {})
     o, letter = _fixed_options(list(_CONC_WORDS), right, notes)
-    eqs = r'\), \('.join(_eq(*ln) for ln in lines)
+    slope_form = tier == D_ and case != 'par'
+    shown = [_eq(*ln) for ln in lines]
+    if slope_form:
+        shown[2] = rf"y = {_line_y(F(a3), F(-c3))[1]}"
+    eqs = r'\), \('.join(shown)
     q = rf"How do the three lines \({eqs}\) lie?"
     if case == 'par':
         s = rf"The left side of the third equation is 2 times the left side of the first, and the right side is not: they are parallel."
+    elif slope_form:
+        s = (rf"The first two lines meet at \(({P[0]},\,{P[1]})\). Put \(x = {P[0]}\) into the third: "
+             rf"\(y = {a3}\times({P[0]}){-c3:+d} = {a3 * P[0] - c3}\), "
+             + (rf"which is \({P[1]}\). So the three lines are concurrent." if case == 'conc' else
+                rf"not \({P[1]}\). So they form a triangle."))
     else:
         s = (rf"The first two lines meet at \(({P[0]},\,{P[1]})\). Put it into the third: \({a3}\times({P[0]}){b3:+d}\times({P[1]}) "
              rf"= {a3 * P[0] + b3 * P[1]}\), {'which is' if case == 'conc' else 'not'} \({c3}\). "
@@ -613,8 +734,9 @@ def il6_concurrent(tier):
     rec = {}
     for n, (a, b, c) in enumerate(lines, 1):
         rec.update({f'a{n}': a, f'b{n}': b, f'c{n}': c})
-    record('m67_s6_concurrent', **rec)
-    return q, s, 'Find where two of the lines meet, then put that point into the third equation.', 2, o, letter
+    record('m67_s6_concurrent', **rec, derived=('b3', 'c3') if slope_form else ())
+    return q, s, ('First check whether two left sides are multiples of each other (parallel lines); if not, find where two '
+                  'of the lines meet and put that point into the third equation.'), 2, o, letter
 
 
 # =====================================================================================================================
@@ -623,6 +745,8 @@ def il6_concurrent(tier):
 
 @practice_kind('K436')
 def sp6_dot(tier):
+    if tier == I_:
+        return _dot_points()
     u, v = _pair(), _pair()
     d = u[0] * v[0] + u[1] * v[1]
     q = rf"\(\vec{{u}} = {_col(u)}\) and \(\vec{{v}} = {_col(v)}\). Find \(\vec{{u}}\cdot\vec{{v}}\)."
@@ -630,6 +754,35 @@ def sp6_dot(tier):
     record('m67_s6_dot', u1=u[0], u2=u[1], v1=v[0], v2=v[1])
     return practice(q, s, 'u·v = (first × first) + (second × second).', 1, str(d), atype='number',
                     answer_slips=_slips((str(u[0] * v[1] + u[1] * v[0]), 'k67.dot_cross_terms')))
+
+
+def _triangle_pts():
+    while True:
+        A, B, C = _pair(), _pair(), _pair()
+        u, v = (B[0] - A[0], B[1] - A[1]), (C[0] - A[0], C[1] - A[1])
+        if any(u) and any(v) and u[0] * v[1] - u[1] * v[0] != 0 and max(map(abs, u + v)) <= 9:
+            return A, B, C, u, v
+
+
+def _dot_points():
+    """The scalar product AB·AC from three points, and the type of the angle at A from its sign."""
+    while True:
+        A, B, C, u, v = _triangle_pts()
+        d = u[0] * v[0] + u[1] * v[1]
+        wrong = B[0] * C[0] + B[1] * C[1]
+        if wrong != d:
+            break
+    q = (rf"\(A({A[0]},\,{A[1]})\), \(B({B[0]},\,{B[1]})\) and \(C({C[0]},\,{C[1]})\). "
+         rf"Find \(\vec{{AB}}\cdot\vec{{AC}}\).")
+    kind = 'acute' if d > 0 else 'a right angle' if d == 0 else 'obtuse'
+    s = (rf"First the vectors: \(\vec{{AB}} = {_col(u)}\) and \(\vec{{AC}} = {_col(v)}\). Then "
+         rf"\({u[0]}\times{par(v[0])}+{par(u[1])}\times{par(v[1])} = {d}\). "
+         + (rf"The sign tells you the angle \(BAC\): it is {kind}." if d else
+            r"It is 0, so the angle \(BAC\) is a right angle."))
+    record('m67_s6_dot', form='points', ax=A[0], ay=A[1], bx=B[0], by=B[1], cx=C[0], cy=C[1])
+    return practice(q, s, 'Work out the vectors AB and AC first (end minus start), then multiply and add.', 2, str(d),
+                    atype='number', answer_slips=_slips((str(wrong), 'k67.dot_points_not_vectors'),
+                                                        (str(u[0] * v[1] + u[1] * v[0]), 'k67.dot_cross_terms')))
 
 
 @practice_kind('K437')
@@ -671,10 +824,14 @@ def _angle_deg(u, v):
 
 @practice_kind('K438')
 def sp6_angle_vectors(tier):
+    if tier == D_:
+        return _angle_points()
     while True:
         u, v = _pair(), _pair()
         if any(u) and any(v) and u[0] * v[1] - u[1] * v[0] != 0:
             if tier == F_ and u[0] * v[0] + u[1] * v[1] < 0:
+                continue
+            if tier == I_ and u[0] * v[0] + u[1] * v[1] >= 0:      # intermediate: an obtuse angle (cos < 0)
                 continue
             break
     ang = _angle_deg(u, v)
@@ -689,8 +846,30 @@ def sp6_angle_vectors(tier):
                     answer_slips=_slips((rounded_key(rounded(math.radians(ang), 1)), 'k67.angle_radians')))
 
 
+def _angle_points():
+    """The angle BAC of a triangle: the vectors AB and AC first."""
+    A, B, C, u, v = _triangle_pts()
+    ang = _angle_deg(u, v)
+    dot = u[0] * v[0] + u[1] * v[1]
+    q = (rf"\(A({A[0]},\,{A[1]})\), \(B({B[0]},\,{B[1]})\) and \(C({C[0]},\,{C[1]})\) are the vertices of a triangle. "
+         rf"Find the angle \(BAC\), in degrees, to 1 decimal place.")
+    s = (rf"The angle at \(A\) is the angle between \(\vec{{AB}} = {_col(u)}\) and \(\vec{{AC}} = {_col(v)}\). "
+         rf"\(\vec{{AB}}\cdot\vec{{AC}} = {dot}\), \(AB = \sqrt{{{u[0] ** 2 + u[1] ** 2}}}\), \(AC = "
+         rf"\sqrt{{{v[0] ** 2 + v[1] ** 2}}}\). \(\cos\theta = \dfrac{{{dot}}}{{\sqrt{{{u[0] ** 2 + u[1] ** 2}}}"
+         rf"\sqrt{{{v[0] ** 2 + v[1] ** 2}}}}}\), so \(\theta\approx {rounded(ang, 1)}°\).")
+    record('m67_s6_angle_vec', form='points', ax=A[0], ay=A[1], bx=B[0], by=B[1], cx=C[0], cy=C[1])
+    ob = _angle_deg((B[0], B[1]), (C[0], C[1])) if any(B) and any(C) else None
+    slips = [(rounded_key(rounded(math.radians(ang), 1)), 'k67.angle_radians')]
+    if ob is not None and rounded(ob, 1) != rounded(ang, 1):
+        slips.append((rounded_key(rounded(ob, 1)), 'k67.angle_points_not_vectors'))
+    return practice(q, s, 'Use the vectors AB and AC (from A), then cos θ = (u·v)/(|u||v|).', 3,
+                    rounded_key(rounded(ang, 1)), atype='rounded', fmt='e.g. 63.4', answer_slips=_slips(*slips))
+
+
 @practice_kind('K439')
 def sp6_angle_lines(tier):
+    if tier == D_:
+        return _angle_lines_mixed()
     while True:
         a1, b1, a2, b2 = (random.choice(NONUNIT + (1, -1)) for _ in range(4))
         if a1 * b2 - a2 * b1 != 0 and a1 * a2 + b1 * b2 != 0:
@@ -708,11 +887,41 @@ def sp6_angle_lines(tier):
                     rounded_key(rounded(ang, 1)), atype='rounded', fmt='e.g. 63.4', answer_slips=_slips(*slips))
 
 
+def _angle_lines_mixed():
+    """One line parametric (a direction vector), the other ax + by = c (a normal vector): turn one into the other."""
+    while True:
+        A, u = _pair(), _dir()
+        a2, b2 = random.choice(NONUNIT + (1, -1)), random.choice(NONUNIT + (1, -1))
+        d = (-b2, a2)                               # a direction vector of the second line
+        if u[0] * d[1] - u[1] * d[0] != 0 and u[0] * d[0] + u[1] * d[1] != 0:
+            break
+    c2 = random.randint(-9, 9)
+    raw = _angle_deg(u, d)
+    ang = min(raw, 180 - raw)
+    q = (rf"Find the acute angle between the lines \({_param_tex(A, u)}\) and \({_eq(a2, b2, c2)}\), in degrees, to 1 "
+         rf"decimal place.")
+    dd = u[0] * d[0] + u[1] * d[1]
+    s = (rf"The first line has the direction vector \({_col(u)}\). The second has the normal vector \({_col((a2, b2))}\), "
+         rf"so the direction vector \({_col(d)}\). Use the two directions: \(\cos\theta = \dfrac{{|{dd}|}}"
+         rf"{{\sqrt{{{u[0] ** 2 + u[1] ** 2}}}\sqrt{{{d[0] ** 2 + d[1] ** 2}}}}}\), so \(\theta\approx {rounded(ang, 1)}°\).")
+    a1, b1 = u[1], -u[0]
+    record('m67_s6_angle_lines', form='mixed', a1=a1, b1=b1, c1=a1 * A[0] + b1 * A[1], a2=a2, b2=b2, c2=c2,
+           derived=('a1', 'b1', 'c1'))
+    slips = [(rounded_key(rounded(90 - ang, 1)), 'k67.angle_normal_direction')]
+    if rounded(180 - ang, 1) != rounded(ang, 1):
+        slips.append((rounded_key(rounded(180 - ang, 1)), 'k67.angle_obtuse_lines'))
+    return practice(q, s, 'Use two direction vectors (or two normal vectors), never one of each.', 3,
+                    rounded_key(rounded(ang, 1)), atype='rounded', fmt='e.g. 63.4',
+                    answer_slips=_slips(*[sl for sl in slips if sl[0] != rounded_key(rounded(ang, 1))]))
+
+
 _PP_WORDS = ('Parallel', 'Perpendicular', 'Neither')
 
 
 @mcq_kind('K440')
 def sp6_parallel_perp(tier):
+    if tier == I_:
+        return _par_perp_mixed()
     a, b = random.choice(NONUNIT), random.choice(NONUNIT)
     case = random.choice(('par', 'perp', 'neither'))
     k = random.choice((2, 3, -1, -2))
@@ -741,26 +950,89 @@ def sp6_parallel_perp(tier):
     return q, s, 'Parallel: normal vectors are multiples. Perpendicular: their scalar product is 0.', 1, o, letter
 
 
+def _par_perp_mixed():
+    """A parametric line (direction u) against ax + by = c (normal n): parallel when u·n = 0, perpendicular when u ∥ n."""
+    A, u = _pair(), _dir()
+    case = random.choice(('par', 'perp', 'neither'))
+    k = random.choice((1, 2, -1, 3))
+    if case == 'par':
+        a2, b2 = k * u[1], -k * u[0]
+    elif case == 'perp':
+        a2, b2 = k * u[0], k * u[1]
+    else:
+        while True:
+            a2, b2 = random.choice(NONUNIT + (1,)), random.choice(NONUNIT + (1,))
+            if a2 * u[0] + b2 * u[1] != 0 and a2 * u[1] - b2 * u[0] != 0:
+                break
+    c2 = random.randint(-9, 9)
+    right = _PP_WORDS[('par', 'perp', 'neither').index(case)]
+    notes = {'Perpendicular': 'k67.direction_vs_normal'} if case == 'par' else \
+        {'Parallel': 'k67.direction_vs_normal'} if case == 'perp' else {}
+    o, letter = _fixed_options(list(_PP_WORDS), right, notes)
+    q = rf"Are the lines \({_param_tex(A, u)}\) and \({_eq(a2, b2, c2)}\) parallel, perpendicular or neither?"
+    n = (a2, b2)
+    dot = u[0] * a2 + u[1] * b2
+    s = (rf"The first line has the direction vector \(\vec{{u}} = {_col(u)}\); the second has the normal vector "
+         rf"\(\vec{{n}} = {_col(n)}\). "
+         + (rf"\(\vec{{u}}\cdot\vec{{n}} = 0\): the direction of the first line is perpendicular to the normal of the "
+            r"second, so the lines are parallel." if case == 'par' else
+            r"\(\vec{u}\) is a multiple of \(\vec{n}\): the first line goes along the normal of the second, so the "
+            r"lines are perpendicular." if case == 'perp' else
+            rf"\(\vec{{u}}\cdot\vec{{n}} = {dot}\neq 0\) and \(\vec{{u}}\) is not a multiple of \(\vec{{n}}\): neither.")
+         + f" Answer: <strong>{letter}</strong>")
+    a1, b1 = u[1], -u[0]
+    record('m67_s6_par_perp', form='mixed', a1=a1, b1=b1, c1=a1 * A[0] + b1 * A[1], a2=a2, b2=b2, c2=c2,
+           derived=('a1', 'b1', 'c1') + _small(('a2', a2), ('b2', b2)))
+    return q, s, 'A direction vector is perpendicular to a normal vector: compare like with like.', 2, o, letter
+
+
+def _perp_to_ab():
+    """Difficult: perpendicular to the line through two points, so the slope of AB comes first."""
+    while True:
+        A, B, P = _pair(), _pair(), _pair()
+        dx, dy = B[0] - A[0], B[1] - A[1]
+        if dx and dy and P not in (A, B):
+            break
+    m_ab = F(dy, dx)
+    m = -1 / m_ab
+    p = P[1] - m * P[0]
+    k_, t_ = _line_y(m, p)
+    q = (rf"Find the line through \({_pt('P', P)}\) perpendicular to the line through \({_pt('A', A)}\) and "
+         rf"\({_pt('B', B)}\). Give it as \(y = mx+p\).")
+    m_tex = frac_tex(m) if m >= 0 else r'\left(' + frac_tex(m) + r'\right)'
+    s = (rf"The slope of \(AB\) is \(\dfrac{{{B[1]}-({A[1]})}}{{{B[0]}-({A[0]})}} = {frac_tex(m_ab)}\). A perpendicular "
+         rf"line has slope \(-\dfrac{{1}}{{{frac_tex(m_ab)}}} = {frac_tex(m)}\); through \(P\): "
+         rf"\(p = {P[1]}-{m_tex}\times{par(P[0])} = {frac_tex(p)}\). So \(y = {t_}\).")
+    a, b = dy, -dx
+    record('m67_s6_line_through', a=a, b=b, c=a * A[0] + b * A[1], px=P[0], py=P[1], rel_word='perpendicular',
+           derived=('a', 'b', 'c'))
+    return practice(q, s, 'The slope of AB first; a perpendicular line has slope −1/m.', 3, k_, atype='expression',
+                    fmt='e.g. y = 2x − 3',
+                    answer_slips=_slips((_line_y(m_ab, P[1] - m_ab * P[0])[0], 'k67.parallel_perp_swapped')))
+
+
 @practice_kind('K441')
 def sp6_line_through(tier):
     while True:
         a, b = random.choice(NONUNIT), random.choice(NONUNIT)
         P = _pair()
-        rel = random.choice(('parallel', 'perpendicular'))
-        if tier == F_:
-            rel = 'parallel'
+        # foundational: parallel; intermediate: perpendicular; difficult: perpendicular to the line through A and B
+        rel = 'parallel' if tier == F_ else 'perpendicular'
         m = F(-a, b) if rel == 'parallel' else F(b, a)
         if tier != D_ and m.denominator != 1 and random.random() < 0.7:
             continue
         break
+    if tier == D_:
+        return _perp_to_ab()
     c = random.randint(-9, 9)
     p = P[1] - m * P[0]
     k_, t_ = _line_y(m, p)
+    m_tex = frac_tex(m) if m >= 0 else r'\left(' + frac_tex(m) + r'\right)'
     q = rf"Find the line through \({_pt('P', P)}\) {rel} to \({_eq(a, b, c)}\). Give it as \(y = mx+p\)."
     s = (rf"The slope of \({_eq(a, b, c)}\) is \({frac_tex(F(-a, b))}\). "
          + (rf"A parallel line has the same slope" if rel == 'parallel' else
             rf"A perpendicular line has slope \(-\dfrac{{1}}{{m}} = {frac_tex(m)}\)")
-         + rf"; through \(P\): \(p = {P[1]}-{frac_tex(m) if m >= 0 else r'\left(' + frac_tex(m) + r'\right)'}\times{par(P[0])} = {frac_tex(p)}\). "
+         + rf"; through \(P\): \(p = {P[1]}-{m_tex}\times{par(P[0])} = {frac_tex(p)}\). "
            rf"So \(y = {t_}\).")
     record('m67_s6_line_through', a=a, b=b, c=c, px=P[0], py=P[1], rel_word=rel)
     mo = F(b, a) if rel == 'parallel' else F(-a, b)
@@ -806,6 +1078,8 @@ def _perp(u):
 @practice_kind('K444')
 def pd6_projection_vector(tier):
     A, u = _pair(), _dir()
+    if tier == F_:                        # foundational: the line goes through the origin, so H = t·u
+        A = (0, 0)
     if tier == D_:                        # H with halves, P whole: u with two odd components, t and the step both halves
         while u[0] % 2 == 0 or u[1] % 2 == 0:
             u = _dir()
@@ -815,10 +1089,18 @@ def pd6_projection_vector(tier):
     H = (A[0] + t0 * u[0], A[1] + t0 * u[1])
     n = _perp(u)
     P = (H[0] + sN * n[0], H[1] + sN * n[1])
-    q = (rf"The line \(d\) has vector equation \(\vec{{r}} = {_col(A)}+t{_col(u)}\). Find the projection \(H\) of the point "
-         rf"\({_pt('P', P)}\) on \(d\).")
-    s = (rf"\(H = ({_lt(A[0], u[0])},\,{_lt(A[1], u[1])})\) and \(\vec{{PH}}\cdot\vec{{u}} = 0\). This gives \(t = {frac_tex(t0)}\), "
-         rf"so \(H = {_pt('', H)}\).")
+    if tier == F_:
+        q = (rf"The line \(d\) through the origin has vector equation \(\vec{{r}} = t{_col(u)}\). Find the projection "
+             rf"\(H\) of the point \({_pt('P', P)}\) on \(d\).")
+        pu, uu = P[0] * u[0] + P[1] * u[1], u[0] ** 2 + u[1] ** 2
+        s = (rf"\(H = t\vec{{u}}\) with \(\vec{{PH}}\cdot\vec{{u}} = 0\), which gives "
+             rf"\(t = \dfrac{{\vec{{OP}}\cdot\vec{{u}}}}{{|\vec{{u}}|^2}} = \dfrac{{{pu}}}{{{uu}}} = {frac_tex(t0)}\), so "
+             rf"\(H = {frac_tex(t0)}{_col(u)} = {_pt('', H)}\).")
+    else:
+        q = (rf"The line \(d\) has vector equation \(\vec{{r}} = {_col(A)}+t{_col(u)}\). Find the projection \(H\) of the "
+             rf"point \({_pt('P', P)}\) on \(d\).")
+        s = (rf"\(H = ({_lt(A[0], u[0])},\,{_lt(A[1], u[1])})\) and \(\vec{{PH}}\cdot\vec{{u}} = 0\). This gives "
+             rf"\(t = {frac_tex(t0)}\), so \(H = {_pt('', H)}\).")
     record('m67_s6_proj_vec', ax=A[0], ay=A[1], u1=u[0], u2=u[1], px=P[0], py=P[1])
     return practice(q, s, 'Write H with the unknown t; then the vector PH is perpendicular to the direction vector.', 3,
                     _k(H), atype='point', fmt='e.g. (3/2, −1)')
@@ -827,18 +1109,22 @@ def pd6_projection_vector(tier):
 @practice_kind('K445')
 def pd6_projection_cartesian(tier):
     a, b = random.choice(NONUNIT + (1, -1)), random.choice(NONUNIT + (1, -1))
+    if tier == D_:                          # difficult: the line is given as y = mx + p (b = −1)
+        b = -1
     H = _pair()
     c = a * H[0] + b * H[1]
-    sN = random.choice((1, 2, -1, -2)) if tier != D_ else random.choice((F(1, 2), F(-1, 2), 3, -3))
+    sN = random.choice((1, 2, -1, -2))
     P = (H[0] - sN * a, H[1] - sN * b)
-    if any(F(v).denominator != 1 for v in P):
-        sN = 2 * sN
-        P = (H[0] - sN * a, H[1] - sN * b)
     t = F(c - a * P[0] - b * P[1], a * a + b * b)
-    q = rf"Find the projection \(H\) of \({_pt('P', P)}\) on the line \({_eq(a, b, c)}\)."
     s = (rf"The perpendicular from \(P\) has the direction of the normal vector \({_col((a, b))}\): \(x = {_lt(P[0], a)}\), "
          rf"\(y = {_lt(P[1], b)}\). Put them into the equation: \(t = {frac_tex(t)}\), so \(H = {_pt('', H)}\).")
-    record('m67_s6_proj_cart', a=a, b=b, c=c, px=P[0], py=P[1])
+    if tier == D_:
+        q = rf"Find the projection \(H\) of \({_pt('P', P)}\) on the line \(y = {_line_y(F(a), F(-c))[1]}\)."
+        s = rf"Write the line as \({_eq(a, b, c)}\): its normal vector is \({_col((a, b))}\). " + s
+        record('m67_s6_proj_cart', a=a, b=b, c=c, px=P[0], py=P[1], derived=('b', 'c'))
+    else:
+        q = rf"Find the projection \(H\) of \({_pt('P', P)}\) on the line \({_eq(a, b, c)}\)."
+        record('m67_s6_proj_cart', a=a, b=b, c=c, px=P[0], py=P[1])
     slip = (P[0] - t * a, P[1] - t * b)
     return practice(q, s, 'Go from P along the normal vector (a, b): x = x_P + ta, y = y_P + tb, then solve for t.', 3,
                     _k(H), atype='point', fmt='e.g. (3, −1)', answer_slips=_slips((_k(slip), 'k67.projection_t_sign')))
@@ -849,40 +1135,54 @@ def pd6_distance(tier):
     while True:
         if tier == F_:
             a, b = random.choice(((3, 4), (4, 3), (6, 8), (5, 12), (4, -3), (3, -4)))
-        else:
+        elif tier == I_:
             a, b = random.choice(NONUNIT + (1,)), random.choice(NONUNIT + (1,))
+        else:                               # difficult: the line is given as y = mx + p, so b = −1
+            a, b = random.choice(NONUNIT), -1
         c, P = random.randint(-9, 9), _pair()
         top = a * P[0] + b * P[1] - c
         n = a * a + b * b
         if top and (tier == F_ or math.isqrt(n) ** 2 != n):
             break
-    d = sp.Abs(top) / sp.sqrt(n)
-    d = sp.nsimplify(sp.radsimp(d))
-    q = rf"Find the distance from \({_pt('P', P)}\) to the line \({_eq(a, b, c)}\). Give the exact value."
-    s = (rf"\(d = \dfrac{{|ax_P+by_P-c|}}{{\sqrt{{a^2+b^2}}}} = \dfrac{{|{top}|}}{{\sqrt{{{n}}}}} = {tex(d)}\).")
-    record('m67_s6_point_line', a=a, b=b, c=c, px=P[0], py=P[1])
+    d = sp.radsimp(sp.Integer(abs(top)) / sp.sqrt(n))      # nsimplify here gave a wrong key now and then
+    if tier == D_:
+        line = rf"y = {_line_y(F(a), F(-c))[1]}"
+        q = rf"Find the distance from \({_pt('P', P)}\) to the line \({line}\). Give the exact value."
+        s = (rf"First write the line as \(ax+by = c\): \({_eq(a, b, c)}\). Then "
+             rf"\(d = \dfrac{{|ax_P+by_P-c|}}{{\sqrt{{a^2+b^2}}}} = \dfrac{{|{top}|}}{{\sqrt{{{n}}}}} = {tex(d)}\).")
+        record('m67_s6_point_line', a=a, b=b, c=c, px=P[0], py=P[1], derived=('b', 'c'))
+    else:
+        q = rf"Find the distance from \({_pt('P', P)}\) to the line \({_eq(a, b, c)}\). Give the exact value."
+        s = (rf"\(d = \dfrac{{|ax_P+by_P-c|}}{{\sqrt{{a^2+b^2}}}} = \dfrac{{|{top}|}}{{\sqrt{{{n}}}}} = {tex(d)}\).")
+        record('m67_s6_point_line', a=a, b=b, c=c, px=P[0], py=P[1])
     return practice(q, s, 'd = |ax + by − c|/√(a² + b²), with the coordinates of P.', 2, key(d), atype='exact_value',
-                    fmt='e.g. 3√5/5', answer_slips=_slips((_num_key(F(abs(top), n)), 'k67.distance_no_root')))
+                    fmt='e.g. 3√5/5', answer_slips=_slips((_num_key(F(abs(top), n)), 'k67.distance_square_norm')))
 
 
 @practice_kind('K447')
 def pd6_parallel_distance(tier):
     while True:
         a, b = random.choice(NONUNIT + (1,)), random.choice(NONUNIT + (1,))
-        k = random.choice((2, 3, -2))
+        k = random.choice((2, 3, -2)) if tier == D_ else 1     # intermediate: the same a and b already
         c1, c2 = random.randint(-9, 9), random.randint(-12, 12)
         if F(c2, k) != c1:
             break
     n = a * a + b * b
-    d = sp.nsimplify(sp.radsimp(sp.Abs(sp.Rational(c2, k) - c1) / sp.sqrt(n)))
+    d = sp.radsimp(sp.Abs(sp.Rational(c2, k) - c1) / sp.sqrt(n))
     q = (rf"Find the distance between the parallel lines \({_eq(a, b, c1)}\) and \({_eq(k * a, k * b, c2)}\). "
          rf"Give the exact value.")
-    s = (rf"Divide the second equation by \({k}\): \({_eq(a, b, '')}{frac_tex(F(c2, k))}\). Then "
-         rf"\(d = \dfrac{{|c_1-c_2|}}{{\sqrt{{a^2+b^2}}}} = \dfrac{{|{c1}-({frac_tex(F(c2, k))})|}}{{\sqrt{{{n}}}}} = {tex(d)}\).")
+    if k == 1:
+        s = (rf"The two equations have the same \(a\) and \(b\), so "
+             rf"\(d = \dfrac{{|c_1-c_2|}}{{\sqrt{{a^2+b^2}}}} = \dfrac{{|{c1}-({c2})|}}{{\sqrt{{{n}}}}} = {tex(d)}\).")
+    else:
+        s = (rf"Divide the second equation by \({k}\): \({_eq(a, b, '')}{frac_tex(F(c2, k))}\). Then "
+             rf"\(d = \dfrac{{|c_1-c_2|}}{{\sqrt{{a^2+b^2}}}} = \dfrac{{|{c1}-({frac_tex(F(c2, k))})|}}{{\sqrt{{{n}}}}} = {tex(d)}\).")
     record('m67_s6_parallel_dist', a=a, b=b, c1=c1, k=k, c2=c2, derived=('k',))
-    slip = sp.nsimplify(sp.radsimp(sp.Abs(c2 - c1) / sp.sqrt(n)))
-    return practice(q, s, 'Write both equations with the same a and b first; then d = |c₁ − c₂|/√(a² + b²).', 3, key(d),
-                    atype='exact_value', fmt='e.g. 3√5/5', answer_slips=_slips((key(slip), 'k67.parallel_same_ab')))
+    slip = sp.radsimp(sp.Abs(c2 - c1) / sp.sqrt(n))
+    slips = [(key(slip), 'k67.parallel_same_ab')] if k != 1 else \
+        [(key(sp.radsimp(sp.Abs(c2 - c1) / sp.Integer(n))), 'k67.distance_square_norm')]
+    return practice(q, s, 'Write both equations with the same a and b first; then d = |c₁ − c₂|/√(a² + b²).',
+                    3 if k != 1 else 2, key(d), atype='exact_value', fmt='e.g. 3√5/5', answer_slips=_slips(*slips))
 
 
 @practice_kind('K448')
@@ -910,7 +1210,7 @@ def vv6_position(tier):
     r0, v = _pair(), _dir()
     t = random.choice((2, 3, 4, 5)) if tier == F_ else random.choice((F(1, 2), F(3, 2), F(5, 2), 6))
     P = (r0[0] + t * v[0], r0[1] + t * v[1])
-    q = (rf"A boat starts at \({_pt('', r0)}\) and moves with constant velocity \({_col(v)}\) km/h. Find its position after "
+    q = (rf"A boat starts at \({_pt('', r0)}\) (coordinates in km) and moves with constant velocity \({_col(v)}\) km/h. Find its position after "
          rf"\({_num_tex(F(t))}\) hours.")
     s = rf"\(\vec{{r}} = \vec{{r}}_0+t\vec{{v}}\) with \(t = {_num_tex(F(t))}\): the position is \({_pt('', P)}\)."
     record('m67_s6_position_v', x0=r0[0], y0=r0[1], v1=v[0], v2=v[1], t=_num_key(F(t)))
@@ -937,7 +1237,19 @@ def vv6_speed(tier):
 def vv6_path(tier):
     while True:
         r0, v = _pair(), _dir()
-        form = 'xaxis' if tier == F_ else random.choice(('xaxis', 'yaxis', 'line'))
+        form = {F_: random.choice(('xaxis', 'yaxis')), I_: 'line', D_: 'dist'}[tier]
+        if form == 'dist':                  # the first time the object is at distance R from O
+            R, Pc = random.choice(((5, (3, 4)), (5, (4, 3)), (5, (5, 0)), (5, (0, 5)), (10, (6, 8)), (10, (8, 6)),
+                                   (13, (5, 12)), (13, (12, 5))))
+            Pc = (Pc[0] * random.choice((1, -1)), Pc[1] * random.choice((1, -1)))
+            tt = random.randint(1, 4)
+            r0 = (Pc[0] - tt * v[0], Pc[1] - tt * v[1])
+            vv = v[0] ** 2 + v[1] ** 2
+            other = F(-2 * (r0[0] * v[0] + r0[1] * v[1]), vv) - tt          # the other root of the quadratic
+            if other == tt or max(abs(r0[0]), abs(r0[1])) > 12 or 0 <= other < tt:
+                continue
+            t = F(tt)
+            break
         if form == 'xaxis' and v[1] and -r0[1] * v[1] > 0:
             t = F(-r0[1], v[1])
             break
@@ -952,8 +1264,20 @@ def vv6_path(tier):
                 c = a * (r0[0] + tt * v[0]) + b * (r0[1] + tt * v[1])
                 t = F(tt)
                 break
-    if form == 'line':
-        q = (rf"An object starts at \({_pt('', r0)}\) and moves with velocity \({_col(v)}\) m/s. At what time does it reach "
+    if form == 'dist':
+        q = (rf"An object starts at \({_pt('', r0)}\) (coordinates in metres) and moves with velocity \({_col(v)}\) m/s. "
+             rf"At what time is it first at a distance of {R} m from the origin \(O\)?")
+        quad = sp.expand((r0[0] + sp.Symbol('t') * v[0]) ** 2 + (r0[1] + sp.Symbol('t') * v[1]) ** 2 - R * R)
+        roots = sorted({tt, other})
+        s = (rf"At time \(t\) the object is at \(({_lt(r0[0], v[0])},\,{_lt(r0[1], v[1])})\). Its distance from \(O\) is "
+             rf"{R} when \(({_lt(r0[0], v[0])})^2+({_lt(r0[1], v[1])})^2 = {R * R}\), that is \({tex(quad)} = 0\), with "
+             rf"the solutions \(t = {_num_tex(roots[0])}\) and \(t = {_num_tex(roots[1])}\). "
+             + ('The time cannot be negative, so ' if other < 0 else 'The first time is the smaller one: ')
+             + rf"\(t = {_num_tex(t)}\) s.")
+        record('m67_s6_path_time', form=form, x0=r0[0], y0=r0[1], v1=v[0], v2=v[1], R=R)
+        slips = [(_num_key(other), 'k67.path_other_root')] if other > 0 else []
+    elif form == 'line':
+        q = (rf"An object starts at \({_pt('', r0)}\) (coordinates in metres) and moves with velocity \({_col(v)}\) m/s. At what time does it reach "
              rf"the line \({_eq(a, b, c)}\)?")
         s = rf"Put \(x = {_lt(r0[0], v[0])}\) and \(y = {_lt(r0[1], v[1])}\) into the equation and solve: \(t = {_num_tex(t)}\) s."
         record('m67_s6_path_time', form=form, x0=r0[0], y0=r0[1], v1=v[0], v2=v[1], a=a, b=b, c=c)
@@ -961,7 +1285,7 @@ def vv6_path(tier):
     else:
         ax = 'x' if form == 'xaxis' else 'y'
         coord = 'y' if form == 'xaxis' else 'x'
-        q = (rf"An object starts at \({_pt('', r0)}\) and moves with velocity \({_col(v)}\) m/s. At what time does it cross "
+        q = (rf"An object starts at \({_pt('', r0)}\) (coordinates in metres) and moves with velocity \({_col(v)}\) m/s. At what time does it cross "
              rf"the \({ax}\)-axis?")
         comp = (r0[1], v[1]) if form == 'xaxis' else (r0[0], v[0])
         s = rf"On the \({ax}\)-axis \({coord} = 0\): \({_lt(comp[0], comp[1])} = 0\), so \(t = {_num_tex(t)}\) s."
@@ -982,9 +1306,14 @@ def vv6_collide(tier):
         u, w = _dir(), _dir()
         if u[0] * w[1] - u[1] * w[0] == 0:
             continue
-        case = random.choice(('collide', 'cross', 'parallel'))
-        t1 = random.randint(1, 4)
-        t2 = t1 if case == 'collide' else t1 + random.choice((1, 2, -1)) if t1 > 1 else t1 + 1
+        case = random.choice(('collide', 'cross') if tier == I_ else ('collide', 'cross', 'parallel'))
+        delay = 0 if tier == I_ else random.choice((1, 2))      # difficult: the second object starts later
+        t1 = random.randint(1, 4) + delay
+        if delay:
+            # the parameter of the second object at P: the trap is to read it as the time
+            s2 = t1 - delay if case == 'collide' else t1
+        else:
+            s2 = t1 if case == 'collide' else t1 + random.choice((1, 2, -1)) if t1 > 1 else t1 + 1
         A = (P[0] - t1 * u[0], P[1] - t1 * u[1])
         if case == 'parallel':
             w = (2 * u[0], 2 * u[1])
@@ -992,13 +1321,21 @@ def vv6_collide(tier):
             if (B[0] - A[0]) * u[1] - (B[1] - A[1]) * u[0] == 0:
                 continue
         else:
-            B = (P[0] - t2 * w[0], P[1] - t2 * w[1])
+            B = (P[0] - s2 * w[0], P[1] - s2 * w[1])
+        t2 = s2 + delay
         break
     right = _COL_WORDS[('collide', 'cross', 'parallel').index(case)]
-    notes = {_COL_WORDS[0]: 'k67.collide_same_time'} if case == 'cross' else {}
+    if delay:
+        notes = {_COL_WORDS[0]: 'k67.collide_delay'} if case == 'cross' else \
+            {_COL_WORDS[1]: 'k67.collide_delay'} if case == 'collide' else {}
+        q = (rf"Two objects move with constant velocities, \(t\) in seconds. The first is at "
+             rf"\(\vec{{r}}_1 = {_col(A)}+t{_col(u)}\). The second starts {delay} s later: for \(t\geq {delay}\) it is at "
+             rf"\(\vec{{r}}_2 = {_col(B)}+(t-{delay}){_col(w)}\). Do they collide?")
+    else:
+        notes = {_COL_WORDS[0]: 'k67.collide_same_time'} if case == 'cross' else {}
+        q = (rf"Two objects move with constant velocities: \(\vec{{r}}_1 = {_col(A)}+t{_col(u)}\) and "
+             rf"\(\vec{{r}}_2 = {_col(B)}+t{_col(w)}\), with \(t\) in seconds. Do they collide?")
     o, letter = _fixed_options(list(_COL_WORDS), right, notes)
-    q = (rf"Two objects move with constant velocities: \(\vec{{r}}_1 = {_col(A)}+t{_col(u)}\) and "
-         rf"\(\vec{{r}}_2 = {_col(B)}+t{_col(w)}\), with \(t\) in seconds. Do they collide?")
     if case == 'parallel':
         s = r"The velocities are multiples of each other and the paths are different lines: the paths are parallel and never cross."
     elif case == 'collide':
@@ -1006,8 +1343,11 @@ def vv6_collide(tier):
     else:
         s = (rf"Setting \(\vec{{r}}_1 = \vec{{r}}_2\) gives no single \(t\): the objects are never at the same place at the same "
              rf"time. Their paths cross at \(({P[0]},\,{P[1]})\), reached at \(t = {t1}\) by the first and \(t = {t2}\) by the second.")
+    if delay:
+        s = rf"For the second object use \(t-{delay}\), not \(t\). " + s
     s += f" Answer: <strong>{letter}</strong>"
-    record('m67_s6_collide', ax=A[0], ay=A[1], u1=u[0], u2=u[1], bx=B[0], by=B[1], w1=w[0], w2=w[1])
+    record('m67_s6_collide', ax=A[0], ay=A[1], u1=u[0], u2=u[1], bx=B[0], by=B[1], w1=w[0], w2=w[1],
+           **({'delay': delay} if delay else {}))
     return q, s, 'They collide only if they are at the same place at the same time: both coordinates must give the same t.', \
         2, o, letter
 
@@ -1058,7 +1398,7 @@ def _pt_options(name, right, wrong):
 def vd6_collinear(tier):
     while True:
         A, u = _pair(), _dir()
-        k = random.choice((2, 3, -2, -1)) if tier == F_ else random.choice((F(1, 2), F(3, 2), -2, 3, F(-1, 2)))
+        k = random.choice((2, 3, -2, -1)) if tier == F_ else random.choice((F(1, 2), F(3, 2), F(-1, 2), F(5, 2)))
         if tier != F_ and F(k).denominator != 1:
             u = (2 * u[0], 2 * u[1])
         B = (A[0] + u[0], A[1] + u[1])
@@ -1156,7 +1496,7 @@ def le6_direction(tier):
         c = random.randint(-9, 9)
         if math.gcd(abs(a), abs(b)) == 1:
             break
-    ask = 'direction' if tier == I_ else random.choice(('direction', 'normal'))
+    ask = 'normal' if tier == I_ else 'direction'      # the normal is read off; the direction is turned from it
     q = rf"Give a {ask} vector of the line \({_eq(a, b, c)}\)."
     if ask == 'direction':
         right, other = (-b, a), (a, b)
@@ -1268,6 +1608,8 @@ def il6_parallel_k(tier):
 
 @mcq_kind('K433')
 def il6_check_point(tier):
+    if tier == I_:
+        return _check_point_param()
     while True:
         P = _pair()
         a1, b1, a2, b2 = (random.choice(NONUNIT + (1,)) for _ in range(4))
@@ -1289,6 +1631,36 @@ def il6_check_point(tier):
     record('m67_s6_check_point', a1=a1, b1=b1, c1=c1, a2=a2, b2=b2, c2=c2,
            derived=_small(('a1', a1), ('b1', b1), ('a2', a2), ('b2', b2), ('c1', c1), ('c2', c2)))
     return q, s, 'The point must make both equations true.', 1, o, letter
+
+
+def _check_point_param():
+    """The first line in parametric form: a point is on it when both coordinates give the same t."""
+    while True:
+        P, u = _pair(), _dir()
+        t0 = random.randint(-3, 3)
+        A = (P[0] - t0 * u[0], P[1] - t0 * u[1])
+        a2, b2 = random.choice(NONUNIT + (1,)), random.choice(NONUNIT + (1,))
+        if a2 * u[0] + b2 * u[1] == 0 or P[0] == P[1] or max(abs(v) for v in A) > 12:
+            continue
+        c2 = a2 * P[0] + b2 * P[1]
+        t1 = t0 + random.choice((1, -1, 2))
+        Q1 = (A[0] + t1 * u[0], A[1] + t1 * u[1])          # on the first line only
+        Q2 = (P[0] + b2, P[1] - a2)                          # on the second line only
+        wrong = [((P[1], P[0]), 'k67.meet_swapped'), (Q1, 'k67.check_one_line'), (Q2, 'k67.check_one_line')]
+        r_tex, notes = _pt_options('P', P, wrong)
+        if len(notes) == 3 and all(abs(v) <= 15 for p, _ in wrong for v in p):
+            break
+    texts = _shuffled([r_tex] + list(notes))
+    o, letter = _fixed_options(texts, r_tex, notes)
+    q = rf"Which point lies on both the line \({_param_tex(A, u)}\) and the line \({_eq(a2, b2, c2)}\)?"
+    s = (rf"For {r_tex}: in the first line, \(x = {P[0]}\) and \(y = {P[1]}\) both give \(t = {t0}\), so it is on the "
+         rf"first line; and \({a2 * P[0] + b2 * P[1]} = {c2}\), so it is on the second. The other points give two "
+         rf"different values of \(t\), or fail the second equation. Answer: <strong>{letter}</strong>")
+    a1, b1 = u[1], -u[0]
+    c1 = a1 * A[0] + b1 * A[1]
+    record('m67_s6_check_point', a1=a1, b1=b1, c1=c1, a2=a2, b2=b2, c2=c2,
+           derived=('a1', 'b1', 'c1') + _small(('a2', a2), ('b2', b2), ('c2', c2)))
+    return q, s, 'On a parametric line, both coordinates must give the same value of t.', 2, o, letter
 
 
 def _line_through(P, Q):
@@ -1358,10 +1730,12 @@ def sp6_normal(tier):
     texts = _shuffled([right] + list(notes))
     o, letter = _fixed_options(texts, right, notes)
     q = rf"Which vector is normal (at right angles) to the line \({_eq(a, b, c)}\)?"
-    s = (rf"The numbers in front of \(x\) and \(y\) give a normal vector \({_col((a, b))}\); any non-zero multiple is "
-         rf"normal too, such as {right}. Answer: <strong>{letter}</strong>")
+    s = (rf"The numbers in front of \(x\) and \(y\) give a normal vector \({_col((a, b))}\)"
+         + (rf"; any non-zero multiple is normal too, such as {right}." if k != 1 else
+            rf". (Any non-zero multiple, such as \({_col((2 * a, 2 * b))}\), is normal too.)")
+         + f" Answer: <strong>{letter}</strong>")
     record('m67_s6_normal', a=a, b=b, c=c, derived=_small(('a', a), ('b', b), ('c', c)))
-    return q, s, 'ax + by = c has normal vector (a, b).', 1, o, letter
+    return q, s, 'A normal vector is at right angles to the direction vector (−b, a) of the line.', 1, o, letter
 
 
 _SIDE_LINE = ('On the same side of the line', 'On opposite sides of the line', 'One of them is on the line')
@@ -1369,6 +1743,8 @@ _SIDE_LINE = ('On the same side of the line', 'On opposite sides of the line', '
 
 @mcq_kind('K449')
 def pd6_side(tier):
+    if tier == I_:
+        return _side_slope_form()
     while True:
         a, b = random.choice(NONUNIT + (1,)), random.choice(NONUNIT + (1, -1))
         c = random.randint(-9, 9)
@@ -1386,6 +1762,27 @@ def pd6_side(tier):
          + f" Answer: <strong>{letter}</strong>")
     record('m67_s6_side', a=a, b=b, c=c, px=P[0], py=P[1], qx=Q[0], qy=Q[1], derived=_small(('a', a), ('b', b), ('c', c)))
     return q, s, 'Points on the same side give ax + by − c the same sign.', 1, o, letter
+
+
+def _side_slope_form():
+    """The line as y = mx + p: each point is above or below it (the sign of y − (mx + p))."""
+    while True:
+        m, p = random.choice(NONUNIT + (1, -1)), random.randint(-6, 6)
+        P, Q = _pair(), _pair()
+        dp, dq = P[1] - (m * P[0] + p), Q[1] - (m * Q[0] + p)
+        if dp and dq and P != Q:
+            break
+    right = _SIDE_LINE[0] if dp * dq > 0 else _SIDE_LINE[1]
+    o, letter = _fixed_options(list(_SIDE_LINE), right, {})
+    line = rf"y = {_line_y(F(m), F(p))[1]}"
+    q = rf"Are \({_pt('P', P)}\) and \({_pt('Q', Q)}\) on the same side of the line \({line}\)?"
+    where = lambda d: 'above' if d > 0 else 'below'
+    s = (rf"At \(x = {P[0]}\) the line has \(y = {m * P[0] + p}\), and \(P\) has \(y = {P[1]}\): \(P\) is {where(dp)} the "
+         rf"line. At \(x = {Q[0]}\) the line has \(y = {m * Q[0] + p}\), and \(Q\) has \(y = {Q[1]}\): \(Q\) is "
+         rf"{where(dq)} the line. " + ('Both on the same side.' if dp * dq > 0 else 'Opposite sides.')
+         + f" Answer: <strong>{letter}</strong>")
+    record('m67_s6_side', a=m, b=-1, c=-p, px=P[0], py=P[1], qx=Q[0], qy=Q[1], derived=('a', 'b', 'c'))
+    return q, s, 'Compare the y of each point with the y of the line at the same x: above or below?', 2, o, letter
 
 
 @practice_kind('K450')
@@ -1417,7 +1814,7 @@ def vv6_velocity_speed(tier):
         speed = random.choice([v for v in (n * 2, n * 3, 10, 15, 20, 26) if v != n])
     else:
         u = random.choice(((1, 2), (2, 1), (1, 3), (1, -2), (2, -3), (-1, 3), (2, 4), (3, -1)))
-        c = random.choice((1, 2, 3))
+        c = random.choice((2, 3))                                    # c = 1 would make the answer the given vector
         speed = c * sp.sqrt(u[0] ** 2 + u[1] ** 2)                     # a speed such as 3√5: whole components
     L = sp.sqrt(u[0] ** 2 + u[1] ** 2)
     v = [sp.nsimplify(speed * c_ / L) for c_ in u]

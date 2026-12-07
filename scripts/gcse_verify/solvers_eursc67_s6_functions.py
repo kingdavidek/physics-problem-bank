@@ -108,8 +108,19 @@ def relation_kind(text):
     return 'function'
 
 
+def graph_relation(text, i):
+    """The recorded equation of the graph an option 'Graph n' names (None for any other option)."""
+    m = re.search(r'Graph\s*(\d)', str(text))
+    return i.get(f'g{m.group(1)}') if m else None
+
+
 @solver('m67_s6_is_function')
-def _is_function(level):
+def _is_function(level, form=None, **g):
+    if form == 'graph':
+        def test(t):
+            rel = graph_relation(t, g)
+            return rel is not None and relation_kind(rel) == 'function'
+        return [core.Pick(test, 'the graph that every vertical line meets at most once')]
     return [core.Pick(lambda t: relation_kind(t) == 'function', 'the option that is a function')]
 
 
@@ -840,6 +851,8 @@ def _slip_asym_h(i):
 def _meet(i):
     if i['form'] == 'parabola':
         return X ** 2 + _q(i['p']) * X + _q(i['q']) - (_q(i['m']) * X + _q(i['c']))
+    if i['form'] == 'two_parab':
+        return X ** 2 + _q(i['p']) * X + _q(i['q']) - (2 * X ** 2 + _q(i['m']) * X + _q(i['c']))
     return _q(i['k']) / X - (X + _q(i['c']))
 
 
@@ -850,7 +863,16 @@ def _meet_ineq(**i):
 
 @typed_slip('k67.sign_reversed', 'm67_s6_meet_ineq')
 def _slip_meet_reversed(i):
+    if i['form'] == 'two_parab':
+        return []
     return [set_pick(ineq_set(_meet(i), _FLIP[i['rel']]), 'the other sign')]
+
+
+@typed_slip('k67.leading_negative', 'm67_s6_meet_ineq')
+def _slip_meet_leading(i):
+    if i['form'] != 'two_parab':
+        return []
+    return [set_pick(ineq_set(-_meet(i), i['rel']), 'the minus in front dropped')]
 
 
 @typed_slip('k67.multiply_by_x', 'm67_s6_meet_ineq')

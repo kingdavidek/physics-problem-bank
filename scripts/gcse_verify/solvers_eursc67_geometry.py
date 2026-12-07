@@ -35,15 +35,40 @@ def _pick(v, what, direction=False):
 # 5p_lines_3d
 # ---------------------------------------------------------------------------------------------------------------------
 
+def _distance_k(i):
+    # B = (b1, k, b3) with AB given: both roots of (k − a2)² = AB² − (b1 − a1)² − (b3 − a3)²
+    k = sympy.Symbol('k')
+    eq = (_r(i['b1']) - _r(i['a1'])) ** 2 + (k - _r(i['a2'])) ** 2 + (_r(i['b3']) - _r(i['a3'])) ** 2 - _r(i['dist']) ** 2
+    return sorted(sympy.solve(eq, k))
+
+
 @solver('m67_l3_distance')
 def _l3_distance(**i):
+    if i.get('form') == 'find_k':
+        roots = [r for r in _distance_k(i) if r > 0]
+        if len(roots) != 1:
+            raise core.Cannot('not exactly one positive k')
+        return [exact(roots[0], 'k')]
     return [exact((vec(i, 'b') - vec(i, 'a')).norm(), 'AB')]
 
 
 @typed_slip('k67.distance_no_root', 'm67_l3_distance')
 def _slip_l3_distance(i):
+    if i.get('form') == 'find_k':
+        return []
     d = vec(i, 'b') - vec(i, 'a')
     return [d.dot(d)]
+
+
+@typed_slip('k67.distance_other_root', 'm67_l3_distance')
+def _slip_distance_other(i):
+    return [r for r in _distance_k(i) if r < 0] if i.get('form') == 'find_k' else []
+
+
+@typed_slip('k67.distance_k_offset', 'm67_l3_distance')
+def _slip_distance_offset(i):
+    # the square root of (k − a2)², not k itself
+    return [abs(_distance_k(i)[1] - _r(i['a2']))] if i.get('form') == 'find_k' else []
 
 
 def _param_point(i):
@@ -92,7 +117,8 @@ def _parallel_k(i):
     m = _r(i[f'v{known[0] + 1}']) / u[known[0]]
     if _r(i[f'v{known[1] + 1}']) != m * u[known[1]]:
         raise core.Cannot('the given components are not in one ratio')
-    return m * u[slot], u, known
+    ka, kb = _r(i.get('ka', 1)), _r(i.get('kb', 0))     # the missing component is ka·k + kb
+    return (m * u[slot] - kb) / ka, u, known
 
 
 @solver('m67_l3_parallel_k')
@@ -102,15 +128,24 @@ def _l3_parallel_k(slot, **i):
 
 @typed_slip('k67.parallel_not_multiple', 'm67_l3_parallel_k')
 def _slip_parallel(i):
+    if _r(i.get('ka', 1)) != 1:
+        return []
     _, u, known = _parallel_k(i)
     slot, other = int(i['slot']), (int(i['slot']) + 1) % 3
     return [u[slot] + (_r(i[f'v{other + 1}']) - u[other])]
 
 
+@typed_slip('k67.k_expression_not_solved', 'm67_l3_parallel_k')
+def _slip_parallel_expr(i):
+    # the value of the whole component ka·k + kb, not k itself
+    k, _, _ = _parallel_k(i)
+    return [_r(i.get('ka', 1)) * k + _r(i.get('kb', 0))] if _r(i.get('ka', 1)) != 1 else []
+
+
 def _perp_c(i):
     u = vec(i, 'u')
     c = sympy.Symbol('c')
-    v = M([_r(i['v1']), _r(i['v2']), c])
+    v = M([c, _r(i['v2']), c + _r(i['r'])]) if i.get('form') == 'two_c' else M([_r(i['v1']), _r(i['v2']), c])
     return sympy.solve(sympy.Eq(u.dot(v), 0), c)[0]
 
 
@@ -132,19 +167,60 @@ def _middle_sign(w):
     return M([w[0], -w[1], w[2]])
 
 
+def _uv(i):
+    # the two vectors: given, or AB and AC from three points
+    if i.get('form') == 'points':
+        A = vec(i, 'a')
+        return vec(i, 'b') - A, vec(i, 'c') - A
+    return vec(i, 'u'), vec(i, 'v')
+
+
+def _vp_find_k(i, reversed_first=False):
+    # v = (v1, k, v3) with u × v given: k from all three components (the first one reversed for the slip)
+    k = sympy.Symbol('k')
+    u, v, w = vec(i, 'u'), M([_r(i['v1']), k, _r(i['v3'])]), vec(i, 'w')
+    c = u.cross(v)
+    if reversed_first:
+        return sympy.solve(sympy.Eq(-c[0], w[0]), k)
+    sol = sympy.solve([sympy.Eq(c[j], w[j]) for j in range(3)], k, dict=True)
+    if len(sol) != 1:
+        raise core.Cannot('no single k')
+    return [sol[0][k]]
+
+
 @solver('m67_vp_compute')
 def _vp_compute(**i):
-    return [_pick(vec(i, 'u').cross(vec(i, 'v')), 'u x v')]
+    if i.get('form') == 'find_k':
+        return [_pick(M([_r(i['v1']), _vp_find_k(i)[0], _r(i['v3'])]), 'v')]
+    u, v = _uv(i)
+    return [_pick(u.cross(v), 'u x v')]
 
 
 @typed_slip('k67.cross_middle_sign', 'm67_vp_compute')
 def _slip_vp_compute(i):
-    return [_pick(_middle_sign(vec(i, 'u').cross(vec(i, 'v'))), 'the middle sign changed')]
+    if i.get('form') == 'find_k':
+        return []
+    u, v = _uv(i)
+    return [_pick(_middle_sign(u.cross(v)), 'the middle sign changed')]
+
+
+@typed_slip('k67.cross_position_vectors', 'm67_vp_compute')
+def _slip_vp_position(i):
+    # OB × OC instead of AB × AC
+    return [_pick(vec(i, 'b').cross(vec(i, 'c')), 'OB x OC')] if i.get('form') == 'points' else []
+
+
+@typed_slip('k67.cross_order', 'm67_vp_compute')
+def _slip_vp_order(i):
+    if i.get('form') != 'find_k':
+        return []
+    return [_pick(M([_r(i['v1']), k, _r(i['v3'])]), 'v') for k in _vp_find_k(i, reversed_first=True)]
 
 
 @solver('m67_vp_perp_unit')
 def _vp_perp_unit(**i):
-    w = vec(i, 'u').cross(vec(i, 'v'))
+    u, v = _uv(i)
+    w = u.cross(v)
     unit = w / w.norm()
     if unit[0] < 0:
         unit = -unit
@@ -153,13 +229,22 @@ def _vp_perp_unit(**i):
 
 @typed_slip('k67.unit_not_divided', 'm67_vp_perp_unit')
 def _slip_vp_unit(i):
-    w = vec(i, 'u').cross(vec(i, 'v'))
+    u, v = _uv(i)
+    w = u.cross(v)
     return [_pick(w if w[0] > 0 else -w, 'u x v not divided')]
 
 
 def _area(i, half=None):
-    A, B, C = vec(i, 'a'), vec(i, 'b'), vec(i, 'c')
-    full = (B - A).cross(C - A).norm()
+    if i.get('form') == 'vectors':
+        full = vec(i, 'u').cross(vec(i, 'v')).norm()
+    elif i.get('form') == 'plane':
+        # the triangle cut off by n1 x + n2 y + n3 z = d from the axes
+        d = _r(i['d'])
+        P, Q, R = (M([d / _r(i[f'n{j + 1}']) if m == j else 0 for m in range(3)]) for j in range(3))
+        full = (Q - P).cross(R - P).norm()
+    else:
+        A, B, C = vec(i, 'a'), vec(i, 'b'), vec(i, 'c')
+        full = (B - A).cross(C - A).norm()
     tri = i['shape'] == 'triangle' if half is None else half
     return full / 2 if tri else full
 
@@ -171,7 +256,12 @@ def _vp_area(shape, **i):
 
 @typed_slip('k67.triangle_half', 'm67_vp_area')
 def _slip_vp_area(i):
-    return [_area(i, half=i['shape'] != 'triangle')]
+    return [_area(i, half=False)] if i['shape'] == 'triangle' else []
+
+
+@typed_slip('k67.parallelogram_not_half', 'm67_vp_area')
+def _slip_vp_area_half(i):
+    return [_area(i, half=True)] if i['shape'] != 'triangle' else []
 
 
 @solver('m67_vp_triple')
@@ -185,10 +275,10 @@ def _slip_vp_triple(i):
 
 
 @solver('m67_vp_coplanar')
-def _vp_coplanar(dx, dy, **i):
+def _vp_coplanar(dy, **i):
     A, B, C = vec(i, 'a'), vec(i, 'b'), vec(i, 'c')
     d = sympy.Symbol('d')
-    D = M([_r(dx), _r(dy), d])
+    D = M([d, _r(dy), d + _r(i['dr'])]) if i.get('form') == 'two' else M([_r(i['dx']), _r(dy), d])
     sol = sympy.solve(sympy.Eq((B - A).cross(C - A).dot(D - A), 0), d)
     if len(sol) != 1:
         raise core.Cannot('no single d')
@@ -199,14 +289,34 @@ def _vp_coplanar(dx, dy, **i):
 # 5p_planes_intersections
 # ---------------------------------------------------------------------------------------------------------------------
 
+def _axis_point(i):
+    # the point of the plane on the z-axis: s and t from x = 0 and y = 0
+    s, t = sympy.symbols('s t')
+    r = vec(i, 'a') + s * vec(i, 'u') + t * vec(i, 'v')
+    sol = sympy.solve([r[0], r[1]], [s, t], dict=True)
+    if len(sol) != 1:
+        raise core.Cannot('no single point on the z-axis')
+    return r.subs(sol[0])
+
+
 @solver('m67_pl_param_point')
-def _pl_param_point(s, t, **i):
-    return [_pick(vec(i, 'a') + _r(q_frac(s)) * vec(i, 'u') + _r(q_frac(t)) * vec(i, 'v'), 'the point')]
+def _pl_param_point(**i):
+    if i.get('form') == 'axis':
+        return [_pick(_axis_point(i), 'the point on the z-axis')]
+    return [_pick(vec(i, 'a') + _r(q_frac(i['s'])) * vec(i, 'u') + _r(q_frac(i['t'])) * vec(i, 'v'), 'the point')]
 
 
 @typed_slip('k67.param_forgot_point', 'm67_pl_param_point')
 def _slip_pl_param(i):
+    if i.get('form') == 'axis':
+        return []
     return [_pick(_r(q_frac(i['s'])) * vec(i, 'u') + _r(q_frac(i['t'])) * vec(i, 'v'), 'without OA')]
+
+
+@typed_slip('k67.axis_z_not_found', 'm67_pl_param_point')
+def _slip_pl_axis(i):
+    # z taken from the point A, before s and t are found
+    return [_pick(M([0, 0, _r(i['a3'])]), 'z of A')] if i.get('form') == 'axis' else []
 
 
 @solver('m67_pl_cartesian_d')
@@ -220,9 +330,18 @@ def _slip_pl_d(i):
     return [-vec(i, 'n').dot(vec(i, 'p'))]
 
 
+def _second_plane(i):
+    # the second plane: given by its normal n and d2, or through the points A, B and C
+    if i.get('form') == 'points':
+        n, _ = _three_points(i)
+        return n, n.dot(vec(i, 'a'))
+    return vec(i, 'n'), _r(i['d2'])
+
+
 @solver('m67_pl_two_planes_line')
-def _pl_two_planes(d1, d2, **i):
-    m, n = vec(i, 'm'), vec(i, 'n')
+def _pl_two_planes(d1, **i):
+    m = vec(i, 'm')
+    n, d2 = _second_plane(i)
     # a direction: the difference of two points of the line, found by fixing one coordinate at 0 and then at 1
     xyz = sympy.symbols('x y z')
     for fixed in (2, 1, 0):
@@ -242,7 +361,7 @@ def _pl_two_planes(d1, d2, **i):
 
 @typed_slip('k67.cross_middle_sign', 'm67_pl_two_planes_line')
 def _slip_pl_two(i):
-    return [_pick(_middle_sign(vec(i, 'm').cross(vec(i, 'n'))), 'middle sign changed', direction=True)]
+    return [_pick(_middle_sign(vec(i, 'm').cross(_second_plane(i)[0])), 'middle sign changed', direction=True)]
 
 
 def lines_relation(i):
@@ -264,7 +383,8 @@ def _pl_two_lines(**i):
 
 
 def _line_plane(i):
-    n, A, u = vec(i, 'n'), vec(i, 'a'), vec(i, 'u')
+    n, A = vec(i, 'n'), vec(i, 'a')
+    u = vec(i, 'b') - A if i.get('form') == 'points' else vec(i, 'u')
     t = sympy.Symbol('t')
     sol = sympy.solve(sympy.Eq(n.dot(A + t * u), _r(i['d'])), t)
     if len(sol) != 1:
@@ -285,14 +405,18 @@ def _slip_line_plane(i):
 
 
 def _projection(i):
-    n, P = vec(i, 'n'), vec(i, 'p')
-    k = (n.dot(P) - _r(i['d'])) / n.dot(n)
+    if i.get('form') == 'points':
+        n, d = _three_points(i)
+    else:
+        n, d = vec(i, 'n'), _r(i['d'])
+    P = vec(i, 'p')
+    k = (n.dot(P) - d) / n.dot(n)
     return P - k * n, P, k, n
 
 
 @solver('m67_pl_projection')
-def _pl_projection(d, **i):
-    return [_pick(_projection(dict(i, d=d))[0], 'H')]
+def _pl_projection(**i):
+    return [_pick(_projection(i)[0], 'H')]
 
 
 @typed_slip('k67.projection_sign', 'm67_pl_projection')
@@ -305,20 +429,42 @@ def _slip_projection(i):
 # 5p_distances_angles_3d
 # ---------------------------------------------------------------------------------------------------------------------
 
+def _plane_nd(i):
+    # the plane: n and d given, through Q with normal n, or through A, B and C
+    if i.get('form') == 'points':
+        return _three_points(i)
+    n = vec(i, 'n')
+    return n, (n.dot(vec(i, 'q')) if i.get('form') == 'point_normal' else _r(i['d']))
+
+
 @solver('m67_da_point_plane')
-def _da_point_plane(d, **i):
-    n, P = vec(i, 'n'), vec(i, 'p')
-    return [exact(abs(n.dot(P) - _r(d)) / n.norm(), 'distance')]
+def _da_point_plane(**i):
+    n, d = _plane_nd(i)
+    return [exact(abs(n.dot(vec(i, 'p')) - d) / n.norm(), 'distance')]
 
 
 @typed_slip('k67.distance_no_norm', 'm67_da_point_plane')
 def _slip_point_plane(i):
-    return [abs(vec(i, 'n').dot(vec(i, 'p')) - _r(i['d']))]
+    if i.get('form') == 'points':
+        return []                                   # the normal found is a multiple of n: no single slip value
+    n, d = _plane_nd(i)
+    return [abs(n.dot(vec(i, 'p')) - d)]
+
+
+@typed_slip('k67.distance_no_norm', 'm67_da_parallel_planes')
+def _slip_line_plane_gap(i):
+    if i.get('form') != 'line':
+        return []
+    return [abs(vec(i, 'n').dot(vec(i, 'a')) - _r(i['d1']))]
 
 
 @solver('m67_da_parallel_planes')
-def _da_parallel_planes(d1, d2, m, **i):
+def _da_parallel_planes(d1, d2=None, m=None, **i):
     n = vec(i, 'n')
+    if i.get('form') == 'line':
+        if n.dot(vec(i, 'u')) != 0:
+            raise core.Cannot('the line is not parallel to the plane')
+        return [exact(abs(n.dot(vec(i, 'a')) - _r(d1)) / n.norm(), 'distance')]
     A = n * _r(d1) / n.dot(n)                  # a point of the first plane
     n2 = _r(m) * n
     return [exact(abs(n2.dot(A) - _r(d2)) / n2.norm(), 'distance')]
@@ -326,12 +472,15 @@ def _da_parallel_planes(d1, d2, m, **i):
 
 @typed_slip('k67.planes_not_rescaled', 'm67_da_parallel_planes')
 def _slip_planes(i):
+    if i.get('form') == 'line':
+        return []
     return [abs(_r(i['d2']) - _r(i['d1'])) / vec(i, 'n').norm()]
 
 
 @solver('m67_da_point_line')
 def _da_point_line(**i):
-    A, u, P = vec(i, 'a'), vec(i, 'u'), vec(i, 'p')
+    A, P = vec(i, 'a'), vec(i, 'p')
+    u = vec(i, 'b') - A if i.get('form') == 'points' else vec(i, 'u')
     t = sympy.Symbol('t')
     foot = A + sympy.solve(sympy.Eq((P - A - t * u).dot(u), 0), t)[0] * u     # H with PH perpendicular to u
     return [exact((P - foot).norm(), 'distance')]
@@ -347,9 +496,15 @@ def _deg(u, v):
     return math.degrees(math.acos(float(c)))
 
 
+def _two_dirs(i):
+    if i.get('form') == 'points':
+        return vec(i, 'b') - vec(i, 'a'), vec(i, 'e') - vec(i, 'c')
+    return vec(i, 'u'), vec(i, 'v')
+
+
 @solver('m67_da_angle_lines')
 def _da_angle_lines(lines, **i):
-    ang = _deg(vec(i, 'u'), vec(i, 'v'))
+    ang = _deg(*_two_dirs(i))
     if int(lines):
         ang = min(ang, 180 - ang)
     return [approx(sympy.Float(ang, 30), 1)]
@@ -357,29 +512,36 @@ def _da_angle_lines(lines, **i):
 
 @typed_slip('k67.line_angle_acute', 'm67_da_angle_lines')
 def _slip_angle_lines(i):
-    return [sympy.Float(max(_deg(vec(i, 'u'), vec(i, 'v')), 180 - _deg(vec(i, 'u'), vec(i, 'v'))), 30)]
+    ang = _deg(*_two_dirs(i))
+    return [sympy.Float(max(ang, 180 - ang), 30)]
+
+
+def _two_normals(i):
+    n2 = vec(i, 'u').cross(vec(i, 'v')) if i.get('form') == 'param' else vec(i, 'n')
+    return vec(i, 'm'), n2
 
 
 @solver('m67_da_angle_planes')
-def _da_angle_planes(d1, d2, **i):
-    ang = _deg(vec(i, 'm'), vec(i, 'n'))
+def _da_angle_planes(d1, d2=None, **i):
+    ang = _deg(*_two_normals(i))
     return [approx(sympy.Float(min(ang, 180 - ang), 30), 1)]
 
 
 @typed_slip('k67.line_angle_acute', 'm67_da_angle_planes')
 def _slip_angle_planes(i):
-    ang = _deg(vec(i, 'm'), vec(i, 'n'))
+    ang = _deg(*_two_normals(i))
     return [sympy.Float(max(ang, 180 - ang), 30)]
 
 
 def _line_plane_angle(i):
-    n, u = vec(i, 'n'), vec(i, 'u')
+    n = _three_points(i)[0] if i.get('form') == 'points' else vec(i, 'n')
+    u = vec(i, 'u')
     s = abs(float(n.dot(u))) / float(n.norm() * u.norm())        # sin of the angle with the plane
     return math.degrees(math.asin(s))
 
 
 @solver('m67_da_angle_line_plane')
-def _da_angle_line_plane(d, **i):
+def _da_angle_line_plane(**i):
     return [approx(sympy.Float(_line_plane_angle(i), 30), 1)]
 
 
@@ -407,14 +569,26 @@ def _text_is(word):
 
 @solver('m67_l3_unit')
 def _l3_unit(**i):
-    v = vec(i, 'v')
-    return [_pick(v / v.norm(), 'the unit vector')]
+    v, L = vec(i, 'v'), _r(i.get('length', 1))
+    return [_pick(L * v / v.norm(), 'the unit vector' if L == 1 else 'the vector of the given length')]
 
 
 @typed_slip('k67.unit_by_square', 'm67_l3_unit')
 def _slip_unit(i):
     v = vec(i, 'v')
-    return [_pick(v / v.dot(v), 'divided by |v|^2')]
+    return [_pick(v / v.dot(v), 'divided by |v|^2')] if _r(i.get('length', 1)) == 1 else []
+
+
+@typed_slip('k67.length_not_scaled', 'm67_l3_unit')
+def _slip_unit_not_scaled(i):
+    v = vec(i, 'v')
+    return [_pick(v / v.norm(), 'the unit vector only')] if _r(i.get('length', 1)) != 1 else []
+
+
+@typed_slip('k67.length_not_unit', 'm67_l3_unit')
+def _slip_unit_not_unit(i):
+    v, L = vec(i, 'v'), _r(i.get('length', 1))
+    return [_pick(L * v, 'L times v')] if L != 1 else []
 
 
 def on_line(A, u, P):
@@ -541,8 +715,13 @@ def _slip_pl_normal(i):
 
 
 def _three_points(i, slip=False):
-    A, B, C = vec(i, 'a'), vec(i, 'b'), vec(i, 'c')
-    n = (B - A).cross(C - A)
+    if i.get('form') == 'line':
+        # through P and containing the line A + t u: n = u × AP
+        A = vec(i, 'a')
+        n = vec(i, 'u').cross(vec(i, 'p') - A)
+    else:
+        A, B, C = vec(i, 'a'), vec(i, 'b'), vec(i, 'c')
+        n = (B - A).cross(C - A)
     if slip:
         n = M([n[0], -n[1], n[2]])
     return n, n.dot(A)

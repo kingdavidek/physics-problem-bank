@@ -13,7 +13,7 @@ from .solvers_eursc_maths67 import tends
 @slip('k67.growth_linear_wins', 'm67_compared_growth')
 def _linear_wins(i):
     # the arithmetic part decides: a quotient by q^n grows like n, a product with 0 < q < 1 grows like n
-    wins = {'lin_over_geo': 'oo', 'geo_over_lin': '0', 'lin_times_small_geo': 'oo'}[i['form']]
+    wins = {'lin_over_geo': 'oo', 'geo_over_lin': '0', 'lin_times_small_geo': 'oo', 'quad_over_geo': 'oo'}[i['form']]
     return [Pred(lambda opt, v=wins: tends(opt.raw, v), f'tends to {wins}')]
 
 
@@ -143,6 +143,16 @@ def _pair_is(lo, hi, why):
             return False
         return same(got[0], lo) and same(got[1], hi)
     return [Pred(test, why)]
+
+
+@slip('k67.bounds_ends_only', 'm67_di_bounds')
+def _bounds_ends(i):
+    # the values at the two ends taken as the least and greatest values
+    from .solvers_eursc_maths67 import X
+    a, b, h, k = (sympy.Rational(str(i[n])) for n in ('a', 'b', 'h', 'k'))
+    f = (X - h) ** 2 + k
+    lo, hi = sorted((f.subs(X, a), f.subs(X, b)))
+    return _pair_is(lo * (b - a), hi * (b - a), 'the values at the ends only')
 
 
 @slip('k67.bounds_width', 'm67_di_bounds')
@@ -580,6 +590,11 @@ def _wave_mid(i):
     return [_wave_is(i['lam'], i['fn'], i['a'], -c if c else abs(int(i['lam'])), 'the middle line misread')]
 
 
+@slip('k67.graph_sign', 'm67_tr_graph_match')
+def _wave_sign(i):
+    return [_wave_is(-int(i['lam']), i['fn'], i['a'], i['c'], 'the sign of the factor')]
+
+
 @slip('k67.graph_period', 'm67_tr_graph_match')
 def _wave_period(i):
     a = int(i['a'])
@@ -707,6 +722,7 @@ def _not_on_line(i):
 
 @slip('k67.collinear_check', 'm67_l3_collinear')
 @slip('k67.lines_same_or_parallel', 'm67_l3_collinear')
+@slip('k67.directions_not_multiples', 'm67_l3_collinear')
 def _coll_wrong(i):
     return [_not_answer(collinear_answer(i))]
 
@@ -739,6 +755,7 @@ def _vp_middle(i):
 
 @slip('k67.line_plane_dot', 'm67_pl_relation')
 @slip('k67.planes_not_rescaled', 'm67_pl_relation')
+@slip('k67.normals_not_multiples', 'm67_pl_relation')
 def _rel_wrong(i):
     return [_not_answer(relation_answer(i))]
 
@@ -1054,6 +1071,7 @@ def _change_switch(i):
 
 
 @slip('k67.estimate_side', 'm67_aa_over_under')
+@slip('k67.rect_side', 'm67_aa_over_under')
 def _ou_side(i):
     side, _ = over_under_h(i)
     return [Pred(lambda opt: _safe(lambda: ou_of(opt.raw)[0] != side), 'the other side')]
@@ -1083,12 +1101,14 @@ def _setup_pred(i, wants, why):
 
 
 @slip('k67.area_signed', 'm67_in3_gdc_setup')
+@slip('k67.area_between_order', 'm67_in3_gdc_setup')
 def _setup_signed(i):
     (lo, hi), _, two = _setup_ends(i)
     return _setup_pred(i, [(lo, hi, 'f(x)-g(x)' if two else 'f(x)')], 'no absolute value')
 
 
 @slip('k67.area_wrong_ends', 'm67_in3_gdc_setup')
+@slip('k67.area_given_ends', 'm67_in3_gdc_setup')
 def _setup_ends_wrong(i):
     (lo, hi), pts, two = _setup_ends(i)
     if two:
@@ -1309,6 +1329,13 @@ def _func_two_y(i):
     return _pred(lambda t: s6_relation_kind(t) == 'two_y', 'an equation where one x gives two y')
 
 
+@slip('k67.func_vertical_line', 'm67_s6_is_function')
+def _func_vertical_line(i):
+    from .solvers_eursc67_s6_functions import graph_relation
+    return _pred(lambda t: graph_relation(t, i) is not None and s6_relation_kind(graph_relation(t, i)) == 'two_y',
+                 'a graph that a vertical line meets twice')
+
+
 def _s6_parity_slip(i, note):
     right = s6_parity6(i['fn'], i.get('lo'), i.get('hi'))
     plain = s6_parity6(i['fn'])
@@ -1343,6 +1370,7 @@ def _s6_parity_domain(i):
 
 
 @slip('k67.parity_product', 'm67_s6_combine_parity')
+@slip('k67.parity_product_h', 'm67_s6_combine_parity')
 def _s6_combine_product(i):
     # even × odd taken as even, or odd × odd taken as odd: the other of Even and Odd
     right = s6_combine_parity(i)
@@ -1350,6 +1378,7 @@ def _s6_combine_product(i):
 
 
 @slip('k67.parity_mixed', 'm67_s6_combine_parity')
+@slip('k67.parity_mixed_h', 'm67_s6_combine_parity')
 def _s6_combine_mixed(i):
     return [_is('Even')] if s6_combine_parity(i) == 'Neither' else []
 
@@ -1454,8 +1483,8 @@ def _panel_of(i, text):
 
 def _s6_fprime_parts(i):
     from fractions import Fraction as _F
-    k, r, s_ = (sympy.Rational(str(_F(i[n]))) for n in ('k', 'r', 's'))
-    fp = k * (X - r) * (X - s_)
+    k, r = (sympy.Rational(str(_F(i[n]))) for n in ('k', 'r'))
+    fp = k * (X - r) * (X - sympy.Rational(str(_F(i['s'])))) if 's' in i else k * (X - r)
     g = sympy.integrate(fp, X)
     return fp, g - g.subs(X, 0) + sympy.Rational(str(_F(i['c'])))
 
@@ -1472,11 +1501,11 @@ def _s6_fprime_zeros(i):
 
     def test(t):
         g = _panel_of(i, t)
-        if g is None or not g.is_polynomial(X) or sympy.degree(g, X) != 2:
+        if g is None or not g.is_polynomial(X) or sympy.degree(g, X) != sympy.degree(fp, X):
             return False
         return not same_function(g, fp) and not same_function(g, -fp) and \
             set(sympy.solve(g, X)) != set(sympy.solve(fp, X))
-    return _pred(test, 'a parabola with other zeros')
+    return _pred(test, 'a curve like f′ with other zeros')
 
 
 @slip('k67.fprime_is_f', 'm67_s6_read_fprime')
@@ -1573,6 +1602,13 @@ def _s6_inside_r(i):
     return [_is(w)] if w != s6_inside_word(i) else []
 
 
+@slip('k67.inside_sign_general', 'm67_s6_inside')
+def _s6_inside_general(i):
+    w = s6_inside_word(i)
+    other = {'Inside the circle': 'Outside the circle', 'Outside the circle': 'Inside the circle'}.get(w)
+    return [_is(other)] if other and i.get('form') == 'general' else []
+
+
 @slip('k67.lines_check_c', 'm67_s6_position')
 def _s6_lines_c(i):
     right = s6_position_word(i)
@@ -1589,6 +1625,14 @@ def _s6_concurrent(i):
     return [_is(other)] if other else []
 
 
+@slip('k67.direction_vs_normal', 'm67_s6_par_perp')
+def _s6_direction_vs_normal(i):
+    if i.get('form') != 'mixed':
+        return []
+    other = {'Parallel': 'Perpendicular', 'Perpendicular': 'Parallel'}.get(s6_par_perp_word(i))
+    return [_is(other)] if other else []
+
+
 @slip('k67.perp_negative_slope', 'm67_s6_par_perp')
 def _s6_perp_negative(i):
     from fractions import Fraction as _F
@@ -1596,6 +1640,15 @@ def _s6_perp_negative(i):
     if s6_par_perp_word(i) != 'Neither' or not b1 or not b2 or -a1 / b1 != a2 / b2:
         return []
     return [_is('Perpendicular')]
+
+
+@slip('k67.collide_delay', 'm67_s6_collide')
+def _s6_collide_delay(i):
+    if not i.get('delay'):
+        return []
+    from .solvers_eursc67_s6_geometry import collide_word
+    w = collide_word(i, ignore_delay=True)
+    return [_is(w)] if w != collide_word(i) else []
 
 
 @slip('k67.collide_same_time', 'm67_s6_collide')
@@ -1931,3 +1984,143 @@ def _s6_normal_swapped(i):
 def _s6_side_c(i):
     wrong = s6_side_word(i, plus_c=True)
     return [_is(wrong)] if wrong != s6_side_word(i) else []
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S6 3P (Phase 5): counting, probability and models
+# ---------------------------------------------------------------------------------------------------------------------
+
+from .solvers_eursc67_s6_3p_stats import (  # noqa: E402
+    MODEL_WORDS as s63_MODEL_WORDS, better_answer as s63_better_answer, compare_answer as s63_compare_answer,
+    model_of as s63_model_of,
+)
+
+
+@slip('k67.model_ratios', 'm67_s63_model_table')
+def _s63_model_ratios(i):
+    kind = s63_model_of([int(v) for v in str(i['xs']).split(',')], [int(v) for v in str(i['ys']).split(',')])
+    return [_is(s63_MODEL_WORDS['quad'])] if kind == 'exp' else []
+
+
+@slip('k67.compare_spread_for_mean', 'm67_s63_compare')
+def _s63_compare_mean(i):
+    if i['ask'] != 'better':
+        return []
+    wrong = s63_compare_answer(i, by='spread')
+    return [_is(wrong)] if wrong != s63_compare_answer(i) else []
+
+
+@slip('k67.compare_mean_for_spread', 'm67_s63_compare')
+def _s63_compare_spread(i):
+    if i['ask'] != 'safer':
+        return []
+    wrong = s63_compare_answer(i, by='mean')
+    return [_is(wrong)] if wrong != s63_compare_answer(i) else []
+
+
+def _s63_texts(i):
+    what, unit, xunit, xname, p1 = i['what'], i['unit'], i['xunit'], i['xname'], i['p1']
+    start = f'The {what} when {xname} = 0' + (f', in {unit}' if unit else '')
+    rate = f'The change in the {what} per {xunit}' + (f', in {unit} per {xunit}' if unit else '')
+    factor = f'Each {xunit} the {what} is multiplied by {p1}'
+    return start, rate, factor
+
+
+@slip('k67.meaning_slope_intercept', 'm67_s63_meaning')
+def _s63_meaning_si(i):
+    start, rate, factor = _s63_texts(i)
+    if i['which'] == 'p1':
+        return [_is(start)]
+    return [_is(rate if i['form'] == 'lin' else factor)]
+
+
+@slip('k67.meaning_factor_added', 'm67_s63_meaning')
+def _s63_meaning_added(i):
+    if i['form'] != 'exp' or i['which'] != 'p1':
+        return []
+    up = 'goes up' if float(i['p1']) > 1 else 'goes down'
+    return [_is(f"Each {i['xunit']} the {i['what']} {up} by {i['p1']}")]
+
+
+@slip('k67.meaning_percent', 'm67_s63_meaning')
+def _s63_meaning_pct(i):
+    if i['form'] != 'exp' or i['which'] != 'p1':
+        return []
+    return [_is(f"Each {i['xunit']} the {i['what']} changes by {abs(round(float(i['p1']) * 100))}%")]
+
+
+@slip('k67.errors_cancel', 'm67_s63_better')
+def _s63_errors_cancel(i):
+    wrong = s63_better_answer(i, signed=True)
+    return [_is(wrong)] if wrong != s63_better_answer(i) else []
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# S6 3P (Phase 5): functions and calculus
+# ---------------------------------------------------------------------------------------------------------------------
+
+from .solvers_eursc67_s6_3p_analysis import (  # noqa: E402
+    METHOD_WORDS as s63_METHOD_WORDS, panel_label as s63_panel_label, wave_answer as s63_wave_answer,
+)
+
+
+def _s63_panel_is(i, label):
+    return _pred(lambda raw: s63_panel_label(i, raw) == label, f'the graph of {label}')
+
+
+@slip('k67.abs_inside', 'm67_s63_abs_graph')
+def _s63_abs_inside(i):
+    return _s63_panel_is(i, 'inside')
+
+
+@slip('k67.abs_negated', 'm67_s63_abs_graph')
+def _s63_abs_negated(i):
+    return _s63_panel_is(i, 'neg_abs')
+
+
+@slip('k67.abs_reflect_all', 'm67_s63_abs_graph')
+def _s63_abs_reflect(i):
+    return _s63_panel_is(i, 'neg')
+
+
+def _s63_rate(i, value_only=False):
+    from fractions import Fraction as _F
+    val = _F(i['val'])
+    if value_only:
+        return f"At {i['xname']} = {i['at']}, the {i['what']} is {abs(val)} {i['unit']}"
+    word = 'decreasing' if val > 0 else 'increasing'
+    return f"At {i['xname']} = {i['at']}, the {i['what']} is {word} at {abs(val)} {i['unit']} per {i['xunit']}"
+
+
+@slip('k67.rate_as_value', 'm67_s63_rate_meaning')
+def _s63_rate_value(i):
+    return [_is(_s63_rate(i, value_only=True))]
+
+
+@slip('k67.rate_sign', 'm67_s63_rate_meaning')
+def _s63_rate_sign(i):
+    return [_is(_s63_rate(i))]
+
+
+@slip('k67.method_ends_missed', 'm67_s63_method')
+def _s63_method_ends(i):
+    return [_is(s63_METHOD_WORDS['extrema'])] if i['qtype'] == 'ends' else []
+
+
+def _s63_wave_text(amp, period):
+    from fractions import Fraction as _F
+    amp, period = _F(amp), _F(period)
+    show = (lambda v: str(v.numerator) if v.denominator == 1 else str(float(v)))
+    return f'Amplitude {show(amp)}, period {show(period)}'
+
+
+@slip('k67.amplitude_full_range', 'm67_s63_wave')
+def _s63_wave_full(i):
+    from fractions import Fraction as _F
+    return [_is(_s63_wave_text(_F(i['hi']) - _F(i['lo']), i['P']))]
+
+
+@slip('k67.period_half_read', 'm67_s63_wave')
+def _s63_wave_half(i):
+    from fractions import Fraction as _F
+    return [_is(_s63_wave_text((_F(i['hi']) - _F(i['lo'])) / 2, _F(i['P']) / 2))]

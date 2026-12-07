@@ -48,6 +48,19 @@ def _t(f):
 
 @practice_kind('K204')
 def fr3_rate_at_point(tier):
+    if tier == I_:
+        # backwards: the moment at which the speed has a given value
+        a, b = random.choice((1, 2, 3, 4, 5)), random.randint(0, 8)
+        t0 = random.randint(1, 8)
+        v = 2 * a * t0 + b
+        f = a * X ** 2 + b * X
+        q = (rf"A stone has fallen \(s(t) = {_t(f)}\) metres after \(t\) seconds. At which moment \(t\) is its speed "
+             rf"\({v}\) m/s?")
+        s = (rf"The speed is the derivative: \(s^{{\prime}}(t) = {_t(sp.diff(f, X))}\). Solve \({_t(sp.diff(f, X))} = {v}\): "
+             rf"\(t = {t0}\) s.")
+        record('m67_fr3_rate_point', form='when', fn=key(f), v=v)
+        return practice(q, s, "The speed is s′(t): set it equal to the value and solve for t.", 1, str(t0), atype='number',
+                        answer_slips=_slips((_num_key(F(v, 2 * a)) if F(v, 2 * a) != t0 else None, 'k67.speed_constant_dropped')))
     if tier == F_:
         a, b = random.choice((1, 2, 3, 4, 5)), random.randint(0, 8)
         f = a * X ** 2 + b * X
@@ -78,6 +91,26 @@ def fr3_rate_at_point(tier):
 
 @practice_kind('K206')
 def fr3_tangent(tier):
+    if tier == D_:
+        # the tangent parallel to a line: its point of contact first, from f′(x) = m
+        while True:
+            b, c = random.randint(-6, 6), random.randint(-5, 5)
+            a0 = random.randint(-3, 3)
+            m = 2 * a0 + b
+            if m != 0:
+                break
+        f = X ** 2 + b * X + c
+        y0 = f.subs(X, a0)
+        tangent = sp.expand(m * (X - a0) + y0)
+        k = random.choice([v for v in range(-6, 7) if v != tangent.subs(X, 0)])
+        q = (rf"The tangent to the graph of \(f(x) = {_poly_tex(f)}\) is parallel to the line \(y = {_poly_tex(m * X + k)}\). "
+             rf"Find the equation of this tangent. Write it as \(y = mx+p\).")
+        s = (rf"Parallel lines have the same slope, \({m}\). \(f^{{\prime}}(x) = {_poly_tex(sp.diff(f, X))} = {m}\) gives \(x = {a0}\), "
+             rf"and \(f({a0}) = {y0}\). So \(y = {m}\left({P5._lin(1, -a0)}\right){'+' if y0 >= 0 else '-'}{abs(y0)} = {tex(tangent)}\)."
+             ).replace(r'\left(x\right)', 'x')
+        record('m67_fr3_tangent', form='parallel', fn=key(f), m=m, k=k)
+        return practice(q, s, "Find where f′(x) equals the slope of the line, then the tangent there.", 1, key(tangent),
+                        atype='expression', fmt='e.g. y = 4x − 3', answer_slips=_slips((key(m * X + k), 'k67.tangent_is_the_line')))
     while True:
         if tier == F_:
             f = X ** 2 + random.randint(-6, 6) * X + random.randint(-5, 5)
@@ -98,9 +131,8 @@ def fr3_tangent(tier):
          rf"Write it as \(y = mx+p\).")
     s = (rf"\(f^{{\prime}}(x) = {_poly_tex(sp.diff(f, X))}\), so the slope is \(m = f^{{\prime}}({a0}) = {tex(m)}\), and the "
          rf"point is \(\left({a0},\,{tex(y0)}\right)\). "
-         + chain(r"y", (rf"{_coef(m)}\left({P5._lin(1, -a0)}\right)" if a0 else rf"{_coef(m)}x")
-                 + rf"{'+' if y0 >= 0 else '-'}{tex(abs(y0))}",
-                 tex(tangent)) + '.')
+         + (chain(r"y", rf"{_coef(m)}\left({P5._lin(1, -a0)}\right)" + rf"{'+' if y0 >= 0 else '-'}{tex(abs(y0))}",
+                  tex(tangent)) if a0 else rf"\(y = {tex(tangent)}\)") + '.')       # at a = 0 the line is already y = mx + p
     record('m67_fr3_tangent', fn=key(f), a=a0)
     return practice(q, s, "y = f′(a)(x − a) + f(a).", 1, key(tangent), atype='expression', fmt='e.g. y = 4x − 3',
                     answer_slips=_slips((key(sp.expand(m * (X - a0))) if y0 != 0 else None, 'k67.tangent_point_forgotten')))
@@ -108,8 +140,20 @@ def fr3_tangent(tier):
 
 @practice_kind('K208')
 def fr3_extremum(tier):
+    if tier == D_:
+        # a quartic: three stationary points, the two minima at the same height
+        a, c = random.choice((1, 2)), random.randint(-6, 12)
+        f = X ** 4 - 2 * a * a * X ** 2 + c
+        value = c - a ** 4
+        q = rf"Find the local minimum value of \(f(x) = {_poly_tex(f)}\)."
+        s = (rf"\(f^{{\prime}}(x) = 4x^3-{4 * a * a}x = 4x(x-{a})(x+{a})\) is 0 at \(x = -{a}\), \(0\) and \({a}\), with signs "
+             rf"\(-\), \(+\), \(-\), \(+\): local minima at \(x = \pm {a}\) and a local maximum at \(x = 0\). The local minimum value "
+             rf"is \(f({a}) = f(-{a}) = {value}\).")
+        record('m67_fr3_extremum', form='quartic', want='minimum', a=a, c=c, derived=('a',))
+        return practice(q, s, "Solve f′(x) = 0, decide the nature with the signs of f′, then work out f there.", 1, str(value),
+                        atype='number', answer_slips=_slips((str(c), 'k67.extremum_max_min'), (str(a), 'k67.extremum_x_not_value')))
     while True:
-        lead = 1 if tier == F_ else (random.choice((1, -1)) if tier == I_ else random.choice((2, -1, -2)))
+        lead = 1 if tier == F_ else random.choice((1, -1))
         f, r, s_, _c = _cubic_rs(lead)
         want = random.choice(('maximum', 'minimum'))
         x_max, x_min = (r, s_) if lead > 0 else (s_, r)
@@ -233,7 +277,7 @@ def ex3_compare_growth(tier):
     s = (rf"Between the two meeting points \({P}\) is above \({E}\); after \(x\approx {x2}\) the exponential is above for "
          rf"good: \(e^{{x}}\) grows faster than any power of \(x\) in the long run. Answer: <strong>{letter}</strong>")
     record('m67_ex3_compare', n=n, x1=x1, x2=x2)
-    return q, s, 'In the long run eˣ is above any power xⁿ.', 1, o, letter
+    return q, s, 'Test one value of x between the two meeting points, and one beyond the second.', 1, o, letter
 
 
 # =====================================================================================================================
@@ -407,7 +451,7 @@ def em3_growth_factor(tier):
         q = (rf"A population is \({model}\) after \(t\) years. By what percentage does it change {span}? Give a negative "
              rf"answer for a decrease, to 3 significant figures.")
         s = (rf"{'Each year' if n == 1 else f'Every {n} years'} multiplies \(P\) by \(e^{{{_dec(a * n)}}}\approx "
-             rf"{sig3(factor)}\): a change of \(\left(e^{{{_dec(a * n)}}}-1\right)\times 100\approx {sig3(value)}\) %.")
+             rf"{factor:.4f}\): a change of \(\left(e^{{{_dec(a * n)}}}-1\right)\times 100\approx {sig3(value)}\) %.")
         slip = ((_gdc(float(a) * 100)[0], 'k67.rate_as_factor') if n == 1 else
                 (_gdc(n * (math.exp(float(a)) - 1) * 100)[0], 'k67.percent_added'))
     k_, _ = _gdc(value)
@@ -503,9 +547,9 @@ def em3_change_rate(tier):
 # 3p_area_approximation
 # =====================================================================================================================
 
-_OU_FUNCS = {
-    'sq1': (X ** 2 + 1, 0, 3, True), 'cube': (X ** 3, 0, 2, True), 'sq2x': (X ** 2 + 2 * X, 0, 3, True),
-    'ten_minus': (10 - X ** 2, 0, 3, False), 'recip': (12 / X, 1, 4, False), 'nine_minus': (9 - X ** 2, 0, 2, False),
+_OU_FUNCS = {                                  # intervals of length 6, so that n × h = 6 with whole n and h
+    'sq1': (X ** 2 + 1, 0, 6, True), 'cube': (X ** 3, 0, 6, True), 'sq2x': (X ** 2 + 2 * X, 0, 6, True),
+    'forty_minus': (40 - X ** 2, 0, 6, False), 'recip': (12 / X, 1, 7, False), 'fifty_minus': (50 - X ** 2, 0, 6, False),
 }
 _OU = ('Too small; with a smaller h it gets closer to the area', 'Too big; with a smaller h it gets closer to the area',
        'Too small; with a smaller h it gets further from the area', 'Too big; with a smaller h it gets further from the area')
@@ -515,12 +559,12 @@ _OU = ('Too small; with a smaller h it gets closer to the area', 'Too big; with 
 def aa_over_under(tier):
     name = random.choice(tuple(_OU_FUNCS))
     f, a, b, up = _OU_FUNCS[name]
-    rule = 'left' if tier == F_ else random.choice(('left', 'right'))
-    n = random.choice((3, 4, 6)) if (b - a) % 3 == 0 else 4
+    rule = 'left' if tier == F_ else 'right'
+    n = random.choice((2, 3, 6))
     h = F(b - a, n)
     big = (not up) if rule == 'left' else up
     right = _OU[1] if big else _OU[0]
-    notes = {t: ('k67.narrower_strips' if t.startswith('Too big' if big else 'Too small') else 'k67.estimate_side')
+    notes = {t: ('k67.narrower_strips' if t.startswith('Too big' if big else 'Too small') else 'k67.rect_side')
              for t in _OU if t != right}
     o, letter = _fixed_options(list(_OU), right, notes)
     q = (rf"The area under the graph of \(f(x) = {tex(f)}\) from \(x = {a}\) to \(x = {b}\) is estimated with "
@@ -572,8 +616,9 @@ def aa_table(tier):
                  (_num_key(2 * value), 'k67.trapezium_no_half')]
     q = f"{intro.format(h=h)} Estimate {what} over the first {n * h} {t_head.rsplit('(', 1)[1].rstrip(')')}, with {how}.{table}"
     record('m67_aa_table', h=h, vs=','.join(map(str, vs)), rule=rule)
-    return practice(q, s, "The total is the area under the rate graph: width × heights.", 1, _num_key(value),
-                    atype='fraction', answer_slips=_slips(*slips))
+    hint = ("The total is the area under the rate graph: width × heights." if rule == 'left' else
+            "The total is the area under the rate graph: h/2 × (first + 2 × the inner values + last).")
+    return practice(q, s, hint, 1, _num_key(value), atype='fraction', answer_slips=_slips(*slips))
 
 
 # =====================================================================================================================
@@ -638,7 +683,7 @@ def in3_area_between(tier):
     record('m67_in3_between', fn=key(f), gn=key(g))
     wrong_ends = _F(sp.integrate(diff, (X, 0, r2))) if r1 < 0 < r2 else None
     return practice(q, s, "Solve f(x) = g(x) for the ends, then integrate top minus bottom.", 1, _num_key(area),
-                    atype='fraction', answer_slips=_slips((_num_key(-area), 'k67.area_signed'),
+                    atype='fraction', answer_slips=_slips((_num_key(-area), 'k67.area_between_order'),
                                                           (_num_key(wrong_ends) if wrong_ends not in (None, area) else None,
                                                            'k67.area_wrong_ends')))
 
@@ -672,7 +717,7 @@ def in3_gdc_setup(tier):
             area = _num_int(sp.Abs(f), lo, hi)
             opts = {_int_opt(lo, hi, ABS_F): area, _int_opt(lo, hi, F_X): _num_int(f, lo, hi),
                     _int_opt(-r, r, ABS_F): _num_int(sp.Abs(f), -r, r), _int_opt(lo, r, F_X): _num_int(f, lo, r)}
-            notes = {_int_opt(lo, hi, F_X): 'k67.area_signed', _int_opt(-r, r, ABS_F): 'k67.area_wrong_ends',
+            notes = {_int_opt(lo, hi, F_X): 'k67.area_signed', _int_opt(-r, r, ABS_F): 'k67.area_given_ends',
                      _int_opt(lo, r, F_X): 'k67.area_part_missed'}
             right = _int_opt(lo, hi, ABS_F)
             where = rf"the graph of \(f(x) = {tex(f)}\) and the \(x\)-axis, from \(x = {lo}\) to \(x = {hi}\)"
@@ -687,7 +732,7 @@ def in3_gdc_setup(tier):
             area = _num_int(sp.Abs(h), x1, x2)
             right = _int_opt(x1, x2, ABS_FG)
             notes = {_int_opt(x1, x2, ABS_F): 'k67.area_one_graph', _int_opt(0, x2, ABS_FG): 'k67.area_wrong_ends',
-                     _int_opt(x1, x2, FG): 'k67.area_signed'}
+                     _int_opt(x1, x2, FG): 'k67.area_between_order'}
             opts = {right: area, _int_opt(x1, x2, ABS_F): _num_int(sp.Abs(f), x1, x2),
                     _int_opt(0, x2, ABS_FG): _num_int(sp.Abs(h), 0, x2), _int_opt(x1, x2, FG): _num_int(h, x1, x2)}
             where = (rf"the graphs of \(f(x) = {tex(f)}\) and \(g(x) = {tex(g)}\), which meet at \(x = {x1}\) and "
@@ -701,7 +746,7 @@ def in3_gdc_setup(tier):
             h = f - g
             area = _num_int(sp.Abs(h), x1, x3)
             right = _int_opt(x1, x3, ABS_FG)
-            notes = {_int_opt(x1, x3, FG): 'k67.area_signed', _int_opt(x1, x2, ABS_FG): 'k67.area_part_missed',
+            notes = {_int_opt(x1, x3, FG): 'k67.area_between_order', _int_opt(x1, x2, ABS_FG): 'k67.area_part_missed',
                      _int_opt(x1, x3, ABS_F): 'k67.area_one_graph'}
             opts = {right: area, _int_opt(x1, x3, FG): _num_int(h, x1, x3), _int_opt(x1, x2, ABS_FG): _num_int(sp.Abs(h), x1, x2),
                     _int_opt(x1, x3, ABS_F): _num_int(sp.Abs(f), x1, x3)}
@@ -771,7 +816,8 @@ def ia_arc_gdc(tier):
     d = sp.diff(f, X)
     L = float(sp.Integral(sp.sqrt(1 + d ** 2), (X, a, b)).evalf(30))
     k_, text = _gdc(L)
-    q = rf"Find the length of the graph of \(f(x) = {f_tex}\) from \(x = {a}\) to \(x = {b}\), to 3 significant figures."
+    q = (rf"Use \(L = \displaystyle\int_a^b\sqrt{{1+f^{{\prime}}(x)^2}}\,dx\) to find the length of the graph of "
+         rf"\(f(x) = {f_tex}\) from \(x = {a}\) to \(x = {b}\), to 3 significant figures.")
     s = (rf"\(f^{{\prime}}(x) = {tex(d)}\), so \(L = \displaystyle\int_{{{a}}}^{{{b}}}\sqrt{{1+\left({tex(d)}\right)^2}}\,dx"
          rf"\approx {text}\) with the GDC.")
     record('m67_ia_arc_gdc', fn=key(f), a=a, b=b)

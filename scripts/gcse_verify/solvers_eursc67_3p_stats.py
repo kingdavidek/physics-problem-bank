@@ -610,10 +610,10 @@ def error_of(text):
     t = core.norm_text(plain(str(text)))
     if 'no error' in t:
         return 0
-    m = re.search(r'type ([12]) error', t)
+    m = re.search(r'type (ii|i|[12]) error', t)          # the syllabus writes type I and type II
     if not m:
         raise core.Cannot(f'not an error: {text!r}')
-    return int(m.group(1))
+    return {'i': 1, 'ii': 2}.get(m.group(1)) or int(m.group(1))
 
 
 @solver('m67_te_which')
@@ -704,3 +704,15 @@ def _slip_crit2_half(i):
 @typed_slip('k67.inverse_area_above', 'm67_te_mean_crit2')
 def _slip_crit2_lower(i):
     return [_crit2(i, area=float(fr(i['level'])) / 200)]
+
+
+@solver('m67_c3_binom_sd')
+def _c3_binom_sd(n, p):
+    p = fr(p)
+    return [approx_sf(math.sqrt(int(n) * p * (1 - p)), 3)]
+
+
+@typed_slip('k67.sd_no_root', 'm67_c3_binom_sd')
+def _slip_c3_binom_sd(i):
+    p = fr(i['p'])
+    return [float(int(i['n']) * p * (1 - p))]

@@ -132,6 +132,10 @@ def lm6_factor(tier):
 
 @practice_kind('K358')
 def lm6_one_sided(tier):
+    if tier == D_:
+        return _one_sided_fraction()
+    if tier == I_:
+        return _one_sided_find_k()
     while True:
         a = random.randint(-3, 3)
         m1, c1, m2, c2 = random.choice(NONUNIT), random.randint(-6, 6), random.choice(NONUNIT), random.randint(-6, 6)
@@ -154,6 +158,51 @@ def lm6_one_sided(tier):
     record('m67_s6_lim_side', **rec, derived=('sq',))
     return practice(q, s, 'A limit from the left uses the formula for x < a; from the right, the one for x ≥ a.', 1,
                     key(want), atype='limit', fmt=_LIM_FMT, answer_slips=_slips((key(other), 'k67.limit_wrong_piece')))
+
+
+def _one_sided_find_k():
+    """Backwards: the number k in the right-hand piece that makes the two one-sided limits equal."""
+    while True:
+        a = random.randint(-3, 3)
+        c1, m2 = random.randint(-6, 6), random.choice(NONUNIT)
+        lv = a * a + c1
+        k = lv - m2 * a
+        if k and k != lv:
+            break
+    q = (rf"\(f(x) = \begin{{cases}} {tex(X ** 2 + c1)} & \text{{if }} x < {a}\\ {tex(m2 * X)}+k & \text{{if }} "
+         rf"x\geq {a}\end{{cases}}\), where \(k\) is a number. Find \(k\) so that \(\lim\limits_{{x\to {a}}} f(x)\) "
+         rf"exists.")
+    rt = 'k' if m2 * a == 0 else f'{m2 * a}+k'
+    s = (rf"From the left: \({_at(a, '-')} f(x) = {par_(a)}^2{c1:+d} = {lv}\). From the right: "
+         rf"\({_at(a, '+')} f(x) = {m2}\times {par_(a)}+k = {rt}\). The limit exists when the two are equal: "
+         rf"\({rt} = {lv}\), so \(k = {k}\).").replace('+0 =', ' =')
+    record('m67_s6_lim_side', form='k', a=a, c1=c1, m2=m2)
+    return practice(q, s, 'Work out the limit from each side (with k in one of them), then make them equal.', 2,
+                    key(sp.Integer(k)), atype='limit', fmt=_LIM_FMT,
+                    answer_slips=_slips((key(sp.Integer(lv)), 'k67.limit_k_term_dropped')))
+
+
+def _one_sided_fraction():
+    """The piece on the left is a fraction that gives 0/0 at a: factorise and cancel before putting x = a in."""
+    while True:
+        a = random.randint(-3, 3)
+        r = random.choice([v for v in range(-4, 5) if v != a])
+        m2, c2 = random.choice(NONUNIT), random.randint(-6, 6)
+        lv, rv = a - r, m2 * a + c2
+        if lv != rv and lv != 1:
+            break
+    top = sp.expand((X - a) * (X - r))
+    right = m2 * X + c2
+    q = (rf"\(f(x) = \begin{{cases}} \dfrac{{{tex(top)}}}{{{tex(X - a)}}} & \text{{if }} x < {a}\\ {tex(right)} & "
+         rf"\text{{if }} x\geq {a}\end{{cases}}\). Find \({_at(a, '-')} f(x)\).")
+    s = (rf"From the left, \(x < {a}\), so use the fraction. Putting \(x = {a}\) in gives \(\dfrac{{0}}{{0}}\), so "
+         rf"factorise the top first: \({tex(top)} = ({tex(X - a)})({tex(X - r)})\). Cancel \({tex(X - a)}\): for "
+         rf"\(x < {a}\), \(f(x) = {tex(X - r)}\). Put \(x = {a}\) in: the limit is \({lv}\). "
+         rf"(From the right the limit is \({tex(right.subs(X, a))}\), so the limit at \({a}\) itself does not exist.)")
+    record('m67_s6_lim_side', form='frac', a=a, r=r, m2=m2, c2=c2, side='-', derived=('r',))
+    return practice(q, s, 'From the left, use the formula for x < a. If it gives 0/0, factorise and cancel first.', 2,
+                    key(sp.Integer(lv)), atype='limit', fmt=_LIM_FMT,
+                    answer_slips=_slips((key(sp.Integer(rv)), 'k67.limit_wrong_piece'), ('1', 'k67.zero_over_zero_one')))
 
 
 @practice_kind('K359')
@@ -209,7 +258,9 @@ def lm6_infinity(tier):
             f, rec = (a * X + b) / (c * X ** 2 + d), {'form': 'low', 'a': a, 'b': b, 'c': c, 'd': d}
             slips = [(frac_key(F(a, c)), 'k67.limit_degree_ratio')]
         else:
-            f, rec = (a * X ** 2 + b * X) / (c * X ** 2 + d), {'form': 'equal', 'a': a, 'b': b, 'c': c, 'd': d}
+            while F(a, c) == F(b, d):
+                b = random.randint(-9, 9)
+            f, rec = (a * X ** 2 + b) / (c * X ** 2 + d), {'form': 'equal', 'a': a, 'b': b, 'c': c, 'd': d}
             slips = [(frac_key(F(b, d)) if b else None, 'k67.limit_constant_ratio')]
     else:
         end = -sp.oo
@@ -231,7 +282,7 @@ def lm6_infinity(tier):
 @practice_kind('K361')
 def lm6_endpoint(tier):
     c = random.randint(-4, 4)
-    form = random.choice(('inv', 'quot', 'root'))
+    form = random.choice(('inv', 'root')) if tier == I_ else 'quot'
     if form == 'inv':
         k = random.choice(NONUNIT)
         f, side, rec = k / sp.sqrt(X - c), '+', {'form': form, 'k': k, 'c': c}
@@ -251,8 +302,20 @@ def lm6_endpoint(tier):
     k_, t_ = _lim(v)
     q = (rf"\(f(x) = {tex(f)}\) is defined for \({dom}\). Find the limit of \(f\) at the end point of its domain, "
          rf"\({_at(c, side)} f(x)\).")
-    s = (rf"The domain stops at \(x = {c}\) (where the root is 0), so approach \({c}\) from inside the domain only. "
-         rf"The root tends to 0 (and is positive), so the limit is \({t_}\).")
+    start = (rf"The domain stops at \(x = {c}\) (where the root is 0), so approach \({c}\) from inside the domain "
+             rf"only, from the {'right' if side == '+' else 'left'}. ")
+    if form == 'inv':
+        s = start + (rf"The root tends to 0 and stays positive, so \({k}\) is divided by a small positive number: "
+                     rf"the limit is \({t_}\).")
+    elif form == 'root':
+        s = start + (rf"Nothing is divided by the root here, so put \(x = {c}\) in: the root is 0, and the limit is "
+                     rf"\(({c}{p:+d})\times 0{q_:+d} = {t_}\).").replace('+0 =', ' =')
+    else:
+        top = c + p
+        s = start + (rf"The top tends to \({c}{p:+d} = {top}\), which is {'negative' if top < 0 else 'positive'}. "
+                     rf"The bottom \(\sqrt{{{tex(c - X)}}}\) tends to 0 and stays positive. A "
+                     rf"{'negative' if top < 0 else 'positive'} number divided by a small positive number: the limit "
+                     rf"is \({t_}\).")
     record('m67_s6_lim_end', **rec)
     slips = [('-oo' if k_ == 'oo' else 'oo', 'k67.limit_side')] if k_ in ('oo', '-oo') else []
     return practice(q, s, 'Approach the end point from inside the domain: the root tends to 0 and stays positive.', 2, k_,
@@ -265,9 +328,13 @@ _METHODS = ('Put the value in', 'Factorise and cancel', 'Check the sign of the b
 
 @mcq_kind('K362')
 def lm6_method(tier):
-    form = random.choice(('sub', 'factor', 'sign', 'inf'))
+    form = random.choice(('sub', 'factor') if tier == F_ else ('sign', 'inf', 'factor_tri'))
     a = random.choice([v for v in range(-5, 6) if v])
-    if form == 'sub':
+    if form == 'factor_tri':
+        r = random.choice([v for v in range(-5, 6) if v not in (a, -a)])
+        top, bot, at = sp.expand((X - a) * (X - r)), X - a, a
+        form = 'factor'
+    elif form == 'sub':
         while True:
             p, q_ = random.randint(-9, 9), random.randint(-6, 6)
             if a + q_:
@@ -311,7 +378,7 @@ def dv6_average_rate(tier):
     rate = F(int(sp.nsimplify((fb - fa) / _q(h)).p), int(sp.nsimplify((fb - fa) / _q(h)).q))
     b = F(a) + h
     q = (rf"\(f(x) = {tex(f)}\). Find the average rate of change of \(f\) from \(x = {a}\) to \(x = {_num_tex(b)}\) "
-         rf"(the slope of the line \(PQ\)).")
+         rf"(the slope of the chord between these two points of the graph).")
     s = (rf"\(f({a}) = {_num_tex(F(int(fa)))}\) and \(f({_num_tex(b)}) = {_num_tex(F(int(sp.fraction(fb)[0]), int(sp.fraction(fb)[1])))}\). "
          rf"The slope is \(\dfrac{{f({_num_tex(b)})-f({a})}}{{{_num_tex(b)}-{par_(a)}}} = {_num_tex(rate)}\).")
     record('m67_s6_avg_rate', p=p, q=q_, r=r, a=a, b=_num_key(b), derived=('b',))
@@ -384,15 +451,17 @@ def dv6_tangent(tier):
 @mcq_kind('K367')
 def dv6_read_fprime(tier):
     k = random.choice((1, -1))
-    r = random.randint(-3, 1)
-    s_ = r + random.randint(2, 3)
-    fp = k * (X - r) * (X - s_)
+    line = tier == F_                       # foundational: f is a parabola, so f′ is a straight line
+    r = random.randint(-2, 2) if line else random.randint(-3, 1)
+    s_ = None if line else r + random.randint(2, 3)
+    fp = k * (X - r) if line else k * (X - r) * (X - s_)
     f = sp.integrate(fp, X)
     f = f - (f.subs(X, 0)) + random.choice((-1, 0, 1))
-    cands = {'fp': fp, 'neg': -fp, 'shift': k * (X - r - 1) * (X - s_ - 1), 'f': f}
+    shift = k * (X - r - 1) if line else k * (X - r - 1) * (X - s_ - 1)
+    cands = {'fp': fp, 'neg': -fp, 'shift': shift, 'f': f}
     order = _shuffled(list(cands))
     panels = [[sample(sp.lambdify(X, cands[n]), -4, 4, 160)] for n in order]
-    fy = [y for _, y in sample(sp.lambdify(X, f), r - 1.2, s_ + 1.2, 160)]      # the scale shows the turning points
+    fy = [y for _, y in sample(sp.lambdify(X, f), r - 2.5 if line else r - 1.2, r + 2.5 if line else s_ + 1.2, 160)]
     lo, hi = max(math.floor(min(fy)) - 1, -12), min(math.ceil(max(fy)) + 1, 12)
     step = 1 if hi - lo <= 12 else 2
     lo, hi = lo - lo % step, hi + (-hi) % step
@@ -404,13 +473,21 @@ def dv6_read_fprime(tier):
              labels[order.index('f')]: 'k67.fprime_is_f'}
     o, letter = _fixed_options(labels, right, notes)
     q = f"The graph of \\(f\\) is drawn first. Which of the graphs 1 to 4 is the graph of \\(f'\\)?{svg}{opts_svg}"
-    if k < 0:
+    if line:
+        way = ('decreases and then increases', 'negative before', 'positive after', 'up') if k > 0 else \
+            ('increases and then decreases', 'positive before', 'negative after', 'down')
+        s = (rf"\(f\) turns once, at \(x = {r}\), so \(f'({r}) = 0\). \(f\) {way[0]}, so \(f'\) is {way[1]} "
+             rf"\(x = {r}\) and {way[2]} it: a straight line going {way[3]} through \(({r},\,0)\). That is {right}. "
+             f"Answer: <strong>{letter}</strong>")
+    elif k < 0:
         s = (rf"\(f\) turns at \(x = {r}\) and \(x = {s_}\), so \(f'\) is 0 there. \(f\) increases between them, so \(f'\) is "
              rf"positive there, and negative outside. That is {right}. Answer: <strong>{letter}</strong>")
     else:
         s = (rf"\(f\) turns at \(x = {r}\) and \(x = {s_}\), so \(f'\) is 0 there. \(f\) decreases between them, so \(f'\) is "
              rf"negative there, and positive outside. That is {right}. Answer: <strong>{letter}</strong>")
-    rec = {'k': k, 'r': r, 's': s_, 'c': int(f.subs(X, 0))}
+    rec = {'k': k, 'r': r, 'c': int(f.subs(X, 0))}
+    if not line:
+        rec['s'] = s_
     rec.update({f'p{i}': key(cands[n]) for i, n in enumerate(order)})
     record('m67_s6_read_fprime', **rec, derived=tuple(rec))
     return q, s, "f′ is 0 where f turns, positive where f increases and negative where f decreases.", 1, o, letter
@@ -467,8 +544,10 @@ def dr6_product(tier):
     fp = sp.diff(u, X) * v + u * sp.diff(v, X)
     f_tex = rf"({tex(u)})({tex(v)})" if tier != D_ else tex(u * v)
     q = rf"Differentiate \(f(x) = {f_tex}\) with the product rule."
+    uv_ = rf"\left({tex(sp.diff(u, X))}\right)\left({tex(v)}\right)+\left({tex(u)}\right)\left({tex(sp.diff(v, X))}\right)"
+    simple = tex(sp.expand(fp)) if tier != D_ else tex(fp)
     s = (rf"\(u = {tex(u)}\), \(u' = {tex(sp.diff(u, X))}\); \(v = {tex(v)}\), \(v' = {tex(sp.diff(v, X))}\). "
-         rf"\(f'(x) = u'v+uv'\) \(= {tex(fp)}\).")
+         rf"\(f'(x) = u'v+uv'\) \(= {uv_}\) \(= {simple}\).")
     record('m67_s6_product', u=key(u), v=key(v))
     slips = [(key(sp.expand(sp.diff(u, X) * sp.diff(v, X))), 'k67.product_rule_one_term')]
     return _deriv_practice(q, s, '(uv)′ = u′v + uv′.', 2, fp, slips)
@@ -498,7 +577,10 @@ def dr6_quotient(tier):
     top = sp.expand(sp.diff(u, X) * v - u * sp.diff(v, X))
     q = rf"Differentiate \(f(x) = \dfrac{{{tex(u)}}}{{{tex(v)}}}\) with the quotient rule."
     s = (rf"\(u = {tex(u)}\), \(u' = {tex(sp.diff(u, X))}\); \(v = {tex(v)}\), \(v' = {tex(sp.diff(v, X))}\). "
-         rf"\(f'(x) = \dfrac{{u'v-uv'}}{{v^2}} = \dfrac{{{tex(top)}}}{{({tex(v)})^2}}\).")
+         rf"\(f'(x) = \dfrac{{u'v-uv'}}{{v^2}} = \dfrac{{{tex(top)}}}{{({tex(v)})^2}}\)"
+         + (rf" \(= {tex(sp.factor(sp.cancel(fp)))}\)." if tier == F_ and sp.gcd(sp.Poly(top, X).content(),
+                                                                                   sp.Poly(v, X).content() ** 2) != 1
+            else "."))
     record('m67_s6_quotient', u=key(u), v=key(v))
     slips = [(key((u * sp.diff(v, X) - sp.diff(u, X) * v) / v ** 2), 'k67.quotient_rule_sign')]
     return _deriv_practice(q, s, '(u/v)′ = (u′v − uv′)/v²: the derivative of the top comes first.', 2, fp, slips,
@@ -543,7 +625,7 @@ def dr6_trig(tier):
         slips = [(key(k * sp.cos(X) + m * sp.sin(X)), 'k67.trig_cos_sign')]
     else:
         a, b = random.choice((2, 3, 4, 5, 6)), random.randint(-4, 4)
-        fn = sp.sin if tier == I_ else random.choice((sp.sin, sp.cos))
+        fn = sp.sin if tier == I_ else sp.cos
         f = k * fn(a * X + b)
         slips = [(key(sp.diff(k * fn(X), X).subs(X, a * X + b)), 'k67.chain_forgot_inner')]
         if fn == sp.cos:
@@ -573,9 +655,23 @@ def _rule_pool():
     ]
 
 
+def _rule_pool_hidden():
+    """A second rule hides inside (x·sin(2x), sin(2x)/(x + b), (x² + sin x)ⁿ, xⁿ sin x + ax²): only the last step
+    counts."""
+    a, b, n = random.choice((2, 3, 4)), random.randint(1, 7), random.choice((2, 3, 4))
+    return [
+        ('product', f'x*sin({a}*x)', rf'x\sin({a}x)'), ('product', f'x*(x^2+{b})^{n}', rf'x(x^2+{b})^{n}'),
+        ('quotient', f'sin({a}*x)/(x+{b})', rf'\dfrac{{\sin({a}x)}}{{x+{b}}}'),
+        ('quotient', f'cos(x)/(x^2+{b})', rf'\dfrac{{\cos x}}{{x^2+{b}}}'),
+        ('chain', f'sin(x)^{n}', rf'\sin^{n}x'), ('chain', f'(x^2+sin(x))^{n}', rf'(x^2+\sin x)^{n}'),
+        ('chain', f'cos(x^2+{b})', rf'\cos(x^2+{b})'),
+        ('sum', f'x^{n}*sin(x)+{a}*x^2', rf'x^{n}\sin x+{a}x^2'), ('sum', f'sin({a}*x)+x^2', rf'\sin({a}x)+x^2'),
+    ]
+
+
 @mcq_kind('K375')
 def dr6_which_rule(tier):
-    form, f_key, f_tex = random.choice(_rule_pool())
+    form, f_key, f_tex = random.choice(_rule_pool() if tier == F_ else _rule_pool_hidden())
     right = _RULES[('product', 'quotient', 'chain', 'sum').index(form)]
     o, letter = _fixed_options(list(_RULES), right, {r_: 'k67.rule_last_operation' for r_ in _RULES})
     last = {'product': 'multiplying two functions', 'quotient': 'dividing one function by another',
@@ -659,9 +755,13 @@ def da6_monotone(tier):
         parts, other = (pos, neg) if want == 'increases' else (neg, pos)
         why = rf"\(f'(x) = {tex(sp.factor(sp.diff(f, X)))}\), which is 0 at \(x = {r}\) and \(x = {s_}\)"
     key_ = ' U '.join(_ivl_key(*p) for p in parts)
-    q = rf"\(f(x) = {tex(f)}\). Find where \(f\) {want}. Write the interval, or two intervals joined by U."
-    s = (rf"{why}. A sign table of \(f'\) shows that \(f'(x){'\\geq' if want == 'increases' else '\\leq'} 0\) on "
-         + r'\(' + r'\cup '.join(_ivl_tex(*p) for p in parts) + r'\)' + f": there \\(f\\) {want}.")
+    q = (rf"\(f(x) = {tex(f)}\). Find the intervals on which \(f\) {want}: write one interval, or two intervals joined "
+         rf"by U.")
+    rel_tex = r'\geq' if want == 'increases' else r'\leq'
+    s = (rf"{why}. A sign table of \(f'\) shows that \(f'(x){rel_tex} 0\) on "
+         + r'\(' + r'\cup '.join(_ivl_tex(*p) for p in parts) + r'\)' + f": \\(f\\) {want} on "
+         + (r"each of these intervals (separately, not across the gap between them)." if len(parts) > 1 else
+            r"this interval."))
     record('m67_s6_monotone_f', want_word=want, **_coeffs(f))
     slips = _slips((' U '.join(_ivl_key(*p) for p in other), 'k67.monotone_sign_swapped'))
     return practice(q, s, 'f increases where f′(x) ≥ 0 and decreases where f′(x) ≤ 0: make a sign table of f′.', 2,
@@ -684,6 +784,20 @@ def da6_extremum_value(tier):
         xe = (r if k > 0 else s_) if kind == 'maximum' else (s_ if k > 0 else r)
         why = rf"\(f'(x) = {tex(sp.factor(sp.diff(f, X)))}\) is 0 at \(x = {r}\) and \(x = {s_}\); the sign table shows the local {kind} at \(x = {xe}\)"
     val = int(f.subs(X, xe))
+    if tier == D_:
+        # backwards: the local extremum value is given, and the constant term k is unknown
+        c0 = int(f.subs(X, 0))
+        g = f - c0
+        other = s_ if xe == r else r
+        q = (rf"\(f(x) = {tex(g)}+k\), where \(k\) is a number. The local {kind} value of \(f\) is \({val}\). "
+             rf"Find \(k\).")
+        s = (rf"{why}. So \(f({xe}) = {int(g.subs(X, xe))}+k = {val}\), which gives \(k = {c0}\).")
+        rec = _coeffs(g)
+        rec.pop('p0')
+        record('m67_s6_extremum', kind_word=kind, form='k', V=val, **rec)
+        return practice(q, s, 'Find where f has its local ' + kind + ', then write f there = the value and solve for k.',
+                        3, str(c0), atype='number',
+                        answer_slips=_slips((str(val - int(g.subs(X, other))), 'k67.extremum_k_other_point')))
     q = rf"\(f(x) = {tex(f)}\). Find the local {kind} value of \(f\)."
     s = rf"{why}. The local {kind} value is \(f({xe}) = {val}\)."
     record('m67_s6_extremum', kind_word=kind, **_coeffs(f))
@@ -702,9 +816,9 @@ def da6_nature(tier):
     if tier == F_:
         form = 'quad'
     elif tier == I_:
-        form = random.choice(('quad', 'cube_turn'))
+        form = 'cube_turn'
     else:
-        form = random.choice(('cube_flat', 'quart', 'cube_turn'))
+        form = random.choice(('cube_flat', 'quart'))
     if form == 'quad':
         f = sp.expand(a * (X - c) ** 2 + d)
     elif form == 'cube_turn':
@@ -740,7 +854,25 @@ def da6_nature(tier):
 
 @practice_kind('K382')
 def da6_inflexion(tier):
-    a = random.choice((1, -1, 2)) if tier == I_ else random.choice((1, -1, 2, -2, 3))
+    if tier == D_:
+        # difficult: f in factored form a(x − p)²(x − q): expand (or use the product rule) first
+        while True:
+            a = random.choice((1, -1, 2))
+            p, q0 = random.randint(-3, 3), random.randint(-4, 4)
+            if p != q0 and (2 * p + q0) % 3 == 0:
+                break
+        f = sp.expand(a * (X - p) ** 2 * (X - q0))
+        x0 = (2 * p + q0) // 3
+        y0 = int(f.subs(X, x0))
+        shown = ('' if a == 1 else '-' if a == -1 else str(a)) + rf"({tex(X - p)})^2({tex(X - q0)})"
+        q = rf"Find the point of inflexion of the graph of \(f(x) = {shown}\)."
+        s = (rf"Expand first: \(f(x) = {tex(f)}\). Then \(f''(x) = {tex(sp.diff(f, X, 2))}\), which is 0 at "
+             rf"\(x = {x0}\) and changes sign there. \(f({x0}) = {y0}\), so the point of inflexion is \(({x0},\,{y0})\).")
+        rec = _coeffs(f)
+        record('m67_s6_inflexion', **rec, derived=tuple(rec))
+        return practice(q, s, "Expand f first; then solve f″(x) = 0, check that f″ changes sign, and work out f there.",
+                        3, f'({x0}, {y0})', atype='point', fmt='e.g. (1, −3)')
+    a = random.choice((1, -1, 2))
     x0 = random.randint(-3, 3)
     b = -3 * a * x0
     c, d = random.randint(-9, 9), random.randint(-9, 9)
@@ -796,7 +928,8 @@ def da6_optimise(tier):
         S = 3 * random.randint(3, 10)
         q = (rf"Two positive numbers \(x\) and \(y\) add up to \({S}\). Find the largest possible value of \(xy^2\).")
         xm, best = F(S, 3), F(4 * S ** 3, 27)
-        s = (rf"\(y = {S}-x\), so \(P(x) = x({S}-x)^2\) for \(0 < x < {S}\). \(P'(x) = ({S}-x)({S}-3x) = 0\) at \(x = {S // 3}\) "
+        s = (rf"\(y = {S}-x\), so \(P(x) = x({S}-x)^2\) \(= x^3-{2 * S}x^2+{S * S}x\) for \(0 < x < {S}\). "
+             rf"\(P'(x) = 3x^2-{4 * S}x+{S * S}\) \(= ({S}-x)({S}-3x) = 0\) at \(x = {S // 3}\) "
              rf"(the other root, \(x = {S}\), is not in the domain), where \(P'\) changes from + to −. The largest value is "
              rf"\(P({S // 3}) = {S // 3}\times {2 * S // 3}^2 = {_num_tex(best)}\).")
         rec = {'form': form, 'S': S}
@@ -805,7 +938,8 @@ def da6_optimise(tier):
         q = (rf"Squares of side \(x\) cm are cut from the corners of a square sheet of card of side \({a}\) cm, and the sides "
              rf"are folded up to make an open box. Find the largest possible volume of the box, in cm³.")
         xm, best = F(a, 6), F(2 * a ** 3, 27)
-        s = (rf"\(V(x) = x({a}-2x)^2\) for \(0 < x < {a // 2}\). \(V'(x) = ({a}-2x)({a}-6x) = 0\) at \(x = {a // 6}\) (the other "
+        s = (rf"\(V(x) = x({a}-2x)^2\) \(= 4x^3-{4 * a}x^2+{a * a}x\) for \(0 < x < {a // 2}\). "
+             rf"\(V'(x) = 12x^2-{8 * a}x+{a * a}\) \(= ({a}-2x)({a}-6x) = 0\) at \(x = {a // 6}\) (the other "
              rf"root is not in the domain), where \(V'\) changes from + to −. The largest volume is "
              rf"\(V({a // 6}) = {a // 6}\times {a - a // 3}^2 = {_num_tex(best)}\) cm³.")
         rec = {'form': form, 'a': a}
@@ -862,13 +996,29 @@ def da6_count_solutions(tier):
     count = 3 if m < K < M else 2 if K in (M, m) else 1
     rows = [['\\(x\\)', '\\(-\\infty\\)', '', f'\\({r}\\)', '', f'\\({s_}\\)', '', '\\(+\\infty\\)'],
             ["\\(f(x)\\)", '\\(-\\infty\\)', '↗', f'\\({M}\\)', '↘', f'\\({m}\\)', '↗', '\\(+\\infty\\)']]
-    q = (rf"The table of variations of a function \(f\) defined on \(\mathbb{{R}}\) is shown. How many solutions does the "
-         rf"equation \(f(x) = {K}\) have?{table_html(rows)}")
-    s = (rf"Check each part where \(f\) only increases or only decreases: \(]-\infty,\,{r}]\) (from \(-\infty\) to \({M}\)), "
+    if tier == D_:
+        # from the formula: the pupil builds the table of variations first
+        q = rf"\(f(x) = {tex(f)}\). How many solutions does the equation \(f(x) = {K}\) have?"
+        first = (rf"\(f'(x) = {tex(sp.factor(sp.diff(f, X)))}\) is 0 at \(x = {r}\) and \(x = {s_}\): \(f\) increases, "
+                 rf"then decreases, then increases, with \(f({r}) = {M}\) and \(f({s_}) = {m}\). ")
+    else:
+        q = (rf"The table of variations of a function \(f\) defined on \(\mathbb{{R}}\) is shown. How many solutions "
+             rf"does the equation \(f(x) = {K}\) have?"
+             + table_html(rows).replace('padding:4px 12px;', 'padding:4px 7px;'))      # eight columns fit 390 px
+        first = ''
+    s = first + (rf"Check each part where \(f\) only increases or only decreases: \(]-\infty,\,{r}]\) (from \(-\infty\) to \({M}\)), "
          rf"\([{r},\,{s_}]\) (from \({M}\) down to \({m}\)) and \([{s_},\,+\infty[\) (from \({m}\) to \(+\infty\)). "
          rf"\({K}\) is reached {count} time{'s' if count > 1 else ''}"
-         + (" (a value at a turning point is reached once there, and once more on the other side)" if count == 2 else '')
+         + ((rf" (\({K}\) is the local maximum, reached at \(x = {r}\), and once more on \([{s_},\,+\infty[\))" if K == M else
+             rf" (\({K}\) is the local minimum, reached at \(x = {s_}\), and once more on \(]-\infty,\,{r}]\))")
+            if count == 2 else '')
          + f", so there {'is' if count == 1 else 'are'} {count} solution{'s' if count > 1 else ''}.")
+    if tier == D_:
+        record('m67_s6_count', form='formula', K=K, **_coeffs(f))
+        return practice(q, s, "Make the table of variations from f′ first. Then, in each part where f only increases or "
+                        "only decreases, check whether the number is between the values at its two ends.", 3,
+                        str(count), atype='number', answer_slips=_slips(('2', 'k67.count_turning_points')) if count != 2
+                        else [])
     record('m67_s6_count', r=r, s=s_, M=M, m=m, K=K)
     return practice(q, s, 'In each part where f only increases or only decreases, check whether k is between the values '
                     'at its two ends.', 2, str(count), atype='number')
@@ -889,9 +1039,9 @@ def _exp_tex(b, k):
 @mcq_kind('K389')
 def el6_exp_graph(tier):
     b = random.choice(('2', '3', 'e', '1/2', '1/3'))
-    k = random.choice((-2, -1, 1, 2)) if tier == I_ or random.random() < 0.5 else 0
+    k = random.choice((-2, -1, 1, 2)) if tier == I_ else 0         # intermediate: the asymptote is moved
     flip = {'2': '1/2', '3': '1/3', 'e': '1/2', '1/2': '2', '1/3': '3'}[b]
-    other = {'2': '3', '3': '2', 'e': '3', '1/2': '1/3', '1/3': '1/2'}[b]
+    other = {'2': '3', '3': '2', 'e': '2', '1/2': '1/3', '1/3': '1/2'}[b]   # e against 2, not 3: 2.72 is far from 2
     right = rf"\({_exp_tex(b, k)}\)"
     wrong = {rf"\({_exp_tex(flip, k)}\)": 'k67.exp_increasing', rf"\({_exp_tex(other, k)}\)": 'k67.exp_point_1',
              rf"\({_exp_tex(b, -k if k else random.choice((-1, 1)))}\)": 'k67.exp_asymptote'}
@@ -900,13 +1050,13 @@ def el6_exp_graph(tier):
     base = _BASE_VAL[b]
     fn = sp.lambdify(X, base ** X + k)
     svg = graph_svg([sample(fn, -4, 4, 200)], -4, 4, -3, 8, dashed=[('h', k)] if k else [],
-                    dots=[(0, 1 + k, True)], aria='The graph of an exponential function')
+                    dots=[(0, 1 + k, True), (1, float(base + k), True)], aria='The graph of an exponential function')
     q = f"Which equation matches the graph drawn below?{svg}"
     s = (rf"The graph {'rises' if base > 1 else 'falls'} from left to right, so the base is "
          rf"{'more than 1' if base > 1 else 'between 0 and 1'}. Its asymptote is \(y = {k}\) and it passes through "
          rf"\((0,\,{1 + k})\) and \(\left(1,\,{tex(base + k)}\right)\). So it is {right}. Answer: <strong>{letter}</strong>")
     record('m67_s6_exp_graph', base=b, k=k, derived=('k',))
-    return q, s, 'Read the asymptote, the point at x = 0 and whether the graph rises or falls.', 1, o, letter
+    return q, s, 'Read whether the graph rises or falls, its asymptote, and the points at x = 0 and x = 1.', 1, o, letter
 
 
 @practice_kind('K390')
@@ -946,7 +1096,7 @@ def el6_ln_solve(tier):
 
 @practice_kind('K391')
 def el6_log_value(tier):
-    base = '10' if tier == F_ and random.random() < 0.6 else random.choice(('10', '2'))
+    base = '10' if tier == F_ else '2'
     n = random.choice((-3, -2, -1, 2, 3, 4, 5)) if base == '10' else random.choice((-4, -3, -2, -1, 3, 4, 5, 6))
     if base == '10':
         x_tex = str(10 ** n) if n > 0 else '0.' + '0' * (-n - 1) + '1'
@@ -977,7 +1127,8 @@ def el6_log_laws(tier):
         if val != 1 and val.numerator < 1000 and len({a, b, c}) == 3:
             break
     res = sp.log(_q(val))
-    terms = rf"{'' if ka == 1 else ka}\ln {a}+{'' if kb == 1 else (r'\frac{1}{2}' if kb == F(1, 2) else kb)}\ln {b}-{'' if kc == 1 else kc}\ln {c}"
+    kb_tex = '' if kb == 1 else (r'\frac{1}{2}' if kb == F(1, 2) else kb)
+    terms = rf"{'' if ka == 1 else ka}\ln {a}+{kb_tex}\ln {b}-{'' if kc == 1 else kc}\ln {c}"
     q = rf"Write \({terms}\) as a single logarithm \(\ln q\), with \(q\) a number. Give \(\ln q\)."
     s = (r"Bring the numbers in front inside as powers (\(k\ln u = \ln u^k\)), then \(\ln u+\ln v = \ln(uv)\) and "
          rf"\(\ln u-\ln v = \ln\dfrac{{u}}{{v}}\): \({terms} = \ln {_num_tex(val) if val.denominator == 1 else frac_tex(val)}\).")
@@ -990,6 +1141,8 @@ def el6_log_laws(tier):
 
 @practice_kind('K393')
 def el6_log_equation(tier):
+    if tier == D_:
+        return _log_equation_power()
     while True:
         a, b = random.randint(-5, 6), random.randint(-5, 6)
         r1, r2 = random.sample(range(-8, 9), 2)
@@ -1014,6 +1167,32 @@ def el6_log_equation(tier):
     slips = _slips((f'{r1}, {r2}', 'k67.log_domain_reject')) if len(good) == 1 else []
     return practice(q, s, 'Find the domain first; combine the logs, solve, and reject the solutions outside the domain.', 3,
                     ', '.join(str(r) for r in good), atype='exact_list', fmt='e.g. 3 or 2, 5', answer_slips=slips)
+
+
+def _log_equation_power():
+    """2 ln(x + a) = ln(bx + c): the power rule first; the root with x + a < 0 solves the square but not the logs."""
+    while True:
+        a = random.randint(-4, 4)
+        r1, r2 = random.sample(range(-6, 7), 2)
+        b, c = 2 * a + r1 + r2, a * a - r1 * r2
+        if not 1 <= b <= 6 or not c or r1 + a == 0 or r2 + a == 0:
+            continue
+        good = [r for r in (r1, r2) if r + a > 0]
+        if good and (len(good) == 1 or random.random() < 0.3):
+            break
+    bad = [r for r in (r1, r2) if r not in good]
+    lin_a, lin_b = _lin(1, a), _lin(b, c)
+    q = rf"Solve \(2\ln({lin_a}) = \ln({lin_b})\). Give every solution, separated by commas."
+    quad = sp.expand((X + a) ** 2 - (b * X + c))
+    s = (rf"Domain: \({lin_a}>0\) and \({lin_b}>0\). Write \(2\ln({lin_a}) = \ln\big(({lin_a})^2\big)\), so "
+         rf"\(({lin_a})^2 = {lin_b}\): \({tex(quad)} = 0\), \(x = {r1}\) or \(x = {r2}\). "
+         + (rf"Reject \(x = {bad[0]}\): there \({lin_a} = {bad[0] + a}<0\), so \(\ln({lin_a})\) is not defined. "
+            if bad else '')
+         + "The solution" + (" is " if len(good) == 1 else "s are ") + ', '.join(rf"\(x = {r}\)" for r in good) + '.')
+    record('m67_s6_log_equation', form='power', a=a, b=b, c=c)
+    slips = _slips((f'{r1}, {r2}', 'k67.log_domain_reject')) if bad else []
+    return practice(q, s, 'Use 2 ln u = ln(u²) only where u > 0: find the domain first, then solve and check each root.',
+                    3, ', '.join(str(r) for r in good), atype='exact_list', fmt='e.g. 3 or 2, 5', answer_slips=slips)
 
 
 @practice_kind('K394')
@@ -1041,8 +1220,24 @@ def el6_derivative(tier):
             slip = (1 / (X ** 2 + abs(b)), 'k67.chain_forgot_inner')
     fp = sp.diff(f, X)
     q = rf"Differentiate \(f(x) = {tex(f)}\)."
-    s = (r"\((e^x)' = e^x\), \((\ln x)' = \dfrac{1}{x}\), with the product, quotient and chain rules: "
-         rf"\(f'(x) = {tex(sp.simplify(fp))}\).")
+    end = rf"\(f'(x) = {tex(sp.simplify(fp))}\)."
+    if form == 'exp':
+        s = (rf"Chain rule: \(\big(e^{{u}}\big)' = u'e^{{u}}\) with \(u = {tex(a * X)}\), \(u' = {a}\). "
+             rf"So \(f'(x) = {b}\times {par(a)}e^{{{tex(a * X)}}}\): " + end)
+    elif form == 'ln':
+        inner = abs(a) * X + abs(b)
+        s = (rf"Chain rule: \((\ln u)' = \dfrac{{u'}}{{u}}\) with \(u = {tex(inner)}\), \(u' = {abs(a)}\): " + end)
+    elif form in ('x2ex', 'xlnx'):
+        s = (rf"Product rule \((uv)' = u'v+uv'\) with \(u = {tex(u)}\), \(v = {tex(v)}\): \(u' = {tex(sp.diff(u, X))}\), "
+             rf"\(v' = {tex(sp.diff(v, X))}\). So \(f'(x) = {tex(sp.diff(u, X) * v)}+{tex(u * sp.diff(v, X))}\), that is "
+             + end)
+    elif form == 'quot':
+        s = (rf"Quotient rule \(\left(\dfrac{{u}}{{v}}\right)' = \dfrac{{u'v-uv'}}{{v^2}}\) with \(u = {tex(u)}\), "
+             rf"\(v = x\): \(u' = {tex(sp.diff(u, X))}\), \(v' = 1\). So "
+             rf"\(f'(x) = \dfrac{{{tex(sp.diff(u, X) * v)}-{tex(u)}}}{{x^2}}\), that is " + end)
+    else:
+        inner = X ** 2 + abs(b)
+        s = (rf"Chain rule: \((\ln u)' = \dfrac{{u'}}{{u}}\) with \(u = {tex(inner)}\), \(u' = 2x\): " + end)
     record('m67_s6_explog_deriv', fn=key(f))
     return practice(q, s, '(eᵘ)′ = u′eᵘ and (ln u)′ = u′/u; use the product or quotient rule where needed.', 2, key(fp),
                     atype='expression', fmt='e.g. 2xeˣ + x²eˣ', answer_slips=_slips((key(slip[0]), slip[1])))
@@ -1056,6 +1251,8 @@ def el6_model(tier):
     t = random.randint(2, 15)
     v = n0 * sp.exp(sign * sp.Rational(F(k).numerator, F(k).denominator) * t)
     words = ('grows' if sign > 0 else 'decays')
+    if tier == I_:
+        return _model_change(n0, k, sign, words)
     q = (rf"A quantity {words} as \(N(t) = {n0}e^{{{'' if sign > 0 else '-'}{k}t}}\), with \(t\) in hours. Find \(N({t})\), "
          rf"rounded to 1 decimal place.")
     s = rf"\(N({t}) = {n0}e^{{{'' if sign > 0 else '-'}{k}\times {t}}} \approx {rounded(v, 1)}\)."
@@ -1065,10 +1262,32 @@ def el6_model(tier):
                     atype='rounded', fmt='e.g. 245.8', answer_slips=_slips((rounded_key(rounded(wrong, 1)), 'k67.model_sign_k')))
 
 
+def _model_change(n0, k, sign, words):
+    """The change of N between two times: two values of the model, then the difference."""
+    t1 = random.randint(1, 8)
+    t2 = t1 + random.randint(2, 6)
+    kq = sp.Rational(F(k).numerator, F(k).denominator)
+    v1, v2 = n0 * sp.exp(sign * kq * t1), n0 * sp.exp(sign * kq * t2)
+    ch = abs(v2 - v1)
+    way = 'increase' if sign > 0 else 'decrease'
+    e_ = '' if sign > 0 else '-'
+    q = (rf"A quantity {words} as \(N(t) = {n0}e^{{{e_}{k}t}}\), with \(t\) in hours. By how much does it {way} between "
+         rf"\(t = {t1}\) and \(t = {t2}\)? Give your answer rounded to 1 decimal place.")
+    s = (rf"\(N({t1}) = {n0}e^{{{e_}{k}\times {t1}}} \approx {rounded(v1, 3)}\) and "
+         rf"\(N({t2}) = {n0}e^{{{e_}{k}\times {t2}}} \approx {rounded(v2, 3)}\). The {way} is "
+         rf"\({'N(' + str(t2) + ')-N(' + str(t1) + ')' if sign > 0 else 'N(' + str(t1) + ')-N(' + str(t2) + ')'} "
+         rf"\approx {rounded(ch, 1)}\) (round only at the end).")
+    record('m67_s6_exp_model', form='change', n0=n0, k=k, sign=sign, t1=t1, t2=t2, derived=('sign',))
+    wrong = abs(n0 * sp.exp(sign * kq * (t2 - t1)) - n0)
+    return practice(q, s, 'Work out N at both times, then subtract the smaller from the larger.', 2,
+                    rounded_key(rounded(ch, 1)), atype='rounded', fmt='e.g. 245.8',
+                    answer_slips=_slips((rounded_key(rounded(wrong, 1)), 'k67.model_time_difference')))
+
+
 @practice_kind('K396')
 def el6_find_k(tier):
     n0 = random.choice((100, 200, 400, 500, 800))
-    decay = tier == D_ and random.random() < 0.6
+    decay = tier == D_
     while True:
         n1 = random.choice((150, 250, 300, 600, 700, 900, 1200, 1500)) if not decay else random.choice((50, 80, 120, 150, 300, 350))
         t1 = random.randint(2, 6)
@@ -1148,10 +1367,24 @@ def em6_newton(tier):
     wrong = sp.Rational(x0) + f.subs(X, x0) / fp.subs(X, x0)
     q = (rf"Use Newton's method \(x_{{n+1}} = x_n-\dfrac{{f(x_n)}}{{f'(x_n)}}\) for \(f(x) = {tex(f)}\), starting at "
          rf"\(x_0 = {x0}\). Find \(x_{{{steps}}}\), to 4 decimal places.")
-    def _show(v):
-        return str(v) if v.q == 1 else rounded(v, 6).rstrip('0').rstrip('.')
-    s = (rf"\(f'(x) = {tex(fp)}\). " + ', '.join(rf"\(x_{{{i + 1}}} \approx {_show(xs[i + 1])}\)" for i in range(steps))
-         + rf", so \(x_{{{steps}}}\approx {rounded(xs[-1], 4)}\).")
+    def _eq(v):
+        """'= 2.25' for a value with a short exact decimal, '≈ 2.236068' otherwise."""
+        v = sp.Rational(v)
+        short = rounded(v, 6).rstrip('0').rstrip('.')
+        return ('= ' if sp.Rational(short) == v else r'\approx ') + short
+
+    parts = []
+    for i in range(steps):
+        xi = xs[i]
+        name = rf"x_{{{i}}}"
+        if i == 0:
+            parts.append(rf"\(f({x0}) = {f.subs(X, x0)}\) and \(f'({x0}) = {fp.subs(X, x0)}\), so "
+                         rf"\(x_1 = {x0}-\dfrac{{{f.subs(X, x0)}}}{{{fp.subs(X, x0)}}} {_eq(xs[1])}\)")
+        else:
+            parts.append(rf"\(f({name}) {_eq(f.subs(X, xi))}\) and \(f'({name}) {_eq(fp.subs(X, xi))}\), so "
+                         rf"\(x_{{{i + 1}}} {_eq(xs[i + 1])}\)")
+    s = (rf"\(f'(x) = {tex(fp)}\). " + '. Then '.join(parts)
+         + rf". To 4 decimal places, \(x_{{{steps}}}\approx {rounded(xs[-1], 4)}\).")
     record('m67_s6_newton', fn=key(f), x0=x0, steps=steps)
     slips = [(rounded_key(rounded(wrong, 4)), 'k67.newton_plus')] if steps == 1 else []
     return practice(q, s, 'Work out f(xₙ) and f′(xₙ), then xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ); repeat.', 2,
@@ -1185,8 +1418,14 @@ def em6_limits(tier):
     at = _at(end, '+') if end == 0 else _at(end)
     f_tex = rf"\left({tex(f)}\right)" if isinstance(f, sp.Add) else tex(f)
     q = rf"Find \({at}{f_tex}\). Write +∞ or −∞ if it grows without bound."
-    s = (r"Use the compared growth: \(e^x\) grows faster than any power of \(x\), and \(\ln x\) more slowly than any power "
-         rf"(\(x^n\ln x\to 0\) as \(x\to 0^+\)). The limit is \({t_}\).")
+    if end == 0:
+        why = r"As \(x\to 0^+\), \(\ln x\to -\infty\) but more slowly than any power of \(x\) tends to 0: \(x^n\ln x\to 0\)."
+    elif end == sp.oo:
+        why = (r"As \(x\to +\infty\), \(e^x\) grows faster than any power of \(x\), and any power of \(x\) grows faster "
+               r"than \(\ln x\): the faster one decides.")
+    else:
+        why = r"As \(x\to -\infty\), \(e^x\to 0\) faster than any power of \(x\) grows: \(x^ne^x\to 0\)."
+    s = rf"{why} The limit is \({t_}\)."
     record('m67_s6_growth_limit', fn=f_key, end={sp.oo: '+oo', -sp.oo: '-oo'}.get(end, '0+'))
     return practice(q, s, 'eˣ beats any power of x; any power of x beats ln x.', 2, k_, atype='limit', fmt=_LIM_FMT,
                     answer_slips=_slips((slip if slip != k_ else None, note)))
@@ -1197,12 +1436,14 @@ def _extremum_pool():
     k = random.choice((1, 2))
     return [(f'{a}*ln(x)/x', a * sp.log(X) / X, 'maximum'), (f'x*e^(-{k}*x)', X * sp.exp(-k * X), 'maximum'),
             ('x*ln(x)', X * sp.log(X), 'minimum'), (f'e^x/x', sp.exp(X) / X, 'minimum'),
-            ('x^2*e^(-x)', X ** 2 * sp.exp(-X), 'maximum'), ('ln(x)/x^2', sp.log(X) / X ** 2, 'maximum')]
+            ('x^2*e^(-x)', X ** 2 * sp.exp(-X), 'maximum'), ('ln(x)/x^2', sp.log(X) / X ** 2, 'maximum'),
+            ('x^2*ln(x)', X ** 2 * sp.log(X), 'minimum')]
 
 
 @practice_kind('K403')
 def em6_extremum(tier):
-    f_key, f, kind = random.choice(_extremum_pool())
+    pool = _extremum_pool()
+    f_key, f, kind = random.choice(pool[:4] if tier == I_ else pool[4:])
     fp = sp.diff(f, X)
     crit = [c for c in sp.solve(sp.Eq(fp, 0), X) if c.is_positive]
     xe = crit[0]
@@ -1211,7 +1452,8 @@ def em6_extremum(tier):
     s = (rf"\(f'(x) = {tex(sp.factor(fp))}\), which is 0 at \(x = {tex(xe)}\) and changes sign there (a local {kind}). "
          rf"\(f({tex(xe)}) = {tex(val)}\).")
     record('m67_s6_extremum_el', fn=f_key, kind_word=kind)
-    return practice(q, s, "Solve f′(x) = 0 (a factor eˣ is never 0), check the sign change, then work out f there.", 3,
+    return practice(q, s, "Solve f′(x) = 0" + (" (a factor eˣ is never 0)" if 'ln' not in f_key else '')
+                    + ", check the sign change, then work out f there.", 3,
                     key(val), atype='exact_value', fmt='e.g. 1/e', answer_slips=_slips((key(xe), 'k67.extremum_x_not_value')))
 
 
@@ -1392,7 +1634,7 @@ def dr6_combined(tier):
 def dr6_slope_value(tier):
     while True:
         a = random.randint(-2, 3)
-        form = random.choice(('product', 'chain')) if tier == F_ else random.choice(('product', 'quotient', 'chain'))
+        form = random.choice(('product', 'chain')) if tier == F_ else 'quotient'
         if form == 'product':
             p, q_, r = random.choice(NONUNIT), random.randint(-5, 5), random.randint(-6, 6)
             u, v = X + q_, p * X ** 2 + r
@@ -1492,7 +1734,9 @@ def da6_optimise_two(tier):
     powers = {'x2y': (2, 1), 'xy_2': (1, 1), 'xy_23': (1, 1), 'x3y': (3, 1)}[form]
     best = xm ** powers[0] * ym ** powers[1]
     q = (rf"Two positive numbers \(x\) and \(y\) satisfy \({cond}\). Find the largest possible value of \({expr}\).")
-    s = (rf"\({sub}\), for the \(x\) that keep \(x\) and \(y\) positive. \({dP} = 0\) at \(x = {_num_tex(xm)}\), where "
+    x_top = F(S, 2) if form == 'xy_23' else F(S)        # y > 0 needs x below this
+    s = (rf"\({sub}\), for \(0 < x < {_num_tex(x_top)}\) (so that \(x\) and \(y\) are positive). \({dP} = 0\) at "
+         rf"\(x = {_num_tex(xm)}\), where "
          rf"\(P'\) changes from + to −: a maximum. Then \(y = {_num_tex(ym)}\) and the largest value is "
          rf"\({_num_tex(best)}\).")
     record('m67_s6_optimise_two', form=form, S=S)

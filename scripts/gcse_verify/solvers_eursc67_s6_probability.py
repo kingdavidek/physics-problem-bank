@@ -87,13 +87,22 @@ def _slip_restriction(i):
 
 
 @solver('m67_s6_cases')
-def _cases(p, r, d):
-    return [F(int(p) * int(d) + int(r) * int(d))]
+def _cases(p, r, d, form=None, e=None):
+    base = int(p) * int(d) + int(r) * int(d)
+    return [F(base * (int(e) + 1))] if form == 'optional' else [F(base)]
 
 
 @typed_slip('k67.count_or_multiply', 'm67_s6_cases')
 def _slip_cases(i):
-    return [F(int(i['p']) * int(i['r']) * int(i['d']))]
+    extra = int(i['e']) + 1 if i.get('form') == 'optional' else 1
+    return [F(int(i['p']) * int(i['r']) * int(i['d']) * extra)]
+
+
+@typed_slip('k67.count_option_none', 'm67_s6_cases')
+def _slip_cases_none(i):
+    if i.get('form') != 'optional':
+        return []
+    return [F((int(i['p']) + int(i['r'])) * int(i['d']) * int(i['e']))]
 
 
 @solver('m67_s6_factorial')
@@ -256,6 +265,13 @@ def _slip_groups_add(i):
     return [F(C(int(i['a']), int(i['i'])) + C(int(i['b']), int(i['j'])))] if i['form'] == 'two' else []
 
 
+@typed_slip('k67.groups_k_not_split', 'm67_s6_groups')
+def _slip_groups_k(i):
+    if i['form'] != 'two':
+        return []
+    return [F(C(int(i['a']), int(i['i'])) * C(int(i['b']), int(i['i']) + int(i['j'])))]
+
+
 @typed_slip('k67.groups_not_left', 'm67_s6_groups')
 def _slip_groups_left(i):
     return [F(C(int(i['n']), int(i['g1'])) * C(int(i['n']), int(i['g2'])))] if i['form'] == 'split' else []
@@ -269,7 +285,20 @@ def _at_least(i, at_least):
 
 @solver('m67_s6_at_least')
 def _at_least_solver(form, m, w, k):
-    return [F(_at_least({'m': m, 'w': w, 'k': k}, 1 if form == 'one' else 2))]
+    i = {'m': m, 'w': w, 'k': k}
+    if form == 'most1':                         # at most one woman: all minus at least two
+        return [F(C(int(m) + int(w), int(k)) - _at_least(i, 2))]
+    return [F(_at_least(i, 1 if form == 'one' else 2))]
+
+
+@typed_slip('k67.at_most_missing_case', 'm67_s6_at_least')
+def _slip_atm_missing(i):
+    return [F(int(i['w']) * C(int(i['m']), int(i['k']) - 1))] if i['form'] == 'most1' else []
+
+
+@typed_slip('k67.at_most_as_at_least', 'm67_s6_at_least')
+def _slip_atm_as_atl(i):
+    return [F(_at_least(i, 1))] if i['form'] == 'most1' else []
 
 
 @typed_slip('k67.count_complement_missed', 'm67_s6_at_least')
@@ -288,14 +317,23 @@ def _slip_atl_one(i):
 
 
 @solver('m67_s6_repetition')
-def _repetition(n, k):
+def _repetition(n, k, form=None):
     n, k = int(n), int(k)
+    if form == 'pos':                           # every unknown at least 1: count the solutions directly
+        return [F(sum(1 for c in itertools.product(range(1, k + 1), repeat=n) if sum(c) == k))]
     return [F(len(list(itertools.combinations_with_replacement(range(n), k))))]
 
 
 @typed_slip('k67.repetition_bars', 'm67_s6_repetition')
 def _slip_bars(i):
+    if i.get('form') == 'pos':
+        return []
     return [F(C(int(i['n']) + int(i['k']), int(i['k'])))]
+
+
+@typed_slip('k67.repetition_at_least_one', 'm67_s6_repetition')
+def _slip_rep_pos(i):
+    return [F(C(int(i['n']) + int(i['k']) - 1, int(i['k'])))] if i.get('form') == 'pos' else []
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -310,13 +348,18 @@ def _pascal_row(n):
 
 
 @solver('m67_s6_pascal')
-def _pascal(n, k):
-    return [F(_pascal_row(int(n) + 1)[int(k)])]
+def _pascal(n, k, rows=1):
+    return [F(_pascal_row(int(n) + int(rows))[int(k)])]
 
 
 @typed_slip('k67.pascal_one_term', 'm67_s6_pascal')
 def _slip_pascal(i):
-    return [F(_pascal_row(int(i['n']))[int(i['k'])])]
+    return [F(_pascal_row(int(i['n']))[int(i['k'])])] if int(i.get('rows', 1)) == 1 else []
+
+
+@typed_slip('k67.pascal_one_row', 'm67_s6_pascal')
+def _slip_pascal_row(i):
+    return [F(_pascal_row(int(i['n']) + 1)[int(i['k'])])] if int(i.get('rows', 1)) == 2 else []
 
 
 _FACT = re.compile(r'\(([^()]*)\)!|(\d+)!')
@@ -410,18 +453,30 @@ def _general_term(n, a, b, r):
 @typed_slip('k67.general_term_k', 'm67_s6_general_term')
 def _slip_general(i):
     n, a, b, r = (int(i[v]) for v in ('n', 'a', 'b', 'r'))
-    return [F(C(n, r) * a ** (n - r) * b ** r)]
+    return [F(C(n, r) * a ** (n - r) * b ** r)] if 0 < r <= n else []
 
 
 @solver('m67_s6_binom_use')
-def _binom_use(n, x):
-    n, x = int(n), int(x)
+def _binom_use(n, x=None, a=None, b=None):
+    n = int(n)
+    if a is not None:                           # Σ C(n, k) a^(n−k) b^k
+        return [F(sum(C(n, k) * int(a) ** (n - k) * int(b) ** k for k in range(n + 1)))]
+    x = int(x)
     return [F(sum(C(n, k) * x ** k for k in range(n + 1)))]
 
 
 @typed_slip('k67.binomial_sum_x', 'm67_s6_binom_use')
 def _slip_binom_use(i):
+    if 'a' in i:
+        return [F((1 + int(i['b'])) ** int(i['n']))]
     return [F(2 ** int(i['n']))]
+
+
+@typed_slip('k67.binomial_sign_lost', 'm67_s6_binom_use')
+def _slip_binom_sign(i):
+    if 'a' not in i or int(i['b']) >= 0:
+        return []
+    return [F((int(i['a']) - int(i['b'])) ** int(i['n']))]
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -447,7 +502,7 @@ def _slip_eq_sums(i):
 
 @typed_slip('k67.prob_multiply_k', 'm67_s6_equally')
 def _slip_eq_k(i):
-    return [F(int(i['g']), int(i['b']) + int(i['g'])) * int(i['k'])] if i['form'] == 'group' else []
+    return [F(int(i['g']), int(i['b']) + int(i['g'])) ** int(i['k'])] if i['form'] == 'group' else []
 
 
 def _probs(i):
@@ -483,6 +538,8 @@ def _slip_venn(i):
 def _conditional(form, **i):
     if form == 'prob':
         return [fr(i['pab']) / fr(i['pb'])]
+    if form == 'union':
+        return [(fr(i['pa']) + fr(i['pb']) - fr(i['pu'])) / fr(i['pb'])]
     a, b, c, d = (int(i[n]) for n in 'abcd')
     if i['given_word'] == 'girl':
         return [F(a, a + b)]
@@ -494,26 +551,37 @@ def _slip_cond_prod(i):
     return [fr(i['pab']) * fr(i['pb'])] if i['form'] == 'prob' else []
 
 
+@typed_slip('k67.conditional_union_not_intersection', 'm67_s6_conditional')
+def _slip_cond_union(i):
+    return [fr(i['pu']) / fr(i['pb'])] if i['form'] == 'union' else []
+
+
 @typed_slip('k67.conditional_total', 'm67_s6_conditional')
 def _slip_cond_total(i):
+    if i['form'] != 'table':
+        return []
     a, b, c, d = (int(i[n]) for n in 'abcd')
     return [F(a, a + b + c + d)]
 
 
 @typed_slip('k67.conditional_reversed', 'm67_s6_conditional')
 def _slip_cond_rev(i):
+    if i['form'] != 'table':
+        return []
     a, b, c, d = (int(i[n]) for n in 'abcd')
     return [F(a, a + c)] if i['given_word'] == 'girl' else [F(a, a + b)]
 
 
 def independent_word(i):
     pa, pb, pab = _probs(i)
+    if i.get('form') == 'union':                # P(A ∩ B) from P(A ∪ B) first
+        pab = pa + pb - fr(i['pu'])
     return 'Independent' if pa * pb == pab else 'Not independent'
 
 
 @solver('m67_s6_independent')
-def _independent(pa, pb, pab):
-    want = independent_word({'pa': pa, 'pb': pb, 'pab': pab})
+def _independent(pa, pb, pab=None, form=None, pu=None):
+    want = independent_word({'pa': pa, 'pb': pb, 'pab': pab, 'form': form, 'pu': pu})
     return [core.Pick(lambda t, w=want: core.norm_text(t) == core.norm_text(w), want)]
 
 
@@ -522,26 +590,64 @@ def _tree(i):
     return m, d1, d2, m * d1 + (1 - m) * d2
 
 
+def _tree3(i):
+    ms = [fr(i['m']) / 100, fr(i['m2']) / 100]
+    ms.append(1 - ms[0] - ms[1])
+    ds = [fr(i[n]) / 100 for n in ('d1', 'd2', 'd3')]
+    return ms, ds, sum(m * d for m, d in zip(ms, ds))
+
+
 @solver('m67_s6_total')
-def _total(m, d1, d2):
-    return [_tree({'m': m, 'd1': d1, 'd2': d2})[3]]
+def _total(**i):
+    if i.get('form') == 'three':
+        return [_tree3(i)[2]]
+    if i.get('form') == 'back':                 # N's rate in %, from m·d1 + (1 − m)·p = P(D)
+        m, d1, pd = fr(i['m']) / 100, fr(i['d1']) / 100, fr(i['pd']) / 100
+        return [(pd - m * d1) / (1 - m) * 100]
+    return [_tree(i)[3]]
 
 
 @typed_slip('k67.total_one_path', 'm67_s6_total')
 def _slip_total(i):
+    if i.get('form') in ('three', 'back'):
+        return []
     m, d1, _d2, _pd = _tree(i)
     return [m * d1]
 
 
+@typed_slip('k67.total_average_rates', 'm67_s6_total')
+def _slip_total_average(i):
+    return [sum(_tree3(i)[1]) / 3] if i.get('form') == 'three' else []
+
+
+@typed_slip('k67.total_back_not_divided', 'm67_s6_total')
+def _slip_total_back(i):
+    if i.get('form') != 'back':
+        return []
+    m, d1, pd = fr(i['m']) / 100, fr(i['d1']) / 100, fr(i['pd']) / 100
+    return [(pd - m * d1) * 100]
+
+
 @solver('m67_s6_bayes')
-def _bayes(m, d1, d2):
-    mm, a, _b, pd = _tree({'m': m, 'd1': d1, 'd2': d2})
+def _bayes(**i):
+    if i.get('form') == 'three':
+        ms, ds, pd = _tree3(i)
+        return [ms[0] * ds[0] / pd]
+    mm, a, _b, pd = _tree(i)
     return [mm * a / pd]
 
 
 @typed_slip('k67.bayes_reversed', 'm67_s6_bayes')
 def _slip_bayes(i):
     return [fr(i['d1']) / 100]
+
+
+@typed_slip('k67.bayes_path_missing', 'm67_s6_bayes')
+def _slip_bayes_path(i):
+    if i.get('form') != 'three':
+        return []
+    ms, ds, _pd = _tree3(i)
+    return [ms[0] * ds[0] / (ms[0] * ds[0] + ms[1] * ds[1])]
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -555,12 +661,27 @@ def _table(i, pkey='p'):
         xs.append(fr(i[f'x{n}']) if f'x{n}' in i else None)
         ps.append(fr(i[f'{pkey}{n}']) if f'{pkey}{n}' in i else None)
         n += 1
+    if pkey == 'p' and ps.count(None) == 1 and None not in xs:     # one probability left out: they add up to 1
+        ps[ps.index(None)] = 1 - sum(p for p in ps if p is not None)
     return xs, ps
 
 
 @solver('m67_s6_missing')
-def _missing(**i):
-    return [1 - sum(fr(v) for v in i.values())]
+def _missing(form=None, k=None, **i):
+    rest = 1 - sum(fr(v) for v in i.values())
+    if form == 'mult':                          # p + kp = what is left
+        return [rest / (1 + int(k))]
+    return [rest]
+
+
+@typed_slip('k67.missing_kp_ignored', 'm67_s6_missing')
+def _slip_missing_kp(i):
+    return [1 - sum(fr(v) for n, v in i.items() if n.startswith('p'))] if i.get('form') == 'mult' else []
+
+
+@typed_slip('k67.missing_kp_as_p', 'm67_s6_missing')
+def _slip_missing_kp_p(i):
+    return [(1 - sum(fr(v) for n, v in i.items() if n.startswith('p'))) / 2] if i.get('form') == 'mult' else []
 
 
 @solver('m67_s6_two_dice')
@@ -583,28 +704,56 @@ def _slip_dice_k(i):
 
 
 @solver('m67_s6_cdf')
-def _cdf(at, **i):
+def _cdf(at, form=None, **i):
     xs, ps = _table(i)
+    if form == 'gt':
+        return [sum(p for x, p in zip(xs, ps) if x > fr(at))]
     return [sum(p for x, p in zip(xs, ps) if x <= fr(at))]
+
+
+@typed_slip('k67.gt_includes_value', 'm67_s6_cdf')
+def _slip_cdf_ge(i):
+    xs, ps = _table(i)
+    return [sum(p for x, p in zip(xs, ps) if x >= fr(i['at']))] if i.get('form') == 'gt' else []
+
+
+@typed_slip('k67.cdf_complement_not_taken', 'm67_s6_cdf')
+def _slip_cdf_not_comp(i):
+    xs, ps = _table(i)
+    return [sum(p for x, p in zip(xs, ps) if x <= fr(i['at']))] if i.get('form') == 'gt' else []
 
 
 @typed_slip('k67.cdf_point', 'm67_s6_cdf')
 def _slip_cdf(i):
+    if i.get('form') == 'gt':
+        return []
     xs, ps = _table(i)
     return [p for x, p in zip(xs, ps) if x == fr(i['at'])]
 
 
 @solver('m67_s6_from_cdf')
-def _from_cdf(at, **i):
+def _from_cdf(at, form=None, **i):
     xs, Fs = _table(i, 'F')
     j = xs.index(fr(at))
+    if form == 'ge':                            # P(X ≥ x) = 1 − F(the value before x)
+        return [1 - (Fs[j - 1] if j else 0)]
     return [Fs[j] - (Fs[j - 1] if j else 0)]
 
 
 @typed_slip('k67.cdf_not_jump', 'm67_s6_from_cdf')
 def _slip_from_cdf(i):
+    if i.get('form') == 'ge':
+        return []
     xs, Fs = _table(i, 'F')
     return [Fs[xs.index(fr(i['at']))]]
+
+
+@typed_slip('k67.ge_excludes_value', 'm67_s6_from_cdf')
+def _slip_from_cdf_ge(i):
+    if i.get('form') != 'ge':
+        return []
+    xs, Fs = _table(i, 'F')
+    return [1 - Fs[xs.index(fr(i['at']))]]
 
 
 @solver('m67_s6_expectation')
@@ -619,8 +768,21 @@ def _slip_expect(i):
     return [sum(xs) / len(xs)]
 
 
+@typed_slip('k67.expectation_missing_p', 'm67_s6_expectation')
+def _slip_expect_missing(i):
+    n = 0
+    while f'x{n}' in i:
+        n += 1
+    if all(f'p{j}' in i for j in range(n)):
+        return []
+    return [sum(fr(i[f'x{j}']) * fr(i[f'p{j}']) for j in range(n) if f'p{j}' in i)]
+
+
 @solver('m67_s6_fair_game')
-def _fair_game(stake=None, **i):
+def _fair_game(stake=None, form=None, **i):
+    if form == 'prize':                         # the top prize a with E(X) = stake
+        p0, p1, p2 = (fr(i[f'p{j}']) for j in range(3))
+        return [(fr(stake) - fr(i['x0']) * p0 - fr(i['x1']) * p1) / p2]
     xs, ps = _table(i)
     ex = sum(x * p for x, p in zip(xs, ps))
     return [ex if stake is None else ex - fr(stake)]
@@ -628,8 +790,15 @@ def _fair_game(stake=None, **i):
 
 @typed_slip('k67.gain_stake_missed', 'm67_s6_fair_game')
 def _slip_gain(i):
+    if i.get('form') == 'prize':
+        return []
     xs, ps = _table(i)
     return [sum(x * p for x, p in zip(xs, ps))]
+
+
+@typed_slip('k67.fair_prize_others_missed', 'm67_s6_fair_game')
+def _slip_fair_prize(i):
+    return [fr(i['stake']) / fr(i['p2'])] if i.get('form') == 'prize' else []
 
 
 def _moments(i):
@@ -675,6 +844,12 @@ def _slip_bin_coeff(i):
     return [sympy.Rational(str(p ** k * (1 - p) ** (n - k)))]
 
 
+@typed_slip('k67.binom_fail_count', 'm67_s6_bin_exact')
+def _slip_bin_fail(i):
+    p, n, k = fr(i['p']), int(i['n']), int(i['k'])
+    return [sympy.Rational(str(_pmf(n, p, n - k)))]
+
+
 def _cum(i, shift=0):
     n, p = int(i['n']), fr(i['p'])
     form = i['form']
@@ -682,6 +857,8 @@ def _cum(i, shift=0):
         ks = range(0, int(i['k']) + 1)
     elif form == 'ge':
         ks = range(int(i['k']) + shift, n + 1)
+    elif form == 'gt':
+        ks = range(int(i['k']) + 1 - shift, n + 1)
     else:
         ks = range(int(i['a']) + shift, int(i['b']) + 1)
     return sum(_pmf(n, p, k) for k in ks)
@@ -694,7 +871,17 @@ def _bin_cum(**i):
 
 @typed_slip('k67.binom_at_least_off_by_one', 'm67_s6_bin_cum')
 def _slip_bin_cum(i):
-    return [sympy.Rational(str(_cum(i, 1)))] if i['form'] != 'le' else []
+    return [sympy.Rational(str(_cum(i, 1)))] if i['form'] == 'ge' else []
+
+
+@typed_slip('k67.binom_gt_off_by_one', 'm67_s6_bin_cum')
+def _slip_bin_gt(i):
+    return [sympy.Rational(str(_cum(i, 1)))] if i['form'] == 'gt' else []
+
+
+@typed_slip('k67.binom_between_lower', 'm67_s6_bin_cum')
+def _slip_bin_between(i):
+    return [sympy.Rational(str(_cum(i, 1)))] if i['form'] == 'between' else []
 
 
 def _smallest_n(p, c):
@@ -745,15 +932,27 @@ def _slip_mode(i):
 
 
 @solver('m67_s6_poisson')
-def _poisson(n, p, k):
+def _poisson(n, p, k, form=None):
     lam = sympy.Rational(str(int(n) * fr(p)))
+    if form == 'le':
+        return [approx_sf(sum(sympy.exp(-lam) * lam ** j / sympy.factorial(j) for j in range(int(k) + 1)), 3)]
     return [approx_sf(sympy.exp(-lam) * lam ** int(k) / sympy.factorial(int(k)), 3)]
 
 
 @typed_slip('k67.poisson_factorial', 'm67_s6_poisson')
 def _slip_poisson(i):
+    if i.get('form') == 'le':
+        return []
     lam = sympy.Rational(str(int(i['n']) * fr(i['p'])))
     return [sympy.exp(-lam) * lam ** int(i['k'])]
+
+
+@typed_slip('k67.poisson_cum_one_term', 'm67_s6_poisson')
+def _slip_poisson_one(i):
+    if i.get('form') != 'le':
+        return []
+    lam = sympy.Rational(str(int(i['n']) * fr(i['p'])))
+    return [sympy.exp(-lam) * lam ** int(i['k']) / sympy.factorial(int(i['k']))]
 
 
 # =====================================================================================================================

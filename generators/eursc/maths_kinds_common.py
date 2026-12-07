@@ -24,6 +24,8 @@ FORMAT_HINTS = {
 
 def practice(q, s, hint, marks, raw, atype='number', fmt=None, **extra):
     """A typed-answer practice question."""
+    if fmt is None and atype == 'fraction' and '.' in str(raw).split('|')[0]:
+        fmt = 'Enter a decimal or a fraction (e.g. 0.35 or 3/4)'      # a decimal key (S6-S7 Phase 6 review)
     fields = {'correct_answer_raw': str(raw), 'answer_type': atype,
               'answer_format_hint': fmt or FORMAT_HINTS.get(atype, 'Enter your answer')}
     fields.update(extra)

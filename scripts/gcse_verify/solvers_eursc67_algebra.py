@@ -64,23 +64,48 @@ def _slip_cplx_i2(i):
 
 
 @solver('m67_cplx_modulus')
-def _cplx_modulus(a, b):
+def _cplx_modulus(a, b, form=None, n=None, c=None, d=None):
+    if form == 'power':
+        return [exact(sympy.Abs(sympy.expand(_z(a, b) ** int(n))), '|z^n|')]
+    if form == 'quotient':
+        return [exact(sympy.Abs(sympy.simplify(_z(a, b) / _z(c, d))), '|z1/z2|')]
     return [exact(sympy.sqrt(fr(a) ** 2 + fr(b) ** 2), f'|{a}+{b}i|')]
 
 
 @typed_slip('k67.mod_sum', 'm67_cplx_modulus')
 def _slip_mod_sum(i):
-    return [sympy.Integer(abs(int(i['a'])) + abs(int(i['b'])))]
+    return [] if i.get('form') else [sympy.Integer(abs(int(i['a'])) + abs(int(i['b'])))]
 
 
 @typed_slip('k67.mod_no_root', 'm67_cplx_modulus')
 def _slip_mod_no_root(i):
-    return [sympy.Integer(int(i['a']) ** 2 + int(i['b']) ** 2)]
+    return [] if i.get('form') else [sympy.Integer(int(i['a']) ** 2 + int(i['b']) ** 2)]
+
+
+@typed_slip('k67.mod_power_times', 'm67_cplx_modulus')
+def _slip_mod_power(i):
+    return [int(i['n']) * sympy.Abs(_z(i['a'], i['b']))] if i.get('form') == 'power' else []
+
+
+@typed_slip('k67.mod_quotient_times', 'm67_cplx_modulus')
+def _slip_mod_quotient(i):
+    return [sympy.Abs(_z(i['a'], i['b'])) * sympy.Abs(_z(i['c'], i['d']))] if i.get('form') == 'quotient' else []
 
 
 @solver('m67_cplx_trig_alg')
-def _cplx_trig_alg(r, theta):
-    return [value_pick(_cis(_r(r), _rat(q_frac(theta))), f'{r} cis {theta}π', test_form=alg_form)]
+def _cplx_trig_alg(**i):
+    if i.get('form') == 'product':
+        r = _rat(i['r1']) * _rat(i['r2'])
+        t = _rat(q_frac(i['t1'])) + _rat(q_frac(i['t2']))
+        return [value_pick(_cis(r, t), 'z1 z2', test_form=alg_form)]
+    return [value_pick(_cis(_r(i['r']), _rat(q_frac(i['theta']))), f"{i['r']} cis {i['theta']}π", test_form=alg_form)]
+
+
+@typed_slip('k67.exp_mod_add', 'm67_cplx_trig_alg')
+def _slip_trig_mod_add(i):
+    if i.get('form') != 'product':
+        return []
+    return [_cis(_rat(i['r1']) + _rat(i['r2']), _rat(q_frac(i['t1'])) + _rat(q_frac(i['t2'])))]
 
 
 @typed_slip('k67.cplx_cos_sin_swap', 'm67_cplx_trig_alg')
@@ -95,13 +120,24 @@ def _slip_forgot_r(i):
 
 
 @solver('m67_cplx_alg_exp')
-def _cplx_alg_exp(a, b):
+def _cplx_alg_exp(a=None, b=None, form=None, r=None, theta=None):
+    if form == 'neg_trig':
+        z = -_cis(_r(r), _rat(q_frac(theta)))
+        return [value_pick(z, '-r cis θ in exponential form', test_form=exp_form)]
     z = _r(a) + _r(b) * I
     return [value_pick(z, f'{a}+{b}i in exponential form', test_form=exp_form)]
 
 
+@typed_slip('k67.exp_negative_modulus', 'm67_cplx_alg_exp')
+def _slip_neg_modulus(i):
+    # the minus sign dropped: r e^{iθ}
+    return [_r(i['r']) * sympy.exp(I * _rat(q_frac(i['theta'])) * PI)] if i.get('form') == 'neg_trig' else []
+
+
 @typed_slip('k67.arg_quadrant', 'm67_cplx_alg_exp')
 def _slip_quadrant(i):
+    if i.get('form') == 'neg_trig':
+        return []
     a, b = _r(i['a']), _r(i['b'])
     if not a < 0:
         return []
@@ -127,21 +163,28 @@ def _slip_quot_add(i):
     return [_rat(i['r1']) / _rat(i['r2']) * sympy.exp(I * t * PI)] if i['op'] == 'div' else []
 
 
+def _power_base(i):
+    w = _r(i['a']) + _r(i['b']) * I
+    if i.get('form') == 'quot':
+        w = sympy.simplify(w / (_r(i['c']) + _r(i['d']) * I))
+    return w
+
+
 @solver('m67_cplx_power')
-def _cplx_power(a, b, n):
-    w = _r(a) + _r(b) * I
-    return [value_pick(sympy.expand(w ** int(n)), f'({a}+{b}i)^{n}', test_form=alg_form)]
+def _cplx_power(**i):
+    w = _power_base(i)
+    return [value_pick(sympy.expand(sympy.simplify(w ** int(i['n']))), 'the power', test_form=alg_form)]
 
 
 @typed_slip('k67.power_arg_not_multiplied', 'm67_cplx_power')
 def _slip_power_arg(i):
-    w = _r(i['a']) + _r(i['b']) * I
-    return [sympy.Abs(w) ** int(i['n']) * sympy.exp(I * sympy.arg(w))]
+    w = _power_base(i)
+    return [sympy.simplify(sympy.Abs(w) ** int(i['n'])) * sympy.exp(I * sympy.arg(w))]
 
 
 @typed_slip('k67.power_mod_not_powered', 'm67_cplx_power')
 def _slip_power_mod(i):
-    w = _r(i['a']) + _r(i['b']) * I
+    w = _power_base(i)
     return [sympy.Abs(w) * sympy.exp(I * int(i['n']) * sympy.arg(w))]
 
 
@@ -157,32 +200,64 @@ def _sqrt_pos(p, q):
     return sympy.nsimplify(x), sympy.nsimplify(y)
 
 
+def _quad_roots(i):
+    # z² + p z + q = 0 with complex p and q: both roots, the larger real part first
+    p = int(i['pa']) + int(i['pb']) * I
+    q = int(i['qa']) + int(i['qb']) * I
+    Z = sympy.Symbol('z')
+    roots = [sympy.expand(r) for r in sympy.solve(Z ** 2 + p * Z + q, Z)]
+    if len(roots) != 2 or sympy.re(roots[0]) == sympy.re(roots[1]):
+        raise core.Cannot('no single root with the larger real part')
+    return sorted(roots, key=lambda r: -float(sympy.re(r)))
+
+
 @solver('m67_sqroot_alg')
-def _sqroot_alg(p, q):
+def _sqroot_alg(**i):
+    if i.get('form') == 'quadratic':
+        return [value_pick(_quad_roots(i)[0], 'the root with the larger real part', test_form=alg_form)]
+    p, q = i['p'], i['q']
     x, y = _sqrt_pos(int(p), int(q))
     return [value_pick(x + y * I, f'sqrt({p}+{q}i)', test_form=alg_form)]
 
 
+@typed_slip('k67.quadratic_other_root', 'm67_sqroot_alg')
+def _slip_quad_other(i):
+    return [_quad_roots(i)[1]] if i.get('form') == 'quadratic' else []
+
+
 @typed_slip('k67.sqroot_conj', 'm67_sqroot_alg')
 def _slip_sqroot_conj(i):
+    if i.get('form') == 'quadratic':
+        return []
     x, y = _sqrt_pos(int(i['p']), int(i['q']))
     return [x - y * I]
 
 
 @typed_slip('k67.sqroot_other', 'm67_sqroot_alg')
 def _slip_sqroot_other(i):
+    if i.get('form') == 'quadratic':
+        return []
     x, y = _sqrt_pos(int(i['p']), int(i['q']))
     return [-x - y * I]
 
 
 @solver('m67_unity_root')
-def _unity_root(n, k):
+def _unity_root(n, k, form=None, j=None):
+    if form == 'product':
+        return [value_pick(_cis(1, sympy.Rational(2 * (int(j) + int(k)), int(n))), 'z_j z_k', test_form=alg_form)]
     return [value_pick(_cis(1, sympy.Rational(2 * int(k), int(n))), f'e^(2·{k}πi/{n})', test_form=alg_form)]
 
 
 @typed_slip('k67.unity_forgot_2', 'm67_unity_root')
 def _slip_unity(i):
-    return [_cis(1, sympy.Rational(int(i['k']), int(i['n'])))]
+    return [] if i.get('form') == 'product' else [_cis(1, sympy.Rational(int(i['k']), int(i['n'])))]
+
+
+@typed_slip('k67.unity_args_multiplied', 'm67_unity_root')
+def _slip_unity_mult(i):
+    if i.get('form') != 'product':
+        return []
+    return [_cis(1, sympy.Rational(2 * int(i['j']) * int(i['k']), int(i['n'])))]
 
 
 def _abs_a(a):
@@ -242,14 +317,30 @@ def _slip_arith_term(i):
     return [sympy.Rational(F(i['u']) + steps * F(i['d']))]
 
 
+def _arith_system(i):
+    # u_a + u_b = s and u_c = t, with u_n = u_1 + (n − 1)d
+    u1, d = sympy.symbols('u1 d')
+    term = lambda k: u1 + (int(k) - 1) * d                       # noqa: E731
+    sol = sympy.solve([term(i['a']) + term(i['b']) - int(i['s']), term(i['c']) - int(i['t'])], [u1, d], dict=True)
+    if len(sol) != 1:
+        raise core.Cannot('no single sequence')
+    return sol[0][u1], sol[0][d]
+
+
 @solver('m67_arith_two')
-def _arith_two(p, up, q, uq, n):
+def _arith_two(n, p=None, up=None, q=None, uq=None, **i):
+    if i.get('form') == 'system':
+        u1, d = _arith_system(i)
+        return [F(str(u1 + (int(n) - 1) * d))]
     d = (q_frac(uq) - F(up)) / (int(q) - int(p))
     return [F(up) + (int(n) - int(p)) * d]
 
 
 @typed_slip('k67.arith_steps', 'm67_arith_two')
 def _slip_arith_two(i):
+    if i.get('form') == 'system':
+        u1, d = _arith_system(i)
+        return [F(str(u1 + int(i['n']) * d))]
     d = (q_frac(i['uq']) - F(i['up'])) / (int(i['q']) - int(i['p']) + 1)
     return [_rat(F(i['up']) + (int(i['n']) - int(i['p'])) * d)]
 
@@ -273,10 +364,15 @@ def _slip_geom_arith(i):
 def _ratio(up, uq, steps):
     """The positive q with q^steps = uq/up, as a Fraction."""
     target = q_frac(uq) / q_frac(up)
+    sign = 1
+    if target < 0:
+        if steps % 2 == 0:
+            raise core.Cannot('no real ratio')
+        sign, target = -1, -target                # an odd number of steps keeps the sign: one real root
     top, bottom = round(target.numerator ** (1 / steps)), round(target.denominator ** (1 / steps))
     if top ** steps != target.numerator or bottom ** steps != target.denominator:
         raise core.Cannot(f'{target} is not a perfect power {steps}')
-    return F(top, bottom)
+    return sign * F(top, bottom)
 
 
 @solver('m67_geom_two')
@@ -300,21 +396,38 @@ def _compared_growth(form, p, r, q):
         limit = 'oo' if q > 1 else '0'
     elif form == 'lin_times_small_geo':
         limit = '0' if 0 < q < 1 else 'oo'
+    elif form == 'quad_over_geo':
+        limit = '0' if q > 1 else 'oo'
     else:
         raise core.Cannot(f'unknown form {form!r}')
     return [core.Pick(lambda t, v=limit: tends(t, v), f'tends to {limit}')]
 
 
 @solver('m67_seq_limit')
-def _seq_limit(form, a, b=None, q=None, d=None):
+def _seq_limit(form, a, b=None, q=None, d=None, c=None, e=None):
     if form == 'arith':
         return [infinite_pick(1 if int(d) > 0 else -1)]
+    if form == 'ratio':
+        n = sympy.Symbol('n', positive=True)
+        qv = _rat(q_frac(q))
+        lim = sympy.limit((int(a) * qv ** n + int(b)) / (int(c) * qv ** n + int(e)), n, sympy.oo)
+        return [F(str(lim))]
     qv = q_frac(q)
     if -1 < qv < 1:
         return [F(a)]
     if qv > 1:
         return [infinite_pick(1 if int(b) > 0 else -1)]
     raise core.Cannot(f'q = {q}: no limit')
+
+
+@typed_slip('k67.limit_ratio_constants', 'm67_seq_limit')
+def _slip_limit_constants(i):
+    return [F(int(i['b']), int(i['e']))] if i['form'] == 'ratio' else []
+
+
+@typed_slip('k67.limit_ratio_infinite', 'm67_seq_limit')
+def _slip_limit_infinite(i):
+    return [infinite_pick(1)] if i['form'] == 'ratio' else []
 
 
 @typed_slip('k67.limit_qn_to_0', 'm67_seq_limit')
@@ -348,9 +461,22 @@ def _slip_simple_for_compound(i):
     return [_rat(_interest(i['c0'], i['t'], i['n'])[0])] if i['kind'] == 'compound' else []
 
 
+def _decay_rate(i):
+    # the percentage fall from a₀qⁿ = aₙ
+    q = (float(q_frac(i['an'])) / float(F(i['a0']))) ** (1 / int(i['n']))
+    return 100 * (1 - q)
+
+
 @solver('m67_decay')
-def _decay(a0, t, n):
+def _decay(a0, n, t=None, form=None, an=None):
+    if form == 'rate':
+        return [approx(sympy.Float(_decay_rate({'a0': a0, 'an': an, 'n': n}), 30), 1)]
     return [approx(_rat(F(a0) * (1 - q_frac(t) / 100) ** int(n)), 2)]
+
+
+@typed_slip('k67.decay_factor_as_rate', 'm67_decay')
+def _slip_decay_factor(i):
+    return [sympy.Float(100 - _decay_rate(i), 30)] if i.get('form') == 'rate' else []
 
 
 @typed_slip('k67.decay_linear', 'm67_decay')
@@ -475,22 +601,40 @@ def _slip_sum_limit(i):
     return [_rat(q_frac(i['a']) / (1 + _q_from_terms(i['a'], i['t2'], i['t3'])))]
 
 
+def _amount_total(s0, step, a, n):
+    # salaries s0 + (k − 1)·step for the years a to n
+    return sum(F(s0) + (k - 1) * int(step) for k in range(int(a), int(n) + 1))
+
+
+def _percent_total(s0, t, a, n):
+    q = 1 + q_frac(t) / 100
+    return sum(F(s0) * q ** (k - 1) for k in range(int(a), int(n) + 1))
+
+
 @solver('m67_total_amount')
-def _total_amount(s0, step, n):
-    n = int(n)
-    return [approx(_rat(n * F(s0) + F(int(step) * n * (n - 1), 2)), 2)]
+def _total_amount(s0, step, n, a=1, form=None):
+    return [approx(_rat(_amount_total(s0, step, a, n)), 2)]
 
 
-@typed_slip('k67.count_off_by_one', 'm67_total_amount')
+@typed_slip('k67.rise_first_year', 'm67_total_amount')
 def _slip_total_amount(i):
     n = int(i['n'])
     return [_rat(n * F(i['s0']) + F(int(i['step']) * n * (n + 1), 2))]
 
 
+@typed_slip('k67.window_from_start', 'm67_total_amount')
+def _slip_window_amount(i):
+    return [_rat(_amount_total(i['s0'], i['step'], 1, i['n']))] if i.get('form') == 'window' else []
+
+
+@typed_slip('k67.window_from_start', 'm67_total_percent')
+def _slip_window_percent(i):
+    return [_rat(_percent_total(i['s0'], i['t'], 1, i['n']))] if i.get('form') == 'window' else []
+
+
 @solver('m67_total_percent')
-def _total_percent(s0, t, n):
-    q = 1 + q_frac(t) / 100
-    return [approx(_rat(F(s0) * (q ** int(n) - 1) / (q - 1)), 2)]
+def _total_percent(s0, t, n, a=1, form=None):
+    return [approx(_rat(_percent_total(s0, t, a, n)), 2)]
 
 
 @typed_slip('k67.total_last_only', 'm67_total_percent')
@@ -505,17 +649,23 @@ def _savings(p, t, n):
 
 
 @solver('m67_savings')
-def _savings_solver(p, t, n):
+def _savings_solver(t, n, p=None, form=None, target=None):
+    if form == 'deposit':
+        return [approx(_rat(F(target) / _savings(1, t, n)[0]), 2)]
     return [approx(_rat(_savings(p, t, n)[0]), 2)]
 
 
 @typed_slip('k67.savings_end_of_year', 'm67_savings')
 def _slip_savings_end(i):
+    if i.get('form') == 'deposit':
+        return [_rat(F(i['target']) / _savings(1, i['t'], i['n'])[1])]
     return [_rat(_savings(i['p'], i['t'], i['n'])[1])]
 
 
 @typed_slip('k67.savings_no_interest', 'm67_savings')
 def _slip_savings_none(i):
+    if i.get('form') == 'deposit':
+        return [_rat(F(int(i['target']), int(i['n'])))]
     return [sympy.Integer(int(i['n']) * int(i['p']))]
 
 
@@ -569,20 +719,53 @@ def _arg_pi(z):
     return F(str(sympy.nsimplify(sympy.arg(z) / PI)))
 
 
+def _arg_parts(i):
+    z1 = _r(i['a']) + _r(i['b']) * I
+    z2 = _r(i['c']) + _r(i['d']) * I
+    return _arg_pi(z1), _arg_pi(z2)
+
+
 @solver('m67_cplx_argument')
-def _cplx_argument(a, b):
+def _cplx_argument(a, b, form=None, c=None, d=None):
+    if form == 'quotient':
+        return [_arg_pi(sympy.simplify((_r(a) + _r(b) * I) / (_r(c) + _r(d) * I)))]
     return [_arg_pi(_r(a) + _r(b) * I)]
 
 
 @typed_slip('k67.arg_quadrant', 'm67_cplx_argument')
 def _slip_arg_quadrant(i):
+    if i.get('form') == 'quotient':
+        return []
     a, b = _r(i['a']), _r(i['b'])
     return [sympy.atan(b / a) / PI] if a != 0 else []
 
 
 @typed_slip('k67.arg_range', 'm67_cplx_argument')
 def _slip_arg_range(i):
+    if i.get('form') == 'quotient':
+        return []
     return [_rat(_arg_pi(_r(i['a']) + _r(i['b']) * I) + 2)]
+
+
+@typed_slip('k67.exp_quot_add', 'm67_cplx_argument')
+def _slip_arg_quot_add(i):
+    if i.get('form') != 'quotient':
+        return []
+    t1, t2 = _arg_parts(i)
+    t = t1 + t2
+    while t <= -1:
+        t += 2
+    while t > 1:
+        t -= 2
+    return [_rat(t)]
+
+
+@typed_slip('k67.arg_not_reduced', 'm67_cplx_argument')
+def _slip_arg_unreduced(i):
+    if i.get('form') != 'quotient':
+        return []
+    t1, t2 = _arg_parts(i)
+    return [_rat(t1 - t2)]
 
 
 @solver('m67_cplx_quotient')
@@ -732,13 +915,29 @@ def _slip_root_first(i):
     return [_roots(i['n'], i['R'], i['phi'])[0]]
 
 
+def _turn(t):
+    t = F(t)
+    while t <= -1:
+        t += 2
+    while t > 1:
+        t -= 2
+    return t
+
+
 @solver('m67_root_angle')
-def _root_angle(n, R, phi, ask):
+def _root_angle(n, R, phi, ask, k=None):
     n = int(n)
     _roots(n, R, phi)                                         # the roots exist and are listed as given
     if ask == 'gap':
         return [F(2, n)]                                      # neighbours on the circle: a full turn shared n ways
+    if ask == 'kth':
+        return [_turn((q_frac(phi) + 2 * int(k)) / n)]
     return [F(str(sympy.nsimplify(q_frac(phi) / n)))]
+
+
+@typed_slip('k67.arg_not_reduced', 'm67_root_angle')
+def _slip_root_kth(i):
+    return [(q_frac(i['phi']) + 2 * int(i['k'])) / int(i['n'])] if i['ask'] == 'kth' else []
 
 
 @typed_slip('k67.unity_forgot_2', 'm67_root_angle')
@@ -825,6 +1024,16 @@ def _seq_type(terms=None, form=None, a=None, b=None, c=None, q=None):
 
 
 def _threshold(i):
+    if i['kind'] == 'overtake':
+        # A: c0 at t %, B: cb at tb %; the first n with A > B
+        va, vb = q_frac(i['c0']), q_frac(i['cb'])
+        qa, qb = 1 + q_frac(i['t']) / 100, 1 + q_frac(i['tb']) / 100
+        n = 0
+        while va <= vb:
+            n, va, vb = n + 1, va * qa, vb * qb
+            if n > 1000:
+                raise core.Cannot('never overtakes')
+        return n, math.log(float(q_frac(i['cb']) / q_frac(i['c0']))) / math.log(float(qa / qb))
     c0, t, target = q_frac(i['c0']), q_frac(i['t']), q_frac(i['target'])
     qf = 1 + t / 100 if i['kind'] == 'grow' else 1 - t / 100
     n, v = 0, c0
@@ -836,8 +1045,8 @@ def _threshold(i):
 
 
 @solver('m67_seq_threshold')
-def _seq_threshold(kind, c0, t, target):
-    return [F(_threshold({'kind': kind, 'c0': c0, 't': t, 'target': target})[0])]
+def _seq_threshold(kind, c0, t, target=None, cb=None, tb=None):
+    return [F(_threshold({'kind': kind, 'c0': c0, 't': t, 'target': target, 'cb': cb, 'tb': tb})[0])]
 
 
 @typed_slip('k67.threshold_not_rounded_up', 'm67_seq_threshold')

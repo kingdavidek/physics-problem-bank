@@ -174,13 +174,20 @@ _M = {'1/2': sympy.Rational(1, 2), '-1/2': -sympy.Rational(1, 2), 'sqrt(2)/2': s
 
 
 def _trig_sols(i):
-    sols = sympy.solveset(_TRIG[i['fn']](X) - _M[i['m']], X, sympy.Interval(0, 2 * PI))
+    k = 2 if i.get('form') == 'double' else 1
+    sols = sympy.solveset(_TRIG[i['fn']](k * X) - _M[i['m']], X, sympy.Interval(0, 2 * PI))
     return sorted(sols, key=float)
 
 
 @solver('m67_tr_equation_solve')
-def _tr_equation_solve(fn, m):
-    return [list_pick(_trig_sols({'fn': fn, 'm': m}), 'the solutions in [0, 2π]')]
+def _tr_equation_solve(fn, m, form=None):
+    return [list_pick(_trig_sols({'fn': fn, 'm': m, 'form': form}), 'the solutions in [0, 2π]')]
+
+
+@typed_slip('k67.trig_double_one_turn', 'm67_tr_equation_solve')
+def _slip_trig_double(i):
+    # u = 2x taken over one turn only
+    return [list_pick([s for s in _trig_sols(i) if s <= PI], 'one turn of u')] if i.get('form') == 'double' else []
 
 
 @typed_slip('k67.trig_one_solution', 'm67_tr_equation_solve')
@@ -265,15 +272,26 @@ def limit_option(text):
         raise core.Cannot(f'not a limit: {text!r}')
     point = {'+\\infty': OO, '\\infty': OO, '-\\infty': -OO}.get(m.group(1))
     point = point if point is not None else sympy.Integer(int(m.group(1)))
-    first, rest = _split_group(m.group(2))
+    body = m.group(2)
 
     def rd(part):
         return read_value(re.sub(r'e\^(-?\d*x)', r'e^(\1)', part.replace('\\', '')))
-    if rest.startswith('/('):
-        second, _ = _split_group(rest[1:])
-        return 'q', point, rd(first), rd(second)
-    second, _ = _split_group(rest)
-    return 'p', point, rd(first), rd(second)
+    if body.startswith('('):
+        first, rest = _split_group(body)
+        if rest.startswith('/('):
+            second, _ = _split_group(rest[1:])
+            return 'q', point, rd(first), rd(second)
+    # a product written by hand, 2x² or (x + 4)e^(−x): a number or a polynomial times the other factor
+    expr = rd(body)
+    num, rest = expr.as_coeff_Mul()
+    if num != 1 and rest != 1:
+        return 'p', point, num, rest
+    facs = sympy.Mul.make_args(expr)
+    exps = [f for f in facs if f.has(sympy.exp)]
+    others = [f for f in facs if not f.has(sympy.exp)]
+    if len(exps) != 1 or not others:
+        raise core.Cannot(f'not a product of two parts: {text!r}')
+    return 'p', point, sympy.Mul(*others), exps[0]
 
 
 def indeterminate(kind, point, u, v):
@@ -394,8 +412,15 @@ def _fs_global(fn, lo, hi, want):
 
 @typed_slip('k67.global_ends_forgotten', 'm67_fs_global')
 def _slip_fs_global(i):
-    local = _global(i)[1]
-    return [local] if local is not None else []
+    # the best stationary value of the asked nature in [lo, hi], ends included (forgetting the ends gives that)
+    f, lo, hi = read_value(i['fn']), read_value(str(i['lo'])), read_value(str(i['hi']))
+    best = _global(i)[0]
+    d2 = sympy.diff(f, X, 2)
+    typed = [f.subs(X, c) for c in sympy.solve(sympy.diff(f, X), X)
+             if c.is_real and lo <= c <= hi and (d2.subs(X, c) < 0) == (i['want'] == 'greatest')]
+    pick = max if i['want'] == 'greatest' else min
+    local = pick(typed, key=float) if typed else None
+    return [local] if local is not None and sympy.simplify(local - best) != 0 else []
 
 
 def _box(i):
@@ -494,7 +519,7 @@ def _pr_find_k(a, b, c):
     return [exact(sols[k] if isinstance(sols, dict) else sols[0], 'k')]
 
 
-@typed_slip('k67.product_rule_one_term', 'm67_pr_find_k')
+@typed_slip('k67.product_rule_term_missing', 'm67_pr_find_k')
 def _slip_find_k(i):
     return [_n(i['c']) / _n(i['b'])]
 

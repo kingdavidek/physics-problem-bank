@@ -37,17 +37,12 @@ def _F(v):
 
 
 def _num_key(v):
-    v = F(v)
-    d = v.denominator
-    for p_ in (2, 5):
-        while d % p_ == 0:
-            d //= p_
-    return _dec(v) if d == 1 and len(_dec(v)) <= 8 else frac_key(v)
+    # exact values stay exact: 15/8, not 1.875 (Phase 7: these items ask for a fraction)
+    return frac_key(F(v))
 
 
 def _num_tex(v):
-    v = F(v)
-    return _num_key(v) if '/' not in _num_key(v) else frac_tex(v)
+    return frac_tex(F(v))
 
 
 def _shuffled(texts):
@@ -251,12 +246,16 @@ def tr_graph_match(tier):
         else:
             wrong[rf"\({_wave_tex(lam, fn, a + 1, c)}\)"] = 'k67.graph_period'
             wrong[rf"\({_wave_tex(lam, fn, 1, c)}\)"] = 'k67.graph_period'
+        sign = rf"\({_wave_tex(-lam, fn, a, c)}\)"
+        if tier == D_:
+            wrong[sign] = 'k67.graph_sign'          # the cos / −cos (sin / −sin) choice is tested at this tier
         if len(set(wrong) | {right}) == len(wrong) + 1:
             break
-    texts = _shuffled([right] + list(wrong))[:4]
-    if right not in texts:
-        texts[0] = right
-        random.shuffle(texts)
+    others = [t for t in wrong if t != sign]
+    random.shuffle(others)
+    texts = [right] + ([sign] if tier == D_ else []) + others
+    texts = texts[:4]
+    random.shuffle(texts)
     o, letter = _fixed_options(texts, right, wrong)
     svg = _wave_svg(lam, fn, a, c)
     q = f"Which equation matches this graph?{svg}"
@@ -282,9 +281,27 @@ _TRIG_VALUES = {
 
 @practice_kind('K60')
 def tr_equation_solve(tier):
-    fn = {F_: 'sin', I_: random.choice(('sin', 'cos')), D_: random.choice(('cos', 'tan'))}[tier]
+    fn = {F_: 'sin', I_: random.choice(('cos', 'tan')), D_: random.choice(('sin', 'cos'))}[tier]
     pool = [v for v in _TRIG_VALUES[fn] if (tier != F_ or v[1] > 0)]
     m_key, m = random.choice(pool)
+    if tier == D_:
+        # a double angle: u = 2x runs over [0, 4π], so the circle is used twice
+        pool = [v for v in pool if abs(v[1]) != 1]
+        m_key, m = random.choice(pool)
+        sols = sorted(sp.solveset(P5._TRIG[fn](2 * X) - m, X, sp.Interval(0, 2 * PI)), key=float)
+        ts = [_F(v / PI) for v in sols]
+        q = (rf"Solve \(\{fn}(2x) = {tex(m)}\) for \(x\) in \([0,\,2\pi]\). Give the solutions as multiples of \(\pi\), "
+             rf"separated by commas.")
+        base = sorted(sp.solveset(P5._TRIG[fn](X) - m, X, sp.Interval(0, 2 * PI)), key=float)
+        us = sorted(set(list(base) + [b + 2 * PI for b in base]), key=float)
+        s = (rf"Put \(u = 2x\): \(u\) runs over \([0,\,4\pi]\), so take the solutions of \(\{fn} u = {tex(m)}\) in two full "
+             rf"turns: \(u = " + r",\ ".join(angle_tex(_F(u / PI)) for u in us) + r"\). Halve them: \(x = "
+             + r",\ ".join(angle_tex(t) for t in ts) + r"\).")
+        record('m67_tr_equation_solve', form='double', fn=fn, m=m_key)
+        half = [t for t in ts if t <= 1]
+        return practice(q, s, "Solve for u = 2x over two full turns, then divide by 2.", 1,
+                        ', '.join(angle_key(t) for t in ts), atype='exact_list', fmt='e.g. π/12, 5π/12',
+                        answer_slips=_slips((', '.join(angle_key(t) for t in half), 'k67.trig_double_one_turn')))
     sols = sorted(sp.solveset(P5._TRIG[fn](X) - m, X, sp.Interval(0, 2 * PI)), key=float)
     ts = [_F(v / PI) for v in sols]
     q = rf"Solve \(\{fn} x = {tex(m)}\) for \(x\) in \([0,\,2\pi]\). Give the solutions as multiples of \(\pi\), separated by commas."
@@ -304,7 +321,8 @@ def tr_equation_solve(tier):
 @practice_kind('K66')
 def el_quadratic_in_ex(tier):
     while True:
-        if tier == I_:
+        if tier == D_:
+            # one value of X is negative and has to be rejected: the edge case comes at the upper tier
             r1, r2 = random.choice((2, 3, 4, 5, 6)), -random.choice((1, 2, 3, 4))
         else:
             r1, r2 = random.sample((2, 3, 4, 5, 6, 7), 2)
@@ -374,7 +392,9 @@ def _limit_option(kind, point, top, bottom):
     if kind == 'q':
         body = r'\dfrac{' + _flat(_poly_tex(top)) + '}{' + _flat(_poly_tex(bottom)) + '}'
     else:
-        body = r'\left(' + _flat(_tex(top)) + r'\right)\left(' + _flat(_tex(bottom)) + r'\right)'
+        # a product as it is written by hand: 2x², (x + 4)e^{−x}
+        first = _flat(_tex(top)) if top.is_Number else r'\left(' + _flat(_tex(top)) + r'\right)'
+        body = first + _flat(_tex(bottom))
     return r'\(' + _limit_tex(point, body) + r'\)'
 
 
@@ -394,8 +414,8 @@ def lim_indeterminate(tier):
         ('q', '0', X + k, X ** 2 + r),                                # a number over a number
         ('p', '+oo', sp.Integer(k + 1), X ** 2),                     # number × ∞
     ]
-    if tier == F_:
-        indeterminate = indeterminate[:2]
+    # foundational: a quotient (∞/∞ or 0/0); intermediate: the product 0 × ∞, the form a quotient test misses
+    indeterminate = indeterminate[:2] if tier == F_ else indeterminate[2:]
     right = random.choice(indeterminate)
     others = random.sample(definite, 3)
     options = [_limit_option(o_[0], o_[1], o_[2], o_[3]) for o_ in [right] + others]
@@ -415,7 +435,7 @@ def lim_indeterminate(tier):
 
 _LIM_METHODS = {
     'powers': 'Divide by the highest power of x (or keep the leading terms)',
-    'factorise': 'Factorise the top and the bottom and cancel',
+    'factorise': 'Factorise and cancel the common factor (x − a) of the top and the bottom',
     'growth': 'Use compared growth: eˣ beats every power of x',
     'conjugate': 'Multiply by the conjugate expression',
 }
@@ -445,11 +465,11 @@ def lim_method(tier):
     letter = 'ABCD'[texts.index(_LIM_METHODS[method])]
     o = [f'{"ABCD"[i]}  {t}' for i, t in enumerate(texts)]
     q = rf"Which method finds \({_limit_tex(point, body)}\)?"
-    why = {'powers': 'a quotient of polynomials as x → ∞: the highest powers decide',
-           'factorise': f'both the top and the bottom are 0 at x = {r}: the common factor (x − {r}) cancels',
-           'growth': 'a power of x against eˣ: compared growth decides',
-           'conjugate': 'a difference of square roots that both tend to ∞: the conjugate turns it into a quotient'}[method]
-    s = f"It is {why}. Answer: <strong>{letter}</strong>"
+    why = {'powers': 'It is a quotient of polynomials as x → ∞: the highest powers decide',
+           'factorise': f'The top and the bottom are both 0 at x = {r}: the common factor (x − {r}) cancels',
+           'growth': 'It is a power of x against eˣ: compared growth decides',
+           'conjugate': 'It is a difference of square roots that both tend to ∞: the conjugate turns it into a quotient'}[method]
+    s = f"{why}. Answer: <strong>{letter}</strong>"
     record('m67_lim_method', expr=key(expr), point=point)
     return q, s, 'Look at the kind of expression and where x goes.', 1, o, letter
 
@@ -506,7 +526,7 @@ def as_hole_or_asymptote(tier):
 def as_position(tier):
     a, c = random.choice((1, 2, 3, -2)), random.choice((1, 2, 3))
     b, d = random.randint(-6, 6), random.choice([v for v in range(-6, 7) if v])
-    if tier == I_ or random.random() < 0.5:
+    if tier == I_:                                 # difficult: an oblique asymptote, found by division first
         top, bottom = a * X + b, c * X + d
         asym = sp.Rational(a, c)
         asym_tex = rf"y = {tex(asym)}"
@@ -570,7 +590,7 @@ def fs_tangent(tier):
 @practice_kind('K91')
 def fs_global_interval(tier):
     while True:
-        form = random.choice(('xexp', 'xlnx', 'x2exp')) if tier == D_ else random.choice(('xexp', 'xlnx'))
+        form = 'x2exp' if tier == D_ else random.choice(('xexp', 'xlnx'))     # x²eˣ: two stationary points to compare
         if form == 'xexp':
             k = random.choice((1, 2))
             f = X * sp.exp(-X / k) if k != 1 else X * sp.exp(-X)
@@ -600,8 +620,11 @@ def fs_global_interval(tier):
          + ', '.join(rf"\(f\left({_tex(c_)}\right) = {_tex(vals[c_])}\)" for c_ in cands)
          + rf". The {want} value is \({_tex(best)}\).")
     record('m67_fs_global', fn=key(f), lo=key(lo), hi=key(hi), want=want)
-    local = [vals[c_] for c_ in crit]
-    local_best = pick(local, key=float)
+    # the stationary points of the asked nature, an end included: forgetting the ends gives the best of these
+    stat = [c_ for c_ in sp.solve(sp.diff(f, X), X) if c_.is_real and lo <= c_ <= hi]
+    d2 = sp.diff(f, X, 2)
+    local = [sp.simplify(f.subs(X, c_)) for c_ in stat if (d2.subs(X, c_) < 0) == (want == 'greatest')]
+    local_best = pick(local, key=float) if local else best
     return practice(q, s, "Compare f at the stationary points inside the interval and at the two ends.", 1, key(best),
                     atype='exact_value', fmt='e.g. 1/e',
                     answer_slips=_slips((key(local_best) if local_best != best else None, 'k67.global_ends_forgotten')))
@@ -647,10 +670,11 @@ def op_tangent_triangle(tier):
          rf"the axes.")
     s = (rf"The slope is \(-2\times {t} = {-2 * t}\) and the point is \(({t},\,{c - t * t})\), so the tangent is "
          rf"\(y = {_poly_tex(sp.expand(-2 * t * (X - t) + c - t * t))}\). It meets the \(y\)-axis at \({y0}\) and the "
-         rf"\(x\)-axis at \({_num_tex(x0)}\): the area is \(\dfrac{{1}}{{2}}\times {_num_tex(x0)}\times {y0} = {_num_tex(area)}\).")
+         rf"\(x\)-axis at \({frac_tex(x0)}\): the area is \(\dfrac{{1}}{{2}}\times {frac_tex(x0)}\times {y0} = {frac_tex(area)}\).")
     record('m67_op_tangent_triangle', c=c, t=t)
     return practice(q, s, "Write the tangent, find where it meets each axis, then use ½ × base × height.", 1,
-                    _num_key(area), atype='fraction', answer_slips=_slips((_num_key(2 * area), 'k67.triangle_half_area')))
+                    frac_key(area), atype='fraction', fmt='e.g. 169/4',
+                    answer_slips=_slips((frac_key(2 * area), 'k67.triangle_half_area')))
 
 
 # =====================================================================================================================
@@ -695,7 +719,7 @@ def pr_check(tier):
         right = rf"\frac{{1}}{{{a * (n + 1)}}}({inner})^{{{n + 1}}}"
         wrong = {rf"\frac{{1}}{{{n + 1}}}({inner})^{{{n + 1}}}": 'k67.primitive_factor_missing',
                  (rf"{n * a}({inner})^{{{n - 1}}}" if n > 2 else rf"{n * a}({inner})"): 'k67.primitive_derivative',
-                 rf"\frac{{{a}}}{{{n + 1}}}({inner})^{{{n + 1}}}": 'k67.primitive_times_a'}
+                 (('' if F(a, n + 1) == 1 else frac_tex(F(a, n + 1))) + rf"({inner})^{{{n + 1}}}"): 'k67.primitive_times_a'}
         rec = {'form': 'power', 'a': a, 'b': b, 'n': n}
     texts = _shuffled([rf"\({right}\)"] + [rf"\({t_}\)" for t_ in wrong])
     o, letter = _fixed_options(texts, rf"\({right}\)", {rf"\({t_}\)": n_ for t_, n_ in wrong.items()})
@@ -748,7 +772,7 @@ def pr_reverse_chain_value(tier):
 @practice_kind('K111')
 def pr_find_k(tier):
     if tier == I_:
-        m = random.choice([v for v in range(-5, 7) if v != 1])
+        m = random.choice([v for v in range(-5, 7) if v not in (0, 1)])     # (x)e^x would print oddly
         a, b, c = 1, 1, m
         F_tex, f_tex = r"(x+k)e^{x}", rf"({_lin(1, m)})e^{{x}}"
     else:
@@ -770,7 +794,7 @@ def pr_find_k(tier):
          rf"\(k = {_num_tex(k)}\).").replace('+-', '-')
     record('m67_pr_find_k', a=a, b=b, c=c, derived=('a', 'b'))
     return practice(q, s, "Differentiate F with the product rule and compare it with f.", 1, _num_key(k), atype='fraction',
-                    answer_slips=_slips((_num_key(F(c, b)), 'k67.product_rule_one_term')))
+                    answer_slips=_slips((_num_key(F(c, b)), 'k67.product_rule_term_missing')))
 
 
 # =====================================================================================================================
@@ -779,7 +803,7 @@ def pr_find_k(tier):
 
 @practice_kind('K113')
 def di_exact(tier):
-    form = random.choice(('exp', 'recip', 'cos', 'uprime')) if tier == D_ else random.choice(('exp', 'recip', 'cos'))
+    form = 'uprime' if tier == D_ else random.choice(('exp', 'recip', 'cos'))      # u′/u needs the form spotted first
     a = random.choice((2, 3))
     if form == 'exp':
         f, lo, hi = sp.exp(a * X), 0, random.choice((1, 2))
@@ -802,11 +826,16 @@ def di_exact(tier):
     value = sp.simplify(sp.integrate(f, (X, lo, hi)))
     q = rf"Calculate \(\displaystyle\int_{{{_tex(lo)}}}^{{{_tex(hi)}}}{f_tex}\,dx\). Give the exact value."
     G = sp.integrate(f, X)
-    s = (rf"A primitive is \({_tex(G)}\). The integral is \({_tex(G.subs(X, hi))}-\left({_tex(G.subs(X, lo))}\right) = "
-         rf"{_tex(value)}\).").replace(r'-\left(0\right)', '')
+    g_lo = sp.simplify(G.subs(X, lo))
+    lo_part = '' if g_lo == 0 else (rf"-\left({_tex(g_lo)}\right)" if (g_lo.is_Add or g_lo.could_extract_minus_sign())
+                                    else rf"-{_tex(g_lo)}")
+    s = (rf"A primitive is \(F(x) = {_tex(G)}\). The integral is \(F\left({_tex(hi)}\right)-F\left({_tex(lo)}\right) = "
+         rf"{_tex(G.subs(X, hi))}{lo_part} = {_tex(value)}\).")
     record('m67_di_exact', form=form, a=a, b=(b if form in ('recip', 'uprime') else 0), lo=key(lo), hi=key(hi))
     slip = sp.simplify(sp.integrate(slip_f, (X, lo, hi))) if slip_f is not None else None
-    return practice(q, s, "Find a primitive (divide by the factor a of the inside), then F(b) − F(a).", 1, key(value),
+    hint = ("The top is the derivative of the bottom: a primitive of u′/u is ln u; then F(b) − F(a)." if form == 'uprime'
+            else "Find a primitive (divide by the factor a of the inside), then F(b) − F(a).")
+    return practice(q, s, hint, 1, key(value),
                     atype='exact_value', fmt='e.g. (e² − 1)/2',
                     answer_slips=_slips((key(slip) if slip is not None else None, 'k67.primitive_times_a')))
 
@@ -830,8 +859,15 @@ def di_odd(tier):
         edges = [0] + zeros + [a]
         value = 2 * sum(abs(sp.integrate(f, (X, lo_, hi_))) for lo_, hi_ in zip(edges, edges[1:]))
         q = rf"Find the area between the graph of \(f(x) = {_poly_tex(f)}\) and the \(x\)-axis from \(x = -{a}\) to \(x = {a}\)."
-        s = (rf"\(f\) is odd: its graph has a centre of symmetry at O, so the area is twice the area from 0 to {a} "
-             rf"(split where \(f\) changes sign). The area is \({_num_tex(_F(value))}\).")
+        pieces = [sp.integrate(f, (X, lo_, hi_)) for lo_, hi_ in zip(edges, edges[1:])]
+        half = sum(abs(v) for v in pieces)
+        split = ('' if not zeros else
+                 rf" \(f\) changes sign at \(x = {zeros[0]}\), so split there: \(\displaystyle\int_0^{{{zeros[0]}}}f = "
+                 rf"{_num_tex(_F(pieces[0]))}\) and \(\displaystyle\int_{{{zeros[0]}}}^{{{a}}}f = {_num_tex(_F(pieces[1]))}\), "
+                 rf"an area of \({_num_tex(_F(abs(pieces[0])))}+{_num_tex(_F(abs(pieces[1])))} = {_num_tex(_F(half))}\).")
+        s = (rf"\(f\) is odd: its graph has a centre of symmetry at O, so the area is twice the area from 0 to {a}."
+             + (split if zeros else rf" From 0 to {a}, \(f\) keeps one sign: an area of \({_num_tex(_F(half))}\).")
+             + rf" The area is \(2\times {_num_tex(_F(half))} = {_num_tex(_F(value))}\).")
         slip = sp.Integer(0)
         note = 'k67.area_signed'
         want = 'area'
@@ -897,7 +933,8 @@ def _conv_text(v):
 @mcq_kind('K128')
 def iv_converges(tier):
     end = random.choice(('inf', 'zero'))
-    p_ = random.choice((F(-2), F(-3), F(-3, 2), F(-1, 2), F(2), F(-5, 2), F(-1, 3), F(1, 2)))
+    p_ = random.choice((F(-2), F(-3), F(-3, 2), F(-1, 2), F(2), F(-5, 2), F(-1, 3), F(1, 2)) if end == 'inf' else
+                       (F(-2), F(-3), F(-3, 2), F(-1, 2), F(-5, 2), F(-1, 3)))     # p ≥ 0 on [0, 1] is not improper
     if end == 'inf':
         conv = p_ < -1
         value = F(-1) / (p_ + 1) if conv else None
@@ -934,7 +971,7 @@ def iv_converges(tier):
 
 @practice_kind('K129')
 def iv_asymptote_end(tier):
-    form = random.choice(('half', 'third')) if tier == D_ else 'half'
+    form = 'third' if tier == D_ else 'half'         # the cube root needs the fractional power 1/3: one more step
     if form == 'half':
         r = random.choice((1, 2, 3, 4, 5))
         a, p_ = r * r, F(-1, 2)
@@ -1016,7 +1053,7 @@ def iv_rectangles(tier):
 
 @mcq_kind('K134')
 def iv_over_under(tier):
-    rule = random.choice(('left', 'right')) if tier == I_ else random.choice(('left', 'right', 'trapezium', 'middle'))
+    rule = random.choice(('left', 'right')) if tier == I_ else random.choice(('trapezium', 'middle'))   # concavity, not slope
     fn = random.choice(('exp', 'exp_neg', 'sqrt', 'recip', 'square'))
     f, f_tex, a, b = {'exp': (sp.exp(X), r"e^{x}", 0, 2), 'exp_neg': (sp.exp(-X), r"e^{-x}", 0, 2),
                       'sqrt': (sp.sqrt(X), r"\sqrt{x}", 1, 4), 'recip': (1 / X, r"\dfrac{1}{x}", 1, 3),

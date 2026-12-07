@@ -17,7 +17,8 @@ import sympy as sp
 
 from generators.eursc import maths67_kinds_s7_5p_analysis as P5
 from generators.eursc.maths67_kinds import mcq_kind, practice_kind
-from generators.eursc.maths67_kinds_s7_5p_analysis import _coeffs, _cubic_rs, _dec, _fac, _poly_tex, _slips
+from generators.eursc.maths67_kinds_s7_5p_analysis import (_coeffs, _cubic_rs, _dec, _fac, _poly_tex, _slips, outside_text,
+                                                        typed_extreme)
 from generators.eursc.maths67_kinds_tools import (
     D_, F_, I_, X, chain, frac_key, frac_tex, key, par, rounded, rounded_key, set_key, set_tex, sig3, tex,
 )
@@ -198,9 +199,9 @@ def fr3_read_graph(tier):
         up_in_middle = sign < 0
         ans = middle if (want == 'increasing') == up_in_middle else outside
         other = outside if ans == middle else middle
-        slip = (set_key(other), 'k67.sign_reversed')
+        slip = (set_key(other), 'k67.graph_up_down_swapped')
         q = (f"Here is the graph of a function \\(f\\), drawn for all of its domain. Where is \\(f\\) {want}? Give an "
-             f"interval or a union of intervals, with the ends read on the \\(x\\)-axis.{svg}")
+             f"interval or a union of intervals, with closed brackets and the ends read on the \\(x\\)-axis.{svg}")
         s = (rf"The graph turns at \(x = {r}\) and \(x = {s_}\). It goes {'up' if want == 'increasing' else 'down'} on "
              rf"\({set_tex(ans)}\).")
         hint = "Read the x-values where the graph turns, and follow it from left to right."
@@ -215,7 +216,14 @@ def fr3_solutions_graph(tier):
         f, r, s_, m, d, sign = _cubic_drawn()
         x_lo, x_hi = random.choice(((r - 1, r + 1), (r - 1, s_), (r - 1, s_ + 1), (r, s_ + 1), (r + 1, s_ + 1)))
         special = {d - 2 * m, d + 2 * m, d}
-        k = random.choice([v for v in range(d - 2 * m - 1, d + 2 * m + 2) if v not in special])
+        if tier == I_:
+            # k at a turning value: the line touches the graph there, which counts once
+            k = random.choice(sorted(v for v in (d - 2 * m, d + 2 * m) if any(
+                abs(float(f.subs(X, z)) - v) < 1e-9 for z in (r, s_) if x_lo < z < x_hi)) or [None])
+            if k is None:
+                continue
+        else:
+            k = random.choice([v for v in range(d - 2 * m - 1, d + 2 * m + 2) if v not in special])
         n = len(_roots_in(f - k, x_lo, x_hi))
         zeros = len(_roots_in(f, x_lo, x_hi))
         if n > 0 or random.random() < 0.2:
@@ -243,8 +251,25 @@ def fr3_average_rate(tier):
         name, var, unit = 's', 't', ' m/s'
         q = (rf"A car has travelled \(s(t) = {tex(f.subs(X, T_))}\) metres after \(t\) seconds. Find its average speed "
              rf"from \(t = {t1}\) to \(t = {t2}\), in m/s.")
+    elif tier == D_:
+        # backwards: the end of the interval from the average rate
+        while True:
+            al, be, ga = random.choice((1, 2, -1, 3)), random.randint(-5, 5), random.randint(-5, 5)
+            a0, b0 = random.randint(-2, 2), random.randint(1, 6)
+            if b0 > a0:
+                break
+        f = al * X ** 2 + be * X + ga
+        R = al * (a0 + b0) + be
+        q = (rf"For \(f(x) = {_poly_tex(f)}\), the average rate of change from \(x = {a0}\) to \(x = b\) (with \(b>{a0}\)) is "
+             rf"\({R}\). Find \(b\).")
+        s = (rf"\(\dfrac{{f(b)-f({a0})}}{{b-{par(a0)}}} = {R}\). For this quadratic, \(f(b)-f({a0}) = (b{-a0:+d})"
+             rf"\left({al if al != 1 else ''}(b{a0:+d}){be:+d}\right)\), so \({al if al != 1 else ''}(b{a0:+d}){be:+d} = {R}\) and "
+             rf"\(b = {b0}\).").replace('+0)', ')').replace('{-1}(', '-(')
+        record('m67_fr3_average_rate', form='find_b', a=a0, r=R, fn=key(f), derived=('fn',))
+        return practice(q, s, "Write the average rate with b in it and solve for b.", 1, str(b0), atype='fraction',
+                        answer_slips=_slips((str(R) if R != b0 else None, 'k67.rate_value_for_end')))
     else:
-        lead = random.choice((1, -1, 2)) if tier == I_ else _R(random.choice((F(1, 2), F(-1, 2), F(3, 2))))
+        lead = random.choice((1, -1, 2))
         f = sp.expand(lead * X ** 3 + random.randint(-4, 4) * X ** 2 + random.randint(-5, 5) * X + random.randint(-5, 5))
         t1, t2 = sorted(random.sample(range(-3, 5), 2))
         name, var, unit = 'f', 'x', ''
@@ -268,11 +293,19 @@ def fr3_differentiate(tier):
         f = (random.choice((1, 2, -2, 4)) * X ** 3 + random.choice([v for v in range(-6, 7) if v]) * X ** 2
              + random.randint(-9, 9) * X)
     else:
-        f = (_R(F(random.choice((1, 3, 5)), 2)) * X ** 4 - _R(F(random.choice((2, 4, 5)), 3)) * X ** 3
-             + random.choice([v for v in range(-6, 7) if v]) * X)
-    c = random.choice([v for v in range(-9, 10) if v])
+        # a product to expand first
+        p_, q_, r_, s_ = random.choice((1, 2, 3)), random.choice((1, -2, 3, -4)), random.choice((1, -1, 2)), random.choice((2, -3, 5))
+        f = sp.expand((p_ * X + q_) * (r_ * X ** 2 + s_))
+    c = random.choice([v for v in range(-9, 10) if v]) if tier != D_ else 0
     f = sp.expand(f + c)
     d = sp.expand(f.diff(X))
+    if tier == D_:
+        q = rf"Differentiate \(f(x) = ({P5._lin(p_, q_)})({'' if r_ == 1 else '-' if r_ == -1 else r_}x^2{s_:+d})\)."
+        s = (rf"Expand first: \(f(x) = {_poly_tex(f)}\). Then term by term: \(f^{{\prime}}(x) = {_poly_tex(d)}\).")
+        record('m67_fr3_differentiate', fn=key(f), derived=('fn',))
+        wrong = sp.expand(p_ * 2 * r_ * X)                   # the derivatives of the two brackets multiplied
+        return practice(q, s, "Expand the brackets first, then differentiate term by term.", 1, key(d),
+                        atype='expression', fmt='e.g. 6x − 4', answer_slips=_slips((key(wrong), 'k67.derivative_product_of_derivatives')))
     q = rf"Differentiate \(f(x) = {_poly_tex(f)}\)."
     s = (rf"Term by term, with \(\left(ax^n\right)^{{\prime}} = anx^{{n-1}}\) and a constant giving 0: "
          rf"\(f^{{\prime}}(x) = {_poly_tex(d)}\).")
@@ -317,14 +350,14 @@ def fr3_interval_max(tier):
         inside = [v for v in (r, s_) if lo < v < hi]
         cands = {v: f.subs(X, v) for v in [lo, hi] + inside}
         best = max(cands.values()) if want == 'greatest' else min(cands.values())
-        local = [f.subs(X, v) for v in inside]
-        local_best = (max(local) if want == 'greatest' else min(local)) if local else None
+        typed = typed_extreme(f, (r, s_), lo, hi, want == 'greatest')
+        local_best = (max(typed) if want == 'greatest' else min(typed)) if typed else None
         if hi - lo >= 3 and (tier == I_ or (local_best is not None and local_best != best)) and max(
                 abs(v) for v in cands.values()) <= 200:
             break
     q = rf"Find the {want} value of \(f(x) = {_poly_tex(f)}\) on the interval \([{lo},\,{hi}]\)."
-    s = (rf"\(f^{{\prime}}(x) = {_poly_tex(f.diff(X))}\) is 0 at \(x = {r}\) and \(x = {s_}\). Compare \(f\) at these "
-         rf"points inside the interval and at the ends: "
+    s = (rf"\(f^{{\prime}}(x) = {_poly_tex(f.diff(X))}\) is 0 at \(x = {r}\) and \(x = {s_}\){outside_text((r, s_), lo, hi)}. "
+         rf"Compare \(f\) at these points inside the interval and at the ends: "
          + ', '.join(rf"\(f({v}) = {cands[v]}\)" for v in sorted(cands)) + rf". The {want} value is \({best}\).")
     record('m67_op_global', want='maximum' if want == 'greatest' else 'minimum', lo=lo, hi=hi, **_coeffs(f))
     slip = (str(local_best) if local_best is not None and local_best != best else None, 'k67.global_ends_forgotten')
@@ -334,7 +367,7 @@ def fr3_interval_max(tier):
 
 @practice_kind('K210')
 def fr3_optimise(tier):
-    form = random.choice(('fence', 'box', 'profit'))
+    form = random.choice(('fence', 'profit')) if tier == I_ else 'box'      # the box: V(x) is built and factorised first
     if form == 'fence':
         p_ = random.choice((20, 24, 32, 36, 40, 48, 60, 80))
         best_x, best = F(p_, 4), F(p_ * p_, 16)
@@ -350,7 +383,8 @@ def fr3_optimise(tier):
         best = best_x * (a - 2 * best_x) ** 2
         q = (rf"Squares of side \(x\) cm are cut from the corners of a square card of side \({a}\) cm, and the sides are "
              rf"folded up to make an open box. Find the largest possible volume of the box, in cm³.")
-        s = (rf"\(V(x) = x({a}-2x)^2\) for \(0 < x < {_num_tex(F(a, 2))}\), and \(V^{{\prime}}(x) = ({a}-2x)({a}-6x)\), "
+        s = (rf"\(V(x) = x({a}-2x)^2\) \(= 4x^3-{4 * a}x^2+{a * a}x\) for \(0 < x < {_num_tex(F(a, 2))}\), and "
+             rf"\(V^{{\prime}}(x) = 12x^2-{8 * a}x+{a * a}\) \(= ({a}-2x)({a}-6x)\), "
              rf"which is 0 at \(x = {_num_tex(best_x)}\) inside (signs \(+\) then \(-\)). The largest volume is "
              rf"\(V\left({_num_tex(best_x)}\right) = {_num_tex(best)}\) cm³.")
         record('m67_fr3_optimise', form=form, a=a)
@@ -358,7 +392,8 @@ def fr3_optimise(tier):
         a = random.choice((1, 2, 3, 5))
         best_x = random.choice((10, 15, 20, 25, 30, 40))
         b = 2 * a * best_x
-        c = random.choice((100, 200, 300, 500))
+        # a fixed cost below the best revenue, so that the largest profit is positive
+        c = random.choice([v for v in (100, 200, 300, 500) if v < a * best_x ** 2 - 50] or [a * best_x ** 2 // 2])
         best = a * best_x ** 2 - c
         a_tex = '' if a == 1 else str(a)
         q = (rf"A firm's profit, in euros, from making \(x\) items is \(P(x) = -{a_tex}x^2+{b}x-{c}\). Find the largest "
@@ -378,7 +413,7 @@ _FR3_METHODS = {
 }
 _FR3_TASKS = {
     'read': 'At what times is the {h} at a height of 4 m?',
-    'average': 'What is the average speed of the {h} from \\(t = 0\\) to \\(t = 3\\)?',
+    'average': 'What is the average rate of change of the height of the {h} from \\(t = 0\\) to \\(t = 3\\)?',
     'tangent': 'How fast is the {h} rising at the moment \\(t = 2\\)?',
     'sign': 'During which times is the {h} going down?',
 }
@@ -442,23 +477,28 @@ def _e_tex(K, a):
 @practice_kind('K214')
 def ex3_tangent_e(tier):
     if tier == I_:
-        K, a = 1, sp.Integer(random.choice((1, 2, -1, 3)))
+        K, a, b = random.choice((1, 2, 3, 4, -2)), sp.Integer(random.choice((1, 2, -1, 3))), 1
     else:
-        K = random.choice((2, 3, 4, -2))
-        a = random.choice((sp.Integer(1), sp.Integer(-1), sp.Integer(2), sp.log(2), sp.log(3)))
-    f_tex = 'e^{x}' if K == 1 else ('-e^{x}' if K == -1 else f'{K}e^{{x}}')
-    y0 = K * sp.exp(a)
-    tangent = sp.expand(y0 * (X - a) + y0)
+        # e^{bx}: the chain rule puts the factor b into the slope
+        K, b = random.choice((1, 2, 3)), random.choice((2, 3, -1, -2))
+        a = random.choice((sp.Integer(1), sp.Integer(-1), sp.Integer(2), sp.Integer(0)))
+    bx = 'x' if b == 1 else ('-x' if b == -1 else f'{b}x')
+    f_tex = rf'e^{{{bx}}}' if K == 1 else rf'{K}e^{{{bx}}}'
+    y0 = K * sp.exp(b * a)
+    m = b * y0
+    tangent = sp.expand(m * (X - a) + y0)
     a_tex = _tex(a)
     q = (rf"Find the equation of the tangent to the graph of \(f(x) = {f_tex}\) at \(x = {a_tex}\). Give exact "
          rf"values.")
-    s = (rf"\(f^{{\prime}}(x) = {f_tex}\), so the slope is \(f^{{\prime}}({a_tex}) = {tex(y0)}\) and the point is "
-         rf"\(\left({a_tex},\,{tex(y0)}\right)\). " + chain(r"y", rf"{tex(y0)}\left({_tex(X - a)}\right)+{tex(y0)}".replace('+-', '-'),
+    fp_tex = tex(K * b * sp.exp(b * X))
+    s = (rf"\(f^{{\prime}}(x) = {fp_tex}\), so the slope is \(f^{{\prime}}({a_tex}) = {tex(m)}\) and the point is "
+         rf"\(\left({a_tex},\,{tex(y0)}\right)\). " + chain(r"y", rf"{tex(m)}\left({_tex(X - a)}\right)+{tex(y0)}".replace('+-', '-'),
                                                        tex(tangent)) + '.')
-    record('m67_ex3_tangent', K=K, a=key(a))
-    return practice(q, s, "y = f′(a)(x − a) + f(a), with (Keˣ)′ = Keˣ.", 1, key(tangent), atype='expression',
+    record('m67_ex3_tangent', K=K, a=key(a), **({'b': b} if b != 1 else {}))
+    return practice(q, s, "y = f′(a)(x − a) + f(a), with (Keᵇˣ)′ = bKeᵇˣ.", 1, key(tangent), atype='expression',
                     fmt='e.g. y = 2e^(3)x − 4e^(3)',
-                    answer_slips=_slips((key(sp.expand(y0 * (X - a))), 'k67.tangent_point_forgotten')))
+                    answer_slips=_slips((key(sp.expand(m * (X - a))) if y0 != 0 else None, 'k67.tangent_point_forgotten'),
+                                        (key(sp.expand(y0 * (X - a) + y0)) if b != 1 else None, 'k67.chain_forgot_inner')))
 
 
 @practice_kind('K215')
@@ -475,8 +515,8 @@ def ex3_derivative(tier):
     K_tex = '' if K == 1 else ('-' if K == -1 else str(K))
     f_tex = rf"{K_tex}e^{{{inner_tex}}}" + (rf"{'+' if c > 0 else '-'}{abs(c) if abs(c) != 1 else ''}x^2" if c else '')
     q = rf"Differentiate \(f(x) = {f_tex}\)."
-    s = (rf"\(\left(e^{{u}}\right)^{{\prime}} = u^{{\prime}}e^{{u}}\) with \(u = {inner_tex}\), \(u^{{\prime}} = {a}\): "
-         rf"\(f^{{\prime}}(x) = {tex(d)}\).")
+    s = (rf"\(\left(e^{{u}}\right)^{{\prime}} = u^{{\prime}}e^{{u}}\) with \(u = {inner_tex}\), \(u^{{\prime}} = {a}\)"
+         + (rf", and \(\left({c}x^2\right)^{{\prime}} = {2 * c}x\)" if c else '') + rf": \(f^{{\prime}}(x) = {tex(d)}\).")
     record('m67_ex3_derivative', K=K, a=a, b=b, c=c)
     return practice(q, s, "Chain rule: (K·e^(ax + b))′ = aK·e^(ax + b).", 1, key(d), atype='expression',
                     fmt='e.g. 6e^(2x + 1)', answer_slips=_slips((key(slip), 'k67.chain_forgot_inner')))
@@ -499,11 +539,12 @@ def ex3_growth_factor(tier):
         k, text = _gdc(value)
         q = (rf"A quantity is \(y = {K}e^{{{_dec(a)}t}}\) after \(t\) years. By what percentage does it change each "
              rf"year? Give a negative answer for a decrease, to 3 significant figures.")
-        s = (rf"Each year multiplies \(y\) by \(e^{{{_dec(a)}}}\approx {sig3(math.exp(float(a)))}\): a change of "
+        s = (rf"Each year multiplies \(y\) by \(e^{{{_dec(a)}}}\approx {math.exp(float(a)):.4f}\): a change of "
              rf"\(\left(e^{{{_dec(a)}}}-1\right)\times 100\approx {text}\) %.")
         form, slip = 'percent', a * 100
     record('m67_ex3_growth_factor', form=form, K=K, a=_dec(a))
-    return practice(q, s, "K·e^(ax) = K·(e^a)^x: the factor per unit is e^a.", 1, k, atype='rounded', fmt='e.g. 1.22',
+    return practice(q, s, "K·e^(ax) = K·(e^a)^x: the factor per unit is e^a.", 1, k, atype='rounded',
+                    fmt='e.g. 1.22' if form == 'factor' else 'e.g. 8.33 (for 8.33 %)',
                     answer_slips=_slips((_gdc(float(slip))[0], 'k67.rate_as_factor')))
 
 
@@ -672,7 +713,8 @@ def ln3_derivative(tier):
     q = rf"Differentiate \(f(x) = {f_tex}\)."
     if a == 1 and b == 0:
         s = rf"\(\left(\ln x\right)^{{\prime}} = \dfrac{{1}}{{x}}\), so \(f^{{\prime}}(x) = {tex(d)}\)."
-        slip = (key(sp.diff(sp.log(X) + p1 * X, X)) if k != 1 else None, 'k67.derivative_factor_dropped')
+        # the size of k dropped, its sign kept: 2x − 2 ln x gives 2 − 1/x
+        slip = (key(sp.diff(sp.sign(k) * sp.log(X) + p1 * X, X)) if abs(k) != 1 else None, 'k67.derivative_factor_dropped')
     else:
         s = (rf"\(\left(\ln u\right)^{{\prime}} = \dfrac{{u^{{\prime}}}}{{u}}\) with \(u = {tex(inner)}\), "
              rf"\(u^{{\prime}} = {a}\): \(f^{{\prime}}(x) = {tex(sp.together(d)) if not p2 else tex(d)}\).")
@@ -707,7 +749,7 @@ def ln3_doubling(tier):
     elif r > 1:
         ask = rf"How long does it take to become \({r}\) times as large?"
     else:
-        ask = rf"How long does it take to fall to \({_dec(r * 100)}\) % of its value?"
+        ask = rf"How long does it take to fall to \({_dec(r * 100)}\) % of its starting value?"
     q = rf"A quantity is \({model}\) after \(t\) years. {ask} Give the time in years, to 3 significant figures."
     ln_r = _ln_tex(r) if r > 1 else r'\ln ' + _num_tex(r)
     s = (rf"Whatever the start value, solve \({_dec(A)}^{{t}} = {_num_tex(r)}\): \(t = \dfrac{{{ln_r}}}"
@@ -922,8 +964,8 @@ def aa_distance_graph(tier):
     t_end = pts[-1][0]
     svg = _plot_svg([(float(x), float(y)) for x, y in pts], 0, t_end, 0, v_max + 2 - v_max % 2, y_step=2, ends=False,
                     labels=('t (s)', 'v (m/s)'), aria='A speed-time graph made of straight pieces')
-    q = (f"The graph shows the speed \\(v\\), in m/s, of a cyclist \\(t\\) seconds after a start. How far does the "
-         f"cyclist travel in the {t_end} seconds?{svg}")
+    q = (f"The graph shows the speed \\(v\\), in m/s, of a cyclist \\(t\\) seconds after the timing starts. How far does "
+         f"the cyclist travel in the first {t_end} seconds?{svg}")
     pieces = [F(y0 + y1) * (x1 - x0) / 2 for (x0, y0), (x1, y1) in zip(pts, pts[1:])]
     s = ("The distance is the area under the graph. Split it at the corners into triangles, rectangles and trapezia: "
          + ' + '.join(rf"\({_num_tex(p)}\)" for p in pieces) + rf" \(= {_num_tex(dist)}\) m.")
@@ -976,15 +1018,28 @@ def aa_left_unit(tier):
 
 @practice_kind('K239')
 def aa_left_h(tier):
+    # the syllabus keeps n × h = 6 with whole n and h: strips of width 1, 2 or 3 on an interval of length 6
     if tier == F_:
-        f, a, h, rule = X ** 2 + random.randint(0, 3), random.choice((0, 1)), F(1, 2), 'left'
+        f, a, h, rule = X ** 2 + random.randint(0, 3), 0, F(1), 'left'
     elif tier == I_:
-        f, a, h, rule = random.choice((X ** 2 + random.randint(1, 4), 10 - X ** 2)), random.choice((0, 1)), F(1, 2), 'right'
+        f, a, h, rule = random.choice((X ** 2 + random.randint(1, 4), 52 - X ** 2)), random.choice((0, 1)), F(2), 'right'
     else:
-        f = random.choice((X ** 3, 2 * X ** 2 + 1, X ** 2 + X))
-        a = 1
-        h, rule = random.choice((F(1, 2), F(1, 4))), random.choice(('left', 'right'))
-    n = 4
+        # the gap between the right and the left estimates: every height but the two end ones cancels
+        f = random.choice((X ** 2 + random.randint(1, 4), X ** 2 + X, 2 * X ** 2 + 1))
+        a, h = random.choice((0, 1)), F(random.choice((1, 2, 3)))
+        n = int(6 / h)
+        b = a + 6
+        fa, fb = f.subs(X, a), f.subs(X, b)
+        gap = h * (fb - fa)
+        q = (rf"The area under the graph of \(f(x) = {tex(f)}\) from \(x = {a}\) to \(x = {b}\) is estimated with {n} "
+             rf"rectangles of width \({_dec(h)}\), once with the heights at the left ends and once with the heights at the right "
+             rf"ends. How much bigger is the right estimate than the left one?")
+        s = (rf"The two sums share every height except \(f({a})\) (only in the left sum) and \(f({b})\) (only in the right sum). "
+             rf"The gap is \({_dec(h)}\times\left(f({b})-f({a})\right) = {_dec(h)}\times({fb}-{par(fa)}) = {gap}\).")
+        record('m67_aa_sum', rule='gap', fn=key(f), a=a, h=_dec(h), n=n, derived=('n',))
+        return practice(q, s, "Write both sums: the common heights cancel, and h × (f(b) − f(a)) is left.", 1, str(gap),
+                        atype='fraction', answer_slips=_slips((str(fb - fa) if h != 1 else None, 'k67.strip_width_forgotten')))
+    n = int(6 / h)
     b = a + n * h
     value = _sum_rule(f, a, h, n, rule)
     xs = [a + i * h for i in (range(n) if rule == 'left' else range(1, n + 1))]
@@ -1019,10 +1074,11 @@ def aa_trapezium(tier):
     n = 4
     value = _sum_rule(f, a, h, n, rule)
     b = a + n * h
+    body = rf"\left({tex(f)}\right)" if f.is_Add else tex(f)            # no brackets round a single term
     if rule == 'trapezium':
         ys = _heights(f, [a + i * h for i in range(n + 1)])
         q = (rf"Use the trapezium rule with 4 strips to estimate \(\displaystyle\int_{{{a}}}^{{{_num_tex(F(b))}}}"
-             rf"\left({tex(f)}\right)dx\).")
+             rf"{body}\,dx\).")
         s = (rf"\(h = {_dec(h)}\) and the values are " + ', '.join(rf"\({_num_tex(y)}\)" for y in ys) + ". "
              + chain(rf"T", rf"\dfrac{{{_dec(h)}}}{{2}}\left({_num_tex(ys[0])}+2\times({' + '.join(_num_tex(y) for y in ys[1:-1])})+{_num_tex(ys[-1])}\right)",
                      _num_tex(value)) + '.')
@@ -1030,8 +1086,8 @@ def aa_trapezium(tier):
     else:
         mids = [a + (i + F(1, 2)) * h for i in range(n)]
         ys = _heights(f, mids)
-        q = (rf"Estimate \(\displaystyle\int_{{{a}}}^{{{_num_tex(F(b))}}}\left({tex(f)}\right)dx\) with 4 centred "
-             rf"rectangles: each as high as \(f\) at the middle of its strip.")
+        q = (rf"Estimate \(\displaystyle\int_{{{a}}}^{{{_num_tex(F(b))}}}{body}\,dx\) with 4 centred "
+             rf"rectangles: each as high as the function \({tex(f)}\) at the middle of its strip.")
         s = (rf"\(h = {_dec(h)}\) and the middles are " + ', '.join(rf"\({_num_tex(F(m))}\)" for m in mids) + ". "
              + chain(rf"{_dec(h)}\times\left({' + '.join(_num_tex(y) for y in ys)}\right)", _num_tex(value)) + '.')
         slip = (_num_key(_sum_rule(f, a, h, n, 'left')), 'k67.middle_at_left_end')
@@ -1061,8 +1117,10 @@ def aa_exact_line(tier):
     q = (rf"Write the area between the line \(y = {tex(f)}\), the \(x\)-axis and the lines \(x = {a}\) and \(x = {b}\) as "
          rf"an integral, and find its exact value.")
     s = (rf"The line is above the \(x\)-axis from \(x = {a}\) to \(x = {b}\), so the area is "
-         rf"\(\displaystyle\int_{{{a}}}^{{{b}}}\left({tex(f)}\right)dx\). It is a trapezium with parallel sides "
-         rf"\(f({a}) = {_num_tex(ya)}\) and \(f({b}) = {_num_tex(yb)}\) and width \({b - a}\): "
+         rf"\(\displaystyle\int_{{{a}}}^{{{b}}}\left({tex(f)}\right)dx\). "
+         + (rf"It is a trapezium with parallel sides \(f({a}) = {_num_tex(ya)}\) and \(f({b}) = {_num_tex(yb)}\) and width "
+            rf"\({b - a}\): " if ya != 0 and yb != 0 else
+            rf"It is a triangle with base \({b - a}\) and height \({_num_tex(ya if ya else yb)}\): ")
          + chain(rf"\dfrac{{{_num_tex(ya)}+{_num_tex(yb)}}}{{2}}\times {b - a}", _num_tex(area)) + '.')
     record('m67_aa_exact_line', m=frac_key(m), c=c, a=a, b=b)
     return practice(q, s, "The area under a line is a trapezium: the mean of the parallel sides times the width.", 1,
@@ -1163,15 +1221,17 @@ def in3_primitive(tier):
         f, x0, form = k * sp.exp(a * X), 0, 'exp'
         f_tex = _exp_term_tex(k, a)
     else:
-        a, b = random.choice((2, 3)), random.choice((1, 3, -1))
+        a = random.choice((2, 3))
+        b = random.choice([v for v in (1, 3, -1) if v % a])     # no common factor: 3/(3x + 3) is really 1/(x + 1)
         k = a * random.choice((1, 2, 3))
         x0 = random.choice([v for v in (1, 2, 3) if a * v + b > 1])
         f, form = k / (a * X + b), 'recip'
         f_tex = rf"\dfrac{{{k}}}{{{tex(a * X + b)}}}"
+    dom = rf", for \(x>{_num_tex(F(-b, a))}\)" if form == 'recip' else ''     # where ln(ax + b) is defined
     t = T_
     G = sp.integrate(f.subs(X, t), t).subs(t, X)
     Fx = sp.expand(G - G.subs(X, x0))
-    q = rf"Find the primitive \(F\) of \(f(x) = {f_tex}\) with \(F({x0}) = 0\)."
+    q = rf"Find the primitive \(F\) of \(f(x) = {f_tex}\){dom} with \(F({x0}) = 0\)."
     s = (rf"The primitives are \({_tex(G)}+C\). \(F({x0}) = 0\) gives \(C = {_tex(-G.subs(X, x0))}\), so "
          rf"\(F(x) = {_tex(Fx)}\).")
     record('m67_in3_primitive', form=form, fn=key(f), x0=x0)
@@ -1248,7 +1308,7 @@ def in3_gdc_area(tier):
         wrong = float(mpmath.quad(lambda v: abs(float(h(float(v)))), [-r, r]))
         slip = (_gdc(wrong)[0], 'k67.area_wrong_ends')
     else:
-        slip = (_gdc(-area)[0], 'k67.area_signed')
+        slip = (_gdc(-area)[0], 'k67.area_between_order')
     return practice(q, s, "Find where the graphs meet, then integrate |f(x) − g(x)| between those x-values.", 1, k_,
                     atype='rounded', fmt='e.g. 6.42', answer_slips=_slips(slip))
 
@@ -1301,7 +1361,7 @@ def ia_table(tier):
         vs.append(vs[-1] + random.randint(1, 5))
     times = [i * h for i in range(n + 1)]
     value = h * sum(vs[:-1])
-    q = (f"A car's speed is measured every {h} seconds. Estimate the distance it covers in the {n * h} seconds with left "
+    q = (f"A car's speed is measured every {h} seconds. Estimate the distance it covers during these {n * h} seconds with left "
          f"rectangles, in metres." + table_html([('\\(t\\) (s)',) + tuple(times), ('\\(v\\) (m/s)',) + tuple(vs)]))
     s = (rf"Each strip is {h} s wide and as high as the speed at its start, so the last speed is not used: "
          + chain(rf"{h}\times\left({' + '.join(str(v) for v in vs[:-1])}\right)", str(value)) + " m.")
@@ -1369,14 +1429,14 @@ def ia_total_rate(tier):
     added = _F(sp.integrate(rate, (X, 0, T)))
     rate_tex = tex(rate.subs(X, T_))
     if tier == D_:
-        q = (rf"A tank holds \({V0}\) litres. Water flows in at \(r(t) = {rate_tex}\) litres per minute until the flow "
-             rf"stops. How much water is in the tank then?")
+        q = (rf"A tank contains \({V0}\) litres of water at \(t = 0\). Water flows in at \(r(t) = {rate_tex}\) litres per "
+             rf"minute until the flow stops. How much water does the tank contain then?")
         s = (rf"The flow stops when \(r(t) = 0\), at \(t = {T}\). The water added is "
              rf"\(\displaystyle\int_{{0}}^{{{T}}}\left({rate_tex}\right)dt = {_num_tex(added)}\) litres, so the tank holds "
              rf"\({V0}+{_num_tex(added)} = {_num_tex(V0 + added)}\) litres.")
     else:
-        q = (rf"A tank holds \({V0}\) litres. Water flows in at \(r(t) = {rate_tex}\) litres per minute. How much water is "
-             rf"in the tank after \({T}\) minutes?")
+        q = (rf"A tank contains \({V0}\) litres of water at \(t = 0\). Water flows in at \(r(t) = {rate_tex}\) litres per "
+             rf"minute. How much water does the tank contain after \({T}\) minutes?")
         s = (rf"The water added is \(\displaystyle\int_{{0}}^{{{T}}}\left({rate_tex}\right)dt = {_num_tex(added)}\) litres, so the tank "
              rf"holds \({V0}+{_num_tex(added)} = {_num_tex(V0 + added)}\) litres.")
     record('m67_ia_total', V0=V0, p=p_, q=q_, T=T, derived=('T',) if tier == D_ else ())
@@ -1393,11 +1453,11 @@ def ia_volume(tier):
         shape = 'a cylinder'
     else:
         m, c = random.choice((1, 2, 3)), random.choice((0, 1, 2))
-        shape = 'a cone' if c == 0 else 'a cut-off cone'
+        shape = 'a cone' if c == 0 else 'a frustum (a cone with its top cut off)'
     f = m * X + c
     vol = _F(sp.integrate(f ** 2, (X, lo, hi)))
-    q = (rf"The line \(y = {tex(f)}\) from \(x = {lo}\) to \(x = {hi}\) turns about the \(x\)-axis and makes {shape}. "
-         rf"Find its volume, as a multiple of \(\pi\).")
+    q = (rf"Use \(V = \pi\displaystyle\int_a^b y^2\,dx\). The segment of the line \(y = {tex(f)}\) from \(x = {lo}\) to "
+         rf"\(x = {hi}\) is rotated about the \(x\)-axis and makes {shape}. Find its volume, as a multiple of \(\pi\).")
     body = rf"\left({tex(sp.expand(f ** 2))}\right)" if m else str(c * c)
     s = chain(r"V", rf"\pi\displaystyle\int_{{{lo}}}^{{{hi}}}y^2\,dx", rf"\pi\displaystyle\int_{{{lo}}}^{{{hi}}}{body}\,dx",
               rf"{frac_tex(vol)}\pi") + '.'

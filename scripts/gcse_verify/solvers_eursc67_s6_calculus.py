@@ -94,22 +94,44 @@ def _slip_00(i):
 
 
 def _pieces(i):
-    left = X ** 2 + _q(i['c1']) if int(i['sq']) else _q(i['m1']) * X + _q(i['c1'])
+    if i.get('form') == 'frac':
+        a = _q(i['a'])
+        left = sympy.expand((X - a) * (X - _q(i['r']))) / (X - a)
+    else:
+        left = X ** 2 + _q(i['c1']) if int(i['sq']) else _q(i['m1']) * X + _q(i['c1'])
     return left, _q(i['m2']) * X + _q(i['c2'])
 
 
 @solver('m67_s6_lim_side')
 def _lim_side(**i):
+    if i.get('form') == 'k':                    # k with x² + c1 (left) and m2·x + k (right) equal at a
+        a = _q(i['a'])
+        return [lim_atom(a * a + _q(i['c1']) - _q(i['m2']) * a)]
     left, right = _pieces(i)
     a = _q(i['a'])
     v = sympy.limit(left if i['side'] == '-' else right, X, a, dir=i['side'])
     return [lim_atom(v)]
 
 
+@typed_slip('k67.limit_k_term_dropped', 'm67_s6_lim_side')
+def _slip_piece_k(i):
+    if i.get('form') != 'k':
+        return []
+    a = _q(i['a'])
+    return [lim_atom(a * a + _q(i['c1']))]
+
+
 @typed_slip('k67.limit_wrong_piece', 'm67_s6_lim_side')
 def _slip_piece(i):
+    if i.get('form') == 'k':
+        return []
     left, right = _pieces(i)
     return [(right if i['side'] == '-' else left).subs(X, _q(i['a']))]
+
+
+@typed_slip('k67.zero_over_zero_one', 'm67_s6_lim_side')
+def _slip_piece_zero_over_zero(i):
+    return [sympy.Integer(1)] if i.get('form') == 'frac' else []
 
 
 def _inf_fn(i):
@@ -137,7 +159,7 @@ def _slip_lim_inf(i):
 def _infinity_fn(i):
     a, b, c, d = (_q(i[n]) for n in 'abcd')
     return {'lin': (a * X + b) / (c * X + d), 'low': (a * X + b) / (c * X ** 2 + d),
-            'equal': (a * X ** 2 + b * X) / (c * X ** 2 + d), 'high': (a * X ** 3 + b) / (c * X ** 2 + d)}[i['form']]
+            'equal': (a * X ** 2 + b) / (c * X ** 2 + d), 'high': (a * X ** 3 + b) / (c * X ** 2 + d)}[i['form']]
 
 
 def _end(i):
@@ -266,8 +288,10 @@ def _slip_tangent(i):
 
 
 def _cubic_f(i):
-    k, r, s = _q(i['k']), _q(i['r']), _q(i['s'])
-    g = sympy.integrate(k * (X - r) * (X - s), X)
+    """f from its derivative k(x − r)(x − s), or k(x − r) when no s is recorded (f is then a parabola)."""
+    k, r = _q(i['k']), _q(i['r'])
+    fp = k * (X - r) * (X - _q(i['s'])) if 's' in i else k * (X - r)
+    g = sympy.integrate(fp, X)
     return g - g.subs(X, 0) + _q(i['c'])
 
 
@@ -443,7 +467,13 @@ def _stationary(f):
 
 
 @solver('m67_s6_extremum')
-def _extremum(kind_word, **i):
+def _extremum(kind_word, form=None, V=None, **i):
+    if form == 'k':                         # f = the recorded terms + k, with local extremum value V: find k
+        f = _poly({**i, 'p0': 0})
+        pts = [c for c, k in _stationary(f) if k == kind_word]
+        if len(pts) != 1:
+            raise core.Cannot('not one extremum of that kind')
+        return [_num(_q(V) - f.subs(X, pts[0]))]
     f = _poly(i)
     pts = [c for c, k in _stationary(f) if k == kind_word]
     if len(pts) != 1:
@@ -453,7 +483,17 @@ def _extremum(kind_word, **i):
 
 @typed_slip('k67.extremum_x_not_value', 'm67_s6_extremum')
 def _slip_extremum(i):
+    if i.get('form') == 'k':
+        return []
     return [c for c, k in _stationary(_poly(i)) if k == i['kind_word']]
+
+
+@typed_slip('k67.extremum_k_other_point', 'm67_s6_extremum')
+def _slip_extremum_k_other(i):
+    if i.get('form') != 'k':
+        return []
+    f = _poly({**i, 'p0': 0})
+    return [_num(_q(i['V']) - f.subs(X, c)) for c, k in _stationary(f) if k not in (i['kind_word'], 'neither')]
 
 
 def nature_word(fn, c):
@@ -566,7 +606,9 @@ def _slip_motion_acc(i):
 
 
 @solver('m67_s6_count')
-def _count(r, s, M, m, K):
+def _count(K, r=None, s=None, M=None, m=None, form=None, **p):
+    if form == 'formula':                       # the number of distinct real solutions of f(x) = K
+        return [F(len(set(sympy.Poly(_poly(p) - _q(K), X).real_roots())))]
     M, m, K = fr(M), fr(m), fr(K)
     found = set()
     if K <= M:                                  # ]−∞, r]: from −∞ up to M
@@ -576,6 +618,13 @@ def _count(r, s, M, m, K):
     if K >= m:                                  # [s, +∞[: from m up to +∞
         found.add('s' if K == m else 'right')
     return [F(len(found))]
+
+
+@typed_slip('k67.count_turning_points', 'm67_s6_count')
+def _slip_count_turning(i):
+    if i.get('form') != 'formula':
+        return []
+    return [F(len({c for c in sympy.solve(sympy.diff(_poly(i), X), X) if c.is_real}))]
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -665,13 +714,18 @@ def _slip_log_times(i):
 
 def _log_roots(i):
     a, b, c = _q(i['a']), _q(i['b']), _q(i['c'])
+    if i.get('form') == 'power':                # 2 ln(x + a) = ln(bx + c)
+        return [r for r in sympy.solve((X + a) ** 2 - (b * X + c), X) if r.is_real], a, b
     return [r for r in sympy.solve((X + a) * (X + b) - c, X) if r.is_real], a, b
 
 
 @solver('m67_s6_log_equation')
-def _log_equation(a, b, c):
-    roots, a, b = _log_roots({'a': a, 'b': b, 'c': c})
-    good = [r for r in roots if r + a > 0 and r + b > 0]
+def _log_equation(a, b, c, form=None):
+    roots, a, b = _log_roots({'a': a, 'b': b, 'c': c, 'form': form})
+    if form == 'power':
+        good = [r for r in roots if r + a > 0 and b * r + _q(c) > 0]
+    else:
+        good = [r for r in roots if r + a > 0 and r + b > 0]
     return [list_pick(good, 'the solutions in the domain')]
 
 
@@ -704,14 +758,30 @@ def _slip_el_quotient(i):
     return [function_pick(-sympy.diff(read_value(i['fn']), X), 'the sign of the top')]
 
 
+def _model_n(i, t):
+    return _q(i['n0']) * sympy.exp(int(i['sign']) * _q(i['k']) * t)
+
+
 @solver('m67_s6_exp_model')
-def _exp_model(n0, k, sign, t):
-    return [approx(_q(n0) * sympy.exp(int(sign) * _q(k) * _q(t)), 1)]
+def _exp_model(n0, k, sign, t=None, form=None, t1=None, t2=None):
+    i = {'n0': n0, 'k': k, 'sign': sign}
+    if form == 'change':
+        return [approx(abs(_model_n(i, _q(t2)) - _model_n(i, _q(t1))), 1)]
+    return [approx(_model_n(i, _q(t)), 1)]
 
 
 @typed_slip('k67.model_sign_k', 'm67_s6_exp_model')
 def _slip_exp_sign(i):
+    if i.get('form') == 'change':
+        return []
     return [_q(i['n0']) * sympy.exp(-int(i['sign']) * _q(i['k']) * _q(i['t']))]
+
+
+@typed_slip('k67.model_time_difference', 'm67_s6_exp_model')
+def _slip_exp_time_difference(i):
+    if i.get('form') != 'change':
+        return []
+    return [abs(_model_n(i, _q(i['t2']) - _q(i['t1'])) - _q(i['n0']))]
 
 
 @solver('m67_s6_find_k')

@@ -72,7 +72,7 @@ def _slip_range_domain(i):
     return [set_pick(Iv(_n(i['lo']), _n(i['hi'])), 'the domain')]
 
 
-@typed_slip('k67.sign_reversed', 'm67_fr3_read_graph')
+@typed_slip('k67.graph_up_down_swapped', 'm67_fr3_read_graph')
 def _slip_read_monotone(i):
     return [set_pick(_monotone_closed(_poly(i), _n(i['lo']), _n(i['hi']), i['want'] != 'increasing'), 'the other way')]
 
@@ -97,9 +97,21 @@ def _avg(fn, t1, t2):
 
 
 @solver('m67_fr3_average_rate')
-def _fr3_average_rate(t1, t2, fn):
+def _fr3_average_rate(fn, t1=None, t2=None, form=None, a=None, r=None):
+    if form == 'find_b':
+        b = sympy.Symbol('b')
+        f, a_ = read_value(fn), _n(a)
+        sols = [s for s in sympy.solve(sympy.Eq(f.subs(X, b) - f.subs(X, a_), _n(r) * (b - a_)), b) if s != a_ and s > a_]
+        if len(sols) != 1:
+            raise core.Cannot('no single b')
+        return [exact(sols[0], 'b')]
     change, width = _avg(fn, t1, t2)
     return [exact(change / width, 'average rate')]
+
+
+@typed_slip('k67.rate_value_for_end', 'm67_fr3_average_rate')
+def _slip_rate_for_end(i):
+    return [_n(i['r'])] if i.get('form') == 'find_b' else []
 
 
 @typed_slip('k67.rate_not_divided', 'm67_fr3_average_rate')
@@ -110,6 +122,14 @@ def _slip_rate_not_divided(i):
 @solver('m67_fr3_differentiate')
 def _fr3_differentiate(fn):
     return [function_pick(sympy.diff(read_value(fn), X), "f'(x)")]
+
+
+@typed_slip('k67.derivative_product_of_derivatives', 'm67_fr3_differentiate')
+def _slip_product_of_derivatives(i):
+    # (ax + b)(cx² + d): the two derivatives multiplied, a × 2cx
+    f = sympy.Poly(read_value(i['fn']), X)
+    top = f.LC()                                        # a·c, the cubic coefficient
+    return [function_pick(2 * top * X, "a × 2cx")] if f.degree() == 3 else []
 
 
 @typed_slip('k67.derivative_constant_kept', 'm67_fr3_differentiate')
@@ -188,15 +208,21 @@ def _slip_power_step(i):
     return [_percent(i, square_step=False)]
 
 
-def _tangent_e(i, with_point=True):
-    K, a = _n(i['K']), read_value(str(i['a']))
-    y0 = K * sympy.exp(a)                            # (K e^x)′ = K e^x: the slope equals the height
-    return y0 * (X - a) + (y0 if with_point else 0)
+def _tangent_e(i, with_point=True, chain=True):
+    K, a, b = _n(i['K']), read_value(str(i['a'])), _n(i.get('b') or 1)
+    y0 = K * sympy.exp(b * a)                        # (K e^{bx})′ = bK e^{bx}
+    m = b * y0 if chain else y0
+    return m * (X - a) + (y0 if with_point else 0)
 
 
 @solver('m67_ex3_tangent')
-def _ex3_tangent(K, a):
-    return [function_pick(_tangent_e({'K': K, 'a': a}), 'tangent')]
+def _ex3_tangent(K, a, b=None):
+    return [function_pick(_tangent_e({'K': K, 'a': a, 'b': b}), 'tangent')]
+
+
+@typed_slip('k67.chain_forgot_inner', 'm67_ex3_tangent')
+def _slip_tangent_chain(i):
+    return [function_pick(_tangent_e(i, chain=False), 'slope without b')] if i.get('b') else []
 
 
 @typed_slip('k67.tangent_point_forgotten', 'm67_ex3_tangent')
@@ -358,7 +384,8 @@ def _slip_ln3_chain(i):
 
 @typed_slip('k67.derivative_factor_dropped', 'm67_ln3_derivative')
 def _slip_ln3_factor(i):
-    return [function_pick(1 / X + _n(i.get('p1') or 0), 'the factor k left out')]
+    k = _n(i['k'])
+    return [function_pick(sympy.sign(k) / X + _n(i.get('p1') or 0), 'the factor k left out')] if abs(k) != 1 else []
 
 
 @solver('m67_ln3_doubling')
@@ -552,6 +579,8 @@ def _aa_sum(i, rule=None):
         return (_rat(i['L']) + _rat(i['R'])) / 2
     f, a, h, n = read_value(i['fn']), _rat(i['a']), _rat(i['h']), int(i['n'])
     y = [f.subs(X, a + j * h) for j in range(n + 1)]
+    if rule == 'gap':                              # the right estimate minus the left one
+        return h * sum(y[1:]) - h * sum(y[:n])
     if rule == 'left':
         return h * sum(y[:n])
     if rule == 'right':
@@ -723,7 +752,7 @@ def _slip_gdc_ends(i):
     return [_gdc_area(i, ends=(-r, r))]
 
 
-@typed_slip('k67.area_signed', 'm67_in3_gdc_area')
+@typed_slip('k67.area_between_order', 'm67_in3_gdc_area')
 def _slip_gdc_signed(i):
     return [_gdc_area(i, signed=True)]
 

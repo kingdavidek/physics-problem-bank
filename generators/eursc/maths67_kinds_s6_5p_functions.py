@@ -7,6 +7,7 @@ computed kind records the numbers its question shows with ``record('m67_s6_...')
 """
 from __future__ import annotations
 
+import math
 import random
 from fractions import Fraction as F
 
@@ -60,10 +61,12 @@ def _pairs_tex(pairs):
 def fd6_is_function(tier):
     c, k, r = random.randint(1, 6), random.choice((2, 3, 4, 5)), random.choice((2, 3, 4, 5))
     xs = random.sample(range(-3, 6), 4)
+    if tier == I_:
+        return _is_function_graph()
     good = [rf"\(y = x^2-{c}\)", rf"\(y = \sqrt{{x+{c}}}\)", rf"\(y = \dfrac{{{k}}}{{x-{c}}}\)",
             _pairs_tex([(x, random.choice((1, 2, 3))) for x in sorted(xs)])]
-    if tier == I_:
-        good += [rf"\(x = y^3+{c}\)", rf"\(y^3 = x-{c}\)"]
+    if tier == D_:
+        return _is_function_implicit(c, k, r)
     twice = sorted(xs[:3])
     bad_list = [(x, random.randint(-2, 6)) for x in twice]
     y2 = bad_list[1][1] + random.choice((1, 2, 3))
@@ -82,6 +85,62 @@ def fd6_is_function(tier):
          + f"Answer: <strong>{letter}</strong>")
     record('m67_s6_is_function', level=tier)
     return q, s, 'Check whether one x can give two different values of y.', 1, o, letter
+
+
+def _turn(pts):
+    return [(y, x) for x, y in pts]
+
+
+# the graph of each relation (the equation is recorded, so that the checker reads it, not the name)
+_REL_GRAPHS = {
+    'parab': ('y=x^2-3', lambda: [sample(lambda x: x * x - 3, -2.6, 2.6)]),
+    'cubic': ('y=x^3-3x', lambda: [sample(lambda x: x ** 3 - 3 * x, -2.1, 2.1)]),
+    'hyper': ('y=2/x', lambda: [sample(lambda x: 2 / x, -4, -0.5), sample(lambda x: 2 / x, 0.5, 4)]),
+    'root': ('y=sqrt(x+3)', lambda: [sample(lambda x: (x + 3) ** 0.5, -3, 4)]),
+    'circle': ('x^2+y^2=9', lambda: [[(3 * math.cos(t / 60 * math.pi), 3 * math.sin(t / 60 * math.pi))
+                                       for t in range(121)]]),
+    'side_parab': ('x=y^2-3', lambda: [_turn(sample(lambda y: y * y - 3, -2.6, 2.6))]),
+    'side_cubic': ('x=y^3-3y', lambda: [_turn(sample(lambda y: y ** 3 - 3 * y, -2.1, 2.1))]),
+    'ellipse': ('x^2/9+y^2/4=1', lambda: [[(3 * math.cos(t / 60 * math.pi), 2 * math.sin(t / 60 * math.pi))
+                                           for t in range(121)]]),
+}
+
+
+def _is_function_graph():
+    from generators.eursc.maths67_kinds_s6_tools import panels_svg
+    right = random.choice(('parab', 'cubic', 'hyper', 'root'))
+    shapes = [right] + random.sample(('circle', 'side_parab', 'side_cubic', 'ellipse'), 3)
+    random.shuffle(shapes)
+    texts = [f'Graph {n + 1}' for n in range(4)]
+    right_text = texts[shapes.index(right)]
+    notes = {t: 'k67.func_vertical_line' for t in texts if t != right_text}
+    o, letter = _fixed_options(texts, right_text, notes)
+    svg = panels_svg([_REL_GRAPHS[n][1]() for n in shapes], -4, 4, -4, 4, x_step=1, y_step=1,
+                     aria='Four graphs numbered 1 to 4, each showing one curve')
+    q = rf"Which graph shows \(y\) as a function of \(x\)?{svg}"
+    s = (rf"Use vertical lines (the vertical line test): in {right_text} every vertical line meets the curve at most "
+         r"once, so each \(x\) gives only one \(y\). In each of the other graphs some vertical line meets the curve "
+         r"twice: one \(x\) with two values of \(y\). " + f"Answer: <strong>{letter}</strong>")
+    record('m67_s6_is_function', level=I_, form='graph', **{f'g{n + 1}': _REL_GRAPHS[sh][0] for n, sh in enumerate(shapes)})
+    return q, s, 'Imagine vertical lines: can one of them meet the curve twice?', 2, o, letter
+
+
+def _is_function_implicit(c, k, r):
+    good = {rf"\(x = y^3+{c}\)": rf"y = \sqrt[3]{{x-{c}}}", rf"\(y^3 = x-{c}\)": rf"y = \sqrt[3]{{x-{c}}}",
+            rf"\(x+{k}y = {c}\)": rf"y = \dfrac{{{c}-x}}{{{k}}}"}
+    bad = {rf"\(y^2 = x+{c}\)": rf"y = \pm\sqrt{{x+{c}}}", rf"\(x^2+y^2 = {r * r}\)": rf"y = \pm\sqrt{{{r * r}-x^2}}",
+           rf"\(x = y^2-{c}\)": rf"y = \pm\sqrt{{x+{c}}}", rf"\(x^2-y^2 = {r * r}\)": rf"y = \pm\sqrt{{x^2-{r * r}}}"}
+    right = random.choice(sorted(good))
+    wrong = random.sample(sorted(bad), 3)
+    texts = _shuffled([right] + wrong)
+    o, letter = _fixed_options(texts, right, {t: 'k67.func_two_y' for t in wrong})
+    q = r"Which of these equations defines \(y\) as a function of \(x\)?"
+    others = '; '.join(rf"{t} gives \({bad[t]}\)" for t in wrong)
+    s = (rf"Rewrite each equation with \(y\) on its own. {right} gives \({good[right]}\): one \(y\) for each \(x\), "
+         rf"so it is a function. The others give two values of \(y\) (\(+\) and \(-\)) for some \(x\): {others}. "
+         + f"Answer: <strong>{letter}</strong>")
+    record('m67_s6_is_function', level=D_)
+    return q, s, 'Solve each equation for y: does one x give one y, or two?', 2, o, letter
 
 
 @practice_kind('K313')
@@ -107,7 +166,7 @@ def fd6_evaluate(tier):
     f_tex = rf"\dfrac{{{_lin(p, q_)}}}{{{_lin(r, t)}}}"
     q = rf"\(f(x) = {f_tex}\). Find \(f({a})\). Give an exact value."
     s = (rf"\(f({a}) = \dfrac{{{p}\times({a}){q_:+d}}}{{{r}\times({a}){t:+d}}} = \dfrac{{{p * a + q_}}}{{{r * a + t}}}"
-         rf" = {_num_tex(val)}\).")
+         rf" = {frac_tex(val)}\).")
     record('m67_s6_evaluate', form='frac', p=p, q=q_, r=r, t=t, a=a)
     return practice(q, s, 'Replace every x by the number in brackets, then work out the top and the bottom.', 1,
                     _num_key(val), atype='fraction')
@@ -214,7 +273,8 @@ def fd6_domain_formula(tier):
     dom = _domain(f)
     key_ = set_key(dom)
     q = rf"Find the domain of \(f(x) = {f_tex}\). Write it as an interval or a union of intervals."
-    s = rf"The conditions are \({cond}\). Keep the \(x\)-values that meet them all: the domain is \({set_tex(dom)}\)."
+    s = (rf"The condition{'s are' if 'and' in cond else ' is'} \({cond}\). Keep the \(x\)-values that meet "
+         rf"{'them all' if 'and' in cond else 'it'}: the domain is \({set_tex(dom)}\).")
     record('m67_s6_domain_formula', form=form, **rec, derived=('k',) if form == 'root_quot2' else ())
     slips = []
     end = dom.inf if dom.inf != -sp.oo else dom.sup
@@ -287,13 +347,14 @@ def fd6_range_formula(tier):
     else:
         slips.append(_set_slip(sp.Union(sp.Interval.open(-sp.oo, h), sp.Interval.open(h, sp.oo)),
                                'k67.range_asymptote_x', key_))
-    return practice(q, s, 'Think of the shape of the graph: for a quadratic, find the vertex by completing the square.',
+    return practice(q, s, 'Think of the shape of the graph: the vertex of a parabola, the starting point of a root graph, '
+                    'the asymptote of a hyperbola.',
                     2, key_, atype='interval', fmt=_FMT_SET, answer_slips=_slips(*[sl for sl in slips if sl]))
 
 
 @practice_kind('K317')
 def fd6_model_domain(tier):
-    form = random.choice(('rect', 'fence')) if tier == I_ else random.choice(('box', 'fence'))
+    form = random.choice(('rect', 'fence')) if tier == I_ else 'box'
     if form == 'rect':
         P = random.choice(range(12, 41, 2))
         top = F(P, 2)
@@ -435,6 +496,8 @@ def _parity_pool6(tier):
         ('neither', f'{a}*x^3+{c}', rf'{a}x^3+{c}', 'k67.parity_constant', None),
     ]
     if tier != F_:
+        pool = []                           # each tier draws from its own functions
+    if tier == I_:
         pool += [
             ('odd', f'x^2*sin({a}*x)', rf'x^2\sin({a}x)', 'k67.parity_product', None),
             ('even', f'x*sin({a}*x)', rf'x\sin({a}x)', 'k67.parity_product', None),
@@ -497,6 +560,8 @@ def fp6_period(tier):
          + rf"; here \(a = {frac_tex(a)}\), so the period is \({frac_tex(period)}\pi\). The other numbers ("
          + ', '.join(rf"\({v}\)" for v in ([lam] + ([b] if fn != 'tan' else []) + ([c] if c else [])))
          + ") do not change it.")
+    if not (c or fn != 'tan'):                          # tan with c = 0: only the number in front is left
+        s = s.replace('The other numbers (', 'The other number (').replace(') do not change it.', ') does not change it.')
     record('m67_s6_period', fn=fn, a=frac_key(a), lam=lam, b=b if fn != 'tan' else 0, c=c,
            derived=('lam', 'b', 'c'))
     slips = [(frac_key(base / abs(lam)), 'k67.period_lambda')]
@@ -529,18 +594,19 @@ def fp6_combine_parity(tier):
         right = 'Even' if sp.simplify(g - f) == 0 else 'Odd' if sp.simplify(g + f) == 0 else 'Neither'
         q = rf"Is \(h(x) = {f_tex}\) even, odd or neither?"
         how = ("a product: even × even and odd × odd are even, even × odd is odd" if op == 'prod' else
-               "a sum: even + even is even, odd + odd is odd, and even + odd is usually neither")
+               "a sum: even + even is even, odd + odd is odd, and even + odd (both non-zero) is neither")
         s = (rf"\(x^2\), \(x^4\) and \(\cos x\) are even; \(x\), \(x^3\) and \(\sin x\) are odd. \(h\) is {how}. "
              rf"So \(h\) is {right.lower()}.")
-        note = 'k67.parity_product' if op == 'prod' else 'k67.parity_mixed' if right == 'Neither' else None
+        note = 'k67.parity_product_h' if op == 'prod' else 'k67.parity_mixed_h' if right == 'Neither' else None
         slip_text = ('Odd' if right == 'Even' else 'Even') if op == 'prod' else ('Even' if right == 'Neither' else None)
         record('m67_s6_combine_parity', form='concrete', fn=f_key)
     else:
         pf, pg = random.choice((('even', 'odd'), ('odd', 'odd'), ('even', 'even'), ('odd', 'even')))
         op = random.choice(('prod', 'quot', 'sum'))
         sym = {'prod': r'f(x)\,g(x)', 'quot': r'\dfrac{f(x)}{g(x)}', 'sum': r'f(x)+g(x)'}[op]
-        q = (rf"\(f\) is an {pf} function and \(g\) is an {pg} function, both defined on \(\mathbb{{R}}\) "
-             rf"(\(g(x)\neq 0\) where it divides). Is \(h(x) = {sym}\) even, odd or neither?")
+        q = (rf"\(f\) is an {pf} function and \(g\) is an {pg} function, both defined on \(\mathbb{{R}}\), and neither of "
+             rf"them is the zero function" + (r" (\(g(x)\neq 0\) for every \(x\))" if op == 'quot' else '')
+             + rf". Is \(h(x) = {sym}\) even, odd or neither?")
         if op == 'sum':
             right = pf.capitalize() if pf == pg else 'Neither'
         else:
@@ -548,8 +614,8 @@ def fp6_combine_parity(tier):
         how = {'prod': 'product', 'quot': 'quotient', 'sum': 'sum'}[op]
         s = (rf"Work out \(h(-x)\): replace \(f(-x)\) by \({'f(x)' if pf == 'even' else '-f(x)'}\) and \(g(-x)\) by "
              rf"\({'g(x)' if pg == 'even' else '-g(x)'}\). For a {how}, this gives that \(h\) is {right.lower()}"
-             + (" (an even plus an odd function is usually neither)" if right == 'Neither' else '') + '.')
-        note = 'k67.parity_product' if op != 'sum' else ('k67.parity_mixed' if right == 'Neither' else None)
+             + (" (an even plus an odd function, neither of them zero, is neither)" if right == 'Neither' else '') + '.')
+        note = 'k67.parity_product_h' if op != 'sum' else ('k67.parity_mixed_h' if right == 'Neither' else None)
         slip_text = ('Odd' if right == 'Even' else 'Even') if op != 'sum' else ('Even' if right == 'Neither' else None)
         record('m67_s6_combine_parity', form='abstract', op=op, pf_word=pf, pg_word=pg)
     o, letter = _fixed_options(list(_PARITY_TEXTS), right, {slip_text: note} if note and slip_text else {})
@@ -573,7 +639,7 @@ def cf6_operations(tier):
         op = random.choice(('quot', 'quot_r'))
     else:
         op = 'quot2'
-        k = random.randint(1, 4)
+        k = random.randint(max(1, a + 1), 4)        # a zero of the bottom inside the domain of the root
         g, g_tex = X ** 2 - k * k, rf"x^2-{k * k}"
     h = {'sum': f + g, 'prod': f * g, 'quot': f / g, 'quot_r': g / f, 'quot2': f / g}[op]
     shown = {'sum': 'f+g', 'prod': r'f\cdot g', 'quot': r'\dfrac{f}{g}', 'quot_r': r'\dfrac{g}{f}', 'quot2': r'\dfrac{f}{g}'}[op]
@@ -626,7 +692,8 @@ def cf6_compose(tier):
          rf"This gives \({shown} = {tex(h)}\).")
     record('m67_s6_compose', f_fn=key(f), g_fn=key(g), order=order)
     slips = _slips((key(other), 'k67.compose_order'), (key(sp.expand(f * g)), 'k67.compose_product'))
-    return practice(q, s, 'f∘g means f after g: put the whole of g(x) in place of x in f.', 2, key(h),
+    return practice(q, s, f"{outer}∘{inner} means {outer} after {inner}: put the whole of {inner}(x) in place of x in {outer}.",
+                    2, key(h),
                     atype='expression', fmt='e.g. 6x − 1', answer_slips=slips)
 
 
@@ -670,7 +737,7 @@ def cf6_comp_domain(tier):
 
 @mcq_kind('K329')
 def cf6_decompose(tier):
-    form = random.choice(('pow', 'root', 'recip') + (('sin',) if tier == I_ else ()))
+    form = random.choice(('pow', 'root') if tier == F_ else ('recip', 'sin'))
     a, b = random.choice((2, 3, 4, 5)), random.choice((-7, -5, -3, -1, 1, 2, 3, 5))
     if form == 'pow':
         n = random.choice((3, 4, 5))
@@ -871,10 +938,15 @@ def if6_graph_point(tier):
 @mcq_kind('K336')
 def if6_self_inverse(tier):
     c, k, a = random.randint(1, 9), random.choice((2, 3, 4, 5, 6)), random.choice((2, 3))
-    b = random.randint(1, 5)
-    good = [rf"\(f(x) = {c}-x\)", rf"\(f(x) = \dfrac{{{k}}}{{x}}\)", rf"\(f(x) = \dfrac{{{a}x+{b}}}{{x-{a}}}\)"]
-    bad = [rf"\(f(x) = x+{c}\)", rf"\(f(x) = {k}x\)", rf"\(f(x) = \dfrac{{1}}{{x}}+{c}\)", rf"\(f(x) = x-{c}\)",
-           rf"\(f(x) = \dfrac{{{a}x+{b}}}{{x+{a}}}\)", rf"\(f(x) = \dfrac{{{k}}}{{x+{c}}}\)"]
+    b = random.choice([v for v in range(1, 6) if v != a * a])     # b = a² makes (ax + b)/(x + a) the constant a
+    if tier == I_:
+        good = [rf"\(f(x) = {c}-x\)", rf"\(f(x) = \dfrac{{{k}}}{{x}}\)", rf"\(f(x) = -\dfrac{{{k}}}{{x}}\)"]
+        bad = [rf"\(f(x) = x+{c}\)", rf"\(f(x) = {k}x\)", rf"\(f(x) = x-{c}\)", rf"\(f(x) = -{k}x\)"]
+    else:
+        e = random.choice([v for v in range(1, 6) if v != a])
+        good = [rf"\(f(x) = \dfrac{{{a}x+{b}}}{{x-{a}}}\)", rf"\(f(x) = \dfrac{{{a}x+{b}}}{{2x-{a}}}\)"]
+        bad = [rf"\(f(x) = \dfrac{{{a}x+{b}}}{{x+{a}}}\)", rf"\(f(x) = \dfrac{{{k}}}{{x+{c}}}\)",
+               rf"\(f(x) = \dfrac{{1}}{{x}}+{c}\)", rf"\(f(x) = \dfrac{{{a}x+{e}}}{{x-{e}}}\)"]
     right = random.choice(good)
     wrong = random.sample(bad, 3)
     texts = _shuffled([right] + wrong)
@@ -918,7 +990,7 @@ _BASES = (('x^2', 'x^2'), ('x^3', 'x^3'), ('sqrt(x)', r'\sqrt{x}'), ('2/x', r'\d
 
 @practice_kind('K341')
 def gt6_translate(tier):
-    b_key, b_tex = random.choice(_BASES[:3] if tier == F_ else _BASES)
+    b_key, b_tex = random.choice(_BASES[:3] if tier == F_ else _BASES[3:])
     h, k = random.choice((-4, -3, -2, -1, 1, 2, 3, 4)), random.choice((-5, -3, -2, -1, 1, 2, 4, 5))
     f = fx(b_key)
     new = f.subs(X, X - h) + k
@@ -949,7 +1021,7 @@ def stretch_text(where, k):
 
 @mcq_kind('K342')
 def gt6_stretch(tier):
-    where = random.choice(('out', 'in'))
+    where = {F_: 'out', I_: 'in', D_: 'in'}[tier]       # difficult: inside, with a reflection as well
     k = random.choice((F(2), F(3), F(4), F(1, 2), F(1, 3)))
     if tier == D_:
         k = -k
@@ -981,7 +1053,7 @@ def gt6_stretch(tier):
 @practice_kind('K343')
 def gt6_reflect(tier):
     p, q_ = random.choice(NONUNIT), random.choice(NONUNIT)
-    form = random.choice(('neg_f', 'f_neg')) if tier == F_ else random.choice(('neg_f', 'f_neg', 'kf', 'k_neg'))
+    form = random.choice(('neg_f', 'f_neg')) if tier == F_ else random.choice(('kf', 'k_neg'))
     k = random.choice((2, 3, -2, -3)) if form in ('kf', 'k_neg') else None
     if form == 'neg_f':
         eq, img, slip = 'y = -f(x)', (p, -q_), (-p, q_)
@@ -996,8 +1068,9 @@ def gt6_reflect(tier):
     q = (rf"The point \(({p},\,{q_})\) is on the graph of \(y = f(x)\). Find its image on the graph of \({eq}\).")
     rule = {'neg_f': r'\((x,y)\to(x,\,-y)\): a reflection in the \(x\)-axis',
             'f_neg': r'\((x,y)\to(-x,\,y)\): a reflection in the \(y\)-axis',
-            'kf': rf'\((x,y)\to(x,\,{k}y)\): a vertical stretch',
-            'k_neg': rf'\((x,y)\to\left(\frac{{x}}{{{k}}},\,y\right)\): a horizontal stretch'}[form]
+            'kf': rf'\((x,y)\to(x,\,{k}y)\): a vertical stretch' + (r', with a reflection in the \(x\)-axis' if k and k < 0 else ''),
+            'k_neg': rf'\((x,y)\to\left(\frac{{x}}{{{k}}},\,y\right)\): a horizontal stretch'
+                     + (r', with a reflection in the \(y\)-axis' if k and k < 0 else '')}[form]
     s = rf"The rule is {rule}. So \(({p},\,{q_})\) goes to \({_pt_tex(*img)}\)."
     record('m67_s6_reflect', form=form, p=p, q=q_, k=k if k else 0)
     return practice(q, s, 'Outside the bracket acts on y; inside the bracket acts on x, the opposite way.', 1, _pt(*img),
@@ -1009,7 +1082,7 @@ def gt6_combined(tier):
     while True:
         x0, y0 = random.randint(-4, 6), random.randint(-5, 5)
         a = random.choice((2, 3, -1, -2, F(1, 2)))
-        b = random.choice((2, 3)) if tier == I_ else random.choice((2, -1, -2, 3))
+        b = random.choice((2, 3)) if tier == I_ else random.choice((-2, -3))      # difficult: a reflection inside too
         c = b * random.choice((-3, -2, -1, 1, 2, 3))
         k = random.randint(-5, 5)
         nx, ny = F(x0 - c, b), a * y0 + k
@@ -1042,8 +1115,8 @@ def gt6_rational(tier):
             break
     cx_, cy = F(-d, c), F(a, c)
     m = F(b * c - a * d, c * c)
-    q = (rf"The graph of \(f(x) = \dfrac{{{_lin(a, b)}}}{{{_lin(c, d)}}}\) is the graph of \(y = \dfrac{{1}}{{x}}\) stretched "
-         rf"and moved. Find the point where its two asymptotes cross.")
+    q = (rf"The graph of \(f(x) = \dfrac{{{_lin(a, b)}}}{{{_lin(c, d)}}}\) is the graph of \(y = \dfrac{{1}}{{x}}\) transformed "
+         rf"(stretched, maybe reflected, and moved). Find the point where its two asymptotes cross.")
     if c == 1:
         r = b - a * d
         s = (rf"Write the top as a number times the bottom plus a remainder: \(f(x) = {a}{'+' if r > 0 else '-'}"
@@ -1091,11 +1164,11 @@ def rf6_asymptote(tier):
         a, b = random.choice(NONUNIT), random.randint(-9, 9)
         c = 1 if tier == F_ else random.choice((2, 3, -2, 4))
         d = random.choice([v for v in range(-8, 9) if v])
-        if a * d - b * c != 0 and F(b, d) != F(a, c) and F(-d, c) != F(d, c):
+        if a * d - b * c != 0 and F(b, d) != F(a, c) and F(-d, c) != F(d, c) and (tier != D_ or b):
             break
     which = random.choice(('v', 'h'))
     f_tex = rf"\dfrac{{{_lin(a, b)}}}{{{_lin(c, d)}}}"
-    if tier == D_ and random.random() < 0.5:
+    if tier == D_:                          # difficult: the terms written the other way round, constant first
         f_tex = rf"\dfrac{{{b}{'+' if a > 0 else '-'}{'' if abs(a) == 1 else abs(a)}x}}{{{d}{'+' if c > 0 else '-'}{'' if abs(c) == 1 else abs(c)}x}}" \
             if b else f_tex
     if which == 'v':
@@ -1117,7 +1190,7 @@ def rf6_asymptote(tier):
 @practice_kind('K350')
 def rf6_meet_inequality(tier):
     rel = random.choice(('>', '<', '>=', '<='))
-    if tier != D_:
+    if tier == F_:
         r1, r2 = sorted(random.sample(range(-5, 6), 2))
         m, c = random.randint(-4, 4), random.randint(-6, 6)
         p, q0 = m - (r1 + r2), c + r1 * r2
@@ -1125,6 +1198,16 @@ def rf6_meet_inequality(tier):
         diff = sp.expand(f - g)
         form = 'parabola'
         why = rf"\(f(x)-g(x) = {tex(diff)} = ({_lin(1, -r1)})({_lin(1, -r2)})\)"
+        rec = {'p': p, 'q': q0, 'm': m, 'c': c}
+    elif tier == I_:
+        r1, r2 = sorted(random.sample(range(-5, 6), 2))
+        m, c = random.randint(-4, 4), random.randint(-6, 6)
+        p, q0 = m + r1 + r2, c - r1 * r2
+        f, g = X ** 2 + p * X + q0, 2 * X ** 2 + m * X + c
+        diff = sp.expand(f - g)
+        form = 'two_parab'
+        why = (rf"\(f(x)-g(x) = {tex(diff)}\) \(= -({_lin(1, -r1)})({_lin(1, -r2)})\) (the minus in front makes it "
+               r"positive between the two roots and negative outside them)")
         rec = {'p': p, 'q': q0, 'm': m, 'c': c}
     else:
         while True:
@@ -1144,7 +1227,8 @@ def rf6_meet_inequality(tier):
          rf"interval or a union of intervals.")
     s = f"Study the sign of {why}. The graphs meet at \\(x = {r1}\\) and \\(x = {r2}\\). The solution is \\({set_tex(sol)}\\)."
     record('m67_s6_meet_ineq', form=form, rel=rel, **rec)
-    slips = [_set_slip(solve_set(_REL[_REL_FLIP[rel]](f - g)), 'k67.sign_reversed', key_)]
+    slips = [_set_slip(solve_set(_REL[_REL_FLIP[rel]](f - g)),
+                       'k67.leading_negative' if form == 'two_parab' else 'k67.sign_reversed', key_)]
     if form == 'hyper':
         slips.append(_set_slip(solve_set(_REL[rel](k - X * (X + c))), 'k67.multiply_by_x', key_))
     return practice(q, s, 'Get 0 on one side: study the sign of f(x) − g(x).', 2, key_, atype='interval', fmt=_FMT_SET,
@@ -1158,7 +1242,8 @@ def rf6_fraction_ineq(tier):
         a, b = random.choice(NONUNIT), random.randint(-9, 9)
         c = 1 if tier != D_ else random.choice((2, -1, 3))
         d = random.randint(-6, 6)
-        k = random.choice((1, 2, -1, 3)) if tier == F_ else random.choice((1, 2, 3, -2, -1))
+        # foundational: compared with 0; intermediate: with k, moved over first; difficult: c ≠ 1 as well
+        k = 0 if tier == F_ else random.choice((1, 2, 3, -2, -1))
         if a - k * c == 0 or a * d - b * c == 0:
             continue
         f = (a * X + b) / (c * X + d)
@@ -1169,9 +1254,10 @@ def rf6_fraction_ineq(tier):
     top = sp.expand(a * X + b - k * (c * X + d))
     q = (rf"Solve \(\dfrac{{{_lin(a, b)}}}{{{_lin(c, d)}}}{_REL_TEX[rel]} {k}\). Write the answer as an interval or a union "
          rf"of intervals.")
-    s = (rf"Get 0 on one side and write one fraction: \(\dfrac{{{_lin(a, b)}-{k}({_lin(c, d)})}}{{{_lin(c, d)}}} = "
-         rf"\dfrac{{{tex(top)}}}{{{_lin(c, d)}}}{_REL_TEX[rel]} 0\). ".replace('-1(', '-(').replace('--', '+')
-         + rf"A sign table with \(x = {frac_tex(F(-int(top.coeff(X, 0)), int(top.coeff(X, 1))))}\) and "
+    first = '' if k == 0 else \
+        (rf"Get 0 on one side and write one fraction: \(\dfrac{{{_lin(a, b)}-{k}({_lin(c, d)})}}{{{_lin(c, d)}}} = "
+         rf"\dfrac{{{tex(top)}}}{{{_lin(c, d)}}}{_REL_TEX[rel]} 0\). ".replace('-1(', '-(').replace('--', '+'))
+    s = (first + rf"A sign table with \(x = {frac_tex(F(-int(top.coeff(X, 0)), int(top.coeff(X, 1))))}\) and "
            rf"\(x = {frac_tex(F(-d, c))}\) (never included) gives \({set_tex(sol)}\).")
     record('m67_s6_fraction_ineq', rel=rel, a=a, b=b, c=c, d=d, k=k)
     slips = [_set_slip(solve_set(_REL[rel](a * X + b - k * (c * X + d))), 'k67.fraction_cross_multiply', key_)]
@@ -1205,9 +1291,11 @@ def rf6_variations(tier):
         f = (a * X + b) / (X + d)
         want = 'increases' if m < 0 else 'decreases'
         sol = sp.Union(sp.Interval.open(-sp.oo, -d), sp.Interval.open(-d, sp.oo))
-        q = (rf"Find where \(f(x) = \dfrac{{{_lin(a, b)}}}{{{_lin(1, d)}}}\) {want}. Write the intervals joined by U.")
-        s = (rf"Write \(f(x) = {a}+\dfrac{{{m}}}{{{_lin(1, d)}}}\). With \({m}{'<' if m < 0 else '>'}0\), \(f\) {want} on each side "
-             rf"of the asymptote \(x = {-d}\) (‖ in the table): on \({set_tex(sol)}\).")
+        q = (rf"Find the intervals on which \(f(x) = \dfrac{{{_lin(a, b)}}}{{{_lin(1, d)}}}\) {want}. Write them joined "
+             rf"by U.")
+        s = (rf"Write \(f(x) = {a}+\dfrac{{{m}}}{{{_lin(1, d)}}}\). With \({m}{'<' if m < 0 else '>'}0\), \(f\) {want} on "
+             rf"\(]-\infty,{-d}[\) and on \(]{-d},+\infty[\), each separately (not across the asymptote \(x = {-d}\), "
+             rf"‖ in the table). Joined by U: \({set_tex(sol)}\).")
         record('m67_s6_variations', form='hyper', a=a, b=b, d=d, want_word=want)
         slips = [('R', 'k67.variation_asymptote_kept')]
         fmt = 'e.g. ]−∞, 2[ U ]2, +∞['
@@ -1419,7 +1507,7 @@ def if6_inverse_value(tier):
 
 @practice_kind('K338')
 def if6_domain(tier):
-    form = random.choice(('root', 'neg_root', 'frac') + (('square',) if tier == D_ else ()))
+    form = random.choice(('root', 'neg_root', 'frac')) if tier != D_ else 'square'
     h, k = random.choice([v for v in range(-6, 7) if v]), random.choice([v for v in range(-6, 7) if v])
     if form == 'root':
         f_tex = rf"\sqrt{{{_lin(1, -h)}}}{k:+d}"
@@ -1552,7 +1640,7 @@ def gt6_which_graph(tier):
         if tier == F_:
             kind = random.choice(('shift_x', 'shift_y'))
         else:
-            kind = random.choice(('shift_x', 'shift_y', 'stretch_y', 'stretch_x', 'reflect_x', 'reflect_y'))
+            kind = random.choice(('stretch_y', 'stretch_x', 'reflect_x', 'reflect_y'))
         k = random.choice((2, 3, -2)) if kind in ('shift_x', 'shift_y') else (2 if kind.startswith('stretch') else None)
         if kind == 'shift_x':
             wrong = [(('shift_x', -k), 'k67.translate_inside_sign'), (('shift_y', k), 'k67.transform_inside_outside'),

@@ -52,8 +52,22 @@ def _poly(i):
 # ---------------------------------------------------------------------------------------------------------------------
 
 @solver('m67_fr3_rate_point')
-def _fr3_rate_point(fn, a):
+def _fr3_rate_point(fn, a=None, form=None, v=None):
+    if form == 'when':
+        sols = [s for s in sympy.solve(sympy.Eq(sympy.diff(read_value(fn), X), _rat(v)), X) if s > 0]
+        if len(sols) != 1:
+            raise core.Cannot('no single moment')
+        return [exact(sols[0], 't')]
     return [exact(sympy.diff(read_value(fn), X).subs(X, _rat(a)), "f'(a)")]
+
+
+@typed_slip('k67.speed_constant_dropped', 'm67_fr3_rate_point')
+def _slip_speed_constant(i):
+    # s′(t) = 2at + b solved without the b
+    if i.get('form') != 'when':
+        return []
+    lead = sympy.Poly(read_value(i['fn']), X).LC()
+    return [_rat(i['v']) / (2 * lead)]
 
 
 @typed_slip('k67.rate_is_value', 'm67_fr3_rate_point')
@@ -73,12 +87,25 @@ def _tangent(f, a, with_point=True):
 
 
 @solver('m67_fr3_tangent')
-def _fr3_tangent(fn, a):
-    return [function_pick(_tangent(read_value(fn), _rat(a)), 'the tangent')]
+def _fr3_tangent(fn, a=None, form=None, m=None, k=None):
+    f = read_value(fn)
+    if form == 'parallel':
+        xs = sympy.solve(sympy.Eq(sympy.diff(f, X), _rat(m)), X)
+        if len(xs) != 1:
+            raise core.Cannot('no single point of contact')
+        return [function_pick(_tangent(f, xs[0]), 'the tangent')]
+    return [function_pick(_tangent(f, _rat(a)), 'the tangent')]
+
+
+@typed_slip('k67.tangent_is_the_line', 'm67_fr3_tangent')
+def _slip_tangent_line(i):
+    return [function_pick(_rat(i['m']) * X + _rat(i['k']), 'the given line')] if i.get('form') == 'parallel' else []
 
 
 @typed_slip('k67.tangent_point_forgotten', 'm67_fr3_tangent')
 def _slip_fr3_tangent(i):
+    if i.get('form') == 'parallel':
+        return []
     return [function_pick(_tangent(read_value(i['fn']), _rat(i['a']), with_point=False), 'no f(a)')]
 
 
@@ -98,19 +125,40 @@ def _extrema(i):
     return f, out
 
 
+def _quartic(i):
+    # x⁴ − 2a²x² + c: minima at ±a, a maximum at 0
+    a, c = _rat(i['a']), _rat(i['c'])
+    f = X ** 4 - 2 * a * a * X ** 2 + c
+    vals = {}
+    for z in sympy.solve(sympy.diff(f, X), X):
+        kind = 'maximum' if sympy.diff(f, X, 2).subs(X, z) < 0 else 'minimum'
+        vals.setdefault(kind, set()).add((z, f.subs(X, z)))
+    return vals
+
+
 @solver('m67_fr3_extremum')
-def _fr3_extremum(want, **coefs):
+def _fr3_extremum(want, form=None, **coefs):
+    if form == 'quartic':
+        hits = {v for _, v in _quartic(coefs).get(want, set())}
+        if len(hits) != 1:
+            raise core.Cannot('no single local value')
+        return [exact(hits.pop(), f'the local {want} value')]
     f, ex = _extrema(coefs)
     return [exact(f.subs(X, ex[want]), f'the local {want} value')]
 
 
 @typed_slip('k67.extremum_x_not_value', 'm67_fr3_extremum')
 def _slip_fr3_ext_x(i):
+    if i.get('form') == 'quartic':
+        return [z for z, _ in _quartic(i).get(i['want'], set()) if z > 0]
     return [_extrema(i)[1][i['want']]]
 
 
 @typed_slip('k67.extremum_max_min', 'm67_fr3_extremum')
 def _slip_fr3_ext_other(i):
+    if i.get('form') == 'quartic':
+        other = 'maximum' if i['want'] == 'minimum' else 'minimum'
+        return sorted({v for _, v in _quartic(i).get(other, set())})
     f, ex = _extrema(i)
     return [f.subs(X, ex['minimum' if i['want'] == 'maximum' else 'maximum'])]
 
@@ -599,7 +647,7 @@ def _in3_between(fn, gn):
     return [exact(between({'fn': fn, 'gn': gn})[0], 'the area')]
 
 
-@typed_slip('k67.area_signed', 'm67_in3_between')
+@typed_slip('k67.area_between_order', 'm67_in3_between')
 def _slip_between_signed(i):
     return [-between(i)[0]]
 

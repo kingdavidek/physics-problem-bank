@@ -30,9 +30,33 @@ def _rat(x):
 # 5p_trig_functions
 # ---------------------------------------------------------------------------------------------------------------------
 
+def _sum_periods(i):
+    T1, T2 = F(2) / abs(fr(i['p'])), F(2) / abs(fr(i['q']))
+    k = 1
+    while (k * T1 / T2).denominator != 1:
+        k += 1
+        if k > 100:
+            raise core.Cannot('no common period')
+    return T1, T2, k * T1
+
+
 @solver('m67_trig_period')
-def _trig_period(a):
+def _trig_period(a=None, form=None, p=None, q=None):
+    if form == 'sum':
+        return [_sum_periods({'p': p, 'q': q})[2]]
     return [F(2) / abs(fr(a))]
+
+
+@typed_slip('k67.period_sum_one_wave', 'm67_trig_period')
+def _slip_period_one(i):
+    T1, T2, _ = _sum_periods(i)
+    return [_rat(max(T1, T2))]
+
+
+@typed_slip('k67.period_sum_product', 'm67_trig_period')
+def _slip_period_product(i):
+    T1, T2, _ = _sum_periods(i)
+    return [_rat(T1 * T2)]
 
 
 @typed_slip('k67.period_times', 'm67_trig_period')
@@ -124,8 +148,25 @@ def _slip_domain_inside(i):
     return [set_pick(Iv(_n(i['p']), _n(i['q'])), 'between the roots')]
 
 
+def _parab_on(a, h, k, p, q):
+    f = lambda x: _n(a) * (x - _n(h)) ** 2 + _n(k)               # noqa: E731
+    return f(_n(p)), f(_n(q)), f(_n(h))
+
+
+@typed_slip('k67.range_endpoints_only', 'm67_range')
+def _slip_range_ends(i):
+    fp, fq, _ = _parab_on(i['a'], i['h'], i['k'], i['p'], i['q'])
+    return [set_pick(Iv(min(fp, fq), max(fp, fq)), 'the values at the ends only')]
+
+
 @solver('m67_range')
-def _range(form, fn=None, lam=None, c=None, a=None, h=None, k=None):
+def _range(form, fn=None, lam=None, c=None, a=None, h=None, k=None, p=None, q=None):
+    if form == 'parab_on':
+        if not _n(p) <= _n(h) <= _n(q):
+            raise core.Cannot('the vertex is outside the interval')
+        fp, fq, fh = _parab_on(a, h, k, p, q)
+        values = (fp, fq, fh)
+        return [set_pick(Iv(min(values), max(values)), 'range')]
     if form in ('trig', 'trig_neg'):
         ends = sorted((_n(lam) * s + _n(c) for s in (-1, 1)))     # sin and cos take every value of [-1, 1]
         rng = Iv(ends[0], ends[1])
@@ -459,12 +500,20 @@ def _slip_exact_swap(i):
 
 
 @solver('m67_tan_asymptote')
-def _tan_asymptote(lo, hi):
-    lo, hi = q_frac(lo), q_frac(hi)
-    found = [F(1, 2) + k for k in range(math.floor(lo) - 1, math.ceil(hi) + 1) if lo < F(1, 2) + k < hi]
+def _tan_asymptote(lo, hi, b=1):
+    # tan(bx) has its asymptotes where bx = π/2 + kπ
+    lo, hi, b = q_frac(lo), q_frac(hi), int(b)
+    found = [(F(1, 2) + k) / b for k in range(math.floor(lo * b) - 2, math.ceil(hi * b) + 2) if lo < (F(1, 2) + k) / b < hi]
     if len(found) != 1:
         raise core.Cannot(f'{len(found)} asymptotes')
     return found
+
+
+@typed_slip('k67.tan_asymptote_not_halved', 'm67_tan_asymptote')
+def _slip_tan_not_halved(i):
+    # the asymptotes of tan x, not of tan(bx): bx's value taken as x
+    b = int(i.get('b', 1))
+    return [_rat(_tan_asymptote(i['lo'], i['hi'], b)[0] * b)] if b != 1 else []
 
 
 @typed_slip('k67.tan_zero_not_asymptote', 'm67_tan_asymptote')
@@ -508,14 +557,46 @@ def _trig_derivative_of(i):
     return {'sin': lam * a * sympy.cos(u), 'cos': -lam * a * sympy.sin(u), 'tan': lam * a / sympy.cos(u) ** 2}[i['fn']]
 
 
+_T = {'sin': sympy.sin, 'cos': sympy.cos, 'tan': sympy.tan}
+
+
+def _trig_f(i):
+    lam, a = _n(i['lam']), _n(i['a'])
+    if i.get('form') == 'power':
+        return lam * _T[i['fn']](a * X) ** int(i['n'])
+    if i.get('form') == 'product':
+        return lam * X * _T[i['fn']](a * X)
+    return None
+
+
 @solver('m67_trig_derivative')
-def _trig_derivative(fn, lam, a, b=0):
-    return [function_pick(_trig_derivative_of({'fn': fn, 'lam': lam, 'a': a, 'b': b}), "f'(x)")]
+def _trig_derivative(fn, lam, a, b=0, form=None, n=None):
+    i = {'fn': fn, 'lam': lam, 'a': a, 'b': b, 'form': form, 'n': n}
+    if form in ('power', 'product'):
+        return [function_pick(sympy.diff(_trig_f(i), X), "f'(x)")]
+    return [function_pick(_trig_derivative_of(i), "f'(x)")]
 
 
 @typed_slip('k67.chain_forgot_inner', 'm67_trig_derivative')
 def _slip_trig_chain(i):
+    if i.get('form') == 'power':
+        return [function_pick(sympy.diff(_trig_f(i), X) / _n(i['a']), "f'(x) without the factor a")]
     return [function_pick(_trig_derivative_of(i) / _n(i['a']), "f'(x) without the factor a")]
+
+
+@typed_slip('k67.chain_power_only', 'm67_trig_derivative')
+def _slip_trig_power_only(i):
+    # n u^(n−1) without u′
+    if i.get('form') != 'power':
+        return []
+    return [function_pick(_n(i['lam']) * int(i['n']) * _T[i['fn']](_n(i['a']) * X) ** (int(i['n']) - 1), 'n u^(n−1)')]
+
+
+@typed_slip('k67.product_rule_missing', 'm67_trig_derivative')
+def _slip_trig_product(i):
+    if i.get('form') != 'product':
+        return []
+    return [function_pick(_n(i['lam']) * sympy.diff(_T[i['fn']](_n(i['a']) * X), X), "u′ v′")]
 
 
 @typed_slip('k67.cos_derivative_sign', 'm67_trig_derivative')
@@ -524,7 +605,7 @@ def _slip_trig_cos(i):
 
 
 def _trig_limit_value(form, a, b):
-    return F(int(b), int(a)) if form == 'flip' else F(int(a), int(b))
+    return F(int(b), int(a)) if form == 'flip' else F(int(a), int(b))      # 'two': sin(ax)/sin(bx) tends to a/b too
 
 
 @solver('m67_trig_limit')
@@ -662,8 +743,19 @@ def _slip_product_rule(i):
     return [function_pick(sympy.diff(u, X) * sympy.diff(v[0], X), "u'v'")]
 
 
+def _unequal_min(p, r, a, c):
+    # p e^{ax} + r e^{-ax} + c: f′ = 0 where e^{2ax} = r/p
+    f = int(p) * sympy.exp(int(a) * X) + int(r) * sympy.exp(-int(a) * X) + int(c)
+    crit = sympy.solve(sympy.diff(f, X), X)
+    if len(crit) != 1:
+        raise core.Cannot('no single turning point')
+    return sympy.nsimplify(sympy.simplify(f.subs(X, crit[0])))
+
+
 @solver('m67_cosh_min')
-def _cosh_min(lam, a, c):
+def _cosh_min(a, c, lam=None, form=None, p=None, r=None):
+    if form == 'unequal':
+        return [F(str(_unequal_min(p, r, a, c)))]
     # e^{ax} + e^{-ax} >= 2 (AM-GM, equality at x = 0), so the least value is 2 lam + c (lam > 0)
     if int(lam) <= 0:
         raise core.Cannot('lam must be positive')
@@ -675,7 +767,12 @@ def _slip_cosh(i):
     return [sympy.Integer(int(i['lam']) + int(i['c']))]
 
 
-_EXP_LN_METHODS = {'exp_alone': 'on its own', 'substitute': 'x = e', 'domain': 'domain first', 'factorise': 'factorise'}
+@typed_slip('k67.cosh_min_at_zero', 'm67_cosh_min')
+def _slip_cosh_zero(i):
+    return [sympy.Integer(int(i['p']) + int(i['r']) + int(i['c']))] if i.get('form') == 'unequal' else []
+
+
+_EXP_LN_METHODS = {'exp_alone': 'on its own', 'substitute': 'x = e', 'domain': 'domain first', 'factorise': 'common factor'}
 
 
 @solver('m67_method_exp_ln')
@@ -1184,6 +1281,44 @@ def _slip_ext_x(i):
     return [x0 for x0, _, kind in _extrema(_poly(i)) if kind == i['want']]
 
 
+@solver('m67_fs_extremum_k')
+def _fs_extremum_k(x0, c, d, kind):
+    # x³ + kx² + cx + d with a local extremum of the given kind at x0
+    k = sympy.Symbol('k')
+    f = X ** 3 + k * X ** 2 + _n(c) * X + _n(d)
+    sols = sympy.solve(sympy.diff(f, X).subs(X, _n(x0)), k)
+    if len(sols) != 1:
+        raise core.Cannot('no single k')
+    g = f.subs(k, sols[0])
+    hits = [x for x, _, kd in _extrema(g) if x == _n(x0) and kd == kind]
+    if len(hits) != 1:
+        raise core.Cannot('not that kind of extremum there')
+    return [exact(sols[0], 'k')]
+
+
+@typed_slip('k67.extremum_k_sign', 'm67_fs_extremum_k')
+def _slip_ext_k(i):
+    return [-_fs_extremum_k(i['x0'], i['c'], i['d'], i['kind'])[0]]
+
+
+@solver('m67_fs_inflexion_k')
+def _fs_inflexion_k(a, x0, c, d):
+    k = sympy.Symbol('k')
+    f = _n(a) * X ** 3 + k * X ** 2 + _n(c) * X + _n(d)
+    sols = sympy.solve(sympy.diff(f, X, 2).subs(X, _n(x0)), k)
+    if len(sols) != 1:
+        raise core.Cannot('no single k')
+    return [exact(sols[0], 'k')]
+
+
+@typed_slip('k67.inflexion_from_f_prime', 'm67_fs_inflexion_k')
+def _slip_inflexion_k(i):
+    # f′(x0) = 0 used instead of f″(x0) = 0
+    k = sympy.Symbol('k')
+    f = _n(i['a']) * X ** 3 + k * X ** 2 + _n(i['c']) * X + _n(i['d'])
+    return sympy.solve(sympy.diff(f, X).subs(X, _n(i['x0'])), k)
+
+
 @solver('m67_fs_extremum_x')
 def _fs_extremum_x(a, b):
     f = (X + _n(b)) * sympy.exp(_n(a) * X)
@@ -1295,6 +1430,16 @@ def _slip_count_parts(i):
     return [sympy.Integer(2 if i['form'] == 'x_exp' else 3)]
 
 
+@typed_slip('k67.count_turning_twice', 'm67_fs_count')
+def _slip_count_turning(i):
+    # k is the value at a turning point: the shared end of two parts counted twice gives 3
+    if i['form'] == 'x_exp':
+        return []
+    k = _n(i['k'])
+    top, low = (_n(i['M']), _n(i['m'])) if i['form'] == 'table' else (2 + _n(i['c']), -2 + _n(i['c']))
+    return [sympy.Integer(3)] if k in (top, low) else []
+
+
 def _range_fn(i):
     form, k = i['form'], _n(i.get('k') or 1)
     return {
@@ -1341,8 +1486,13 @@ def _op_global(want, lo, hi, **coefs):
 
 @typed_slip('k67.global_ends_forgotten', 'm67_op_global')
 def _slip_global(i):
-    _, local, pick = _global(i)
-    return [pick(local)] if local else []
+    # the best stationary value of the asked nature in [lo, hi], ends included (forgetting the ends gives that)
+    best, _, pick = _global(i)
+    f, lo, hi = _poly(i), _n(i['lo']), _n(i['hi'])
+    d2 = sympy.diff(f, X, 2)
+    typed = [f.subs(X, v) for v in _real_roots(sympy.diff(f, X))
+             if lo <= v <= hi and (d2.subs(X, v) < 0) == (i['want'] == 'maximum')]
+    return [pick(typed)] if typed and pick(typed) != best else []
 
 
 def _build(i):
@@ -1383,18 +1533,47 @@ def _ax_b(i):
     return f, x0[0]
 
 
+def _perimeter(i):
+    # P(x) = 2x + 2A/x for x > 0
+    A = _n(i['area'])
+    P = 2 * X + 2 * A / X
+    x0 = [r for r in _real_roots(sympy.diff(P, X)) if r > 0]
+    if len(x0) != 1:
+        raise core.Cannot('one positive stationary point expected')
+    return P, x0[0]
+
+
 @solver('m67_op_ax_b')
-def _op_ax_b(a, b, c):
+def _op_ax_b(a=None, b=None, c=None, form=None, area=None):
+    if form == 'perimeter':
+        P, x0 = _perimeter({'area': area})
+        return [exact(sympy.simplify(P.subs(X, x0)), 'least perimeter')]
     f, x0 = _ax_b({'a': a, 'b': b, 'c': c})
     return [exact(sympy.simplify(f.subs(X, x0)), 'least value')]
 
 
 @typed_slip('k67.extremum_x_not_value', 'm67_op_ax_b')
 def _slip_ax_b(i):
+    if i.get('form') == 'perimeter':
+        return [_perimeter(i)[1]]
     return [_ax_b(i)[1]]
 
 
+@typed_slip('k67.perimeter_half', 'm67_op_ax_b')
+def _slip_perimeter_half(i):
+    if i.get('form') != 'perimeter':
+        return []
+    P, x0 = _perimeter(i)
+    return [sympy.simplify(P.subs(X, x0)) / 2]
+
+
 def _rectangle(i):
+    if i.get('form') == 'semicircle':
+        area = 2 * X * sympy.sqrt(_n(i['r']) ** 2 - X ** 2)
+        t = [r for r in sympy.solve(sympy.diff(area, X), X) if r.is_positive]
+        if len(t) != 1:
+            raise core.Cannot('one positive stationary point expected')
+        return sympy.simplify(area.subs(X, t[0]))
     a, k = _n(i['a']), _n(i['k'])
     area = 2 * X * (a - k * X ** 2)
     t = [r for r in _real_roots(sympy.diff(area, X)) if r > 0]
@@ -1404,8 +1583,8 @@ def _rectangle(i):
 
 
 @solver('m67_op_rectangle')
-def _op_rectangle(a, k):
-    return [exact(_rectangle({'a': a, 'k': k}), 'largest area')]
+def _op_rectangle(a=None, k=None, form=None, r=None):
+    return [exact(_rectangle({'a': a, 'k': k, 'form': form, 'r': r}), 'largest area')]
 
 
 @typed_slip('k67.rectangle_half_width', 'm67_op_rectangle')
@@ -1483,8 +1662,8 @@ def _slip_pr_constant(i):
 def _table_f(i):
     a, b, n = _n(i['a']), _n(i.get('b') or 0), i.get('n')
     u = a * X + b
-    return {'exp': sympy.exp(a * X), 'sin': sympy.sin(a * X), 'cos': sympy.cos(a * X), 'exp_shift': sympy.exp(u),
-            'power': u ** (int(n) if n is not None else 1), 'recip': 1 / u}[i['form']]
+    return {'exp': sympy.exp(a * X), 'sin': sympy.sin(u), 'cos': sympy.cos(u), 'exp_shift': sympy.exp(u),
+            'power': u ** (int(n) if n is not None else 1), 'recip': 1 / u, 'sqrt': sympy.sqrt(u)}[i['form']]
 
 
 @solver('m67_pr_table')
@@ -1543,10 +1722,26 @@ def _motion(i, v0=None):
     return (v if i['want'] == 'v' else s_).subs(X, _n(i['T']))
 
 
+def _rest_times(i):
+    # v = v0 + ∫(p t + q): the positive times where v = 0, in order
+    v = _n(i['v0']) + _from(_n(i['p']) * X + _n(i['q']), 0)
+    return sorted(r for r in _real_roots(v) if r > 0)
+
+
 @solver('m67_pr_motion')
 def _pr_motion(form, want, T, v0, s0=0, acc=None, p=None, q=None):
+    if form == 'rest':
+        times = _rest_times({'v0': v0, 'p': p, 'q': q})
+        if not times:
+            raise core.Cannot('never at rest')
+        return [exact(times[0], 'the first time at rest')]
     return [exact(_motion({'form': form, 'want': want, 'T': T, 'v0': v0, 's0': s0, 'acc': acc, 'p': p, 'q': q}),
                   f'{want}(T)')]
+
+
+@typed_slip('k67.motion_second_time', 'm67_pr_motion')
+def _slip_motion_second(i):
+    return _rest_times(i)[1:2] if i['form'] == 'rest' else []
 
 
 @typed_slip('k67.motion_forgot_v0', 'm67_pr_motion')
@@ -1607,7 +1802,12 @@ def _slip_combine_join(i):
 
 
 def bounds_of(i):
-    """(m, M): the least and greatest values of f on [a, b] for the monotonic f of K116."""
+    """(m, M): the least and greatest values of f on [a, b] for the f of K116 (monotonic, or a parabola)."""
+    if i['form'] == 'parab':
+        a, b, h, k = _n(i['a']), _n(i['b']), _n(i['h']), _n(i['k'])
+        f = (X - h) ** 2 + k
+        vals = [f.subs(X, a), f.subs(X, b)] + ([f.subs(X, h)] if a <= h <= b else [])
+        return min(vals), max(vals), a, b
     a, b, c = _n(i['a']), _n(i['b']), _n(i['c'])
     f = 1 / (X + c) if i['form'] == 'recip' else sympy.sqrt(X + c)
     ends = [f.subs(X, a), f.subs(X, b)]
@@ -1638,8 +1838,8 @@ def pair_pick(lo, hi, what):
 
 
 @solver('m67_di_bounds')
-def _di_bounds(form, a, b, c):
-    m, M, a_, b_ = bounds_of({'form': form, 'a': a, 'b': b, 'c': c})
+def _di_bounds(form, a, b, c=None, h=None, k=None):
+    m, M, a_, b_ = bounds_of({'form': form, 'a': a, 'b': b, 'c': c, 'h': h, 'k': k})
     return [pair_pick(m * (b_ - a_), M * (b_ - a_), 'm(b - a) and M(b - a)')]
 
 
@@ -1726,6 +1926,14 @@ def _it_sub_root(form, a, hi):
     return [exact(sympy.integrate(body, (X, 0, _n(hi))), 'integral')]
 
 
+@typed_slip('k67.sub_bounds_unchanged', 'm67_it_sub_root')
+def _slip_sub_root_bounds(i):
+    # the integral in u taken between the old ends 0 and hi
+    u, a = sympy.Symbol('u', positive=True), _n(i['a'])
+    g = (u - a) / sympy.sqrt(u) if i['form'] == 'over_root' else (u - a) * sympy.sqrt(u)
+    return [sympy.integrate(g, (u, 0, _n(i['hi'])))]
+
+
 def _parts_parts(i):
     form = i['form']
     if form in ('lin_exp', 'lin_exp_c'):
@@ -1771,13 +1979,26 @@ def _slip_parts_ln(i):
 
 
 @solver('m67_it_lol')
-def _it_lol(a, b, c, hi):
-    a, b, c = _n(a), _n(b), _n(c)
+def _it_lol(c, hi, a=None, b=None, form=None, p=None, r=None, k=None):
+    c = _n(c)
+    if form == 'quad':
+        top = (X + c) * (_n(p) * X + _n(r)) + _n(k)
+        return [exact(sympy.integrate(top / (X + c), (X, 0, _n(hi))), 'integral')]
+    a, b = _n(a), _n(b)
     return [exact(sympy.integrate((a * X + b) / (X + c), (X, 0, _n(hi))), 'integral')]
+
+
+@typed_slip('k67.division_remainder_dropped', 'm67_it_lol')
+def _slip_it_lol_rem(i):
+    if i.get('form') != 'quad':
+        return []
+    return [sympy.integrate(_n(i['p']) * X + _n(i['r']), (X, 0, _n(i['hi'])))]
 
 
 @typed_slip('k67.split_wrong_k', 'm67_it_lol')
 def _slip_it_lol(i):
+    if i.get('form') == 'quad':
+        return []
     a, b, c, hi = _n(i['a']), _n(i['b']), _n(i['c']), _n(i['hi'])
     return [a * hi + b * sympy.log((hi + c) / c)]
 
@@ -1793,7 +2014,7 @@ def _it_method(task):
 
 def _infinite(i):
     p, a = _n(i['p']), _n(i['a'])
-    body = X ** (-p) if i['form'] == 'power' else sympy.exp(-p * X)
+    body = {'power': X ** (-p), 'exp': sympy.exp(-p * X), 'xexp': X * sympy.exp(-p * X)}[i['form']]
     return sympy.integrate(body, (X, a, OO))
 
 
@@ -1816,7 +2037,18 @@ def _volume_f(i):
         return _n(i['m']) * X + _n(i['c'])
     if form == 'root':
         return sympy.sqrt(_n(i['a']) * X + _n(i['b']))
+    if form == 'parab_c':
+        return _n(i['k']) * X ** 2 + _n(i['c'])
     return _n(i['k']) * X ** 2
+
+
+@typed_slip('k67.volume_square_terms', 'm67_iv_volume')
+def _slip_volume_terms(i):
+    # (kx² + c)² taken as k²x⁴ + c²: the middle term 2kcx² left out
+    if i['form'] != 'parab_c':
+        return []
+    k, c = _n(i['k']), _n(i['c'])
+    return [sympy.integrate(k * k * X ** 4 + c * c, (X, _n(i['lo']), _n(i['hi'])))]
 
 
 @solver('m67_iv_volume')

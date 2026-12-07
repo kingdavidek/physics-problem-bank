@@ -107,6 +107,26 @@ def _vec_of(prefix, inputs):
 @practice_kind('K135')
 def l3_distance(tier):
     A = _vec((-5, 6), nonzero=False)
+    if tier == I_:
+        # the distance is given and a coordinate of B is found backwards
+        while True:
+            d = _sq(random.choice(QUADS))
+            A = _vec((-5, 6), nonzero=False)
+            if abs(A[1]) < abs(d[1]):                # one value of k positive, the other negative
+                break
+        L, k = math.isqrt(_norm2(d)), A[1] + abs(d[1])
+        B_tex = rf"B\left({A[0] + d[0]},\,k,\,{A[2] + d[2]}\right)"
+        q = (rf"The points \({_pt('A', A)}\) and \({B_tex}\) are at a distance \(AB = {L}\). Find the positive value "
+             rf"of \(k\).")
+        rest = L * L - d[0] ** 2 - d[2] ** 2
+        km = rf"k{-A[1]:+d}" if A[1] else 'k'
+        s = (rf"\(AB^2 = {par(d[0])}^2+({km})^2+{par(d[2])}^2 = {L * L}\), so \(({km})^2 = {rest}\) and "
+             rf"\({km} = \pm{math.isqrt(rest)}\). So \(k = {A[1] + abs(d[1])}\) or \(k = {A[1] - abs(d[1])}\); "
+             rf"the positive value is \(k = {k}\).")
+        record('m67_l3_distance', form='find_k', **_rec_vec('a', A), b1=A[0] + d[0], b3=A[2] + d[2], dist=L)
+        return practice(q, s, "Write AB² with k in it, set it equal to the distance squared and solve.", 1, key(sp.Integer(k)),
+                        atype='exact_value', fmt='a whole number', answer_slips=_slips((str(A[1] - abs(d[1])), 'k67.distance_other_root'),
+                                                              (str(abs(d[1])), 'k67.distance_k_offset')))
     if tier == F_:
         d = _sq(random.choice(QUADS))
     else:
@@ -151,7 +171,9 @@ def l3_param_point(tier):
         s = (rf"\({name} = {A[axis]}{ut} = 0\) gives \(t = {frac_tex(t)}\). Then \(\vec r = {_col(P)}\).")
         record('m67_l3_param_point', form='plane', axis=name, **_rec_vec('a', A), **_rec_vec('u', u))
         slip = _tkey(_mul(t, u))
-    return practice(q, s, "Put the value of t into the vector equation.", 1, _tkey(P), atype='point',
+    hint = ("Put the value of t into the vector equation." if 'Find the point of' in q else
+            "Find the t that makes that coordinate 0, then put it into the vector equation.")
+    return practice(q, s, hint, 1, _tkey(P), atype='point',
                     fmt='e.g. (2, −1, 5)', answer_slips=_slips((slip, 'k67.param_forgot_point')))
 
 
@@ -188,33 +210,55 @@ def l3_parallel_k(tier):
         u = _vec((-4, 4))
         if 0 not in u:
             break
-    m = random.choice((2, 3, -1, -2)) if tier != D_ else random.choice((F(3, 2), F(1, 2), F(-3, 2), F(5, 2)))
-    if tier == D_:
+    m = random.choice((2, 3, -1, -2)) if tier == F_ else random.choice((F(3, 2), F(1, 2), F(-3, 2), F(5, 2)))
+    if tier != F_:
         u = [2 * x for x in u]
     slot = random.randint(0, 2)
     v = [m * x for x in u]
-    k = v[slot]
-    shown = [frac_tex(F(x)) if i != slot else 'k' for i, x in enumerate(v)]
+    ka, kb = (random.choice((2, 3)), random.choice((1, -1, 2, -3, 4))) if tier == D_ else (1, 0)
+    k = (v[slot] - kb) / F(ka)                       # the slot holds ka·k + kb (k itself below the difficult tier)
+    k_tex = 'k' if ka == 1 else (rf"{ka}k{kb:+d}" if kb else rf"{ka}k")
+    shown = [frac_tex(F(x)) if i != slot else k_tex for i, x in enumerate(v)]
     q = (rf"\(\vec u = {_col(u)}\) and \(\vec v = {_col(shown)}\). Find the value of \(k\) that makes \(\vec u\) and "
          rf"\(\vec v\) parallel.")
     other = (slot + 1) % 3
     s = (rf"\(\vec v = m\vec u\) for one number \(m\): the {'first second third'.split()[other]} components give "
-         rf"\(m = \dfrac{{{frac_tex(F(v[other]))}}}{{{u[other]}}} = {frac_tex(F(m))}\). So \(k = {frac_tex(F(m))}\times"
-         rf"{par(u[slot])} = {frac_tex(F(k))}\).")
-    record('m67_l3_parallel_k', slot=slot, **_rec_vec('u', u), **{f'v{i + 1}': frac_key(F(x)) for i, x in enumerate(v) if i != slot},
-           derived=('slot',))
-    slip = u[slot] + (v[other] - u[other])
-    return practice(q, s, "Parallel means v = m u: find m from a known pair of components.", 1, frac_key(F(k)),
-                    atype='fraction', answer_slips=_slips((frac_key(F(slip)), 'k67.parallel_not_multiple')))
+         rf"\(m = \dfrac{{{frac_tex(F(v[other]))}}}{{{u[other]}}} = {frac_tex(F(m))}\). "
+         + (rf"So \(k = {frac_tex(F(m))}\times{par(u[slot])} = {frac_tex(F(k))}\)." if ka == 1 else
+            rf"So \({k_tex} = {frac_tex(F(m))}\times{par(u[slot])} = {frac_tex(F(v[slot]))}\), and \(k = {frac_tex(F(k))}\)."))
+    record('m67_l3_parallel_k', slot=slot, ka=ka, kb=kb, **_rec_vec('u', u),
+           **{f'v{i + 1}': frac_key(F(x)) for i, x in enumerate(v) if i != slot}, derived=('slot', 'ka', 'kb'))
+    if ka == 1:
+        slips = [(frac_key(F(u[slot] + (v[other] - u[other]))), 'k67.parallel_not_multiple')]
+    else:
+        slips = [(frac_key(F(v[slot])), 'k67.k_expression_not_solved')]
+    hint = ("Parallel means v = m u: find m from a known pair of components." if ka == 1 else
+            "Parallel means v = m u: find m from a known pair, work out the missing component, then solve for k.")
+    return practice(q, s, hint, 1, frac_key(F(k)), atype='fraction', answer_slips=_slips(*slips))
 
 
 @practice_kind('K143')
 def l3_perpendicular(tier):
+    if tier == D_:
+        # c in two components, v = (c, v2, c + r): collect the c terms first
+        while True:
+            u, v2, r = _vec((-5, 5)), random.randint(-5, 5), random.choice((1, 2, -1, -3, 4))
+            if u[0] + u[2] != 0 and u[1] * v2 + u[2] * r != 0:
+                break
+        c = F(-(u[1] * v2 + u[2] * r), u[0] + u[2])
+        v_shown = ['c', str(v2), rf"c{r:+d}"]
+        q = (rf"\(\vec u = {_col(u)}\) and \(\vec v = {_col(v_shown)}\). Find the value of \(c\) that makes \(\vec u\) and "
+             rf"\(\vec v\) perpendicular.")
+        s = (rf"Perpendicular means \(\vec u\cdot\vec v = 0\): \({u[0]}c+{par(u[1])}\times{par(v2)}+{par(u[2])}(c{r:+d}) = 0\), "
+             rf"that is \({u[0] + u[2]}c+{u[1] * v2 + u[2] * r} = 0\), so \(c = {frac_tex(c)}\).")
+        record('m67_l3_perpendicular', form='two_c', **_rec_vec('u', u), v2=v2, r=r)
+        return practice(q, s, "u · v = 0: multiply matching components, add, then collect the terms in c.", 1, frac_key(c),
+                        atype='fraction', answer_slips=_slips((frac_key(-c), 'k67.perp_sign')))
     while True:
         u = _vec((-5, 5))
         v2 = _vec((-5, 5))
-        if u[2] != 0 and (tier != F_ or (u[0] * v2[0] + u[1] * v2[1]) % u[2] == 0):
-            break
+        if u[2] != 0 and ((u[0] * v2[0] + u[1] * v2[1]) % u[2] == 0) == (tier == F_):
+            break                                    # whole c at the foundational tier, a fraction above it
     c = F(-(u[0] * v2[0] + u[1] * v2[1]), u[2])
     if c == 0:
         return l3_perpendicular(tier)
@@ -234,7 +278,45 @@ def l3_perpendicular(tier):
 
 @practice_kind('K145')
 def vp_compute(tier):
-    rng = (-3, 4) if tier == F_ else (-6, 6)
+    if tier == D_:
+        # a missing component of v found backwards from the given u × v
+        while True:
+            u, v = _vec((-4, 4)), _vec((-4, 4))
+            w = _cross(u, v)
+            if u[2] != 0 and u[0] != 0 and v[1] != 0 and all(w):
+                break
+        k = v[1]
+        v_shown = [str(v[0]), 'k', str(v[2])]
+        q = (rf"\(\vec u = {_col(u)}\) and \(\vec v = {_col(v_shown)}\), with \(\vec u\times\vec v = {_col(w)}\). "
+             rf"Find \(k\) and write down \(\vec v\).")
+        s = (rf"The first component of \(\vec u\times\vec v\) is \({par(u[1])}\cdot{par(v[2])}-{par(u[2])}\cdot k = {w[0]}\), "
+             rf"so \({u[1] * v[2]}{-u[2]:+d}k = {w[0]}\) and \(k = {k}\). Check with the third component: "
+             rf"\({par(u[0])}\cdot{par(k)}-{par(u[1])}\cdot{par(v[0])} = {w[2]}\). So \(\vec v = {_col(v)}\).")
+        record('m67_vp_compute', form='find_k', **_rec_vec('u', u), v1=v[0], v3=v[2], **_rec_vec('w', w))
+        slip = F(w[0] + u[1] * v[2], u[2])         # the first component taken as u₃v₂ − u₂v₃
+        return practice(q, s, "Write the first and third components of u × v with k in them and solve.", 1, _tkey(v),
+                        atype='vector3', fmt='e.g. (2, −1, 3)',
+                        answer_slips=_slips((_tkey([v[0], slip, v[2]]) if slip != k else None, 'k67.cross_order')))
+    if tier == I_:
+        # the vectors come from three points first
+        while True:
+            A, ab, ac = _vec((-4, 4), nonzero=False), _vec((-4, 4)), _vec((-4, 4))
+            w = _cross(ab, ac)
+            if any(w) and w[1] != 0:
+                break
+        B, C = _add(A, ab), _add(A, ac)
+        q = (rf"For the points \({_pt('A', A)}\), \({_pt('B', B)}\) and \({_pt('C', C)}\), find "
+             rf"\(\overrightarrow{{AB}}\times\overrightarrow{{AC}}\).")
+        rows = [f'{par(a)}\\cdot {par(b)}-{par(c)}\\cdot {par(d)}' for a, b, c, d in
+                ((ab[1], ac[2], ab[2], ac[1]), (ab[2], ac[0], ab[0], ac[2]), (ab[0], ac[1], ab[1], ac[0]))]
+        s = (rf"\(\overrightarrow{{AB}} = {_col(ab)}\) and \(\overrightarrow{{AC}} = {_col(ac)}\). Then "
+             + chain(r"\overrightarrow{AB}\times\overrightarrow{AC}", _col(rows), _col(w)) + '.')
+        record('m67_vp_compute', form='points', **_rec_vec('a', A), **_rec_vec('b', B), **_rec_vec('c', C))
+        return practice(q, s, "Find AB and AC first (end point minus start point), then their vector product.", 1, _tkey(w),
+                        atype='vector3', fmt='e.g. (2, −1, 3)',
+                        answer_slips=_slips((_tkey(_cross_slip(ab, ac)), 'k67.cross_middle_sign'),
+                                            (_tkey(_cross(B, C)) if _cross(B, C) != w else None, 'k67.cross_position_vectors')))
+    rng = (-3, 4)
     while True:
         u, v = _vec(rng), _vec(rng)
         w = _cross(u, v)
@@ -255,28 +337,76 @@ def vp_perp_unit(tier):
         n = _sq(random.choice(QUADS))
         if n[0] != 0:
             break
-    k = random.choice((1, -1, 2))
     u = [n[1], -n[0], 0]
     v = [n[2], 0, -n[0]]
-    if tier == D_:
-        u = _add(u, v)
     w = _cross(u, v)
     length = math.isqrt(_norm2(w))
     unit = [F(x, length) for x in w]
     if unit[0] < 0:
         unit = [-x for x in unit]
-    q = (rf"Find the unit vector perpendicular to \(\vec u = {_col(u)}\) and \(\vec v = {_col(v)}\) whose first component is "
-         rf"positive.")
-    s = (rf"\(\vec u\times\vec v = {_col(w)}\) is perpendicular to both, with length \({length}\). Divide by it (and change "
-         rf"the sign if needed): \({_col(unit)}\).")
-    record('m67_vp_perp_unit', **_rec_vec('u', u), **_rec_vec('v', v))
-    return practice(q, s, "Find u × v, then divide it by its length.", 1, _tkey(unit), atype='vector3',
+    if tier == D_:
+        # a unit normal of the plane through three points: AB and AC first
+        A = _vec((-3, 3), nonzero=False)
+        B, C = _add(A, u), _add(A, v)
+        q = (rf"Find the unit vector perpendicular to the plane through \({_pt('A', A)}\), \({_pt('B', B)}\) and "
+             rf"\({_pt('C', C)}\) whose first component is positive.")
+        s = (rf"\(\overrightarrow{{AB}} = {_col(u)}\) and \(\overrightarrow{{AC}} = {_col(v)}\) lie in the plane. "
+             rf"\(\overrightarrow{{AB}}\times\overrightarrow{{AC}} = {_col(w)}\) is perpendicular to both, with length "
+             rf"\({length}\). Divide by it (and change the sign if needed): \({_col(unit)}\).")
+        record('m67_vp_perp_unit', form='points', **_rec_vec('a', A), **_rec_vec('b', B), **_rec_vec('c', C))
+        hint = "Find AB and AC, then AB × AC, then divide it by its length."
+    else:
+        q = (rf"Find the unit vector perpendicular to \(\vec u = {_col(u)}\) and \(\vec v = {_col(v)}\) whose first "
+             rf"component is positive.")
+        s = (rf"\(\vec u\times\vec v = {_col(w)}\) is perpendicular to both, with length \({length}\). Divide by it (and "
+             rf"change the sign if needed): \({_col(unit)}\).")
+        record('m67_vp_perp_unit', **_rec_vec('u', u), **_rec_vec('v', v))
+        hint = "Find u × v, then divide it by its length."
+    return practice(q, s, hint, 1, _tkey(unit), atype='vector3',
                     fmt='e.g. (1/3, 2/3, 2/3)', answer_slips=_slips((_tkey(w if w[0] > 0 else [-x for x in w]),
                                                                        'k67.unit_not_divided')))
 
 
 @practice_kind('K148')
 def vp_area(tier):
+    if tier == F_:
+        # the parallelogram built on two given vectors: one vector product and its length
+        while True:
+            u, v = _vec((-3, 3)), _vec((-3, 3))
+            w = _cross(u, v)
+            if any(w):
+                break
+        n2 = _norm2(w)
+        q = (rf"Find the area of the parallelogram built on \(\vec u = {_col(u)}\) and \(\vec v = {_col(v)}\). "
+             rf"Give the exact value.")
+        s = (rf"\(\vec u\times\vec v = {_col(w)}\), so the area is \(|\vec u\times\vec v| = \sqrt{{{n2}}}"
+             + ('' if tex(sp.sqrt(n2)) == rf"\sqrt{{{n2}}}" else rf" = {tex(sp.sqrt(n2))}") + r"\).")
+        record('m67_vp_area', shape='parallelogram', form='vectors', **_rec_vec('u', u), **_rec_vec('v', v))
+        return practice(q, s, "The parallelogram built on u and v has area |u × v|.", 1, key(sp.sqrt(n2)), atype='exact_value',
+                        fmt='e.g. 3√5', answer_slips=_slips((key(sp.sqrt(n2) / 2), 'k67.parallelogram_not_half')))
+    if tier == D_:
+        # the triangle cut off by a plane from the three axes: the intercepts first
+        while True:
+            d = random.choice((6, 12))
+            a, b, c = (random.choice([x for x in (1, 2, 3, 4, 6) if d % x == 0 and d // x <= 6]) * random.choice((1, -1))
+                       for _ in range(3))
+            if len({abs(a), abs(b), abs(c)}) >= 2:
+                break
+        p, qq, r = d // a, d // b, d // c
+        P, Q, R = [p, 0, 0], [0, qq, 0], [0, 0, r]
+        pq, pr = _sub(Q, P), _sub(R, P)
+        w = _cross(pq, pr)
+        n2 = _norm2(w)
+        area = sp.sqrt(n2) / 2
+        plane = _plane_tex([a, b, c], d)
+        q = (rf"The plane \({plane}\) meets the axes at \(P\), \(Q\) and \(R\). Find the area of the triangle \(PQR\). "
+             rf"Give the exact value.")
+        s = (rf"On the \(x\)-axis \(y = z = 0\), so \(P\left({p},\,0,\,0\right)\); likewise \(Q\left(0,\,{qq},\,0\right)\) and "
+             rf"\(R\left(0,\,0,\,{r}\right)\). \(\overrightarrow{{PQ}}\times\overrightarrow{{PR}} = {_col(pq)}\times{_col(pr)} = "
+             rf"{_col(w)}\), of length \(\sqrt{{{n2}}}\). The triangle has half of it: \({tex(area)}\).")
+        record('m67_vp_area', shape='triangle', form='plane', n1=a, n2=b, n3=c, d=d)
+        return practice(q, s, "Find where the plane meets each axis, then use half of |PQ × PR|.", 1, key(area),
+                        atype='exact_value', fmt='e.g. 3√5/2', answer_slips=_slips((key(sp.sqrt(n2)), 'k67.triangle_half')))
     A = _vec((-3, 4), nonzero=False)
     while True:
         ab, ac = _vec((-4, 4)), _vec((-4, 4))
@@ -284,7 +414,7 @@ def vp_area(tier):
         if any(w):
             break
     B, C = _add(A, ab), _add(A, ac)
-    shape = 'triangle' if tier != F_ else random.choice(('triangle', 'parallelogram'))
+    shape = 'triangle'
     n2 = _norm2(w)
     area = sp.sqrt(n2) / (2 if shape == 'triangle' else 1)
     if shape == 'triangle':
@@ -332,11 +462,38 @@ def vp_coplanar(tier):
     # d from n · AD = 0 (z unknown)
     d = F(n[2] * A[2] - n[0] * (xD - A[0]) - n[1] * (yD - A[1]), n[2])
     B, C = _add(A, ab), _add(A, ac)
+    def lin(x, a):          # 'x − a' tidily
+        return rf"{x}{-a:+d}" if a else x
+
+    def times(c, e):        # c(e), or cd when e is d alone
+        return (rf"{'-' if c == -1 else ('' if c == 1 else c)}d" if e == 'd' else rf"{c}({e})")
+    if tier == D_:
+        # d in two coordinates of D(d, yD, d + r): collect the terms in d
+        if n[0] + n[2] == 0:
+            return vp_coplanar(tier)
+        r = random.choice((1, 2, -1, -2, 3))
+        const = n[1] * (yD - A[1]) - n[0] * A[0] + n[2] * (r - A[2])
+        d = F(-const, n[0] + n[2])
+        q = (rf"Find the value of \(d\) that puts the points \({_pt('A', A)}\), \({_pt('B', B)}\), \({_pt('C', C)}\) and "
+             rf"\(D\left(d,\,{yD},\,d{r:+d}\right)\) in one plane.")
+        ad = [lin('d', A[0]), str(yD - A[1]), lin('d', A[2] - r)]
+        s = (rf"The points are coplanar when \((\overrightarrow{{AB}}\times\overrightarrow{{AC}})\cdot\overrightarrow{{AD}} = 0\). "
+             rf"\(\overrightarrow{{AB}} = {_col(ab)}\), \(\overrightarrow{{AC}} = {_col(ac)}\) and "
+             rf"\(\overrightarrow{{AB}}\times\overrightarrow{{AC}} = {_col(n)}\). With \(\overrightarrow{{AD}} = {_col(ad)}\): "
+             rf"\({times(n[0], ad[0])}+{par(n[1])}\times{par(yD - A[1])}+{times(par(n[2]), ad[2])} = 0\), that is "
+             rf"\({n[0] + n[2]}d+{const} = 0\), so \(d = {frac_tex(d)}\).")
+        record('m67_vp_coplanar', form='two', **_rec_vec('a', A), **_rec_vec('b', B), **_rec_vec('c', C), dy=yD, dr=r)
+        return practice(q, s, "Make the triple product of AB, AC and AD zero, then collect the terms in d.", 1, frac_key(d),
+                        atype='fraction')
+    ad = [str(xD - A[0]), str(yD - A[1]), lin('d', A[2])]
+    const = n[0] * (xD - A[0]) + n[1] * (yD - A[1]) - n[2] * A[2]
     q = (rf"Find the value of \(d\) that puts the points \({_pt('A', A)}\), \({_pt('B', B)}\), \({_pt('C', C)}\) and "
          rf"\(D\left({xD},\,{yD},\,d\right)\) in one plane.")
     s = (rf"The points are coplanar when \((\overrightarrow{{AB}}\times\overrightarrow{{AC}})\cdot\overrightarrow{{AD}} = 0\). "
-         rf"\(\overrightarrow{{AB}}\times\overrightarrow{{AC}} = {_col(n)}\), and the scalar product with "
-         rf"\(\overrightarrow{{AD}}\) is linear in \(d\): it is 0 for \(d = {frac_tex(d)}\).")
+         rf"\(\overrightarrow{{AB}} = {_col(ab)}\), \(\overrightarrow{{AC}} = {_col(ac)}\) and "
+         rf"\(\overrightarrow{{AB}}\times\overrightarrow{{AC}} = {_col(n)}\). With \(\overrightarrow{{AD}} = {_col(ad)}\): "
+         rf"\({n[0]}\times{par(xD - A[0])}+{par(n[1])}\times{par(yD - A[1])}+{times(par(n[2]), ad[2])} = 0\), that is "
+         rf"\({n[2]}d+{const} = 0\), so \(d = {frac_tex(d)}\).")
     record('m67_vp_coplanar', **_rec_vec('a', A), **_rec_vec('b', B), **_rec_vec('c', C), dx=xD, dy=yD)
     return practice(q, s, "Four points are in one plane when the triple product of AB, AC and AD is 0.", 1, frac_key(d),
                     atype='fraction')
@@ -357,12 +514,40 @@ def _plane_tex(n, d):
     return f'{out} = {d}'
 
 
+def _lin_tex(const, terms):
+    """const + a s + b t in TeX (zero terms left out)."""
+    out = str(const) if const else ''
+    for c, name in terms:
+        if c == 0:
+            continue
+        coef = '' if abs(c) == 1 else str(abs(c))
+        out += ('-' if c < 0 else ('+' if out else '')) + coef + name
+    return out or '0'
+
+
 @practice_kind('K153')
 def pl_param_point(tier):
+    if tier == I_:
+        # the point on the z-axis: s and t come first, from x = 0 and y = 0
+        while True:
+            u, v = _vec((-3, 3)), _vec((-3, 3))
+            if u[0] * v[1] - u[1] * v[0] != 0:
+                break
+        s_, t_ = random.choice((1, 2, -1, -2)), random.choice((1, -1, 2, 3))
+        A = [-(s_ * u[0] + t_ * v[0]), -(s_ * u[1] + t_ * v[1]), random.randint(-4, 4)]
+        z = A[2] + s_ * u[2] + t_ * v[2]
+        q = (rf"A plane has the vector equation \(\vec r = {_col(A)}+s{_col(u)}+t{_col(v)}\). Find the point where the plane "
+             rf"meets the \(z\)-axis.")
+        s = (rf"On the \(z\)-axis \(x = 0\) and \(y = 0\): \({_lin_tex(A[0], ((u[0], 's'), (v[0], 't')))} = 0\) and "
+             rf"\({_lin_tex(A[1], ((u[1], 's'), (v[1], 't')))} = 0\). Solving gives \(s = {s_}\) and \(t = {t_}\). Then "
+             rf"\(z = {A[2]}+{par(u[2])}\times{par(s_)}+{par(v[2])}\times{par(t_)} = {z}\), and the point is "
+             rf"\(\left(0,\,0,\,{z}\right)\).")
+        record('m67_pl_param_point', form='axis', **_rec_vec('a', A), **_rec_vec('u', u), **_rec_vec('v', v))
+        return practice(q, s, "On the z-axis x = 0 and y = 0: solve these two equations for s and t first.", 1,
+                        _tkey([0, 0, z]), atype='point', fmt='e.g. (0, 0, 4)',
+                        answer_slips=_slips((_tkey([0, 0, A[2]]) if A[2] != z else None, 'k67.axis_z_not_found')))
     A, u, v = _vec((-4, 4), nonzero=False), _vec((-3, 3)), _vec((-3, 3))
     s_, t_ = random.choice((1, 2, -1, 3)), random.choice((1, -1, 2, -2))
-    if tier == I_:
-        s_, t_ = random.choice((2, -2, 3, F(1, 2))), random.choice((-1, 3, F(-1, 2), 2))
     P = [F(x) for x in _add(A, _add(_mul(s_, u), _mul(t_, v)))]
     q = (rf"A plane has the vector equation \(\vec r = {_col(A)}+s{_col(u)}+t{_col(v)}\). Find the point of the plane with "
          rf"\(s = {frac_tex(F(s_))}\) and \(t = {frac_tex(F(t_))}\).")
@@ -377,18 +562,25 @@ def pl_param_point(tier):
 def pl_cartesian_d(tier):
     n, P = _vec((-5, 5)), _vec((-5, 5), nonzero=False)
     d = _dot(n, P)
-    if tier == D_:
-        d0 = d + random.choice((3, -4, 7, 10))
-        q = (rf"Find \(d\) for the plane \({_plane_tex(n, 'd')}\) through \({_pt('P', P)}\), parallel to the plane "
-             rf"\({_plane_tex(n, d0)}\).")
-        record('m67_pl_cartesian_d', form='parallel', d0=d0, **_rec_vec('n', n), **_rec_vec('p', P))
+    if tier == I_:
+        # the plane contains a line: the line's point gives d (its direction is no point of the plane)
+        while True:
+            u = _cross(n, _vec((-2, 2)))
+            if any(u):
+                break
+        g = math.gcd(*[abs(x) for x in u])
+        u = [x // g for x in u]
+        q = (rf"The plane \({_plane_tex(n, 'd')}\) contains the line \(\vec r = {_col(P)}+t{_col(u)}\). Find \(d\).")
+        record('m67_pl_cartesian_d', form='line', **_rec_vec('n', n), **_rec_vec('p', P), **_rec_vec('u', u))
+        lead = r"The point \(P\) of the line (\(t = 0\)) is in the plane: "
     else:
         q = (rf"The plane through \({_pt('P', P)}\) with normal vector \(\vec n = {_col(n)}\) has the equation "
              rf"\({_plane_tex(n, 'd')}\). Find \(d\).")
         record('m67_pl_cartesian_d', form='normal', **_rec_vec('n', n), **_rec_vec('p', P))
+        lead = r"\(P\) is in the plane: "
     times = r'\times '
     terms = '+'.join(f'{par(a)}{times}{par(b)}' for a, b in zip(n, P) if a)
-    s = r"\(P\) is in the plane: " + chain('d', terms, str(d)) + '.'
+    s = lead + chain('d', terms, str(d)) + '.'
     return practice(q, s, "Put the coordinates of P into ax + by + cz.", 1, str(d), atype='number',
                     answer_slips=_slips((str(-d) if d else None, 'k67.plane_d_sign')))
 
@@ -406,6 +598,27 @@ def pl_two_planes_line(tier):
         if any(w) and w[1] != 0:
             break
     d1, d2 = random.randint(-6, 6), random.randint(-6, 6)
+    if tier == D_:
+        # the second plane is given by three points: its normal AB × AC comes first
+        while True:
+            A, ab, ac = _vec((-3, 3), nonzero=False), _vec((-2, 2)), _vec((-2, 2))
+            n2 = _cross(ab, ac)
+            w = _cross(n1, n2)
+            if any(n2) and any(w) and w[1] != 0:
+                break
+        B, C = _add(A, ab), _add(A, ac)
+        q = (rf"The plane \({_plane_tex(n1, d1)}\) and the plane through \({_pt('A', A)}\), \({_pt('B', B)}\) and "
+             rf"\({_pt('C', C)}\) meet in a line. Give a direction vector of this line.")
+        s = (rf"A normal of the plane \(ABC\) is \(\overrightarrow{{AB}}\times\overrightarrow{{AC}} = {_col(ab)}\times{_col(ac)} = "
+             rf"{_col(n2)}\). The line is perpendicular to both normals \({_col(n1)}\) and \({_col(n2)}\), so its direction is "
+             rf"their vector product: \({_col(w)}\) (or any multiple).")
+        record('m67_pl_two_planes_line', form='points', d1=d1, **_rec_vec('m', n1), **_rec_vec('a', A), **_rec_vec('b', B),
+               **_rec_vec('c', C))
+        slip = _cross_slip(n1, n2)
+        bad = any(slip[i] * w[j] != slip[j] * w[i] for i in range(3) for j in range(3))
+        return practice(q, s, "Find a normal of the plane ABC first (AB × AC); the direction is n₁ × n₂.", 1, _tkey(w),
+                        atype='direction', fmt='e.g. (2, −1, 3)',
+                        answer_slips=_slips((_tkey(slip) if bad else None, 'k67.cross_middle_sign')))
     q = (rf"The planes \({_plane_tex(n1, d1)}\) and \({_plane_tex(n2, d2)}\) meet in a line. Give a direction vector of "
          rf"this line.")
     s = (rf"The line is perpendicular to both normals \({_col(n1)}\) and \({_col(n2)}\), so its direction is their vector "
@@ -427,10 +640,18 @@ _LINES = {
 
 @mcq_kind('K158')
 def pl_two_lines(tier):
-    kinds = ('meet', 'parallel', 'skew') if tier == F_ else ('meet', 'parallel', 'same', 'skew')
+    # foundational: a point check (parallel, or the second line starts on the first); intermediate: parallel or the same
+    # line; difficult: meet or skew, which needs the system in t and s
+    kinds = {F_: ('meet', 'parallel'), I_: ('parallel', 'same'), D_: ('meet', 'skew')}[tier]
     rel = random.choice(kinds)
     A, u = _vec((-3, 4), nonzero=False), _vec((-3, 3))
-    if rel in ('parallel', 'same'):
+    if rel == 'meet' and tier == F_:
+        while True:
+            v = _vec((-3, 3))
+            if any(_cross(u, v)):
+                break
+        B = _add(A, _mul(random.choice((1, -1, 2)), u))
+    elif rel in ('parallel', 'same'):
         v = _mul(random.choice((2, -1, 3, -2)), u)
         if rel == 'same':
             B = _add(A, _mul(random.choice((1, 2, -1)), u))
@@ -450,7 +671,7 @@ def pl_two_lines(tier):
         else:
             n = _cross(u, v)
             B = _add(A, _add(_mul(random.choice((1, -1)), n), _mul(random.choice((0, 1)), u)))
-    q = (rf"How are the lines \(\vec r = {_col(A)}+t{_col(u)}\) and \(\vec r = {_col(B)}+s{_col(v)}\) placed?")
+    q = (rf"What is the relative position of the lines \(\vec r = {_col(A)}+t{_col(u)}\) and \(\vec r = {_col(B)}+s{_col(v)}\)?")
     texts = list(_LINES.values()) if tier != F_ else [_LINES[k] for k in ('meet', 'parallel', 'skew')]
     random.shuffle(texts)
     notes = {}
@@ -467,8 +688,10 @@ def pl_two_lines(tier):
     option_notes.register({t: n for t, n in notes.items() if t in texts and t != _LINES[rel]})
     letter = letters[texts.index(_LINES[rel])]
     why = {
-        'meet': 'The directions are not parallel, and solving the equations coordinate by coordinate gives one value of t '
-                'and s that works in all three: they meet.',
+        'meet': ('The directions are not parallel, and the point of the second line is on the first line (take t = '
+                 f'{next(F(b - a, c) for a, b, c in zip(A, B, u) if c)}): they meet there.' if tier == F_ else
+                 'The directions are not parallel, and solving the equations coordinate by coordinate gives one value of t '
+                 'and s that works in all three: they meet.'),
         'parallel': 'The directions are multiples, but the point of one line is not on the other: parallel.',
         'same': 'The directions are multiples, and the point of the second line is on the first: the same line.',
         'skew': 'The directions are not parallel, and the equations have no solution (the third one fails): skew.',
@@ -482,7 +705,7 @@ def pl_two_lines(tier):
 def pl_line_plane_point(tier):
     while True:
         n, A, u = _vec((-3, 3)), _vec((-4, 4), nonzero=False), _vec((-3, 3))
-        if _dot(n, u) != 0:
+        if _dot(n, u) != 0 and (tier != D_ or 0 not in u):
             break
     t = random.choice((1, 2, -1, -2, 3)) if tier != D_ else random.choice((F(1, 2), F(-3, 2), 2, -1))
     P = [F(x) for x in _add(A, _mul(t, u))]
@@ -490,12 +713,27 @@ def pl_line_plane_point(tier):
     if F(d).denominator != 1:
         return pl_line_plane_point(tier)
     d = int(d)
-    q = rf"Find the point where the line \(\vec r = {_col(A)}+t{_col(u)}\) meets the plane \({_plane_tex(n, d)}\)."
     nu = _dot(n, u)
     t_term = ('+' if nu > 0 else '-') + ('' if abs(nu) == 1 else str(abs(nu))) + 't'
-    s = (rf"Put the coordinates of the line into the plane's equation: \({_dot(n, A)}{t_term} = {d}\), so "
-         rf"\(t = {frac_tex(F(t))}\). The point is \({_col(P)}\).")
-    record('m67_pl_line_plane_point', d=d, **_rec_vec('n', n), **_rec_vec('a', A), **_rec_vec('u', u))
+    put = (rf"Put the coordinates of the line into the plane's equation: \({_dot(n, A)}{t_term} = {d}\), so "
+           rf"\(t = {frac_tex(F(t))}\). The point is \({_col(P)}\).")
+    if tier == I_:
+        # the line through two points: its direction AB first
+        B = _add(A, u)
+        q = (rf"Find the point where the line through \({_pt('A', A)}\) and \({_pt('B', B)}\) meets the plane "
+             rf"\({_plane_tex(n, d)}\).")
+        s = rf"\(\overrightarrow{{AB}} = {_col(u)}\), so the line is \(\vec r = {_col(A)}+t{_col(u)}\). " + put
+        record('m67_pl_line_plane_point', form='points', d=d, **_rec_vec('n', n), **_rec_vec('a', A), **_rec_vec('b', B))
+    elif tier == D_:
+        # the line in Cartesian form: read a point and a direction first
+        parts = [rf"\dfrac{{{name}{-a:+d}}}{{{p}}}".replace('+0', '') for name, a, p in zip('xyz', A, u)]
+        q = (rf"Find the point where the line \({' = '.join(parts)}\) meets the plane \({_plane_tex(n, d)}\).")
+        s = rf"The line passes through \({_pt('A', A)}\) with direction \({_col(u)}\): \(\vec r = {_col(A)}+t{_col(u)}\). " + put
+        record('m67_pl_line_plane_point', d=d, **_rec_vec('n', n), **_rec_vec('a', A), **_rec_vec('u', u))
+    else:
+        q = rf"Find the point where the line \(\vec r = {_col(A)}+t{_col(u)}\) meets the plane \({_plane_tex(n, d)}\)."
+        s = put
+        record('m67_pl_line_plane_point', d=d, **_rec_vec('n', n), **_rec_vec('a', A), **_rec_vec('u', u))
     slip = [F(x) for x in _add(A, _mul(-t, u))]
     return practice(q, s, "Put x, y and z of the line into the plane's equation and solve for t.", 1, _tkey(P),
                     atype='point', fmt='e.g. (1, 2, −3)', answer_slips=_slips((_tkey(slip), 'k67.line_plane_t_sign')))
@@ -503,11 +741,35 @@ def pl_line_plane_point(tier):
 
 @practice_kind('K162')
 def pl_projection(tier):
-    n = _sq(random.choice(QUADS)) if tier == D_ else _vec((-2, 2))
+    n = _vec((-2, 2))
     H = _vec((-4, 4), nonzero=False)
     k = random.choice((1, -1, 2, -2))
     P = _add(H, _mul(k, n))
     d = _dot(n, H)
+    if tier == D_:
+        # the plane is given by three points: a normal AB × AC first
+        if math.gcd(*[abs(x) for x in n]) != 1:
+            return pl_projection(tier)
+        while True:
+            e1, e2 = _cross(n, _vec((-1, 1))), _cross(n, _vec((-1, 1)))
+            if any(_cross(e1, e2)):
+                break
+        A, B, C = _add(H, e1), _add(H, e2), _add(H, _add(e1, e2))
+        if A == H or B == H or C == H:
+            return pl_projection(tier)
+        N = _cross(_sub(B, A), _sub(C, A))
+        g = math.gcd(*[abs(x) for x in N])
+        N = [x // g for x in N]
+        q = (rf"Find the orthogonal projection \(H\) of \({_pt('P', P)}\) on the plane through \({_pt('A', A)}\), "
+             rf"\({_pt('B', B)}\) and \({_pt('C', C)}\).")
+        kk = F(_dot(N, _sub(P, A)), _dot(N, N))
+        s = (rf"\(\overrightarrow{{AB}}\times\overrightarrow{{AC}}\) is a multiple of \(\vec n = {_col(N)}\), so the plane is "
+             rf"\({_plane_tex(N, _dot(N, A))}\). The line through \(P\) along the normal is \(\vec r = {_col(P)}+t{_col(N)}\). "
+             rf"Putting it into the plane gives \(t = {frac_tex(-kk)}\), so \(H\) is \({_col(H)}\).")
+        record('m67_pl_projection', form='points', **_rec_vec('p', P), **_rec_vec('a', A), **_rec_vec('b', B), **_rec_vec('c', C))
+        slip = [F(x) for x in _add(P, _mul(kk, N))]
+        return practice(q, s, "Find a normal (AB × AC) and the plane's equation, then move from P along the normal.", 1,
+                        _tkey(H), atype='point', fmt='e.g. (1, 0, 2)', answer_slips=_slips((_tkey(slip), 'k67.projection_sign')))
     q = rf"Find the orthogonal projection \(H\) of \({_pt('P', P)}\) on the plane \({_plane_tex(n, d)}\)."
     s = (rf"The line through \(P\) along the normal is \(\vec r = {_col(P)}+t{_col(n)}\). Putting it into the plane gives "
          rf"\(t = {-k}\), so \(H\) is \({_col(H)}\).")
@@ -523,20 +785,46 @@ def pl_projection(tier):
 
 @practice_kind('K164')
 def da_point_plane(tier):
-    n = _sq(random.choice(QUADS)) if tier != F_ else random.choice(([1, 2, 2], [2, 1, 2], [2, 2, 1], [0, 3, 4], [3, 0, 4]))
+    n = _sq(random.choice(QUADS)) if tier == I_ else random.choice(([1, 2, 2], [2, 1, 2], [2, 2, 1], [0, 3, 4], [3, 0, 4]))
     P = _vec((-4, 5), nonzero=False)
     d = random.randint(-9, 9)
+    Q = _vec((-3, 3), nonzero=False)
+    if tier != F_:
+        n = _sq(n)
+        d = _dot(n, Q)                                   # the plane goes through Q
     ln = math.isqrt(_norm2(n))
     val = _dot(n, P) - d
     if val == 0:
         return da_point_plane(tier)
     dist = F(abs(val), ln)
-    q = rf"Find the distance from \({_pt('P', P)}\) to the plane \({_plane_tex(n, d)}\)."
-    s = (rf"\(\dfrac{{|{_dot(n, P)}-{par(d)}|}}{{\sqrt{{{_norm2(n)}}}}} = \dfrac{{{abs(val)}}}{{{ln}}}\)"
-         + (rf" \(= {frac_tex(dist)}\)." if dist.denominator != ln else '.'))
-    record('m67_da_point_plane', d=d, **_rec_vec('n', n), **_rec_vec('p', P))
+    formula = (rf"\(\dfrac{{|{_dot(n, P)}-{par(d)}|}}{{\sqrt{{{_norm2(n)}}}}} = \dfrac{{{abs(val)}}}{{{ln}}}\)"
+               + (rf" \(= {frac_tex(dist)}\)." if dist.denominator != ln else '.'))
+    if tier == I_:
+        # the plane by a point and a normal: its equation (d) first
+        q = (rf"Find the distance from \({_pt('P', P)}\) to the plane through \({_pt('Q', Q)}\) with normal vector "
+             rf"\(\vec n = {_col(n)}\).")
+        s = rf"\(Q\) is in the plane, so \(d = \vec n\cdot\overrightarrow{{OQ}} = {d}\): the plane is \({_plane_tex(n, d)}\). " + formula
+        record('m67_da_point_plane', form='point_normal', **_rec_vec('n', n), **_rec_vec('p', P), **_rec_vec('q', Q))
+    elif tier == D_:
+        # the plane through three points: a normal AB × AC first
+        while True:
+            e1, e2 = _cross(n, _vec((-1, 1))), _cross(n, _vec((-1, 1)))
+            if any(_cross(e1, e2)):
+                break
+        A, B, C = Q, _add(Q, e1), _add(Q, e2)
+        N = _cross(e1, e2)
+        q = (rf"Find the distance from \({_pt('P', P)}\) to the plane through \({_pt('A', A)}\), \({_pt('B', B)}\) and "
+             rf"\({_pt('C', C)}\).")
+        s = (rf"\(\overrightarrow{{AB}}\times\overrightarrow{{AC}} = {_col(e1)}\times{_col(e2)} = {_col(N)}\), a multiple of "
+             rf"\(\vec n = {_col(n)}\). With \(A\) in the plane: \({_plane_tex(n, d)}\). " + formula)
+        record('m67_da_point_plane', form='points', **_rec_vec('p', P), **_rec_vec('a', A), **_rec_vec('b', B),
+               **_rec_vec('c', C))
+    else:
+        q = rf"Find the distance from \({_pt('P', P)}\) to the plane \({_plane_tex(n, d)}\)."
+        s = formula
+        record('m67_da_point_plane', d=d, **_rec_vec('n', n), **_rec_vec('p', P))
     return practice(q, s, "Distance = |ax₀ + by₀ + cz₀ − d| / √(a² + b² + c²).", 1, frac_key(dist), atype='fraction',
-                    answer_slips=_slips((str(abs(val)), 'k67.distance_no_norm')))
+                    answer_slips=_slips((str(abs(val)) if tier != D_ else None, 'k67.distance_no_norm')))
 
 
 @practice_kind('K165')
@@ -544,6 +832,27 @@ def da_parallel_planes(tier):
     n = _sq(random.choice(QUADS))
     ln = math.isqrt(_norm2(n))
     d1 = random.randint(-9, 9)
+    if tier == D_:
+        # a line parallel to a plane: every point of the line is at the same distance
+        while True:
+            u = _cross(n, _vec((-1, 1)))
+            if any(u):
+                break
+        g = math.gcd(*[abs(x) for x in u])
+        u = [x // g for x in u]
+        A = _vec((-4, 4), nonzero=False)
+        val = _dot(n, A) - d1
+        if val == 0:
+            return da_parallel_planes(tier)
+        gap = F(abs(val), ln)
+        q = (rf"The line \(\vec r = {_col(A)}+t{_col(u)}\) is parallel to the plane \({_plane_tex(n, d1)}\). Find the distance "
+             rf"between the line and the plane.")
+        s = (rf"\(\vec n\cdot\vec u = {_dot(n, u)}\), so the line is parallel to the plane and all its points are at the same "
+             rf"distance. Take the point \({_pt('A', A)}\): \(\dfrac{{|{_dot(n, A)}-{par(d1)}|}}{{\sqrt{{{_norm2(n)}}}}} = "
+             rf"{frac_tex(gap)}\).")
+        record('m67_da_parallel_planes', form='line', d1=d1, **_rec_vec('n', n), **_rec_vec('a', A), **_rec_vec('u', u))
+        return practice(q, s, "Take one point of the line and find its distance to the plane.", 1, frac_key(gap),
+                        atype='fraction', answer_slips=_slips((str(abs(val)) if ln != 1 else None, 'k67.distance_no_norm')))
     m = 1 if tier == F_ else random.choice((2, 3, -2))
     d2 = m * (d1 + random.choice([v for v in range(-12, 13) if v]))
     while d2 % m:
@@ -561,15 +870,27 @@ def da_parallel_planes(tier):
 @practice_kind('K166')
 def da_point_line(tier):
     while True:
-        A, u, P = _vec((-3, 3), nonzero=False), _vec((-3, 3)), _vec((-4, 4), nonzero=False)
-        w = _cross(_sub(P, A), u)
-        if any(w):
+        A, u = _vec((-3, 3), nonzero=False), _vec((-3, 3))
+        e = _cross(u, _vec((-1, 1)))                     # P sits off the line along e, perpendicular to u
+        if any(e):
             break
+    P = _add(_add(A, _mul(random.choice((1, -1, 2)), u)), e)
+    ap = _sub(P, A)
+    w = _cross(ap, u)
     dist = sp.sqrt(sp.Rational(_norm2(w), _norm2(u)))
-    q = rf"Find the distance from \({_pt('P', P)}\) to the line \(\vec r = {_col(A)}+t{_col(u)}\). Give the exact value."
-    s = (rf"\(\overrightarrow{{AP}}\times\vec u = {_col(w)}\), so the distance is "
-         rf"\(\dfrac{{|\overrightarrow{{AP}}\times\vec u|}}{{|\vec u|}} = \dfrac{{\sqrt{{{_norm2(w)}}}}}{{\sqrt{{{_norm2(u)}}}}} = {tex(dist)}\).")
-    record('m67_da_point_line', **_rec_vec('a', A), **_rec_vec('u', u), **_rec_vec('p', P))
+    if tier == D_:
+        B = _add(A, u)
+        q = (rf"Find the distance from \({_pt('P', P)}\) to the line through \({_pt('A', A)}\) and \({_pt('B', B)}\). "
+             rf"Give the exact value.")
+        start = rf"The line has the direction \(\vec u = \overrightarrow{{AB}} = {_col(u)}\) and passes through \(A\). "
+        record('m67_da_point_line', form='points', **_rec_vec('a', A), **_rec_vec('b', B), **_rec_vec('p', P))
+    else:
+        q = rf"Find the distance from \({_pt('P', P)}\) to the line \(\vec r = {_col(A)}+t{_col(u)}\). Give the exact value."
+        start = rf"The line passes through \({_pt('A', A)}\) with direction \(\vec u = {_col(u)}\). "
+        record('m67_da_point_line', **_rec_vec('a', A), **_rec_vec('u', u), **_rec_vec('p', P))
+    s = (start + rf"\(\overrightarrow{{AP}} = {_col(ap)}\) and \(\overrightarrow{{AP}}\times\vec u = {_col(w)}\), so "
+         rf"\(|\overrightarrow{{AP}}\times\vec u| = \sqrt{{{_norm2(w)}}}\) and \(|\vec u| = \sqrt{{{_norm2(u)}}}\). The distance is "
+         rf"\(\dfrac{{|\overrightarrow{{AP}}\times\vec u|}}{{|\vec u|}} = \sqrt{{\dfrac{{{_norm2(w)}}}{{{_norm2(u)}}}}} = {tex(dist)}\).")
     return practice(q, s, "Distance = |AP × u| / |u|, with A a point of the line.", 1, key(dist), atype='exact_value',
                     fmt='e.g. √6', answer_slips=_slips((key(sp.sqrt(_norm2(_sub(P, A)))), 'k67.point_line_to_A')))
 
@@ -591,6 +912,21 @@ def da_angle_lines(tier):
     lines = tier != F_
     want = (180 - ang) if lines and _dot(u, v) < 0 else ang
     text = rounded(want, 1)
+    if tier == D_:
+        # lines through two points each: both directions come first
+        A, C = _vec((-3, 3), nonzero=False), _vec((-3, 3), nonzero=False)
+        B, D = _add(A, u), _add(C, v)
+        q = (rf"Find the angle between the line through \({_pt('A', A)}\) and \({_pt('B', B)}\) and the line through "
+             rf"\({_pt('C', C)}\) and \({_pt('D', D)}\), in degrees to 1 decimal place.")
+        s = (rf"The directions are \(\vec u = \overrightarrow{{AB}} = {_col(u)}\) and \(\vec v = \overrightarrow{{CD}} = {_col(v)}\). "
+             rf"\(\cos\theta = \dfrac{{\vec u\cdot\vec v}}{{|\vec u|\,|\vec v|}} = \dfrac{{{_dot(u, v)}}}{{\sqrt{{{_norm2(u)}}}"
+             rf"\sqrt{{{_norm2(v)}}}}}\), so \(\theta\approx {rounded(ang, 1)}^\circ\). The angle between the lines is the acute "
+             rf"one: \(180^\circ-\theta\approx {text}^\circ\).")
+        record('m67_da_angle_lines', lines=1, form='points', **_rec_vec('a', A), **_rec_vec('b', B), **_rec_vec('c', C),
+               **_rec_vec('e', D))
+        return practice(q, s, "Find AB and CD first; cos θ = u·v / (|u||v|); between lines take the acute angle.", 1,
+                        rounded_key(text), atype='rounded', fmt='e.g. 63.4',
+                        answer_slips=_slips((rounded_key(rounded(ang, 1)), 'k67.line_angle_acute')))
     if lines:
         q = (rf"Find the angle between the lines \(\vec r = t{_col(u)}\) and \(\vec r = {_col(_vec((-2, 2), nonzero=False))}"
              rf"+s{_col(v)}\), in degrees to 1 decimal place.")
@@ -614,6 +950,26 @@ def da_angle_planes(tier):
     ang = _angle(n1, n2)
     want = 180 - ang
     d1, d2 = random.randint(-5, 5), random.randint(-5, 5)
+    if tier == D_:
+        # the second plane in vector form: its normal is the vector product of its directions
+        while True:
+            u, v = _vec((-2, 2)), _vec((-2, 2))
+            n2 = _cross(u, v)
+            if any(n2) and _dot(n1, n2) < 0 and any(_cross(n1, n2)):
+                break
+        ang = _angle(n1, n2)
+        want = 180 - ang
+        B = _vec((-3, 3), nonzero=False)
+        q = (rf"Find the angle between the plane \({_plane_tex(n1, d1)}\) and the plane \(\vec r = {_col(B)}+s{_col(u)}+"
+             rf"t{_col(v)}\), in degrees to 1 decimal place.")
+        s = (rf"A normal of the second plane is \({_col(u)}\times{_col(v)} = {_col(n2)}\). With the normal \({_col(n1)}\) of the "
+             rf"first: \(\cos\theta = \dfrac{{{_dot(n1, n2)}}}{{\sqrt{{{_norm2(n1)}}}\sqrt{{{_norm2(n2)}}}}}\), "
+             rf"\(\theta\approx {rounded(ang, 1)}^\circ\). The angle between the planes is the acute one: \({rounded(want, 1)}^\circ\).")
+        record('m67_da_angle_planes', form='param', d1=d1, **_rec_vec('m', n1), **_rec_vec('b', B), **_rec_vec('u', u),
+               **_rec_vec('v', v))
+        return practice(q, s, "Find a normal of the second plane (u × v) first; use the normals and take the acute angle.", 1,
+                        rounded_key(rounded(want, 1)), atype='rounded', fmt='e.g. 70.5',
+                        answer_slips=_slips((rounded_key(rounded(ang, 1)), 'k67.line_angle_acute')))
     q = (rf"Find the angle between the planes \({_plane_tex(n1, d1)}\) and \({_plane_tex(n2, d2)}\), in degrees to 1 decimal "
          rf"place.")
     s = (rf"The normals are \({_col(n1)}\) and \({_col(n2)}\): \(\cos\theta = \dfrac{{{_dot(n1, n2)}}}{{\sqrt{{{_norm2(n1)}}}"
@@ -632,16 +988,37 @@ def da_angle_line_plane(tier):
             break
     A = _vec((-3, 3), nonzero=False)
     d = random.randint(-5, 5)
+    lead = ''
+    if tier == D_:
+        # the plane through three points: a normal AB × AC first
+        while True:
+            P0, ab, ac = _vec((-3, 3), nonzero=False), _vec((-2, 2)), _vec((-2, 2))
+            n = _cross(ab, ac)
+            if any(n) and _dot(n, u) != 0 and any(_cross(n, u)):
+                break
+        P1, P2 = _add(P0, ab), _add(P0, ac)
+        plane_words = rf"the plane through \({_pt('A', P0)}\), \({_pt('B', P1)}\) and \({_pt('C', P2)}\)"
+        lead = (rf"A normal of the plane is \(\vec n = \overrightarrow{{AB}}\times\overrightarrow{{AC}} = {_col(ab)}\times{_col(ac)}"
+                rf" = {_col(n)}\). ")
+        record('m67_da_angle_line_plane', form='points', **_rec_vec('l', A), **_rec_vec('u', u), **_rec_vec('a', P0),
+               **_rec_vec('b', P1), **_rec_vec('c', P2))
+        line_point = A
+    else:
+        plane_words = rf"the plane \({_plane_tex(n, d)}\)"
+        record('m67_da_angle_line_plane', d=d, **_rec_vec('n', n), **_rec_vec('a', A), **_rec_vec('u', u))
+        line_point = A
     phi = _angle(n, u)
     acute = phi if phi < 90 else 180 - phi
     want = 90 - acute
-    q = (rf"Find the angle between the line \(\vec r = {_col(A)}+t{_col(u)}\) and the plane \({_plane_tex(n, d)}\), in degrees "
+    q = (rf"Find the angle between the line \(\vec r = {_col(line_point)}+t{_col(u)}\) and {plane_words}, in degrees "
          rf"to 1 decimal place.")
-    s = (rf"The acute angle between the direction and the normal is \(\approx {rounded(acute, 1)}^\circ\) "
-         rf"(from \(\cos = \dfrac{{|{_dot(n, u)}|}}{{\sqrt{{{_norm2(n)}}}\sqrt{{{_norm2(u)}}}}}\)). The angle with the plane is "
+    s = lead + (rf"The acute angle between the direction and the normal is \(\approx {rounded(acute, 1)}^\circ\) "
+         rf"(from \(\cos\alpha = \dfrac{{|\vec n\cdot\vec u|}}{{|\vec n|\,|\vec u|}} = \dfrac{{{abs(_dot(n, u))}}}"
+         rf"{{\sqrt{{{_norm2(n)}}}\sqrt{{{_norm2(u)}}}}}\)). The angle with the plane is "
          rf"\(90^\circ\) minus it: \(\approx {rounded(want, 1)}^\circ\).")
-    record('m67_da_angle_line_plane', d=d, **_rec_vec('n', n), **_rec_vec('a', A), **_rec_vec('u', u))
-    return practice(q, s, "Find the angle with the normal, then take 90° minus it.", 1, rounded_key(rounded(want, 1)),
+    hint = ("Find a normal of the plane (AB × AC), the angle with it, then take 90° minus it." if tier == D_ else
+            "Find the angle with the normal, then take 90° minus it.")
+    return practice(q, s, hint, 1, rounded_key(rounded(want, 1)),
                     atype='rounded', fmt='e.g. 19.5', answer_slips=_slips((rounded_key(rounded(acute, 1)),
                                                                            'k67.line_plane_normal_angle')))
 
@@ -665,9 +1042,20 @@ def _fixed(texts, correct, notes):
 @practice_kind('K136')
 def l3_unit(tier):
     v = _sq(random.choice(QUADS))
-    if tier == I_:
-        v = _mul(random.choice((2, 3)), v)
     length = math.isqrt(_norm2(v))
+    if tier == I_:
+        # a vector of a given length: the unit vector first, then scale it
+        L = random.choice([n for n in (2, 4, 5, 6, 10) if n % length])
+        w = [F(L * x, length) for x in v]
+        q = rf"Find the vector of length \({L}\) in the direction of \(\vec v = {_col(v)}\)."
+        squares = '+'.join(f'({x})^2' if x < 0 else f'{x}^2' for x in v)
+        s = (rf"\(|\vec v| = \sqrt{{{squares}}} = {length}\). The unit vector is \(\dfrac{{1}}{{{length}}}\vec v\); "
+             rf"multiply it by {L}: \({L}\times\dfrac{{1}}{{{length}}}\vec v = {frac_tex(F(L, length))}\vec v = {_col(w)}\).")
+        record('m67_l3_unit', **_rec_vec('v', v), length=L)
+        return practice(q, s, "Find the unit vector in the direction of v, then multiply it by the length you want.", 1,
+                        _tkey(w), atype='vector3', fmt='e.g. (10/3, 20/3, 20/3)',
+                        answer_slips=_slips((_tkey([F(x, length) for x in v]), 'k67.length_not_scaled'),
+                                            (_tkey(_mul(L, v)), 'k67.length_not_unit')))
     unit = [F(x, length) for x in v]
     q = rf"Find the unit vector in the direction of \(\vec v = {_col(v)}\)."
     squares = '+'.join(f'({x})^2' if x < 0 else f'{x}^2' for x in v)
@@ -694,6 +1082,15 @@ def l3_on_line(tier):
     order = list(dict.fromkeys(texts))
     random.shuffle(order)
     o, letter = _fixed(order, right, {t: 'k67.line_one_coordinate' for t in texts[1:]})
+    if tier == I_:
+        # one more step: the line is given by two of its points, so the direction AB comes first
+        B = _add(A, u)
+        q = rf"Which point lies on the line through \({_pt('A', A)}\) and \({_pt('B', B)}\)?"
+        s = (rf"A direction vector is \(\overrightarrow{{AB}} = {_col(u)}\), so the line is \(\vec r = {_col(A)}+t{_col(u)}\). "
+             rf"For \({_row(P)}\) the same value \(t = {frac_tex(F(t0))}\) works in all three coordinates; for each other "
+             rf"point the value of \(t\) from one coordinate fails in another. Answer: <strong>{letter}</strong>")
+        record('m67_l3_on_line', **_rec_vec('a', A), **_rec_vec('u', u), derived=('u1', 'u2', 'u3'))
+        return q, s, 'Find the direction AB first; then find t from one coordinate and check it in the other two.', 1, o, letter
     q = rf"Which point lies on the line \(\vec r = {_col(A)}+t{_col(u)}\)?"
     s = (rf"For \({_row(P)}\) the same value \(t = {frac_tex(F(t0))}\) works in all three coordinates. For each other point "
          rf"the value of \(t\) from one coordinate fails in another. Answer: <strong>{letter}</strong>")
@@ -726,10 +1123,13 @@ def l3_collinear(tier):
         A, u = _vec((-4, 4), nonzero=False), _vec((-3, 3))
         B = _add(A, u)
         on = random.random() < 0.5
-        C = _add(A, _mul(random.choice((2, -1, 3)), u))
-        if not on:
-            C = list(C)
-            C[random.randint(0, 2)] += random.choice((1, -1, 2))
+        while True:
+            C = _add(A, _mul(random.choice((2, -1, 3)), u))
+            if not on:
+                C = list(C)
+                C[random.randint(0, 2)] += random.choice((1, -1, 2))
+            if list(C) != list(A) and list(C) != list(B):
+                break
         q = (rf"Do the points \({_pt('A', A)}\), \({_pt('B', B)}\) and \({_pt('C', C)}\) lie on one line?")
         right = _COLLINEAR[0] if not any(_cross(_sub(B, A), _sub(C, A))) else _COLLINEAR[1]
         notes = {t: 'k67.collinear_check' for t in _COLLINEAR}
@@ -752,13 +1152,15 @@ def l3_collinear(tier):
             B = _add(A, _mul(random.choice((1, -1, 2)), u)) if rel == 'same' else _add(A, _vec((-3, 3)))
             if rel == 'parallel' and not any(_cross(_sub(B, A), u)):
                 B = _add(B, [1, 0, 0] if u[1] or u[2] else [0, 1, 0])
-        q = rf"How are the lines \(\vec r = {_col(A)}+t{_col(u)}\) and \(\vec r = {_col(B)}+s{_col(v)}\) placed?"
+        q = rf"What is the relative position of the lines \(\vec r = {_col(A)}+t{_col(u)}\) and \(\vec r = {_col(B)}+s{_col(v)}\)?"
         if any(_cross(u, v)):
             right = _TWO_LINES[2]
         else:
             right = _TWO_LINES[0] if not any(_cross(_sub(B, A), u)) else _TWO_LINES[1]
         notes = {_TWO_LINES[0]: 'k67.lines_same_or_parallel', _TWO_LINES[1]: 'k67.lines_same_or_parallel',
                  _TWO_LINES[2]: 'k67.collinear_check'}
+        if right == _TWO_LINES[2]:
+            notes = {_TWO_LINES[0]: 'k67.directions_not_multiples', _TWO_LINES[1]: 'k67.directions_not_multiples'}
         s = ("The directions are " + ("not multiples: the lines are neither parallel nor the same." if right == _TWO_LINES[2]
              else "multiples, and the point of the second line is " + ("on" if right == _TWO_LINES[0] else "not on")
              + " the first line."))
@@ -875,8 +1277,8 @@ def vp_volume(tier):
         A = _vec((-3, 3), nonzero=False)
         u, v, w = _vec((-3, 3)), _vec((-3, 3)), _vec((-3, 3))
         triple = _dot(_cross(u, v), w)
-        shape = 'box' if tier == I_ else random.choice(('box', 'tetra'))
-        if triple != 0 and (shape == 'box' or triple % 6 == 0 or tier == D_):
+        shape = 'box' if tier == I_ else 'tetra'        # the tetrahedron is a sixth of the box: one more step
+        if triple != 0:
             break
     B, C, D = _add(A, u), _add(A, v), _add(A, w)
     vol = F(abs(triple)) if shape == 'box' else F(abs(triple), 6)
@@ -885,7 +1287,7 @@ def vp_volume(tier):
     s = (rf"\(\left(\overrightarrow{{AB}}\times\overrightarrow{{AC}}\right)\cdot\overrightarrow{{AD}} = {triple}\), so the "
          + ("volume is its size, " if shape == 'box' else "volume is a sixth of its size, ") + rf"\({frac_tex(vol)}\).")
     record('m67_vp_volume', shape=shape, **_rec_vec('a', A), **_rec_vec('b', B), **_rec_vec('c', C), **_rec_vec('d', D))
-    slip = (frac_key(F(abs(triple))), 'k67.tetra_sixth') if shape == 'tetra' else (frac_key(-F(triple)) if triple < 0 else None,
+    slip = (frac_key(F(abs(triple))), 'k67.tetra_sixth') if shape == 'tetra' else (frac_key(F(triple)) if triple < 0 else None,
                                                                                     'k67.volume_negative')
     return practice(q, s, "Volume of the box: |(AB × AC) · AD|; of the tetrahedron: a sixth of it.", 1, frac_key(vol),
                     atype='fraction', answer_slips=_slips(slip))
@@ -918,6 +1320,19 @@ def pl_three_points(tier):
             break
     B, C = _add(A, u), _add(A, v)
     d = _dot(n, A)
+    if tier == D_:
+        # through a point and a line: the second direction is AP
+        P = C
+        q = (rf"Find a Cartesian equation of the plane through \({_pt('P', P)}\) that contains the line "
+             rf"\(\vec r = {_col(A)}+t{_col(u)}\).")
+        s = (rf"The plane contains the point \({_pt('A', A)}\) of the line, so \(\overrightarrow{{AP}} = {_col(v)}\) and the "
+             rf"direction \({_col(u)}\) lie in it. \(\vec n = {_col(u)}\times{_col(v)} = {_col(n)}\), and \(A\) in the plane "
+             rf"gives \(d = {d}\): \({_plane_tex(n, d)}\).")
+        record('m67_pl_three_points', form='line', **_rec_vec('p', P), **_rec_vec('a', A), **_rec_vec('u', u))
+        ns = _cross_slip(u, v)
+        return practice(q, s, "Use the line's point A: n = u × AP, then d from A.", 1, _plane_tex(n, d), atype='plane',
+                        fmt='e.g. 2x − y + 3z = 7',
+                        answer_slips=_slips((_plane_tex(ns, _dot(ns, A)) if any(ns) else None, 'k67.cross_middle_sign')))
     q = (rf"Find a Cartesian equation of the plane through \({_pt('A', A)}\), \({_pt('B', B)}\) and \({_pt('C', C)}\).")
     s = (rf"\(\vec n = \overrightarrow{{AB}}\times\overrightarrow{{AC}}\) \(= {_col(u)}\times{_col(v)}\) \(= {_col(n)}\), and \(A\) "
          rf"in the plane gives \(d = {d}\): \({_plane_tex(n, d)}\).")
@@ -953,7 +1368,7 @@ _PP_WORDS = ('The planes meet in a line', 'The planes are parallel (and differen
 @mcq_kind('K161')
 def pl_line_plane_relation(tier):
     n = _vec((-3, 3))
-    form = 'line' if tier == F_ or random.random() < 0.6 else 'planes'
+    form = 'planes' if tier == F_ else 'line'        # two normals to compare, then a normal against a direction and a point
     rel = random.choice((0, 1, 2))
     if form == 'line':
         A = _vec((-3, 3), nonzero=False)
@@ -962,7 +1377,7 @@ def pl_line_plane_relation(tier):
             if (rel == 0) == (_dot(n, u) != 0):
                 break
         d = _dot(n, A) + (0 if rel == 2 else (random.choice((1, -2, 3)) if rel == 1 else random.randint(-3, 3)))
-        q = rf"How are the line \(\vec r = {_col(A)}+t{_col(u)}\) and the plane \({_plane_tex(n, d)}\) placed?"
+        q = rf"What is the relative position of the line \(\vec r = {_col(A)}+t{_col(u)}\) and the plane \({_plane_tex(n, d)}\)?"
         texts = list(_LP_WORDS)
         right = texts[rel]
         s = (rf"\(\vec n\cdot\vec u = {_dot(n, u)}\)" + (", not 0, so the line meets the plane." if rel == 0 else
@@ -983,14 +1398,15 @@ def pl_line_plane_relation(tier):
             k = random.choice((2, -1, 3, -2))
             m = _mul(k, n)
             e = k * d if rel == 2 else k * d + random.choice((1, -2, 3))
-        q = rf"How are the planes \({_plane_tex(n, d)}\) and \({_plane_tex(m, e)}\) placed?"
+        q = rf"What is the relative position of the planes \({_plane_tex(n, d)}\) and \({_plane_tex(m, e)}\)?"
         texts = list(_PP_WORDS)
         right = texts[rel]
         s = ("The normals are " + ("not multiples: the planes meet in a line." if rel == 0 else
              "multiples, so the planes are parallel; " + ("the equations are multiples too: the same plane." if rel == 2
                                                           else "the equations are not: different planes.")))
         record('m67_pl_relation', form='planes', d=d, e=e, **_rec_vec('n', n), **_rec_vec('m', m))
-        notes = {t: 'k67.planes_not_rescaled' for t in texts}
+        notes = ({t: 'k67.normals_not_multiples' for t in texts} if rel == 0 else
+                 {t: 'k67.planes_not_rescaled' for t in texts})
     o, letter = _fixed(texts, right, notes)
     return q, s + f" Answer: <strong>{letter}</strong>", 'Compare the normal with the direction (or the two normals).', 1, o, letter
 
@@ -1037,7 +1453,8 @@ _PP3 = ('Parallel', 'Perpendicular', 'Neither')
 
 @mcq_kind('K171')
 def da_parallel_perp(tier):
-    form = random.choice(('lines', 'planes', 'line_plane'))
+    # foundational: two directions or two normals; intermediate: a direction against a normal, where the words swap
+    form = random.choice(('lines', 'planes')) if tier == F_ else 'line_plane'
     rel = random.choice(_PP3)
     while True:
         a = _vec((-3, 3))
@@ -1073,8 +1490,10 @@ def da_parallel_perp(tier):
                "to the plane; \\(\\vec u\\) a multiple of \\(\\vec n\\) means it is perpendicular.")
     o, letter = _fixed(list(_PP3), rel, {t: ('k67.line_plane_swap' if form == 'line_plane' else 'k67.cross_vs_dot') for t in _PP3})
     record('m67_da_parallel_perp', form=form, **_rec_vec('a', a), **_rec_vec('b', b))
-    return q, f"{why} Here: {rel.lower()}. Answer: <strong>{letter}</strong>", \
-        'Multiples: parallel. Scalar product 0: perpendicular. A line and a plane: compare u with the normal n.', 1, o, letter
+    hint = ('A line and a plane: compare u with the normal n. u · n = 0: the line is parallel to the plane; u a multiple '
+            'of n: the line is perpendicular to it.' if form == 'line_plane' else
+            'Multiples: parallel. Scalar product 0: perpendicular.')
+    return q, f"{why} Here: {rel.lower()}. Answer: <strong>{letter}</strong>", hint, 1, o, letter
 
 
 @practice_kind('K172')

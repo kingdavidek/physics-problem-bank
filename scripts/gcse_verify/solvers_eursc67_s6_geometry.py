@@ -400,14 +400,31 @@ def _concurrent(**i):
 # 5p_scalar_product
 # ---------------------------------------------------------------------------------------------------------------------
 
+def _uv(i):
+    """The two vectors: given, or AB and AC from the points A, B, C."""
+    if i.get('form') == 'points':
+        ax, ay, bx, by, cx, cy = (fr(i[n]) for n in ('ax', 'ay', 'bx', 'by', 'cx', 'cy'))
+        return (bx - ax, by - ay), (cx - ax, cy - ay)
+    return (fr(i['u1']), fr(i['u2'])), (fr(i['v1']), fr(i['v2']))
+
+
 @solver('m67_s6_dot')
-def _dot(u1, u2, v1, v2):
-    return [fr(u1) * fr(v1) + fr(u2) * fr(v2)]
+def _dot(**i):
+    u, v = _uv(i)
+    return [u[0] * v[0] + u[1] * v[1]]
 
 
 @typed_slip('k67.dot_cross_terms', 'm67_s6_dot')
 def _slip_dot(i):
-    return [fr(i['u1']) * fr(i['v2']) + fr(i['u2']) * fr(i['v1'])]
+    u, v = _uv(i)
+    return [u[0] * v[1] + u[1] * v[0]]
+
+
+@typed_slip('k67.dot_points_not_vectors', 'm67_s6_dot')
+def _slip_dot_points(i):
+    if i.get('form') != 'points':
+        return []
+    return [fr(i['bx']) * fr(i['cx']) + fr(i['by']) * fr(i['cy'])]
 
 
 @solver('m67_s6_perp_k')
@@ -427,14 +444,29 @@ def _angle(u, v):
     return math.acos(max(-1.0, min(1.0, c)))
 
 
+def _fuv(i):
+    u, v = _uv(i)
+    return (float(u[0]), float(u[1])), (float(v[0]), float(v[1]))
+
+
 @solver('m67_s6_angle_vec')
-def _angle_vec(u1, u2, v1, v2):
-    return [approx(sympy.Float(math.degrees(_angle((float(u1), float(u2)), (float(v1), float(v2)))), 30), 1)]
+def _angle_vec(**i):
+    return [approx(sympy.Float(math.degrees(_angle(*_fuv(i))), 30), 1)]
 
 
 @typed_slip('k67.angle_radians', 'm67_s6_angle_vec')
 def _slip_angle_rad(i):
-    return [sympy.Float(_angle((float(i['u1']), float(i['u2'])), (float(i['v1']), float(i['v2']))), 30)]
+    return [sympy.Float(_angle(*_fuv(i)), 30)]
+
+
+@typed_slip('k67.angle_points_not_vectors', 'm67_s6_angle_vec')
+def _slip_angle_points(i):
+    if i.get('form') != 'points':
+        return []
+    b, c = (float(i['bx']), float(i['by'])), (float(i['cx']), float(i['cy']))
+    if not any(b) or not any(c):
+        return []
+    return [sympy.Float(math.degrees(_angle(b, c)), 30)]
 
 
 def _acute(i):
@@ -450,6 +482,11 @@ def _angle_lines(**i):
 @typed_slip('k67.angle_obtuse_lines', 'm67_s6_angle_lines')
 def _slip_angle_obtuse(i):
     return [sympy.Float(180 - _acute(i), 30)]
+
+
+@typed_slip('k67.angle_normal_direction', 'm67_s6_angle_lines')
+def _slip_angle_complement(i):
+    return [sympy.Float(90 - _acute(i), 30)] if i.get('form') == 'mixed' else []
 
 
 def par_perp_word(i):
@@ -545,7 +582,7 @@ def _point_line(**i):
     return [_exact(sympy.sqrt((hx - px) ** 2 + (hy - py) ** 2))]
 
 
-@typed_slip('k67.distance_no_root', 'm67_s6_point_line')
+@typed_slip('k67.distance_square_norm', 'm67_s6_point_line')
 def _slip_pl(i):
     top, n = _pl(i)
     return [abs(top) / n]
@@ -569,6 +606,14 @@ def _parallel_dist(**i):
 @typed_slip('k67.parallel_same_ab', 'm67_s6_parallel_dist')
 def _slip_par_dist(i):
     return [_par_dist(i, same=True)]
+
+
+@typed_slip('k67.distance_square_norm', 'm67_s6_parallel_dist')
+def _slip_par_dist_norm(i):
+    if fr(i['k']) != 1:
+        return []
+    a, b, c1, c2 = (fr(i[n]) for n in ('a', 'b', 'c1', 'c2'))
+    return [abs(c2 - c1) / (a * a + b * b)]
 
 
 @solver('m67_s6_reflection')
@@ -616,6 +661,11 @@ def _slip_speed(i):
 def _path_t(i, form=None):
     x, y = _pos(i, T)
     form = form or i['form']
+    if form == 'dist':                          # the first time at distance R from O
+        sols = sorted(s for s in sympy.solve(x ** 2 + y ** 2 - _p(i, 'R')[0] ** 2, T) if s.is_real and s > 0)
+        if not sols:
+            raise core.Cannot('never at that distance')
+        return sols[0]
     if form == 'xaxis':
         eq = y
     elif form == 'yaxis':
@@ -636,13 +686,24 @@ def _path_time(**i):
 
 @typed_slip('k67.axis_coordinate', 'm67_s6_path_time')
 def _slip_path(i):
-    if i['form'] == 'line':
+    if i['form'] in ('line', 'dist'):
         return []
     return [_path_t(i, 'yaxis' if i['form'] == 'xaxis' else 'xaxis')]
 
 
-def collide_word(i):
+@typed_slip('k67.path_other_root', 'm67_s6_path_time')
+def _slip_path_other(i):
+    if i['form'] != 'dist':
+        return []
+    x, y = _pos(i, T)
+    sols = sorted(s for s in sympy.solve(x ** 2 + y ** 2 - _p(i, 'R')[0] ** 2, T) if s.is_real and s > 0)
+    return sols[1:]
+
+
+def collide_word(i, ignore_delay=False):
     ax, ay, u1, u2, bx, by, w1, w2 = _p(i, 'ax', 'ay', 'u1', 'u2', 'bx', 'by', 'w1', 'w2')
+    d = 0 if ignore_delay else fr(i.get('delay', 0))
+    bx, by = bx - d * w1, by - d * w2           # B + (t − d)w = (B − dw) + tw
     same_time = sympy.solve([ax + T * u1 - (bx + T * w1), ay + T * u2 - (by + T * w2)], [T], dict=True)
     if same_time:
         return 'They collide'

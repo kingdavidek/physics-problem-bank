@@ -37,8 +37,30 @@ def _mean_point(pts):
     return sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n
 
 
+def _freq_points(i):
+    P = _points(i['pts'])
+    fs = [int(f) for f in str(i['freq']).split(';')]
+    if len(fs) != len(P) or sum(fs) != int(i['n']):
+        raise core.Cannot('the frequencies do not match')
+    return [p for p, f in zip(P, fs) for _ in range(f)]
+
+
+def _missing_point(i, count=None):
+    # the point P with the known points and P having the mean point G; count = n for the right answer
+    P, n = _points(i['pts']), int(i['n'])
+    if len(P) != n - 1:
+        raise core.Cannot('the number of points does not match')
+    c = n if count is None else count
+    return (c * q_frac(i['gx']) - sum(p[0] for p in P), c * q_frac(i['gy']) - sum(p[1] for p in P))
+
+
 @solver('m67_bv_mean_point')
-def _bv_mean_point(pts, n):
+def _bv_mean_point(pts, n, **i):
+    i = dict(i, pts=pts, n=n)
+    if i.get('form') == 'freq':
+        return [tuple_pick(_mean_point(_freq_points(i)), 'G')]
+    if i.get('form') == 'missing':
+        return [tuple_pick(_missing_point(i), 'P')]
     P = _points(pts)
     if len(P) != int(n):
         raise core.Cannot('the number of points does not match')
@@ -47,8 +69,22 @@ def _bv_mean_point(pts, n):
 
 @typed_slip('k67.mean_not_divided', 'm67_bv_mean_point')
 def _slip_mean(i):
+    if i.get('form') in ('freq', 'missing'):
+        return []
     P = _points(i['pts'])
     return [tuple_pick((sum(p[0] for p in P), sum(p[1] for p in P)), 'the totals')]
+
+
+@typed_slip('k67.mean_frequencies_ignored', 'm67_bv_mean_point')
+def _slip_mean_freq(i):
+    return [tuple_pick(_mean_point(_points(i['pts'])), 'G without the frequencies')] if i.get('form') == 'freq' else []
+
+
+@typed_slip('k67.mean_missing_count', 'm67_bv_mean_point')
+def _slip_mean_missing(i):
+    if i.get('form') != 'missing':
+        return []
+    return [tuple_pick(_missing_point(i, count=int(i['n']) - 1), 'P with n − 1 points')]
 
 
 def lsq(P):
@@ -77,10 +113,32 @@ def _bv_line_by_eye(pts, **lines):
     return [core.Pick(lambda t, w=want: core.norm_text(t) == w, want)]
 
 
+def _lsq_summary(i):
+    """(x̄, ȳ, m) from the summary the question gives: the means and s_xy, s_x²; the sums; or r and the deviations."""
+    if i.get('form') == 'sums':
+        n = _r(i['n'])
+        xb, yb = _r(i['sx']) / n, _r(i['sy']) / n
+        sxx, sxy = _r(i['sxx2']) / n - xb ** 2, _r(i['sxy2']) / n - xb * yb
+        return xb, yb, sxy / sxx
+    if i.get('form') == 'r':
+        return _r(i['xb']), _r(i['yb']), _r(i['r']) * _r(i['sy']) / _r(i['sx'])
+    return _r(i['xb']), _r(i['yb']), _r(i['sxy']) / _r(i['sxx'])
+
+
 @solver('m67_bv_least_squares')
-def _bv_least_squares(xb, yb, sxy, sxx):
-    m = _r(sxy) / _r(sxx)
-    return [_line_pick(m, _r(yb) - m * _r(xb))]
+def _bv_least_squares(**i):
+    xb, yb, m = _lsq_summary(i)
+    return [_line_pick(m, yb - m * xb)]
+
+
+@typed_slip('k67.lsq_sums_not_centred', 'm67_bv_least_squares')
+def _slip_lsq_sums(i):
+    # Σxy / Σx² taken as the slope, without the means
+    if i.get('form') != 'sums':
+        return []
+    xb, yb, _ = _lsq_summary(i)
+    m = _r(i['sxy2']) / _r(i['sxx2'])
+    return [_line_pick(m, yb - m * xb)]
 
 
 def _line_pick(m, p):
@@ -90,20 +148,27 @@ def _line_pick(m, p):
 
 @typed_slip('k67.lsq_slope_flipped', 'm67_bv_least_squares')
 def _slip_lsq_flip(i):
-    m = _r(i['sxx']) / _r(i['sxy'])
+    if i.get('form') == 'sums':
+        return []
+    if i.get('form') == 'r':
+        m = _r(i['r']) * _r(i['sx']) / _r(i['sy'])
+    else:
+        m = _r(i['sxx']) / _r(i['sxy'])
     return [_line_pick(m, _r(i['yb']) - m * _r(i['xb']))]
 
 
 @typed_slip('k67.lsq_intercept_sign', 'm67_bv_least_squares')
 def _slip_lsq_sign(i):
-    m = _r(i['sxy']) / _r(i['sxx'])
-    return [_line_pick(m, _r(i['yb']) + m * _r(i['xb']))]
+    xb, yb, m = _lsq_summary(i)
+    return [_line_pick(m, yb + m * xb)]
 
 
 @solver('m67_bv_r_squared')
-def _bv_r_squared(form, r=None, r2=None, slope=None):
+def _bv_r_squared(form, r=None, r2=None, slope=None, sxy=None, sx2=None, sy2=None):
     if form == 'percent':
         return [q_frac(r) ** 2 * 100]
+    if form == 'summary':
+        return [q_frac(sxy) ** 2 / (q_frac(sx2) * q_frac(sy2)) * 100]
     root = sympy.sqrt(_r(r2))
     if not root.is_Rational:
         raise core.Cannot('r is not a terminating decimal')
@@ -112,6 +177,9 @@ def _bv_r_squared(form, r=None, r2=None, slope=None):
 
 @typed_slip('k67.r_not_squared', 'm67_bv_r_squared')
 def _slip_r(i):
+    if i['form'] == 'summary':
+        root = sympy.sqrt(_r(i['sx2']) * _r(i['sy2']))
+        return [abs(_r(i['sxy'])) / root * 100]
     return [abs(_r(i['r'])) * 100]
 
 
@@ -121,24 +189,48 @@ def _slip_r_sign(i):
 
 
 @solver('m67_bv_exp_model')
-def _bv_exp_model(m, p):
+def _bv_exp_model(m, p, form=None, y=None):
     from .solvers_eursc_maths67 import approx
+    if form == 'x_for_y':
+        return [approx((sympy.log(_r(y)) - _r(p)) / _r(m), 2)]
     return [approx(sympy.exp(_r(p)), 2)]
 
 
 @typed_slip('k67.c_is_p', 'm67_bv_exp_model')
 def _slip_c(i):
-    return [_r(i['p'])]
+    return [] if i.get('form') == 'x_for_y' else [_r(i['p'])]
+
+
+@typed_slip('k67.exp_x_forgot_p', 'm67_bv_exp_model')
+def _slip_exp_x(i):
+    return [sympy.log(_r(i['y'])) / _r(i['m'])] if i.get('form') == 'x_for_y' else []
+
+
+def _predict_p(i):
+    # p given, or from the mean point: p = ȳ − m x̄
+    if i.get('form') == 'g':
+        return q_frac(i['gy']) - q_frac(i['m']) * q_frac(i['gx'])
+    return q_frac(i['p'])
 
 
 @solver('m67_bv_predict')
-def _bv_predict(m, p, x):
-    return [q_frac(m) * q_frac(x) + q_frac(p)]
+def _bv_predict(m, x, p=None, year=None, form=None, gx=None, gy=None):
+    return [q_frac(m) * q_frac(x) + _predict_p({'p': p, 'form': form, 'gx': gx, 'gy': gy, 'm': m})]
+
+
+@typed_slip('k67.predict_g_as_intercept', 'm67_bv_predict')
+def _slip_predict_g(i):
+    return [_r(i['m']) * _r(i['x']) + _r(i['gy'])] if i.get('form') == 'g' else []
+
+
+@typed_slip('k67.predict_year_not_x', 'm67_bv_predict')
+def _slip_predict_year(i):
+    return [_r(i['m']) * _r(i['year']) + _r(i['p'])] if i.get('year') is not None else []
 
 
 @typed_slip('k67.predict_forgot_p', 'm67_bv_predict')
 def _slip_predict(i):
-    return [_r(i['m']) * _r(i['x'])]
+    return [] if i.get('form') == 'g' else [_r(i['m']) * _r(i['x'])]
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -184,9 +276,12 @@ def _slip_cd_prob(i):
 
 
 @solver('m67_cd_cdf')
-def _cd_cdf(a, n, c, d):
+def _cd_cdf(a, n, c, d, form=None):
     Fx = (X / int(a)) ** int(n)
-    return [exact(Fx.subs(X, _r(d)) - Fx.subs(X, _r(c)), 'P')]
+    Fc, Fd = Fx.subs(X, _r(c)), Fx.subs(X, _r(d))
+    if form == 'conditional':
+        return [exact((Fd - Fc) / (1 - Fc), 'P')]
+    return [exact(Fd - Fc, 'P')]
 
 
 @typed_slip('k67.cdf_one_end', 'm67_cd_cdf')
@@ -194,9 +289,38 @@ def _slip_cdf(i):
     return [((X / int(i['a'])) ** int(i['n'])).subs(X, _r(i['d']))]
 
 
+@typed_slip('k67.cdf_complement', 'm67_cd_cdf')
+def _slip_cdf_complement(i):
+    return [1 - ((X / int(i['a'])) ** int(i['n'])).subs(X, _r(i['d']))]
+
+
+@typed_slip('k67.conditional_not_divided', 'm67_cd_cdf')
+def _slip_cdf_conditional(i):
+    Fx = (X / int(i['a'])) ** int(i['n'])
+    return [Fx.subs(X, _r(i['d'])) - Fx.subs(X, _r(i['c']))]
+
+
 @solver('m67_cd_expectation')
-def _cd_expectation(form, a):
-    return [exact(sympy.integrate(X * density(form, a), (X, 0, int(a))), 'E(X)')]
+def _cd_expectation(form, a, alpha=1, beta=0):
+    E = sympy.integrate(X * density(form, a), (X, 0, int(a)))
+    return [exact(_r(alpha) * E + _r(beta), 'E')]
+
+
+@typed_slip('k67.density_k_forgotten', 'm67_cd_expectation')
+def _slip_expect_k(i):
+    # x g(x) integrated without the constant k
+    raw = sympy.integrate(X * _shape(i['form'], i['a']), (X, 0, int(i['a'])))
+    return [_r(i.get('alpha', 1)) * raw + _r(i.get('beta', 0))]
+
+
+@typed_slip('k67.expectation_linear', 'm67_cd_expectation')
+def _slip_expect_linear(i):
+    return [_r(i.get('alpha', 1)) * sympy.integrate(X * density(i['form'], i['a']), (X, 0, int(i['a'])))]
+
+
+@typed_slip('k67.density_k_forgotten', 'm67_cd_probability')
+def _slip_prob_k(i):
+    return [sympy.integrate(_shape(i['form'], i['a']), (X, _r(i['c']), _r(i['d'])))]
 
 
 @typed_slip('k67.expectation_midpoint', 'm67_cd_expectation')
@@ -241,12 +365,32 @@ def _normal_p(i, sd=None):
     if i['form'] == 'ge':
         return 1 - Phi((b - mu) / sd)
     a = float(q_frac(i['a']))
+    if i['form'] == 'outside':
+        return 1 - (Phi((b - mu) / sd) - Phi((a - mu) / sd))
+    if i['form'] == 'conditional':
+        # P(X > b | X > a) with a < b
+        if not a < b:
+            raise core.Cannot('the condition does not contain the event')
+        return (1 - Phi((b - mu) / sd)) / (1 - Phi((a - mu) / sd))
     return Phi((b - mu) / sd) - Phi((a - mu) / sd)
 
 
 @solver('m67_nd_probability')
 def _nd_probability(form, mu, var, b, a=None):
     return [approx_sf(_normal_p({'form': form, 'mu': mu, 'var': var, 'b': b, 'a': a}), 3)]
+
+
+@typed_slip('k67.normal_middle_for_tails', 'm67_nd_probability')
+def _slip_nd_middle(i):
+    if i['form'] != 'outside':
+        return []
+    return [sympy.Float(1 - _normal_p(i), 30)]
+
+
+@typed_slip('k67.normal_conditional', 'm67_nd_probability')
+def _slip_nd_conditional(i):
+    sd = math.sqrt(float(q_frac(i['var'])))
+    return [sympy.Float(1 - Phi((float(q_frac(i['b'])) - float(q_frac(i['mu']))) / sd), 30)]
 
 
 @typed_slip('k67.normal_wrong_tail', 'm67_nd_probability')
@@ -260,13 +404,24 @@ def _slip_nd_var(i):
 
 
 @solver('m67_nd_standardise')
-def _nd_standardise(mu, var, x):
-    sd = sympy.sqrt(_r(var))
-    return [exact((_r(x) - _r(mu)) / sd, 'z')]
+def _nd_standardise(**i):
+    if i.get('form') == 'two':
+        # x = μ + zσ for both values
+        mu, sd = sympy.symbols('mu sigma')
+        sol = sympy.solve([mu + _r(i['z1']) * sd - _r(i['x1']), mu + _r(i['z2']) * sd - _r(i['x2'])], [mu, sd], dict=True)
+        if len(sol) != 1 or sol[0][sd] <= 0:
+            raise core.Cannot('no positive sigma')
+        return [exact(sol[0][sd], 'sigma')]
+    sd = sympy.sqrt(_r(i['var']))
+    if i.get('form') == 'x_from_z':
+        return [exact(_r(i['mu']) + _r(i['z']) * sd, 'x')]
+    return [exact((_r(i['x']) - _r(i['mu'])) / sd, 'z')]
 
 
 @typed_slip('k67.normal_variance_as_sd', 'm67_nd_standardise')
 def _slip_nd_std(i):
+    if i.get('form') == 'x_from_z':
+        return [_r(i['mu']) + _r(i['z']) * _r(i['var'])]
     return [(_r(i['x']) - _r(i['mu'])) / _r(i['var'])]
 
 
@@ -294,7 +449,9 @@ def _slip_nd_find(i):
 
 
 @solver('m67_nd_approx')
-def _nd_approx(n, p):
+def _nd_approx(n=None, p=None, form=None, mu=None, var=None):
+    if form == 'p_from':
+        return [exact(1 - _r(var) / _r(mu), 'p')]
     n, p = int(n), _r(p)
     return [exact(sympy.sqrt(n * p * (1 - p)), 'sigma')]
 
@@ -303,6 +460,11 @@ def _nd_approx(n, p):
 def _slip_nd_approx(i):
     p = _r(i['p'])
     return [int(i['n']) * p * (1 - p)]
+
+
+@typed_slip('k67.binomial_q_for_p', 'm67_nd_approx')
+def _slip_nd_q(i):
+    return [_r(i['var']) / _r(i['mu'])] if i.get('form') == 'p_from' else []
 
 
 def _expo(i):
@@ -332,15 +494,24 @@ def _slip_expo_mean(i):
     return [1 / _r(i['lam'])]
 
 
+def _fit_z(i):
+    if i.get('form') == 'sums':
+        n = q_frac(i['n'])
+        xbar = q_frac(i['sx']) / n
+        s = math.sqrt(float(q_frac(i['sxx']) / n - xbar * xbar))
+        return (float(q_frac(i['c'])) - float(xbar)) / s
+    return (float(q_frac(i['c'])) - float(q_frac(i['xbar']))) / float(q_frac(i['s']))
+
+
 @solver('m67_nd_fit')
-def _nd_fit(xbar, s, c, above):
-    z = (float(q_frac(c)) - float(q_frac(xbar))) / float(q_frac(s))
+def _nd_fit(c, above, **i):
+    z = _fit_z(dict(i, c=c))
     return [approx_sf(1 - Phi(z) if int(above) else Phi(z), 3)]
 
 
 @typed_slip('k67.normal_wrong_tail', 'm67_nd_fit')
 def _slip_fit(i):
-    z = (float(q_frac(i['c'])) - float(q_frac(i['xbar']))) / float(q_frac(i['s']))
+    z = _fit_z(i)
     return [sympy.Float(Phi(z) if int(i['above']) else 1 - Phi(z), 30)]
 
 
@@ -366,14 +537,18 @@ def lsq_all(P):
 
 
 @solver('m67_bv_gdc_line')
-def _bv_gdc_line(pts, ask):
+def _bv_gdc_line(pts, ask, x0=None):
     m, p, r, _, _ = lsq_all(_points(pts))
+    if ask == 'predict':
+        return [approx_sf(m * q_frac(x0) + p, 3)]
     return [approx_sf({'m': m, 'p': p, 'r': r}[ask], 3)]
 
 
 @typed_slip('k67.gdc_lists_swapped', 'm67_bv_gdc_line')
 def _slip_gdc_swapped(i):
     _, _, _, m_xy, p_xy = lsq_all(_points(i['pts']))
+    if i['ask'] == 'predict':
+        return [float(m_xy * q_frac(i['x0']) + p_xy)]
     if i['ask'] not in ('m', 'p'):
         raise core.Cannot('swapped lists keep r')
     return [float(m_xy if i['ask'] == 'm' else p_xy)]
@@ -381,6 +556,8 @@ def _slip_gdc_swapped(i):
 
 @typed_slip('k67.r_squared_given', 'm67_bv_gdc_line')
 def _slip_gdc_r2(i):
+    if i['ask'] == 'predict':
+        return []
     return [lsq_all(_points(i['pts']))[2] ** 2]
 
 
@@ -450,11 +627,29 @@ def cdf_of(f):
     return sympy.integrate(f.subs(X, t), (t, 0, X))
 
 
+def _shifted_density(i):
+    # kx on [b, a], k from a total area of 1
+    a, b = int(i['a']), int(i['b'])
+    g = X
+    return g / sympy.integrate(g, (X, b, a)), b
+
+
 @solver('m67_cd_density_cdf')
-def _cd_density_cdf(way, form, a, n=None, c=None):
+def _cd_density_cdf(way, form, a, n=None, c=None, b=None):
+    if form == 'kx_shift':
+        f, b0 = _shifted_density({'a': a, 'b': b})
+        t = sympy.Symbol('t', real=True)
+        return [function_pick(sympy.integrate(f.subs(X, t), (t, b0, X)), 'F from b')]
     if way == 'f_from_F':
         return [function_pick(sympy.diff(cdf_given(form, a, n, c), X), "f = F'")]
     return [function_pick(cdf_of(density(form, a)), 'F')]
+
+
+@typed_slip('k67.cdf_lower_limit', 'm67_cd_density_cdf')
+def _slip_cdf_lower(i):
+    # the antiderivative without its value at the lower end b
+    f, _ = _shifted_density(i)
+    return [function_pick(sympy.integrate(f, X), 'F from 0')]
 
 
 @typed_slip('k67.cdf_integrated', 'm67_cd_density_cdf')
@@ -464,7 +659,8 @@ def _slip_cdf_integrated(i):
 
 @typed_slip('k67.cdf_differentiated', 'm67_cd_density_cdf')
 def _slip_cdf_differentiated(i):
-    return [function_pick(sympy.diff(density(i['form'], i['a']), X), 'f differentiated')]
+    f = _shifted_density(i)[0] if i['form'] == 'kx_shift' else density(i['form'], i['a'])
+    return [function_pick(sympy.diff(f, X), 'f differentiated')]
 
 
 def _median_cdf(form, a, c=None):
@@ -525,8 +721,15 @@ def _uniform(i):
 
 
 @solver('m67_cd_uniform')
-def _cd_uniform(a, b, ask, c=None, d=None):
+def _cd_uniform(a, b, ask, c=None, d=None, p=None):
+    if ask == 'quantile':
+        return [exact(_r(a) + _r(p) * (_r(b) - _r(a)), 'c')]
     return [exact(_uniform({'a': a, 'b': b, 'ask': ask, 'c': c, 'd': d}), ask)]
+
+
+@typed_slip('k67.uniform_quantile_from_0', 'm67_cd_uniform')
+def _slip_uniform_quantile(i):
+    return [_r(i['p']) * (_r(i['b']) - _r(i['a']))] if i['ask'] == 'quantile' else []
 
 
 @typed_slip('k67.uniform_mean_width', 'm67_cd_uniform')
@@ -547,9 +750,17 @@ def _slip_uniform_prob(i):
 def _inverse5(i, sd=None, flip=False):
     from .solvers_eursc67_3p_stats import inv_phi
     p = float(q_frac(i['p']))
-    area = p if (i['side'] == 'le') != flip else 1 - p
     sd = math.sqrt(float(q_frac(i['var']))) if sd is None else sd
+    if i['side'] == 'sym':
+        # the half-width a of the middle interval with probability p (flip: p not split between the tails)
+        return sd * inv_phi(p if flip else (1 + p) / 2)
+    area = p if (i['side'] == 'le') != flip else 1 - p
     return float(q_frac(i['mu'])) + sd * inv_phi(area)
+
+
+@typed_slip('k67.inverse_symmetric_split', 'm67_nd_inverse')
+def _slip_inverse_sym(i):
+    return [_inverse5(i, flip=True)] if i['side'] == 'sym' else []
 
 
 @solver('m67_nd_inverse')

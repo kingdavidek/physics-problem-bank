@@ -86,7 +86,7 @@ def _corr_options(strength, direction, extra=None):
     return _fixed(texts, right, notes)
 
 
-_BANDS = {'strong': (0.85, 0.97), 'moderate': (0.55, 0.75), 'weak': (0.15, 0.45)}
+_BANDS = {'strong': (0.88, 0.97), 'moderate': (0.55, 0.7), 'weak': (0.15, 0.4)}      # clear of the 0.5 and 0.8 edges
 
 
 @mcq_kind('K262')
@@ -116,7 +116,11 @@ def b3_describe(tier):
 
 @practice_kind('K263')
 def b3_mean_point(tier):
-    return S5.bv_mean_point(tier)
+    r = S5.bv_mean_point(tier)
+    if '/' in r['extra']['correct_answer_raw']:
+        # 3P answers are 3 s.f. by default: say that the key is exact
+        r['q'] += ' Give exact values (fractions where needed).'
+    return r
 
 
 @mcq_kind('K264')
@@ -155,20 +159,26 @@ def b3_describe_r(tier):
 
 @practice_kind('K265')
 def b3_line_through_g(tier):
-    if tier == F_:
-        m = F(random.choice((1, 2, 3, 4, -1, -2, -3)))
-        gx, gy = F(random.randint(2, 12)), F(random.randint(10, 40))
-    else:
-        m = F(random.choice((5, 8, 12, 15, 25, -4, -6, -15)), 10)
-        gx, gy = F(random.randint(20, 120), 10), F(random.randint(100, 400), 10)
+    m = F(random.choice((1, 2, 3, 4, -1, -2, -3)))
+    gx, gy = F(random.randint(2, 12)), F(random.randint(10, 40))
     p = gy - m * gx
     line = sp.Rational(m.numerator, m.denominator) * X + sp.Rational(p.numerator, p.denominator)
-    q = (rf"The regression line of \(y\) on \(x\) has slope \({_dec(m)}\) and passes through the mean point "
-         rf"\(G\left({_dec(gx)},\,{_dec(gy)}\right)\). Find its equation \(y = mx+p\).")
     m_tex = _dec(m) if m >= 0 else '(' + _dec(m) + ')'
-    s = (rf"\(p = \bar y-m\bar x = {_dec(gy)}-{m_tex}\times {_dec(gx)} = {_dec(p)}\), so "
-         rf"\(y = {_line_tex(m, p)}\).")
-    record('m67_b3_line_g', m=_dec(m), gx=_dec(gx), gy=_dec(gy))
+    if tier == I_:
+        # the mean point from the sums first
+        n = random.choice((5, 8, 10))
+        q = (rf"For \(n = {n}\) pairs of data, \(\sum x = {_dec(n * gx)}\) and \(\sum y = {_dec(n * gy)}\). The regression line of "
+             rf"\(y\) on \(x\) has slope \({_dec(m)}\). Find its equation \(y = mx+p\).")
+        s = (rf"The line passes through the mean point: \(\bar x = \dfrac{{{_dec(n * gx)}}}{{{n}}} = {_dec(gx)}\) and "
+             rf"\(\bar y = \dfrac{{{_dec(n * gy)}}}{{{n}}} = {_dec(gy)}\). \(p = \bar y-m\bar x = {_dec(gy)}-{m_tex}\times {_dec(gx)} = "
+             rf"{_dec(p)}\), so \(y = {_line_tex(m, p)}\).")
+        record('m67_b3_line_g', m=_dec(m), gx=_dec(gx), gy=_dec(gy), derived=('gx', 'gy'))
+    else:
+        q = (rf"The regression line of \(y\) on \(x\) has slope \({_dec(m)}\) and passes through the mean point "
+             rf"\(G\left({_dec(gx)},\,{_dec(gy)}\right)\). Find its equation \(y = mx+p\).")
+        s = (rf"\(p = \bar y-m\bar x = {_dec(gy)}-{m_tex}\times {_dec(gx)} = {_dec(p)}\), so "
+             rf"\(y = {_line_tex(m, p)}\).")
+        record('m67_b3_line_g', m=_dec(m), gx=_dec(gx), gy=_dec(gy))
     slip = sp.Rational(m.numerator, m.denominator) * X + sp.Rational((gy + m * gx).numerator, (gy + m * gx).denominator)
     return practice(q, s, "The line passes through G: p = ȳ − m·x̄.", 1, key(line), atype='expression',
                     fmt='e.g. y = 2x + 13', answer_slips=_slips((key(slip), 'k67.lsq_intercept_sign')))
@@ -182,7 +192,7 @@ def _line_tex(m, p):
 _CONTEXTS = (
     # (x quantity, x unit, one x unit, y quantity, y unit, the slope's sign)
     ('the age of a puppy', 'weeks', 'week', 'its mass', 'kg', 1),
-    ('the time spent revising', 'hours', 'hour', 'the test mark', 'marks', 1),
+    ('the time spent revising', 'hours', 'hour', 'the test score', 'points', 1),
     ('the length of a taxi ride', 'km', 'km', 'the fare', 'euros', 1),
     ('the price of a cake', 'euros', 'euro', 'the number sold in a day', 'cakes', -1),
     ('the age of a car', 'years', 'year', 'its value', 'thousand euros', -1),
@@ -200,8 +210,12 @@ def _value_text(Y, amount, yu, Xq, xu):
 @mcq_kind('K267')
 def b3_interpret(tier):
     Xq, xu, xu1, Y, yu, sgn = random.choice(_CONTEXTS)
-    m = F(random.choice((4, 6, 8, 12, 15, 25, 35)), 10) * sgn
-    p = F(random.choice((15, 25, 40, 55, 120, 180)), 10)
+    # slopes and intercepts (in tenths) that make sense for each story: no 2.5 cakes a day at a price of 0
+    ms, ps = {'weeks': ((4, 6, 8, 12, 15), (15, 25, 40, 55)), 'hours': ((40, 60, 80, 120, 150), (250, 300, 400, 550)),
+              'km': ((8, 12, 15, 25), (25, 35, 40, 55)), 'euros': ((40, 60, 80, 120, 150), (400, 550, 800, 1200)),
+              'years': ((8, 12, 15, 25, 35), (120, 150, 180))}[xu]
+    m = F(random.choice(ms), 10) * sgn
+    p = F(random.choice(ps), 10)
     want = 'slope' if tier == F_ else random.choice(('slope', 'intercept'))
     a_m, a_p = _dec(abs(m)), _dec(p)
     if want == 'slope':
@@ -232,10 +246,34 @@ def b3_interpret(tier):
 def b3_predict(tier):
     m = F(random.randint(5, 40), 10) * random.choice((1, -1))
     p = F(random.randint(100, 400), 10)
-    x0 = random.choice((3, 4, 5, 6, 8, 12, 15)) if tier != D_ else F(random.choice((25, 35, 45, 65, 75)), 10)
+    x0 = random.choice((3, 4, 5, 6, 8, 12, 15))
     if tier == F_:
         m = F(random.choice((2, 3, 4, 5)))
     y0 = m * x0 + p
+    if tier == I_:
+        # a context: x is counted in years from a start year
+        base = random.choice((2010, 2015, 2018))
+        if y0 <= 0:
+            return b3_predict(tier)
+        q = (rf"\(x\) is the number of years after {base} and \(y\) the yearly number of visitors to a park, in thousands. The "
+             rf"regression line of \(y\) on \(x\) is \(y = {_line_tex(m, p)}\). Estimate the number of visitors in {base + x0}, "
+             rf"in thousands.")
+        s = (rf"{base + x0} is {x0} years after {base}, so \(x = {x0}\): \(y = {_dec(m)}\times {x0}+{_dec(p)} = {_dec(y0)}\).")
+        record('m67_bv_predict', m=_dec(m), p=_dec(p), x=_dec(x0), year=base + x0, derived=('x',))
+        return practice(q, s, "Find x from the year first, then put it into the equation of the line.", 1, _dec(y0),
+                        atype='number', answer_slips=_slips((_dec(m * x0), 'k67.predict_forgot_p'),
+                                                            (_dec(m * (base + x0) + p), 'k67.predict_year_not_x')))
+    if tier == D_:
+        # the line from its slope and the mean point: p first
+        gx = F(random.randint(2, 10))
+        gy = m * gx + p
+        q = (rf"The regression line of \(y\) on \(x\) has slope \({_dec(m)}\) and passes through the mean point "
+             rf"\(G\left({_dec(gx)},\,{_dec(gy)}\right)\). Use it to estimate \(y\) when \(x = {x0}\).")
+        s = (rf"\(p = \bar y-m\bar x = {_dec(p)}\), so the line is \(y = {_line_tex(m, p)}\) and \(y = {_dec(m)}\times {x0}+"
+             rf"{_dec(p)} = {_dec(y0)}\).").replace('+-', '-')
+        record('m67_bv_predict', form='g', m=_dec(m), gx=_dec(gx), gy=_dec(gy), x=_dec(x0))
+        return practice(q, s, "Find p from G first (p = ȳ − m·x̄), then put x into the line.", 1, _dec(y0), atype='number',
+                        answer_slips=_slips((_dec(m * x0 + gy), 'k67.predict_g_as_intercept')))
     q = rf"The regression line of \(y\) on \(x\) is \(y = {_line_tex(m, p)}\). Use it to estimate \(y\) when \(x = {_dec(x0)}\)."
     s = rf"\(y = {_dec(m)}\times {_dec(x0)}+{_dec(p)} = {_dec(y0)}\)."
     record('m67_bv_predict', m=_dec(m), p=_dec(p), x=_dec(x0))
@@ -276,7 +314,33 @@ def c3_find_k(tier):
 
 @practice_kind('K273')
 def c3_binomial_normal(tier):
-    return S5.nd_approx_params(tier)
+    # the 5P kind asks for an exact surd; 3P gives sigma to 3 significant figures
+    lead = ''
+    if tier == F_:
+        n, p = random.choice(((100, F(1, 2)), (400, F(1, 2)), (64, F(1, 2)), (100, F(1, 5)), (225, F(1, 5))))
+        p_tex = _dec(p)
+        q = (rf"\(X\sim B({n},\,{p_tex})\) is approximated by a normal distribution. Find its standard deviation \(\sigma\), "
+             rf"to 3 significant figures.")
+    else:
+        # a context: n and p read from the situation first
+        n, p, what = random.choice(((120, F(1, 6), 'A fair die is rolled 120 times; \\(X\\) is the number of sixes.'),
+                                    (90, F(1, 6), 'A fair die is rolled 90 times; \\(X\\) is the number of sixes.'),
+                                    (80, F(1, 4), 'A pupil guesses all 80 answers of a test with 4 choices per question; '
+                                                  '\\(X\\) is the number of right answers.'),
+                                    (150, F(1, 5), 'A pupil guesses all 150 answers of a test with 5 choices per question; '
+                                                   '\\(X\\) is the number of right answers.')))
+        p_tex = frac_tex(p)
+        lead = rf"\(X\sim B({n},\,{p_tex})\). "
+        q = rf"{what} \(X\) is approximated by a normal distribution. Find its standard deviation \(\sigma\), to 3 significant figures."
+    var = n * p * (1 - p)
+    k_, text = _gdc(math.sqrt(var))
+    whole = var.denominator == 1 and math.isqrt(var.numerator) ** 2 == var.numerator
+    var_tex = _dec(var) if var.denominator in (1, 2, 4, 5, 10) else frac_tex(var)
+    s = lead + (rf"\(\mu = np = {_dec(n * p) if (n * p).denominator == 1 else frac_tex(n * p)}\) and \(\sigma^2 = np(1-p) = {var_tex}\), so \(\sigma = \sqrt{{{var_tex}}}"
+                + (rf" = {math.isqrt(var.numerator)}\)." if whole else rf"\approx {text}\)."))
+    record('m67_c3_binom_sd', n=n, p=frac_key(p), **({'derived': ('p',)} if tier != F_ else {}))
+    return practice(q, s, "μ = np and σ = √(np(1 − p)).", 1, k_, atype='rounded', fmt='e.g. 4.24',
+                    answer_slips=_slips((_gdc(float(var))[0], 'k67.sd_no_root')))
 
 
 _RULE = {1: F(68, 100), 2: F(95, 100), 3: F(997, 1000)}
@@ -317,17 +381,19 @@ def c3_empirical(tier):
         if random.random() < 0.5:
             lo, hi = mu - j * sd, mu + k * sd
             ans = (_RULE[j] + _RULE[k]) / 2
-            why = rf"From \(\mu-{_ks(j)}\) to \(\mu\) lies \({_dec(_RULE[j] / 2)}\) and from \(\mu\) to \(\mu+{_ks(k)}\) lies \({_dec(_RULE[k] / 2)}\)"
+            why = (rf"From \(\mu-{_ks(j)}\) to \(\mu\) lies \({_dec(_RULE[j] / 2)}\) and from \(\mu\) to \(\mu+{_ks(k)}\) lies "
+                   rf"\({_dec(_RULE[k] / 2)}\): \({_dec(_RULE[j] / 2)}+{_dec(_RULE[k] / 2)} = {_dec(ans)}\)")
             slip = _RULE[j] + _RULE[k] if _RULE[j] + _RULE[k] < 1 else None
         else:
             j, k = sorted((j, k))
             lo, hi = mu + j * sd, mu + k * sd
             ans = (_RULE[k] - _RULE[j]) / 2
-            why = rf"From \(\mu\) to \(\mu+{_ks(k)}\) lies \({_dec(_RULE[k] / 2)}\) and from \(\mu\) to \(\mu+{_ks(j)}\) lies \({_dec(_RULE[j] / 2)}\)"
+            why = (rf"From \(\mu\) to \(\mu+{_ks(k)}\) lies \({_dec(_RULE[k] / 2)}\) and from \(\mu\) to \(\mu+{_ks(j)}\) lies "
+                   rf"\({_dec(_RULE[j] / 2)}\): \({_dec(_RULE[k] / 2)}-{_dec(_RULE[j] / 2)} = {_dec(ans)}\)")
             slip = _RULE[k] - _RULE[j]
         what = rf"P({lo}\leq X\leq {hi})"
     q = (rf"\(X\sim {_nd_tex(mu, sd)}\). Use the empirical rule (68 %, 95 % and 99.7 % within 1, 2 and 3 standard "
-         rf"deviations of the mean) to estimate \({what}\).")
+         rf"deviations of the mean) to estimate \({what}\). Give the value the rule gives, without rounding.")
     s = rf"{why}. So \({what}\approx {_dec(ans)}\)."
     rec = {'mu': mu, 'sd': sd}
     if lo is not None:
@@ -336,7 +402,7 @@ def c3_empirical(tier):
         rec['hi'] = hi
     record('m67_c3_empirical', **rec)
     return practice(q, s, "68 %, 95 %, 99.7 % lie within 1, 2, 3 σ of μ, split evenly on the two sides.", 1, _dec(ans),
-                    atype='number', fmt='e.g. 0.16',
+                    atype='number', fmt='e.g. 0.815',
                     answer_slips=_slips((_dec(slip) if slip is not None else None, 'k67.empirical_not_halved')))
 
 
@@ -344,8 +410,16 @@ def c3_empirical(tier):
 def c3_gdc_prob(tier):
     mu = random.choice((20, 50, 75, 100, 150, 170))
     sd = random.choice((2, 3, 4, 5, 8, 10, 12))
-    form = {F_: 'le', I_: random.choice(('ge', 'le')), D_: 'between'}[tier]
-    if form == 'between':
+    form = {F_: random.choice(('ge', 'le')), I_: 'between', D_: 'outside'}[tier]
+    if form == 'outside':
+        # the two tails together: 1 minus the middle
+        a = mu - random.choice((1, 2)) * sd + random.choice((0, 1))
+        b = mu + random.choice((1, 2)) * sd - random.choice((0, 1))
+        mid = _phi((b - mu) / sd) - _phi((a - mu) / sd)
+        p = 1 - mid
+        what = rf"P(X\lt {a}\text{{ or }}X>{b})"
+        slip = (_gdc(mid)[0], 'k67.normal_middle_for_tails')
+    elif form == 'between':
         a = mu - random.choice((1, 2)) * sd + random.choice((0, 1))
         b = mu + random.choice((1, 2)) * sd - random.choice((0, 1))
         p = _phi((b - mu) / sd) - _phi((a - mu) / sd)
@@ -360,9 +434,14 @@ def c3_gdc_prob(tier):
     q = rf"\(X\sim {_nd_tex(mu, sd)}\). Find \({what}\), to 3 significant figures."
     s = (rf"With the normal cumulative distribution of the GDC (mean \({mu}\), standard deviation \({sd}\)): "
          rf"\({what}\approx {text}\).")
-    record('m67_nd_probability', form=form, mu=mu, var=sd * sd, **({'a': a} if form == 'between' else {}), b=b,
+    if form == 'outside':
+        s = (rf"The two tails are what the middle leaves: with the normal cumulative distribution of the GDC (mean \({mu}\), "
+             rf"standard deviation \({sd}\)), \(P({a}\leq X\leq {b})\approx {_gdc(mid)[1]}\), so \({what}\approx 1-{_gdc(mid)[1]}"
+             rf"\approx {text}\).")
+    record('m67_nd_probability', form=form, mu=mu, var=sd * sd, **({'a': a} if form in ('between', 'outside') else {}), b=b,
            derived=('var',))
-    return practice(q, s, "Enter the lower and upper ends, μ and σ in the normal cumulative distribution.", 1, k,
+    return practice(q, s, "Enter the lower and upper ends, μ and σ in the normal cumulative distribution (for no lower end "
+                    "use a very large negative number such as −10⁹⁹, for no upper end a very large positive one).", 1, k,
                     atype='rounded', fmt='e.g. 0.841', answer_slips=_slips(slip))
 
 
@@ -420,13 +499,25 @@ def c3_middle(tier):
 # =====================================================================================================================
 
 _PROPORTIONS = (
-    ('of customers order a dessert', 'a manager', F(3, 10)),
-    ('of seeds of a kind germinate', 'a gardener', F(7, 10)),
-    ('of the emails a firm gets are spam', 'the IT team', F(1, 4)),
-    ('of the bulbs from a factory are faulty', 'an inspector', F(1, 10)),
-    ('of pupils walk to school', 'a teacher', F(1, 5)),
-    ('of patients recover with a treatment', 'a doctor', F(2, 5)),
+    ('of customers ordered a dessert', 'a manager', F(3, 10)),
+    ('of the seeds of a kind germinated', 'a gardener', F(7, 10)),
+    ('of the emails a firm got were spam', 'the IT team', F(1, 4)),
+    ('of the bulbs from a factory were faulty', 'an inspector', F(1, 10)),
+    ('of pupils walked to school', 'a teacher', F(1, 5)),
+    ('of patients recovered with a treatment', 'a doctor', F(2, 5)),
 )
+# what a sample shows, by context: (the things counted, the verb for several, the verb for one)
+_SAMPLE_WORDS = {'a manager': ('customers', 'ordered a dessert', 'ordered a dessert'),
+                 'a gardener': ('seeds', 'germinated', 'germinated'),
+                 'the IT team': ('emails', 'were spam', 'was spam'),
+                 'an inspector': ('bulbs', 'were faulty', 'was faulty'),
+                 'a teacher': ('pupils', 'walked to school', 'walked to school'),
+                 'a doctor': ('patients', 'recovered', 'recovered')}
+
+
+def _in_sample(who, n, k):
+    noun, many, one = _SAMPLE_WORDS[who]
+    return rf"In a sample of \({n}\) {noun}, \({k}\) {one if k == 1 else many}."
 
 
 def _b_ge(n, p, k):
@@ -495,12 +586,13 @@ def h3_p_value(tier):
     n, k, pv = _sample(p0, tail)
     sym = r'\geq' if tail == 'upper' else r'\leq'
     if tier == F_:
-        q = (rf"Under \(H_0\), the number \(X\) in a sample of \({n}\) is \(B({n},\,{_dec(p0)})\). In the sample \(X = {k}\). "
+        q = (rf"Under \(H_0\), \(X\), the number of successes in a sample of \({n}\), has the distribution "
+             rf"\(B({n},\,{_dec(p0)})\). In the sample \(X = {k}\). "
              rf"Find the p-value \(P(X\geq {k})\), to 3 significant figures.")
     else:
         word = 'higher' if tail == 'upper' else 'lower'
-        q = (rf"In the past, {_pct(p0)} % {what}. {who[0].upper() + who[1:]} thinks the proportion is now {word}. In a sample "
-             rf"of \({n}\), \({k}\) do so. Find the p-value of the test, to 3 significant figures.")
+        q = (rf"In the past, {_pct(p0)} % {what}. {who[0].upper() + who[1:]} thinks the proportion is now {word}. "
+             + _in_sample(who, n, k) + " Find the p-value of the test, to 3 significant figures.")
     k_, text = _gdc(pv)
     s = (rf"Under \(H_0\), \(X\sim B({n},\,{_dec(p0)})\). The p-value is the probability of a result at least as far in the "
          rf"direction of \(H_1\): \(P(X{sym} {k})\approx {text}\)"
@@ -549,7 +641,9 @@ def h3_critical_value(tier):
           rf"\(P(X\leq {c})\approx {float(_b_le(n, p0, c)):.4f}\) is below it but \(P(X\leq {other})\approx "
           rf"{float(_b_le(n, p0, other)):.4f}\) is not. The critical value is \({c}\)."))
     record('m67_h3_critical', n=n, p0=_dec(p0), level=_pct(level), tail=tail, cs=','.join(map(str, cs)))
-    return practice(q, s, "Upper tail: the first c with P(X ≥ c) at or below the level.", 1, str(c), atype='number',
+    hint = ("Upper tail: the first c with P(X ≥ c) at or below the level." if tail == 'upper' else
+            "Lower tail: the last c with P(X ≤ c) at or below the level.")
+    return practice(q, s, hint, 1, str(c), atype='number',
                     answer_slips=_slips((str(other), 'k67.critical_first_above')))
 
 
@@ -580,18 +674,18 @@ def h3_actual_level(tier):
 def h3_two_tailed(tier):
     while True:
         what, who, p0 = random.choice(_PROPORTIONS)
-        tail = random.choice(('upper', 'lower'))
+        tail = 'upper' if tier == I_ else 'lower'       # difficult: a result on the low side, the tail below the mean
         n, k, one = _sample(p0, tail)
         if 2 * one <= 1:
             break
     pv = 2 * one
     k_, text = _gdc(pv)
     sym = r'\geq' if tail == 'upper' else r'\leq'
-    q = (rf"In the past, {_pct(p0)} % {what}. {who[0].upper() + who[1:]} thinks the proportion has changed. In a sample of "
-         rf"\({n}\), \({k}\) do so. Find the p-value of the two-tailed test, to 3 significant figures.")
+    q = (rf"In the past, {_pct(p0)} % {what}. {who[0].upper() + who[1:]} thinks the proportion has changed. "
+         + _in_sample(who, n, k) + " Find the p-value of the two-tailed test, to 3 significant figures.")
     s = (rf"Under \(H_0\), \(X\sim B({n},\,{_dec(p0)})\) with mean \({_dec(n * p0)}\). \({k}\) is on the "
          rf"{'high' if tail == 'upper' else 'low'} side, so the p-value is twice that tail: "
-         rf"\(2\times P(X{sym} {k})\approx 2\times {sig3(one)} = {text}\) (compare it with the level, or compare the tail "
+         rf"\(2\times P(X{sym} {k})\approx 2\times {float(one):.4g}\approx {text}\) (compare it with the level, or compare the tail "
          rf"with half the level).")
     record('m67_h3_two_tailed', n=n, pct=_pct(p0), k=k)
     return practice(q, s, "Two-tailed: double the probability of the tail the result lies in.", 1, k_, atype='rounded',
@@ -646,7 +740,7 @@ def te_type1(tier):
             if 0 <= lo and hi <= n:
                 break
         else:
-            tail = 'upper' if tier == F_ else 'lower'
+            tail = 'lower' if tier == F_ else 'upper'      # the upper tail needs the complement: intermediate
             c = _critical(n, p0, F(5, 100), tail)
             if 1 <= c <= n - 1:
                 break
@@ -655,7 +749,7 @@ def te_type1(tier):
         prob = p_lo + p_hi
         region = rf"X\leq {lo}\text{{ or }}X\geq {hi}"
         h1 = r'\neq'
-        s = (rf"A type 1 error rejects a true \(H_0\): with \(X\sim B({n},\,{_dec(p0)})\), "
+        s = (rf"A type I error rejects a true \(H_0\): with \(X\sim B({n},\,{_dec(p0)})\), "
              rf"\(P(X\leq {lo})+P(X\geq {hi})\) \(\approx {sig3(p_lo)}+{sig3(p_hi)}\) \(\approx {sig3(prob)}\).")
         record('m67_te_type1', n=n, p0=_dec(p0), form='two', lo=lo, hi=hi)
         slip = (_gdc(max(p_lo, p_hi))[0], 'k67.type1_one_tail')
@@ -663,37 +757,49 @@ def te_type1(tier):
         prob = _b_ge(n, p0, c) if tail == 'upper' else _b_le(n, p0, c)
         region = rf"X\geq {c}" if tail == 'upper' else rf"X\leq {c}"
         h1 = '>' if tail == 'upper' else LT
-        s = (rf"A type 1 error rejects a true \(H_0\): the result falls in the critical region although \(p = {_dec(p0)}\). "
+        s = (rf"A type I error rejects a true \(H_0\): the result falls in the critical region although \(p = {_dec(p0)}\). "
              rf"With \(X\sim B({n},\,{_dec(p0)})\), \(P({region})\approx {sig3(prob)}\).")
         record('m67_te_type1', n=n, p0=_dec(p0), form=tail, c=c)
         wrong = _b_ge(n, p0, c + 1) if tail == 'upper' else _b_le(n, p0, c - 1)
         slip = (_gdc(wrong)[0] if wrong > 0 else None, 'k67.tail_k_excluded')
     k_, text = _gdc(prob)
     q = (rf"A test of \(H_0: p = {_dec(p0)}\) against \(H_1: p {h1} {_dec(p0)}\) uses a sample of \({n}\) and rejects "
-         rf"\(H_0\) when \({region}\). Find the probability of a type 1 error, to 3 significant figures.")
-    return practice(q, s, "Type 1 error: H₀ is true but rejected. Find P(critical region) under H₀.", 1, k_,
+         rf"\(H_0\) when \({region}\). Find the probability of a type I error, to 3 significant figures.")
+    return practice(q, s, "Type I error: H₀ is true but rejected. Find P(critical region) under H₀.", 1, k_,
                     atype='rounded', fmt='e.g. 0.0473', answer_slips=_slips(slip))
 
 
-_EFFECTS = (
-    ('lowering the significance level from 5 % to 1 %', 'a type 1 error', 'It becomes smaller',
-     'The type 1 error is rejecting a true H₀; its probability is about the level, so a lower level makes it smaller.'),
-    ('lowering the significance level from 5 % to 1 %', 'a type 2 error', 'It becomes larger',
-     'A lower level makes the critical region smaller, so a false H₀ is accepted more often: the type 2 error grows.'),
-    ('taking a larger sample (at the same level)', 'a type 2 error', 'It becomes smaller',
+# intermediate: the type I error, which follows the level directly; difficult: the type II error, which moves the
+# other way when the level changes and also depends on the sample and on how far the true p is from p₀
+_EFFECTS_I = (
+    ('lowering the significance level from 5 % to 1 %', 'a type I error', 'It becomes smaller',
+     'The type I error is rejecting a true H₀; its probability is about the level, so a lower level makes it smaller.'),
+    ('raising the significance level from 1 % to 5 %', 'a type I error', 'It becomes larger',
+     'The probability of a type I error is about the level: a higher level makes it larger.'),
+    ('raising the significance level from 5 % to 10 %', 'a type I error', 'It becomes larger',
+     'The probability of a type I error is about the level: a higher level makes it larger.'),
+)
+_EFFECTS_D = (
+    ('lowering the significance level from 5 % to 1 %', 'a type II error', 'It becomes larger',
+     'A lower level makes the critical region smaller, so a false H₀ is accepted more often: the type II error grows.'),
+    ('raising the significance level from 5 % to 10 %', 'a type II error', 'It becomes smaller',
+     'A higher level makes the critical region larger, so a false H₀ is rejected more often: the type II error shrinks.'),
+    ('taking a larger sample (at the same level)', 'a type II error', 'It becomes smaller',
      'A larger sample tells the true p apart from p₀ more clearly, so a false H₀ is accepted less often.'),
-    ('raising the significance level from 1 % to 5 %', 'a type 1 error', 'It becomes larger',
-     'The probability of a type 1 error is about the level: a higher level makes it larger.'),
+    ('taking a smaller sample (at the same level)', 'a type II error', 'It becomes larger',
+     'A smaller sample tells the true p apart from p₀ less clearly, so a false H₀ is accepted more often.'),
+    ('a true p further away from p₀ (the same test)', 'a type II error', 'It becomes smaller',
+     'The further the true p is from p₀, the more often the result lands in the critical region: H₀ is rejected more often.'),
 )
 
 
 @practice_kind('K292', concept=True)
 def te_effects(tier):
-    change, error, right, why = random.choice(_EFFECTS)
+    change, error, right, why = random.choice(_EFFECTS_I if tier == I_ else _EFFECTS_D)
     texts = ['It becomes smaller', 'It becomes larger', 'It stays the same', 'It becomes 0']
     q = f"What does {change} do to the probability of {error}?"
     s = f"{why} Answer: <strong>{{L}}</strong>"
-    return choice(q, s, 'Type 1: reject a true H₀ (about the level). Type 2: accept a false H₀.', 1, texts, right,
+    return choice(q, s, 'Type I: reject a true H₀ (about the level). Type II: accept a false H₀.', 1, texts, right,
                   keep_order=True)
 
 
@@ -715,7 +821,7 @@ def te_mean_p_value(tier):
          rf"figures.")
     sym = r'\geq' if direction > 0 else r'\leq'
     s = rf"Under \(H_0\), \(P(M{sym} {_dec(m)})\approx {sig3(one)}\)" + (
-        rf"; the test is two-tailed, so the p-value is \(2\times {sig3(one)}\approx {text}\)." if tail == 'two' else '.')
+        rf"; the test is two-tailed, so the p-value is \(2\times {float(one):.4g}\approx {text}\)." if tail == 'two' else '.')
     record('m67_te_mean_p', mu0=mu0, sd=_dec(sd), m=_dec(m), tail=tail)
     slip = (_gdc(one)[0], 'k67.two_tailed_not_doubled') if tail == 'two' else (_gdc(1 - one)[0], 'k67.normal_wrong_tail')
     return practice(q, s, "The p-value is the probability, under H₀, of a mean at least as far in the direction of H₁.", 1,
@@ -783,7 +889,9 @@ def b3_transformed(tier):
         slip = (_gdc(float(m * x0 + p))[0], 'k67.transformed_x_not_logged')
     k_, _ = _gdc(value)
     record('m67_b3_transformed', form=form, m=_dec(m), p=_dec(p), x=x0)
-    return practice(q, s, "Put x into the line, then undo the ln where the line has ln y.", 1, k_, atype='rounded',
+    hint = ("Put x into the line to get ln y, then y = e to that power." if form == 'lny' else
+            "The line uses ln x: work out ln of the given x first, then put it in the line.")
+    return practice(q, s, hint, 1, k_, atype='rounded',
                     fmt='e.g. 27.1', answer_slips=_slips(slip))
 
 
@@ -807,10 +915,13 @@ def c3_probability(tier):
         f_tex = tex(sp.Rational(2, a * a) * X_)
         fc, fd = F(2, a * a) * c, F(2, a * a) * d
         prob = (fc + fd) / 2 * (d - c)
-        shape = 'a triangle' if c == 0 else 'a trapezium'
-        s = (rf"The region under \(f\) from \({_dec(c)}\) to \({_dec(d)}\) is {shape} with parallel sides "
-             rf"\(f({_dec(c)}) = {frac_tex(fc)}\) and \(f({_dec(d)}) = {frac_tex(fd)}\): "
-             rf"\(\dfrac{{{frac_tex(fc)}+{frac_tex(fd)}}}{{2}}\times {_dec(d - c)} = {frac_tex(prob)}\).")
+        if c == 0:
+            s = (rf"The region under \(f\) from \(0\) to \({_dec(d)}\) is a triangle with base \({_dec(d)}\) and height "
+                 rf"\(f({_dec(d)}) = {frac_tex(fd)}\): \(\dfrac{{1}}{{2}}\times {_dec(d)}\times {frac_tex(fd)} = {frac_tex(prob)}\).")
+        else:
+            s = (rf"The region under \(f\) from \({_dec(c)}\) to \({_dec(d)}\) is a trapezium with parallel sides "
+                 rf"\(f({_dec(c)}) = {frac_tex(fc)}\) and \(f({_dec(d)}) = {frac_tex(fd)}\): "
+                 rf"\(\dfrac{{{frac_tex(fc)}+{frac_tex(fd)}}}{{2}}\times {_dec(d - c)} = {frac_tex(prob)}\).")
         slip = (frac_key(fd - fc), 'k67.density_not_integrated')
     q = (rf"\(X\) has the density \(f(x) = {f_tex}\) for \(0\leq x\leq {a}\) (and 0 elsewhere). Find "
          rf"\(P({_dec(c)}\leq X\leq {_dec(d)})\) as an area.")
@@ -995,7 +1106,7 @@ def h3_critical_gdc(tier):
                     answer_slips=_slips((str(other), 'k67.critical_first_above')))
 
 
-_ERR_TEXTS = ('A type 1 error', 'A type 2 error', 'No error: the decision is right')
+_ERR_TEXTS = ('A type I error', 'A type II error', 'No error: the decision is right')
 
 
 @mcq_kind('K289')
@@ -1031,12 +1142,12 @@ def te_which_error(tier):
         else:
             notes[t] = 'k67.error_types_swapped'
     o, letter = _fixed(list(_ERR_TEXTS), right, notes)
-    s = ("A type 1 error rejects a true \\(H_0\\); a type 2 error accepts a false one. Here \\(H_0\\) is "
+    s = ("A type I error rejects a true \\(H_0\\); a type II error accepts a false one. Here \\(H_0\\) is "
          f"{truth} and it is {'rejected' if decision == 'reject' else 'accepted'}: "
-         + (right.lower() if kind else "the decision matches the truth, so no error is made")
+         + ((right[0].lower() + right[1:]) if kind else "the decision matches the truth, so no error is made")
          + f". Answer: <strong>{letter}</strong>")
     record('m67_te_which', truth=truth, decision=decision)
-    return q, s, 'Type 1: reject a true H₀. Type 2: accept a false H₀.', 1, o, letter
+    return q, s, 'Type I: reject a true H₀. Type II: accept a false H₀.', 1, o, letter
 
 
 @practice_kind('K291')
@@ -1065,13 +1176,13 @@ def te_type2(tier):
     k_, text = _gdc(beta)
     h1 = '>' if tail == 'upper' else LT
     q = (rf"A test of \(H_0: p = {_dec(p0)}\) against \(H_1: p {h1} {_dec(p0)}\) uses a sample of \({n}\) and rejects "
-         rf"\(H_0\) when \({region}\). In fact \(p = {_dec(p1)}\). Find the probability of a type 2 error, to 3 "
+         rf"\(H_0\) when \({region}\). In fact \(p = {_dec(p1)}\). Find the probability of a type II error, to 3 "
          rf"significant figures.")
-    s = (rf"A type 2 error accepts \(H_0\) although it is false: the result falls outside the critical region, "
+    s = (rf"A type II error accepts \(H_0\) although it is false: the result falls outside the critical region, "
          rf"\({keep}\), with the true \(p\). With \(X\sim B({n},\,{_dec(p1)})\): \(P({keep})\approx {text}\).")
     record('m67_te_type2', n=n, p0=_dec(p0), p1=_dec(p1), c=c, tail=tail)
     under_h0 = _b_le(n, p0, c - 1) if tail == 'upper' else _b_ge(n, p0, c + 1)
-    return practice(q, s, "Type 2 error: P(not in the critical region), with the true p.", 1, k_, atype='rounded',
+    return practice(q, s, "Type II error: P(not in the critical region), with the true p.", 1, k_, atype='rounded',
                     fmt='e.g. 0.352', answer_slips=_slips((_gdc(power)[0], 'k67.type2_power'),
                                                           (_gdc(under_h0)[0], 'k67.type2_under_h0'),
                                                           (_gdc(boundary)[0], 'k67.type2_boundary')))

@@ -128,7 +128,8 @@ def ci6_power_i(tier):
 
 @practice_kind('K298')
 def ci6_arith(tier):
-    op = {F_: random.choice(('add', 'sub')), I_: random.choice(('sub', 'mul', 'mul')), D_: random.choice(('mul', 'sq'))}[tier]
+    op = {F_: random.choice(('add', 'sub')), I_: random.choice(('mul', 'mul', 'sq')),
+          D_: random.choice(('mulconj', 'sqplus'))}[tier]
     while True:
         a, b, c, d = (random.choice(NONUNIT) for _ in range(4))
         if op == 'add':
@@ -137,6 +138,10 @@ def ci6_arith(tier):
             re_, im, slip = a - c, b - d, ((a - c, b + d), 'k67.cplx_sign')
         elif op == 'mul':
             re_, im, slip = a * c - b * d, a * d + b * c, ((a * c + b * d, a * d + b * c), 'k67.cplx_i2')
+        elif op == 'mulconj':
+            re_, im, slip = a * c + b * d, b * c - a * d, ((a * c - b * d, a * d + b * c), 'k67.conj_skipped')
+        elif op == 'sqplus':
+            re_, im, slip = a * a - b * b + c, 2 * a * b + d, ((a * a - b * b + c, d), 'k67.square_no_middle')
         else:
             re_, im, slip = a * a - b * b, 2 * a * b, ((a * a - b * b, 0), 'k67.square_no_middle')
         if re_ and im and (slip is None or slip[0] != (re_, im)):
@@ -147,6 +152,20 @@ def ci6_arith(tier):
              rf"\(z^2 = {a * a}{-b * b:+d}{2 * a * b:+d}i = {cx(re_, im)}\).")
         hint = 'Expand (a + bi)² = a² + 2abi + b²i², then replace i² by −1.'
         record('m67_s6_cplx_arith', a=a, b=b, op=op)
+    elif op in ('mulconj', 'sqplus'):
+        shown = r'z\bar{w}' if op == 'mulconj' else 'z^2+w'
+        q = (rf"Let \(z = {cx(a, b)}\) and \(w = {cx(c, d)}\). Calculate \({shown}\). "
+             rf"Give your answer in the form \(a+bi\).")
+        if op == 'mulconj':
+            s = (rf"First the conjugate: \(\bar{{w}} = {cx(c, -d)}\). Expand the brackets: "
+                 rf"\(({cx(a, b)})({cx(c, -d)}) = {a * c}{-a * d:+d}i{b * c:+d}i{-b * d:+d}i^2\). "
+                 rf"Replace \(i^2\) by \(-1\) and collect: \(z\bar{{w}} = {cx(re_, im)}\).")
+            hint = 'Write w̄ first (change the sign of the imaginary part of w), then expand and use i² = −1.'
+        else:
+            s = (rf"Square first: \(z^2 = {a * a}{2 * a * b:+d}i+{b * b}i^2 = {cx(a * a - b * b, 2 * a * b)}\). "
+                 rf"Then add \(w\): \(z^2+w = ({cx(a * a - b * b, 2 * a * b)})+({cx(c, d)}) = {cx(re_, im)}\).")
+            hint = 'Work out z² first (i² = −1), then add the real parts and the imaginary parts of w.'
+        record('m67_s6_cplx_arith', a=a, b=b, c=c, d=d, op=op)
     else:
         shown = {'add': 'z+w', 'sub': 'z-w', 'mul': 'zw'}[op]
         q = (rf"Let \(z = {cx(a, b)}\) and \(w = {cx(c, d)}\). Calculate \({shown}\). "
@@ -162,7 +181,8 @@ def ci6_arith(tier):
             hint = ('Add' if op == 'add' else 'Subtract') + ' the real parts, then the imaginary parts.'
         record('m67_s6_cplx_arith', a=a, b=b, c=c, d=d, op=op)
     slips = _slips((cx(*slip[0]), slip[1])) if slip else []
-    return practice(q, s, hint, 1 if op in ('add', 'sub') else 2, f'{cx(re_, im)}|alg', atype='complex',
+    marks = 1 if op in ('add', 'sub') else (2 if op in ('mul', 'sq') else 3)
+    return practice(q, s, hint, marks, f'{cx(re_, im)}|alg', atype='complex',
                     fmt='e.g. 3 − 4i', answer_slips=slips)
 
 
@@ -171,25 +191,23 @@ _NICE_BOTTOM = ((1, 1), (1, 2), (2, 1), (1, 3), (3, 1), (2, 3), (3, 2), (3, 4), 
 
 @practice_kind('K299')
 def ci6_divide(tier):
-    form = 'inv' if tier == I_ and random.random() < 0.5 else 'quot'
+    form = {F_: 'inv', I_: 'quot', D_: 'solve'}[tier]
     while True:
         c, d = random.choice(_NICE_BOTTOM)
         c, d = c * random.choice((1, -1)), d * random.choice((1, -1))
         w = c + d * I
         if form == 'inv':
             a, b = 1, 0
-        elif tier == F_:
-            p, q_ = random.randint(-4, 4), random.choice(NONUNIT)
-            a, b = _parts(sp.expand((p + q_ * I) * w))
-            a, b = int(a), int(b)
         else:
             a, b = random.choice(NONUNIT), random.choice(NONUNIT)
         re_, im = _parts((a + b * I) / w)
-        whole = re_.denominator == 1 and im.denominator == 1
-        if not im or (tier == D_ and whole) or not (abs(re_.numerator) < 40 and abs(im.numerator) < 40):
+        if not im or not (abs(re_.numerator) < 40 and abs(im.numerator) < 40):
             continue
-        if form == 'quot' and not a:
-            continue
+        if form == 'solve':
+            e, f = random.choice(NONUNIT), random.choice(NONUNIT)
+            g, h = a + e, b + f
+            if not g or not h or _parts((g + h * I) / w) == (re_, im):
+                continue
         break
     n = c * c + d * d
     if form == 'inv':
@@ -200,6 +218,21 @@ def ci6_divide(tier):
              rf"\(= {cxf_tex(re_, im)}\).")
         record('m67_s6_divide', form=form, c=c, d=d)
         slips = [(cxf_key(F(1, c), F(-1, d)), 'k67.inverse_parts')]
+    elif form == 'solve':
+        q = (rf"Solve the equation \(({cx(c, d)})\,z+({cx(e, f)}) = {cx(g, h)}\). "
+             rf"Give \(z\) in the form \(a+bi\).")
+        top_re, top_im = _parts((a + b * I) * (c - d * I))
+        s = (rf"Subtract \({cx(e, f)}\) from both sides: \(({cx(c, d)})\,z = {cx(g, h)}-({cx(e, f)}) = {cx(a, b)}\). "
+             rf"Divide: \(z = \dfrac{{{cx(a, b)}}}{{{cx(c, d)}}}\). Multiply the top and the bottom by "
+             rf"\({cx(c, -d)}\): bottom \({c * c}+{d * d} = {n}\), top "
+             rf"\(({cx(a, b)})({cx(c, -d)}) = {cx(int(top_re), int(top_im))}\). "
+             rf"So \(z = \dfrac{{{cx(int(top_re), int(top_im))}}}{{{n}}} = {cxf_tex(re_, im)}\).")
+        record('m67_s6_divide', form=form, c=c, d=d, e=e, f=f, g=g, h=h)
+        g_re, g_im = _parts((g + h * I) / w)
+        slips = [(cxf_key(g_re, g_im), 'k67.solve_term_not_moved')]
+        if c * c != d * d:
+            slips.append((cxf_key(F(int(top_re), c * c - d * d), F(int(top_im), c * c - d * d)),
+                          'k67.conj_denominator_minus'))
     else:
         q = rf"Write \(\dfrac{{{cx(a, b)}}}{{{cx(c, d)}}}\) in the form \(a+bi\)."
         top_re, top_im = _parts((a + b * I) * (c - d * I))
@@ -213,7 +246,10 @@ def ci6_divide(tier):
             slips.append((cxf_key(F(int(top_re), c * c - d * d), F(int(top_im), c * c - d * d)),
                           'k67.conj_denominator_minus'))
     slips = _slips(*[(v, nt) for v, nt in slips if v != cxf_key(re_, im)])
-    return practice(q, s, 'Multiply the top and the bottom by the conjugate of the bottom: the bottom becomes real.', 2,
+    hint = 'Multiply the top and the bottom by the conjugate of the bottom: the bottom becomes real.'
+    if form == 'solve':
+        hint = 'Move the added number to the other side first, then divide. ' + hint
+    return practice(q, s, hint, 3 if form == 'solve' else 2,
                     f'{cxf_key(re_, im)}|alg', atype='complex', fmt='e.g. 3/5 − 4/5 i', answer_slips=slips)
 
 
@@ -286,9 +322,9 @@ def ci6_conj_equation(tier):
     if not qc:
         s = (rf"Put \(z = x+yi\) and \(\bar{{z}} = x-yi\): \({p}(x+yi){'+' if b > 0 else '-'}{abs(b)}(x-yi) "
              rf"= {_combo((p + b, 'x'), (p - b, 'yi'))}\) (collecting). "
-             rf"Real parts: \({_combo((p + b, 'x'))} = {R}\), so \(x = {x}\). "
-             rf"Imaginary parts: \({_combo((p - b, 'y'))} = {Im}\), so \(y = {y}\). "
-             rf"So \(z = {cx(x, y)}\).")
+             rf"Real parts: \({_combo((p + b, 'x'))} = {R}\)" + (rf", so \(x = {x}\). " if p + b != 1 else ". ")
+             + rf"Imaginary parts: \({_combo((p - b, 'y'))} = {Im}\)" + (rf", so \(y = {y}\). " if p - b != 1 else ". ")
+             + rf"So \(z = {cx(x, y)}\).")
         record('m67_s6_conj_eq', p=p, q=0, b=b, re=R, im=Im)
     else:
         s = (rf"Put \(z = x+yi\) and \(\bar{{z}} = x-yi\) and expand: the left side is "
@@ -406,7 +442,7 @@ def _mono_terms(form, p, q_, start, upto=40):
 
 @mcq_kind('K306')
 def sq6_monotone(tier):
-    form = random.choice({F_: ('lin', 'minus_frac', 'plus_frac'), I_: ('minus_frac', 'plus_frac', 'quad'),
+    form = random.choice({F_: ('lin',), I_: ('minus_frac', 'plus_frac'),
                           D_: ('quad', 'n_over_q', 'q_over_n')}[tier])
     start, note = 1, None
     if form == 'lin':
@@ -429,6 +465,7 @@ def sq6_monotone(tier):
         note = 'k67.mono_every_n' if start == 1 else None
     else:
         p, q_ = random.choice((2, 3)), 0
+        start = 2 if p == 2 else 1          # with base 2, u1 = u2: start at n = 2 so that the terms change strictly
         f_tex = rf"\dfrac{{n}}{{{p}^n}}" if form == 'n_over_q' else rf"\dfrac{{{p}^n}}{{n}}"
         diff = (rf"\dfrac{{u_{{n+1}}}}{{u_n}} = \dfrac{{n+1}}{{{p}n}}" if form == 'n_over_q'
                 else rf"\dfrac{{u_{{n+1}}}}{{u_n}} = \dfrac{{{p}n}}{{n+1}}")
@@ -442,7 +479,8 @@ def sq6_monotone(tier):
     q = rf"The sequence \((u_n)\) is given by \(u_n = {f_tex}\) for \(n\geq {start}\). Is it increasing, decreasing or neither?"
     if form in ('n_over_q', 'q_over_n'):
         why = (rf"All the terms are positive, so compare the ratio with 1: \({diff}\), which is "
-               + (r"at most 1 for every \(n\geq 1\)" if right == _MONO[1] else r"at least 1 for every \(n\geq 1\)") + '.')
+               + (rf"less than 1 for every \(n\geq {start}\)" if right == _MONO[1] else
+                  rf"greater than 1 for every \(n\geq {start}\)") + '.')
     elif form == 'quad':
         why = (rf"\({diff}\), which is " + (rf"positive for every \(n\geq {start}\)." if right == _MONO[0] else
                                             rf"negative for \(n = 1\) and positive for large \(n\)."))
@@ -497,7 +535,8 @@ def sq6_limit(tier):
         else:
             qn = random.choice((2, 3, 5))
             a, b, c, d = random.choice(NONUNIT), random.randint(1, 9), random.choice((1, 2, 3, 4)), random.randint(1, 9)
-            e_tex = rf"\dfrac{{{a}\times {qn}^n+{b}}}{{{'' if c == 1 else str(c) + r'\times '}{qn}^n+{d}}}"
+            c_tex = '' if c == 1 else str(c) + r'\times '
+            e_tex = rf"\dfrac{{{a}\times {qn}^n+{b}}}{{{c_tex}{qn}^n+{d}}}"
             value = F(a, c)
             why = (rf"Divide the top and the bottom by \({qn}^n\): \(\dfrac{{1}}{{{qn}^n}} = \left(\dfrac{{1}}{{{qn}}}\right)^n\) "
                    r"tends to 0.")
@@ -508,8 +547,9 @@ def sq6_limit(tier):
     q = rf"Find \(\lim\limits_{{n\to+\infty}} u_n\) for \(u_n = {e_tex}\). Write +∞ or −∞ if the terms grow without bound."
     s = f"{why} The limit is \\({_lim_tex(shown)}\\)."
     slips = _slips(*[(v, nt) for v, nt in slips if v != key_])
-    return practice(q, s, 'Divide the top and the bottom by the highest power of n in the bottom; terms like 1/n tend to 0.',
-                    2, key_, atype='limit', fmt='e.g. 3/2 or +∞', answer_slips=slips)
+    hint = ('Divide the top and the bottom by the biggest term qⁿ; (1/q)ⁿ tends to 0 when q > 1.' if '^n' in e_tex else
+            'Divide the top and the bottom by the highest power of n in the bottom; terms like 1/n tend to 0.')
+    return practice(q, s, hint, 2, key_, atype='limit', fmt='e.g. 3/2 or +∞', answer_slips=slips)
 
 
 @practice_kind('K308')
@@ -548,7 +588,7 @@ def sq6_recursive_gdc(tier):
     q = (rf"A sequence is given by \(u_0 = {first}\) and \(u_{{n+1}} = {rule}\). Use your GDC to explore the terms: they "
          rf"approach a number \(L\). Find \(L\) to 3 significant figures.")
     s = (rf"The GDC table shows the terms settling near \({sig3(L)}\). Check: if the terms approach \(L\), then \({fixed}\), "
-         rf"whose positive solution is \(L \approx {sig3(L)}\).")
+         + (rf"which gives \(L \approx {sig3(L)}\)." if form == 'lin' else rf"whose positive solution is \(L \approx {sig3(L)}\)."))
     rec = {'form': form, 'first': first}
     if form == 'lin':
         rec.update(a=a, b=b)
@@ -798,7 +838,8 @@ def sq6_oscillating(tier):
              'a_alt': (rf'{a}(-1)^n', 'none'), 'alt_n': (r'(-1)^n\,n', 'none'),
              'alt_over_sq': (rf'{c}-\dfrac{{(-1)^n}}{{n^2}}', str(c)),
              'frac': (rf'\dfrac{{{a}n+1}}{{n+{c}}}', str(a))}
-    form = random.choice(sorted(forms))
+    form = random.choice(('alt', 'a_alt', 'c_recip', 'frac') if tier == I_ else
+                         ('alt_over_n', 'c_alt_over_n', 'alt_over_sq', 'alt_n'))
     f_tex, lim = forms[form]
     right = osc_word(lim)
     if lim == 'none':
@@ -832,4 +873,6 @@ def sq6_oscillating(tier):
         record('m67_s6_oscillating', form=form, c=c)
     else:
         record('m67_s6_oscillating', form=form)
-    return q, s, 'Look at the even and the odd terms separately: do they approach the same number?', 1, o, letter
+    hint = ('Look at the even and the odd terms separately: do they approach the same number?' if '(-1)' in f_tex else
+            'What do the terms approach as n grows? In a fraction, divide the top and the bottom by n.')
+    return q, s, hint, 1, o, letter

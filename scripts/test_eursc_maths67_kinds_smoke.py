@@ -402,6 +402,72 @@ def check_app():
         issue('app', 'quicktest', f'start status {r.status_code}')
 
 
+# Phase 7 (decision D5): two tiers of a kind must not draw the same question. Strict since Phase 7 closed
+# (2026-12-06): a pair that matches fails the smoke. A kind with one honest level serves fewer tiers in the map
+# (decision D2) rather than repeating itself, so ONE_LEVEL_OK is empty.
+STRICT_TIERS = True
+TIER_SAME = 0.9          # a pair of tiers is the same when this share of the draws match word for word
+TIER_DRAWS = 20
+ONE_LEVEL_OK = {}        # K-number -> the reason two of its tiers may match (none: see the comment above)
+TIER_REPORT = []
+
+
+def _question_of(out):
+    if isinstance(out, dict):
+        return out.get('q'), tuple((out.get('extra') or {}).get('options') or ())
+    return out[0], tuple(out[4])
+
+
+def check_tiers(only):
+    for kind in KR.all_kinds():
+        if (only and kind.lesson not in only) or len(kind.tiers) < 2:
+            continue
+        draws = {}
+        for tier in kind.tiers:
+            draws[tier] = []
+            for d in range(TIER_DRAWS):
+                random.seed(5000 + d)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    draws[tier].append(_question_of(kind.fn(tier)))
+        tiers = list(kind.tiers)
+        for a, b in zip(tiers, tiers[1:]):
+            same = sum(x == y for x, y in zip(draws[a], draws[b])) / TIER_DRAWS
+            TALLY['tier_pairs'] += 1
+            if same >= TIER_SAME and kind.k not in ONE_LEVEL_OK:
+                TALLY['tier_pairs_same'] += 1
+                detail = f'{a} and {b} draw the same question in {same:.0%} of {TIER_DRAWS} draws'
+                if STRICT_TIERS:
+                    issue('tiers', f'{kind.lesson}/{kind.key}', detail)
+                else:
+                    TIER_REPORT.append(f'TIERS {kind.lesson}/{kind.key}: {detail}')
+
+
+def check_py311():
+    """Every S6-S7 kinds, solver and option-slip module parses under Python 3.11: no backslash inside an f-string's
+    replacement field (Phase 6 review: four S6 5P modules had one). Python 3.12+ tokenizes f-strings, so the fields can
+    be read; an older Python finds the same thing when it imports the modules."""
+    if sys.version_info < (3, 12):
+        return
+    import tokenize
+    files = sorted((ROOT / 'generators' / 'eursc').glob('maths67_kinds*.py'))
+    files += sorted((ROOT / 'scripts' / 'gcse_verify').glob('solvers_eursc67*.py'))
+    files += [ROOT / 'scripts' / 'gcse_verify' / n for n in ('solvers_eursc_maths67.py', 'mcq_notes_s67.py')]
+    for path in files:
+        depth = []
+        with open(path, encoding='utf-8') as fh:
+            for tok in tokenize.generate_tokens(fh.readline):
+                if tok.type == tokenize.FSTRING_START:
+                    depth.append(0)
+                elif tok.type == tokenize.FSTRING_END:
+                    depth.pop()
+                elif depth and tok.type == tokenize.OP and tok.string in '{}':
+                    depth[-1] += 1 if tok.string == '{' else -1
+                elif depth and depth[-1] > 0 and tok.type == tokenize.STRING and '\\' in tok.string:
+                    issue('py311', f'{path.name}:{tok.start[0]}', 'a backslash inside an f-string field (Python 3.11 '
+                                                                  'cannot parse it)')
+        TALLY['py311_files'] += 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--runs', type=int, default=200)
@@ -410,6 +476,8 @@ def main():
     runs = args.runs
     only = {s for s in args.lessons.split(',') if s}
     check_registry()
+    check_py311()
+    check_tiers(only)
     for kind in KR.all_kinds():
         if not only or kind.lesson in only:
             check_kind(kind, runs)
@@ -417,6 +485,8 @@ def main():
     check_reuse(runs)
     check_gates()
     check_app()
+    for line in TIER_REPORT:
+        print(line)
     for check, where, detail in ISSUES[:80]:
         print(f'FAIL [{check}] {where}: {detail}')
     if len(ISSUES) > 80:
