@@ -39,6 +39,7 @@ MIN_ITEMS = {
     'static/js/guide.js': 6,
     'static/js/badge-stage.js': 12,           # 2026-11-08: E10 phase 4 badge stage copy; 9 -> 11 (the wardrobe line and the Try it on button, phase 6b); 2026-11-11: E11 Phase 3 11 -> 12 (Your badge, the Watch again kicker)
     'static/js/wardrobe.js': 2,               # 2026-11-08: E10 phase 6b wardrobe status lines
+    'static/js/zorp-antics.js': 1,            # 2026-12-11: Zorp antics Phase 3, the tenth-tap line
     'models/zorp_wardrobe.py': 17,            # 2026-11-08: E10 phase 6b wardrobe item names (one per catalogue item)
     'templates/partials/wardrobe.html': 7,    # 2026-11-08: E10 phase 6b wardrobe panel (intro, two notes, locked reason twice, two buttons)
     'static/js/story-chapters.js': 55 + 14,   # 2026-11-08: E10 phase 8 story chapters: 18 scenes (about 36 lines, 18 headings, 18 buttons), the offer toast and its two buttons
@@ -76,7 +77,7 @@ MIN_LINES = {'static/js/story-chapters.js': 34, 'static/js/guide-catalog.js': 31
 
 # Sources that only ever speak in one voice (section 3.3.2: Zorp never speaks in notifications or in
 # grading feedback, and the system voice has no character). Templates mix both, by attribute.
-ZORP_ONLY = ('static/js/guide-catalog.js', 'static/js/stage-catalog.js', 'static/js/zorp-coach.js', 'static/js/zorp-tour.js', 'static/js/guide.js', 'static/js/study-buddy.js', 'models/buddy.py', 'static/js/badge-stage.js', 'static/js/moments.js', 'static/js/story-chapters.js', 'static/js/wardrobe.js', 'models/zorp_wardrobe.py')
+ZORP_ONLY = ('static/js/guide-catalog.js', 'static/js/stage-catalog.js', 'static/js/zorp-coach.js', 'static/js/zorp-tour.js', 'static/js/guide.js', 'static/js/study-buddy.js', 'models/buddy.py', 'static/js/badge-stage.js', 'static/js/moments.js', 'static/js/story-chapters.js', 'static/js/wardrobe.js', 'models/zorp_wardrobe.py', 'static/js/zorp-antics.js')
 SYSTEM_ONLY = ('app.py', 'static/js/site.js', 'static/js/notifications.js', 'static/js/feed.js', 'models/bot.py',
                'generators/shared/misconceptions.py')
 

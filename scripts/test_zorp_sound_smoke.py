@@ -133,7 +133,7 @@ def test_sound_js_stays_synthesised_and_loaded_everywhere():
     top = sound[sound.index('  bindUnlock();'):]
     assert 'ensureCtx' not in top and 'ctxReady' not in top
     base = _read(TEMPLATES / 'base.html')
-    assert "js/sound.js') }}?v=5" in base   # 2026-11-13: v5, the celebration sounds (play, prepare)
+    assert "js/sound.js') }}?v=6" in base   # 2026-11-13: v5, the celebration sounds (play, prepare); 2026-12-11: v6, the antics cues beep and boing
 
 
 def test_guide_welcome_and_react_pass_cue_true():

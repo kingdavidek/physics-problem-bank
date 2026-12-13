@@ -1098,7 +1098,7 @@
       lastReactAt = now;
     }
 
-    var plan = reactHook ? reactHook(kind, now) : null;
+    var plan = reactHook ? reactHook(kind, now, opts) : null;
     if (plan === false) return Promise.resolve(false);
     var clip = plan ? plan.clip : kind === 'correct' ? nextCorrectVariant(lastVariant) : REACT_CLIP[kind];
     if (CORRECT_VARIANTS.indexOf(clip) !== -1) lastVariant = clip;

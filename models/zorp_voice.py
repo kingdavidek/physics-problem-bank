@@ -679,6 +679,23 @@ def extract_wardrobe_copy(path='static/js/wardrobe.js'):
     return items, []
 
 
+def extract_antics_copy(path='static/js/zorp-antics.js'):
+    """Zorp antics Phase 3 (2026-12-11): the line Zorp says on the tenth tap in a row (the COPY block of zorp-antics.js). It shows as a
+    short note in the corner of the screen, so it is held to the corner message rules."""
+    src = _read(path)
+    a, b = src.find('// BEGIN COPY'), src.find('// END COPY')
+    if a < 0 or b < a:
+        return [], [f'{path}: the COPY block moved']
+    items = []
+    block = src[a:b]
+    for m in re.finditer(r"^\s*(\w+):\s*'((?:[^'\\]|\\.)*)',?\s*$", block, re.M):
+        n = block[:m.start()].count('\n') + src[:a].count('\n') + 1
+        items.append(Item(path, n, 'zorp', 'corner_message', 'line', js_unescape(m.group(2)), where=m.group(1)))
+    if not items:
+        return [], [f'{path}: no copy extracted']
+    return items, []
+
+
 def extract_shelf_copy(path='models/badge_shelf.py'):
     """E11 Phase 3: the Milestones shelf (system voice, models/badge_shelf.py SHELF COPY block): row titles, the meter labels with a
     sample count, the Next up sentences (one more, and four more), the link labels and the shelf's own labels."""
@@ -1184,6 +1201,7 @@ EXTRACTORS = (
     extract_moment_copy,
     extract_story_copy,
     extract_wardrobe_copy,
+    extract_antics_copy,
     extract_shelf_copy,
     extract_progress_copy,
     extract_guide_js,

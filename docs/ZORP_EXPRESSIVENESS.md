@@ -882,7 +882,7 @@ Everything below is `window.pbZorp`, defined by `static/js/zorp-motion.js` and e
 |---|---|
 | `setExpression(nameOrChannels, opts)` | A preset name (`'happy'`) or channel ids (`{ eyes, brows, mouth, cheeks, fx }`, all-or-nothing). Returns `true` only if every part was drawn; `false` for an unknown name or a missing part. Animated swap at full motion, instant otherwise. |
 | `setFace(name, opts)` | The legacy name for `setExpression(name)`; the 8 legacy faces stay valid forever. |
-| `hasExpression(name)`, `expressions` | Is it a preset; the list of all 31. |
+| `hasExpression(name)`, `expressions` | Is it a preset; the list of all 41 (31, plus the ten antics faces of section 11). |
 | `valenceOf(name)`, `allowedIn(context, name)` | `'positive'`, `'neutral'` or `'negative'`; is the preset allowed in a `CONTEXT_MAP` context (`'guide'`, `'guide.lore'`, `'react.correct'`...). Prompt-like consumers must refuse negative presets. |
 | `pose(name, opts)`, `poses`, `hasPose(name)` | Animate to a resting pose (18). Reduced and off: no limb moves, only `opts.expr`. |
 | `turn(view, facing, opts)`, `views`, `viewOf(el)` | The pinch-turn between `front`, `three-quarter`, `side`, `back`, `back-glance`, facing `'r'` or `'l'`. Reduced: only with `opts.required`; off: stays front. |
@@ -904,3 +904,35 @@ Everything below is `window.pbZorp`, defined by `static/js/zorp-motion.js` and e
 **Soft body, in short (E9 Phase 2).** The soft layer is on by default for every beat clip and needs nothing from callers. Do not animate the body, face or antennae yourself with `transform` while a clip may run (the clip owns them). New clips get it by being beat clips; `html[data-zorp-soft="off"]` (set only by `styleguide.js`) is the A/B switch. Tuning constants (`SOFT`, `JELLY`, `CHEEK`, `WHIP`) live at the top of `zorp-poses.js` and are listed, with ranges, in `docs/ZORP_EVALUATION.md` section 10.3.
 
 **Costs and caps.** Only `transform` and `opacity` animate; one `animate()` per part per clip; no frame loops. Byte caps are named constants: the E8 ones in `scripts/test_zorp_expression_smoke.py`, the E9 ones in `scripts/test_zorp_charm_smoke.py`. The ledgers are `ZORP_EXPRESSIVENESS` §2.1 and `ZORP_CHARM` §2.1.
+
+## 11. Antics: sillier faces, moves and where they play (2026-12-11)
+
+**What and why.** David found Zorp "a bit overweight on sweetness and cuteness" and asked for a little wackiness. The plan is the Claude Doc "Zorp: more expressions and movements" (phases 0 to 4, all built on 2026-12-11, nothing committed); the Phase 0 sketch sheet is `docs/zorp_antics_sketches.html` (drawn by `scripts/zorp_antics_sketches.py`). David picked every face and move and option (a) for decisions Z1 to Z7: medium wackiness, the sugar diet, tap reactions, bot humour, generic physics gags, only two new sounds, and a small copy pass.
+
+**Faces (Phase 1).** Ten presets in `models/zorp_rig.py`: jaw-drop, double-take, mischief (round eyes on purpose, never narrowed or slanted), side-eye, hyped, buffering, deadpan, googly, cross-eyed, startled, drawn from 21 new parts in `zorp_parts.html` (eye whites use `.zw`, the loading-ring eyes `.zorp-rg` turn only at full motion). `GAG_ONLY` (deadpan, googly, cross-eyed, startled) may appear only in `antic.*` contexts and the styleguide: never as a reaction to a pupil, a prompt, a reminder, a guide step or a stage. The sugar diet: joy has no rosy cheeks, happy left `react.correct`, love left the lesson-complete moment (grin), milestones use jaw-drop instead of aww, thanks gets a wink; hearts, goo-goo eyes and tears stay for the 100-day streak, lore and story.
+
+**Moves (Phase 2).** `static/js/zorp-antics.js` adds double-take, drumroll, robot-dance, moonwalk, spring-boing, zoom-by, zero-g, sneeze, static-zap, bonk, hat-flip, the tap clips giggle, googly-shake and deadpan-stare, and the AI helper's `buffer` loop with `buffer-done`. Each is a beat clip of zorp-poses.js (`pbZorp.beatClip`) plus optional tracks of its own: antennae (`a`), root and shadow opacity (`o`, `sh`) and a flipping hat (`h`; only the mortarboard, toque, beanie and crown, `FLIP_HATS`; `pbZorp.canFlipHat(el)`). The table `ANTIC_CLIPS` gives each move its face context and reduced-motion face. Every move ends standing on a positive face and lasts under 2 s (`ANTIC_MAX_MS`); hat-flip is skipped with reduced motion; `buffer` stops on `stop()` or after 30 s. zero-g turns about the body's centre by offsetting the root (it pivots near the feet) and replaces the shadow's own track (its counter-lift would stretch the root's box and move the pivot). Cues: the robot dance beeps and the spring boings (`sound.js`), only when the caller passes `cue`.
+
+**Wiring (Phase 3).** `zorp-antics.js` loads from `base.html` with the other Zorp files. Limits and lists: `ANTIC_LIMITS` (gag wait 40 s, gag gap 10 minutes in sessionStorage, tap cooldown 1.5 s, tap run 4 s), `QUIET_PAGES` (profile, topic list; the home page holds practice), `GAG_CLIPS`, `TAP_SMALL`, `DANCES`, `ANSWER_RUN`.
+
+| Moment | What plays |
+|---|---|
+| Correct answers in a row (`celebrate.js` `answerRun`, passed to `react()` as `opts.run`) | spring-boing at the 3rd, zoom-by at the 5th; otherwise as before |
+| Milestone reaction | double-take where it was flex (wave as before) |
+| Lesson complete (corner dance) | dance, robot-dance, moonwalk in turn (`pb-zorp-dance` in sessionStorage) |
+| Quiz and Quick Test results (`zorp-around.js`) | drumroll while the ring waits, then double-take at 90 % or more |
+| Badge stage | topic_master and subject open with a double-take |
+| AI helper waiting (`zorp-around.js`) | buffer, then buffer-done |
+| Tours | compete.challenges: mischief; sp.aiexplain: side-eye |
+| Tapping the corner Zorp's body | one reaction every 1.5 s; a run builds to bonk (5th; googly-shake away from quiet pages) and deadpan-stare with the line "I’m a bot, but that tickles." (10th) |
+| Quiet pages | one gag after 40 s without input; one a page view, one every 10 minutes; full motion only; never under a bubble, dialog, tour, coach or menu; never a sound |
+
+The react hook in `zorp-antics.js` wraps `pbZorp.reactPlan(kind, now, true)`; `zorp-motion.js` hands it the caller's options. Only the corner Zorp's `.buddy-body` takes a tap (pointer-events set inline); the face box stays click-through.
+
+**Accessibility pass (Phase 4).** Reduced motion: every move shows its still face (hat-flip nothing), gags never play, the buffer shows its face without the jitter and the rings stand still (CSS, also for `data-motion="reduced"` and `"off"`); off: taps do nothing. No flashing: the only opacity changes are zoom-by's fade out and in and zero-g's hidden shadow, two changes each, under three a second; the ring turn is rotation only; nothing blinks. Screen readers hear nothing new: every mascot is `aria-hidden`, the tap line is an `aria-hidden` toast, no live region, role or focusable element is added, and taps are a pointer-only extra with no function behind them.
+
+**Copy (Z7).** Eight new lines, all through the voice lint: the tap line, two streak rewards (7 and 30 days), the lesson-complete reward, two moments (another lesson done, welcome back), the top results band and the wardrobe's "Until you save" note.
+
+**Tests.** `scripts/test_zorp_antics_smoke.py` (the file, its cap, the table, the limits, the safety and accessibility rules, these docs), the "antics" and "antics wiring" scenarios in `scripts/zorp_poses_harness.js` (run by `test_zorp_poses_smoke.py`), `test_antics_phase1` in `scripts/test_zorp_expression_smoke.py`, and the voice lint (`extract_antics_copy`). Budgets: ledger entries in `docs/ZORP_CHARM.md` 2.1.
+
+**Adding a move.** Add the clip to `zorp-antics.js` with `clip({ reduced, beats, a, o, sh, h })`, ending on a standing beat with a positive face; add its row to `ANTIC_CLIPS` (context and reduced face) and its faces to that context; the harness scenarios then check it.

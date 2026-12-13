@@ -38,6 +38,8 @@
   }
 
   // ---- results: the face by score band ----
+  function drum() { var z = Z(); return !!(z && z.hasClip('drumroll') && D.querySelector('[data-around-face]')); }
+  function pct() { var r = D.querySelector('[data-around-pct]'); return r ? parseInt(r.getAttribute('data-around-pct'), 10) || 0 : 0; }
   function faces() {
     var hosts = D.querySelectorAll('[data-around-face]');
     var i;
@@ -47,14 +49,19 @@
       if (!svg) { hosts[i].hidden = true; continue; }
       var z = Z();
       if (z && z.hasExpression(face) && z.valenceOf(face) !== 'negative') z.setExpression(face, { el: svg });
-      if (z && face === 'joy' && full()) {
+      // antics: a drumroll while the ring waits, then a double-take at 90 % or more (a hop for joy below that, as before)
+      if (z && full() && drum()) {
+        (function (s, f) {
+          z.play('drumroll', { el: s }).then(function () { if (pct() >= 90) z.play('double-take', { el: s }); else if (f === 'joy') z.play('hop', { el: s }); });
+        }(svg, face));
+      } else if (z && face === 'joy' && full()) {
         (function (s) { W.setTimeout(function () { z.play('hop', { el: s }); }, 1100); }(svg));
       }
     }
   }
 
   // ---- results: the score ring counts up once (the ring's fill is the --quiz-pct custom property) ----
-  function ring(el) {
+  function ring(el, wait) {
     var pct = Math.max(0, Math.min(100, parseInt(el.getAttribute('data-around-pct'), 10) || 0));
     var label = el.querySelector('.quiz-results-accuracy');
     function paint(v) {
@@ -72,7 +79,7 @@
       paint(pct * (1 - Math.pow(1 - k, 3)));
       if (k < 1) W.requestAnimationFrame(step); else paint(pct);
     }
-    W.requestAnimationFrame(step);
+    W.setTimeout(function () { W.requestAnimationFrame(step); }, wait || 0);
   }
 
   // ---- profile: the level ring fills once per visit (session) ----
@@ -112,6 +119,7 @@
     w.svg = svg;
     var z = Z();
     if (!z) return;
+    if (z.hasClip('buffer')) { z.play('buffer', { el: svg }); return; }   // antics: the buffering loop until done()
     z.setExpression('thinking', { el: svg });
     (function again() {
       z.play('think-chin', { el: svg });
@@ -129,7 +137,7 @@
     if (!box) return;
     var z = Z();
     function gone() { if (box.parentNode) box.parentNode.removeChild(box); }
-    if (z && full()) { z.play('nod', { el: w.svg }); W.setTimeout(gone, 900); } else gone();
+    if (z && full()) { z.play(z.hasClip('buffer-done') ? 'buffer-done' : 'nod', { el: w.svg }); W.setTimeout(gone, 900); } else gone();
   }
 
   // ---- practice: the corner Zorp's eyes follow the focused option or input, and glance at the hint card (eyes only) ----
@@ -202,7 +210,8 @@
     faces();
     var rings = D.querySelectorAll('[data-around-ring]');
     var i;
-    for (i = 0; i < rings.length; i += 1) ring(rings[i]);
+    var wait = full() && drum() ? 1300 : 0;   // the ring counts up after the drumroll
+    for (i = 0; i < rings.length; i += 1) ring(rings[i], wait);
     levelRing();
     look();
   }

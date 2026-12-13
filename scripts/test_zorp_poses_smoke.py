@@ -30,6 +30,7 @@ RUNTIME = ROOT / 'static' / 'js' / 'zorp-motion.js'
 POSES_JS = ROOT / 'static' / 'js' / 'zorp-poses.js'
 WELCOME_JS = ROOT / 'static' / 'js' / 'welcome.js'
 TRIGGERS_JS = ROOT / 'static' / 'js' / 'zorp-triggers.js'
+ANTICS_JS = ROOT / 'static' / 'js' / 'zorp-antics.js'   # antics Phase 2 (2026-12-11)
 
 
 def _embedded_poses():
@@ -123,12 +124,20 @@ def _fixture():
             'sideL': str(buddy.buddy_mascot(view='side', facing='l')),
             'posed': str(buddy.buddy_mascot(face='grin', pose='fist-up')),
             'hat': str(buddy.buddy_mascot(look={'hat': 'beanie'})),   # E9 Phase 2: the hat rider wrapper
+            'quiff': str(buddy.buddy_mascot(look={'hat': 'quiff'})),   # antics: a hat that never flips
         }
     tpl = library[library.index('<template'):library.index('</template>') + len('</template>')]
     side_rot = {shape: [zorp_rig.side_rot(a, shape) for a in range(-180, 181)] for shape in zorp_rig.ARM_SHAPES}
     side_arms = {'wave': zorp_rig.pose_styles('wave', 'r', 'side')['armRf'].split('transform:')[1]}
     return {'island': zorp_rig.rig_json(), 'library': tpl, 'svgs': svgs, 'poses': list(zorp_rig.POSE_NAMES),
-            'sideRot': side_rot, 'sideArms': side_arms, 'poseTable': json.loads(zorp_rig.poses_json())}
+            'sideRot': side_rot, 'sideArms': side_arms, 'poseTable': json.loads(zorp_rig.poses_json()),
+            # antics Phase 2 (2026-12-11): the moves table the zorp-antics.js scenarios check
+            'antics': {'clips': zorp_rig.ANTIC_CLIPS, 'tap': list(zorp_rig.TAP_CLIPS), 'gagOnly': list(zorp_rig.GAG_ONLY),
+                       'contexts': {k: list(v) for k, v in zorp_rig.CONTEXT_MAP.items() if k.startswith('antic.')},
+                       'stretch': zorp_rig.STRETCH_MAX, 'maxMs': zorp_rig.ANTIC_MAX_MS,
+                       # Phase 3: the wiring
+                       'limits': zorp_rig.ANTIC_LIMITS, 'gags': list(zorp_rig.GAG_CLIPS), 'small': list(zorp_rig.TAP_SMALL),
+                       'tickle': 'I’m a bot, but that tickles.'}}
 
 
 def test_node_behaviour():
@@ -139,7 +148,7 @@ def test_node_behaviour():
     with tempfile.TemporaryDirectory() as tmp:
         fixture = Path(tmp) / 'fixture.json'
         fixture.write_text(json.dumps(_fixture()), encoding='utf-8')
-        result = subprocess.run([node, str(HARNESS), str(RUNTIME), str(POSES_JS), str(fixture), str(WELCOME_JS), str(TRIGGERS_JS)], cwd=str(ROOT),
+        result = subprocess.run([node, str(HARNESS), str(RUNTIME), str(POSES_JS), str(fixture), str(WELCOME_JS), str(TRIGGERS_JS), str(ANTICS_JS)], cwd=str(ROOT),
                                 check=False, capture_output=True, text=True)
     print(result.stdout)
     if result.stderr:

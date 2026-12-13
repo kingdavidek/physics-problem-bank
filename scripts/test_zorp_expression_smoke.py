@@ -42,12 +42,12 @@ SNAPSHOT_TOOL = ROOT / 'scripts' / 'zorp_gallery_snapshot.py'
 INSTANCE_DEFAULT_MAX_BYTES = 4_500  # measured 2,454 B Phase 1, 2,493 B Phase 2, 3,036 B Phase 3 (baseline 7,249)
 INSTANCE_MAX_ELEMENTS = 70  # measured 39 Phase 1, 40 Phase 2, 50 Phase 3 (baseline 98)
 INSTANCE_LOOK_MAX_BYTES = 5_800  # measured 3,624 B Phase 1, 3,663 B Phase 2, 4,206 B Phase 3 (baseline 8,344)
-PAGE_MASCOT_MAX_BYTES = 36_000  # 3 instances + library + island; see test_page_mascot_budget output
-PAGE_MASCOT_MAX_GZIP = 6_000
+PAGE_MASCOT_MAX_BYTES = 40_100  # 2026-12-11: RAISED 36_000 -> 40_100 for the antics parts and presets in the library and island (measured 36,455 B, need plus about 10 percent). 3 instances + library + island; see test_page_mascot_budget output
+PAGE_MASCOT_MAX_GZIP = 6_650  # 2026-12-11: RAISED 6_000 -> 6_650 with the page mascot (measured 6,042 B gzip, need plus about 10 percent).
 RUNTIME_JS_MAX_BYTES = 56_000  # baseline 26_602; 47_868 after Phase 3; Phase 4 first trimmed it to 43_084, then added the register hook (45_370; 45_509 after the review fixes); 47_962 after Phase 5; RAISED 48_000 -> 56_000 on 2026-10-01 (E8 Phase 7, David: "raise the cap by however much you need"): idle life (blink, glance, antenna twitch, look-around clip, IntersectionObserver and typing pauses) measured at 53_081 B, see docs/ZORP_EXPRESSIVENESS.md 2.1 and test_runtime_js_budget output
 POSES_JS_MAX_BYTES = 36_500  # RAISED 33_200 -> 36_500 on 2026-10-04 (E9 Phase 2 soft body, cheer and hop beat clips; measured 35_531 B, 35_909 B after the review, ledger in docs/ZORP_CHARM.md 2.1); RAISED again 30_400 -> 33_200 on 2026-10-02 (wave rebuilt as a beat clip, side-point lengthened; measured 30_185 B, need + ~10%); first RAISED 26_000 -> 30_400 the same day (clip readability pass, David authorised raising caps when needed): measured 27_637 (30_185 after wave and side-point) B (new poses flex-pump, shrug-hi and dance-up, longer dance, reworked flex and shrug), cap = need + ~10%, ledger in docs/ZORP_EXPRESSIVENESS.md 2.1; Phase 7 (2026-10-01): measured 25_662 B, no raise needed; E8 Phase 4 (new file, 2026-09-30): poses table, beat engine and the new clips, 24,000 B at first; raised to 26,000 B in Phase 5 (2026-09-30, ledger note) for the react() plan; measured in test_poses_js_budget output
-PARTS_LIBRARY_MAX_BYTES = 18_200  # RAISED 16_000 -> 18_200 on 2026-10-02 (clip readability pass: arm shapes reach and palm, bigger bent-fist): measured 16_562 B, cap = need + ~10%; <template> only; measured 6,959 B Phase 1, 12,169 B Phase 2, 13,432 B Phase 3
-RIG_JSON_MAX_BYTES = 6_000  # island; measured 1,359 B Phase 1, 2,802 B Phase 2, 4,503 B Phase 3 (with tags)
+PARTS_LIBRARY_MAX_BYTES = 22_800  # 2026-12-11: RAISED 18_200 -> 22_800 for the Zorp antics faces ("Zorp: more expressions and movements" Phase 1: 21 new parts, the eye whites, loading rings, jaw, interrobang, speed lines, sparks, dust; measured 20,729 B, need plus about 10 percent). RAISED 16_000 -> 18_200 on 2026-10-02 (clip readability pass: arm shapes reach and palm, bigger bent-fist): measured 16_562 B, cap = need + ~10%; <template> only; measured 6,959 B Phase 1, 12,169 B Phase 2, 13,432 B Phase 3
+RIG_JSON_MAX_BYTES = 7_100  # 2026-12-11: RAISED 6_000 -> 7_100 for the ten antics presets and their guide-list names (measured 6,420 B with tags, need plus about 10 percent). island; measured 1,359 B Phase 1, 2,802 B Phase 2, 4,503 B Phase 3 (with tags)
 MOTION_CSS_MAX_BYTES = 12_000  # mirrors test_zorp_motion_smoke.py; baseline 4_844, Phase 1 6_445, Phase 2 7_466, Phase 3 7_895
 
 NEGATIVE_NAMES = ('sad', 'aww-teary', 'embarrassed', 'dizzy')  # reserved preset names (the 'worried' brow variant is not a preset)
@@ -514,7 +514,7 @@ def test_picker_and_gallery_markup():
         assert f'data-zorp-channel="{slot}"' in html, slot
     for level in ('system', 'reduced', 'off'):
         assert f'data-zorp-set-motion="{level}"' in html, level
-    assert 'data-zorp-slow' in html and 'id="pb-zorp-parts"' in html and 'styleguide.js?v=13' in html
+    assert 'data-zorp-slow' in html and 'id="pb-zorp-parts"' in html and 'styleguide.js?v=14' in html
     assert 'id="sg-zorp-matrix"' in html and 'data-eyes="open open-big' in html
 
 
@@ -1100,7 +1100,7 @@ def test_poses_js_budget():
     assert "translate(0,9px) scale(0.75,1)" in core_text and "translate(0,8px) scale(0.7,1)" in core_text
     base = (TEMPLATES / 'base.html').read_text(encoding='utf-8')
     assert base.index('js/zorp-motion.js') < base.index('js/zorp-poses.js') < base.index('js/zorp-triggers.js')
-    assert 'zorp-poses.js\') }}?v=6' in base  # v4 to v5 in E9 Phase 2, v6 in Phase 4
+    assert 'zorp-poses.js\') }}?v=8' in base  # v4 to v5 in E9 Phase 2, v6 in Phase 4, v7 in antics Phase 1, v8 in antics Phase 2 (2026-12-11)
     sw = (JS_DIR / 'sw.js').read_text(encoding='utf-8')
     assert '/static/js/zorp-poses.js' in sw and '/static/js/zorp-motion.js' in sw
 
@@ -1241,7 +1241,7 @@ def test_pose_gallery_markup():
         assert f'data-pose-name="{name}" data-pose-view="front"' in section and f'data-pose-name="{name}" data-pose-view="side"' in section
     # server-drawn, not bound: only the live pair is data-zorp-demo
     assert section.count('data-zorp-demo') == 2
-    assert 'zorp-poses.js' in html and 'styleguide.js?v=13' in html
+    assert 'zorp-poses.js' in html and 'styleguide.js?v=14' in html
 
 
 def _idle_block():
@@ -1292,6 +1292,55 @@ def test_phase7_polish():
     assert 'Study streak at risk' not in base and 'keeps your streak going' in base
     sw = (JS_DIR / 'sw.js').read_text(encoding='utf-8')
     assert "pb-v131" in sw and 'ignoreSearch: true' in sw   # 2026-11-13: E10 Phase 9 review (was pb-v130); 2026-11-13: the sounds' gains and the Settings sample (S3, was pb-v129); 2026-11-13: the celebration sounds (was pb-v128); 2026-11-12: the 10/10 redrawn (was pb-v127); 2026-11-11: E11 Phase 4 bump (was pb-v126, Phase 3); 2026-11-11: E11 Phase 3 bump (was pb-v125, Phase 2); 2026-11-10: E11 Phase 2 bump (was pb-v124, Phase 1); 2026-11-10: E11 Phase 1 bump (was pb-v123, Phase 0); 2026-11-10: E11 Phase 0 bump (was pb-v122, lesson-quiz spotlight); 2026-11-08: E10 phase 8 bump (was pb-v119, review fixes); 2026-11-08: E10 phase 6b bump (was pb-v116, phase 6); 2026-11-08: E10 phase 6 bump (was pb-v115); 2026-11-08: E10 phase 5 bump (was pb-v114, phase 4; pb-v113 phase 3); 2026-11-08: E10 review fixes bump (was pb-v118)
+
+
+ANTICS_FACES = ('jaw-drop', 'double-take', 'mischief', 'side-eye', 'hyped', 'buffering', 'deadpan', 'googly', 'cross-eyed',
+                'startled')
+SWEET_EYES = ('heart', 'goo', 'goo-shine')
+
+
+def test_antics_phase1():
+    """Zorp antics Phase 1 (2026-12-11, "Zorp: more expressions and movements"): the ten new faces, the gag-only rule
+    and the sugar diet (David chose option (a) for Z1 to Z7 at the Phase 0 gate)."""
+    from models import zorp_rig
+
+    P, V, C = zorp_rig.PRESETS, zorp_rig.VALENCE, zorp_rig.CONTEXT_MAP
+    for name in ANTICS_FACES:
+        assert name in P and V[name] in ('positive', 'neutral'), name
+    assert [n for n in P][-len(ANTICS_FACES):] == list(ANTICS_FACES), 'the antics faces come last, in the plan order'
+    # mischief keeps round eyes: no narrowed or slanted eyes (David, 2026-12-11)
+    assert P['mischief']['eyeL'] == P['mischief']['eyeR'] == 'look-side'
+    # who the joke is on: four faces only ever in Zorp's own gags
+    assert zorp_rig.GAG_ONLY == ('deadpan', 'googly', 'cross-eyed', 'startled')
+    for context, faces in C.items():
+        for face in set(faces) & set(zorp_rig.GAG_ONLY):
+            assert context.startswith(('antic.', 'styleguide')), (context, face)
+    for context in ('guide', 'guide.lore', 'stage', 'coach', 'tour'):
+        assert not set(C[context]) & set(zorp_rig.GAG_ONLY), context
+    for context in ('antic.gag', 'antic.tap'):
+        assert any(V[f] == 'positive' for f in C[context]), context
+    # the buffering eyes turn only with full motion
+    css = MOTION_CSS.read_text(encoding='utf-8')
+    block = css[css.index('@media (prefers-reduced-motion: no-preference)', css.index('.zsa')):]
+    assert '.zorp-rg { animation: zorp-orbit' in block.split('@keyframes')[0]
+    assert 'html[data-motion="reduced"] .buddy-mascot .zorp-rg' in css and 'html[data-motion="off"] .buddy-mascot .zorp-rg' in css
+    # the sugar diet
+    assert P['joy']['cheeks'] == 'none', 'joy keeps its grin, not the rosy cheeks'
+    for face in C['react.correct']:
+        assert P[face]['cheeks'] == 'none', f'react.correct {face}: rosy cheeks are for big rewards only'
+    for context, faces in C.items():
+        if context.startswith(('react.', 'prompt.', 'dismiss', 'autoplay.')):
+            for face in faces:
+                ch = P[face]
+                assert ch['fx'] != 'hearts' and ch['eyeL'] not in SWEET_EYES, f'{context} {face}: hearts and goo-goo eyes are for the biggest moments'
+    assert 'love' not in C['react.lesson_complete'] and zorp_rig.REACT_FACES == {'lesson_complete': 'grin'}
+    assert 'aww' not in C['react.milestone'] and 'jaw-drop' in C['react.milestone']
+    assert not {'bashful', 'aww'} & set(C['guide.thanks'])
+    catalog = (JS_DIR / 'guide-catalog.js').read_text(encoding='utf-8')
+    reward = catalog[catalog.index('lesson_complete: {'):]
+    assert re.search(r"face: '([\w-]+)'", reward).group(1) == 'grin', 'love left the lesson-complete reward'
+    poses = POSES_JS.read_text(encoding='utf-8')
+    assert '"face":{"lesson_complete":"grin"}' in poses
 
 
 def test_phase7_runtime_fixes_static():
@@ -1357,7 +1406,8 @@ def main():
     test_phase7_polish()
     test_phase7_runtime_fixes_static()
     test_decisions_recorded()
-    print('Zorp expression smoke (E8 Phase 7) passed.')
+    test_antics_phase1()
+    print('Zorp expression smoke (E8 Phase 7; antics Phase 1) passed.')
 
 
 if __name__ == '__main__':

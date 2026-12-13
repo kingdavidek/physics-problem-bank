@@ -514,7 +514,8 @@ def test_celebrate_pbzorp_isolation():
     assert "reactMascot('milestone')" in js
     assert "reactMascot('streak')" in js
     assert "reactMascot('lesson_complete')" in js
-    assert "reactMascot(openedFirst ? 'first_correct' : (isStreak ? 'streak' : 'correct'));" in js, (
+    # 2026-12-11 (Zorp antics Phase 3): the call also hands the answer run to the react plan (spring-boing at 3, zoom-by at 5)
+    assert "reactMascot(openedFirst ? 'first_correct' : (isStreak ? 'streak' : 'correct'), { run: answerRun });" in js, (
         'celebrateCorrect must route first_correct/streak/correct through a single reactMascot call '
         'that actually branches on openedFirst/isStreak — not just mention the strings separately'
     )

@@ -367,6 +367,33 @@
     </div>
 </section>
 
+<section class="section-panel" id="zorp-antics" data-zorp-antics>
+    <div class="section-panel-header">Zorp antics: the moves ("Zorp: more expressions and movements", Phase 2)</div>
+    <div class="section-panel-body">
+        <p class="profile-empty">The new moves (<code>static/js/zorp-antics.js</code>, loaded with the other Zorp files; the table is <code>zorp_rig.ANTIC_CLIPS</code>, the wiring limits <code>zorp_rig.ANTIC_LIMITS</code>). A move plays on all three live Zorps; the third wears a beanie, for <em>hat-flip</em>. Reduced motion shows each move's still face and skips <em>hat-flip</em>; off swaps the face only. <em>buffer</em> loops until another move, such as <em>buffer-done</em>. Use the slow button for 0.25x. <span data-zorp-motion-level></span></p>
+        {{ motion_banner() }}
+        <div class="sg-row" style="margin-top: var(--space-4); align-items: flex-end;">
+            <span class="study-buddy-face sg-zorp-hero" id="sg-zorp-antics-demo" data-zorp-demo data-buddy-face data-face="nudge" aria-hidden="true">{{ buddy_mascot() }}</span>
+            <span class="study-buddy-face" id="sg-zorp-antics-demo-small" data-zorp-demo data-buddy-face data-face="nudge" aria-hidden="true">{{ buddy_mascot() }}</span>
+            <span class="study-buddy-face sg-zorp-hero" id="sg-zorp-antics-demo-hat" data-zorp-demo data-buddy-face data-face="nudge" aria-hidden="true">{{ buddy_mascot(look={'hat': 'beanie'}) }}</span>
+        </div>
+        {% for label, group in [('Celebrations', ['double-take', 'drumroll', 'robot-dance', 'moonwalk', 'spring-boing', 'zoom-by']), ('His own gags', ['zero-g', 'sneeze', 'static-zap', 'bonk', 'hat-flip']), ('Taps', ['giggle', 'googly-shake', 'deadpan-stare']), ('AI helper', ['buffer', 'buffer-done'])] %}
+        <div class="sg-row" style="margin-top: var(--space-3); align-items: center;">
+            <strong style="min-width: 8rem;">{{ label }}</strong>
+            {% for clip in group %}
+            <button type="button" class="btn btn-outline btn-sm" data-zorp-clip="{{ clip }}">{{ clip }}</button>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        <div class="sg-row" style="margin-top: var(--space-3);">
+            {% for level in ['system', 'reduced', 'off'] %}
+            <button type="button" class="btn btn-outline btn-sm" data-zorp-set-motion="{{ level }}">Motion: {{ level }}</button>
+            {% endfor %}
+            <button type="button" class="btn btn-outline btn-sm" data-zorp-slow aria-pressed="false">Slow 0.25x: off</button>
+        </div>
+    </div>
+</section>
+
 <section class="section-panel" id="zorp-charm" data-zorp-charm data-charm-phase="5">
     <div class="section-panel-header">Zorp charm: the talking mouth, the soft body, sound and the showreel (E9 Phases 1, 2, 4 and 5)</div>
     <div class="section-panel-body">
@@ -827,7 +854,7 @@
         pointer-events: auto;
     }
 </style>
-{% if not current_user.is_authenticated %}<script src="{{ url_for('static', filename='js/guide-catalog.js') }}?v=13" defer></script>
+{% if not current_user.is_authenticated %}<script src="{{ url_for('static', filename='js/guide-catalog.js') }}?v=15" defer></script>
 {% endif %}
-<script src="{{ url_for('static', filename='js/styleguide.js') }}?v=13" defer></script>
+<script src="{{ url_for('static', filename='js/styleguide.js') }}?v=14" defer></script>
 {% endblock %}

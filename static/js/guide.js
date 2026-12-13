@@ -560,7 +560,7 @@
         face: template.face || 'celebrate',
         medal: '🔥',
         heading: n + '-day streak',
-        lines: template.lines || [n + '-day streak. Nice work keeping it going.'],
+        lines: template.lines || [n + '-day streak. I’ve written it in my logbook. Twice.'],
         primary: template.primary || 'Close',
         skipLabel: null,
         gesture: template.gesture || null,

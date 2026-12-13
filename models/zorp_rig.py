@@ -27,19 +27,21 @@ CHANNELS = {
         'wink-line', 'happy-arc', 'smile-arc', 'laugh', 'laugh-r', 'wide', 'goo', 'half',
         'closed', 'closed-r', 'goo-shine', 'squint', 'sparkle', 'heart', 'spiral', 'look-up',
         'look-side', 'side', 'side-up', 'side-fwd',
+        # Antics Phase 1 (2026-12-11, "Zorp: more expressions and movements"): white-eyed takes, the loading ring.
+        'pop', 'bulge', 'googly', 'googly-r', 'cross', 'cross-r', 'huge', 'flat-lid', 'lid-side', 'ring', 'ring-r',
     ),
     'brows': ('none', 'soft', 'raised', 'raised-l', 'worried', 'determined', 'skeptical', 'knit',
-              'side', 'side-up', 'side-w'),
+              'side', 'side-up', 'side-w', 'high', 'scheme'),
     'mouth': (
         'smile', 'smile-w', 'smile-wide', 'smile-big', 'grin', 'grin-tongue', 'laugh', 'cat',
         'smirk', 'tiny', 'o', 'wow', 'flat', 'wavy', 'wobble-smile', 'sleepy', 'blep', 'frown-soft',
         'side-smile', 'side-grin', 'side-o', 'side-flat', 'side-wavy', 'side-frown',
-        'talk-1', 'talk-2', 'side-talk-1', 'side-talk-2',
+        'talk-1', 'talk-2', 'side-talk-1', 'side-talk-2', 'jaw', 'sly', 'tongue', 'dot',
     ),
     'cheeks': ('none', 'rosy', 'blush', 'glow', 'side-rosy', 'side-glow', 'side-blush'),
     'fx': (
         'none', 'stars', 'flame', 'zzz', 'sparkles', 'sweat', 'tear-shine', 'blush-steam', 'hearts',
-        'exclaim', 'question', 'dizzy-orbit', 'notes', 'bulb', 'thought',
+        'exclaim', 'question', 'dizzy-orbit', 'notes', 'bulb', 'thought', 'interrobang', 'speed', 'zap', 'dust',
     ),
 }
 # E9 Phase 1 (docs/ZORP_CHARM.md 3.1.1): the two talk-mouth frames (half open, open) and their profile twins.
@@ -87,7 +89,7 @@ PRESETS = {
     'soft-smile': _p('open', 'soft', 'smile'),
     'grin': _p('open-big', 'none', 'grin'),
     'happy': _p('smile-arc', 'soft', 'smile-wide', 'rosy'),
-    'joy': _p('happy-arc', 'raised', 'grin-tongue', 'rosy', 'sparkles'),
+    'joy': _p('happy-arc', 'raised', 'grin-tongue', 'none', 'sparkles'),   # antics sugar diet: no rosy cheeks (2026-12-11)
     'laugh': _p('laugh', 'raised', 'laugh', 'rosy'),
     'smug': _p('half', 'skeptical', 'smirk'),
     'wow': _p('wide', 'raised', 'wow', 'none', 'exclaim'),
@@ -108,6 +110,18 @@ PRESETS = {
     'dizzy': _p('spiral', 'none', 'wavy', 'none', 'dizzy-orbit'),
     'sleepy': _p('half', 'none', 'sleepy'),
     'wink': _p('open', 'soft', 'smirk', eye_r='wink-line'),
+    # Antics Phase 1 (2026-12-11): ten sillier faces. Drawn from parts only; the antennae, stretch and speed of the
+    # sketches come with the moves (Phase 2). GAG_ONLY below keeps four of them to Zorp's own gags.
+    'jaw-drop': _p('pop', 'high', 'jaw', 'none', 'exclaim'),
+    'double-take': _p('bulge', 'none', 'dot', 'none', 'interrobang'),
+    'mischief': _p('look-side', 'scheme', 'sly'),   # round eyes on purpose: no narrowed or slanted eyes (David, 2026-12-11)
+    'side-eye': _p('lid-side', 'raised-l', 'smirk'),
+    'hyped': _p('huge', 'raised', 'grin-tongue', 'none', 'speed'),
+    'buffering': _p('ring', 'none', 'flat'),
+    'deadpan': _p('flat-lid', 'none', 'flat'),
+    'googly': _p('googly', 'none', 'wavy'),
+    'cross-eyed': _p('cross', 'none', 'tongue', 'none', 'dizzy-orbit'),
+    'startled': _p('pop', 'high', 'o', 'none', 'exclaim'),
 }
 
 LEGACY_FACES = (
@@ -125,7 +139,14 @@ VALENCE = {
     'proud': POSITIVE, 'love': POSITIVE, 'curious': NEUTRAL, 'thinking': NEUTRAL,
     'confused': NEUTRAL, 'oops': NEUTRAL, 'embarrassed': NEGATIVE, 'aww-teary': NEGATIVE,
     'sad': NEGATIVE, 'dizzy': NEGATIVE, 'sleepy': NEUTRAL, 'wink': POSITIVE,
+    'jaw-drop': POSITIVE, 'double-take': POSITIVE, 'mischief': POSITIVE, 'side-eye': NEUTRAL, 'hyped': POSITIVE,
+    'buffering': NEUTRAL, 'deadpan': NEUTRAL, 'googly': NEUTRAL, 'cross-eyed': NEUTRAL, 'startled': NEUTRAL,
 }
+# Antics Phase 1: faces for Zorp's own gags only (the plan's "who the joke is on"). Never an answer reaction, a prompt,
+# a reminder, a guide step or a stage: only contexts that start with GAG_CONTEXTS (validate() checks it). The comedy is
+# always at Zorp's own expense, and every gag ends on a positive face.
+GAG_ONLY = ('deadpan', 'googly', 'cross-eyed', 'startled')
+GAG_CONTEXTS = ('antic.', 'styleguide')
 
 # models/buddy.py prompt types -> preset (E8 Phase 5). Every prompt face is upbeat: D4 moves streak_risk to
 # the heads-up look (raised brows, soft smile, flame), and no prompt ever draws a negative preset. 'nudge' is
@@ -144,15 +165,16 @@ CONTEXT_MAP = {'prompt.' + kind: (face,) for kind, face in PROMPT_FACES.items()}
 # Where each preset may appear (docs/ZORP_EXPRESSIVENESS.md §3.7, §4.3). react.* rotates
 # positives only; blush and sweat are Zorp's own bashfulness and never appear there.
 CONTEXT_MAP.update({
-    'react.correct': ('grin', 'joy', 'happy', 'smug'),
+    # Antics sugar diet (2026-12-11): rosy cheeks only on big rewards, so 'happy' leaves the everyday correct answer.
+    'react.correct': ('grin', 'joy', 'smug'),
     # A wrong answer may END only on these two. 'oops' is the first beat (at most 300 ms, neutral)
     # and has its own context below, so no react.wrong resolution can stop on it (review 2026-09-29).
     'react.wrong': ('determined', 'soft-smile'),
     'react.wrong.first': ('oops',),
     # Phase 5: each list covers every preset the kind's clips draw (test_react_clips_use_context_map).
     'react.streak': ('determined', 'joy', 'grin', 'proud'),
-    'react.milestone': ('proud', 'aww', 'happy', 'wow', 'grin'),
-    'react.lesson_complete': ('love', 'happy'),
+    'react.milestone': ('proud', 'jaw-drop', 'happy', 'wow', 'grin'),   # antics: jaw-drop instead of aww
+    'react.lesson_complete': ('grin', 'happy'),   # antics: grin instead of love (hearts); the dance still ends on happy
     'react.first_correct': ('determined', 'wow', 'joy', 'happy'),
     'dismiss': ('soft-smile', 'nudge'),
     'autoplay.empty': ('thinking', 'curious', 'nudge'),
@@ -166,9 +188,9 @@ CONTEXT_MAP.update({
 # Zorp's own slapstick and lore faces (docs/ZORP_EXPRESSIVENESS.md section 5): kept out of plain
 # guide steps, allowed in lore steps, and 'bashful' also when Zorp is thanked or praised.
 SLAPSTICK_LORE_ONLY = ('confused', 'bashful')
-CONTEXT_MAP['guide'] = tuple(n for n in PRESETS if VALENCE[n] != NEGATIVE and n not in SLAPSTICK_LORE_ONLY)
+CONTEXT_MAP['guide'] = tuple(n for n in PRESETS if VALENCE[n] != NEGATIVE and n not in SLAPSTICK_LORE_ONLY + GAG_ONLY)
 CONTEXT_MAP['guide.lore'] = CONTEXT_MAP['guide'] + SLAPSTICK_LORE_ONLY + ('sad',)
-CONTEXT_MAP['guide.thanks'] = ('bashful', 'happy', 'aww')
+CONTEXT_MAP['guide.thanks'] = ('wink', 'happy', 'grin')   # antics sugar diet: cool about it (was bashful, happy, aww)
 # E10 (docs/ZORP_ARRIVAL_AND_CELEBRATIONS_PLAN.md 6.1): the faces a stage scene starts and ends on (static/js/stage-catalog.js
 # face and end; scripts/test_zorp_stage_smoke.py). The plain guide rule: positive or neutral, no slapstick. Clips inside a scene
 # keep their own beat faces (all non-negative), which always hand back to these. Not shipped in the island: the stage
@@ -192,6 +214,32 @@ CONTEXT_MAP['around.results'] = ('joy', 'determined', 'soft-smile', 'nudge')
 # The empty states and the error pages draw a pose with its own face (templates/partials/around.html, errors/*.html).
 CONTEXT_MAP['around.empty'] = ('thinking', 'curious', 'nudge', 'happy', 'soft-smile')
 CONTEXT_MAP['styleguide'] = tuple(PRESETS)
+# Antics (Phase 1 names them; the moves and the wiring use them in Phases 2 and 3): the faces Zorp's own gags pass through
+# (zero-g, sneeze, static-zap, bonk, hat-flip), and the tap reactions. Each ends on a positive face.
+CONTEXT_MAP['antic.gag'] = ('startled', 'deadpan', 'googly', 'cross-eyed', 'curious', 'determined', 'grin', 'laugh')
+CONTEXT_MAP['antic.tap'] = ('hyped', 'laugh', 'googly', 'cross-eyed', 'deadpan', 'grin', 'determined', 'startled', 'curious')
+# Antics Phase 2 (2026-12-11): the celebration moves and the AI helper's loop.
+CONTEXT_MAP['antic.cheer'] = ('nudge', 'double-take', 'jaw-drop', 'mischief', 'grin', 'smug', 'determined', 'hyped')
+CONTEXT_MAP['antic.ai'] = ('buffering', 'soft-smile')
+# The moves in static/js/zorp-antics.js: name -> (the context every face of its beats comes from, its reduced-motion face; '' =
+# skipped with reduced motion). The poses smoke pins the runtime to this table. Tap reactions also stay inside antic.tap.
+ANTIC_CLIPS = {
+    'double-take': ('antic.cheer', 'jaw-drop'), 'drumroll': ('antic.cheer', 'mischief'), 'robot-dance': ('antic.cheer', 'grin'),
+    'moonwalk': ('antic.cheer', 'grin'), 'spring-boing': ('antic.cheer', 'hyped'), 'zoom-by': ('antic.cheer', 'hyped'),
+    'zero-g': ('antic.gag', 'grin'), 'sneeze': ('antic.gag', 'grin'), 'static-zap': ('antic.gag', 'grin'), 'bonk': ('antic.gag', 'grin'),
+    'hat-flip': ('antic.gag', ''), 'giggle': ('antic.tap', 'laugh'), 'googly-shake': ('antic.tap', 'grin'),
+    'deadpan-stare': ('antic.tap', 'grin'), 'buffer': ('antic.ai', 'buffering'), 'buffer-done': ('antic.ai', 'soft-smile'),
+}
+TAP_CLIPS = ('spring-boing', 'giggle', 'googly-shake', 'bonk', 'deadpan-stare')
+FLIP_HATS = ('mortarboard', 'toque', 'beanie', 'crown')   # hats that come off; the quiff and the sprout are part of Zorp
+ANTIC_MAX_MS = 2000   # every move but the buffer loop, turns included
+# Antics Phase 3 (2026-12-11): the wiring in static/js/zorp-antics.js (scripts/test_zorp_antics_smoke.py pins the file to these).
+ANTIC_LIMITS = {'gag_wait_ms': 40_000, 'gag_gap_ms': 600_000, 'tap_ms': 1_500, 'tap_run_ms': 4_000}
+QUIET_PAGES = ('profile', 'topics_index')   # endpoints where gags may play (badges are a tab of the profile; '/' holds practice)
+GAG_CLIPS = ('zero-g', 'sneeze', 'static-zap', 'bonk', 'hat-flip')
+TAP_SMALL = ('spring-boing', 'giggle', 'googly-shake')   # any tap; bonk at the 5th on quiet pages, deadpan-stare at the 10th
+DANCES = ('dance', 'robot-dance', 'moonwalk')   # the lesson-complete dance, in turn
+ANSWER_RUN = {3: 'spring-boing', 5: 'zoom-by'}   # correct answers in a row (celebrate.js answerRun)
 GUIDE_LORE_STEPS = ('origin.home',)  # step ids in static/js/guide-catalog.js that may use a negative face (Phase 5 copy, for David's review)
 # Contexts where a negative preset is never allowed (docs/ZORP_EXPRESSIVENESS.md §5).
 BANNED_CONTEXTS_FOR_NEGATIVE = ('prompt.', 'react.', 'dismiss', 'idle', 'autoplay.', 'notification')
@@ -211,7 +259,7 @@ REACT_CLIPS = {
 }
 BIG_CLIPS = ('fist-pump', 'victory', 'flex', 'dance')
 BIG_GAP_MS = 7000
-REACT_FACES = {'lesson_complete': 'love'}   # the dance shows love (hearts) where its beats say laugh; never a trip
+REACT_FACES = {'lesson_complete': 'grin'}   # the dance shows grin where its beats say laugh; never a trip (antics sugar diet: was love)
 # Positive or neutral clips a server-rendered element may start with data-zorp-autoplay (zorp-triggers.js
 # keeps the same list; test_autoplay_allowlist_matches_runtime). No wobble, no oops, no dance trip, no sleep.
 AUTOPLAY_CLIPS = ('think', 'think-chin', 'shrug', 'peek', 'wave', 'nod', 'wink', 'float', 'hop', 'cheer', 'flex', 'side-point')
@@ -280,11 +328,12 @@ _SIDE_MOUTH = {
     'grin': 'side-grin', 'grin-tongue': 'side-grin', 'laugh': 'side-grin', 'blep': 'side-grin',
     'o': 'side-o', 'wow': 'side-o', 'sleepy': 'side-o',
     'flat': 'side-flat', 'wavy': 'side-wavy', 'frown-soft': 'side-frown',
+    'jaw': 'side-o', 'dot': 'side-o', 'sly': 'side-smile', 'tongue': 'side-grin',
     'talk-1': 'side-talk-1', 'talk-2': 'side-talk-2',
 }
 _SIDE_BROWS = {
     'soft': 'side', 'determined': 'side', 'knit': 'side', 'raised': 'side-up', 'skeptical': 'side-up',
-    'raised-l': 'none', 'worried': 'side-w',
+    'raised-l': 'none', 'worried': 'side-w', 'high': 'side-up', 'scheme': 'side-up',
 }
 _SIDE_CHEEKS = {'rosy': 'side-rosy', 'glow': 'side-glow', 'blush': 'side-blush'}
 _SIDE_MAP = {'eyes': _SIDE_EYES, 'mouth': _SIDE_MOUTH, 'brows': _SIDE_BROWS, 'cheeks': _SIDE_CHEEKS}
@@ -623,6 +672,18 @@ def validate():
                 assert context.startswith(NEGATIVE_ALLOWED), f'{context} may not use negative {face}'
             if context.startswith(BANNED_CONTEXTS_FOR_NEGATIVE):
                 assert VALENCE[face] != NEGATIVE, f'{context} uses negative {face}'
+    for face in GAG_ONLY:
+        assert face in PRESETS and VALENCE[face] != POSITIVE, face
+    for context, faces in CONTEXT_MAP.items():
+        for face in set(faces) & set(GAG_ONLY):
+            assert context.startswith(GAG_CONTEXTS), f'{context} may not use the gag-only face {face}'
+    for context in ('antic.gag', 'antic.tap', 'antic.cheer', 'antic.ai'):
+        assert any(VALENCE[f] == POSITIVE for f in CONTEXT_MAP[context]), f'{context} needs a positive face to end on'
+    for name, (context, reduced) in ANTIC_CLIPS.items():
+        assert context in CONTEXT_MAP and (reduced == '' or (reduced in CONTEXT_MAP[context] and reduced not in GAG_ONLY)), name
+    assert set(TAP_CLIPS) <= set(ANTIC_CLIPS)
+    assert set(GAG_CLIPS) | set(TAP_SMALL) | set(ANSWER_RUN.values()) | set(DANCES[1:]) <= set(ANTIC_CLIPS)
+    assert all(ANTIC_CLIPS[g][0] == 'antic.gag' for g in GAG_CLIPS) and set(TAP_SMALL) <= set(TAP_CLIPS)
     assert set(MATRIX_EYES) <= set(CHANNELS['eyes']) and set(MATRIX_MOUTHS) <= set(CHANNELS['mouth'])
     for fx_id in FX_FACE:
         assert fx_id in CHANNELS['fx'], fx_id

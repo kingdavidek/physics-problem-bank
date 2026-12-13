@@ -23,7 +23,7 @@
 
   // E8 Phase 5: which clips answer react(kind), from models/zorp_rig.py react_json() (test_react_plan_matches_runtime).
   /*REACT-BEGIN*/
-  var REACT = {"clips":{"correct":["cheer","hop","wave"],"wrong":["oops-encourage"],"streak":["fist-pump"],"first_correct":["victory"],"milestone":["flex","wave"],"lesson_complete":["dance"]},"big":["fist-pump","victory","flex","dance"],"gap":7000,"face":{"lesson_complete":"love"}};
+  var REACT = {"clips":{"correct":["cheer","hop","wave"],"wrong":["oops-encourage"],"streak":["fist-pump"],"first_correct":["victory"],"milestone":["flex","wave"],"lesson_complete":["dance"]},"big":["fist-pump","victory","flex","dance"],"gap":7000,"face":{"lesson_complete":"grin"}};
   /*REACT-END*/
 
   var EASE = { out: 'cubic-bezier(.2,.8,.2,1)', 'in': 'cubic-bezier(.6,0,.9,.4)', overshoot: 'cubic-bezier(.34,1.56,.64,1)', io: 'ease-in-out' };
@@ -359,7 +359,7 @@
     // arm shapes return with stop() (rt undo list).
     function start(inst, spd, opts, c) {
       var list = listFor(c, opts);
-      var map = opts && opts.map || {};   // react(): { laugh: 'love' } shows the lesson-complete dance with love, never a trip
+      var map = opts && opts.map || {};   // react(): { laugh: 'grin' } shows the lesson-complete dance with grin, never a trip
       var total = (span(list) + TAIL) / spd;
       var t = 0;
       var expr = '';
@@ -449,10 +449,10 @@
       { pose: 'stand', expr: 'soft-smile', ms: 240, ease: 'out' }] }));
     // wave (readability pass 2026-10-02, about 1.1 s): replaces the legacy stub-arm wave (still in zorp-motion.js as the fallback
     // when this file is missing): the long arm rises beside the head in the front layer and swings between two angles three
-    // times, a slight lean and head tilt, happy face, back to stand.
+    // times, a slight lean and head tilt, grin, back to stand.
     function swing(pose) { return { pose: pose, ms: 105, ease: 'io' }; }
     add('wave', beatClip({ reduced: 'milestone', beats: [
-      { pose: 'wave-lo', cue: 'tada', expr: 'happy', y: -1, ms: 170, ease: 'out', aease: 'overshoot' },
+      { pose: 'wave-lo', cue: 'tada', expr: 'grin', y: -1, ms: 170, ease: 'out', aease: 'overshoot' },
       swing('wave-hi'), swing('wave-lo'), swing('wave-hi'), swing('wave-lo'), swing('wave-hi'), swing('wave-lo'),
       { pose: 'stand', ms: 220, ease: 'out' }] }));
     add('bow', beatClip({ reduced: 'bashful', view: 'side', beats: [
@@ -569,6 +569,7 @@
     pb.pose = pose;
     pb.hasPose = function (name) { return !!poseRow(name); };
     pb.compileBeats = compileBeats;
+    pb.beatClip = beatClip;   // zorp-antics.js
     pb.clipInfo = function (name) {
       var c = rt.own(CL, name) ? CL[name] : null;
       return c ? { dur: c.dur, beats: c.beats || null, trip: c.trip || null, view: c.view || '', face: c.face || '', reducedFace: c.reducedFace || '', tail: TAIL } : null;

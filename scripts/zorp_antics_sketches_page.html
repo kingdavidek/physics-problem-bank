@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zorp antics sketches</title>
+<meta name="claude:search" content="Zorp mascot antics sketches: ten new faces, twelve new moves, tap reactions, the sugar diet and decisions Z1 to Z7, with a pick list">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand-50: #eff8ff; --brand-400: #4aabec; --brand-500: #1a86d4; --brand-700: #0e5389;
+  --ink-800: #1c2430; --ink-400: #94a3b8; --streak-300: #fcd34d; --streak-400: #fbbf24;
+  --xp-400: #a78bfa; --xp-500: #8b5cf6; --xp-700: #6d28d9;
+  --paper: #ffffff; --card: #ffffff; --text: #14202e; --muted: #5b6b7e; --line: rgba(20, 32, 46, .14);
+  --grid: rgba(26, 134, 212, .07); --pink: #e0336f; --pink-soft: #ffe3ee; --blue: #1a86d4; --blue-soft: #e6f3fd;
+  --shadow: 4px 4px 0 rgba(20, 32, 46, .07);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink-800: #f1f5f9; --ink-400: #64748b; --brand-50: #10283c;
+    --paper: #0e141c; --card: #151e29; --text: #e8eef5; --muted: #9fb0c3; --line: rgba(232, 238, 245, .14);
+    --grid: rgba(74, 171, 236, .07); --pink: #ff6b9d; --pink-soft: #3a1626; --blue: #4aabec; --blue-soft: #10283c;
+    --shadow: 4px 4px 0 rgba(0, 0, 0, .35);
+  }
+}
+:root[data-theme="dark"] {
+  --ink-800: #f1f5f9; --ink-400: #64748b; --brand-50: #10283c;
+  --paper: #0e141c; --card: #151e29; --text: #e8eef5; --muted: #9fb0c3; --line: rgba(232, 238, 245, .14);
+  --grid: rgba(74, 171, 236, .07); --pink: #ff6b9d; --pink-soft: #3a1626; --blue: #4aabec; --blue-soft: #10283c;
+  --shadow: 4px 4px 0 rgba(0, 0, 0, .35);
+}
+/* the app's own Zorp styles (static/css/motion.css), unchanged */
+@@MOTION@@
+/* still sketches: nothing moves on this sheet */
+.buddy-mascot, .buddy-mascot * { animation: none !important; transition: none !important; }
+
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body {
+  margin: 0; color: var(--text); background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font: 16px/1.5 Nunito, system-ui, sans-serif;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 120px; }
+h1, h2, h3, legend { font-family: Fredoka, Nunito, system-ui, sans-serif; font-weight: 600; letter-spacing: .01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.05; margin: 0 0 10px; }
+h1 em { font-style: normal; color: var(--pink); }
+h2 { font-size: 1.7rem; margin: 0 0 4px; }
+h3 { font-size: 1.15rem; margin: 10px 0 4px; }
+p { margin: 0 0 8px; }
+.lede { max-width: 46rem; font-size: 1.08rem; color: var(--muted); }
+.lede b { color: var(--text); }
+section { margin-top: 48px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.sec-head p { color: var(--muted); margin: 0; }
+.id {
+  display: inline-block; min-width: 2.1em; padding: 1px 7px; margin-right: 4px; border-radius: 999px;
+  background: var(--pink-soft); color: var(--pink); font: 700 .78rem/1.5 Nunito, sans-serif; text-align: center; vertical-align: 2px;
+}
+svg.buddy-mascot { display: block; width: 100%; height: auto; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 22px 0 6px; }
+.hero .h { display: flex; flex-direction: column; align-items: center; }
+.hero .h small { font-size: .72rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+@media (max-width: 720px) { .hero { grid-template-columns: repeat(5, 1fr); } }
+.how { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.how span { background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: .9rem; }
+.how b { color: var(--pink); }
+
+/* face cards */
+.faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 16px; }
+.card, .move, .tap, .sugar, fieldset, .picks {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+}
+.card { padding: 14px 16px 14px; display: flex; flex-direction: column; }
+.card p { font-size: .95rem; }
+.card .where { color: var(--muted); font-size: .88rem; }
+.art { display: grid; grid-template-columns: 1fr 44px 64px; align-items: end; gap: 8px; }
+.art .big { max-width: 124px; }
+.art .sm { width: 40px; }
+.art .was { opacity: .62; text-align: center; }
+.art .was small { display: block; font-size: .7rem; line-height: 1.2; color: var(--muted); font-weight: 700; }
+.pk { margin-top: auto; padding-top: 10px; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .92rem; cursor: pointer; }
+.pk input { width: 18px; height: 18px; accent-color: var(--pink); }
+.card.off, .move.off { opacity: .5; }
+.card.off .pk, .move.off .pk { opacity: 1; }
+
+/* moves */
+.moves { display: grid; gap: 16px; }
+.move { padding: 14px 16px; }
+.move header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.move header h3 { margin: 0; }
+.move header p { margin: 0; color: var(--muted); font-size: .9rem; flex: 1 1 260px; }
+.move header .pk { margin: 0; padding: 0; }
+.strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 10px; counter-reset: fr; }
+.strip figure { margin: 0; background: var(--blue-soft); border-radius: 12px; padding: 6px 6px 8px; position: relative; counter-increment: fr; }
+.strip figure::before {
+  content: counter(fr); position: absolute; top: 6px; left: 8px; font: 700 .72rem/1 Nunito, sans-serif; color: var(--blue);
+}
+.strip figcaption { font-size: .8rem; line-height: 1.25; text-align: center; font-weight: 700; margin-top: 2px; }
+
+/* taps */
+.taps { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.tap { margin: 0; padding: 10px 12px 12px; position: relative; }
+.tap svg { max-width: 150px; margin: 0 auto; }
+.tap figcaption { font-weight: 700; font-size: .9rem; text-align: center; }
+.bubble {
+  position: absolute; top: 8px; right: 8px; max-width: 9.5em; background: var(--text); color: var(--paper);
+  font: 700 .78rem/1.25 Nunito, sans-serif; padding: 6px 9px; border-radius: 12px 12px 2px 12px;
+}
+
+/* sugar table */
+.sugar { overflow-x: auto; padding: 6px 4px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: .95rem; }
+thead th { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 1rem; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+.mini { display: block; width: 52px; margin-bottom: 2px; }
+td:nth-child(2) { color: var(--muted); }
+
+/* effects swatches */
+.fxs { display: flex; flex-wrap: wrap; gap: 10px; }
+.fxs figure { margin: 0; width: 110px; text-align: center; font-weight: 700; font-size: .82rem; }
+.fxs svg { width: 100%; height: auto; display: block; background: var(--blue-soft); border-radius: 12px; }
+
+/* decisions */
+.decisions { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+fieldset { margin: 0; padding: 12px 16px 14px; }
+legend { padding: 0 4px; font-size: 1.05rem; float: left; width: 100%; margin-bottom: 6px; }
+fieldset label { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; cursor: pointer; clear: both; font-size: .95rem; }
+fieldset input { margin-top: 4px; accent-color: var(--pink); }
+fieldset em { font-style: normal; font-size: .75rem; font-weight: 800; color: var(--blue); background: var(--blue-soft); padding: 0 6px; border-radius: 999px; margin-left: 4px; white-space: nowrap; }
+
+/* picks */
+.picks { padding: 16px; }
+.picks textarea { width: 100%; font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px; }
+#notes { font: 15px/1.45 Nunito, sans-serif; min-height: 70px; }
+.picks label { display: block; font-weight: 800; margin: 12px 0 6px; }
+.bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; width: min(680px, calc(100% - 24px));
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-radius: 999px;
+  background: var(--text); color: var(--paper); box-shadow: 0 8px 24px rgba(0, 0, 0, .2); font-weight: 700; font-size: .92rem;
+}
+.bar span { flex: 1; }
+button { font: 800 .95rem Nunito, sans-serif; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; background: var(--pink); color: #fff; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.small { font-size: .85rem; color: var(--muted); }
+footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Zorp, but <em>a bit wackier</em></h1>
+  <p class="lede">Phase 0 of the plan: still sketches of the <b>10 new faces</b> and the key frames of the <b>12 new moves</b>, each beside the face Zorp uses today. Every Zorp here is drawn by the app's own rig, so sizes, colours and dark mode are what you would get. Nothing in the app has changed yet.</p>
+  <div class="hero">@@HERO@@</div>
+  <div class="how"><span><b>1</b> Untick anything not worth building</span><span><b>2</b> Choose Z1 to Z7</span><span><b>3</b> Copy your picks and paste them to Claude</span></div>
+</header>
+
+<section id="faces">
+  <div class="sec-head"><h2>New faces</h2><p>Big, at the app's small size, and the nearest face today (faded).</p></div>
+  <div class="faces">@@FACES@@</div>
+</section>
+
+<section id="moves">
+  <div class="sec-head"><h2>New moves</h2><p>Key frames, left to right. With reduced motion each move becomes one still face.</p></div>
+  <div class="moves">@@MOVES@@</div>
+</section>
+
+<section id="taps">
+  <div class="sec-head"><h2>Tap reactions</h2><p>Only if Z3 is yes. One reaction per tap, at most one every 1.5 s, building up as the taps keep coming.</p></div>
+  <div class="taps">@@TAPS@@</div>
+</section>
+
+<section id="sugar">
+  <div class="sec-head"><h2>The sugar diet</h2><p>Only if Z2 is (a). The sweet faces stay, but move to the biggest moments.</p></div>
+  <div class="sugar"><table>
+    <thead><tr><th scope="col">Moment</th><th scope="col">Today</th><th scope="col">Proposed</th><th scope="col">Why</th></tr></thead>
+    <tbody>@@SUGAR@@</tbody>
+  </table></div>
+</section>
+
+<section id="decisions">
+  <div class="sec-head"><h2>Decisions</h2><p>The recommended option is chosen for you; change any you disagree with.</p></div>
+  <div class="decisions">@@DECISIONS@@</div>
+</section>
+
+<section id="picks">
+  <div class="sec-head"><h2>Your picks</h2><p>This text updates as you tick and choose. Copy it and paste it into the chat.</p></div>
+  <div class="picks">
+    <label for="notes">Anything else? (optional)</label>
+    <textarea id="notes" placeholder="e.g. the moonwalk should be faster; drop the sneeze spray"></textarea>
+    <label for="out">What will be sent</label>
+    <textarea id="out" rows="14" readonly></textarea>
+    <p style="margin-top:10px"><button type="button" id="copy2">Copy my picks</button> <span class="small" id="status2" aria-live="polite"></span></p>
+  </div>
+</section>
+<footer>Drawn by scripts/zorp_antics_sketches.py from the app's rig (partials/buddy.html). Plan: “Zorp: more expressions and movements”, Phase 0.</footer>
+</main>
+
+<div class="bar" role="region" aria-label="Pick summary">
+  <span id="count">Building 10 of 10 faces and 12 of 12 moves</span>
+  <button type="button" id="copy">Copy my picks</button>
+</div>
+
+<script>
+(function () {
+  var KEY = 'zorp-antics-picks-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-pick]'));
+  var radios = Array.prototype.slice.call(document.querySelectorAll('fieldset input[type=radio]'));
+  var notes = document.getElementById('notes');
+  var out = document.getElementById('out');
+
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s) return;
+      boxes.forEach(function (b) { if (b.dataset.pick in (s.p || {})) b.checked = !!s.p[b.dataset.pick]; });
+      radios.forEach(function (r) { if (s.z && s.z[r.name]) r.checked = (s.z[r.name] === r.value); });
+      if (typeof s.n === 'string') notes.value = s.n;
+    } catch (e) { /* storage unavailable: start fresh */ }
+  }
+  function save() {
+    try {
+      var p = {}, z = {};
+      boxes.forEach(function (b) { p[b.dataset.pick] = b.checked; });
+      radios.forEach(function (r) { if (r.checked) z[r.name] = r.value; });
+      localStorage.setItem(KEY, JSON.stringify({ p: p, z: z, n: notes.value }));
+    } catch (e) { /* not kept between visits; fine */ }
+  }
+  function label(b) { return b.parentNode.textContent.replace(/^\s*Build\s*/, '').trim(); }
+  function list(prefix) {
+    var yes = [], no = [];
+    boxes.forEach(function (b) {
+      if (b.dataset.pick.charAt(0) !== prefix) return;
+      (b.checked ? yes : no).push(b.dataset.pick + ' ' + label(b));
+    });
+    return { yes: yes, no: no };
+  }
+  function render() {
+    var f = list('F'), m = list('M');
+    boxes.forEach(function (b) {
+      var c = b.closest('.card, .move');
+      if (c) c.classList.toggle('off', !b.checked);
+    });
+    var lines = ['Zorp antics, Phase 0 picks', ''];
+    lines.push('Faces to build (' + f.yes.length + '): ' + (f.yes.join(', ') || 'none'));
+    if (f.no.length) lines.push('Faces to skip: ' + f.no.join(', '));
+    lines.push('Moves to build (' + m.yes.length + '): ' + (m.yes.join(', ') || 'none'));
+    if (m.no.length) lines.push('Moves to skip: ' + m.no.join(', '));
+    lines.push('');
+    Array.prototype.forEach.call(document.querySelectorAll('fieldset'), function (fs) {
+      var r = fs.querySelector('input:checked');
+      var q = fs.querySelector('legend').textContent.trim();
+      var a = r ? r.parentNode.textContent.replace('recommended', '').trim() : 'no answer';
+      lines.push(q + ': ' + a);
+    });
+    if (notes.value.trim()) { lines.push(''); lines.push('Notes: ' + notes.value.trim()); }
+    out.value = lines.join('\n');
+    document.getElementById('count').textContent =
+      'Building ' + f.yes.length + ' of ' + (f.yes.length + f.no.length) + ' faces and ' +
+      m.yes.length + ' of ' + (m.yes.length + m.no.length) + ' moves';
+  }
+  function copy(statusId) {
+    render();
+    var done = function (msg) {
+      var s = document.getElementById(statusId);
+      if (s) s.textContent = msg;
+      var b = document.getElementById('copy');
+      b.textContent = msg === 'Copied' ? 'Copied' : 'Copy my picks';
+      setTimeout(function () { b.textContent = 'Copy my picks'; }, 1800);
+    };
+    var fallback = function () {
+      out.focus(); out.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      done(ok ? 'Copied' : 'Selected: press Ctrl+C (or Cmd+C) to copy');
+      if (!ok) document.getElementById('picks').scrollIntoView({ behavior: 'smooth' });
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value).then(function () { done('Copied'); }, fallback);
+    } else { fallback(); }
+  }
+  load(); render();
+  document.addEventListener('change', function () { save(); render(); });
+  notes.addEventListener('input', function () { save(); render(); });
+  document.getElementById('copy').addEventListener('click', function () { copy('status2'); });
+  document.getElementById('copy2').addEventListener('click', function () { copy('status2'); });
+})();
+</script>
+</body>
+</html>

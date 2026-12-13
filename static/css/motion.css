@@ -59,7 +59,9 @@ html[data-motion="off"] .buddy-mascot.is-zorp-idle .buddy-antenna--r { animation
 html[data-motion="reduced"] .buddy-body.is-zorp-pulse .buddy-body-shape,
 html[data-motion="off"] .buddy-body.is-zorp-pulse .buddy-body-shape { animation: zorp-pulse 300ms ease-out 1; }
 html[data-motion="reduced"] .buddy-mascot [class*="zorp-slot--fx"] *,
-html[data-motion="off"] .buddy-mascot [class*="zorp-slot--fx"] * { animation: none; }
+html[data-motion="off"] .buddy-mascot [class*="zorp-slot--fx"] *,
+html[data-motion="reduced"] .buddy-mascot .zorp-rg,
+html[data-motion="off"] .buddy-mascot .zorp-rg { animation: none; }
 
 /* E7 Phase 1.5: automatic-only live-buddy cosmetics (docs/MASCOT_MOTION_AND_ONBOARDING.md, Phase 1.5).
    Selected server-side by models/zorp_kit.py live_look(); no pupil-facing picker.
@@ -84,11 +86,12 @@ html[data-motion="off"] .buddy-mascot [class*="zorp-slot--fx"] * { animation: no
 :root[data-theme="dark"] .buddy-mascot { --zorp-glow: #f9a8d4; }
 /* E8 Phase 2: slots that swap with a short WAAPI squeeze/pop/fade (zorp-motion.js) pivot on their own centre.
    E9 Phase 1: so does the temporary talk-mouth group (zorp-talk.js), which copies the mouth slot's view placement. */
-.zorp-slot--cheeks, .zorp-slot--brows, .zorp-slot--mouth, .zorp-slot--talk, .buddy-eye, .zorp-sp, .zorp-z, .zorp-h, .zorp-gl, .zorp-dr, .zorp-pp { transform-box: fill-box; transform-origin: 50% 50%; }
+.zorp-slot--cheeks, .zorp-slot--brows, .zorp-slot--mouth, .zorp-slot--talk, .buddy-eye, .zorp-sp, .zorp-z, .zorp-h, .zorp-gl, .zorp-dr, .zorp-pp, .zorp-rg { transform-box: fill-box; transform-origin: 50% 50%; }
 .zorp-pp { transform-origin: 50% 100%; }
 .zorp-orb { transform-box: view-box; transform-origin: 32px 10px; }
 .zk { fill: none; stroke: var(--ink-800); stroke-linecap: round; }
 .zf { fill: var(--ink-800); }
+.zw { fill: var(--brand-50); stroke: var(--ink-800); stroke-width: 1.2; }
 /* E8 Phase 4: arm shapes (limb stroke) and hand nubs; drawn from the shoulder, see partials/zorp_parts.html arm. */
 .zl { fill: none; stroke: var(--zorp-limb, var(--brand-700)); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .zn { fill: var(--zorp-limb, var(--brand-700)); }
@@ -109,6 +112,8 @@ html[data-motion="off"] .buddy-mascot [class*="zorp-slot--fx"] * { animation: no
     .buddy-mascot .zorp-dr { animation: zorp-drop 0.5s ease-out 1; }
     .buddy-mascot .zorp-pp { animation: zorp-pop 0.3s ease-out 1; }
     .buddy-mascot .zorp-orb { animation: zorp-orbit 2.4s linear infinite; }
+    /* antics: the buffering eyes turn like a loading ring (rotation only, no brightness change) */
+    .buddy-mascot .zorp-rg { animation: zorp-orbit 1.6s linear infinite; }
 }
 @keyframes zorp-twinkle {
     0%, 100% { opacity: 1; transform: scale(1); }

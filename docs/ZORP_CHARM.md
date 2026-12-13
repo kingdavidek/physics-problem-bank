@@ -109,12 +109,20 @@ Measured from the files with `wc -c`, and for templates by rendering through Jin
 | `zorp-poses.js` | 30,185 | 33,200, raised to **36,500 on 2026-10-04 in Phase 2** (measured 35,531 B, need plus about 3 percent; 35,909 B after the Phase 2 review, headroom 591 B for the Phase 4 cue hooks; soft-body tracks about 1.4 KB, `cheer`/`hop` beat clips about 0.9 KB, cue hooks about 0.3 KB in Phase 4) | `POSES_JS_MAX_BYTES` | 30,185 | 30,185 | 35,909 | 35,909 | 36,448 | 36,448 |
 | `zorp-talk.js` (new) | n/a | **10,500**, raised from 9,000 on 2026-10-12 in the final audit (A3: the hush when the motion level drops mid-talk; measured 9,550 B, need plus about 10 percent). Earlier: raised from 7,000 on 2026-10-04 in Phase 1 (estimate was 5.5 KB; measured 8,298 B, need plus about 9 percent; 8,662 B after the review fix) | `TALK_JS_MAX_BYTES` (new, `test_zorp_charm_smoke.py`) | n/a | 8,662 | 8,662 | 8,662 | 8,982 | 8,982 |
 | `sound.js` | 3,557 | **13,600**, raised from 9,900 on 2026-11-13 for the celebration sounds (`play`, `prepare`, the library loader, the tap carried across a page, the late guard; measured 12,418 B; `docs/CELEBRATION_SOUNDS_PLAN.md` 7); before that 9,900, raised from 7,000 on 2026-10-06 in Phase 4 (estimate was 5.6 KB; measured 9,364 B after the review fixes (8,971 B as built), headroom 536 B; the estimate did not allow for the gate, the arbiter, the cue bus, `stopAll`, the blips and the unlock hooks) | `SOUND_JS_MAX_BYTES` (new) | 3,557 | 3,557 | 3,557 | 3,557 | 9,364 | 9,364 |
-| Parts library | 16,562 | 18,200 (talk mouths add about 600 B; raise only with a ledger entry) | `PARTS_LIBRARY_MAX_BYTES` | 16,562 | 17,409 | 17,409 | 17,409 | 17,409 | 17,409 |
-| Rig island | 5,362 | 6,000 (talk side map adds about 40 B) | `RIG_JSON_MAX_BYTES` | 5,362 | 5,454 | 5,454 | 5,454 | 5,454 | 5,454 |
+| Parts library | 16,562 | 18,200 (talk mouths add about 600 B; raise only with a ledger entry), raised to **22,800 on 2026-12-11** for the antics faces | `PARTS_LIBRARY_MAX_BYTES` | 16,562 | 17,409 | 17,409 | 17,409 | 17,409 | 17,409 |
+| Rig island | 5,362 | 6,000 (talk side map adds about 40 B), raised to **7,100 on 2026-12-11** for the antics presets | `RIG_JSON_MAX_BYTES` | 5,362 | 5,454 | 5,454 | 5,454 | 5,454 | 5,454 |
 | Default instance | 3,036 B / 50 el. | 4,500 / 70 (ride wrapper and belly add about 120 B, 2 el.) | `INSTANCE_DEFAULT_MAX_BYTES`, `INSTANCE_MAX_ELEMENTS` | 3,036 B / 50 el. | 3,036 B / 50 el. | 3,067 B / 51 el. | 3,067 B / 51 el. | 3,067 B / 51 el. | 3,067 B / 51 el. |
-| Page mascot | 31,137 | 36,000 / 6,000 gzip | `PAGE_MASCOT_MAX_BYTES`, `_GZIP` | 31,137 / 5,096 gzip | 32,076 / 5,255 gzip | 32,169 / 5,263 gzip | 32,169 / 5,263 gzip | 32,169 / 5,263 gzip | 32,169 / 5,263 gzip |
+| Page mascot | 31,137 | 36,000 / 6,000 gzip, raised to **40,100 / 6,650 on 2026-12-11** for the antics parts and presets | `PAGE_MASCOT_MAX_BYTES`, `_GZIP` | 31,137 / 5,096 gzip | 32,076 / 5,255 gzip | 32,169 / 5,263 gzip | 32,169 / 5,263 gzip | 32,169 / 5,263 gzip | 32,169 / 5,263 gzip |
 | `motion.css` | 9,170 | 12,000 (adds about 450 B: talk and ride pivots, `.zorp-sr`, belly origin) | `MOTION_CSS_BUDGET_BYTES` | 9,170 | 9,304 | 9,304 | 9,304 | 9,304 | 9,304 |
 | CSS tree / core | 236,921 / 211,929 | 246,000 / 216,000 (unchanged; core headroom 4,071 B covers the about 600 B E9 needs) | `test_u8_a11y_smoke.py:67`, `:99` | 236,921 / 211,929 | 237,055 / 212,063 | 237,055 / 212,063 | 237,078 / 212,086 | 237,078 / 212,086 | 237,078 / 212,086 |
+
+**Measured (Zorp antics Phase 4, 2026-12-11; checks and docs):** no script or style changed size except the copy pass: `guide-catalog.js` 9,709 B, `guide.js` 51,406 B and `moments.js` 44,262 B (no caps). Final antics figures: `zorp-antics.js` 16,925 of 18,700, `zorp-poses.js` 36,489 of 36,500, `zorp-motion.js` 54,120 of 56,000, `zorp-around.js` 9,152 of 10,100, `sound.js` 12,642 of 13,600, parts library 20,729 of 22,800, rig island 6,420 of 7,100, page mascot 36,455 of 40,100 (6,042 of 6,650 gzip), `motion.css` 9,663 of 12,000, CSS tree 308,028 of 308,200 and core 217,434 of 217,600.
+
+**Measured (Zorp antics Phase 3, 2026-12-11):** `zorp-antics.js` 16,925 B, cap **raised 12,000 -> 18,700** (the wiring: react plan, taps, quiet-page gags, the tap line; need plus about 10 percent; `scripts/test_zorp_antics_smoke.py`), now loaded with the other Zorp files in `base.html`. `zorp-motion.js` 54,120 B of 56,000 (+6 B: the react hook gets the caller's options). `zorp-around.js` 9,152 B, cap **raised 8,600 -> 10,100** in `scripts/test_zorp_around_smoke.py` (the results drumroll and double-take, the buffering wait). `celebrate.js` 15,741 B (the answer run; no cap). Nothing else capped changed.
+
+**Measured (Zorp antics Phase 2, 2026-12-11):** new file `zorp-antics.js` 11,117 B of its own cap **12,000** (the plan's figure; pinned in `scripts/test_zorp_antics_smoke.py`; loaded on the styleguide only until Phase 3). `zorp-poses.js` 36,489 B of 36,500 (+48 B: `pb.beatClip`, the hand-over to zorp-antics.js; headroom 11 B, so any Phase 3 change there needs a dated raise). `sound.js` 12,642 B of 13,600 (+224 B: the `beep` and `boing` cues, Z6). Nothing else capped changed.
+
+**Measured (Zorp antics Phase 1, 2026-12-11; plan "Zorp: more expressions and movements"):** the ten new faces add 21 parts (eye whites, loading rings, jaw, sly grin, tongue, brows, interrobang, speed lines, sparks, dust) and ten presets. Parts library 20,729 B (+3,320 B; the plan guessed about 2 KB), cap **22,800** (need plus about 10 percent). Rig island 6,420 B with tags (+966 B: the presets and their names in the guide lists), cap **7,100**. Page mascot 36,455 B and 6,042 B gzip, caps **40,100 / 6,650**. `motion.css` 9,663 B of 12,000 (+359 B: `.zw` and the turning `.zorp-rg`), so the CSS tree and core caps rise by 400 B each, to **308,200 / 217,600** (tree 308,028, core 217,434; `test_u8_a11y_smoke.py`, `test_zorp_charm_smoke.py`, `test_gcse_maths_hints_ladder_smoke.py`). `zorp-poses.js` 36,441 B (-7 B: the wave and the lesson-complete dance show grin). Nothing else capped changed.
 
 **Measured (Phase 1, 2026-10-04, after the review fixes):** `zorp-talk.js` 8,662 B of 9,000 (8,298 B as built; the review added the open-mouth swap handler and shortened the header comment) (new; the cap was raised from the 7,000 estimate by a dated entry, because the plan's 5.5 KB estimate did not allow for the plan fitter, the open-base closed frame, the off-screen observer and the hush paths; comments were stripped to the minimum first). `zorp-motion.js` 53,658 B of 56,000 (+252 B: the `talking` idle gate, two talk hooks in `setView` and `turnRun`, and the mouth-swap hook in `drawChannels`). Parts library 17,409 B of 18,200 (+847 B for the four talk mouths; the plan expected about 17,200, so no raise). Rig island 5,454 of 6,000 (+92 B: the talk side map). `motion.css` 9,304 of 12,000 (+134 B). Default instance unchanged (3,036 B, 50 elements). Page mascot 32,076 B of 36,000, 5,255 B gzip of 6,000. CSS tree 237,055 of 246,000, core 212,063 of 216,000 (headroom 3,937 B). `zorp-poses.js` and `sound.js` unchanged. Also recorded, no cap: `guide.js` 25,736 B, `study-buddy.js` 13,959 B, `welcome.js` 4,846 B, `styleguide.js` 20,602 B.
 
@@ -879,6 +887,7 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `models/story.py` | System | 8: 6 bubble detail labels, 2 empty states |
 | `static/js/wardrobe.js` | Zorp | 2: 2 reward lines |
 | `models/zorp_wardrobe.py` | Zorp | 19: 19 button labels |
+| `static/js/zorp-antics.js` | Zorp | 1: 1 corner message |
 | `models/badge_shelf.py` | System | 71: 44 reward lines, 8 button labels, 19 headings |
 | `models/progress_bits.py` | System | 22: 8 reward lines, 11 bubble detail labels, 3 headings |
 | `static/js/guide.js` | Zorp | 13: 3 reward lines, 4 button labels, 6 headings |
@@ -915,8 +924,8 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 
 **Status (the lint is enforcing since Phase 3; the numbers below are limits that now hold):**
 
-- Zorp lines: 281. Flesch-Kincaid grade: mean 2.9 (limit 5), pooled 2.5, highest 10.7; highest among lines of 8 words or more 7.6 (limit 8, D11).
-- Lines with a "!": 1 of 281 (0%; limit 25%).
+- Zorp lines: 282. Flesch-Kincaid grade: mean 2.9 (limit 5), pooled 2.5, highest 10.7; highest among lines of 8 words or more 7.6 (limit 8, D11).
+- Lines with a "!": 1 of 282 (0%; limit 25%).
 - Guide line: longest 97 characters (limit 100), 0 over.
 - Reward line: longest 80 characters (limit 80), 0 over.
 - Corner message: longest 90 characters (limit 100), 0 over.
@@ -1003,9 +1012,9 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `static/js/guide-catalog.js:240` | Zorp | Button label | 7 |  | Not now |
 | `static/js/guide-catalog.js:248` | Zorp | Reward line | 16 | 1.3 | You earned this. |
 | `static/js/guide-catalog.js:249` | Zorp | Button label | 5 |  | Close |
-| `static/js/guide-catalog.js:255` | Zorp | Reward line | 41 | -0.7 | 7-day streak. Nice work keeping it going. |
+| `static/js/guide-catalog.js:255` | Zorp | Reward line | 51 | 0.0 | 7-day streak. I’ve written it in my logbook. Twice. |
 | `static/js/guide-catalog.js:256` | Zorp | Button label | 5 |  | Close |
-| `static/js/guide-catalog.js:262` | Zorp | Reward line | 46 | -0.8 | 30-day streak. That’s a great run of practice. |
+| `static/js/guide-catalog.js:262` | Zorp | Reward line | 46 | 4.3 | 30-day streak. Even my antennae are impressed. |
 | `static/js/guide-catalog.js:263` | Zorp | Button label | 5 |  | Close |
 | `static/js/guide-catalog.js:271` | Zorp | Reward line | 24 | 4.7 | 100-day streak. Amazing. |
 | `static/js/guide-catalog.js:271` | Zorp | Reward line | 51 | 1.7 | I’m a little teary, in the happiest way. Well done. |
@@ -1014,7 +1023,7 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `static/js/guide-catalog.js:280` | Zorp | Reward line | 55 | 1.9 | Nice. I’ll celebrate this first one, then stay quieter. |
 | `static/js/guide-catalog.js:281` | Zorp | Button label | 5 |  | Close |
 | `static/js/guide-catalog.js:288` | Zorp | Heading | 15 |  | Lesson complete |
-| `static/js/guide-catalog.js:289` | Zorp | Reward line | 46 | 0.7 | Well done. Practise or quiz when you’re ready. |
+| `static/js/guide-catalog.js:289` | Zorp | Reward line | 79 | 1.4 | Lesson done. That calls for a little dance. Practise or quiz when you’re ready. |
 | `static/js/guide-catalog.js:290` | Zorp | Button label | 5 |  | Close |
 | `static/js/stage-catalog.js:20` | Zorp | Heading | 7 |  | Arrival |
 | `static/js/stage-catalog.js:26` | Zorp | Guide line | 70 | 3.2 | Hi, I’m Zorp. I’m a maths and physics bot from a planet called Novara. |
@@ -1257,7 +1266,7 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `static/js/moments.js:29` | Zorp | Reward line | 36 | 2.2 | 7 out of 10. Every answer was right. |
 | `static/js/moments.js:30` | Zorp | Heading | 15 |  | Lesson complete |
 | `static/js/moments.js:31` | Zorp | Reward line | 57 | 4.1 | You finished every quick check in this lesson. Well done. |
-| `static/js/moments.js:32` | Zorp | Reward line | 28 | 5.2 | That is another lesson done. |
+| `static/js/moments.js:32` | Zorp | Reward line | 46 | 5.1 | Another lesson done. My logbook is filling up. |
 | `static/js/moments.js:33` | Zorp | Reward line | 19 | 1.3 | New badge: {title}. |
 | `static/js/moments.js:34` | Zorp | Reward line | 22 | -1.8 | Got there with a hint. |
 | `static/js/moments.js:35` | Zorp | Reward line | 36 | 0.6 | 7 out of 10. Retry the 3 you missed? |
@@ -1283,7 +1292,7 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `static/js/moments.js:56` | Zorp | Reward line | 23 | 3.7 | 37 new badges: {title}. |
 | `static/js/moments.js:57` | Zorp | Reward line | 5 | -3.4 |  and  |
 | `static/js/moments.js:58` | Zorp | Reward line | 44 | 0.9 | You’re back. Your streak starts again today. |
-| `static/js/moments.js:59` | Zorp | Reward line | 35 | -0.7 | You’re back. Good to see you again. |
+| `static/js/moments.js:59` | Zorp | Reward line | 35 | -2.4 | You’re back. I kept your seat warm. |
 | `static/js/moments.js:60` | Zorp | Reward line | 63 | 3.5 | You already earned a badge: {title}. It is on your profile now. |
 | `static/js/moments.js:61` | Zorp | Reward line | 59 | 3.7 | You already earned 37 badges. They are on your profile now. |
 | `static/js/moments.js:62` | Zorp | Reward line | 26 | -1.4 | Show these as a small card |
@@ -1429,6 +1438,7 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `models/zorp_wardrobe.py` | Zorp | Button label | 6 |  | Sprout |
 | `models/zorp_wardrobe.py` | Zorp | Button label | 8 |  | No shoes |
 | `models/zorp_wardrobe.py` | Zorp | Button label | 8 |  | Sneakers |
+| `static/js/zorp-antics.js:182` | Zorp | Corner message | 28 | 0.5 | I’m a bot, but that tickles. |
 | `models/badge_shelf.py:36` | System | Heading | 7 |  | Lessons |
 | `models/badge_shelf.py:37` | System | Heading | 7 |  | Quizzes |
 | `models/badge_shelf.py:38` | System | Heading | 10 |  | Full marks |
@@ -1523,7 +1533,7 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `models/progress_bits.py:38` | System | Bubble detail label | 13 |  | No streak yet |
 | `models/progress_bits.py:39` | System | Bubble detail label | 6 |  | (done) |
 | `static/js/guide.js:547` | Zorp | Reward line | 16 | 1.3 | You earned this. |
-| `static/js/guide.js:563` | Zorp | Reward line | 41 | -0.7 | {n}-day streak. Nice work keeping it going. |
+| `static/js/guide.js:563` | Zorp | Reward line | 51 | 0.0 | {n}-day streak. I’ve written it in my logbook. Twice. |
 | `static/js/guide.js:580` | Zorp | Reward line | 10 | -3.0 | Well done. |
 | `static/js/guide.js:515` | Zorp | Heading | 9 |  | New badge |
 | `static/js/guide.js:562` | Zorp | Heading | 12 |  | {n}-day streak |
@@ -1564,20 +1574,20 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `models/buddy.py:353` | Zorp | Button label | 13 |  | Browse topics |
 | `models/bot.py:11` | System | Bot card | 45 |  | The Problem Bank bot has a challenge for you. |
 | `models/bot.py:12` | System | Bot card | 44 |  | You took today's Problem Bank bot challenge. |
-| `models/bot.py:64` | System | Bot card | 15 |  | Daily challenge |
-| `models/bot.py:75` | System | Bot note | 33 |  | A Problem Bank bot, not a person. |
-| `templates/base.html:268` | System | PWA banner | 20 |  | Install Problem Bank |
-| `templates/base.html:269` | System | PWA banner | 55 |  | Add to your home screen for quicker practice on mobile. |
-| `templates/base.html:272` | System | Button label | 7 |  | Install |
-| `templates/base.html:273` | System | Button label | 7 |  | Not now |
-| `templates/base.html:278` | System | PWA banner | 18 |  | Add to Home Screen |
-| `templates/base.html:279` | System | PWA banner | 62 |  | Tap Share, then “Add to Home Screen” for an app-like shortcut. |
-| `templates/base.html:282` | System | Button label | 6 |  | Got it |
-| `templates/base.html:324` | Zorp | Button label | 4 |  | Open |
-| `templates/base.html:328` | Zorp | Button label | 7 |  | Not now |
-| `templates/base.html:330` | Zorp | Button label | 4 |  | Open |
-| `templates/base.html:331` | Zorp | Button label | 7 |  | Not now |
-| `templates/base.html:365` | System | Tab badge label | 40 |  | A quick question keeps your streak going |
+| `models/bot.py:63` | System | Bot card | 15 |  | Daily challenge |
+| `models/bot.py:74` | System | Bot note | 33 |  | A Problem Bank bot, not a person. |
+| `templates/base.html:269` | System | PWA banner | 20 |  | Install Problem Bank |
+| `templates/base.html:270` | System | PWA banner | 55 |  | Add to your home screen for quicker practice on mobile. |
+| `templates/base.html:273` | System | Button label | 7 |  | Install |
+| `templates/base.html:274` | System | Button label | 7 |  | Not now |
+| `templates/base.html:279` | System | PWA banner | 18 |  | Add to Home Screen |
+| `templates/base.html:280` | System | PWA banner | 62 |  | Tap Share, then “Add to Home Screen” for an app-like shortcut. |
+| `templates/base.html:283` | System | Button label | 6 |  | Got it |
+| `templates/base.html:325` | Zorp | Button label | 4 |  | Open |
+| `templates/base.html:329` | Zorp | Button label | 7 |  | Not now |
+| `templates/base.html:331` | Zorp | Button label | 4 |  | Open |
+| `templates/base.html:332` | Zorp | Button label | 7 |  | Not now |
+| `templates/base.html:366` | System | Tab badge label | 40 |  | A quick question keeps your streak going |
 | `templates/errors/404.html:10` | System | Heading | 14 |  | Page not found |
 | `templates/errors/404.html:11` | Zorp | Guide line | 42 | 2.3 | This page drifted off into the maths belt. |
 | `templates/errors/404.html:12` | System | Empty state | 41 |  | The link may have moved or been mistyped. |
@@ -1599,7 +1609,7 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `templates/leaderboard_friends.html:119` | System | Button label | 12 |  | Find friends |
 | `templates/offline.html:14` | System | Offline page | 47 |  | No signal here — your saved lessons still work. |
 | `templates/offline.html:15` | System | Button label | 9 |  | Try again |
-| `templates/partials/around.html:16` | Zorp | Guide line | 35 | 3.3 | That went really well. Lovely work. |
+| `templates/partials/around.html:16` | Zorp | Guide line | 43 | 0.6 | That went really well. I may need a moment. |
 | `templates/partials/around.html:19` | Zorp | Guide line | 49 | -0.6 | A good go. The review shows what to look at next. |
 | `templates/partials/around.html:22` | Zorp | Guide line | 68 | 6.4 | Every go teaches something. Try the tricky ones again when you like. |
 | `templates/partials/guide.html:9` | Zorp | Heading | 4 |  | Zorp |
@@ -1611,7 +1621,7 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `templates/partials/story_shelf.html:24` | Zorp | Button label | 5 |  | Watch |
 | `templates/partials/story_shelf.html:24` | Zorp | Button label | 11 |  | Watch again |
 | `templates/partials/wardrobe.html:31` | Zorp | Reward line | 70 | 0.6 | Badges unlock things for me to wear. Pick what you like, then save it. |
-| `templates/partials/wardrobe.html:35` | Zorp | Reward line | 37 | 0.8 | Until you save, I choose my own look. |
+| `templates/partials/wardrobe.html:35` | Zorp | Reward line | 49 | 3.2 | Until you save, I dress myself. Results may vary. |
 | `templates/partials/wardrobe.html:36` | Zorp | Reward line | 38 | 2.3 | This is the look I wear on every page. |
 | `templates/partials/wardrobe.html:48` | Zorp | Reward line | 18 | 0.7 | Earn Sam to unlock |
 | `templates/partials/wardrobe.html:49` | Zorp | Reward line | 18 | 0.7 | Earn Sam to unlock |
@@ -1635,12 +1645,12 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `templates/profile_settings.html:242` | System | Settings copy | 65 |  | Small cards only: every celebration is a small card in the corner |
 | `templates/profile_settings.html:254` | System | Settings copy | 143 |  | The arrival is Zorp’s short film and the first-day choices. The tour walks round the site, one page at a time. Replay either whenever you like. |
 | `templates/public_profile.html:15` | System | Bot note | 33 |  | A Problem Bank bot, not a person. |
-| `templates/qotd.html:81` | System | Heading | 15 |  | Your Daily week |
-| `templates/qotd.html:115` | System | Empty state | 27 |  | No friends on the board yet |
-| `templates/qotd.html:116` | System | Empty state | 57 |  | Search for a handle, open their profile and press Follow. |
-| `templates/qotd.html:117` | System | Button label | 12 |  | Find friends |
-| `templates/qotd.html:140` | System | Empty state | 22 |  | Be the first to answer |
-| `templates/qotd.html:141` | System | Empty state | 56 |  | Submit today's question, then invite friends to compete. |
+| `templates/qotd.html:98` | System | Heading | 15 |  | Your Daily week |
+| `templates/qotd.html:132` | System | Empty state | 27 |  | No friends on the board yet |
+| `templates/qotd.html:133` | System | Empty state | 57 |  | Search for a handle, open their profile and press Follow. |
+| `templates/qotd.html:134` | System | Button label | 12 |  | Find friends |
+| `templates/qotd.html:158` | System | Empty state | 22 |  | Be the first to answer |
+| `templates/qotd.html:159` | System | Empty state | 56 |  | Submit today's question, then invite friends to compete. |
 | `templates/saved_problems.html:42` | System | Empty state | 22 |  | No saved questions yet |
 | `templates/saved_problems.html:43` | System | Empty state | 62 |  | Save a question from the generator to practise it again later. |
 | `templates/saved_problems.html:44` | System | Button label | 15 |  | Go to generator |
@@ -1656,14 +1666,14 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `templates/welcome.html:108` | Zorp | Welcome line | 42 | 0.9 | Good choice. Your first question is ready. |
 | `templates/welcome.html:109` | Zorp | Welcome line | 61 | 0.5 | Get one right and I’ll cheer. Finish a lesson and I’ll dance. |
 | `templates/welcome.html:124` | Zorp | Button label | 12 |  | Skip for now |
-| `app.py:4750` | System | Notification | 67 |  | @{handle} sent you a question on {topic} |
-| `app.py:4754` | System | Notification | 35 |  | @{handle} started following you |
-| `app.py:4759` | System | Notification | 72 |  | @{handle} challenged you to a quiz on {topic} |
-| `app.py:4765` | System | Notification | 41 |  | Challenge complete — {cs}/{os_} vs @{payload.get('opponent_handle', 'friend')} |
-| `app.py:4769` | System | Notification | 45 |  | @{handle} invited you to be study buddies |
-| `app.py:4783` | System | Notification | 48 |  | @{handle} invited you to join {class_name} |
-| `app.py:4790` | System | Notification | 25 |  | New badge: {title} {emoji} |
-| `app.py:4793` | System | Notification | 16 |  | New notification |
+| `app.py:4852` | System | Notification | 67 |  | @{handle} sent you a question on {topic} |
+| `app.py:4856` | System | Notification | 35 |  | @{handle} started following you |
+| `app.py:4861` | System | Notification | 72 |  | @{handle} challenged you to a quiz on {topic} |
+| `app.py:4867` | System | Notification | 41 |  | Challenge complete — {cs}/{os_} vs @{payload.get('opponent_handle', 'friend')} |
+| `app.py:4871` | System | Notification | 45 |  | @{handle} invited you to be study buddies |
+| `app.py:4885` | System | Notification | 48 |  | @{handle} invited you to join {class_name} |
+| `app.py:4892` | System | Notification | 25 |  | New badge: {title} {emoji} |
+| `app.py:4895` | System | Notification | 16 |  | New notification |
 | `static/js/notifications.js:226` | System | Toast | 22 |  | Study buddy connected! |
 | `static/js/notifications.js:231` | System | Toast | 15 |  | Invite ignored. |
 | `static/js/notifications.js:243` | System | Toast | 36 |  | Could not update study buddy invite. |
@@ -1672,10 +1682,10 @@ Generated by `python scripts/test_zorp_voice_smoke.py --write` from `models/zorp
 | `static/js/site.js:1103` | System | Answer feedback | 47 |  | ✗ Not quite. The correct answer is highlighted. |
 | `static/js/site.js:1278` | System | Answer feedback | 8 |  | Correct! |
 | `static/js/site.js:1289` | System | Answer feedback | 21 |  | Not quite. Try again. |
-| `static/js/site.js:3601` | System | Answer feedback | 10 |  | ✓ Correct! |
-| `static/js/site.js:3619` | System | Answer feedback | 47 |  | ✗ Not quite. The correct answer is highlighted. |
-| `static/js/site.js:3779` | System | Answer feedback | 10 |  | ✓ Correct! |
-| `static/js/site.js:3796` | System | Answer feedback | 10 |  | Not quite. |
+| `static/js/site.js:3646` | System | Answer feedback | 10 |  | ✓ Correct! |
+| `static/js/site.js:3664` | System | Answer feedback | 47 |  | ✗ Not quite. The correct answer is highlighted. |
+| `static/js/site.js:3824` | System | Answer feedback | 10 |  | ✓ Correct! |
+| `static/js/site.js:3841` | System | Answer feedback | 10 |  | Not quite. |
 | `generators/shared/misconceptions.py:56` | System | Hint message | 94 | 3.7 | Check the sign. Look again at each step where a number could change from positive to negative. |
 | `generators/shared/misconceptions.py:57` | System | Hint message | 67 | 0.5 | Check the place value. Count how far the decimal point should move. |
 | `generators/shared/misconceptions.py:58` | System | Hint message | 58 | 4.1 | Nearly there. Round to the accuracy the question asks for. |

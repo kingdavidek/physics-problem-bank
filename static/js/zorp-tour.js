@@ -144,7 +144,7 @@
       heading: 'Compete',
       target: '#compete-challenges',
       lines: ['Challenges are optional: send a friend the same questions. There is no chat.'],
-      face: 'wink',
+      face: 'mischief',
       clip: 'nod',
     },
     {
@@ -263,7 +263,7 @@
     aiexplain: {
       id: 'sp.aiexplain',
       lines: ['Not sure why an answer was right? AI explain goes through that question with you.'],
-      face: 'curious',
+      face: 'side-eye',
       clip: 'side-point',
     },
     setwork: {

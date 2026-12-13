@@ -70,7 +70,7 @@ def test_families_and_faces():
     block = js.split('// BEGIN FAMILIES')[1].split('// END FAMILIES')[0]
     faces = set(re.findall(r"(?:face|end):\s*'([a-z-]+)'", block)) | set(re.findall(r"\{ face: '([a-z-]+)' \}", block))
     assert faces <= set(CONTEXT_MAP['stage.badge']), faces - set(CONTEXT_MAP['stage.badge'])
-    poses = read('static/js/zorp-poses.js') + read('static/js/guide-catalog.js')
+    poses = read('static/js/zorp-poses.js') + read('static/js/guide-catalog.js') + read('static/js/zorp-antics.js')   # antics Phase 3: double-take
     for clip in set(re.findall(r"play:\s*'([a-z-]+)'", block)):
         assert re.search(r"add\('%s'|\"%s\"|'%s'" % (clip, clip, clip), poses), clip
     for fam in gam.BADGE_FAMILIES:

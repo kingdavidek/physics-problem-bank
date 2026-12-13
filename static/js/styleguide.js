@@ -69,6 +69,7 @@
     wireZorpDemo(document.getElementById('zorp-motion'));
     wireZorpDemo(document.getElementById('zorp-views'));
     wireZorpDemo(document.getElementById('zorp-poselib'));
+    wireZorpDemo(document.getElementById('zorp-antics'));   // antics Phase 2 (2026-12-11)
     wireZorpDemo(document.getElementById('zorp-charm'));
     wireTalk(document.getElementById('zorp-charm'));
     wireSoft(document.getElementById('zorp-charm'));

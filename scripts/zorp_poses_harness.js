@@ -11,7 +11,7 @@ const assert = require('assert');
 const fs = require('fs');
 const vm = require('vm');
 
-const [, , scriptPath, posesPath, fixturePath, welcomePath, triggersPath] = process.argv;
+const [, , scriptPath, posesPath, fixturePath, welcomePath, triggersPath, anticsPath] = process.argv;   // antics: zorp-antics.js (2026-12-11)
 if (!scriptPath || !posesPath || !fixturePath) {
   console.error('usage: node zorp_poses_harness.js <zorp-motion.js> <zorp-poses.js> <fixture.json>');
   process.exit(2);
@@ -202,6 +202,7 @@ function load(motion, env) {
     document: {
       readyState: 'complete', hidden: false, body: new El('body'), documentElement: htmlEl,
       getElementById: (id) => byId[id] || null,
+      createElement: (tag) => new El(tag),
       addEventListener(t, fn) { (sandbox.docListeners = sandbox.docListeners || []).push([t, fn]); },
       querySelector: (sel) => (env && env.query && env.query[sel] && env.query[sel][0]) || null,
       querySelectorAll: (sel) => (env && env.query && env.query[sel]) || [],
@@ -214,8 +215,12 @@ function load(motion, env) {
   };
   sandbox.window = sandbox;
   sandbox.matchMedia = () => ({ matches: false, addEventListener() {} });
+  // antics Phase 3: the page's endpoint (quiet pages) and the tab's sessionStorage, before the scripts start
+  if (env && env.endpoint) sandbox.document.body.setAttribute('data-guide-endpoint', env.endpoint);
+  if (env && env.storage) sandbox.sessionStorage = env.storage;
   vm.runInNewContext(fs.readFileSync(scriptPath, 'utf8'), sandbox);
   if (!env || env.poses !== false) vm.runInContext(fs.readFileSync(posesPath, 'utf8'), sandbox);
+  if (env && env.antics) vm.runInContext(fs.readFileSync(anticsPath, 'utf8'), sandbox);
   return { z: sandbox.pbZorp, html: htmlEl, sandbox };
 }
 
@@ -1154,8 +1159,9 @@ async function scenario(name, fn) {
       assert.notStrictEqual(p.face, prev.face, 'face repeats');
       prev = p; faces.add(p.face); clips.add(p.clip);
     }
-    assert.ok(faces.size >= 4 && clips.size === 3, 'the whole rotation is used: ' + [...faces] + ' / ' + [...clips]);
-    ['grin', 'joy', 'happy', 'smug'].forEach((f) => assert.ok(faces.has(f), f));
+    assert.ok(faces.size >= 3 && clips.size === 3, 'the whole rotation is used: ' + [...faces] + ' / ' + [...clips]);
+    // antics sugar diet (2026-12-11): happy (rosy cheeks) left the everyday correct answer
+    ['grin', 'joy', 'smug'].forEach((f) => assert.ok(faces.has(f), f));
   });
 
   await scenario('react plan: the public reactPlan hook is read-only unless asked to keep (a probe never delays a real reaction)', () => {
@@ -1212,7 +1218,7 @@ async function scenario(name, fn) {
     for (let i = 0; i < 200; i += 1) assert.strictEqual(z2.reactPlan('correct', tick(20000), true).big, false);
   });
 
-  await scenario('react plan: milestone alternates flex (proud) and a wave with a positive face; lesson_complete dances with love, never tripping', () => {
+  await scenario('react plan: milestone alternates flex (proud) and a wave with a positive face; lesson_complete dances with grin, never tripping', () => {
     const { z } = load('system');
     const seen = new Set();
     for (let i = 0; i < 12; i += 1) {
@@ -1225,8 +1231,8 @@ async function scenario(name, fn) {
     assert.strictEqual(seen.size, 2, 'both milestone clips are used');
     const d = z.reactPlan('lesson_complete', tick(60000), true);
     assert.strictEqual(d.clip, 'dance');
-    assert.strictEqual(d.face, 'love');
-    eq(d.map, { laugh: 'love' });
+    assert.strictEqual(d.face, 'grin');   // antics sugar diet: was love
+    eq(d.map, { laugh: 'grin' });
     assert.ok(z.allowedIn('react.lesson_complete', d.face));
     assert.strictEqual(d.trip, undefined, 'a reaction never asks for the trip');
     assert.strictEqual(z.reactPlan('nonsense', tick(1), true), null);
@@ -1615,6 +1621,299 @@ async function scenario(name, fn) {
     }
     eq(c2, [], 'correct answers (cheer, hop, wave) never sound a cue');
   });
+
+  // ---- Zorp antics, Phase 2 (2026-12-11): static/js/zorp-antics.js against the table in models/zorp_rig.py (fx.antics) ----
+  if (anticsPath) {
+    const A = fx.antics;
+    const loadA = (motion, env) => load(motion, Object.assign({ antics: true }, env || {}));
+    const on = (el) => animations.filter((a) => a.el === el);
+    const names = Object.keys(A.clips);
+    const ready = (z, which) => { const m = mascot(which || 'front'); z.bind(m.host); z.idle(false, m.host); return m; };
+
+    await scenario('antics: inert without zorp-poses.js; with it every move of the table is a clip, and canFlipHat is there', () => {
+      const bare = load('system', { poses: false, antics: true });
+      names.forEach((c) => assert.strictEqual(bare.z.hasClip(c), false, c));
+      const { z } = loadA('system');
+      names.forEach((c) => { assert.strictEqual(z.hasClip(c), true, c); assert.ok(z.clips.indexOf(c) !== -1, c); });
+      assert.strictEqual(typeof z.canFlipHat, 'function');
+      assert.strictEqual(load('system').z.hasClip('bonk'), false, 'only pages that load zorp-antics.js have the moves');
+    });
+
+    await scenario('antics: every move takes its faces from its context (taps from antic.tap), ends positive, keeps the table reduced face, lasts under 2 s, squashes within limits', () => {
+      const { z } = loadA('system');
+      names.forEach((name) => {
+        const [ctx, reduced] = A.clips[name];
+        const info = z.clipInfo(name);
+        assert.strictEqual(info.reducedFace, reduced, name + ' reduced face');
+        if (!info.beats) { assert.strictEqual(name, 'buffer'); return; }
+        const turns = info.view ? 600 : 0;
+        assert.ok(info.dur + turns <= A.maxMs, name + ' is ' + (info.dur + turns) + ' ms');
+        const exprs = info.beats.filter((b) => b.expr).map((b) => b.expr);
+        exprs.forEach((e) => {
+          assert.ok(A.contexts[ctx].indexOf(e) !== -1, name + ': ' + e + ' is not in ' + ctx);
+          if (A.tap.indexOf(name) !== -1) assert.ok(A.contexts['antic.tap'].indexOf(e) !== -1, name + ': tap face ' + e);
+          if (A.gagOnly.indexOf(e) !== -1) assert.ok(ctx === 'antic.gag' || ctx === 'antic.tap', name + ': gag-only ' + e);
+        });
+        assert.strictEqual(val(z, exprs[exprs.length - 1]), 'positive', name + ' ends positive');
+        const end = info.beats[info.beats.length - 1].pose;
+        assert.ok(!end || end === 'stand', name + ' ends standing, so the arm shapes come back (not ' + end + ')');
+        info.beats.forEach((b) => {
+          if (b.pose) assert.ok(fx.poses.indexOf(b.pose) !== -1, name + ': pose ' + b.pose);
+          if (b.s) {
+            assert.ok(Math.abs(b.s[0] - 1) <= A.stretch + 1e-9 && Math.abs(b.s[1] - 1) <= A.stretch + 1e-9, name + ' stretch ' + b.s);
+            assert.ok(Math.abs(b.s[0] * b.s[1] - 1) <= 0.12, name + ' keeps its volume ' + b.s);
+          }
+          if (b.cue) assert.ok(['beep', 'boing'].indexOf(b.cue) !== -1, name + ' cue ' + b.cue);
+        });
+      });
+    });
+
+    await scenario('antics: at full motion each move animates transform and opacity only, one track per antenna (front view), and ends true', async () => {
+      const { z } = loadA('system');
+      for (const name of names.filter((n) => n !== 'buffer')) {
+        const m = ready(z);
+        animations = [];
+        const p = z.play(name, { el: m.host });
+        assert.ok(animations.length > 0, name + ' animates');
+        animations.forEach((a) => a.frames.forEach((f) => Object.keys(f).forEach((k) => {
+          assert.ok(['offset', 'transform', 'translate', 'scale', 'opacity', 'easing'].indexOf(k) !== -1, name + ' animates ' + k);   // translate and scale: the view turn
+        })));
+        for (let i = 0; i < 6; i += 1) { await finishAll(); await advance(500); }
+        if (!z.clipInfo(name).view) assert.ok(on(m.part('.buddy-antenna--l')).length <= 1 && on(m.part('.buddy-antenna--r')).length <= 1, name + ': antenna tracks');
+        assert.strictEqual(await p, true, name);
+        assert.strictEqual(z.viewOf(m.host).view, 'front', name + ' ends on the front view');
+      }
+      // the antennae of a move with its own antenna list get that list instead of the whip, not as well
+      const m = ready(z);
+      animations = [];
+      z.play('double-take', { el: m.host });
+      assert.strictEqual(on(m.part('.buddy-antenna--l')).length, 1);
+      assert.ok(on(m.part('.buddy-antenna--l'))[0].frames.some((f) => f.transform === 'rotate(36deg)'), 'the antennae shoot up');
+    });
+
+    await scenario('antics: hat-flip flips a beanie, never the quiff, and moves only Zorp when he has no hat; canFlipHat agrees', async () => {
+      const { z } = loadA('system');
+      for (const [which, flips] of [['hat', true], ['quiff', false], ['front', false]]) {
+        const m = ready(z, which);
+        assert.strictEqual(z.canFlipHat(m.host), flips, which);
+        animations = [];
+        z.play('hat-flip', { el: m.host });
+        const hat = m.part('.zorp-hat');
+        assert.strictEqual(hat ? on(hat).length : 0, flips ? 1 : 0, which);
+        if (flips) {
+          const f = on(hat)[0].frames;
+          assert.strictEqual(f[0].transform, 'translate(32px,14.5px) rotate(0deg)', 'starts from the hat\'s own place');
+          assert.ok(f.some((x) => /rotate\(386deg\)/.test(x.transform)), 'lands askew');
+          assert.strictEqual(f[f.length - 1].transform, 'translate(32px,14.5px) rotate(360deg)', 'ends straight');
+        }
+        for (let i = 0; i < 4; i += 1) { await finishAll(); await advance(500); }
+      }
+    });
+
+    await scenario('antics: reduced motion and off show the still face only (hat-flip shows nothing); nothing animates', async () => {
+      for (const motion of ['reduced', 'off']) {
+        const { z } = loadA(motion);
+        for (const name of names.filter((n) => n !== 'buffer')) {
+          const m = mascot('front');
+          z.bind(m.host);
+          animations = [];
+          const p = z.play(name, { el: m.host });
+          assert.strictEqual(live().length, 0, motion + ' ' + name + ' never animates');
+          const want = A.clips[name][1];
+          assert.strictEqual(m.host.getAttribute('data-face'), want || 'nudge', motion + ' ' + name);
+          await advance(2500);
+          assert.strictEqual(await p, !!want, motion + ' ' + name);
+          assert.strictEqual(m.host.getAttribute('data-face'), 'nudge', motion + ' ' + name + ': the face comes back');
+        }
+      }
+    });
+
+    await scenario('antics: buffer shows the buffering face and a 2 px jitter until stop(); buffer-done pops to soft-smile; reduced: the face only', async () => {
+      const { z } = loadA('system');
+      const m = ready(z);
+      animations = [];
+      assert.strictEqual(await z.play('buffer', { el: m.host }), true);
+      assert.strictEqual(m.host.getAttribute('data-face'), 'buffering');
+      const j = on(m.part('.buddy-root'));
+      assert.strictEqual(j.length, 1);
+      assert.ok(j[0].opts.iterations > 1, 'it loops');
+      j[0].frames.forEach((f) => { const x = /translate\((-?[\d.]+)(?:px)?,/.exec(f.transform); assert.ok(x && Math.abs(+x[1]) <= 1, f.transform); });
+      await advance(5000);
+      assert.strictEqual(m.host.getAttribute('data-face'), 'buffering', 'still buffering after 5 s');
+      const done = z.play('buffer-done', { el: m.host });
+      assert.ok(j[0].canceled, 'the jitter stops');
+      assert.strictEqual(m.host.getAttribute('data-face'), 'soft-smile');
+      for (let i = 0; i < 3; i += 1) { await finishAll(); await advance(400); }
+      assert.strictEqual(await done, true);
+      assert.strictEqual(m.host.getAttribute('data-face'), 'nudge', 'the face it had comes back');
+      // never stuck: after the loop's limit the face returns by itself
+      const n = ready(z);
+      await z.play('buffer', { el: n.host });
+      await advance(31000);
+      assert.strictEqual(n.host.getAttribute('data-face'), 'nudge', 'the buffering face ends after 30 s');
+      const r = loadA('reduced');
+      const m2 = mascot('front');
+      r.z.bind(m2.host);
+      animations = [];
+      await r.z.play('buffer', { el: m2.host });
+      assert.strictEqual(m2.host.getAttribute('data-face'), 'buffering');
+      assert.strictEqual(live().length, 0, 'no jitter with reduced motion');
+    });
+
+    await scenario('antics: the robot dance beeps and the spring boings only when the caller asks for cues', async () => {
+      const { z, sandbox } = loadA('system');
+      const calls = spyOn(sandbox);
+      const m = ready(z);
+      z.play('robot-dance', { el: m.host });
+      for (let i = 0; i < 4; i += 1) { await advance(500); await finishAll(); }
+      eq(calls, [], 'no cue unless asked');
+      z.play('robot-dance', { el: m.host, cue: true });
+      for (let i = 0; i < 4; i += 1) { await advance(500); await finishAll(); }
+      z.play('spring-boing', { el: m.host, cue: true });
+      for (let i = 0; i < 3; i += 1) { await advance(500); await finishAll(); }
+      eq(calls.map((c) => c[0]), ['beep', 'boing']);
+    });
+
+    // ---- Phase 3: the wiring ----
+    const memStore = () => { const m = {}; return { getItem: (k) => (Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, m }; };
+    const CORNER = '#study-buddy [data-buddy-face]';
+    const BUSY = 'dialog[open], [aria-modal="true"], #study-buddy[data-buddy-state="card"]';
+    const page = (motion, o) => {
+      const m = mascot('front');
+      const toast = new El('div', { id: 'app-toast-host' });
+      const busyList = [];
+      const r = loadA(motion, Object.assign({ storage: memStore(), query: { [CORNER]: [m.host], [BUSY]: busyList }, byId: { 'app-toast-host': toast } }, o || {}));
+      r.z.idle(false, m.host);
+      return Object.assign(r, { m, toast, busyList, on: (type) => (r.sandbox.docListeners || []).filter((l) => l[0] === type).map((l) => l[1]) });
+    };
+    // which clip a reaction played: every clip has its own length (checked in the first wiring scenario)
+    const CANDIDATES = names.concat(['fist-pump', 'flex', 'wave', 'dance', 'cheer', 'hop', 'victory']);
+    const played = (z, from) => {
+      for (const a of animations.slice(from)) {
+        for (const n of CANDIDATES) { const i = z.clipInfo(n); if (i && a.opts.duration === i.dur) return n; }
+      }
+      return null;
+    };
+    const tapOn = (r) => r.on('click').forEach((fn) => fn({ target: { closest: (sel) => (sel === '#study-buddy .buddy-body' ? {} : null), matches: () => false } }));
+
+    await scenario('antics wiring: the 3rd correct in a row is spring-boing, the 5th zoom-by; a milestone flex is a double-take; the lesson dance rotates', async () => {
+      const r = page('system');
+      const durs = CANDIDATES.map((n) => r.z.clipInfo(n).dur);
+      assert.strictEqual(new Set(durs).size, durs.length, 'every candidate clip has its own length: ' + durs);
+      const react = async (kind, run) => {
+        tick(60000);
+        const from = animations.length;
+        r.z.react(kind, { el: r.m.host, run: run });
+        for (let i = 0; i < 3; i += 1) { await finishAll(); await advance(400); }
+        return played(r.z, from);
+      };
+      assert.strictEqual(await react('streak', 3), 'spring-boing');
+      assert.strictEqual(await react('correct', 5), 'zoom-by');
+      assert.strictEqual(await react('streak', 6), 'fist-pump', 'once per run: the 6th is the usual fist-pump');
+      assert.ok(['cheer', 'hop', 'wave'].indexOf(await react('correct', 4)) !== -1, 'other correct answers as before');
+      const ms = new Set();
+      for (let i = 0; i < 6; i += 1) ms.add(await react('milestone'));
+      eq([...ms].sort(), ['double-take', 'wave'], 'flex became the double-take');
+      const dances = [];
+      for (let i = 0; i < 4; i += 1) dances.push(await react('lesson_complete'));
+      eq(dances, ['dance', 'robot-dance', 'moonwalk', 'dance'], 'one dance per lesson, in turn');
+      assert.strictEqual(r.sandbox.sessionStorage.getItem('pb-zorp-dance'), '1', 'the turn is kept in the tab (the next lesson plays robot-dance)');
+    });
+
+    await scenario('antics wiring: taps build up (1.5 s apart, bonk 5th on a quiet page, the stare and its line 10th); elsewhere a googly shake; off: nothing', async () => {
+      const r = page('system', { endpoint: 'profile' });
+      assert.strictEqual(r.m.part('.buddy-body').style.pointerEvents, 'auto', 'only the body takes taps');
+      const seq = [];
+      let notes = [];
+      for (let i = 1; i <= 11; i += 1) {
+        clock.t += 1600;
+        const from = animations.length;
+        tapOn(r);
+        // the stare does not move (no animation): it shows as the deadpan face
+        seq.push(played(r.z, from) || (r.m.host.getAttribute('data-face') === 'deadpan' ? 'deadpan-stare' : null));
+        if (i === 10) notes = r.toast.childNodes.slice();
+        await advance(1600);
+        await finishAll();
+      }
+      for (const i of [0, 1, 2, 3, 5, 6, 7, 8, 10]) assert.ok(A.small.indexOf(seq[i]) !== -1, 'tap ' + (i + 1) + ': ' + seq[i]);
+      for (let i = 1; i < seq.length; i += 1) assert.notStrictEqual(seq[i], seq[i - 1], 'no reaction twice in a row');
+      assert.strictEqual(seq[4], 'bonk');
+      assert.strictEqual(seq[9], 'deadpan-stare');
+      assert.strictEqual(notes.length, 1, 'one line, at the 10th tap');
+      assert.strictEqual(notes[0].textContent, A.tickle);
+      assert.strictEqual(notes[0].getAttribute('aria-hidden'), 'true', 'a joke, not news: screen readers hear nothing new');
+      assert.strictEqual(r.toast.childNodes.length, 0, 'and it goes by itself');
+      // inside the cooldown a tap plays nothing; after a 4 s pause the run starts again
+      clock.t += 500;
+      let from = animations.length;
+      tapOn(r);
+      assert.strictEqual(animations.length, from, 'one reaction at a time');
+      clock.t += 5000;
+      from = animations.length;
+      tapOn(r);
+      assert.ok(A.small.indexOf(played(r.z, from)) !== -1, 'a new run starts small');
+      const w = page('system', { endpoint: 'index' });
+      const s2 = [];
+      for (let i = 1; i <= 5; i += 1) { clock.t += 1600; const f = animations.length; tapOn(w); s2.push(played(w.z, f)); await advance(1600); await finishAll(); }
+      assert.strictEqual(s2[4], 'googly-shake', 'away from quiet pages the 5th tap stays small, never bonk');
+      const off = page('off', { endpoint: 'profile' });
+      from = animations.length;
+      clock.t += 5000;
+      tapOn(off);
+      assert.strictEqual(animations.length, from);
+      assert.strictEqual(off.m.host.getAttribute('data-face'), 'nudge', 'motion off: a tap does nothing');
+    });
+
+    await scenario('antics wiring: a quiet page plays one gag after 40 s without input, one a page view, one every 10 minutes; never elsewhere, reduced, or under a bubble', async () => {
+      const gagAfter = async (r, ms) => { const from = animations.length; await advance(ms); return played(r.z, from); };
+      const r = page('system', { endpoint: 'profile' });
+      assert.strictEqual(await gagAfter(r, A.limits.gag_wait_ms - 1000), null, 'not before 40 s');
+      const g = await gagAfter(r, 1500);
+      assert.ok(A.gags.indexOf(g) !== -1 && g !== 'hat-flip', 'a gag (no hat, so never the hat flip): ' + g);
+      for (let i = 0; i < 4; i += 1) await finishAll();
+      assert.strictEqual(await gagAfter(r, 300000), null, 'one a page view');
+      // the next page view in the same tab: within 10 minutes nothing, after them one again (and not the same gag)
+      const store = r.sandbox.sessionStorage;
+      clock.t += 60000;
+      const r2 = page('system', { endpoint: 'topics_index', storage: store });
+      assert.strictEqual(await gagAfter(r2, 41000), null, 'one every 10 minutes');
+      clock.t += A.limits.gag_gap_ms;
+      const r3 = page('system', { endpoint: 'topics_index', storage: store });
+      const g3 = await gagAfter(r3, 41000);
+      assert.ok(A.gags.indexOf(g3) !== -1 && g3 !== g, 'another gag: ' + g3);
+      // input pushes it back
+      const r4 = page('system', { endpoint: 'profile' });
+      await advance(30000);
+      r4.on('pointerdown').forEach((fn) => fn({}));
+      assert.strictEqual(await gagAfter(r4, 30000), null, 'a tap restarts the 40 s');
+      assert.ok(A.gags.indexOf(await gagAfter(r4, 11000)) !== -1);
+      // a bubble or dialog holds it back until it closes
+      const r5 = page('system', { endpoint: 'profile' });
+      r5.busyList.push(new El('dialog'));
+      assert.strictEqual(await gagAfter(r5, 41000), null, 'never while a bubble or dialog is open');
+      r5.busyList.pop();
+      assert.ok(A.gags.indexOf(await gagAfter(r5, 41000)) !== -1, 'it comes once the dialog closes');
+      // the home page holds practice; reduced motion: nothing
+      assert.strictEqual(await gagAfter(page('system', { endpoint: 'index' }), 90000), null, 'no gags away from quiet pages');
+      assert.strictEqual(await gagAfter(page('reduced', { endpoint: 'profile' }), 90000), null, 'no gags with reduced motion');
+    });
+
+    await scenario('antics: opacity changes at most 3 times a second; zoom-by fades out and back in, zero-g hides its shadow while upside down', () => {
+      const { z } = loadA('system');
+      const m = ready(z);
+      for (const name of ['zoom-by', 'zero-g']) {
+        animations = [];
+        z.play(name, { el: m.host });
+        const dur = z.clipInfo(name).dur;
+        const own = animations.filter((a) => a.frames.every((f) => f.transform === undefined && f.opacity !== undefined));
+        assert.strictEqual(own.length, 1, name + ' has one opacity track');
+        let flips = 0;
+        for (let i = 1; i < own[0].frames.length; i += 1) if (own[0].frames[i].opacity !== own[0].frames[i - 1].opacity) flips += 1;
+        assert.ok(flips === 2 && flips / (dur / 1000) <= 3, name + ': ' + flips + ' opacity changes in ' + dur + ' ms');
+        assert.strictEqual(own[0].el, m.part(name === 'zoom-by' ? '.buddy-root' : '.buddy-shadow'), name);
+      }
+    });
+  }
 
   finished = true;
   const failed = results.filter((r) => !r[1]);

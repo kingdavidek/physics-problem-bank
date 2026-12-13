@@ -297,7 +297,7 @@ def test_client_copy_versions():
     for fn in (voice.extract_progress_copy, voice.extract_moment_copy):
         items, errors = fn()
         assert not errors and not [v for v in voice.lint(items) if v.level == 'error'], fn.__name__
-    assert "js/moments.js') ~ '?v=8'" in read('templates/partials/guide.html')   # 2026-11-12: v6, the 10/10 redrawn; 2026-11-13: v7, its sounds; v8, E10 Phase 9 wording
+    assert "js/moments.js') ~ '?v=9'" in read('templates/partials/guide.html')   # 2026-12-11: v9, the antics copy pass; 2026-11-12: v6, the 10/10 redrawn; 2026-11-13: v7, its sounds; v8, E10 Phase 9 wording
     assert "js/lesson-progress.js') }}?v=29" in read('templates/base.html') and "css/components.css') }}?v=37" in read('templates/base.html')   # 2026-11-13: E10 Phase 9 review (a named progress bar; brand text colours)
     for f in (ROOT / 'templates').rglob('*.html'):
         assert "around.css') }}?v=1" not in f.read_text(encoding='utf-8'), f

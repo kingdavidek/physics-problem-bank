@@ -17,7 +17,7 @@ const CELEBRATE_SRC = fs.readFileSync(celebratePath, 'utf8');
 const tick = async () => { for (let i = 0; i < 6; i += 1) await new Promise((r) => setImmediate(r)); };
 
 // The cue table of docs/ZORP_CHARM.md 3.4.2 (ms, Hz, peak gain). soft is the quietest answer tone.
-const TABLE = { jump: { ms: 160, peak: 0.06 }, land: { ms: 90, peak: 0.06 }, tada: { ms: 300, peak: 0.06 } };
+const TABLE = { jump: { ms: 160, peak: 0.06 }, land: { ms: 90, peak: 0.06 }, tada: { ms: 300, peak: 0.06 }, beep: { ms: 150, peak: 0.06 }, boing: { ms: 220, peak: 0.06 } };   // beep and boing: antics (2026-12-11)
 const SOFT = 0.08;
 
 function load(o) {

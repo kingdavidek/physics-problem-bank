@@ -2,6 +2,7 @@
   'use strict';
 
   var correctStreak = 0;
+  var answerRun = 0;   // antics: correct answers in a row, never reset at 3 (zorp-antics.js plays spring-boing at 3, zoom-by at 5)
   var lastBurstAt = 0;
   var STREAK_ROUNDS = { 7: 1, 30: 1, 100: 1 };
   // E11 Phase 0 (docs/BADGES_AND_CELEBRATIONS_PLAN.md 1.2): "already celebrated" flags belong to one pupil (the account's storage
@@ -161,6 +162,7 @@
 
   function celebrateCorrect(target, points) {
     correctStreak += 1;
+    answerRun += 1;
     var anchor = celebrateAnchor(target);
     var xp = typeof points === 'number' ? points : 0;
     if (window.pbSound && window.pbSound.correct) window.pbSound.correct();
@@ -186,11 +188,12 @@
       }
       correctStreak = 0;
     }
-    reactMascot(openedFirst ? 'first_correct' : (isStreak ? 'streak' : 'correct'));
+    reactMascot(openedFirst ? 'first_correct' : (isStreak ? 'streak' : 'correct'), { run: answerRun });
   }
 
   function celebrateWrong(target, correctTarget) {
     correctStreak = 0;
+    answerRun = 0;
     if (window.pbSound && window.pbSound.soft) window.pbSound.soft();
     else if (window.pbSound && window.pbSound.wrong) window.pbSound.wrong();
     reactMascot('wrong');
@@ -309,6 +312,7 @@
     // finishing a lesson records no points of its own. Without the stage (offline, blocked file) the older confetti and dialog remain.
     lessonComplete: function (info) {
       correctStreak = 0;
+      answerRun = 0;
       var opened = false;
       if (window.pbGuide && typeof window.pbGuide.reward === 'function') {
         opened = window.pbGuide.reward(Object.assign({ type: 'lesson_complete' }, info || {}));
