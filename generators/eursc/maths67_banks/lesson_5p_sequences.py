@@ -4,7 +4,14 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_sequences'
 
 ITEMS = (
-    mcq('next_term', 'foundational', r'\(v_0 = 3\) and \(v_{n+1} = 2v_n+1\). Find \(v_2\).',
+    # section 1, added 2026-12-08 (what a sequence is)
+    mcq('term_index', 'foundational', r'The sequence 4, 9, 14, 19, … starts with \(u_0\). What is \(u_3\)?',
+        (r'\(14\)', r'\(19\)', r'\(24\)', r'\(3\)'), 1,
+        r'\(u_0 = 4\), \(u_1 = 9\), \(u_2 = 14\), \(u_3 = 19\): the list starts at \(u_0\), so \(u_3\) is the fourth term.',
+        notes={0: 'That is u₂, the third term: the list starts at u₀, so u₃ is the fourth term.',
+               2: 'That is u₄: count u₀ = 4, u₁ = 9, u₂ = 14, u₃ = 19.', 3: 'The 3 in u₃ is the index, the position of the term, not its value.'},
+        truth='4 + 5*3', values=('14', '19', '24', '3'), wrong={0: '4 + 5*2', 2: '4 + 5*4'}, quick=True),
+    mcq('next_term','foundational', r'\(v_0 = 3\) and \(v_{n+1} = 2v_n+1\). Find \(v_2\).',
         (r'\(7\)', r'\(15\)', r'\(31\)', r'\(5\)'), 1,
         r'\(v_1 = 2\times 3+1 = 7\), then \(v_2 = 2\times 7+1 = 15\).',
         notes={0: 'That is v₁: apply the rule once more.', 2: 'That is v₃: v₂ is two steps after v₀.',

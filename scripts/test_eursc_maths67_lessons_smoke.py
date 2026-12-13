@@ -39,7 +39,8 @@ FIGURES = ROOT / 'templates' / 'eursc_maths67' / 'figures'
 CSS = ROOT / 'static' / 'css' / 's67-lesson.css'
 JS = ROOT / 'static' / 'js' / 's67-lesson.js'
 FIGURE_MAX = 60_000
-CSS_MAX = 22_500           # s67-lesson.css, on demand (2026-11-21: 8,254 B; 2026-11-28, the interactive sheets: 21,502 B)
+CSS_MAX = 23_500           # s67-lesson.css, on demand (2026-11-21: 8,254 B; 2026-11-28, the interactive sheets: 21,502 B;
+                           # 2026-12-07, the figure inside the text of a key idea: 22,897 B)
 PAGE_MAX = 200_000
 PRACTICE_MIN = 12          # decision D7: at least 12 practice questions beyond the Quick Checks, 3 per tier
 TIER_MIN = 3
@@ -48,6 +49,11 @@ FORBIDDEN = (r'your teacher', r'lined paper', r'bring this sheet', r'read each i
              r'self-check')
 # lessons whose problems count time in weeks (a unit, not a date): the week pattern is not checked on them
 WEEKS_AS_UNIT = {'3p_models_overview': 'the virus outbreak and the website visitors are counted in weeks'}
+# Context and layout (plan, sections 22 and 23; finished 2026-12-10). Every lesson but the fixture has its figures inside
+# the text, opens every section with a why-paragraph of at most WHY_MAX words, and keeps its why-paragraphs and added
+# sections free of the BANNED words (the story of how mathematics developed, history, "imagine").
+WHY_MAX = 55
+BANNED = (r'\bmathematicians?\b', r'\binvent', r'\bdiscover', r'\bcentur(?:y|ies)\b', r'\bhistor', r'\bimagine\b')
 x, t, n, k, a, b = sp.symbols('x t n k a b')
 NAMES = {'x': x, 't': t, 'n': n, 'k': k, 'a': a, 'b': b, 'diff': sp.diff, 'Eq': sp.Eq, 'solve': sp.solve,
          'Rational': sp.Rational, 'sqrt': sp.sqrt, 'binomial': sp.binomial, 'factorial': sp.factorial,
@@ -165,6 +171,32 @@ def _sections(html):
     return [html[a + len('<details class="lesson-section'):b] for a, b in zip(starts, starts[1:] + [end])]
 
 
+def _words(fragment):
+    """Words of a page fragment, a formula counting as one."""
+    text = re.sub(r'\\\(.*?\\\)', ' X ', fragment, flags=re.S)
+    return re.findall(r"[^\W\d_][\w'’-]*|\d+(?:[.,]\d+)?|X", re.sub(r'<[^>]+>', ' ', text))
+
+
+def check_context(where, slug, sections):
+    """The layout and the context of every lesson (plan, sections 22 and 23)."""
+    for i, section in enumerate(sections, 1):
+        if '<div class="s67-idea">' in section:
+            issue(where, f'section {i} has its figure beside the text, not in it (scripts/s67_figure_into_text.py)')
+        body = section[section.find('<div class="s67-itext">') + len('<div class="s67-itext">'):]
+        why = re.match(r'\s*<div class="s67-why"[^>]*>(.*?)</div>', body, re.S)
+        if not why:
+            issue(where, f'section {i} does not open with a why-paragraph')
+            continue
+        words = len(_words(why.group(1)))
+        if words > WHY_MAX:
+            issue(where, f'section {i}: why-paragraph of {words} words, over {WHY_MAX}')
+        added = why.group(1) + (section if 'data-origin="added"' in section.split('>', 1)[0] else '')
+        text = re.sub(r'<[^>]+>', ' ', added).lower()
+        for pattern in BANNED:
+            if re.search(pattern, text):
+                issue(where, f'section {i}: banned wording {pattern} in its context')
+
+
 def check_lesson_page(A, slug):
     client = A.app.test_client()
     r = client.get(f'/topic/eursc/maths67/{slug}')
@@ -222,6 +254,7 @@ def check_lesson_page(A, slug):
         if line is None or not (lid.startswith(f'{lesson.course}.{lesson.year}.') or lid in SY.review_lines(slug)):
             issue(where, f'names {lid}, not a line of {lesson.course} {lesson.year} (nor one it reviews)')
     if slug != M.FIXTURE.slug:
+        check_context(where, slug, sections)
         tags = [section.split('>', 1)[0] for section in sections] + re.findall(r'<section class="s67-card"[^>]*>', html)
         if any('data-syllabus=' not in tag for tag in tags):
             issue(where, 'a section or a practice card without data-syllabus')

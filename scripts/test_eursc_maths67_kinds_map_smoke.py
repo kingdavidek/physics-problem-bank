@@ -8,8 +8,8 @@ of the years mapped so far:
   lesson's own course (nothing leaks from 5P into 3P), and every line of the lesson is named by a kind or a slot;
 * the floors: at least 5 kinds of its own per lesson; per band at least 3 kinds, 2 of them typed, and one concept kind
   at most;
-* the first wave (WAVE1) holds kinds of the lesson, one per section: as many as the lesson has sections, and every
-  section practised by one of them;
+* the first wave (WAVE1) holds kinds of the lesson, one per section: as many as the lesson has sections outside
+  SECTION_GAPS, and every such section practised by one of them;
 * every reused slot exists (an S4/S5 kind function with that number, or a GCSE function) and serves the tiers given;
 * `docs/EURSC_MATHS_S6_S7_KINDS_MAP.md` is up to date.
 """
@@ -105,10 +105,12 @@ def check_lesson(lesson):
     for k in first:
         if k not in own_refs:
             issue(slug, f'first wave names {k}, which is not a kind of this lesson')
-    if len(first) != len(set(first)) or len(first) != len(secs):
-        issue(slug, f'first wave has {len(first)} kinds for {len(secs)} sections (one per section)')
+    # a section in SECTION_GAPS (since 2026-12: a lesson's "What is …?" section) has no kind, so no first-wave kind
+    practised = [n for n in secs if n not in gaps]
+    if len(first) != len(set(first)) or len(first) != len(practised):
+        issue(slug, f'first wave has {len(first)} kinds for {len(practised)} sections (one per section not in SECTION_GAPS)')
     first_secs = {n for r in rows if r['ref'] in first for n in r['sections']}
-    for n in sorted(set(secs) - first_secs):
+    for n in sorted(set(practised) - first_secs):
         issue(slug, f'section {n} has no first-wave kind')
     own = [r for r in rows if not r['reuse']]
     if len(own) < KM.FLOOR_LESSON:

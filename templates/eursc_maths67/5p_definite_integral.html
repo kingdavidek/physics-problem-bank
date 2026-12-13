@@ -1,5 +1,6 @@
 {#- 5p_definite_integral: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_I2_Definite_Integral_Areas_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a definite integral measures) and a why-paragraph per section added; the sheet's bullet on the ends and the area moved to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,15 +8,36 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-teal">
 
-{{ S.hero("How to calculate a definite integral with F(b) − F(a), how to combine and compare integrals, and how to find the area between a graph and the x-axis and between two graphs.") }}
+{{ S.hero("For a positive function, a definite integral measures the area under its graph. This lesson calculates it with a primitive, combines and compares integrals, and finds areas between a graph and the x-axis and between two graphs.") }}
+
+{#- added 2026-12-08 (plan, section 23): what a definite integral measures; the sheet's bullet on the ends and the area moved here -#}
+{% call S.idea(1, "What does a definite integral measure?", syllabus="5p.s7.AN05", checks=("integral_area",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>The area under a curve cannot be found with the formulas for rectangles and triangles. The definite integral measures it, and Key idea 2 shows how a primitive calculates it in one step.</p></div>
+  <ul>
+  <li data-origin="added">The <b>definite integral</b> of <i>f</i> from <i>a</i> to <i>b</i> is written <span class="s67-nw">\(\int_a^b f(x)\,dx\).</span> Think of it as the sum of the areas of very thin strips, each of height \(f(x)\) and width <i>dx</i>.</li>
+  <li>The numbers <i>a</i> and <i>b</i> are the ends of the integral (also called its <b>bounds</b>). If <i>f</i>(<i>x</i>) ≥ 0 from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i> (with <i>a</i> &lt; <i>b</i>), the integral is the area between the graph of <i>f</i> and the <i>x</i>-axis from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(\int_a^b f(x)\,dx\) = the area under the graph of \(f\) from \(x = a\) to \(x = b\)<br>(when \(f(x)\ge 0\) and \(a&lt;b\))</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> For \(f(x) = 2\) from \(x = 1\) to <span class="s67-nw">\(x = 4\),</span> the region is a rectangle of width 3 and height 2, so <span class="s67-nw">\(\int_1^4 2\,dx = 6\).</span></p>
+  <p>For \(f(x) = x\) from 0 to 4, the region is a triangle with base 4 and height 4, so <span class="s67-nw">\(\int_0^4 x\,dx = \frac{1}{2}\times 4\times 4 = 8\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> where the graph is below the <i>x</i>-axis, the integral counts the area as negative (Key idea 5).</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Use a shape to find <span class="s67-nw">\(\int_0^3 5\,dx\).</span>
+  <details class="s67-ans"><summary>Answer</summary>A rectangle of width 3 and height 5: <span class="s67-nw">\(15\).</span></details></li>
+  <li>Use a shape to find <span class="s67-nw">\(\int_0^2 3x\,dx\).</span>
+  <details class="s67-ans"><summary>Answer</summary>A triangle with base 2 and height <span class="s67-nw">\(3\times 2 = 6\):</span> <span class="s67-nw">\(\frac{1}{2}\times 2\times 6 = 6\).</span></details></li>
+  </ol></div>
+{% endcall %}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Calculating a definite integral: F(b) − F(a)", syllabus="5p.s7.AN05", checks=("definite_value",),
-               graph=("explorer", "ftc", "s7_m5_i2"),
-               caption="Choose a function and move the ends <i>a</i> and <i>b</i>. The readout calculates <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>). When <i>a</i> &lt; <i>b</i> and the graph is above the <i>x</i>-axis, this is the shaded area. Notice what happens when <i>a</i> &gt; <i>b</i>, or when the graph of cos <i>x</i> goes below the <i>x</i>-axis.", open=True) %}
+{% call S.idea(2, "Calculating a definite integral: F(b) − F(a)", syllabus="5p.s7.AN05", checks=("definite_value",)) %}
+  <div class="s67-why" data-origin="added"><p>Adding up thin strips would take a long time. A primitive <i>F</i> does it in one subtraction, because <i>F</i> grows at the rate <i>f</i>(<i>x</i>), exactly as the area grows when its right end moves.</p></div>
+  {{ S.graph("explorer", "ftc", "s7_m5_i2", "Choose a function and move the ends <i>a</i> and <i>b</i>. The readout calculates <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>). When <i>a</i> &lt; <i>b</i> and the graph is above the <i>x</i>-axis, this is the shaded area. Notice what happens when <i>a</i> &gt; <i>b</i>, or when the graph of cos <i>x</i> goes below the <i>x</i>-axis.") }}
   <ul>
   <li>If you are asked to calculate the integral of <i>f</i> from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>: <b>Step 1:</b> find a primitive <i>F</i> of <i>f</i> (see the lesson on primitives). You do not need + <i>C</i>: it cancels when you subtract. <b>Step 2:</b> write the bracket, with <i>a</i> at the bottom and <i>b</i> at the top (box). <b>Step 3:</b> calculate <i>F</i>(<i>b</i>) and <i>F</i>(<i>a</i>), then subtract.</li>
-  <li>The numbers <i>a</i> and <i>b</i> are the ends of the integral (also called its bounds). If <i>f</i>(<i>x</i>) ≥ 0 from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i> (with <i>a</i> &lt; <i>b</i>), the integral is the area between the graph of <i>f</i> and the <i>x</i>-axis from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>.</li>
   <li>An end can also be a letter, such as <i>x</i>. The steps are the same, and the answer is a function of <i>x</i>. The letter inside the integral is then written <i>t</i>, so that it is not mixed up with the end (box).</li>
   <li>If you are asked to find an unknown end, calculate the integral with the letter as the end, then solve the equation (the second Try it below).</li>
   <li>On the problems marked <span class="s67-calc">calc</span>, use your calculator's integral to check your answer, or to calculate an integral when you cannot find a primitive.</li>
@@ -40,9 +62,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
-{% call S.idea(2, "Combining integrals: linearity, joining the ends, swapping the ends", syllabus="5p.s7.AN06", checks=("combine_integrals",),
-               graph=("explorer", "join", "s7_m5_i2"),
-               caption="Move <i>a</i>, <i>b</i> and <i>c</i>. The integral from <i>a</i> to <i>b</i> (orange) plus the integral from <i>b</i> to <i>c</i> (teal) is always the integral from <i>a</i> to <i>c</i>. Put <i>b</i> beyond <i>c</i> or before <i>a</i>: a piece with swapped ends counts as negative.") %}
+{% call S.idea(3, "Combining integrals: linearity, joining the ends, swapping the ends", syllabus="5p.s7.AN06", checks=("combine_integrals",)) %}
+  <div class="s67-why" data-origin="added"><p>For a positive function the integral is an area, so it behaves like one: areas side by side add up, and stretching a graph upwards stretches its area by the same factor. These rules stay true for every function.</p></div>
+  {{ S.graph("explorer", "join", "s7_m5_i2", "Move <i>a</i>, <i>b</i> and <i>c</i>. The integral from <i>a</i> to <i>b</i> (orange) plus the integral from <i>b</i> to <i>c</i> (teal) is always the integral from <i>a</i> to <i>c</i>. Put <i>b</i> beyond <i>c</i> or before <i>a</i>: a piece with swapped ends counts as negative.") }}
   <ul>
   <li>If you are asked to calculate an integral from integrals you are given, use the rules in the box. You can take a number in front outside the integral, and split the integral of a sum into a sum of integrals (<i>λ</i> and <i>μ</i> are numbers).</li>
   <li>If you know the integral from <i>a</i> to <i>b</i> and the integral from <i>b</i> to <i>c</i>, add them to get the integral from <i>a</i> to <i>c</i>.</li>
@@ -64,7 +86,8 @@
 {% endcall %}
 
 {#- sheet key idea 2, second part -#}
-{% call S.idea(3, "Comparing integrals: showing that an integral lies between two numbers", syllabus="5p.s7.AN06", checks=("compare_integrals",)) %}
+{% call S.idea(4, "Comparing integrals: showing that an integral lies between two numbers", syllabus="5p.s7.AN06", checks=("compare_integrals",)) %}
+  <div class="s67-why" data-origin="added"><p>A graph that is lower everywhere has less area under it. So simple functions above and below <i>f</i> trap its integral between two numbers that are easy to find.</p></div>
   <ul>
   <li>If <i>f</i>(<i>x</i>) ≤ <i>g</i>(<i>x</i>) for every <i>x</i> from <i>a</i> to <i>b</i> (with <i>a</i> ≤ <i>b</i>), then the integral of <i>f</i> is smaller than or equal to the integral of <i>g</i> (box).</li>
   <li>If you are asked to show that an integral lies between two numbers: <b>Step 1:</b> find a number or a simpler function below <i>f</i>, and one above <i>f</i>, for every <i>x</i> from <i>a</i> to <i>b</i>. <b>Step 2:</b> integrate all three from <i>a</i> to <i>b</i>. The integral of <i>f</i> lies between the two results.</li>
@@ -84,9 +107,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "Area between a graph and the x-axis when f changes sign", syllabus="5p.s7.AN05 5p.s7.AN08", checks=("area_sign_change",),
-               graph=("explorer", "signed", "s7_m5_i2"),
-               caption="Move <i>k</i> to change <i>f</i>(<i>x</i>) = <i>x</i>² − <i>k</i>, and move the ends <i>a</i> and <i>b</i>. The parts below the <i>x</i>-axis (teal) count as negative in the integral but as positive in the area: compare the two numbers in the readout.") %}
+{% call S.idea(5, "Area between a graph and the x-axis when f changes sign", syllabus="5p.s7.AN05 5p.s7.AN08", checks=("area_sign_change",)) %}
+  <div class="s67-why" data-origin="added"><p>In one integral over the whole interval, the parts above and below the axis cancel each other, at least partly, so that integral gives less than the area.</p></div>
+  {{ S.graph("explorer", "signed", "s7_m5_i2", "Move <i>k</i> to change <i>f</i>(<i>x</i>) = <i>x</i>² − <i>k</i>, and move the ends <i>a</i> and <i>b</i>. The parts below the <i>x</i>-axis (teal) count as negative in the integral but as positive in the area: compare the two numbers in the readout.") }}
   <ul>
   <li>Where the graph of <i>f</i> is below the <i>x</i>-axis, the integral counts that part as negative. So when <i>f</i> changes sign, the integral and the area are different.</li>
   <li>If you are asked for the area between the graph of <i>f</i> and the <i>x</i>-axis from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>: <b>Step 1:</b> solve <i>f</i>(<i>x</i>) = 0 to find the <i>x</i>-intercepts (also called zeros) between <i>a</i> and <i>b</i>. They cut the interval into pieces. <b>Step 2:</b> find the sign of <i>f</i> on each piece (a sketch helps). <b>Step 3:</b> integrate <i>f</i> on each piece, then add the results without their minus signs.</li>
@@ -111,9 +134,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(5, "Area between two graphs", syllabus="5p.s7.AN08", checks=("area_two_graphs",),
-               graph=("explorer", "between", "s7_m5_i2"),
-               caption="Move <i>c</i> to slide the line <i>y</i> = <i>x</i> + <i>c</i> up and down, and move <i>x</i> to see one strip. The strip's height is top minus bottom; the area is the integral of these heights between the points where the graphs meet. Find the value of <i>c</i> where the line only touches the parabola.") %}
+{% call S.idea(6, "Area between two graphs", syllabus="5p.s7.AN08", checks=("area_two_graphs",)) %}
+  <div class="s67-why" data-origin="added"><p>At each <i>x</i>, the gap between the two graphs is top minus bottom. Adding up these gaps over the interval gives the area between the graphs.</p></div>
+  {{ S.graph("explorer", "between", "s7_m5_i2", "Move <i>c</i> to slide the line <i>y</i> = <i>x</i> + <i>c</i> up and down, and move <i>x</i> to see one strip. The strip's height is top minus bottom; the area is the integral of these heights between the points where the graphs meet. Find the value of <i>c</i> where the line only touches the parabola.") }}
   <ul>
   <li>If the graph of <i>f</i> is above the graph of <i>g</i> from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>, the area between them is the integral of top minus bottom (box).</li>
   <li>If you are asked for the area between two graphs: <b>Step 1:</b> solve <i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>) to find where the graphs meet. These <i>x</i>-values are usually the ends <i>a</i> and <i>b</i>. <b>Step 2:</b> test one <i>x</i> between them to see which graph is on top. <b>Step 3:</b> integrate top minus bottom from <i>a</i> to <i>b</i>.</li>

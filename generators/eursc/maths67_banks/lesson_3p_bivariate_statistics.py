@@ -12,6 +12,17 @@ M10 = '(Rational(4186, 10) - Rational(36, 8)*Rational(1099, 10))/(204 - Rational
 P10 = f'(Rational(1099, 80) - ({M10})*Rational(36, 8))'
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what bivariate data are)
+    mcq('bivariate_meaning', 'foundational', r'Which of these are bivariate data?',
+        (r'the temperature at noon in each of 30 towns on one day',
+         r'the temperature and the number of ice creams sold on each day of a month',
+         r'the mean temperature of a month',
+         r'the temperatures of one month and the ice-cream sales of another month'), 1,
+        r'Bivariate data give two values for each day: here the temperature and the ice-cream sales of the same day.',
+        notes={0: 'One quantity only: bivariate data have two values for each town.',
+               2: 'A mean is one number that sums up data; it is not the data.',
+               3: 'The two values of a pair must come from the same day.'},
+        truth=None, by_hand='A definition: two quantities measured on the same days.', quick=True),
     mcq('describe_scatter', 'foundational',
         'The points of a scatter diagram rise from left to right, but they are widely spread around a line, and no point is far from the others. Describe the diagram.',
         ('a weak positive linear correlation, no outlier', 'a strong positive linear correlation, no outlier', 'a weak negative linear correlation, no outlier',

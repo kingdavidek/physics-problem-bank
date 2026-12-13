@@ -4,6 +4,14 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_derivative'
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what the derivative is)
+    mcq('derivative_meaning', 'foundational', r'The tangent to the graph of \(f\) at \(x = 2\) is the line \(y = 3x-1\). What is \(f^{\prime}(2)\)?',
+        (r'\(5\)', r'\(3\)', r'\(-1\)', r'\(2\)'), 1,
+        r'\(f^{\prime}(2)\) is the slope of the tangent at \(x = 2\): the slope of \(y = 3x-1\) is 3.',
+        notes={0: '5 = f(2), the height of the point, not the slope.',
+               2: '−1 is where the tangent meets the y-axis, not its slope.',
+               3: '2 is the x-value of the point, not the slope.'},
+        truth='3', values=('5', '3', '-1', '2'), wrong={0: '3*2 - 1'}, quick=True),
     mcq('avg_rate', 'foundational', r'Find the average rate of change of \(f(x) = x^3\) from \(x = 1\) to \(x = 3\).',
         (r'\(26\)', r'\(13\)', r'\(27\)', r'\(14\)'), 1,
         r'\(\dfrac{f(3)-f(1)}{3-1} = \dfrac{27-1}{2} = 13\).',

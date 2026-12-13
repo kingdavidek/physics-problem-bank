@@ -1,5 +1,6 @@
 {#- 5p_function_properties: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F2_Properties_of_Functions_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson">
 
-{{ S.hero("Zeros and sign, parity (even and odd functions) and periodicity: the properties to collect before studying or sketching any function.") }}
+{{ S.hero("Before studying or sketching a function, it helps to collect a few of its properties. This lesson finds where a function is zero, positive or negative, tests whether it is even or odd, and finds its period.") }}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "The x-intercepts and the sign of a function", syllabus="5p.s6.AN04", checks=("x_intercepts",),
-               graph=("explorer", "signTable", "s6_m5_f2"),
-               caption="Move <i>p</i>, <i>q</i> and <i>r</i> and watch the sign of <i>f</i> change at each x-intercept. Make two of them equal: the graph only touches the x-axis and the sign does not change. The second button divides by (<i>x</i> − <i>r</i>) instead.", open=True) %}
+{% call S.idea(1, "The x-intercepts and the sign of a function", syllabus="5p.s6.AN04", checks=("x_intercepts",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 you solved \(f(x) = 0\) for lines and quadratics. Knowing where a function is zero, positive or negative tells you a lot about its graph before you draw it.</p></div>
+  {{ S.graph("explorer", "signTable", "s6_m5_f2", "Move <i>p</i>, <i>q</i> and <i>r</i> and watch the sign of <i>f</i> change at each x-intercept. Make two of them equal: the graph only touches the x-axis and the sign does not change. The second button divides by (<i>x</i> − <i>r</i>) instead.") }}
   <ul>
   <li>The <b>x-intercepts</b> of f (also called its <b>zeros</b>) are the x-values where <span style="white-space:nowrap">f(x) = 0</span>: where the graph meets the x-axis.</li>
   <li><span style="white-space:nowrap">f(x) &gt; 0</span> where the graph is above the x-axis, and <span style="white-space:nowrap">f(x) &lt; 0</span> where it is below.</li>
@@ -35,6 +36,7 @@
 
 {#- sheet key idea 1, second part -#}
 {% call S.idea(2, "Solving an inequality with a sign table", syllabus="5p.s6.AN04", checks=("sign_table_solve",)) %}
+  <div class="s67-why" data-origin="added"><p>An inequality such as \(f(x) > 0\) has whole intervals of solutions, not just a few numbers. A sign table finds them in an organised way.</p></div>
   <p>If you are asked to solve <span style="white-space:nowrap">f(x) &gt; 0</span> (or &lt;, ≥, ≤):</p>
   <div class="s67-key">
   <ul>
@@ -65,9 +67,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(3, "Even, odd or neither: testing f(−x)", syllabus="5p.s6.AN03 5p.s6.AN04", checks=("parity",),
-               graph=("explorer", "parity", "s6_m5_f2"),
-               caption="Here <i>f</i> = <i>e</i>·<i>E</i> + <i>o</i>·<i>O</i>, where <i>E</i>(<i>x</i>) = ¼<i>x</i>⁴ − 1.5<i>x</i>² + 1 is even and <i>O</i>(<i>x</i>) = ¼<i>x</i>³ − 1.5<i>x</i> is odd. Move the test point <i>a</i> and compare <i>f</i>(<i>a</i>) with <i>f</i>(−<i>a</i>): the graph is symmetric in the y-axis only when <i>o</i> = 0, and symmetric about the origin only when <i>e</i> = 0.") %}
+{% call S.idea(3, "Even, odd or neither: testing f(−x)", syllabus="5p.s6.AN03 5p.s6.AN04", checks=("parity",)) %}
+  <div class="s67-why" data-origin="added"><p>Symmetry halves the work: if one half of a graph is known, so is the other.</p></div>
+  {{ S.graph("explorer", "parity", "s6_m5_f2", "Here <i>f</i> = <i>e</i>·<i>E</i> + <i>o</i>·<i>O</i>, where <i>E</i>(<i>x</i>) = ¼<i>x</i>⁴ − 1.5<i>x</i>² + 1 is even and <i>O</i>(<i>x</i>) = ¼<i>x</i>³ − 1.5<i>x</i> is odd. Move the test point <i>a</i> and compare <i>f</i>(<i>a</i>) with <i>f</i>(−<i>a</i>): the graph is symmetric in the y-axis only when <i>o</i> = 0, and symmetric about the origin only when <i>e</i> = 0.") }}
   <ul>
   <li>The graph of an <b>even</b> function is symmetric in the y-axis. The graph of an <b>odd</b> function looks the same after a half-turn (180°) about the origin.</li>
   <li>If you are asked whether f is even, odd or neither:</li>
@@ -94,9 +96,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "Periodic functions: finding and using the period", syllabus="5p.s6.AN03 5p.s6.AN04", checks=("period",),
-               graph=("explorer", "period", "s6_m5_f2"),
-               caption="Choose sin, cos or tan and a value of <i>a</i>, then slide the copy of one period along with <i>s</i>. It fits only when <i>s</i> is a whole number of periods; the smallest such shift is the period.") %}
+{% call S.idea(4, "Periodic functions: finding and using the period", syllabus="5p.s6.AN03 5p.s6.AN04", checks=("period",)) %}
+  <div class="s67-why" data-origin="added"><p>A function whose graph repeats is known everywhere once it is known on one period, so only one piece of its graph has to be studied.</p></div>
+  {{ S.graph("explorer", "period", "s6_m5_f2", "Choose sin, cos or tan and a value of <i>a</i>, then slide the copy of one period along with <i>s</i>. It fits only when <i>s</i> is a whole number of periods; the smallest such shift is the period.") }}
   <ul>
   <li>A function is <b>periodic</b> when its graph repeats itself. The <b>period</b> is the length of the shortest piece that repeats.</li>
   <li>In <span style="white-space:nowrap">λ sin(ax + b) + c</span> only a changes the period: λ, b and c do not. The same is true for cos and tan.</li>
@@ -119,9 +121,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(5, "Combining even and odd functions", syllabus="5p.s6.AN03", checks=("combine_parity",),
-               graph=("explorer", "combine", "s6_m5_f2"),
-               caption="Choose a sum or a product. The dashed graphs are its two parts and the solid graph is <i>h</i>. Move the test point <i>a</i> and compare <i>h</i>(<i>a</i>) with <i>h</i>(−<i>a</i>).") %}
+{% call S.idea(5, "Combining even and odd functions", syllabus="5p.s6.AN03", checks=("combine_parity",)) %}
+  <div class="s67-why" data-origin="added"><p>Many functions are built from simpler ones. Their symmetry can often be found from the symmetry of the parts, without a long calculation.</p></div>
+  {{ S.graph("explorer", "combine", "s6_m5_f2", "Choose a sum or a product. The dashed graphs are its two parts and the solid graph is <i>h</i>. Move the test point <i>a</i> and compare <i>h</i>(<i>a</i>) with <i>h</i>(−<i>a</i>).") }}
   <ul>
   <li>If you are asked whether a sum or a product of known functions is even or odd, you can use the rules in the box. For example, x² cos x is even × even, so it is even.</li>
   <li>If you are asked to prove a rule (such as “the sum of two odd functions is odd”):</li>

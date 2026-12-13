@@ -1,5 +1,6 @@
 {#- 3p_area_approximation: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-teal">
 
-{{ S.hero("Why the area under a graph matters, how rectangles and trapezia estimate it, how narrower strips make the estimate better, and how the exact area is written as an integral.") }}
+{{ S.hero("The area under a graph gives quantities such as the distance travelled. This lesson estimates it with rectangles and trapezia, shows how narrower strips improve the estimate, and writes the exact area as an integral.") }}
 
 {#- written: key idea 1 -#}
-{% call S.idea(1, "Why areas matter: the distance from a velocity graph", syllabus="3p.s7.AN09", checks=("vt_area",), origin="written",
-               graph=("explorer", "vt", "3p_area_approximation"),
-               caption="Move the start speed, the change per second and the time <i>T</i>. The shaded region under the velocity–time graph is a rectangle, a triangle or a trapezium, and its area is the distance travelled.", open=True) %}
+{% call S.idea(1, "Why areas matter: the distance from a velocity graph", syllabus="3p.s7.AN09", checks=("vt_area",), origin="written", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 the derivative turned a distance into a speed. S7 asks the reverse question: knowing the speed at every moment, how far has an object gone?</p></div>
+  {{ S.graph("explorer", "vt", "3p_area_approximation", "Move the start speed, the change per second and the time <i>T</i>. The shaded region under the velocity–time graph is a rectangle, a triangle or a trapezium, and its area is the distance travelled.") }}
   <ul>
   <li>On a velocity–time graph, the area between the graph and the time axis is the <b>distance travelled</b>. At a constant 20 m/s for 5 s, the region is a rectangle of area 20 × 5 = 100: the distance is 100 m.</li>
   <li>The units of an area on a graph are the units of the <i>y</i>-axis times those of the <i>x</i>-axis: (m/s) × s = m.</li>
@@ -35,9 +36,9 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "The left-rectangle sum with strips of width 1", syllabus="3p.s7.AN09", checks=("left_sum",), origin="written",
-               graph=("explorer", "left3", "3p_area_approximation"),
-               caption="Choose an increasing or a decreasing function and move the start <i>a</i>. The three left rectangles of width 1 are compared with the shaded area under the curve: they stay under an increasing curve and stick out above a decreasing one.") %}
+{% call S.idea(2, "The left-rectangle sum with strips of width 1", syllabus="3p.s7.AN09", checks=("left_sum",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Rectangles are the simplest shapes to add up. Three of them, each 1 wide, already give a first estimate of a curved area.</p></div>
+  {{ S.graph("explorer", "left3", "3p_area_approximation", "Choose an increasing or a decreasing function and move the start <i>a</i>. The three left rectangles of width 1 are compared with the shaded area under the curve: they stay under an increasing curve and stick out above a decreasing one.") }}
   <ul>
   <li>To estimate the area under the graph of a non-negative function <i>f</i> from <i>x</i> = <i>a</i> to <i>x</i> = <i>a</i> + 3, cut the interval into three strips of width 1.</li>
   <li>On each strip, draw a rectangle whose height is the value of <i>f</i> at the <b>left end</b> of the strip: <span class="s67-nw">\(f(a)\),</span> \(f(a+1)\) and <span class="s67-nw">\(f(a+2)\).</span> The sum of their areas is the <b>left-rectangle sum</b> <i>L</i>.</li>
@@ -59,9 +60,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "Narrower strips: how the width h changes the estimate", syllabus="3p.s7.AN10", checks=("width_h",), origin="written",
-               graph=("explorer", "width", "3p_area_approximation"),
-               caption="Choose a function and the number of strips <i>n</i> on [0, 6] (width <i>h</i> = 6/<i>n</i>: 6, 3, 2 or 1). The filled rectangles give the left sum <i>L</i> and the dashed ones the right sum <i>R</i>: the area lies between them, and the gap shrinks as <i>h</i> gets smaller.") %}
+{% call S.idea(3, "Narrower strips: how the width h changes the estimate", syllabus="3p.s7.AN10", checks=("width_h",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>An estimate is only useful if you know how good it is, and how to make it better.</p></div>
+  {{ S.graph("explorer", "width", "3p_area_approximation", "Choose a function and the number of strips <i>n</i> on [0, 6] (width <i>h</i> = 6/<i>n</i>: 6, 3, 2 or 1). The filled rectangles give the left sum <i>L</i> and the dashed ones the right sum <i>R</i>: the area lies between them, and the gap shrinks as <i>h</i> gets smaller.") }}
   <ul>
   <li>From <i>x</i> = <i>a</i> to <i>x</i> = <i>a</i> + 6, strips of width <i>h</i> make <i>n</i> = 6/<i>h</i> rectangles: <i>h</i> = 3 gives 2 strips, <i>h</i> = 2 gives 3, <i>h</i> = 1 gives 6.</li>
   <li>Each rectangle now has area <i>h</i> × height, so the left sum is <i>h</i> times the sum of the left heights (box). The <b>right sum</b> <i>R</i> uses the height at the right end of each strip.</li>
@@ -84,9 +85,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "Other shapes: centred rectangles and trapezia", syllabus="3p.s7.AN11", checks=("trapezium_sum",), origin="written",
-               graph=("explorer", "shapes", "3p_area_approximation"),
-               caption="Choose the shape and the number of strips. Under <i>y</i> = <i>x</i>²/2 from 0 to 6 (exact area 36), the centred rectangles and the trapezia are much closer than the left and right rectangles.") %}
+{% call S.idea(4, "Other shapes: centred rectangles and trapezia", syllabus="3p.s7.AN11", checks=("trapezium_sum",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>More strips mean more work. A better shape gives a better estimate with the same number of strips.</p></div>
+  {{ S.graph("explorer", "shapes", "3p_area_approximation", "Choose the shape and the number of strips. Under <i>y</i> = <i>x</i>²/2 from 0 to 6 (exact area 36), the centred rectangles and the trapezia are much closer than the left and right rectangles.") }}
   <ul>
   <li>A rectangle can take its height at the left end, at the right end or at the <b>middle</b> of its strip. A <b>trapezium</b> joins the two end points of the graph with a straight line, so it follows the graph more closely.</li>
   <li>The centred sum <i>M</i> uses the heights at the middles of the strips. Each trapezium has area <span class="s67-nw">\(h\times\frac{\text{left height}+\text{right height}}{2}\),</span> so the trapezium sum <i>T</i> is the mean of <i>L</i> and <i>R</i> (box).</li>
@@ -108,9 +109,9 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "The exact area is an integral", syllabus="3p.s7.AN12", checks=("integral_area",), origin="written",
-               graph=("explorer", "limit", "3p_area_approximation"),
-               caption="Move the number of strips up to 60. The left and right sums under <i>y</i> = <i>x</i>² + 1 from 0 to 3 close in on 12, the exact area, written as an integral.") %}
+{% call S.idea(5, "The exact area is an integral", syllabus="3p.s7.AN12", checks=("integral_area",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>For a curved graph, strips of any fixed width leave small gaps or overlaps, so every sum is only an estimate. The exact area needs a new idea and a new notation.</p></div>
+  {{ S.graph("explorer", "limit", "3p_area_approximation", "Move the number of strips up to 60. The left and right sums under <i>y</i> = <i>x</i>² + 1 from 0 to 3 close in on 12, the exact area, written as an integral.") }}
   <ul>
   <li>As the strips get narrower (<i>h</i> → 0), the left, right, centred and trapezium sums all get closer to one number: the exact area under the graph.</li>
   <li>This number is written \(\int_a^b f(x)\,dx\) and read “the integral of <i>f</i> from <i>a</i> to <i>b</i>”. The sign ∫ is a long S, for “sum”; <i>f</i>(<i>x</i>) <i>dx</i> recalls a rectangle of height <i>f</i>(<i>x</i>) and a tiny width <i>dx</i>; <i>a</i> and <i>b</i> are the ends.</li>

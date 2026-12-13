@@ -1,5 +1,6 @@
 {#- 5p_exp_log_functions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F4_Exp_Log_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("The exponential function eˣ and the natural logarithm ln x: their laws, how to solve equations and inequalities with them, their derivatives, and functions such as eˣ + e⁻ˣ.") }}
+{{ S.hero("In S6 you met eˣ and ln x. This lesson collects their laws and uses them to solve equations and inequalities, to differentiate, and to study functions such as eˣ + e⁻ˣ.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "The exponential function y = eˣ and the laws of powers", syllabus="5p.s7.AN01", checks=("power_laws",),
-               graph=("explorer", "expgraph", "s7_m5_f4"),
-               caption="Move <i>a</i> and <i>b</i> to change <i>y</i> = e<sup><i>ax</i> + <i>b</i></sup>. The graph always stays above the <i>x</i>-axis, and it crosses the <i>y</i>-axis at e<sup><i>b</i></sup>. Notice on which side the <i>x</i>-axis is an asymptote when <i>a</i> is positive and when it is negative.", open=True) %}
+{% call S.idea(1, "The exponential function y = eˣ and the laws of powers", syllabus="5p.s7.AN01", checks=("power_laws",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you met e<sup>x</sup> and ln <i>x</i>. e<sup>x</sup> is a power of one fixed number, <i>e</i>, so it follows the same laws as 2<sup>x</sup> or 10<sup>x</sup>, and nothing new is needed to simplify it.</p></div>
+  {{ S.graph("explorer", "expgraph", "s7_m5_f4", "Move <i>a</i> and <i>b</i> to change <i>y</i> = e<sup><i>ax</i> + <i>b</i></sup>. The graph always stays above the <i>x</i>-axis, and it crosses the <i>y</i>-axis at e<sup><i>b</i></sup>. Notice on which side the <i>x</i>-axis is an asymptote when <i>a</i> is positive and when it is negative.") }}
   <ul>
   <li>The number e is about 2.718. The function e<sup><i>x</i></sup> exists for every <i>x</i>, and its values are always positive: e<sup><i>x</i></sup> is never 0 or negative (range in the box).</li>
   <li>The graph of <i>y</i> = e<sup><i>x</i></sup> passes through (0, 1) and is always increasing.</li>
@@ -36,9 +37,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "The natural logarithm ln x and the log laws", syllabus="5p.s7.AN01", checks=("log_laws",),
-               graph=("explorer", "loglaws", "s7_m5_f4"),
-               caption="Move <i>a</i> and <i>b</i>. The bars are the heights ln <i>a</i> and ln <i>b</i> on the graph of <i>y</i> = ln <i>x</i>. Choose a law to see the two heights added or subtracted, and compare with the height of the graph. Then choose ln(<i>a</i> + <i>b</i>): there is no law for it.") %}
+{% call S.idea(2, "The natural logarithm ln x and the log laws", syllabus="5p.s7.AN01", checks=("log_laws",)) %}
+  <div class="s67-why" data-origin="added"><p>ln gives back the exponent, so each law of powers has a twin for ln: multiplying powers of <i>e</i> adds their exponents, so ln turns products into sums, as in <span class="s67-nw">\(\ln(xy) = \ln x+\ln y\).</span></p></div>
+  {{ S.graph("explorer", "loglaws", "s7_m5_f4", "Move <i>a</i> and <i>b</i>. The bars are the heights ln <i>a</i> and ln <i>b</i> on the graph of <i>y</i> = ln <i>x</i>. Choose a law to see the two heights added or subtracted, and compare with the height of the graph. Then choose ln(<i>a</i> + <i>b</i>): there is no law for it.") }}
   <ul>
   <li>ln <i>x</i> is the power you must raise e to, to get <i>x</i>. So <i>y</i> = ln <i>x</i> and <i>x</i> = e<sup><i>y</i></sup> say the same thing: ln undoes e<sup><i>x</i></sup>, and e<sup><i>x</i></sup> undoes ln (box).</li>
   <li>ln <i>x</i> exists only for <i>x</i> &gt; 0: there is no ln of 0 or of a negative number. Its domain is in the box.</li>
@@ -64,6 +65,7 @@
 
 {#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
 {% call S.idea(3, "Equations with e, and the substitution X = eˣ", syllabus="5p.s7.AN01", checks=("e_quadratic",)) %}
+  <div class="s67-why" data-origin="added"><p>An unknown in an exponent is brought down with ln, the function that undoes e<sup>x</sup>. Some equations with <i>e</i> are also quadratics in disguise.</p></div>
   <ul>
   <li>If you are asked to solve an equation with e: get the e term on its own, then take ln of both sides.</li>
   <li>If the equation has both e<sup>2<i>x</i></sup> and e<sup><i>x</i></sup>, put <i>X</i> = e<sup><i>x</i></sup>: you get a quadratic in <i>X</i>. Keep only the positive values of <i>X</i>, because e<sup><i>x</i></sup> is always positive (see the Example).</li>
@@ -85,9 +87,9 @@
 {% endcall %}
 
 {#- sheet key idea 3, second part -#}
-{% call S.idea(4, "With ln: the domain first, then equations and inequalities", syllabus="5p.s7.AN01", checks=("ln_inequality",),
-               graph=("explorer", "logdomain", "s7_m5_f4"),
-               caption="The equation is ln(<i>x</i> − <i>p</i>) + ln(<i>x</i> + <i>p</i>) = ln <i>c</i>. Choose \"after combining\" to see both solutions of ln(<i>x</i>² − <i>p</i>²) = ln <i>c</i>. Then choose \"original\": only <i>x</i> &gt; <i>p</i> is in the domain, so the negative solution is rejected.") %}
+{% call S.idea(4, "With ln: the domain first, then equations and inequalities", syllabus="5p.s7.AN01", checks=("ln_inequality",)) %}
+  <div class="s67-why" data-origin="added"><p>ln can only be calculated for positive numbers, so an equation with ln comes with conditions, and a solution that breaks them is not a solution.</p></div>
+  {{ S.graph("explorer", "logdomain", "s7_m5_f4", "The equation is ln(<i>x</i> − <i>p</i>) + ln(<i>x</i> + <i>p</i>) = ln <i>c</i>. Choose \"after combining\" to see both solutions of ln(<i>x</i>² − <i>p</i>²) = ln <i>c</i>. Then choose \"original\": only <i>x</i> &gt; <i>p</i> is in the domain, so the negative solution is rejected.") }}
   <ul>
   <li>If you are asked to solve an equation or inequality with ln: <b>Step 1:</b> find the domain: the expression inside every ln must be positive. <b>Step 2:</b> use the laws to get one ln on each side, or one ln on its own. <b>Step 3:</b> raise e to the power of both sides, or set the two insides equal. <b>Step 4:</b> reject any solution outside the domain.</li>
   <li>e<sup><i>x</i></sup> and ln <i>x</i> are always increasing. So taking ln of both sides, or raising e to the power of both sides, keeps the direction of an inequality.</li>
@@ -110,9 +112,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(5, "Derivatives with e and ln", syllabus="5p.s7.AN01", checks=("exp_product_rule",),
-               graph=("explorer", "lntangent", "s7_m5_f4"),
-               caption="Move <i>x</i> along the graph. The tangent is drawn at the point, and the teal curve traces its slope: 1/<i>x</i> for <i>y</i> = ln <i>x</i>. Then choose <i>y</i> = ln(2<i>x</i> − 1): the chain rule gives the slope 2/(2<i>x</i> − 1), and there is no point for <i>x</i> ≤ 0.5.") %}
+{% call S.idea(5, "Derivatives with e and ln", syllabus="5p.s7.AN01", checks=("exp_product_rule",)) %}
+  <div class="s67-why" data-origin="added"><p>e<sup>x</sup> is its own derivative, which makes <i>e</i> the easiest base for calculus.</p></div>
+  {{ S.graph("explorer", "lntangent", "s7_m5_f4", "Move <i>x</i> along the graph. The tangent is drawn at the point, and the teal curve traces its slope: 1/<i>x</i> for <i>y</i> = ln <i>x</i>. Then choose <i>y</i> = ln(2<i>x</i> − 1): the chain rule gives the slope 2/(2<i>x</i> − 1), and there is no point for <i>x</i> ≤ 0.5.") }}
   <ul>
   <li>If you are asked to differentiate a function with e or ln, use the rules in the box together with the product, quotient and chain rules. In e<sup><i>u</i></sup> and ln <i>u</i>, <i>u</i> is the expression in the power or inside the ln (Example 1).</li>
   <li>e to any power is always positive. So if <i>f</i>′(<i>x</i>) has a factor e to some power, the sign of <i>f</i>′(<i>x</i>) comes from the other factor: factorise the e term first (Example 2).</li>
@@ -143,9 +145,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(6, "Functions like eˣ + e⁻ˣ: symmetry, minimum and equations", syllabus="5p.s7.AN01", checks=("cosh_min",),
-               graph=("explorer", "exppair", "s7_m5_f4"),
-               caption="Move λ and <i>a</i>: the graph is symmetric about the <i>y</i>-axis, with its lowest point (0, 2λ). Move <i>k</i> to slide the line <i>y</i> = <i>k</i>: below 2λ there is no solution, at 2λ there is one, and above it there are two, <i>x</i> and −<i>x</i>.") %}
+{% call S.idea(6, "Functions like eˣ + e⁻ˣ: symmetry, minimum and equations", syllabus="5p.s7.AN01", checks=("cosh_min",)) %}
+  <div class="s67-why" data-origin="added"><p>Replacing <i>x</i> by −<i>x</i> swaps the two terms of \(e^{ax}+e^{-ax}\), so the graph is symmetric about the <i>y</i>-axis, and a single lowest point must lie on that axis.</p></div>
+  {{ S.graph("explorer", "exppair", "s7_m5_f4", "Move λ and <i>a</i>: the graph is symmetric about the <i>y</i>-axis, with its lowest point (0, 2λ). Move <i>k</i> to slide the line <i>y</i> = <i>k</i>: below 2λ there is no solution, at 2λ there is one, and above it there are two, <i>x</i> and −<i>x</i>.") }}
   <p>These are the functions <i>f</i>(<i>x</i>) = λ(e<sup><i>ax</i></sup> + e<sup>−<i>ax</i></sup>), where λ and <i>a</i> are numbers (box). If you are asked to study one:</p>
   <ul>
   <li><b>Step 1:</b> show that <i>f</i> is even: replace <i>x</i> by −<i>x</i> and show that you get <i>f</i>(<i>x</i>) again. The graph is symmetric about the <i>y</i>-axis.</li>
@@ -174,6 +176,7 @@
 
 {#- sheet key idea 6 -#}
 {% call S.idea(7, "Which method? Choosing how to start", syllabus="5p.s7.AN01", checks=("which_row",)) %}
+  <div class="s67-why" data-origin="added"><p>Most questions on e and ln start with one of a few moves. The table tells you which one, and which key idea explains it.</p></div>
   <p>If you are not sure how to start a problem with e or ln, find what you are asked to do in this table.</p>
   <div class="s67-key">
   <table class="s67-data s67-guide" style="width:100%"><tbody>

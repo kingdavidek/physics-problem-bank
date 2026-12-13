@@ -1,5 +1,6 @@
 {#- 3p_conditional_probability: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_P2_Conditional_Probability_Bayes_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
 
-{{ S.hero("Probabilities that depend on information: conditional probability, independence, the total probability law and Bayes’ theorem.") }}
+{{ S.hero("Probabilities change with information. This lesson finds conditional probabilities, tests whether events are independent, and uses tree diagrams, the total probability law and Bayes’ theorem, for example for medical tests.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Conditional probability: “given that”", syllabus="3p.s6.SP08", checks=("given_cyclist",),
-               graph=("explorer", "twoway", "s6_m3_p2"),
-               caption="Change the numbers in the table and choose a probability. Notice that only the students in the condition count: the fraction is taken out of that row or column, not out of all the students.", open=True) %}
+{% call S.idea(1, "Conditional probability: “given that”", syllabus="3p.s6.SP08", checks=("given_cyclist",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson the probabilities came with no extra information. New information changes them: the chance of rain is different once you know that the sky is grey.</p></div>
+  {{ S.graph("explorer", "twoway", "s6_m3_p2", "Change the numbers in the table and choose a probability. Notice that only the students in the condition count: the fraction is taken out of that row or column, not out of all the students.") }}
   <ul>
   <li>The probability of <i>A</i> <b>given</b> <i>B</i> is the probability that <i>A</i> happens when you already know that <i>B</i> has happened. It is written <i>P</i>(<i>A</i> | <i>B</i>); some books write \(P_B(A)\).</li>
   <li>Given <i>B</i>, only the outcomes in <i>B</i> count. For two dice, list only the outcomes where <i>B</i> happens.</li>
@@ -41,9 +42,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Independent events: checking and multiplying", syllabus="3p.s6.SP09", checks=("independent_check",),
-               graph=("explorer", "indep", "s6_m3_p2"),
-               caption="Change how much of each column B covers. Notice that A and B are independent only when B covers the same share inside A as outside A.") %}
+{% call S.idea(2, "Independent events: checking and multiplying", syllabus="3p.s6.SP09", checks=("independent_check",)) %}
+  <div class="s67-why" data-origin="added"><p>Whether one event affects another is often the real question, for example whether smoking and an illness are linked.</p></div>
+  {{ S.graph("explorer", "indep", "s6_m3_p2", "Change how much of each column B covers. Notice that A and B are independent only when B covers the same share inside A as outside A.") }}
   <ul>
   <li><i>A</i> and <i>B</i> are <b>independent</b> when knowing that one happened does not change the probability of the other.</li>
   <li>If you are asked whether <i>A</i> and <i>B</i> are independent:</li>
@@ -71,9 +72,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Tree diagrams and the total probability law", syllabus="3p.s6.SP08 3p.s6.SP10", checks=("ferry_late",),
-               graph=("explorer", "tree", "s6_m3_p2"),
-               caption="Change the probabilities on the branches and choose “faulty” or “good”. Notice that the branches leaving each point add up to 1, and that the answer adds the two blue paths.") %}
+{% call S.idea(3, "Tree diagrams and the total probability law", syllabus="3p.s6.SP08 3p.s6.SP10", checks=("ferry_late",)) %}
+  <div class="s67-why" data-origin="added"><p>Many results can come about in several ways, such as a late train, caused by snow or by a breakdown.</p></div>
+  {{ S.graph("explorer", "tree", "s6_m3_p2", "Change the probabilities on the branches and choose “faulty” or “good”. Notice that the branches leaving each point add up to 1, and that the answer adds the two blue paths.") }}
   <ul>
   <li>If a problem has two stages (for example: which machine made an item, then whether the item is faulty), draw a tree diagram. The branches leaving one point add up to 1.</li>
   <li>The second-stage branches are conditional probabilities: after machine 1, the branch “faulty” carries <i>P</i>(faulty | machine 1).</li>
@@ -102,9 +103,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Bayes’ theorem: turning a condition around", syllabus="3p.s6.SP10 3p.s6.SP11", checks=("ferry_windy",),
-               graph=("explorer", "bayes", "s6_m3_p2"),
-               caption="Change the share of people who are ill and the two test rates. Notice that when the illness is rare, most positive tests come from healthy people, so <i>P</i>(ill | +) is small.") %}
+{% call S.idea(4, "Bayes’ theorem: turning a condition around", syllabus="3p.s6.SP10 3p.s6.SP11", checks=("ferry_windy",)) %}
+  <div class="s67-why" data-origin="added"><p>A medical test can be positive for a healthy person. The tree gives the probability of a positive test for an ill person; Bayes’ theorem turns this round into the probability of illness for a person who tests positive.</p></div>
+  {{ S.graph("explorer", "bayes", "s6_m3_p2", "Change the share of people who are ill and the two test rates. Notice that when the illness is rare, most positive tests come from healthy people, so <i>P</i>(ill | +) is small.") }}
   <ul>
   <li>Use Bayes’ theorem when you know the second-stage result and are asked about the first stage, for example: an item is faulty; find the probability that machine 1 made it.</li>
   <li>If you are asked for <i>P</i>(<i>A</i><sub>1</sub> | <i>B</i>):</li>
@@ -133,12 +134,13 @@
 
 {#- added (syllabus 3p.s6.SP11, not on the sheet) -#}
 {% call S.idea(5, "Sensitivity, specificity and accuracy of a test", syllabus="3p.s6.SP11 3p.s6.SP10", checks=("test_accuracy",), origin="added") %}
+  <div class="s67-why" data-origin="added"><p>A test is judged by how often it is right for ill people and for healthy people, and the two can be very different.</p></div>
   <ul>
   <li>The <b>sensitivity</b> of a test is <span class="s67-nw">\(P(+\mid \text{ill})\):</span> the share of ill people who test positive.</li>
   <li>The <b>specificity</b> is <span class="s67-nw">\(P(-\mid \text{healthy})\):</span> the share of healthy people who test negative.</li>
   <li>The <b>accuracy</b> is the share of all people for whom the test is right: the ill who test positive and the healthy who test negative.</li>
   </ul>
-  <div class="s67-key">sensitivity \(= P(+\mid \text{ill})\)    specificity \(= P(-\mid \text{healthy})\)<br>accuracy \(= P(\text{ill})\times\text{sensitivity}\)<br>\(\qquad +\,P(\text{healthy})\times\text{specificity}\)</div>
+  <div class="s67-key">sensitivity \(= P(+\mid \text{ill})\)  specificity \(= P(-\mid \text{healthy})\)<br>accuracy \(= P(\text{ill})\times\text{sensitivity}\)<br>\(\qquad +\,P(\text{healthy})\times\text{specificity}\)</div>
   <div class="s67-ex">
   <p><b>Example.</b> In Key idea 4, 2 % are ill, and the test is positive for 95 % of ill people and for 10 % of healthy people.</p>
   <p>Sensitivity 0.95. Specificity <span class="s67-nw">\(1-0.10 = 0.90\).</span> Accuracy \(0.02\times 0.95+0.98\times 0.90 =\) \(0.019+0.882 =\) <span class="s67-nw">\(0.901\).</span></p></div>
@@ -153,6 +155,7 @@
 
 {#- sheet key idea 5 -#}
 {% call S.idea(6, "Choosing a method from the words in the question", syllabus="3p.s6.SP08 3p.s6.SP09 3p.s6.SP10", checks=("which_rule",)) %}
+  <div class="s67-why" data-origin="added"><p>In an exam the method is not named: you must recognise it from the question.</p></div>
   <p>Look for these words in the question:</p>
   <div class="s67-key">
   <ul>

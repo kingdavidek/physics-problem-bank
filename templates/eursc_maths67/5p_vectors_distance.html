@@ -1,5 +1,6 @@
 {#- 5p_vectors_distance: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V1_Vectors_Distance_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
 
-{{ S.hero("The vector tools for coordinate geometry: components, adding vectors and multiplying them by a number, length and distance, midpoints and points part of the way along a segment, parallel vectors and points on one line.") }}
+{{ S.hero("Vectors turn geometry into calculations with numbers. This lesson works with components, adds vectors and multiplies them by a number, and finds lengths, distances, midpoints and parallel vectors.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "The vector from A to B, and equal vectors", syllabus="5p.s6.GE02 5p.s6.GE01", checks=("vector_ab",),
-               graph=("explorer", "vec_ab", "s6_m5_v1"),
-               caption="Move A and B. The components of the vector AB are end minus start: how far across and how far up you go from A to B. The faint arrow from O is the same vector drawn somewhere else.", open=True) %}
+{% call S.idea(1, "The vector from A to B, and equal vectors", syllabus="5p.s6.GE02 5p.s6.GE01", checks=("vector_ab",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>Lengths, midpoints and parallel lines can only be estimated from a drawing; with vectors they are calculated exactly.</p></div>
+  {{ S.graph("explorer", "vec_ab", "s6_m5_v1", "Move A and B. The components of the vector AB are end minus start: how far across and how far up you go from A to B. The faint arrow from O is the same vector drawn somewhere else.") }}
   <ul>
   <li>A <b>vector</b> has a length and a direction. Its two components tell you how far to go across (the top number) and how far up (the bottom number). A negative component means left or down.</li>
   <li>If you are asked for the vector from A to B, subtract the coordinates of the start point A from the coordinates of the end point B: end minus start.</li>
@@ -38,9 +39,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Adding vectors and multiplying by a number", syllabus="5p.s6.GE01", checks=("combination",),
-               graph=("explorer", "vec_ops", "s6_m5_v1"),
-               caption="Choose an operation and change the vectors. Notice that u + v is a diagonal of the parallelogram on u and v, and that a negative <i>k</i> turns the arrow round.") %}
+{% call S.idea(2, "Adding vectors and multiplying by a number", syllabus="5p.s6.GE01", checks=("combination",)) %}
+  <div class="s67-why" data-origin="added"><p>Two movements one after the other make one movement, and a movement can be repeated or reversed. These are the sums and multiples of vectors.</p></div>
+  {{ S.graph("explorer", "vec_ops", "s6_m5_v1", "Choose an operation and change the vectors. Notice that u + v is a diagonal of the parallelogram on u and v, and that a negative <i>k</i> turns the arrow round.") }}
   <ul>
   <li>To add two vectors, add the top components and add the bottom components. To subtract, subtract them in the same way.</li>
   <li>In a drawing, draw the second vector from the end of the first (tip to tail). The sum goes from the start of the first to the end of the second.</li>
@@ -64,9 +65,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Length of a vector and distance between two points", syllabus="5p.s6.GE02", checks=("distance",),
-               graph=("explorer", "vec_length", "s6_m5_v1"),
-               caption="Move B. The steps across and up from A to B are the two short sides of a right triangle, so the distance AB comes from Pythagoras.") %}
+{% call S.idea(3, "Length of a vector and distance between two points", syllabus="5p.s6.GE02", checks=("distance",)) %}
+  <div class="s67-why" data-origin="added"><p>Many geometry questions ask how long a side is or how far apart two points are.</p></div>
+  {{ S.graph("explorer", "vec_length", "s6_m5_v1", "Move B. The steps across and up from A to B are the two short sides of a right triangle, so the distance AB comes from Pythagoras.") }}
   <ul>
   <li>The length of a vector <i>u</i> is written |<i>u</i>|. It comes from Pythagoras: the two components are the short sides of a right triangle.</li>
   <li>If you are asked for the distance between A and B: Step 1: find the vector from A to B. Step 2: square both components, add them, and take the square root.</li>
@@ -95,9 +96,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Midpoint and a point part of the way from A to B", syllabus="5p.s6.GE02 5p.s6.GE01", checks=("midpoint_end",),
-               graph=("explorer", "vec_divide", "s6_m5_v1"),
-               caption="Move <i>t</i> from 0 to 1 and watch P travel from A to B. Notice the midpoint M at <i>t</i> = 1/2 and the point one third of the way at <i>t</i> = 1/3.") %}
+{% call S.idea(4, "Midpoint and a point part of the way from A to B", syllabus="5p.s6.GE02 5p.s6.GE01", checks=("midpoint_end",)) %}
+  <div class="s67-why" data-origin="added"><p>The centres of segments and of shapes, and points that cut a segment in a given ratio, come up in many geometry problems.</p></div>
+  {{ S.graph("explorer", "vec_divide", "s6_m5_v1", "Move <i>t</i> from 0 to 1 and watch P travel from A to B. Notice the midpoint M at <i>t</i> = 1/2 and the point one third of the way at <i>t</i> = 1/3.") }}
   <ul>
   <li>If you are asked for the midpoint of [AB], take the mean of the two x-coordinates and the mean of the two y-coordinates.</li>
   <li>If you know the midpoint M and one end A, and you are asked for the other end B, double M and subtract A.</li>
@@ -123,9 +124,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Parallel vectors and points on one line", syllabus="5p.s6.GE01 5p.s6.GE04", checks=("parallel_k",),
-               graph=("explorer", "vec_parallel", "s6_m5_v1"),
-               caption="Move C: A, B and C are on one line exactly when the test number is 0. Choose “find k” and move <i>k</i> to see when the two vectors from O become parallel.") %}
+{% call S.idea(5, "Parallel vectors and points on one line", syllabus="5p.s6.GE01 5p.s6.GE04", checks=("parallel_k",)) %}
+  <div class="s67-why" data-origin="added"><p>Whether two lines are parallel, or three points lie on one line, is hard to judge from a drawing. Vectors decide it exactly.</p></div>
+  {{ S.graph("explorer", "vec_parallel", "s6_m5_v1", "Move C: A, B and C are on one line exactly when the test number is 0. Choose “find k” and move <i>k</i> to see when the two vectors from O become parallel.") }}
   <ul>
   <li>Two vectors are <b>parallel</b> when one is a multiple of the other. They may point the same way or opposite ways.</li>
   <li>Quick test: write the two vectors with components <i>a</i>, <i>b</i> and <i>c</i>, <i>d</i> as in the box, and work out <span class="s67-nw"><i>ad</i> − <i>bc</i>.</span> The vectors are parallel when it is <span class="s67-nw">0.</span></li>

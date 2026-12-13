@@ -5,6 +5,15 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_normal_distribution'
 
 ITEMS = (
+    # section 1, added 2026-12-08 (what the normal distribution is)
+    mcq('normal_shape', 'foundational', r'\(X\sim N(170,\,6^2)\) models the heights of adults in cm. Which statement is true?',
+        (r'the heights are spread symmetrically about 170 cm', r'the variance of the heights is 6',
+         r'every height lies between 164 cm and 176 cm', r'heights near 164 cm are more likely than heights near 170 cm'), 0,
+        r'A normal density is symmetric about its mean, here 170 cm.',
+        notes={1: 'The standard deviation is 6; the variance is 36.',
+               2: 'Only about 68 % of the heights lie within one standard deviation of the mean.',
+               3: 'The density is highest at the mean, so heights near 170 cm are the most likely.'},
+        truth=None, by_hand='A normal density is symmetric about its mean and highest there.', quick=True),
     mcq('normal_model', 'foundational', r'\(X\sim N(80,\,5^2)\). About what proportion of the values lie between 75 and 85?',
         (r'95 %', r'50 %', r'68 %', r'99.7 %'), 2,
         r'75 and 85 are \(\mu\pm\sigma\): about 68 %.',

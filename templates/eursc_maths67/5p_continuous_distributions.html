@@ -1,5 +1,6 @@
 {#- 5p_continuous_distributions: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): section 1 (what a continuous random variable is) and a why-paragraph per section added; written idea 1 gave its first bullet, its example and its Quick Check to section 1, and has a new example and Quick Check (area_zero). -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,22 +8,43 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("Continuous random variables: probabilities as areas, probability density functions, the cumulative distribution function, and the expected value, variance and standard deviation by integration.") }}
+{{ S.hero("A continuous random variable, such as a waiting time, can take any value in an interval. This lesson finds its probabilities as areas under a curve, with integrals, and computes its mean and its spread.") }}
 
-{#- written: key idea 1 -#}
-{% call S.idea(1, "Continuous random variables", syllabus="5p.s7.SP06", checks=("continuous_rv",), origin="written",
-               graph=("explorer", "histo", "5p_continuous_distributions"),
-               caption="Change the number of classes. Each bar’s area is the probability of its class; with narrower classes the bars approach the density curve.", open=True) %}
+{#- added 2026-12-08 (plan, section 23): what a continuous random variable is; the written idea 1's first bullet, its example and its Quick Check moved here -#}
+{% call S.idea(1, "What is a continuous random variable?", syllabus="5p.s7.SP06", checks=("continuous_rv",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 every random variable could be listed value by value in a table of probabilities. A waiting time or a mass cannot be listed like that, so it needs a new kind of random variable.</p></div>
   <ul>
   <li>A <b>discrete</b> random variable takes separate values (a number of goals, the score on a die), each with its own probability. A <b>continuous</b> random variable can take any value in an interval: a time, a length, a mass.</li>
-  <li>For a continuous variable, probabilities are <b>areas</b> under a curve, the probability density function <i>f</i> (box). A histogram of many measurements, drawn with areas as relative frequencies, looks more and more like this curve.</li>
-  <li>A single value has no width, so its probability is 0. This is why \(P(X\le b)\) and \(P(X &lt; b)\) are equal.</li>
+  <li data-origin="added">As a guide, a quantity that is <b>counted</b> is discrete, and a quantity that is <b>measured</b> is continuous.</li>
   </ul>
-  <div class="s67-key">\(P(a\le X\le b)\) = the area under <i>f</i> from <i>a</i> to <i>b</i><br>\(P(X = a) = 0\)</div>
+  <div class="s67-key" data-origin="added">discrete: separate values, listed in a table<br>continuous: any value in an interval (a time, a length, a mass)</div>
   <div class="s67-ex">
   <p><b>Example.</b> Which are continuous: the number of emails received in a day, the time between two emails, the mass of a parcel?</p>
   <p>The number of emails is 0, 1, 2, …: discrete.</p>
   <p>A time and a mass can take any value in an interval: both are continuous.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a count is discrete even when it can be very large, such as the number of grains of rice in a bag.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Discrete or continuous: the height of a pupil; the number of brothers and sisters of a pupil?
+  <details class="s67-ans"><summary>Answer</summary>The height is measured: continuous. The number of brothers and sisters is counted: discrete.</details></li>
+  <li>A die is thrown until a 6 appears. Discrete or continuous: the number of throws; the time this takes?
+  <details class="s67-ans"><summary>Answer</summary>The number of throws is counted: discrete. The time is measured: continuous.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 1 -#}
+{% call S.idea(2, "Probabilities as areas under a curve", syllabus="5p.s7.SP06", checks=("area_zero",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A continuous variable can take any value in an interval, so its values cannot be listed one by one. Probabilities are therefore given to intervals, such as a wait of between 2 and 3 minutes.</p></div>
+  {{ S.graph("explorer", "histo", "5p_continuous_distributions", "Change the number of classes. Each bar’s area is the probability of its class; with narrower classes the bars approach the density curve.") }}
+  <ul>
+  <li>For a continuous variable, probabilities are <b>areas</b> under a curve, the probability density function <i>f</i> (box). A histogram of many measurements, drawn with areas as relative frequencies, looks more and more like this curve.</li>
+  <li>A single value has no width, so its probability is 0. This is why \(P(X\le b)\) and \(P(X &lt; b)\) are equal.</li>
+  </ul>
+  <div class="s67-key">\(P(a\le X\le b)\) = the area under <i>f</i> from <i>a</i> to <i>b</i><br>\(P(X = a) = 0\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> A bus comes at a random time in the next 4 minutes, every time being equally likely. The density of the waiting time <i>X</i> is then the horizontal line at height \(\frac{1}{4}\) on <span class="s67-nw">\([0,\,4]\).</span></p>
+  <p>\(P(1\le X\le 3)\) is the area of a rectangle 2 wide and \(\frac{1}{4}\) high: <span class="s67-nw">\(2\times\frac{1}{4} = \frac{1}{2}\).</span></p></div>
   <div class="s67-watch"><b>Watch out:</b> for a continuous variable <span class="s67-nw">\(P(X &lt; b) = P(X\le b)\);</span> for a discrete one they can differ.</div>
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
@@ -33,9 +55,9 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "The probability density function", syllabus="5p.s7.SP07", checks=("density_props",), origin="written",
-               graph=("explorer", "density", "5p_continuous_distributions"),
-               caption="Change <i>k</i>: the curve keeps its shape, but only one value of <i>k</i> makes the total area 1.") %}
+{% call S.idea(3, "The probability density function", syllabus="5p.s7.SP07", checks=("density_props",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Since areas under <i>f</i> are probabilities, not every curve can be a density: its areas must follow the rules that all probabilities follow.</p></div>
+  {{ S.graph("explorer", "density", "5p_continuous_distributions", "Change <i>k</i>: the curve keeps its shape, but only one value of <i>k</i> makes the total area 1.") }}
   <ul>
   <li>A function <i>f</i> is a <b>probability density function</b> on an interval \([a,\,b]\) when \(f(x)\ge 0\) and the total area under it is 1 (box). Outside <span class="s67-nw">\([a,\,b]\),</span> <span class="s67-nw">\(f(x) = 0\).</span></li>
   <li>If you are asked to find a constant <i>k</i>: <b>Step 1:</b> write the integral of <i>f</i> over the whole interval. <b>Step 2:</b> set it equal to 1 and solve for <i>k</i>. <b>Step 3:</b> check that <span class="s67-nw">\(f(x)\ge 0\).</span></li>
@@ -56,9 +78,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "Probabilities by integration", syllabus="5p.s7.SP07", checks=("prob_integral",), origin="written",
-               graph=("explorer", "prob", "5p_continuous_distributions"),
-               caption="Move <i>a</i> and <i>b</i>: the shaded area is the probability that <i>X</i> lies between them, for the density 3<i>x</i>²/8 on [0, 2].") %}
+{% call S.idea(4, "Probabilities by integration", syllabus="5p.s7.SP07", checks=("prob_integral",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>An area under a curve is a definite integral, so the integrals met earlier in S7 now give probabilities.</p></div>
+  {{ S.graph("explorer", "prob", "5p_continuous_distributions", "Move <i>a</i> and <i>b</i>: the shaded area is the probability that <i>X</i> lies between them, for the density 3<i>x</i>²/8 on [0, 2].") }}
   <ul>
   <li>If you are asked for <span class="s67-nw">\(P(c\le X\le d)\):</span> integrate the density from <i>c</i> to <i>d</i> (box).</li>
   <li>Use the complement when it is quicker: <span class="s67-nw">\(P(X > c) = 1-P(X\le c)\).</span></li>
@@ -79,9 +101,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "The cumulative distribution function", syllabus="5p.s7.SP08", checks=("cdf",), origin="written",
-               graph=("explorer", "cdf", "5p_continuous_distributions"),
-               caption="Move <i>x</i>: the shaded area under <i>f</i> is <i>F</i>(<i>x</i>), the height of the teal curve. The median is where <i>F</i> reaches 0.5.") %}
+{% call S.idea(5, "The cumulative distribution function", syllabus="5p.s7.SP08", checks=("cdf",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Integrating again for every new probability is slow. As for discrete variables in S6, one function, <i>F</i>, gives all the probabilities at once.</p></div>
+  {{ S.graph("explorer", "cdf", "5p_continuous_distributions", "Move <i>x</i>: the shaded area under <i>f</i> is <i>F</i>(<i>x</i>), the height of the teal curve. The median is where <i>F</i> reaches 0.5.") }}
   <ul>
   <li>The <b>cumulative distribution function</b> \(F(x) = P(X\le x)\) is the area under <i>f</i> up to <i>x</i> (box). It increases from 0 to 1, and <span class="s67-nw">\(F'(x) = f(x)\).</span></li>
   <li>With <i>F</i>, probabilities need no new integral: <span class="s67-nw">\(P(c\le X\le d) = F(d)-F(c)\).</span></li>
@@ -102,9 +124,9 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "The expected value", syllabus="5p.s7.SP09", checks=("expectation",), origin="written",
-               graph=("explorer", "balance", "5p_continuous_distributions"),
-               caption="Change <i>a</i> to change the density on [0, 2] (<i>a</i> = 2 is the lesson’s density). The region under the curve balances on the triangle at E(<i>X</i>).") %}
+{% call S.idea(6, "The expected value", syllabus="5p.s7.SP09", checks=("expectation",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>In S6 the expected value of a discrete variable was the sum \(\sum x_i\,p_i\). For a continuous variable the sum becomes an integral.</p></div>
+  {{ S.graph("explorer", "balance", "5p_continuous_distributions", "Change <i>a</i> to change the density on [0, 2] (<i>a</i> = 2 is the lesson’s density). The region under the curve balances on the triangle at E(<i>X</i>).") }}
   <ul>
   <li>The <b>expected value</b> E(<i>X</i>) is the mean of the distribution: the integral of \(x\,f(x)\) (box). It is the <i>x</i>-coordinate of the centre of gravity of the region under <i>f</i>, the point where it would balance.</li>
   <li>When <i>f</i> is symmetric about a value, E(<i>X</i>) is that value.</li>
@@ -124,9 +146,9 @@
 {% endcall %}
 
 {#- written: key idea 6 -#}
-{% call S.idea(6, "Variance and standard deviation", syllabus="5p.s7.SP09", checks=("variance",), origin="written",
-               graph=("explorer", "spread", "5p_continuous_distributions"),
-               caption="Change <i>a</i>: the teal band runs from one standard deviation below the mean to one above it.") %}
+{% call S.idea(7, "Variance and standard deviation", syllabus="5p.s7.SP09", checks=("variance",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Two distributions can have the same mean but very different spreads, as you saw for discrete variables in S6. For a continuous variable the spread is again found with an integral, like the mean.</p></div>
+  {{ S.graph("explorer", "spread", "5p_continuous_distributions", "Change <i>a</i>: the teal band runs from one standard deviation below the mean to one above it.") }}
   <ul>
   <li>The variance measures the spread of <i>X</i> around its mean <span class="s67-nw">\(\mu = E(X)\).</span> Compute it from \(E(X^2) = \int x^2 f(x)\,dx\) with the formula in the box; the standard deviation σ is its square root.</li>
   <li>If you are asked for Var(<i>X</i>): <b>Step 1:</b> E(<i>X</i>). <b>Step 2:</b> <span class="s67-nw">\(E(X^2)\).</span> <b>Step 3:</b> <span class="s67-nw">\(\text{Var}(X) = E(X^2)-E(X)^2\),</span> then <span class="s67-nw">\(\sigma = \sqrt{\text{Var}(X)}\).</span></li>

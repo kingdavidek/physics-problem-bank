@@ -1,5 +1,6 @@
 {#- 5p_intersecting_lines: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V4_Intersecting_Lines_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
 
-{{ S.hero("When two lines meet, are parallel or are the same line; how to find where they meet from Cartesian or parametric equations; three lines and triangles.") }}
+{{ S.hero("Two lines in the plane meet at one point, never meet, or are the same line. This lesson decides which, finds the meeting point from Cartesian or parametric equations, and works with three lines.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "How two lines lie: intersecting, parallel or coincident", syllabus="5p.s6.GE04", checks=("how_lie",),
-               graph=("explorer", "slopes", "s6_m5_v4"),
-               caption="Change the slope <i>m</i> and the intercept <i>p</i> of the second line. Different slopes give one meeting point; the same slope gives parallel lines, or the same line when <i>p</i> is also the same. Play shows the three lines of the example.", open=True) %}
+{% call S.idea(1, "How two lines lie: intersecting, parallel or coincident", syllabus="5p.s6.GE04", checks=("how_lie",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In an earlier lesson you wrote the equations of lines. When two lines are drawn, the first question is whether they meet, and where.</p></div>
+  {{ S.graph("explorer", "slopes", "s6_m5_v4", "Change the slope <i>m</i> and the intercept <i>p</i> of the second line. Different slopes give one meeting point; the same slope gives parallel lines, or the same line when <i>p</i> is also the same. Play shows the three lines of the example.") }}
   <ul>
   <li>Two lines in the plane meet at exactly one point (<b>intersecting</b>), never meet (<b>parallel</b>), or are the same line (<b>coincident</b>).</li>
   <li>If you are asked how two lines lie, solve their two equations together (Key idea 2 shows how). The kind of answer you get tells you the case (see the box).</li>
@@ -39,9 +40,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Where two lines meet: solving the Cartesian equations", syllabus="5p.s6.GE04", checks=("solve_cartesian",),
-               graph=("explorer", "system", "s6_m5_v4"),
-               caption="Change the second line with <i>a</i>₂, <i>b</i>₂ and <i>c</i>₂. While <i>D</i> ≠ 0 the lines meet at one point. Make <i>D</i> = 0 and read whether the lines are parallel or coincident.") %}
+{% call S.idea(2, "Where two lines meet: solving the Cartesian equations", syllabus="5p.s6.GE04", checks=("solve_cartesian",)) %}
+  <div class="s67-why" data-origin="added"><p>The simultaneous equations of S4 and S5 give the point where two lines meet.</p></div>
+  {{ S.graph("explorer", "system", "s6_m5_v4", "Change the second line with <i>a</i>₂, <i>b</i>₂ and <i>c</i>₂. While <i>D</i> ≠ 0 the lines meet at one point. Make <i>D</i> = 0 and read whether the lines are parallel or coincident.") }}
   <ul>
   <li>If you are asked where two lines <span style="white-space:nowrap">ax + by = c</span> meet, solve their equations together by elimination:
   <ol class="s67-mini">
@@ -72,9 +73,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Where lines meet when they are given in parametric form", syllabus="5p.s6.GE04 5p.s6.GE01", checks=("parametric",),
-               graph=("explorer", "param", "s6_m5_v4"),
-               caption="Move <i>s</i> and <i>t</i>: each line has its own point. The lines meet where the two points are the same. Choose “parametric and Cartesian” to put the point of a parametric line into a Cartesian equation.") %}
+{% call S.idea(3, "Where lines meet when they are given in parametric form", syllabus="5p.s6.GE04 5p.s6.GE01", checks=("parametric",)) %}
+  <div class="s67-why" data-origin="added"><p>Lines are often given in parametric form, for example as the paths of two moving objects.</p></div>
+  {{ S.graph("explorer", "param", "s6_m5_v4", "Move <i>s</i> and <i>t</i>: each line has its own point. The lines meet where the two points are the same. Choose “parametric and Cartesian” to put the point of a parametric line into a Cartesian equation.") }}
   <ul>
   <li>If one line is parametric and the other is Cartesian:
   <ol class="s67-mini">
@@ -106,9 +107,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Three lines: concurrent lines and triangles", syllabus="5p.s6.GE04", checks=("concurrent",),
-               graph=("explorer", "three", "s6_m5_v4"),
-               caption="Change the third line L₃. The first two lines meet at (3, 2). If L₃ passes through this point, the three lines are concurrent; otherwise they form a triangle.") %}
+{% call S.idea(4, "Three lines: concurrent lines and triangles", syllabus="5p.s6.GE04", checks=("concurrent",)) %}
+  <div class="s67-why" data-origin="added"><p>Many problems involve three lines, for example the three sides of a triangle.</p></div>
+  {{ S.graph("explorer", "three", "s6_m5_v4", "Change the third line L₃. The first two lines meet at (3, 2). If L₃ passes through this point, the three lines are concurrent; otherwise they form a triangle.") }}
   <ul>
   <li>Three lines are <b>concurrent</b> when they all pass through one point.</li>
   <li>If you are asked whether three lines are concurrent:

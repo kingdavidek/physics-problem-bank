@@ -1,5 +1,6 @@
 {#- 5p_differentiation_rules: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F10_Rules_of_Differentiation_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson">
 
-{{ S.hero("How to differentiate products, quotients, a function of a function (the chain rule), sine and cosine, and how to find the second derivative.") }}
+{{ S.hero("Most functions are built from simpler ones by multiplying, dividing or putting one inside another. This lesson differentiates products, quotients and composite functions, adds the derivatives of sine and cosine, and finds the second derivative.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "The product rule: one function times another", syllabus="5p.s6.AN14", checks=("product",),
-               graph=("explorer", "prod", "s6_m5_f10"),
-               caption="Choose a product and move <i>x</i>. The readout puts <i>u</i>, <i>u</i>′, <i>v</i> and <i>v</i>′ into the product rule, and the result is the slope of the tangent. Notice that <i>u</i>′ times <i>v</i>′ gives a different, wrong number.", open=True) %}
+{% call S.idea(1, "The product rule: one function times another", syllabus="5p.s6.AN14", checks=("product",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson you differentiated powers and sums. A product such as \(x^2\cos x\) cannot always be expanded, so it needs a rule of its own.</p></div>
+  {{ S.graph("explorer", "prod", "s6_m5_f10", "Choose a product and move <i>x</i>. The readout puts <i>u</i>, <i>u</i>′, <i>v</i> and <i>v</i>′ into the product rule, and the result is the slope of the tangent. Notice that <i>u</i>′ times <i>v</i>′ gives a different, wrong number.") }}
   <ul>
   <li>Use the product rule when <i>f</i>(<i>x</i>) is one function times another, for example <span style="white-space:nowrap">(<i>x</i>² + 1)(3<i>x</i> − 2)</span> or <span style="white-space:nowrap"><i>x</i>² cos <i>x</i></span>.</li>
   <li>If you are asked to differentiate a product: <b>Step 1:</b> name the two factors <i>u</i> and <i>v</i>. <b>Step 2:</b> write <i>u</i>′ and <i>v</i>′ next to them. <b>Step 3:</b> put the four pieces into the formula in the box.</li>
@@ -38,9 +39,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "The quotient rule: one function divided by another", syllabus="5p.s6.AN14", checks=("quotient",),
-               graph=("explorer", "quot", "s6_m5_f10"),
-               caption="Choose a quotient and move <i>x</i>. The readout puts the top and the bottom into the quotient rule. Notice that the sign of <i>f</i>′ is always the sign of the top, and that there is no tangent where the bottom is 0.") %}
+{% call S.idea(2, "The quotient rule: one function divided by another", syllabus="5p.s6.AN14", checks=("quotient",)) %}
+  <div class="s67-why" data-origin="added"><p>Fractions such as \(\frac{2x+1}{x-3}\) appear in many models, and their derivative shows where they increase or decrease.</p></div>
+  {{ S.graph("explorer", "quot", "s6_m5_f10", "Choose a quotient and move <i>x</i>. The readout puts the top and the bottom into the quotient rule. Notice that the sign of <i>f</i>′ is always the sign of the top, and that there is no tangent where the bottom is 0.") }}
   <ul>
   <li>Use the quotient rule when <i>f</i>(<i>x</i>) is one function divided by another, for example <span style="white-space:nowrap">(2<i>x</i> + 1)/(<i>x</i> − 3)</span>. It works wherever the bottom is not 0.</li>
   <li>If you are asked to differentiate a quotient: <b>Step 1:</b> name the top <i>u</i> and the bottom <i>v</i>, and find <i>u</i>′ and <i>v</i>′. <b>Step 2:</b> put them into the formula in the box, in this order: the derivative of the top times the bottom, minus the top times the derivative of the bottom. <b>Step 3:</b> simplify the top only.</li>
@@ -66,9 +67,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "The chain rule: a function of a function", syllabus="5p.s6.AN14", checks=("chain",),
-               graph=("explorer", "chain", "s6_m5_f10"),
-               caption="Choose a function and move <i>x</i>. The readout finds the inside <i>u</i> and <i>u</i>′, then the derivative of the outside function, and multiplies them. Notice that the slope is 0 where <i>u</i>′ = 0 (at <i>x</i> = 0), and for the cube also where the outside function has slope 0 (at <i>x</i> = −1 and <i>x</i> = 1).") %}
+{% call S.idea(3, "The chain rule: a function of a function", syllabus="5p.s6.AN14", checks=("chain",)) %}
+  <div class="s67-why" data-origin="added"><p>Many functions are one function inside another, such as \(\sqrt{1-x}\). The rules so far cannot differentiate them.</p></div>
+  {{ S.graph("explorer", "chain", "s6_m5_f10", "Choose a function and move <i>x</i>. The readout finds the inside <i>u</i> and <i>u</i>′, then the derivative of the outside function, and multiplies them. Notice that the slope is 0 where <i>u</i>′ = 0 (at <i>x</i> = 0), and for the cube also where the outside function has slope 0 (at <i>x</i> = −1 and <i>x</i> = 1).") }}
   <ul>
   <li>Use the chain rule for a function of a function: a bracket raised to a power, or the square root of a bracket. You also need it for sin or cos of a bracket (Key idea 4).</li>
   <li>The bracket is <b>the inside</b>, called <i>u</i>. What is done to it (the power, the root) is <b>the outside function</b>, called <i>g</i>.</li>
@@ -96,9 +97,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Derivatives of sine and cosine", syllabus="5p.s6.AN14", checks=("trig_derivative",),
-               graph=("explorer", "trig", "s6_m5_f10"),
-               caption="Choose sin <i>x</i> or cos <i>x</i> and move <i>x</i>. The slope of the tangent is plotted as a second, dashed curve: for sin <i>x</i> it follows cos <i>x</i>, and for cos <i>x</i> it follows −sin <i>x</i>. Check the slopes at <i>x</i> = π/2, π and 3π/2.") %}
+{% call S.idea(4, "Derivatives of sine and cosine", syllabus="5p.s6.AN14", checks=("trig_derivative",)) %}
+  <div class="s67-why" data-origin="added"><p>Sine and cosine are not built from powers of <i>x</i>, so none of the rules so far gives their derivatives. Their slopes are read from their graphs instead.</p></div>
+  {{ S.graph("explorer", "trig", "s6_m5_f10", "Choose sin <i>x</i> or cos <i>x</i> and move <i>x</i>. The slope of the tangent is plotted as a second, dashed curve: for sin <i>x</i> it follows cos <i>x</i>, and for cos <i>x</i> it follows −sin <i>x</i>. Check the slopes at <i>x</i> = π/2, π and 3π/2.") }}
   <ul>
   <li>These rules work only when <i>x</i> is in <b>radians</b>. Set your calculator to radians.</li>
   <li>A number in front stays: the derivative of 5 sin <i>x</i> is 5 cos <i>x</i>.</li>
@@ -125,6 +126,7 @@
 
 {#- sheet key idea 5 -#}
 {% call S.idea(5, "Which rule? Combining the rules", syllabus="5p.s6.AN14", checks=("which_rule",)) %}
+  <div class="s67-why" data-origin="added"><p>Real functions mix products, quotients and functions inside functions. The hard part is choosing the rule, not using it.</p></div>
   <p>If you are asked to differentiate a function built from several pieces: <b>Step 1:</b> ask what you would do <b>last</b> to work out <i>f</i>(<i>x</i>) for a number <i>x</i>. <b>Step 2:</b> use the rule for that operation first (see the table). <b>Step 3:</b> use the other rules for the pieces inside.</p>
   <div class="s67-key">
   <table class="s67-data s67-guide" style="width:100%"><tbody>
@@ -152,9 +154,9 @@
 {% endcall %}
 
 {#- sheet key idea 6 -#}
-{% call S.idea(6, "The second derivative", syllabus="5p.s6.AN15", checks=("second_derivative",),
-               graph=("explorer", "second", "s6_m5_f10"),
-               caption="Choose a function and move <i>x</i>. The three curves are <i>f</i>, <i>f</i>′ and <i>f</i>″. Notice that where <i>f</i>″ is above the axis, the dashed curve <i>f</i>′ is going up: the slope of <i>f</i> is increasing.") %}
+{% call S.idea(6, "The second derivative", syllabus="5p.s6.AN15", checks=("second_derivative",)) %}
+  <div class="s67-why" data-origin="added"><p>Knowing that a quantity is rising is not always enough: it matters whether it rises faster and faster or starts to slow down.</p></div>
+  {{ S.graph("explorer", "second", "s6_m5_f10", "Choose a function and move <i>x</i>. The three curves are <i>f</i>, <i>f</i>′ and <i>f</i>″. Notice that where <i>f</i>″ is above the axis, the dashed curve <i>f</i>′ is going up: the slope of <i>f</i> is increasing.") }}
   <ul>
   <li>The <b>second derivative</b> <i>f</i>″ is the derivative of <i>f</i>′: differentiate twice.</li>
   <li><i>f</i>″(<i>x</i>) tells you how the slope changes. If <i>f</i>″(<i>x</i>) &gt; 0 the slope is increasing; if <i>f</i>″(<i>x</i>) &lt; 0 it is decreasing.</li>

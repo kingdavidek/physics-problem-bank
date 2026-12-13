@@ -1,5 +1,6 @@
 {#- 3p_counting: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_C1_Counting_Ordered_Choices_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a counting problem is) and a why-paragraph per section added; the sheet's idea 1 defines no term, so nothing moved. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,35 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
 
-{{ S.hero("How to count without listing: trees and the multiplication principle, adding separate cases, then the counts for choices where the order matters, with or without repetition.") }}
+{{ S.hero("Counting problems ask how many outcomes there are, when there are too many to list. This lesson counts with trees and the multiplication principle, adds separate cases, and counts arrangements with and without repetition.") }}
+
+{#- added 2026-12-09 (plan, section 23): what a counting problem is; the sheet's first idea defines no term, so nothing moved -#}
+{% call S.idea(1, "What is a counting problem?", syllabus="3p.s6.SP01", checks=("count_list",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 probabilities came from counting equally likely outcomes, often by listing them all. With codes, passwords or teams there are far too many outcomes to list, so they must be counted without being written down.</p></div>
+  <ul>
+  <li data-origin="added">A <b>counting problem</b> asks how many outcomes there are: how many codes, how many orders, how many teams. The answer is a number, not a list.</li>
+  <li data-origin="added">For small cases, list the outcomes in a fixed order, so that none is missed or counted twice: AB, AC, BA, BC, CA, CB.</li>
+  <li data-origin="added">For larger cases, the rules of this lesson give the number without the list. Check a rule on a small case that you can list.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">a counting problem: how many outcomes?<br>small cases: list them in a fixed order<br>large cases: count with a rule, and check it on a small case</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> How many two-letter codes can be made from A, B and C if a letter cannot be used twice? In order: AB, AC, BA, BC, CA, CB, so 6 codes.</p>
+  <p>With the 26 letters of the alphabet there are 650 such codes: far too many to list, so a rule is needed (Key idea 2).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> decide first whether the order matters: AB and BA are two different codes, but the same pair of people.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>List all the ways to arrange the letters of the word CAT. How many are there?
+  <details class="s67-ans"><summary>Answer</summary>CAT, CTA, ACT, ATC, TCA, TAC: 6.</details></li>
+  <li>List all the two-digit codes made from the digits 1, 2 and 3 if a digit may be used twice. How many are there?
+  <details class="s67-ans"><summary>Answer</summary>11, 12, 13, 21, 22, 23, 31, 32, 33: 9.</details></li>
+  </ol></div>
+{% endcall %}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Trees and the multiplication principle", syllabus="3p.s6.SP01 3p.s6.SP06", checks=("three_courses",),
-               graph=("explorer", "tree", "s6_m3_c1"),
-               caption="Choose the number of stages and the number of choices at each stage. Each path through the tree is one outcome, so the number of ends is the product; when the tree gets too big, you see one box per stage.", open=True) %}
+{% call S.idea(2, "Trees and the multiplication principle", syllabus="3p.s6.SP01 3p.s6.SP06", checks=("three_courses",)) %}
+  <div class="s67-why" data-origin="added"><p>Most outcomes are built from a series of choices: a meal is a starter, then a main course, then a dessert.</p></div>
+  {{ S.graph("explorer", "tree", "s6_m3_c1", "Choose the number of stages and the number of choices at each stage. Each path through the tree is one outcome, so the number of ends is the product; when the tree gets too big, you see one box per stage.") }}
   <ul>
   <li>If a choice is made in stages, one after another, <b>multiply</b> the number of choices at each stage. This is the <b>multiplication principle</b>.</li>
   <li>A <b>tree diagram</b> shows every outcome: one branch for each choice at each stage, and each path from the start to an end is one outcome.</li>
@@ -24,7 +48,7 @@
   <p><b>Example.</b> You own 3 shirts (red, green, white), 2 pairs of trousers (jeans, chinos) and 2 pairs of shoes (trainers, boots). How many different outfits can you wear? How many of them include jeans?</p>
   <p>Three stages, so draw three boxes: <span style="white-space:nowrap">\(3\times 2\times 2 = 12\) outfits.</span></p>
   <p>With jeans, the trousers box has only 1 choice: <span style="white-space:nowrap">\(3\times 1\times 2 = 6\) outfits.</span></p></div>
-  <div class="s67-watch"><b>Watch out:</b> multiply only when the stages happen one after another. Separate cases are added (Key idea 2).</div>
+  <div class="s67-watch"><b>Watch out:</b> multiply only when the stages happen one after another. Separate cases are added (Key idea 3).</div>
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
   <ol>
@@ -34,9 +58,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Adding separate cases: either … or …", syllabus="3p.s6.SP06", checks=("digits_or_letters",),
-               graph=("explorer", "routes", "s6_m3_c1"),
-               caption="Change the numbers of roads. A route through B uses one road and then another, so multiply; the direct roads are a separate case, so add.") %}
+{% call S.idea(3, "Adding separate cases: either … or …", syllabus="3p.s6.SP06", checks=("digits_or_letters",)) %}
+  <div class="s67-why" data-origin="added"><p>Some outcomes come in kinds that one product cannot count, such as numbers with two digits and numbers with three.</p></div>
+  {{ S.graph("explorer", "routes", "s6_m3_c1", "Change the numbers of roads. A route through B uses one road and then another, so multiply; the direct roads are a separate case, so add.") }}
   <ul>
   <li>If the outcomes fall into separate cases that cannot happen together (for example, a code has 2 or 3 characters): <b>Step 1:</b> count each case on its own. <b>Step 2:</b> <b>add</b> the counts.</li>
   <li>If a question says “at most” or “starts with 4 or with 6”, split it into cases and use the multiplication principle inside each case.</li>
@@ -57,9 +81,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Ordered arrangements with repetition: nᵏ", syllabus="3p.s6.SP01", checks=("answer_sheets",),
-               graph=("explorer", "lock", "s6_m3_c1"),
-               caption="Change the number of choices <i>n</i> and the number of places <i>k</i>. Every box holds <i>n</i>, so the count is <i>n</i> multiplied by itself <i>k</i> times; with a rule on the first place, only that box changes.") %}
+{% call S.idea(4, "Ordered arrangements with repetition: nᵏ", syllabus="3p.s6.SP01", checks=("answer_sheets",)) %}
+  <div class="s67-why" data-origin="added"><p>Security depends on how many codes are possible: a lock with too few codes can be opened by trying them all.</p></div>
+  {{ S.graph("explorer", "lock", "s6_m3_c1", "Change the number of choices <i>n</i> and the number of places <i>k</i>. Every box holds <i>n</i>, so the count is <i>n</i> multiplied by itself <i>k</i> times; with a rule on the first place, only that box changes.") }}
   <ul>
   <li>If you fill <i>k</i> places and each place can use any of the same <i>n</i> choices again (repeats allowed), every box holds <i>n</i>. This is an <b>ordered arrangement with repetition</b>.</li>
   <li>Use it for codes and PINs, number plates, answers to a multiple-choice test and the results of tossing a coin several times.</li>
@@ -81,9 +105,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Permutations of n different objects: n!", syllabus="3p.s6.SP02", checks=("books_together",),
-               graph=("explorer", "seats", "s6_m3_c1"),
-               caption="Change the number of people <i>n</i>, then try the conditions. Each place has one choice fewer than the one before; for “together”, A and B count as one block that can be AB or BA.") %}
+{% call S.idea(5, "Permutations of n different objects: n!", syllabus="3p.s6.SP02", checks=("books_together",)) %}
+  <div class="s67-why" data-origin="added"><p>Putting people or objects in a row, such as runners in lanes or books on a shelf, is one of the most common counting questions.</p></div>
+  {{ S.graph("explorer", "seats", "s6_m3_c1", "Change the number of people <i>n</i>, then try the conditions. Each place has one choice fewer than the one before; for “together”, A and B count as one block that can be AB or BA.") }}
   <ul>
   <li>If you put all <i>n</i> different objects in a row, there are <i>n</i>! orders (say “<i>n</i> factorial”). These orders are called <b>permutations</b>.</li>
   <li>The first place has <i>n</i> choices, the next one fewer, and so on down to 1. Use the <b>!</b> key on your GDC.</li>
@@ -107,9 +131,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Permutations of k objects from n: podiums and officers", syllabus="3p.s6.SP03", checks=("podiums",),
-               graph=("explorer", "podium", "s6_m3_c1"),
-               caption="Choose <i>n</i> runners and <i>k</i> places. Each place has one runner fewer to choose from, so you multiply <i>k</i> numbers, starting at <i>n</i>.") %}
+{% call S.idea(6, "Permutations of k objects from n: podiums and officers", syllabus="3p.s6.SP03", checks=("podiums",)) %}
+  <div class="s67-why" data-origin="added"><p>Often only some of the objects are chosen and put in order, such as the first two songs of a playlist.</p></div>
+  {{ S.graph("explorer", "podium", "s6_m3_c1", "Choose <i>n</i> runners and <i>k</i> places. Each place has one runner fewer to choose from, so you multiply <i>k</i> numbers, starting at <i>n</i>.") }}
   <ul>
   <li>If you choose <i>k</i> of <i>n</i> different objects and put them in order (a podium, a list of officers, a code with no repeated digit), multiply the choices for the <i>k</i> places: <i>n</i>, then <i>n</i> − 1, and so on, <i>k</i> numbers in all.</li>
   <li>On the GDC, type <i>n</i>, then <b>nPr</b>, then <i>k</i> (the GDC calls <i>k</i> “r”), for example 8 nPr 3 = 336.</li>
@@ -132,15 +156,15 @@
 {% endcall %}
 
 {#- sheet key idea 7 -#}
-{% call S.idea(6, "Choosing the right count", syllabus="3p.s6.SP01 3p.s6.SP02 3p.s6.SP03", checks=("medals_swimmers",),
-               graph=("explorer", "chooser", "s6_m3_c1"),
-               caption="Pick a situation and change <i>n</i> and <i>k</i>. The readout names the key idea to use and gives the count.") %}
+{% call S.idea(7, "Choosing the right count", syllabus="3p.s6.SP01 3p.s6.SP02 3p.s6.SP03", checks=("medals_swimmers",)) %}
+  <div class="s67-why" data-origin="added"><p>In an exam the method is not named: you must recognise it from the question.</p></div>
+  {{ S.graph("explorer", "chooser", "s6_m3_c1", "Pick a situation and change <i>n</i> and <i>k</i>. The readout names the key idea to use and gives the count.") }}
   <p>If you are not sure which count to use, ask these questions in order.</p>
   <ul>
   <li><b>Step 1:</b> Does the order matter? Swap two chosen objects: president Ana and secretary Ben is not president Ben and secretary Ana, so the order matters. If the order does not matter (a team, a hand of cards), use combinations (see the lesson on combinations).</li>
-  <li><b>Step 2:</b> Can an object be used again (codes, PINs)? Then every place has all <i>n</i> choices (Key idea 3).</li>
-  <li><b>Step 3:</b> Are all <i>n</i> objects put in a row, all different? Use <i>n</i>! (Key idea 4).</li>
-  <li><b>Step 4:</b> Otherwise you fill <i>k</i> places from <i>n</i> different objects with no repeats (Key idea 5).</li>
+  <li><b>Step 2:</b> Can an object be used again (codes, PINs)? Then every place has all <i>n</i> choices (Key idea 4).</li>
+  <li><b>Step 3:</b> Are all <i>n</i> objects put in a row, all different? Use <i>n</i>! (Key idea 5).</li>
+  <li><b>Step 4:</b> Otherwise you fill <i>k</i> places from <i>n</i> different objects with no repeats (Key idea 6).</li>
   </ul>
   <div class="s67-key">order does not matter (the lesson on combinations): combinations \(\binom{n}{k}\), GDC key nCr</div>
   <div class="s67-ex">

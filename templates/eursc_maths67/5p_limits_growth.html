@@ -1,5 +1,6 @@
 {#- 5p_limits_growth: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F5_Limits_Compared_Growth_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("How to find a limit when putting the number in gives no answer (forms such as ∞/∞, ∞ − ∞, 0/0 and 0 · ∞), and how to use the fact that eˣ grows faster than any power of x, and any power of x faster than ln x.") }}
+{{ S.hero("Putting the number in does not always give a limit: forms such as ∞/∞ or 0/0 need rewriting first. This lesson shows how, and uses the fact that eˣ grows faster than any positive power of x, and any positive power of x faster than ln x.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Known results and indeterminate forms", syllabus="5p.s7.AN02", checks=("indeterminate_or_not",),
-               graph=("explorer", "forms", "s7_m5_f5"),
-               caption="Choose an expression and move <i>x</i> to the right. The dashed curves are the two pieces, which both tend to +∞. Notice that the three ∞ − ∞ forms end at 3, +∞ and −∞.", open=True) %}
+{% call S.idea(1, "Known results and indeterminate forms", syllabus="5p.s7.AN02", checks=("indeterminate_or_not",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you found limits of fractions and compared the growth of e<sup>x</sup>, ln <i>x</i> and powers of <i>x</i>. This lesson brings these methods together and shows which one a given limit needs.</p></div>
+  {{ S.graph("explorer", "forms", "s7_m5_f5", "Choose an expression and move <i>x</i> to the right. The dashed curves are the two pieces, which both tend to +∞. Notice that the three ∞ − ∞ forms end at 3, +∞ and −∞.") }}
   <ul>
   <li>If you are asked for a limit, first find the limit of each piece (put the number in, or let <i>x</i> tend to +∞ or −∞). Then combine the pieces with the known results in the box.</li>
   <li>Four combinations have no rule: ∞ − ∞, ∞/∞, 0/0 and 0 · ∞. They are called <b>indeterminate forms</b>.</li>
@@ -45,9 +46,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Limits at +∞ and −∞: take out the highest power of x", syllabus="5p.s7.AN02", checks=("equal_degrees",),
-               graph=("explorer", "leading", "s7_m5_f5"),
-               caption="Choose a case and move <i>x</i> to the right. With equal degrees the curve crosses <i>y</i> = 2 at <i>x</i> = 2, then stays above it, and the gap <i>f</i>(<i>x</i>) − 2 tends to 0.") %}
+{% call S.idea(2, "Limits at +∞ and −∞: take out the highest power of x", syllabus="5p.s7.AN02", checks=("equal_degrees",)) %}
+  <div class="s67-why" data-origin="added"><p>For very large <i>x</i>, the highest power of <i>x</i> is so much bigger than the other terms that it decides the limit. Taking it out as a factor shows this, because every other term becomes tiny.</p></div>
+  {{ S.graph("explorer", "leading", "s7_m5_f5", "Choose a case and move <i>x</i> to the right. With equal degrees the curve crosses <i>y</i> = 2 at <i>x</i> = 2, then stays above it, and the gap <i>f</i>(<i>x</i>) − 2 tends to 0.") }}
   <ul>
   <li>If you are asked for the limit of a polynomial, or of a fraction of two polynomials, as <i>x</i> tends to +∞ or −∞, use the method of the S6 lesson on limits and asymptotes:</li>
   <li><b>Step 1:</b> take out the highest power of <i>x</i> as a factor, on the top and on the bottom.</li>
@@ -76,9 +77,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Limits that give 0/0 at a number", syllabus="5p.s7.AN02", checks=("factor_cancel",),
-               graph=("explorer", "hole", "s7_m5_f5"),
-               caption="Make <i>h</i> smaller to bring the two points towards <i>x</i> = 2 from each side. For the first function the values get close to 4, but there is a hole at (2, 4). Then choose the second function: it gives 3/0, not 0/0, and the graph has a vertical asymptote.") %}
+{% call S.idea(3, "Limits that give 0/0 at a number", syllabus="5p.s7.AN02", checks=("factor_cancel",)) %}
+  <div class="s67-why" data-origin="added"><p>0/0 at <span class="s67-nw"><i>x</i> = <i>a</i></span> usually means that the top and the bottom share a factor that is 0 at <i>a</i>. Removing that factor, or recognising a slope, gives the value the fraction gets close to.</p></div>
+  {{ S.graph("explorer", "hole", "s7_m5_f5", "Make <i>h</i> smaller to bring the two points towards <i>x</i> = 2 from each side. For the first function the values get close to 4, but there is a hole at (2, 4). Then choose the second function: it gives 3/0, not 0/0, and the graph has a vertical asymptote.") }}
   <ul>
   <li>If you are asked for a limit as <i>x</i> tends to a number <i>a</i>, and putting <i>x</i> = <i>a</i> in gives 0/0, use one of these three methods.</li>
   <li><b>Factorise and cancel:</b> the top and the bottom both have the factor (<i>x</i> − <i>a</i>). Cancel it, then put <i>x</i> = <i>a</i> in again (Example 1).</li>
@@ -107,9 +108,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Compared growth: eˣ, powers of x and ln x", syllabus="5p.s7.AN02", checks=("compared_growth",),
-               graph=("explorer", "growth", "s7_m5_f5"),
-               caption="Choose <i>n</i> and move <i>x</i> to the right: the window shows the graphs from 0 to <i>x</i>, and the numbers are read at <i>x</i>. Notice that <i>x</i>³ is ahead for a while, but e<sup><i>x</i></sup> overtakes it and moves far ahead. Then compare ln <i>x</i> with a power of <i>x</i>.") %}
+{% call S.idea(4, "Compared growth: eˣ, powers of x and ln x", syllabus="5p.s7.AN02", checks=("compared_growth",)) %}
+  <div class="s67-why" data-origin="added"><p>Taking out the highest power works for polynomials, but not when e<sup>x</sup> or ln <i>x</i> is mixed with powers of <i>x</i>. For these, the order of growth settles the forms ∞/∞ and 0 · ∞.</p></div>
+  {{ S.graph("explorer", "growth", "s7_m5_f5", "Choose <i>n</i> and move <i>x</i> to the right: the window shows the graphs from 0 to <i>x</i>, and the numbers are read at <i>x</i>. Notice that <i>x</i>³ is ahead for a while, but e<sup><i>x</i></sup> overtakes it and moves far ahead. Then compare ln <i>x</i> with a power of <i>x</i>.") }}
   <ul>
   <li>As <i>x</i> tends to +∞, ln <i>x</i>, every power of <i>x</i> and e<sup><i>x</i></sup> all tend to +∞. But e<sup><i>x</i></sup> grows faster than any power of <i>x</i>, and any power of <i>x</i> grows faster than ln <i>x</i>. Comparing them like this is called <b>compared growth</b>.</li>
   <li>If you are asked for a limit with ∞/∞ or 0 · ∞ that mixes these functions, the one that grows faster gives the answer (box). Say which result you use.</li>
@@ -137,6 +138,7 @@
 
 {#- sheet key idea 5 -#}
 {% call S.idea(5, "Which method? Choosing how to find a limit", syllabus="5p.s7.AN02", checks=("which_method",)) %}
+  <div class="s67-why" data-origin="added"><p>The form you get when you put the number in decides the method.</p></div>
   <p>If you are asked to find a limit, first put the number in (or look at what happens as <i>x</i> tends to +∞ or −∞). Then use this table.</p>
   <div class="s67-key">
   <table class="s67-data s67-guide" style="width:100%"><tbody>

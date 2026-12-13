@@ -1,5 +1,6 @@
 {#- 5p_probability: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_P1_Probability_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-alt-teal">
 
-{{ S.hero("The rules of probability and how to use them: equally likely outcomes, the complement and the addition rule, conditional probability, independence, tree diagrams and the total probability formula, and Bayes’ theorem.") }}
+{{ S.hero("Probability measures how likely an event is. This lesson finds probabilities from equally likely outcomes, uses the complement and the addition rule, conditional probability and independence, and works with tree diagrams and Bayes’ theorem.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Probability with equally likely outcomes", syllabus="5p.s6.SP06 5p.s6.SP02", checks=("equally_likely",),
-               graph=("explorer", "dice36", "s6_m5_p1"),
-               caption="Choose an event and move <i>k</i>. Count the shaded outcomes and divide by 36.", open=True) %}
+{% call S.idea(1, "Probability with equally likely outcomes", syllabus="5p.s6.SP06 5p.s6.SP02", checks=("equally_likely",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 you found probabilities by counting equally likely outcomes. With the counting rules of the last lessons, the same idea works for lotteries and card games.</p></div>
+  {{ S.graph("explorer", "dice36", "s6_m5_p1", "Choose an event and move <i>k</i>. Count the shaded outcomes and divide by 36.") }}
   <ul>
   <li>When all the outcomes are <b>equally likely</b>, the probability of an event is the number of outcomes in the event divided by the total number of outcomes (see the box).</li>
   <li>A probability is always between 0 and 1: 0 means the event cannot happen, 1 means it is certain.</li>
@@ -38,9 +39,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "“Not”, “or” and “and”: the complement and the addition rule", syllabus="5p.s6.SP06", checks=("addition",),
-               graph=("explorer", "venn", "s6_m5_p1"),
-               caption="Move the three probabilities and choose a region. Fill in the overlap first: every other region follows by subtraction.") %}
+{% call S.idea(2, "“Not”, “or” and “and”: the complement and the addition rule", syllabus="5p.s6.SP06", checks=("addition",)) %}
+  <div class="s67-why" data-origin="added"><p>Many events are described with “not”, “or” and “and”, such as “not a six” or “red or a king”. Each word has its own rule.</p></div>
+  {{ S.graph("explorer", "venn", "s6_m5_p1", "Move the three probabilities and choose a region. Fill in the overlap first: every other region follows by subtraction.") }}
   <ul>
   <li>The <b>complement</b> of A (written \(\bar{A}\), “not A”) happens exactly when A does not happen.</li>
   <li>“A or B” means that at least one of them happens. “A and B” means that both happen.</li>
@@ -66,9 +67,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Conditional probability: the probability of A given B", syllabus="5p.s6.SP07", checks=("conditional",),
-               graph=("explorer", "twoway", "s6_m5_p1"),
-               caption="Choose a probability. The event you already know decides which row or column counts: divide the cell by the total of that row or column.") %}
+{% call S.idea(3, "Conditional probability: the probability of A given B", syllabus="5p.s6.SP07", checks=("conditional",)) %}
+  <div class="s67-why" data-origin="added"><p>New information changes probabilities: the chance of rain is different once you know that the sky is grey.</p></div>
+  {{ S.graph("explorer", "twoway", "s6_m5_p1", "Choose a probability. The event you already know decides which row or column counts: divide the cell by the total of that row or column.") }}
   <ul>
   <li>The probability of A <b>given</b> B is the probability of A when you already know that B has happened: only the outcomes in B count. It is written <i>P</i>(<i>A</i> | <i>B</i>) or <i>P</i><sub><i>B</i></sub>(<i>A</i>).</li>
   <li>If you are asked for a conditional probability from a <b>two-way table</b>: <b>Step 1:</b> find the row or column of the event you already know (the one after the bar). <b>Step 2:</b> divide the number in the cell where both events happen by the total of that row or column.</li>
@@ -99,9 +100,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Testing whether two events are independent", syllabus="5p.s6.SP08", checks=("independence",),
-               graph=("explorer", "indep", "s6_m5_p1"),
-               caption="Move the three sliders. A and B are independent exactly when B takes the same share of A as of not A.") %}
+{% call S.idea(4, "Testing whether two events are independent", syllabus="5p.s6.SP08", checks=("independence",)) %}
+  <div class="s67-why" data-origin="added"><p>Whether one event affects another is often the real question, for example whether smoking and an illness are linked.</p></div>
+  {{ S.graph("explorer", "indep", "s6_m5_p1", "Move the three sliders. A and B are independent exactly when B takes the same share of A as of not A.") }}
   <ul>
   <li>A and B are <b>independent</b> when knowing that one has happened does not change the probability of the other.</li>
   <li>If you are asked whether A and B are independent: <b>Step 1:</b> work out P(A) × P(B). <b>Step 2:</b> compare it with the probability of “A and B”. If they are equal, A and B are independent; if not, they are not. (You can also compare P(A | B) with P(A).)</li>
@@ -127,9 +128,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Tree diagrams and the total probability formula", syllabus="5p.s6.SP09", checks=("total_prob",),
-               graph=("explorer", "tree2", "s6_m5_p1"),
-               caption="Move the probabilities and choose a result. Multiply along each path that ends in that result, then add those paths.") %}
+{% call S.idea(5, "Tree diagrams and the total probability formula", syllabus="5p.s6.SP09", checks=("total_prob",)) %}
+  <div class="s67-why" data-origin="added"><p>Many events happen in stages, such as two penalty kicks in a row.</p></div>
+  {{ S.graph("explorer", "tree2", "s6_m5_p1", "Move the probabilities and choose a result. Multiply along each path that ends in that result, then add those paths.") }}
   <ul>
   <li>If you are asked for the probability of an event that can happen in several ways: <b>Step 1:</b> draw a <b>tree diagram</b>; on each branch, write the probability given the branches before it. <b>Step 2:</b> multiply along each path that ends in the event. <b>Step 3:</b> add these paths.</li>
   <li>The first branches must cover every case with no overlap, for example M (“machine M made it”) and not M.</li>
@@ -154,9 +155,9 @@
 {% endcall %}
 
 {#- sheet key idea 6 -#}
-{% call S.idea(6, "Bayes’ theorem: from P(D | M) to P(M | D)", syllabus="5p.s6.SP09", checks=("bayes",),
-               graph=("explorer", "bayes", "s6_m5_p1"),
-               caption="Move the percentages. The frame holds everyone who tests positive: the share of them who are ill is P(ill | positive), the same number as the tree gives.") %}
+{% call S.idea(6, "Bayes’ theorem: from P(D | M) to P(M | D)", syllabus="5p.s6.SP09", checks=("bayes",)) %}
+  <div class="s67-why" data-origin="added"><p>A medical test can be positive for a healthy person. The tree gives the probability of a positive test for an ill person; Bayes’ theorem turns this round into the probability of illness for a person who tests positive.</p></div>
+  {{ S.graph("explorer", "bayes", "s6_m5_p1", "Move the percentages. The frame holds everyone who tests positive: the share of them who are ill is P(ill | positive), the same number as the tree gives.") }}
   <ul>
   <li>Use <b>Bayes’ theorem</b> when the tree gives the probabilities of the second stage, but the question tells you the result of the second stage and asks about the first. For example: an item is defective; find the probability that machine M made it.</li>
   <li>If you are asked for P(M | D): <b>Step 1:</b> multiply along the path M, D. <b>Step 2:</b> add all the paths that end in D: this is P(D) (Key idea 5). <b>Step 3:</b> divide Step 1 by Step 2.</li>

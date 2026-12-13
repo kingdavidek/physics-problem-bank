@@ -1,5 +1,6 @@
 {#- 5p_derivative: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F9_The_Derivative_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what the derivative is) and a why-paragraph per section added; the sheet's idea 1 gave its bullet on the rate of change at one instant to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,17 +8,39 @@
 {% block content %}
 <div class="lesson-shell s67-lesson">
 
-{{ S.hero("The slope of a curve at a point: finding a derivative from first principles, the equation of a tangent, reading the graph of f′, and differentiating powers, sums and multiples.") }}
+{{ S.hero("The derivative gives the slope of a curve at each point, and so the rate of change at each instant. This lesson defines it from first principles, finds tangents, reads the graph of f′, and differentiates powers.") }}
+
+{#- added 2026-12-09 (plan, section 23): what the derivative is; the sheet's bullet on the rate of change at one instant moved here -#}
+{% call S.idea(1, "What is the derivative?", syllabus="5p.s6.AN12", checks=("derivative_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 a slope belonged to a straight line, and it was the same everywhere on it. A curve is steeper in some places than in others, so its slope changes from point to point.</p></div>
+  <ul>
+  <li data-origin="added">The slope of a curve at a point P(<i>a</i>, <i>f</i>(<i>a</i>)) is the slope of its <b>tangent</b> at P: the straight line through P that follows the direction of the curve there (Key idea 2 makes this exact).</li>
+  <li data-origin="added">This slope is the <b>derivative</b> of <i>f</i> at <i>a</i>, written <span class="s67-nw"><i>f</i>′(<i>a</i>).</span> It tells you how steep the graph is, and whether it goes up <span class="s67-nw">(<i>f</i>′(<i>a</i>) &gt; 0)</span> or down <span class="s67-nw">(<i>f</i>′(<i>a</i>) &lt; 0).</span></li>
+  <li><span class="s67-nw"><i>f</i>′(<i>a</i>)</span> is the rate of change at one instant: if <i>y</i> is a height in metres and <i>x</i> a time in seconds, <span class="s67-nw"><i>f</i>′(<i>a</i>)</span> is a velocity in m/s.</li>
+  </ul>
+  <div class="s67-key" data-origin="added"><i>f</i>′(<i>a</i>): the slope of the tangent at <i>x</i> = <i>a</i><br><i>f</i>′(<i>a</i>) &gt; 0: the graph goes up; <i>f</i>′(<i>a</i>) &lt; 0: it goes down<br><i>f</i>′(<i>a</i>): the rate of change of <i>f</i> at <i>x</i> = <i>a</i></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> On the graph of <span class="s67-nw">\(f(x) = x^2\),</span> the tangent at (1, 1) has slope 2 and the tangent at (3, 9) has slope 6: the parabola gets steeper as <i>x</i> increases.</p>
+  <p>So <span class="s67-nw"><i>f</i>′(1) = 2</span> and <span class="s67-nw"><i>f</i>′(3) = 6.</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> <i>f</i>′(<i>a</i>) is a slope, not a height: <span class="s67-nw"><i>f</i>(3) = 9</span> gives a point of the graph, and <span class="s67-nw"><i>f</i>′(3) = 6</span> how steep the graph is there.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>At a point P of a curve, the tangent goes down 3 units for every 1 unit to the right. What is the derivative at P?
+  <details class="s67-ans"><summary>Answer</summary>−3: the slope of the tangent.</details></li>
+  <li>The height of a ball is <i>h</i>(<i>t</i>) metres after <i>t</i> seconds, and <span class="s67-nw"><i>h</i>′(2) = 5.</span> What does this mean?
+  <details class="s67-ans"><summary>Answer</summary>After 2 seconds the ball is going up at 5 metres per second.</details></li>
+  </ol></div>
+{% endcall %}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "Average rate of change and the derivative at a point", syllabus="5p.s6.AN12", checks=("avg_rate",),
-               graph=("explorer", "firstp", "s6_m5_f9"),
-               caption="Choose a function and move <i>h</i> towards 0 from either side. The line PQ turns into the tangent at P (dashed), and its slope gets closer to <span class=\"s67-nw\"><i>f</i>′(<i>a</i>)</span>.", open=True) %}
+{% call S.idea(2, "From the average rate of change to the derivative", syllabus="5p.s6.AN12", checks=("avg_rate",)) %}
+  <div class="s67-why" data-origin="added"><p>Drawing a tangent by eye gives only a rough slope. Slopes between two points of the curve can be calculated exactly, and they lead to the exact slope at one point.</p></div>
+  {{ S.graph("explorer", "firstp", "s6_m5_f9", "Choose a function and move <i>h</i> towards 0 from either side. The line PQ turns into the tangent at P (dashed), and its slope gets closer to <span class=\"s67-nw\"><i>f</i>′(<i>a</i>)</span>.") }}
   <ul>
   <li>The <b>average rate of change</b> of <i>f</i> between <i>x</i> = <i>a</i> and <i>x</i> = <i>a</i> + <i>h</i> is the slope of the straight line through the two points of the graph, P and Q. The slope is also called the gradient.</li>
   <li>As <i>h</i> gets closer and closer to 0, Q moves towards P and the slope of PQ gets closer to the slope of the tangent at P. This number is the <b>derivative</b> of <i>f</i> at <i>a</i>, written <span class="s67-nw"><i>f</i>′(<i>a</i>)</span>.</li>
   <li>If you find the derivative at every <i>x</i>, you get a new function, the derivative <span class="s67-nw"><i>f</i>′(<i>x</i>)</span>. It is also written d<i>y</i>/d<i>x</i>.</li>
-  <li><span class="s67-nw"><i>f</i>′(<i>a</i>)</span> is the rate of change at one instant: if <i>y</i> is a height in metres and <i>x</i> a time in seconds, <span class="s67-nw"><i>f</i>′(<i>a</i>)</span> is a velocity in m/s.</li>
   </ul>
   <div class="s67-key">
   <div class="s67-kl">Average rate of change from <i>a</i> to <i>b</i>: \(\dfrac{f(b)-f(a)}{b-a}\)</div>
@@ -37,8 +60,9 @@
 {% endcall %}
 
 {#- sheet key idea 1, second part -#}
-{% call S.idea(2, "Finding a derivative from first principles", syllabus="5p.s6.AN13", checks=("first_principles",)) %}
-  <p>If you are asked to find a derivative from first principles (with the limit in the box of Key idea 1):</p>
+{% call S.idea(3, "Finding a derivative from first principles", syllabus="5p.s6.AN13", checks=("first_principles",)) %}
+  <div class="s67-why" data-origin="added"><p>The definition only becomes useful once it gives a formula for <i>f</i>′(<i>x</i>) that works at every point.</p></div>
+  <p>If you are asked to find a derivative from first principles (with the limit in the box of Key idea 2):</p>
   <div class="s67-key">
   <ul>
   <li><b>Step 1:</b> write <span class="s67-nw"><i>f</i>(<i>a</i> + <i>h</i>)</span> − <span class="s67-nw"><i>f</i>(<i>a</i>)</span> and simplify it.</li>
@@ -66,9 +90,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(3, "Finding the equation of a tangent", syllabus="5p.s6.AN16", checks=("tangent_equation",),
-               graph=("explorer", "tangent", "s6_m5_f9"),
-               caption="Move <i>a</i> along the curve. The readout works out <span class=\"s67-nw\"><i>f</i>(<i>a</i>)</span>, <span class=\"s67-nw\"><i>f</i>′(<i>a</i>)</span> and the equation of the tangent. The small triangle shows the slope: 1 across, then <span class=\"s67-nw\"><i>f</i>′(<i>a</i>)</span> up or down. Find where the tangent is horizontal.") %}
+{% call S.idea(4, "Finding the equation of a tangent", syllabus="5p.s6.AN16", checks=("tangent_equation",)) %}
+  <div class="s67-why" data-origin="added"><p>With the derivative, the tangent at any point can be written as an equation, like any straight line.</p></div>
+  {{ S.graph("explorer", "tangent", "s6_m5_f9", "Move <i>a</i> along the curve. The readout works out <span class=\"s67-nw\"><i>f</i>(<i>a</i>)</span>, <span class=\"s67-nw\"><i>f</i>′(<i>a</i>)</span> and the equation of the tangent. The small triangle shows the slope: 1 across, then <span class=\"s67-nw\"><i>f</i>′(<i>a</i>)</span> up or down. Find where the tangent is horizontal.") }}
   <ul>
   <li>The tangent at <i>x</i> = <i>a</i> touches the graph at the point (<i>a</i>, <span class="s67-nw"><i>f</i>(<i>a</i>)</span>), and its slope is <span class="s67-nw"><i>f</i>′(<i>a</i>)</span>.</li>
   <li>If you are asked for the equation of the tangent at <i>x</i> = <i>a</i>:</li>
@@ -95,9 +119,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "Reading the graph of f′", syllabus="5p.s6.AN12", checks=("read_fprime",),
-               graph=("explorer", "fprime", "s6_m5_f9"),
-               caption="Move <i>x</i> along the graph of <i>f</i>. The slope of the tangent is plotted as a point of the graph of <i>f</i>′ (dashed). Notice that <i>f</i>′ is 0 where the tangent is horizontal, and that <i>f</i> is green where <i>f</i>′ is positive and orange where it is negative.") %}
+{% call S.idea(5, "Reading the graph of f′", syllabus="5p.s6.AN12", checks=("read_fprime",)) %}
+  <div class="s67-why" data-origin="added"><p>Sometimes only the graph of <i>f</i>′ is given, and the questions are about <i>f</i>, or the other way round.</p></div>
+  {{ S.graph("explorer", "fprime", "s6_m5_f9", "Move <i>x</i> along the graph of <i>f</i>. The slope of the tangent is plotted as a point of the graph of <i>f</i>′ (dashed). Notice that <i>f</i>′ is 0 where the tangent is horizontal, and that <i>f</i> is green where <i>f</i>′ is positive and orange where it is negative.") }}
   <ul>
   <li>The graph of <i>f</i>′ shows the slope of the tangent to <i>f</i> at each <i>x</i>.</li>
   <li>Where <i>f</i> is increasing, the slope is positive, so the graph of <i>f</i>′ is above the <i>x</i>-axis. Where <i>f</i> is decreasing, the graph of <i>f</i>′ is below the <i>x</i>-axis.</li>
@@ -126,9 +150,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(5, "Differentiating powers, sums and multiples", syllabus="5p.s6.AN13 5p.s6.AN14", checks=("power_rule",),
-               graph=("explorer", "power", "s6_m5_f9"),
-               caption="Choose the power <i>n</i> and the point <i>x</i>. The readout uses the power rule to find the slope of the tangent there. Try <i>n</i> = 0, <i>n</i> = 1 and a negative <i>n</i>.") %}
+{% call S.idea(6, "Differentiating powers, sums and multiples", syllabus="5p.s6.AN13 5p.s6.AN14", checks=("power_rule",)) %}
+  <div class="s67-why" data-origin="added"><p>First principles take several lines for each function. A few rules give the derivative of most functions in one step.</p></div>
+  {{ S.graph("explorer", "power", "s6_m5_f9", "Choose the power <i>n</i> and the point <i>x</i>. The readout uses the power rule to find the slope of the tangent there. Try <i>n</i> = 0, <i>n</i> = 1 and a negative <i>n</i>.") }}
   <ul>
   <li>The power rule in the box works for every power <i>n</i>: whole numbers, negative numbers and fractions (for a fraction, take <i>x</i> &gt; 0).</li>
   <li>If you are asked to differentiate fractions with <i>x</i> at the bottom, or roots:</li>

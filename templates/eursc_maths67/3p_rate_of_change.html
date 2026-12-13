@@ -1,5 +1,6 @@
 {#- 3p_rate_of_change: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F4_Rates_of_Change_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a rate of change is) and a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,10 +8,35 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
 
-{{ S.hero("How fast is a function changing? The average rate of change between two points is the slope of a secant; the rate of change at one point is the slope of the tangent, f′(a).") }}
+{{ S.hero("A rate of change says how fast a quantity is changing. This lesson finds it over an interval, as the slope of a secant, and at one point, as the slope of the tangent f′(a).") }}
+
+{#- added 2026-12-08 (plan, section 23): what a rate of change is -#}
+{% call S.idea(1, "What is a rate of change?", syllabus="3p.s6.AN05", checks=("rate_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>A rate of change says how fast one quantity changes when another one changes: a speed in metres per second, or a population growth in people per year.</p></div>
+  <ul>
+  <li data-origin="added">A <b>rate of change</b> is the change in <i>y</i> divided by the change in <i>x</i>. Its units are units of <i>y</i> per unit of <i>x</i>.</li>
+  <li data-origin="added">For a straight line, the rate of change is its slope, and it is the same everywhere on the line.</li>
+  <li data-origin="added">For a curve, the rate of change is different at different points: large in size where the graph is steep, close to 0 where it is flat.</li>
+  <li data-origin="added">A positive rate of change means that <i>y</i> increases; a negative one means that <i>y</i> decreases.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">rate of change \(= \dfrac{\text{change in } y}{\text{change in } x}\)<br>straight line \(y = mx+p\): rate of change \(m\) everywhere</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> For <span class="s67-nw">\(y = 2x+3\),</span> the values at \(x = 1,~2,~3\) are <span class="s67-nw">\(5,~7,~9\):</span> <i>y</i> goes up by 2 for each step of 1 in <i>x</i>, so the rate of change is 2 everywhere.</p>
+  <p>For <span class="s67-nw">\(y = x^2\),</span> the values at \(x = 1,~2,~3\) are <span class="s67-nw">\(1,~4,~9\):</span> <i>y</i> goes up by 3, then by 5, so the rate of change is not the same everywhere.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a negative rate of change means that the quantity is going down, not that it is changing slowly.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A plant grows at the same rate every day. It is 12 cm tall on day 0 and 20 cm tall on day 4. Find its rate of change, with its units.
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\dfrac{20-12}{4-0} = 2\)</span> cm per day.</details></li>
+  <li>For <span class="s67-nw">\(y = x^2\),</span> find how much <i>y</i> changes from \(x = 1\) to <span class="s67-nw">\(x = 2\),</span> and from \(x = 2\) to <span class="s67-nw">\(x = 3\).</span> Is the rate of change the same?
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(4-1 = 3\)</span> and <span class="s67-nw">\(9-4 = 5\).</span> No: the graph gets steeper, so the rate of change grows.</details></li>
+  </ol></div>
+{% endcall %}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "Finding an average rate of change", syllabus="3p.s6.AN05", checks=("average_rate",), open=True) %}
+{% call S.idea(2, "Finding an average rate of change", syllabus="3p.s6.AN05", checks=("average_rate",)) %}
+  <div class="s67-why" data-origin="added"><p>On a curve the rate of change differs from point to point, so one number for a whole interval can only be an average, like the average speed of a journey.</p></div>
   <ul>
   <li>If you are asked for the <b>average rate of change</b> of <i>f</i> between <i>x</i> = <i>a</i> and <i>x</i> = <i>b</i> (also written “on <span style="white-space:nowrap">[<i>a</i>, <i>b</i>]</span>”):</li>
   <li><b>Step 1:</b> work out <i>f</i>(<i>a</i>) and <i>f</i>(<i>b</i>).</li>
@@ -35,9 +61,9 @@
 {% endcall %}
 
 {#- sheet key idea 1, second part -#}
-{% call S.idea(2, "The average rate of change is the slope of a secant", syllabus="3p.s6.AN06 3p.s6.AN05", checks=("secant_equation",),
-               graph=("explorer", "avgRate", "s6_m3_f4"),
-               caption="Move <i>a</i> and <i>b</i>. The secant joins the two points of the graph, and its slope, rise ÷ run, is the average rate of change. Choose the ball to see negative and zero rates.") %}
+{% call S.idea(3, "The average rate of change is the slope of a secant", syllabus="3p.s6.AN06 3p.s6.AN05", checks=("secant_equation",)) %}
+  <div class="s67-why" data-origin="added"><p>The average rate of change is the rise divided by the run between two points of the graph, so it is the slope of the straight line through them.</p></div>
+  {{ S.graph("explorer", "avgRate", "s6_m3_f4", "Move <i>a</i> and <i>b</i>. The secant joins the two points of the graph, and its slope, rise ÷ run, is the average rate of change. Choose the ball to see negative and zero rates.") }}
   <ul>
   <li>On the graph, the average rate of change is the <b>slope</b> (also called the gradient) of the <b>secant</b>, the line through the two points of the graph. For a distance–time graph it is the <b>average speed</b>.</li>
   <li>If the average rate is positive, <i>f</i> has increased overall; if it is negative, <i>f</i> has decreased. If it is 0, <i>f</i> has the same value at both ends, but it may still change in between.</li>
@@ -45,7 +71,7 @@
   </ul>
   <div class="s67-key">slope of the secant: \(m = \dfrac{f(b)-f(a)}{b-a}\), the average rate of change on <span class="s67-nw">\([a,b]\)</span><br>line through \((a,f(a))\) with slope \(m\): \(y = m(x-a)+f(a)\)</div>
   <div class="s67-ex">
-  <p><b>Example.</b> The car of Key idea 1 has average speed 8.25 m/s on \([1.5,3]\), and <span class="s67-nw">\(s(1.5) = 5.625\).</span> The secant through the two points of the graph is <span style="white-space:nowrap">\(y = 8.25(t-1.5)+5.625\),</span> so <span style="white-space:nowrap">\(y = 8.25t-6.75\).</span></p></div>
+  <p><b>Example.</b> The car of Key idea 2 has average speed 8.25 m/s on \([1.5,3]\), and <span class="s67-nw">\(s(1.5) = 5.625\).</span> The secant through the two points of the graph is <span style="white-space:nowrap">\(y = 8.25(t-1.5)+5.625\),</span> so <span style="white-space:nowrap">\(y = 8.25t-6.75\).</span></p></div>
   <div class="s67-watch" data-origin="added"><b>Watch out:</b> the secant goes through the points of the graph, \((a,f(a))\) and \((b,f(b))\), not through <span class="s67-nw">\((a,b)\).</span></div>
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
@@ -56,9 +82,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
-{% call S.idea(3, "The rate of change at one point: the slope of the tangent", syllabus="3p.s6.AN05 3p.s6.AN08 3p.s6.AN10", checks=("slope_pq",),
-               graph=("explorer", "secTan", "s6_m3_f4"),
-               caption="Slide Q towards P from either side with <i>h</i>. The slope of the secant PQ gets close to one number: the slope of the tangent at P, <i>f</i>′(<i>a</i>).") %}
+{% call S.idea(4, "The rate of change at one point: the slope of the tangent", syllabus="3p.s6.AN05 3p.s6.AN08 3p.s6.AN10", checks=("slope_pq",)) %}
+  <div class="s67-why" data-origin="added"><p>An average over a shorter interval tells you more about one moment. As the second point Q moves towards P, the secant turns into the tangent, and its slope becomes the rate of change at P.</p></div>
+  {{ S.graph("explorer", "secTan", "s6_m3_f4", "Slide Q towards P from either side with <i>h</i>. The slope of the secant PQ gets close to one number: the slope of the tangent at P, <i>f</i>′(<i>a</i>).") }}
   <ul>
   <li>The slope of the <b>tangent</b> at <i>x</i> = <i>a</i> is called the derivative of <i>f</i> at <i>a</i>, written <b><i>f</i>′(<i>a</i>)</b>. It is the <b>rate of change</b> of <i>f</i> at that point (also called the instantaneous rate of change).</li>
   <li>If you are asked to estimate <i>f</i>′(<i>a</i>) with a table of slopes:</li>
@@ -84,7 +110,8 @@
 {% endcall %}
 
 {#- sheet key idea 2, second part -#}
-{% call S.idea(4, "The slope of PQ as an expression in h", syllabus="3p.s6.AN05 3p.s6.AN10", checks=("expression_in_h",)) %}
+{% call S.idea(5, "The slope of PQ as an expression in h", syllabus="3p.s6.AN05 3p.s6.AN10", checks=("expression_in_h",)) %}
+  <div class="s67-why" data-origin="added"><p>A table of slopes only suggests the value of <i>f</i>′(<i>a</i>). Writing the slope of PQ as an expression in <i>h</i> shows exactly which number it gets close to as <i>h</i> gets close to 0.</p></div>
   <ul>
   <li>If you are asked to show that the slope of PQ is a simple expression in <i>h</i> (such as 2 + <i>h</i>): expand <i>f</i>(<i>a</i> + <i>h</i>) − <i>f</i>(<i>a</i>), divide every term by <i>h</i>, then let <i>h</i> get close to 0 (see the example).</li>
   </ul>
@@ -111,21 +138,21 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(5, "The equation of a tangent and estimating with it", syllabus="3p.s6.AN08 3p.s6.AN09", checks=("tangent_equation",),
-               graph=("explorer", "zoomTan", "s6_m3_f4"),
-               caption="Zoom in on P with <i>n</i>. The curve looks more and more like its dashed tangent, so the tangent gives good estimates near P. At zoom ×1, see where the tangent to the first curve cuts it again.") %}
+{% call S.idea(6, "The equation of a tangent and estimating with it", syllabus="3p.s6.AN08 3p.s6.AN09", checks=("tangent_equation",)) %}
+  <div class="s67-why" data-origin="added"><p>A straight line is easier to work with than a curve, which is why the tangent is used for estimates near P.</p></div>
+  {{ S.graph("explorer", "zoomTan", "s6_m3_f4", "Zoom in on P with <i>n</i>. The curve looks more and more like its dashed tangent, so the tangent gives good estimates near P. At zoom ×1, see where the tangent to the first curve cuts it again.") }}
   <ul>
   <li>The tangent at P passes through P and has the same direction as the curve there. Near P, the curve and the tangent are almost the same.</li>
   <li>If you are asked for the equation of the tangent at <i>x</i> = <i>a</i>:</li>
   <li><b>Step 1:</b> find <i>f</i>(<i>a</i>).</li>
-  <li><b>Step 2:</b> find the slope <i>f</i>′(<i>a</i>) (Key ideas 3 and 4, or Key idea 6).</li>
-  <li><b>Step 3:</b> put both into the line formula of Key idea 2 and simplify. If <i>f</i>(<i>a</i>) and <i>f</i>′(<i>a</i>) are given, go straight to Step 3.</li>
+  <li><b>Step 2:</b> find the slope <i>f</i>′(<i>a</i>) (Key ideas 4 and 5, or Key idea 7).</li>
+  <li><b>Step 3:</b> put both into the line formula of Key idea 3 and simplify. If <i>f</i>(<i>a</i>) and <i>f</i>′(<i>a</i>) are given, go straight to Step 3.</li>
   <li>If you are asked to estimate <i>f</i> at a point close to <i>a</i>, put that <i>x</i> into the equation of the tangent. The closer <i>x</i> is to <i>a</i>, the better the estimate.</li>
   </ul>
   <div class="s67-key">tangent at \(x = a\): slope <span style="white-space:nowrap">\(m = f'(a)\),</span> through the point \((a,f(a))\)</div>
   <div class="s67-ex">
   <p><b>Example.</b> Find the tangent to \(f(x) = x^2\) at \(x = 1\) and use it to estimate <span style="white-space:nowrap">\(f(1.05)\).</span></p>
-  <p>Step 1: <span style="white-space:nowrap">\(f(1) = 1\).</span> Step 2: \(f'(1) = 2\) (Key idea 3).</p>
+  <p>Step 1: <span style="white-space:nowrap">\(f(1) = 1\).</span> Step 2: \(f'(1) = 2\) (Key idea 4).</p>
   <p>Step 3: <span style="white-space:nowrap">\(y = 2(x-1)+1\),</span> so <span style="white-space:nowrap">\(y = 2x-1\).</span></p>
   <p>Estimate: <span style="white-space:nowrap">\(f(1.05)\approx 2\times 1.05-1 = 1.1\).</span> The exact value is <span style="white-space:nowrap">\(1.05^2 = 1.1025\).</span></p></div>
   <div class="s67-watch"><b>Watch out:</b> the tangent is close to the curve only near P. Further away it can move away from the curve, or even cut it again.</div>
@@ -140,15 +167,15 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(6, "Reading the slope of a tangent from a graph", syllabus="3p.s6.AN09", checks=("slope_from_points",),
-               graph=("explorer", "tanRead", "s6_m3_f4"),
-               caption="Tilt your line with <i>m</i> until it touches the curve at P without cutting it, then read the rise and the run on the triangle. Press “true tangent” to check.") %}
+{% call S.idea(7, "Reading the slope of a tangent from a graph", syllabus="3p.s6.AN09", checks=("slope_from_points",)) %}
+  <div class="s67-why" data-origin="added"><p>When you only have the graph and no formula, the slope at a point can still be estimated, because the slope of a drawn straight line is easy to measure.</p></div>
+  {{ S.graph("explorer", "tanRead", "s6_m3_f4", "Tilt your line with <i>m</i> until it touches the curve at P without cutting it, then read the rise and the run on the triangle. Press “true tangent” to check.") }}
   <ul>
   <li>If you are asked for the slope of a tangent from a graph:</li>
   <li><b>Step 1:</b> with a ruler, draw the line that touches the curve at P and follows its direction.</li>
   <li><b>Step 2:</b> choose two points on that line, far apart and if possible on grid points.</li>
   <li><b>Step 3:</b> find the rise and the run between them and divide (formula in the box). The rise is negative if the line goes down.</li>
-  <li><b>Step 4:</b> if you need the equation, use the line formula of Key idea 2.</li>
+  <li><b>Step 4:</b> if you need the equation, use the line formula of Key idea 3.</li>
   </ul>
   <div class="s67-key">slope \(= \dfrac{\text{rise}}{\text{run}}\)</div>
   <div class="s67-ex">
@@ -167,9 +194,9 @@
 {% endcall %}
 
 {#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
-{% call S.idea(7, "Reading a rate of change in context", syllabus="3p.s6.AN10 3p.s6.AN05", checks=("velocity_meaning",),
-               graph=("explorer", "speedTan", "s6_m3_f4"),
-               caption="Slide the tangent along the car’s distance graph with <i>t</i>. Its slope is the speed: steep means fast, flat means slow or stopped. Press “estimate” to compare with the estimate from both sides.") %}
+{% call S.idea(8, "Reading a rate of change in context", syllabus="3p.s6.AN10 3p.s6.AN05", checks=("velocity_meaning",)) %}
+  <div class="s67-why" data-origin="added"><p>The slope of the tangent is just a number until you read it in its context. Its sign, its size and its units each tell you something about the situation.</p></div>
+  {{ S.graph("explorer", "speedTan", "s6_m3_f4", "Slide the tangent along the car’s distance graph with <i>t</i>. Its slope is the speed: steep means fast, flat means slow or stopped. Press “estimate” to compare with the estimate from both sides.") }}
   <ul>
   <li>If you are asked how fast a quantity is changing at one moment, find the slope of the tangent and give its units.</li>
   <li>If the slope of the tangent is positive, the quantity is increasing at that moment; if it is negative, it is decreasing. If the tangent is steep, the quantity is changing fast.</li>
@@ -183,7 +210,7 @@
   <tr><td>speed against time</td><td>acceleration (m/s²)</td></tr>
   <tr><td>population against time</td><td>growth rate (people per year)</td></tr></tbody></table>
   <div class="s67-ex">
-  <p><b>Example.</b> On the car’s graph (Key idea 1) the tangent is steepest at <i>t</i> = 3 s, where its slope is 9: the car’s top speed is 9 m/s. At <i>t</i> = 6 s the tangent is horizontal: the car has stopped.</p></div>
+  <p><b>Example.</b> On the car’s graph (Key idea 2) the tangent is steepest at <i>t</i> = 3 s, where its slope is 9: the car’s top speed is 9 m/s. At <i>t</i> = 6 s the tangent is horizontal: the car has stopped.</p></div>
   <div class="s67-watch"><b>Watch out:</b> always give the units of a rate, such as m/s or people per year.</div>
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
@@ -196,7 +223,8 @@
 {% endcall %}
 
 {#- sheet key idea 5, second part -#}
-{% call S.idea(8, "Estimating a rate of change from a table", syllabus="3p.s6.AN10 3p.s6.AN07", checks=("central_estimate",)) %}
+{% call S.idea(9, "Estimating a rate of change from a table", syllabus="3p.s6.AN10 3p.s6.AN07", checks=("central_estimate",)) %}
+  <div class="s67-why" data-origin="added"><p>A table gives values only at some points, so the rate of change at a point between them can only be estimated.</p></div>
   <ul>
   <li>If you are asked to estimate the rate of change at <i>t</i> = <i>a</i> from a table, use the values just before and just after <i>a</i>, with the formula in the box. This is usually the best estimate.</li>
   <li data-origin="added">Why it is usually the best estimate: the slope from \(a\) to \(a+h\) and the slope from \(a-h\) to \(a\) are usually wrong in opposite directions, one too big and one too small. The formula in the box is their average, so it lies between them.</li>
@@ -542,7 +570,7 @@
   <p>\([9,11]\): \(\dfrac{41.97-47.12}{2} = -2.575\) °C/min.</p></li>
   <li class="part">(c)</li>
   <li>
-  <p>Trust \([9,11]\) most: it uses the values just before and just after \(t = 10\) (the formula in Key idea 8). It lies between the other two.</p></li>
+  <p>Trust \([9,11]\) most: it uses the values just before and just after \(t = 10\) (the formula in Key idea 9). It lies between the other two.</p></li>
   <li>
   <p>At \(t = 10\) the temperature changes at about −2.58 °C per minute: the drink is cooling by about 2.6 °C each minute.</p></li>
   </ol>
@@ -554,7 +582,7 @@
   <p>A ball is thrown upwards; its height is \(h(t) = 20t-5t^2\) metres after \(t\) seconds.</p>
   <ul class="s67-parts">
   <li><b class="pl">(a)</b>Find the average velocity on \([0,1]\) and on \([1,3]\). Explain what the second result tells you about the ball.</li>
-  <li><b class="pl">(b)</b>Show that the average velocity on \([1,1+k]\) is \(10-5k\), and use it to find the velocity at \(t = 1\). (Here we use <i>k</i> instead of the <i>h</i> of Key idea 3, because <i>h</i> is the height.)</li>
+  <li><b class="pl">(b)</b>Show that the average velocity on \([1,1+k]\) is \(10-5k\), and use it to find the velocity at \(t = 1\). (Here we use <i>k</i> instead of the <i>h</i> of Key idea 4, because <i>h</i> is the height.)</li>
   <li><b class="pl">(c)</b>Find the equation of the tangent to the graph of \(h\) at \(t = 1\).</li>
   <li><b class="pl">(d)</b>In the same way find the velocity at \(t = 2\) and at \(t = 3\).</li>
   <li><b class="pl">(e)</b>What do the three velocities tell you about the motion of the ball? Find the maximum height.</li></ul>

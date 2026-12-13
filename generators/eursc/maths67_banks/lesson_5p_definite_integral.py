@@ -4,6 +4,14 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_definite_integral'
 
 ITEMS = (
+    # section 1, added 2026-12-08 (what a definite integral measures)
+    mcq('integral_area', 'foundational', r'Use the area under the graph of \(y = 2x\) to find \(\int_0^3 2x\,dx\).',
+        (r'\(6\)', r'\(18\)', r'\(3\)', r'\(9\)'), 3,
+        r'The region is a triangle with base 3 and height \(2\times 3 = 6\), so the integral is \(\frac{1}{2}\times 3\times 6 = 9\).',
+        notes={0: 'That is f(3), the height at x = 3: the integral is the area of the triangle under the graph.',
+               1: 'That is the rectangle 3 × 6: the region under y = 2x is a triangle, half of it.',
+               2: 'The base is 3, but an area also needs the height.'},
+        truth='integrate(2*x, (x, 0, 3))', values=('6', '18', '3', '9'), wrong={1: '3*6'}, quick=True),
     mcq('definite_value', 'foundational', r'Calculate \(\int_1^2(3x^2-2x+1)\,dx\).',
         (r'\(5\)', r'\(6\)', r'\(7\)', r'\(9\)'), 0,
         r'A primitive is \(F(x) = x^3-x^2+x\). \(F(2) = 8-4+2 = 6\) and \(F(1) = 1\), so the integral is \(6-1 = 5\).',

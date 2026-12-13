@@ -1,5 +1,6 @@
 {#- 5p_vector_product: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): section 1 (what the vector product is) and a why-paragraph per section added; written idea 2 gave its meaning (bullets, explorer, box lines, Watch out) to section 1, keeps its two uses and has a new Watch out. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,34 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-blue s67-alt-teal">
 
-{{ S.hero("The vector product u × v, what its direction and length mean, the areas of triangles and parallelograms, the scalar triple product with volumes, and coplanar points.") }}
+{{ S.hero("The vector product u × v of two vectors in space is a vector perpendicular to both. This lesson calculates it and uses it for the areas of triangles and parallelograms, for volumes, and to test whether points lie in one plane.") }}
+
+{#- added 2026-12-08 (plan, section 23): what the vector product is; the written idea 2's bullets on its direction and length, its explorer, two box lines and its Watch out moved here -#}
+{% call S.idea(1, "What is the vector product?", syllabus="5p.s7.GE04", checks=("cross_length",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>The scalar product of two vectors is a number. In space a second product gives a vector instead, and it turns questions about areas, volumes and perpendicular directions into one calculation.</p></div>
+  {{ S.graph("explorer", "area", "5p_vector_product", "Move <i>v</i>: the shaded parallelogram is built on <i>u</i> and <i>v</i>, and its area is the length of <i>u</i> × <i>v</i>, which is |<i>u</i>| |<i>v</i>| sin θ.") }}
+  <ul>
+  <li>The <b>vector product</b> \(\vec u\times\vec v\) is perpendicular to both \(\vec u\) and <span class="s67-nw">\(\vec v\).</span> Its direction follows the <b>right-hand rule</b>: fingers from \(\vec u\) towards <span class="s67-nw">\(\vec v\),</span> thumb along <span class="s67-nw">\(\vec u\times\vec v\).</span></li>
+  <li>Its length is <span class="s67-nw">\(|\vec u|\,|\vec v|\sin\theta\),</span> where θ is the angle between the vectors: the area of the parallelogram built on \(\vec u\) and <span class="s67-nw">\(\vec v\).</span></li>
+  </ul>
+  <div class="s67-key">\(\vec u\times\vec v\perp\vec u\) and \(\vec u\times\vec v\perp\vec v\)<br>\(|\vec u\times\vec v| = |\vec u|\,|\vec v|\sin\theta\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> \(\vec i\times\vec j = \vec k\). It is perpendicular to \(\vec i\) and <span class="s67-nw">\(\vec j\),</span> and its length, 1, is the area of the square built on \(\vec i\) and <span class="s67-nw">\(\vec j\).</span></p></div>
+  <div class="s67-watch"><b>Watch out:</b> \(\vec u\times\vec v\) and \(\vec v\times\vec u\) are both perpendicular to \(\vec u\) and <span class="s67-nw">\(\vec v\),</span> but they point in opposite directions.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(|\vec u| = 3\), \(|\vec v| = 4\) and the angle between them is 30°. Find <span class="s67-nw">\(|\vec u\times\vec v|\).</span>
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(3\times 4\times\sin 30^{\circ} = 12\times\frac{1}{2} = 6\).</span></details></li>
+  <li>Without calculating, give <span class="s67-nw">\(\vec j\times\vec i\).</span>
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(-\vec k\):</span> swapping the vectors reverses the direction, and <span class="s67-nw">\(\vec i\times\vec j = \vec k\).</span></details></li>
+  </ol></div>
+{% endcall %}
 
 {#- written: key idea 1 -#}
-{% call S.idea(1, "The vector product u × v", syllabus="5p.s7.GE04", checks=("cross_compute",), origin="written",
-               graph=("explorer", "cross", "5p_vector_product"),
-               caption="Move two coordinates of <i>v</i>. The vector product <i>u</i> × <i>v</i> (green) is perpendicular to <i>u</i> and to <i>v</i>: the readout checks both scalar products.", open=True) %}
+{% call S.idea(2, "The vector product u × v", syllabus="5p.s7.GE04", checks=("cross_compute",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>The formula looks long, but each coordinate uses the other two coordinates of <i>u</i> and <i>v</i> in a fixed pattern. Following the pattern, then checking the result, avoids most mistakes.</p></div>
+  {{ S.graph("explorer", "cross", "5p_vector_product", "Move two coordinates of <i>v</i>. The vector product <i>u</i> × <i>v</i> (green) is perpendicular to <i>u</i> and to <i>v</i>: the readout checks both scalar products.") }}
   <ul>
   <li>The <b>vector product</b> (or cross product) of \(\vec u = \begin{pmatrix}a\\b\\c\end{pmatrix}\) and \(\vec v = \begin{pmatrix}a'\\b'\\c'\end{pmatrix}\) is the vector in the box.</li>
   <li>If you are asked for <span class="s67-nw">\(\vec u\times\vec v\):</span> <b>Step 1:</b> write the coordinates of \(\vec u\) above those of <span class="s67-nw">\(\vec v\).</span> <b>Step 2:</b> first coordinate: cover the first column and take <span class="s67-nw">\(bc'-cb'\).</span> <b>Step 3:</b> second: <span class="s67-nw">\(ca'-ac'\).</span> <b>Step 4:</b> third: <span class="s67-nw">\(ab'-ba'\).</span> <b>Step 5:</b> check that the result has scalar product 0 with \(\vec u\) and with <span class="s67-nw">\(\vec v\).</span></li>
@@ -34,21 +57,18 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "What u × v means: its direction and its length", syllabus="5p.s7.GE04", checks=("cross_meaning",), origin="written",
-               graph=("explorer", "area", "5p_vector_product"),
-               caption="Move <i>v</i>: the shaded parallelogram is built on <i>u</i> and <i>v</i>, and its area is the length of <i>u</i> × <i>v</i>, which is |<i>u</i>| |<i>v</i>| sin θ.") %}
+{% call S.idea(3, "Testing for parallel vectors, and a vector perpendicular to two vectors", syllabus="5p.s7.GE04", checks=("cross_meaning",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Because <i>u</i> × <i>v</i> is perpendicular to <i>u</i> and <i>v</i>, and its length depends on the angle between them, it gives two quick tools: a test for parallel vectors, and a vector at right angles to two others.</p></div>
   <ul>
-  <li>\(\vec u\times\vec v\) is perpendicular to both \(\vec u\) and <span class="s67-nw">\(\vec v\).</span> Its direction follows the <b>right-hand rule</b>: fingers from \(\vec u\) towards <span class="s67-nw">\(\vec v\),</span> thumb along <span class="s67-nw">\(\vec u\times\vec v\).</span></li>
-  <li>Its length is <span class="s67-nw">\(|\vec u|\,|\vec v|\sin\theta\),</span> where θ is the angle between the vectors: the area of the parallelogram built on \(\vec u\) and <span class="s67-nw">\(\vec v\).</span></li>
-  <li>So \(\vec u\times\vec v = \vec 0\) exactly when \(\vec u\) and \(\vec v\) are parallel (θ = 0 or π): a quick test for parallel vectors.</li>
+  <li>\(\vec u\times\vec v = \vec 0\) exactly when \(\vec u\) and \(\vec v\) are parallel (θ = 0 or π): a quick test for parallel vectors.</li>
   <li>If you are asked for a vector perpendicular to two given vectors, for example a normal vector of a plane, take their vector product.</li>
   </ul>
-  <div class="s67-key">\(\vec u\times\vec v\perp\vec u\) and \(\vec u\times\vec v\perp\vec v\)<br>\(|\vec u\times\vec v| = |\vec u|\,|\vec v|\sin\theta\)<br>\(\vec u\times\vec v = \vec 0\iff\vec u\parallel\vec v\)</div>
+  <div class="s67-key">\(\vec u\times\vec v = \vec 0\iff\vec u\parallel\vec v\)</div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> \(\vec u\times\vec v = \vec 0\) means parallel, but \(\vec u\cdot\vec v = 0\) means perpendicular: do not mix up the two tests.</div>
   <div class="s67-ex">
   <p><b>Example.</b> Find a vector perpendicular to \(\vec u = \begin{pmatrix}1\\1\\0\end{pmatrix}\) and <span class="s67-nw">\(\vec v = \begin{pmatrix}0\\1\\1\end{pmatrix}\).</span></p>
   <p><span class="s67-nw">\(\vec u\times\vec v = \begin{pmatrix}1\cdot 1-0\cdot 1\\0\cdot 0-1\cdot 1\\1\cdot 1-1\cdot 0\end{pmatrix} = \begin{pmatrix}1\\-1\\1\end{pmatrix}\).</span></p>
   <p>Check: \(1-1+0 = 0\) and <span class="s67-nw">\(0-1+1 = 0\).</span></p></div>
-  <div class="s67-watch"><b>Watch out:</b> \(\vec u\times\vec v\) and \(\vec v\times\vec u\) are both perpendicular to \(\vec u\) and <span class="s67-nw">\(\vec v\),</span> but they point in opposite directions.</div>
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
   <ol>
@@ -58,9 +78,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "Areas of parallelograms and triangles", syllabus="5p.s7.GE04", checks=("area_triangle",), origin="written",
-               graph=("explorer", "tri", "5p_vector_product"),
-               caption="Move C up the <i>z</i>-axis. The area of the triangle ABC is half the length of <i>AB</i> × <i>AC</i>.") %}
+{% call S.idea(4, "Areas of parallelograms and triangles", syllabus="5p.s7.GE04", checks=("area_triangle",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>In space the height of a triangle is hard to find directly, but the vector product gives its area without it.</p></div>
+  {{ S.graph("explorer", "tri", "5p_vector_product", "Move C up the <i>z</i>-axis. The area of the triangle ABC is half the length of <i>AB</i> × <i>AC</i>.") }}
   <ul>
   <li>The parallelogram built on \(\overrightarrow{AB}\) and \(\overrightarrow{AC}\) has area <span class="s67-nw">\(|\overrightarrow{AB}\times\overrightarrow{AC}|\).</span> The triangle ABC is half of it (box).</li>
   <li>If you are asked for the area of a triangle in space: <b>Step 1:</b> find \(\overrightarrow{AB}\) and <span class="s67-nw">\(\overrightarrow{AC}\).</span> <b>Step 2:</b> find their vector product. <b>Step 3:</b> find its length and halve it.</li>
@@ -82,9 +102,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "The scalar triple product and volumes", syllabus="5p.s7.GE05", checks=("triple_volume",), origin="written",
-               graph=("explorer", "triple", "5p_vector_product"),
-               caption="Move the height of <i>w</i>. The volume of the parallelepiped is the base area |<i>u</i> × <i>v</i>| = 4 times the height: the absolute value of (<i>u</i> × <i>v</i>)·<i>w</i>.") %}
+{% call S.idea(5, "The scalar triple product and volumes", syllabus="5p.s7.GE05", checks=("triple_volume",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>The volume of a solid with slanted edges, such as a tetrahedron, is hard to find from a base and a height measured by hand. One number built from both products gives it.</p></div>
+  {{ S.graph("explorer", "triple", "5p_vector_product", "Move the height of <i>w</i>. The volume of the parallelepiped is the base area |<i>u</i> × <i>v</i>| = 4 times the height: the absolute value of (<i>u</i> × <i>v</i>)·<i>w</i>.") }}
   <ul>
   <li>The <b>scalar triple product</b> of <span class="s67-nw">\(\vec u\),</span> \(\vec v\) and \(\vec w\) is the number <span class="s67-nw">\((\vec u\times\vec v)\cdot\vec w\).</span></li>
   <li>Its absolute value is the volume of the parallelepiped built on the three vectors: the base area \(|\vec u\times\vec v|\) times the height, the part of \(\vec w\) along <span class="s67-nw">\(\vec u\times\vec v\).</span></li>
@@ -106,9 +126,9 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "Coplanar vectors and points", syllabus="5p.s7.GE05", checks=("coplanar_points",), origin="written",
-               graph=("explorer", "coplanar", "5p_vector_product"),
-               caption="Move D up and down. The triple product of <i>AB</i>, <i>AC</i> and <i>AD</i> is 0 exactly when D is in the plane through A, B and C.") %}
+{% call S.idea(6, "Coplanar vectors and points", syllabus="5p.s7.GE05", checks=("coplanar_points",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Whether four points lie in one plane is hard to judge from a drawing in space, so it is tested with a calculation instead.</p></div>
+  {{ S.graph("explorer", "coplanar", "5p_vector_product", "Move D up and down. The triple product of <i>AB</i>, <i>AC</i> and <i>AD</i> is 0 exactly when D is in the plane through A, B and C.") }}
   <ul>
   <li>Three vectors are <b>coplanar</b> (all parallel to one plane) exactly when their triple product is 0: the parallelepiped they build is flat.</li>
   <li>Four points A, B, C and D lie in one plane exactly when <span class="s67-nw">\((\overrightarrow{AB}\times\overrightarrow{AC})\cdot\overrightarrow{AD} = 0\).</span></li>

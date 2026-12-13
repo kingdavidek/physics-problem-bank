@@ -1,5 +1,6 @@
 {#- 5p_complex_roots: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("The square roots of a complex number, the nth roots of unity, how to solve zⁿ = a in exponential form, and how the n solutions form a regular polygon.") }}
+{{ S.hero("The exponential form re^(iθ) makes powers easy, so it also solves equations such as zⁿ = a. This lesson finds square roots, the roots of unity and all n solutions, which form a regular polygon when n ≥ 3.") }}
 
 {#- written: key idea 1 -#}
-{% call S.idea(1, "The square roots of a complex number", syllabus="5p.s7.AL04", checks=("square_roots",), origin="written",
-               graph=("explorer", "sqroot", "5p_complex_roots"),
-               caption="Move the modulus and the argument of <i>a</i>. Its two square roots (dots) have the square root of its modulus and half its argument, and they are always opposite each other.", open=True) %}
+{% call S.idea(1, "The square roots of a complex number", syllabus="5p.s7.AL04", checks=("square_roots",), origin="written", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you found the two square roots of a negative number, such as 3<i>i</i> and −3<i>i</i> for −9. The exponential form finds the square roots of any complex number: one square root has half the argument, and the other is its opposite.</p></div>
+  {{ S.graph("explorer", "sqroot", "5p_complex_roots", "Move the modulus and the argument of <i>a</i>. Its two square roots (dots) have the square root of its modulus and half its argument, and they are always opposite each other.") }}
   <ul>
   <li>Every non-zero complex number <i>a</i> has exactly two square roots, opposite each other: if <span class="s67-nw">\(w^2 = a\),</span> then also <span class="s67-nw">\((-w)^2 = a\).</span></li>
   <li>If you are asked to solve \(z^2 = a\) with <i>a</i> in exponential form <span class="s67-nw">\(Re^{i\alpha}\):</span> the roots are <span class="s67-nw">\(z = \pm\sqrt{R}\,e^{i\alpha/2}\),</span> with the square root of the modulus and half the argument (box).</li>
@@ -36,9 +37,9 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "The nth roots of unity", syllabus="5p.s7.AL04", checks=("unity",), origin="written",
-               graph=("explorer", "unity", "5p_complex_roots"),
-               caption="Move <i>n</i>. The <i>n</i> solutions of <i>z</i>ⁿ = 1 are the vertices of a regular <i>n</i>-gon on the unit circle, with one vertex at 1 (teal).") %}
+{% call S.idea(2, "The nth roots of unity", syllabus="5p.s7.AL04", checks=("unity",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>In ℝ the number 1 has only one or two <i>n</i>th roots: 1, and −1 when <i>n</i> is even. In ℂ the other roots lie off the real line, and they give the pattern that every equation <span class="s67-nw"><i>z</i><sup><i>n</i></sup> = <i>a</i></span> follows.</p></div>
+  {{ S.graph("explorer", "unity", "5p_complex_roots", "Move <i>n</i>. The <i>n</i> solutions of <i>z</i>ⁿ = 1 are the vertices of a regular <i>n</i>-gon on the unit circle, with one vertex at 1 (teal).") }}
   <ul>
   <li>The equation \(z^n = 1\) has exactly <i>n</i> solutions, the <b><i>n</i>th roots of unity</b>: <span class="s67-nw">\(z_k = e^{2k\pi i/n}\),</span> for <i>k</i> = 0, 1, …, <i>n</i> − 1 (box).</li>
   <li>Why: write <span class="s67-nw">\(z = re^{i\theta}\).</span> Then \(z^n = r^ne^{in\theta}\) must equal <span class="s67-nw">\(1 = 1e^{i0}\).</span> So <span class="s67-nw">\(r^n = 1\),</span> which gives <i>r</i> = 1, and <span class="s67-nw">\(n\theta = 2k\pi\),</span> which gives <span class="s67-nw">\(\theta = \frac{2k\pi}{n}\).</span> Values of <i>k</i> from <i>n</i> on give the same points again.</li>
@@ -60,9 +61,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "Solving zⁿ = a", syllabus="5p.s7.AL04", checks=("nth_roots",), origin="written",
-               graph=("explorer", "nroots", "5p_complex_roots"),
-               caption="Move <i>n</i>, the modulus and the argument of <i>a</i>. The <i>n</i> roots lie on the circle of radius ⁿ√|<i>a</i>|; the first one (teal) is at the angle (arg <i>a</i>)/<i>n</i>.") %}
+{% call S.idea(3, "Solving zⁿ = a", syllabus="5p.s7.AL04", checks=("nth_roots",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Writing <i>z</i> and <i>a</i> in exponential form turns one equation into two: one for the modulus, a real number, and one for the argument. An argument is only known up to a multiple of 2π, and this is where the <i>n</i> different roots come from.</p></div>
+  {{ S.graph("explorer", "nroots", "5p_complex_roots", "Move <i>n</i>, the modulus and the argument of <i>a</i>. The <i>n</i> roots lie on the circle of radius ⁿ√|<i>a</i>|; the first one (teal) is at the angle (arg <i>a</i>)/<i>n</i>.") }}
   <ul>
   <li>If you are asked to solve <span class="s67-nw">\(z^n = a\),</span> with <i>a</i> ≠ 0 and <i>n</i> ≥ 2: <b>Step 1:</b> write <i>a</i> in exponential form, <span class="s67-nw">\(a = Re^{i\alpha}\).</span> <b>Step 2:</b> write <span class="s67-nw">\(z = re^{i\theta}\),</span> so that <span class="s67-nw">\(z^n = r^ne^{in\theta}\).</span></li>
   <li><b>Step 3:</b> compare: \(r^n = R\) gives <span class="s67-nw">\(r = \sqrt[n]{R}\),</span> and \(n\theta = \alpha+2k\pi\) gives <span class="s67-nw">\(\theta = \frac{\alpha+2k\pi}{n}\).</span> <b>Step 4:</b> write the <i>n</i> roots for <i>k</i> = 0, …, <i>n</i> − 1, with their arguments brought into \(]-\pi,\,\pi]\) (box).</li>
@@ -84,9 +85,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "Drawing the solutions: a regular polygon", syllabus="5p.s7.AL04", checks=("roots_polygon",), origin="written",
-               graph=("explorer", "build", "5p_complex_roots"),
-               caption="Choose an equation and add the roots one at a time: the first one (teal), then turns of 2π/<i>n</i>. When all the roots are drawn, they make a regular polygon.") %}
+{% call S.idea(4, "Drawing the solutions: a regular polygon", syllabus="5p.s7.AL04", checks=("roots_polygon",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Drawing the roots is a quick check of your answer: if your points do not make a regular polygon, one of the arguments is wrong.</p></div>
+  {{ S.graph("explorer", "build", "5p_complex_roots", "Choose an equation and add the roots one at a time: the first one (teal), then turns of 2π/<i>n</i>. When all the roots are drawn, they make a regular polygon.") }}
   <ul>
   <li>The <i>n</i> roots of \(z^n = a\) lie on the circle of centre O and radius <span class="s67-nw">\(\sqrt[n]{R}\),</span> and neighbouring roots are \(\frac{2\pi}{n}\) apart: they are the vertices of a regular <i>n</i>-gon (box).</li>
   <li>If you are asked to draw the solutions: <b>Step 1:</b> draw the circle of radius <span class="s67-nw">\(\sqrt[n]{R}\).</span> <b>Step 2:</b> place the first root, at the angle <span class="s67-nw">\(\frac{\alpha}{n}\).</span> <b>Step 3:</b> turn by \(\frac{2\pi}{n}\) again and again until you have <i>n</i> points.</li>

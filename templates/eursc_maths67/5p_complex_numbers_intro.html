@@ -1,5 +1,7 @@
 {#- 5p_complex_numbers_intro: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_Z1_Complex_Numbers_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-07: section 1 (what a complex number is) and a why-paragraph per section added, with the figure
+    inside the text (s67-lesson.css, "figure inside the text"), the pilot David asked for before the other lessons. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,38 +9,61 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-green">
 
-{{ S.hero("The number i, with i² = −1, lets you solve quadratic equations that have no real solutions. How to calculate with a + bi: add, multiply, divide with the conjugate, and solve equations.") }}
+{{ S.hero("With the number i, whose square is −1, equations such as x² = −1 have solutions. This lesson shows how to calculate with complex numbers and how to solve equations in ℂ.") }}
 
-{#- sheet key idea 1 -#}
-{% call S.idea(1, "Powers of i and the form a + bi", syllabus="5p.s6.AL01", checks=("power_of_i",),
-               graph=("explorer", "ipow", "s6_m5_z1"),
-               caption="Move <i>n</i>, or add 2000 to it. Divide the power by 4: the remainder tells you which of <i>i</i>, −1, −<i>i</i>, 1 the answer is.", open=True) %}
+{#- added 2026-12-07 (David: the lesson needs context): what a complex number is -#}
+{% call S.idea(1, "What is a complex number?", syllabus="5p.s6.AL01", checks=("parts",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>The square of a real number is never negative, so the equation <span class="s67-nw"><i>x</i>² = −1</span> has no real solution. Complex numbers use the number <b><i>i</i></b>, defined by <span class="s67-nw"><i>i</i>² = −1</span>. Then <span class="s67-nw"><i>x</i>² = −1</span> has two solutions: <i>i</i> and −<i>i</i>.</p></div>
+  {{ S.figure("5p_complex_numbers_intro_sets", caption="Each set of numbers contains the one before it. ℂ contains all the real numbers, and also numbers such as <i>i</i> and 3 − 2<i>i</i>.") }}
   <ul>
-  <li>A complex number is written <span style="white-space:nowrap"><i>z</i> = <i>a</i> + <i>bi</i></span>, where <i>a</i> and <i>b</i> are real numbers and <span style="white-space:nowrap"><i>i</i>² = −1</span>.</li>
+  <li data-origin="added">A non-zero real number times <i>i</i>, such as 3<i>i</i> or −2<i>i</i>, is an <b>imaginary number</b>. Its square is negative: <span class="s67-nw">(3<i>i</i>)² = 9<i>i</i>² = −9</span>.</li>
+  <li>A complex number is written <span style="white-space:nowrap"><i>z</i> = <i>a</i> + <i>bi</i></span>, where <i>a</i> and <i>b</i> are real numbers and <span style="white-space:nowrap"><i>i</i>² = −1</span>. <span data-origin="added">It is a real number plus an imaginary number.</span></li>
   <li><i>a</i> is the <b>real part</b> of <i>z</i> and <i>b</i> is the <b>imaginary part</b>.</li>
-  <li>ℂ is the set of all complex numbers. “Solve in ℂ” means that the solutions may be complex numbers.</li>
-  <li>If you are asked to simplify a power of <i>i</i>: <b>Step 1:</b> divide the power by 4 and find the remainder. <b>Step 2:</b> the answer is <i>i</i> to the power of the remainder (see the box).</li>
+  <li>ℂ is the set of all complex numbers. <span data-origin="added">Every real number is in ℂ, with imaginary part 0: <span class="s67-nw">5 = 5 + 0<i>i</i></span>.</span> “Solve in ℂ” means that the solutions may be complex numbers.</li>
   <li>If two complex numbers are equal, their real parts are equal and their imaginary parts are equal. This gives two equations, for example to find unknown real numbers <i>x</i> and <i>y</i>.</li>
   </ul>
-  <div class="s67-key"><span style="white-space:nowrap">\(z = a+bi\):</span> <span style="white-space:nowrap">\(\mathrm{Re}(z) = a\),</span> \(\mathrm{Im}(z) = b\)<br>\(i^0 =\) \(1,~~i^1 =\) \(i,~~i^2 =\) \(-1,~~i^3 =\) <span style="white-space:nowrap">\(-i\),</span> then the pattern repeats<br>\(a+bi = c+di\) means \(a = c\) and \(b = d\)</div>
+  <div class="s67-key"><span class="s67-nw">\(i^2 = -1\)</span><br><span class="s67-nw">\(z = a+bi\):</span> <span class="s67-nw">\(\mathrm{Re}(z) = a\),</span> \(\mathrm{Im}(z) = b\)<br>\(a+bi = c+di\) means \(a = c\) and \(b = d\)</div>
   <div class="s67-ex">
-  <p><b>Example 1.</b> <span style="white-space:nowrap">\(7 = 4\times 1+3\),</span> so <span style="white-space:nowrap">\(i^7 = i^3 = -i\).</span> And <span style="white-space:nowrap">\(2026 = 4\times 506+2\),</span> so <span style="white-space:nowrap">\(i^{2026} = i^2 = -1\).</span></p>
+  <p data-origin="added"><b>Example 1.</b> The real part and the imaginary part of three complex numbers:</p>
+  <table class="s67-data" data-origin="added"><tr><th>\(z\)</th><th>\(\mathrm{Re}(z)\)</th><th>\(\mathrm{Im}(z)\)</th></tr><tr><td>\(3-2i\)</td><td>\(3\)</td><td>\(-2\)</td></tr><tr><td>\(5i\)</td><td>\(0\)</td><td>\(5\)</td></tr><tr><td>\(-4\)</td><td>\(-4\)</td><td>\(0\)</td></tr></table>
+  <p data-origin="added">\(5i\) is an imaginary number, and \(-4\) is a real number.</p>
   <p><b>Example 2.</b> Find the real numbers <i>x</i> and <i>y</i> with <span style="white-space:nowrap">\((x+2)+(y-1)i = 5-3i\).</span><br>Real parts: <span style="white-space:nowrap">\(x+2 = 5\),</span> so <span style="white-space:nowrap">\(x = 3\).</span> Imaginary parts: <span style="white-space:nowrap">\(y-1 = -3\),</span> so <span style="white-space:nowrap">\(y = -2\).</span></p></div>
   <div class="s67-watch"><b>Watch out:</b> the imaginary part of \(3-2i\) is <span style="white-space:nowrap">\(-2\),</span> not <span style="white-space:nowrap">\(-2i\).</span></div>
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
   <ol>
-  <li>Simplify <span style="white-space:nowrap">\(i^{15}\).</span> 
-  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(15 = 4\times 3+3\),</span> so <span style="white-space:nowrap">\(i^{15} = i^3 = -i\).</span></details></li>
-  <li>Find the real numbers <i>x</i> and <i>y</i> such that <span style="white-space:nowrap">\(2x+(y+1)i = 8-3i\).</span> 
+  <li data-origin="added">Give the real part and the imaginary part of \(-1+6i\) and of <span class="s67-nw">\(7i\).</span>
+  <details class="s67-ans"><summary>Answer</summary>\(-1+6i\): real part <span class="s67-nw">\(-1\),</span> imaginary part <span class="s67-nw">\(6\).</span> <span class="s67-nw">\(7i = 0+7i\):</span> real part <span class="s67-nw">\(0\),</span> imaginary part <span class="s67-nw">\(7\).</span></details></li>
+  <li>Find the real numbers <i>x</i> and <i>y</i> such that <span style="white-space:nowrap">\(2x+(y+1)i = 8-3i\).</span>
   <details class="s67-ans"><summary>Answer</summary>Real parts: <span style="white-space:nowrap">\(2x = 8\),</span> so <span style="white-space:nowrap">\(x = 4\).</span> Imaginary parts: <span style="white-space:nowrap">\(y+1 = -3\),</span> so <span style="white-space:nowrap">\(y = -4\).</span></details></li>
   </ol></div>
 {% endcall %}
 
+{#- sheet key idea 1 (the powers of i; the form a + bi moved to section 1 on 2026-12-07) -#}
+{% call S.idea(2, "Powers of i", syllabus="5p.s6.AL01", checks=("power_of_i",)) %}
+  <div class="s67-why" data-origin="added"><p>Each power of <i>i</i> is the one before times <i>i</i>: <span class="s67-nw"><i>i</i>³ = <i>i</i>² × <i>i</i> = −<i>i</i></span> and <span class="s67-nw"><i>i</i>⁴ = <i>i</i>² × <i>i</i>² = (−1) × (−1) = 1</span>. After <i>i</i>⁴ = 1, the pattern <i>i</i>, −1, −<i>i</i>, 1 repeats, so the powers of <i>i</i> repeat every 4.</p></div>
+  {{ S.graph("explorer", "ipow", "s6_m5_z1", "Move <i>n</i>, or add 2000 to it. Divide the power by 4: the remainder tells you which of <i>i</i>, −1, −<i>i</i>, 1 the answer is.") }}
+  <ul>
+  <li>If you are asked to simplify a power of <i>i</i>: <b>Step 1:</b> divide the power by 4 and find the remainder. <b>Step 2:</b> the answer is <i>i</i> to the power of the remainder (see the box).</li>
+  </ul>
+  <div class="s67-key">\(i^0 =\) \(1,~~i^1 =\) \(i,~~i^2 =\) \(-1,~~i^3 =\) <span style="white-space:nowrap">\(-i\),</span> then the pattern repeats<br><span data-origin="added">\(i^4 = 1\): only the remainder after dividing by 4 matters</span></div>
+  <div class="s67-ex">
+  <p><b>Example.</b> <span style="white-space:nowrap">\(7 = 4\times 1+3\),</span> so <span style="white-space:nowrap">\(i^7 = i^3 = -i\).</span> And <span style="white-space:nowrap">\(2026 = 4\times 506+2\),</span> so <span style="white-space:nowrap">\(i^{2026} = i^2 = -1\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> if the remainder is 0, the answer is <span class="s67-nw">\(i^0 = 1\),</span> not 0. For example, <span class="s67-nw">\(12 = 4\times 3+0\),</span> so <span class="s67-nw">\(i^{12} = 1\).</span></div>
+  <div class="s67-qc">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Simplify <span style="white-space:nowrap">\(i^{15}\).</span>
+  <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(15 = 4\times 3+3\),</span> so <span style="white-space:nowrap">\(i^{15} = i^3 = -i\).</span></details></li>
+  <li data-origin="added">Simplify \(i^{40}\) and <span class="s67-nw">\(i^{42}\).</span>
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(40 = 4\times 10+0\),</span> so <span class="s67-nw">\(i^{40} = i^0 = 1\).</span> <span class="s67-nw">\(42 = 4\times 10+2\),</span> so <span class="s67-nw">\(i^{42} = i^2 = -1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Adding, subtracting and multiplying", syllabus="5p.s6.AL02", checks=("product",),
-               graph=("explorer", "zops", "s6_m5_z1"),
-               caption="Choose an operation and move the parts of <i>z</i> and <i>w</i>. For a product, expand the brackets, then replace <i>i</i>² by −1.") %}
+{% call S.idea(3, "Adding, subtracting and multiplying", syllabus="5p.s6.AL02", checks=("product",)) %}
+  <div class="s67-why" data-origin="added"><p>Calculate with complex numbers as with algebraic expressions such as <span class="s67-nw">2 + 3<i>x</i></span>: treat <i>i</i> like a letter, and replace <i>i</i>² by −1.</p></div>
+  {{ S.graph("explorer", "zops", "s6_m5_z1", "Choose an operation and move the parts of <i>z</i> and <i>w</i>. For a product, expand the brackets, then replace <i>i</i>² by −1.") }}
   <ul>
   <li>If you are asked to add or subtract, add or subtract the real parts, then the imaginary parts.</li>
   <li>If you are asked to multiply: <b>Step 1:</b> expand the brackets as in algebra. <b>Step 2:</b> replace <span style="white-space:nowrap"><i>i</i>²</span> by −1. <b>Step 3:</b> collect the real parts and the imaginary parts, and write the answer in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>.</li>
@@ -52,17 +77,17 @@
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
   <ol>
-  <li>\(z = 3+i\) and <span style="white-space:nowrap">\(w = 2-5i\).</span> Find \(z-w\) and <span style="white-space:nowrap">\(zw\).</span> 
+  <li>\(z = 3+i\) and <span style="white-space:nowrap">\(w = 2-5i\).</span> Find \(z-w\) and <span style="white-space:nowrap">\(zw\).</span>
   <details class="s67-ans"><summary>Answer</summary>\(z-w =\) \((3-2)+(1+5)i =\) <span class="s67-nw">\(1+6i\).</span> \(zw =\) \(6-15i+2i-5i^2 =\) <span class="s67-nw">\(11-13i\).</span></details></li>
-  <li>Write \((1+3i)^2\) in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>. 
+  <li>Write \((1+3i)^2\) in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>.
   <details class="s67-ans"><summary>Answer</summary>\(1+6i+9i^2 =\) \(1+6i-9 =\) <span class="s67-nw">\(-8+6i\).</span></details></li>
   </ol></div>
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "The conjugate, division and the inverse", syllabus="5p.s6.AL01 5p.s6.AL02", checks=("quotient",),
-               graph=("explorer", "zdiv", "s6_m5_z1"),
-               caption="Move the parts of the top and the bottom, or choose the inverse. Multiplying the top and the bottom by the conjugate of the bottom always makes the bottom real.") %}
+{% call S.idea(4, "The conjugate, division and the inverse", syllabus="5p.s6.AL01 5p.s6.AL02", checks=("quotient",)) %}
+  <div class="s67-why" data-origin="added"><p>A fraction is easy to write in the form <span class="s67-nw"><i>a</i> + <i>bi</i></span> when its bottom is a real number. Multiplying the top and the bottom by the <b>conjugate</b> of the bottom makes the bottom real, and does not change the value of the fraction.</p></div>
+  {{ S.graph("explorer", "zdiv", "s6_m5_z1", "Move the parts of the top and the bottom, or choose the inverse. Multiplying the top and the bottom by the conjugate of the bottom always makes the bottom real.") }}
   <ul>
   <li>The <b>conjugate</b> of <span style="white-space:nowrap"><i>z</i> = <i>a</i> + <i>bi</i></span> is <span style="white-space:nowrap"><i>z̄</i> = <i>a</i> − <i>bi</i></span>: change the sign of the imaginary part.</li>
   <li>A complex number times its conjugate is always a real number (see the box).</li>
@@ -77,17 +102,17 @@
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
   <ol>
-  <li>Find the inverse of \(1+3i\) in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>. 
+  <li>Find the inverse of \(1+3i\) in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>.
   <details class="s67-ans"><summary>Answer</summary>\(\dfrac{1-3i}{(1+3i)(1-3i)} =\) \(\dfrac{1-3i}{10} =\) <span style="white-space:nowrap">\(0.1-0.3i\).</span></details></li>
-  <li>Write \(\dfrac{4-2i}{1+i}\) in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>. 
+  <li>Write \(\dfrac{4-2i}{1+i}\) in the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>.
   <details class="s67-ans"><summary>Answer</summary>\(\dfrac{(4-2i)(1-i)}{(1+i)(1-i)} =\) \(\dfrac{2-6i}{2} =\) <span style="white-space:nowrap">\(1-3i\).</span></details></li>
   </ol></div>
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Quadratic equations with a negative discriminant", syllabus="5p.s6.AL03", checks=("negative_discriminant",),
-               graph=("explorer", "cquad", "s6_m5_z1"),
-               caption="Move <i>b</i> and <i>c</i> until the parabola no longer meets the <i>x</i>-axis. Δ becomes negative and the two real roots become two non-real roots, conjugates of each other.") %}
+{% call S.idea(5, "Quadratic equations with a negative discriminant", syllabus="5p.s6.AL03", checks=("negative_discriminant",)) %}
+  <div class="s67-why" data-origin="added"><p>A quadratic equation with a negative discriminant has no real solution: its parabola does not meet the <i>x</i>-axis. In ℂ it has two solutions, because a negative number has two square roots. For example, <span class="s67-nw">(6<i>i</i>)² = (−6<i>i</i>)² = −36</span>, so the square roots of −36 are 6<i>i</i> and −6<i>i</i>.</p></div>
+  {{ S.graph("explorer", "cquad", "s6_m5_z1", "Move <i>b</i> and <i>c</i> until the parabola no longer meets the <i>x</i>-axis. Δ becomes negative and the two real roots become two non-real roots, conjugates of each other.") }}
   <ul>
   <li>The solutions of a quadratic equation are also called its <b>roots</b>. To solve <span style="white-space:nowrap"><i>az</i>² + <i>bz</i> + <i>c</i> = 0</span>, where the coefficients <i>a</i>, <i>b</i> and <i>c</i> are real, first work out the discriminant Δ.</li>
   <li>If Δ is negative, there are no real roots, but there are two <b>non-real roots</b> (roots that are not real numbers). They are conjugates of each other, such as <span style="white-space:nowrap">2 + 3<i>i</i></span> and <span style="white-space:nowrap">2 − 3<i>i</i>.</span></li>
@@ -103,19 +128,19 @@
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
   <ol>
-  <li>Solve \(z^2+6z+10 = 0\) in ℂ. 
+  <li>Solve \(z^2+6z+10 = 0\) in ℂ.
   <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(\Delta= 36-40 = -4\),</span> so \(z = \dfrac{-6\pm 2i}{2}\) <span style="white-space:nowrap">\(= -3\pm i\).</span></details></li>
-  <li>Find a quadratic equation whose roots are \(1+4i\) and <span style="white-space:nowrap">\(1-4i\).</span> 
+  <li>Find a quadratic equation whose roots are \(1+4i\) and <span style="white-space:nowrap">\(1-4i\).</span>
   <details class="s67-ans"><summary>Answer</summary>\((z-1-4i)(z-1+4i)\) \(= (z-1)^2-16i^2\) <span style="white-space:nowrap">\(= z^2-2z+17\),</span> so <span style="white-space:nowrap">\(z^2-2z+17 = 0\).</span></details></li>
   </ol></div>
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Solving equations with z and z̄", syllabus="5p.s6.AL04 5p.s6.AL01", checks=("with_conjugate",),
-               graph=("explorer", "zbar", "s6_m5_z1"),
-               caption="Move the numbers in the equation. Put <i>z</i> = <i>x</i> + <i>yi</i>, then compare the real parts and the imaginary parts: this gives two equations for <i>x</i> and <i>y</i>.") %}
+{% call S.idea(6, "Solving equations with z and z̄", syllabus="5p.s6.AL04 5p.s6.AL01", checks=("with_conjugate",)) %}
+  <div class="s67-why" data-origin="added"><p>When an equation contains both <i>z</i> and <i>z̄</i>, you cannot get <i>z</i> alone, because <i>z</i> and <i>z̄</i> are different numbers. Writing <span class="s67-nw"><i>z</i> = <i>x</i> + <i>yi</i></span> turns the equation into two equations with real numbers.</p></div>
+  {{ S.graph("explorer", "zbar", "s6_m5_z1", "Move the numbers in the equation. Put <i>z</i> = <i>x</i> + <i>yi</i>, then compare the real parts and the imaginary parts: this gives two equations for <i>x</i> and <i>y</i>.") }}
   <ul>
-  <li>If the equation has <i>z</i> but not <i>z̄</i>: <b>Step 1:</b> get the term with <i>z</i> alone on one side. <b>Step 2:</b> divide by the number in front of <i>z</i>, as in Key idea 3.</li>
+  <li>If the equation has <i>z</i> but not <i>z̄</i>: <b>Step 1:</b> get the term with <i>z</i> alone on one side. <b>Step 2:</b> divide by the number in front of <i>z</i>, as in Key idea 4.</li>
   <li>If the equation has <i>z̄</i>: <b>Step 1:</b> put <span style="white-space:nowrap"><i>z</i> = <i>x</i> + <i>yi</i></span> and <span style="white-space:nowrap"><i>z̄</i> = <i>x</i> − <i>yi</i></span>. <b>Step 2:</b> simplify each side to the form <span style="white-space:nowrap"><i>a</i> + <i>bi</i></span>. <b>Step 3:</b> set the real parts equal and the imaginary parts equal (Key idea 1). <b>Step 4:</b> solve the two equations for <i>x</i> and <i>y</i>.</li>
   <li>One of the two equations can be quadratic. Then there can be two solutions: give both.</li>
   </ul>
@@ -127,9 +152,9 @@
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
   <ol>
-  <li>Solve <span style="white-space:nowrap">\(z+3\bar{z} = 12+6i\).</span> 
+  <li>Solve <span style="white-space:nowrap">\(z+3\bar{z} = 12+6i\).</span>
   <details class="s67-ans"><summary>Answer</summary><span style="white-space:nowrap">\(x+yi+3x-3yi = 4x-2yi\).</span> Real parts: <span style="white-space:nowrap">\(4x = 12\),</span> so <span style="white-space:nowrap">\(x = 3\).</span> Imaginary parts: <span style="white-space:nowrap">\(-2y = 6\),</span> so <span style="white-space:nowrap">\(y = -3\).</span> So <span style="white-space:nowrap">\(z = 3-3i\).</span></details></li>
-  <li>Solve <span style="white-space:nowrap">\((3+i)z = 10i\).</span> 
+  <li>Solve <span style="white-space:nowrap">\((3+i)z = 10i\).</span>
   <details class="s67-ans"><summary>Answer</summary>\(z =\) \(\dfrac{10i(3-i)}{(3+i)(3-i)} =\) \(\dfrac{10+30i}{10} =\) <span style="white-space:nowrap">\(1+3i\).</span></details></li>
   </ol></div>
 {% endcall %}
@@ -340,7 +365,7 @@
   <p>\(= z^2-6z+9+4 = z^2-6z+13\)</p></li>
   <li class="part">(b)</li>
   <li>
-  <p>With real coefficients, two non-real roots are conjugates of each other (Key idea 4).</p></li>
+  <p>With real coefficients, two non-real roots are conjugates of each other (Key idea 5).</p></li>
   <li>
   <p>The conjugate of \(1+i\) is <span style="white-space:nowrap">\(1-i\),</span> not <span style="white-space:nowrap">\(2-i\).</span> So the answer is no.</p></li>
   <li>

@@ -1,5 +1,6 @@
 {#- 5p_composite_inverse: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F2_Composite_Inverse_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("Composite functions (and why the order matters), the domain of a composite, the chain rule, and inverse functions: when they exist, how to find them and how to draw their graphs.") }}
+{{ S.hero("Most S7 functions are made of two simpler functions, one inside the other. This lesson works with such composite functions, their domain and their derivative, and with inverse functions.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Composite functions: the order matters", syllabus="5p.s7.AN01", checks=("compose_number",),
-               graph=("explorer", "compose", "s7_m5_f2"),
-               caption="Choose an order and an input <i>x</i>. The inner function acts first and the outer function acts on its result. Compare <i>f</i>∘<i>g</i> with <i>g</i>∘<i>f</i>: the order matters.", open=True) %}
+{% call S.idea(1, "Composite functions: the order matters", syllabus="5p.s7.AN01", checks=("compose_number",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you composed functions, found inverses and met the chain rule. This lesson uses these ideas on the S7 functions, most of which are built from two simpler ones, such as \(e^{-x^2}\) or <span class="s67-nw">\(\ln(x^2+1)\).</span></p></div>
+  {{ S.graph("explorer", "compose", "s7_m5_f2", "Choose an order and an input <i>x</i>. The inner function acts first and the outer function acts on its result. Compare <i>f</i>∘<i>g</i> with <i>g</i>∘<i>f</i>: the order matters.") }}
   <ul>
   <li>\(f\circ g\) means: apply <i>g</i> first, then apply <i>f</i> to the result. <i>g</i> is the <b>inner function</b> and <i>f</i> is the <b>outer function</b>.</li>
   <li>If you are asked for \((f\circ g)(x)\), replace every <i>x</i> in the formula of <i>f</i> by <i>g</i>(<i>x</i>), in brackets, then simplify.</li>
@@ -38,9 +39,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "The domain of a composite function", syllabus="5p.s7.AN01", checks=("composite_domain",),
-               graph=("explorer", "domain", "s7_m5_f2"),
-               caption="Move <i>x</i>. It is in the domain only if it gets through both functions: for ln(<i>x</i>² − 1), the inner value <i>x</i>² − 1 must be positive. The green part of the <i>x</i>-axis is the domain.") %}
+{% call S.idea(2, "The domain of a composite function", syllabus="5p.s7.AN01", checks=("composite_domain",)) %}
+  <div class="s67-why" data-origin="added"><p>A composite can be calculated only if each function in the chain can be calculated, so its domain comes from two conditions, one for each function.</p></div>
+  {{ S.graph("explorer", "domain", "s7_m5_f2", "Move <i>x</i>. It is in the domain only if it gets through both functions: for ln(<i>x</i>² − 1), the inner value <i>x</i>² − 1 must be positive. The green part of the <i>x</i>-axis is the domain.") }}
   <ul>
   <li>If you are asked for the domain of <i>f</i>(<i>g</i>(<i>x</i>)):</li>
   <li><b>Step 1:</b> write the condition for <i>g</i>(<i>x</i>) to exist: <i>x</i> must be in the domain of <i>g</i>.</li>
@@ -65,9 +66,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Writing a function as a composite; the chain rule", syllabus="5p.s7.AN01", checks=("chain_ln",),
-               graph=("explorer", "chain", "s7_m5_f2"),
-               caption="Choose a function and move <i>x</i>. The readout follows the three steps, and the result is the slope of the tangent drawn at <i>x</i>.") %}
+{% call S.idea(3, "Writing a function as a composite; the chain rule", syllabus="5p.s7.AN01", checks=("chain_ln",)) %}
+  <div class="s67-why" data-origin="added"><p>When <i>x</i> changes a little, the inner function changes about <i>g</i>′(<i>x</i>) times as much, and the outer function multiplies that change by its own slope. The two factors multiply: this is the chain rule.</p></div>
+  {{ S.graph("explorer", "chain", "s7_m5_f2", "Choose a function and move <i>x</i>. The readout follows the three steps, and the result is the slope of the tangent drawn at <i>x</i>.") }}
   <ul>
   <li>Most S7 functions are made of two basic functions, one inside the other. To find a domain, a limit or a derivative, first name the inner function and the outer function.</li>
   <li>If you are asked to differentiate <i>f</i>(<i>g</i>(<i>x</i>)):</li>
@@ -93,9 +94,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Inverse functions: when they exist, and their graph", syllabus="5p.s7.AN01", checks=("inverse_point",),
-               graph=("explorer", "reflect", "s7_m5_f2"),
-               caption="Choose a function and move the point P along its graph. Its mirror image P′ in the line <i>y</i> = <i>x</i> is on the graph of <i>f</i>⁻¹: the coordinates swap.") %}
+{% call S.idea(4, "Inverse functions: when they exist, and their graph", syllabus="5p.s7.AN01", checks=("inverse_point",)) %}
+  <div class="s67-why" data-origin="added"><p>An inverse function answers the reverse question: which input gave this output? That question has only one answer when no two inputs give the same output.</p></div>
+  {{ S.graph("explorer", "reflect", "s7_m5_f2", "Choose a function and move the point P along its graph. Its mirror image P′ in the line <i>y</i> = <i>x</i> is on the graph of <i>f</i>⁻¹: the coordinates swap.") }}
   <ul>
   <li>The inverse function \(f^{-1}\) undoes <i>f</i>: if <i>f</i> takes <i>a</i> to <i>b</i>, then \(f^{-1}\) takes <i>b</i> back to <i>a</i>.</li>
   <li>A function has an inverse only if no two <i>x</i>-values give the same <i>y</i>-value. We then say that <i>f</i> is <b>one-to-one</b>. To decide, use the horizontal line test in the box.</li>
@@ -121,6 +122,7 @@
 
 {#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
 {% call S.idea(5, "Finding the formula of an inverse function", syllabus="5p.s7.AN01", checks=("inverse_formula",)) %}
+  <div class="s67-why" data-origin="added"><p>Finding <i>f</i><sup>−1</sup> means solving <span class="s67-nw"><i>y</i> = <i>f</i>(<i>x</i>)</span> for <i>x</i>: the formula you get gives the input for each output.</p></div>
   <ul>
   <li>If you are asked to find \(f^{-1}(x)\):</li>
   <li><b>Step 1:</b> check that <i>f</i> is one-to-one. If it is not, keep only a part of the domain where <i>f</i> is strictly increasing or strictly decreasing. For a parabola, start at the vertex.</li>
@@ -148,9 +150,9 @@
 {% endcall %}
 
 {#- sheet key idea 5, second part -#}
-{% call S.idea(6, "Restricting the domain, and where f and its inverse meet", syllabus="5p.s7.AN01", checks=("meet_on_line",),
-               graph=("explorer", "restrict", "s7_m5_f2"),
-               caption="Move the horizontal line. When <i>f</i> is defined for all <i>x</i>, a line above the vertex meets the parabola twice, so there is no inverse. Keep <i>x</i> ≥ 2 (or <i>x</i> ≤ 2) and it meets the graph once: the inverse appears as the mirror image in <i>y</i> = <i>x</i>.") %}
+{% call S.idea(6, "Restricting the domain, and where f and its inverse meet", syllabus="5p.s7.AN01", checks=("meet_on_line",)) %}
+  <div class="s67-why" data-origin="added"><p>Many functions, such as <i>x</i>², are not one-to-one. Keeping only a part of the domain where <i>f</i> always rises, or always falls, gives an inverse on that part.</p></div>
+  {{ S.graph("explorer", "restrict", "s7_m5_f2", "Move the horizontal line. When <i>f</i> is defined for all <i>x</i>, a line above the vertex meets the parabola twice, so there is no inverse. Keep <i>x</i> ≥ 2 (or <i>x</i> ≤ 2) and it meets the graph once: the inverse appears as the mirror image in <i>y</i> = <i>x</i>.") }}
   <ul>
   <li>To show that <i>f</i> is strictly increasing on an interval, show that \(f'(x)>0\) there (it may be 0 at an end point; see the lesson on derivatives and the study of a function).</li>
   <li>If <i>f</i> is strictly increasing, the graphs of <i>f</i> and \(f^{-1}\) can meet only on the line <i>y</i> = <i>x</i>. To find where they meet, solve <i>f</i>(<i>x</i>) = <i>x</i> and keep the solutions in the domain of <i>f</i>.</li>
@@ -169,6 +171,7 @@
 
 {#- sheet key idea 6 -#}
 {% call S.idea(7, "Choosing the method", syllabus="5p.s7.AN01", checks=("which_method",)) %}
+  <div class="s67-why" data-origin="added"><p>Questions often combine these ideas. The box matches each kind of question with the method that answers it.</p></div>
   <p>If you are asked for:</p>
   <div class="s67-key">
   <ul>

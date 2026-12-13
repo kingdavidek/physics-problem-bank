@@ -1,5 +1,6 @@
 {#- 5p_bivariate_statistics: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): section 1 (what bivariate data are) and a why-paragraph per section added; written idea 1 gave its definition bullet to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,14 +8,34 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-blue s67-alt-teal">
 
-{{ S.hero("Scatter diagrams and the mean point, the least squares line of <i>y</i> on <i>x</i>, Pearson’s <i>r</i> and the coefficient of determination, other models, and predictions from real data.") }}
+{{ S.hero("Bivariate data pair two variables, such as the age and the price of a car. This lesson draws them as a scatter diagram, fits a line or a curve, measures how well it fits, and uses it to make predictions.") }}
+
+{#- added 2026-12-08 (plan, section 23): what bivariate data are; the written idea 1's definition bullet moved here -#}
+{% call S.idea(1, "What are bivariate data?", syllabus="5p.s7.SP01", checks=("bivariate_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>The statistics of S4 and S5 looked at one variable at a time, such as heights. Many questions ask how two variables are linked, such as hours of revision and a test score. This needs two numbers for each individual.</p></div>
+  <ul>
+  <li><b>Bivariate data</b> are pairs \((x_i,\,y_i)\) measured on the same individuals. Plot each pair as a point: this is a <b>scatter diagram</b>. Put the variable that explains the other on the horizontal axis.</li>
+  <li data-origin="added">Each individual gives one point, so the shape of the cloud of points shows whether, and how, the two variables are linked.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">bivariate data: pairs \((x_i,\,y_i)\) for \(n\) individuals<br><i>x</i>: the variable that explains (horizontal axis)  <i>y</i>: the variable explained (vertical axis)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> For 5 cars, the age (years) and the price (thousands of euros) are (1, 18), (2, 15), (4, 11), (5, 9) and (7, 6). Each car is one point, and the points go down: older cars tend to be cheaper.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> keep each pair together: the <i>x</i>-value and the <i>y</i>-value of a point come from the same individual.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For each pupil, a teacher records the hours of revision and the test score. Which variable goes on the horizontal axis, and why?
+  <details class="s67-ans"><summary>Answer</summary>The hours of revision: they help to explain the score.</details></li>
+  <li>For the cars of the example, does the price tend to go up or down as the age goes up?
+  <details class="s67-ans"><summary>Answer</summary>Down: the points fall from left to right.</details></li>
+  </ol></div>
+{% endcall %}
 
 {#- written: key idea 1 -#}
-{% call S.idea(1, "The scatter diagram and the mean point", syllabus="5p.s7.SP01", checks=("mean_point",), origin="written",
-               graph=("explorer", "scatter", "5p_bivariate_statistics"),
-               caption="Place a ninth car: change its age and price, and watch the mean point G move and when the new car becomes an outlier.", open=True) %}
+{% call S.idea(2, "The scatter diagram and the mean point", syllabus="5p.s7.SP01", checks=("mean_point",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Every line of best fit in this lesson passes through one special point, the mean point, so it is the first thing to find.</p></div>
+  {{ S.graph("explorer", "scatter", "5p_bivariate_statistics", "Place a ninth car: change its age and price, and watch the mean point G move and when the new car becomes an outlier.") }}
   <ul>
-  <li>Bivariate data are pairs \((x_i,\,y_i)\) measured on the same individuals. Plot each pair as a point: this is a <b>scatter diagram</b>. Put the variable that explains the other on the horizontal axis.</li>
   <li>The <b>mean point</b> G has the mean of the <i>x</i>-values and the mean of the <i>y</i>-values as its coordinates (box). It is the centre of the cloud of points; it is usually not one of the data points.</li>
   <li>With the GDC: enter the <i>x</i>-values and the <i>y</i>-values in two lists and use two-variable statistics.</li>
   </ul>
@@ -33,9 +54,9 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "Reading a scatter diagram; a line by eye", syllabus="5p.s7.SP02", checks=("line_by_eye",), origin="written",
-               graph=("explorer", "eyeline", "5p_bivariate_statistics"),
-               caption="Turn your line about G. The dashed line is the least squares line (Key idea 3): no line gives a smaller sum of squares.") %}
+{% call S.idea(3, "Reading a scatter diagram; a line by eye", syllabus="5p.s7.SP02", checks=("line_by_eye",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Before any calculation, the diagram tells you what kind of model to try, and whether any model makes sense at all.</p></div>
+  {{ S.graph("explorer", "eyeline", "5p_bivariate_statistics", "Turn your line about G. The dashed line is the least squares line (Key idea 4): no line gives a smaller sum of squares.") }}
   <ul>
   <li>Describe a scatter diagram by its <b>form</b> (along a line, along a curve, no pattern), its <b>direction</b> (positive when <i>y</i> tends to increase with <i>x</i>, negative when it tends to decrease) and its <b>strength</b> (how close the points are to the line or curve).</li>
   <li>When the points lie close to a line, draw a <b>line of best fit by eye</b>: it passes through G and leaves about as many points above it as below it.</li>
@@ -56,9 +77,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "The least squares line of y on x", syllabus="5p.s7.SP03", checks=("lsq_line",), origin="written",
-               graph=("explorer", "lsq", "5p_bivariate_statistics"),
-               caption="Move the price of the 8-year-old car. Each point makes a rectangle with G; the signed areas give the covariance, and so the slope of the line.") %}
+{% call S.idea(4, "The least squares line of y on x", syllabus="5p.s7.SP03", checks=("lsq_line",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A line drawn by eye depends on who draws it; the least squares line is defined by a calculation, so everyone gets the same line.</p></div>
+  {{ S.graph("explorer", "lsq", "5p_bivariate_statistics", "Move the price of the 8-year-old car. Each point makes a rectangle with G; the signed areas give the covariance, and so the slope of the line.") }}
   <ul>
   <li>The <b>least squares line</b> of <i>y</i> on <i>x</i> is the line that makes the sum of the squared vertical distances from the points to the line as small as possible.</li>
   <li>It is found from the <b>covariance</b> \(s_{xy}\) and the variance \(s_x^2\) (box), and it always passes through G. In practice the GDC gives <i>m</i> and <i>p</i>.</li>
@@ -80,9 +101,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "Pearson’s r and the coefficient of determination", syllabus="5p.s7.SP03 5p.s7.SP04", checks=("r_squared",), origin="written",
-               graph=("explorer", "rdet", "5p_bivariate_statistics"),
-               caption="Change the spread of the points around the line, and watch <i>r</i> and <i>r</i>² fall as the points scatter.") %}
+{% call S.idea(5, "Pearson’s r and the coefficient of determination", syllabus="5p.s7.SP03 5p.s7.SP04", checks=("r_squared",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A least squares line can be drawn through any cloud of points, even a scattered one, so you need a number that says how well the line fits the points.</p></div>
+  {{ S.graph("explorer", "rdet", "5p_bivariate_statistics", "Change the spread of the points around the line, and watch <i>r</i> and <i>r</i>² fall as the points scatter.") }}
   <ul>
   <li><b>Pearson’s correlation coefficient</b> <i>r</i> measures how close the points are to a line (box). It has the sign of <span class="s67-nw">\(s_{xy}\),</span> and \(r = \pm 1\) only when all the points are on the line.</li>
   <li>As a guide: \(|r| > 0.8\) strong, \(0.5\le|r|\le 0.8\) moderate, \(|r| &lt; 0.5\) weak linear correlation.</li>
@@ -103,9 +124,9 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "Other models", syllabus="5p.s7.SP03", checks=("other_model",), origin="written",
-               graph=("explorer", "models", "5p_bivariate_statistics"),
-               caption="Choose the model and move <i>t</i>: the exponential model follows the points, and its forecasts are very different from the linear one.") %}
+{% call S.idea(6, "Other models", syllabus="5p.s7.SP03", checks=("other_model",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Not every link is a straight line: a quantity that grows by a fixed percentage each year follows a curve, and a curve then fits the points better.</p></div>
+  {{ S.graph("explorer", "models", "5p_bivariate_statistics", "Choose the model and move <i>t</i>: the exponential model follows the points, and its forecasts are very different from the linear one.") }}
   <ul>
   <li>When the points follow a curve, try another model and compare: for example an exponential model \(y = a\,e^{bx}\) or a power model <span class="s67-nw">\(y = a\,x^b\).</span> The GDC fits these too.</li>
   <li>For an exponential model, \(\ln y = bx+\ln a\) is a linear function of <i>x</i>: find the least squares line of ln <i>y</i> on <i>x</i>, then \(b = m\) and <span class="s67-nw">\(a = e^{p}\).</span></li>
@@ -126,9 +147,9 @@
 {% endcall %}
 
 {#- written: key idea 6 -#}
-{% call S.idea(6, "Using the model: interpolation and extrapolation", syllabus="5p.s7.SP05", checks=("interpolation",), origin="written",
-               graph=("explorer", "predict", "5p_bivariate_statistics"),
-               caption="Move the age: inside the shaded range of the data the line gives an interpolation; outside it gives an extrapolation, which soon becomes nonsense.") %}
+{% call S.idea(7, "Using the model: interpolation and extrapolation", syllabus="5p.s7.SP05", checks=("interpolation",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A model is only checked against the data it was made from, so predictions inside that range are safer than predictions outside it.</p></div>
+  {{ S.graph("explorer", "predict", "5p_bivariate_statistics", "Move the age: inside the shaded range of the data the line gives an interpolation; outside it gives an extrapolation, which soon becomes nonsense.") }}
   <ul>
   <li>Use the model to estimate <i>y</i> for a given <i>x</i>. Inside the range of the data this is an <b>interpolation</b>; outside it is an <b>extrapolation</b>, or forecast.</li>
   <li>An interpolation is reliable when the correlation is strong. An extrapolation assumes that the trend goes on: the further from the data, the less you can trust it.</li>

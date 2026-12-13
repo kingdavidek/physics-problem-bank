@@ -1,5 +1,6 @@
 {#- 5p_graph_transformations: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F6_Graph_Transformations_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson">
 
-{{ S.hero("How f(x) + k, f(x + k), k · f(x) and f(k · x) move, stretch and reflect a graph, starting from completing the square; how to combine transformations; and how to use them for rational and trigonometric functions.") }}
+{{ S.hero("Many graphs are a known graph moved, stretched or reflected. This lesson reads these changes from the formula, starting with the vertex form of a parabola, and applies them to rational functions and to sine and cosine.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Vertex form as a transformation of y = x²", syllabus="5p.s6.AN09 5p.s6.AN08", checks=("vertex_form",),
-               graph=("explorer", "vertexT", "s6_m5_f6"),
-               caption="Change <i>a</i>, <i>h</i> and <i>k</i>. The vertex moves <i>h</i> to the right and <i>k</i> up; <i>a</i> stretches the parabola, and a negative <i>a</i> turns it upside down.", open=True) %}
+{% call S.idea(1, "Vertex form as a transformation of y = x²", syllabus="5p.s6.AN09 5p.s6.AN08", checks=("vertex_form",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 parabolas were drawn from a table or from their vertex. Reading the vertex form as moves and a stretch of \(y = x^2\) leads to a method for every function.</p></div>
+  {{ S.graph("explorer", "vertexT", "s6_m5_f6", "Change <i>a</i>, <i>h</i> and <i>k</i>. The vertex moves <i>h</i> to the right and <i>k</i> up; <i>a</i> stretches the parabola, and a negative <i>a</i> turns it upside down.") }}
   <ul>
   <li>If you are asked how the graph of a quadratic is obtained from <span style="white-space:nowrap"><i>y</i> = <i>x</i>²</span>, first write it in vertex form by completing the square.</li>
   <li>If the number in front of <span style="white-space:nowrap"><i>x</i>²</span> is not 1, take it out of the <span style="white-space:nowrap"><i>x</i></span>-terms first (see the example).</li>
@@ -36,9 +37,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Moving a graph: f(x) + k and f(x + k)", syllabus="5p.s6.AN09", checks=("translation",),
-               graph=("explorer", "moveT", "s6_m5_f6"),
-               caption="Change <i>k</i> and choose outside or inside. Follow M and N: outside moves them up or down, inside moves them left or right, the opposite way to the sign of <i>k</i>.") %}
+{% call S.idea(2, "Moving a graph: f(x) + k and f(x + k)", syllabus="5p.s6.AN09", checks=("translation",)) %}
+  <div class="s67-why" data-origin="added"><p>Many graphs are a known graph moved somewhere else. Recognising the move saves drawing the graph again from a table.</p></div>
+  {{ S.graph("explorer", "moveT", "s6_m5_f6", "Change <i>k</i> and choose outside or inside. Follow M and N: outside moves them up or down, inside moves them left or right, the opposite way to the sign of <i>k</i>.") }}
   <ul>
   <li>A number added outside the bracket, <span style="white-space:nowrap"><i>f</i>(<i>x</i>) + <i>k</i></span>, moves the graph up by <span style="white-space:nowrap"><i>k</i></span> (down if <span style="white-space:nowrap"><i>k</i></span> is negative).</li>
   <li>A number added to <span style="white-space:nowrap"><i>x</i></span> inside the bracket, <span style="white-space:nowrap"><i>f</i>(<i>x</i> + <i>k</i>)</span>, moves the graph to the left by <span style="white-space:nowrap"><i>k</i></span> (to the right if <span style="white-space:nowrap"><i>k</i></span> is negative). A move is also called a translation.</li>
@@ -61,9 +62,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Stretching a graph: k · f(x) and f(k · x)", syllabus="5p.s6.AN09", checks=("stretch",),
-               graph=("explorer", "stretchT", "s6_m5_f6"),
-               caption="Change <i>k</i> and choose outside or inside. Outside makes the graph taller or flatter; inside makes it narrower or wider. Watch which points do not move.") %}
+{% call S.idea(3, "Stretching a graph: k · f(x) and f(k · x)", syllabus="5p.s6.AN09", checks=("stretch",)) %}
+  <div class="s67-why" data-origin="added"><p>Some changes do not move a graph but make it taller, flatter or narrower, for example when the units of a model change.</p></div>
+  {{ S.graph("explorer", "stretchT", "s6_m5_f6", "Change <i>k</i> and choose outside or inside. Outside makes the graph taller or flatter; inside makes it narrower or wider. Watch which points do not move.") }}
   <ul>
   <li>A number multiplying outside the bracket, <span style="white-space:nowrap"><i>k</i> · <i>f</i>(<i>x</i>)</span>, stretches the graph vertically by factor <span style="white-space:nowrap"><i>k</i></span>: every <span style="white-space:nowrap"><i>y</i></span>-value is multiplied by <span style="white-space:nowrap"><i>k</i></span>.</li>
   <li>A number multiplying <span style="white-space:nowrap"><i>x</i></span> inside the bracket, <span style="white-space:nowrap"><i>f</i>(<i>k</i> · <i>x</i>)</span>, stretches the graph horizontally by factor 1/<span style="white-space:nowrap"><i>k</i></span>: every <span style="white-space:nowrap"><i>x</i></span>-value is divided by <span style="white-space:nowrap"><i>k</i></span>.</li>
@@ -85,9 +86,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Reflecting a graph: −f(x) and f(−x)", syllabus="5p.s6.AN09 5p.s6.AN08", checks=("reflection",),
-               graph=("explorer", "reflectT", "s6_m5_f6"),
-               caption="Choose outside or inside and make <i>k</i> negative. Outside reflects the graph in the <i>x</i>-axis, inside in the <i>y</i>-axis. Watch what happens to the maximum M.") %}
+{% call S.idea(4, "Reflecting a graph: −f(x) and f(−x)", syllabus="5p.s6.AN09 5p.s6.AN08", checks=("reflection",)) %}
+  <div class="s67-why" data-origin="added"><p>A minus sign in a formula gives a mirror image of the graph, and the place of the sign decides the mirror.</p></div>
+  {{ S.graph("explorer", "reflectT", "s6_m5_f6", "Choose outside or inside and make <i>k</i> negative. Outside reflects the graph in the <i>x</i>-axis, inside in the <i>y</i>-axis. Watch what happens to the maximum M.") }}
   <ul>
   <li>A minus sign outside the bracket, <span style="white-space:nowrap">−<i>f</i>(<i>x</i>)</span>, reflects the graph in the <span style="white-space:nowrap"><i>x</i></span>-axis: every <span style="white-space:nowrap"><i>y</i></span>-value changes sign.</li>
   <li>A minus sign in front of <span style="white-space:nowrap"><i>x</i></span>, <span style="white-space:nowrap"><i>f</i>(−<i>x</i>)</span>, reflects the graph in the <span style="white-space:nowrap"><i>y</i></span>-axis: every <span style="white-space:nowrap"><i>x</i></span>-value changes sign.</li>
@@ -110,9 +111,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Combining transformations: take b out of the bracket first", syllabus="5p.s6.AN09", checks=("combined",),
-               graph=("explorer", "combineT", "s6_m5_f6"),
-               caption="Change <i>b</i> and <i>c</i>, and choose step 1 or step 2. Step 1 stretches the graph; step 2 moves it by <i>c</i>/<i>b</i>, not by <i>c</i>. The dashed orange graph shows the wrong move.") %}
+{% call S.idea(5, "Combining transformations: take b out of the bracket first", syllabus="5p.s6.AN09", checks=("combined",)) %}
+  <div class="s67-why" data-origin="added"><p>Most functions combine several moves and stretches, and the order in which they are applied changes the result.</p></div>
+  {{ S.graph("explorer", "combineT", "s6_m5_f6", "Change <i>b</i> and <i>c</i>, and choose step 1 or step 2. Step 1 stretches the graph; step 2 moves it by <i>c</i>/<i>b</i>, not by <i>c</i>. The dashed orange graph shows the wrong move.") }}
   <ul>
   <li>If you are asked to describe <span style="white-space:nowrap"><i>y</i> = <i>a</i> · <i>f</i>(<i>bx</i> + <i>c</i>) + <i>d</i></span> as transformations of <span style="white-space:nowrap"><i>y</i> = <i>f</i>(<i>x</i>)</span>, in order:</li>
   <li><b>Step 1:</b> take <span style="white-space:nowrap"><i>b</i></span> out of the bracket (first formula in the box).</li>
@@ -137,9 +138,9 @@
 {% endcall %}
 
 {#- sheet key idea 6 -#}
-{% call S.idea(6, "Rational functions: y = 1/x moved and stretched", syllabus="5p.s6.AN08 5p.s6.AN09", checks=("rational_transform",),
-               graph=("explorer", "hyperT", "s6_m5_f6"),
-               caption="Change <i>m</i>, <i>h</i> and <i>k</i>. The asymptotes (dashed) move with the hyperbola; the readout gives their equations, the domain and the range.") %}
+{% call S.idea(6, "Rational functions: y = 1/x moved and stretched", syllabus="5p.s6.AN08 5p.s6.AN09", checks=("rational_transform",)) %}
+  <div class="s67-why" data-origin="added"><p>Fractions such as \(\frac{2x+1}{x-3}\) are hard to sketch from a table of values, because the graph has a gap and runs off to infinity.</p></div>
+  {{ S.graph("explorer", "hyperT", "s6_m5_f6", "Change <i>m</i>, <i>h</i> and <i>k</i>. The asymptotes (dashed) move with the hyperbola; the readout gives their equations, the domain and the range.") }}
   <ul>
   <li>Every function <span style="white-space:nowrap"><i>y</i> = (<i>ax</i> + <i>b</i>)/(<i>cx</i> + <i>d</i>)</span> with <span style="white-space:nowrap"><i>c</i> ≠ 0</span> is the graph of <span style="white-space:nowrap"><i>y</i> = 1/<i>x</i></span> stretched and moved. (If the top is a multiple of the bottom, it is only a horizontal line.)</li>
   <li>If you are asked how its graph is obtained from <span style="white-space:nowrap"><i>y</i> = 1/<i>x</i></span>:</li>
@@ -164,9 +165,9 @@
 {% endcall %}
 
 {#- sheet key idea 7 -#}
-{% call S.idea(7, "Sine and cosine graphs: amplitude, period, move and range", syllabus="5p.s6.AN08 5p.s6.AN09", checks=("trig_transform",),
-               graph=("explorer", "trigT", "s6_m5_f6"),
-               caption="Change λ, <i>a</i>, <i>b</i> and <i>c</i>, and choose sin or cos. The dashed line is the midline; the readout gives the amplitude, the period, the move and the range.") %}
+{% call S.idea(7, "Sine and cosine graphs: amplitude, period, move and range", syllabus="5p.s6.AN08 5p.s6.AN09", checks=("trig_transform",)) %}
+  <div class="s67-why" data-origin="added"><p>The graph of sin <i>x</i> always goes from −1 to 1, repeats every 2π and swings about <span class="s67-nw"><i>y</i> = 0.</span> The numbers in <span class="s67-nw"><i>y</i> = λ sin(<i>ax</i> + <i>b</i>) + <i>c</i></span> change these features, so each one can be read from the formula.</p></div>
+  {{ S.graph("explorer", "trigT", "s6_m5_f6", "Change λ, <i>a</i>, <i>b</i> and <i>c</i>, and choose sin or cos. The dashed line is the midline; the readout gives the amplitude, the period, the move and the range.") }}
   <ul>
   <li><span style="white-space:nowrap"><i>y</i> = λ sin(<i>ax</i> + <i>b</i>) + <i>c</i></span> and <span style="white-space:nowrap"><i>y</i> = λ cos(<i>ax</i> + <i>b</i>) + <i>c</i></span> are the graphs of sin <span style="white-space:nowrap"><i>x</i></span> and cos <span style="white-space:nowrap"><i>x</i></span> transformed, as in Key idea 5.</li>
   <li>If you are asked for the amplitude, the period, the horizontal move or the range:</li>

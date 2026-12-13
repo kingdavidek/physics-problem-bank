@@ -1,5 +1,6 @@
 {#- 5p_scalar_product: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V5_Scalar_Product_Angles_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
 
-{{ S.hero("The scalar product, perpendicular and normal vectors, the angle between two vectors and between two lines, and how to recognise and construct parallel and perpendicular lines.") }}
+{{ S.hero("The scalar product of two vectors is a number that measures angles. This lesson calculates it, finds perpendicular and normal vectors and the angles between vectors and between lines, and recognises parallel and perpendicular lines.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Calculating the scalar product and reading its sign", syllabus="5p.s6.GE05", checks=("scalar_value",),
-               graph=("explorer", "dotSign", "s6_m5_v5"),
-               caption="Change <i>v</i> with the sliders; <i>u</i> = (3, 1) stays fixed. Watch the sign of the scalar product: positive while the angle is acute, 0 at a right angle, negative when the angle is obtuse.", open=True) %}
+{% call S.idea(1, "Calculating the scalar product and reading its sign", syllabus="5p.s6.GE05", checks=("scalar_value",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>The vector lessons so far gave lengths and directions, but not angles. The scalar product fills this gap.</p></div>
+  {{ S.graph("explorer", "dotSign", "s6_m5_v5", "Change <i>v</i> with the sliders; <i>u</i> = (3, 1) stays fixed. Watch the sign of the scalar product: positive while the angle is acute, 0 at a right angle, negative when the angle is obtuse.") }}
   <ul>
   <li>The <b>scalar product</b> of two vectors is a number, not a vector.</li>
   <li>If you know the components of both vectors: multiply the first components, multiply the second components, and add the two results.</li>
@@ -35,9 +36,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Perpendicular vectors and the normal vector of a line", syllabus="5p.s6.GE05 5p.s6.GE06", checks=("perpendicular_k",),
-               graph=("explorer", "normalLine", "s6_m5_v5"),
-               caption="Change the normal vector <i>n</i> with <i>a</i> and <i>b</i>, and move P along the line with <i>s</i>. Notice that the vector AP always makes a right angle with <i>n</i>, so their scalar product is 0.") %}
+{% call S.idea(2, "Perpendicular vectors and the normal vector of a line", syllabus="5p.s6.GE05 5p.s6.GE06", checks=("perpendicular_k",)) %}
+  <div class="s67-why" data-origin="added"><p>Right angles are everywhere in geometry. With the scalar product, checking one takes a single line.</p></div>
+  {{ S.graph("explorer", "normalLine", "s6_m5_v5", "Change the normal vector <i>n</i> with <i>a</i> and <i>b</i>, and move P along the line with <i>s</i>. Notice that the vector AP always makes a right angle with <i>n</i>, so their scalar product is 0.") }}
   <ul>
   <li>Two vectors are <b>perpendicular</b> (also called orthogonal) when their scalar product is 0.</li>
   <li>If you are asked to find <i>k</i> so that two vectors are perpendicular: <b>Step 1:</b> write their scalar product, with <i>k</i> in it. <b>Step 2:</b> set it equal to 0 and solve for <i>k</i>.</li>
@@ -62,9 +63,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Finding the angle between two vectors", syllabus="5p.s6.GE05", checks=("vector_angle",),
-               graph=("explorer", "angleVec", "s6_m5_v5"),
-               caption="Change the two vectors. The readout shows the scalar product, the two lengths and the angle; notice that the angle is obtuse exactly when the scalar product is negative.") %}
+{% call S.idea(3, "Finding the angle between two vectors", syllabus="5p.s6.GE05", checks=("vector_angle",)) %}
+  <div class="s67-why" data-origin="added"><p>Many questions ask for the size of an angle that cannot be measured accurately enough on a drawing.</p></div>
+  {{ S.graph("explorer", "angleVec", "s6_m5_v5", "Change the two vectors. The readout shows the scalar product, the two lengths and the angle; notice that the angle is obtuse exactly when the scalar product is negative.") }}
   <ul>
   <li>If you are asked for the angle between two vectors: <b>Step 1:</b> calculate their scalar product. <b>Step 2:</b> calculate the length of each vector. <b>Step 3:</b> put the three numbers into the formula in the box, and use cos⁻¹ on your calculator.</li>
   <li>The answer is always between 0° and 180°. A negative scalar product gives an obtuse angle.</li>
@@ -88,9 +89,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Finding the angle between two lines", syllabus="5p.s6.GE05", checks=("line_angle",),
-               graph=("explorer", "lineAngle", "s6_m5_v5"),
-               caption="Turn L₂ by changing its normal vector (<i>a</i>, <i>b</i>). Notice that the two angles always add up to 180°, and that the angle between the lines is the one that is at most 90°.") %}
+{% call S.idea(4, "Finding the angle between two lines", syllabus="5p.s6.GE05", checks=("line_angle",)) %}
+  <div class="s67-why" data-origin="added"><p>The angle between two roads or two edges is an angle between lines, not between vectors, and it has its own rule.</p></div>
+  {{ S.graph("explorer", "lineAngle", "s6_m5_v5", "Turn L₂ by changing its normal vector (<i>a</i>, <i>b</i>). Notice that the two angles always add up to 180°, and that the angle between the lines is the one that is at most 90°.") }}
   <ul>
   <li>Two crossing lines make two angles that add up to 180°. The <b>angle between the lines</b> is the smaller one, between 0° and 90°.</li>
   <li>If you are asked for the angle between two lines: <b>Step 1:</b> take a direction vector of each line, or a normal vector of each line. <b>Step 2:</b> put them into the formula in the box. The absolute value makes the answer 90° or less.</li>
@@ -112,6 +113,7 @@
 
 {#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
 {% call S.idea(5, "Recognising parallel and perpendicular lines", syllabus="5p.s6.GE06", checks=("recognise",)) %}
+  <div class="s67-why" data-origin="added"><p>Parallel and perpendicular lines can be recognised from their equations, without any drawing.</p></div>
   <ul>
   <li>Two lines are <b>parallel</b> when their normal vectors are multiples of each other, or when their slopes are equal. If one whole equation is a multiple of the other, it is the same line (coincident lines).</li>
   <li>Two lines are <b>perpendicular</b> when the scalar product of their normal vectors is 0, or when the product of their slopes is −1 (the slope is also called the gradient). A vertical line has no slope: use normal vectors.</li>
@@ -132,9 +134,9 @@
 {% endcall %}
 
 {#- sheet key idea 5, second part -#}
-{% call S.idea(6, "The line through a point, parallel or perpendicular to a line", syllabus="5p.s6.GE06", checks=("through_point",),
-               graph=("explorer", "parPerp", "s6_m5_v5"),
-               caption="Move P and switch between parallel and perpendicular. The parallel keeps <i>x</i> − 2<i>y</i>; the perpendicular uses 2<i>x</i> + <i>y</i>, and its slope −2 times the slope ½ of d gives −1.") %}
+{% call S.idea(6, "The line through a point, parallel or perpendicular to a line", syllabus="5p.s6.GE06", checks=("through_point",)) %}
+  <div class="s67-why" data-origin="added"><p>Many constructions need a line through a given point, parallel or perpendicular to another line.</p></div>
+  {{ S.graph("explorer", "parPerp", "s6_m5_v5", "Move P and switch between parallel and perpendicular. The parallel keeps <i>x</i> − 2<i>y</i>; the perpendicular uses 2<i>x</i> + <i>y</i>, and its slope −2 times the slope ½ of d gives −1.") }}
   <ul>
   <li>If you are asked for the line through a point P parallel to <i>ax</i> + <i>by</i> = <i>c</i>: <b>Step 1:</b> keep the left side <i>ax</i> + <i>by</i>. <b>Step 2:</b> put the coordinates of P into it to find the new number on the right.</li>
   <li>If you are asked for the line through P perpendicular to <i>ax</i> + <i>by</i> = <i>c</i>: <b>Step 1:</b> swap <i>a</i> and <i>b</i> and change the sign of one of them (a direction vector of the old line is a normal vector of the new one). <b>Step 2:</b> put P in to find the number on the right.</li>
@@ -157,9 +159,9 @@
 {% endcall %}
 
 {#- sheet key idea 6 -#}
-{% call S.idea(7, "Right angles and altitudes in a triangle", syllabus="5p.s6.GE05 5p.s6.GE06", checks=("right_angle",),
-               graph=("explorer", "rightAlt", "s6_m5_v5"),
-               caption="Move C. When the scalar product of BA and BC is 0 there is a right angle at B, and the readout gives the area. The orange line is the altitude from C: it meets the line AB at a right angle.") %}
+{% call S.idea(7, "Right angles and altitudes in a triangle", syllabus="5p.s6.GE05 5p.s6.GE06", checks=("right_angle",)) %}
+  <div class="s67-why" data-origin="added"><p>Right angles and the heights of triangles appear in many geometry questions, and the scalar product handles both.</p></div>
+  {{ S.graph("explorer", "rightAlt", "s6_m5_v5", "Move C. When the scalar product of BA and BC is 0 there is a right angle at B, and the readout gives the area. The orange line is the altitude from C: it meets the line AB at a right angle.") }}
   <ul>
   <li>If you are asked to show that triangle ABC has a right angle at B: show that the scalar product of the vectors BA and BC is 0.</li>
   <li>Then the area of the triangle is half the product of the lengths of the two sides that make the right angle.</li>

@@ -4,6 +4,14 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '3p_random_variables'
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what a random variable is)
+    mcq('rv_meaning', 'foundational', r'Three coins are tossed, and \(X\) is the number of heads. Which values can \(X\) take?',
+        (r'1, 2 and 3', r'0, 1, 2 and 3', r'HHH, HHT, …, TTT', r'0 and 3'), 1,
+        r'The number of heads can be 0 (TTT), 1, 2 or 3 (HHH).',
+        notes={0: 'No heads at all (TTT) is possible: X = 0.',
+               2: 'These are the outcomes; X is the number of heads that each one gives.',
+               3: 'One or two heads are also possible, such as HTT or HHT.'},
+        truth=None, by_hand='Counting heads: from TTT (0) to HHH (3).', quick=True),
     mcq('no_boys', 'intermediate',
         r'Two of 4 girls and 2 boys are chosen at random, and \(X\) is the number of boys chosen. Find \(P(X = 0)\).',
         (r'\(\tfrac{1}{15}\)', r'\(\tfrac{2}{5}\)', r'\(\tfrac{2}{3}\)', r'\(\tfrac{1}{3}\)'), 1,

@@ -10,6 +10,14 @@ def V(a, b):
 
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what a vector equation of a line is)
+    mcq('line_meaning', 'foundational', r'A line goes through \(A(2,1)\) with direction vector \(\vec{u} = \left( \begin{array}{c}1 \\ 3\end{array}\right)\). Which point is on the line?',
+        (r'\((1,3)\)', r'\((3,3)\)', r'\((3,4)\)', r'\((2,4)\)'), 2,
+        r'With \(t = 1\): \(x = 2+1 = 3\) and \(y = 1+3 = 4\), the point \((3,4)\).',
+        notes={0: 'That is the direction vector, not a point of the line: start from A and add t times u.',
+               1: 'With t = 1, x = 3 but y = 1 + 3 = 4.',
+               3: 'x = 2 needs t = 0, which gives y = 1, not 4.'},
+        truth=None, by_hand='A + t·u for t = 1 gives (3, 4); each wrong option fails for the t its x needs.', quick=True),
     mcq('point_on_line', 'foundational', r'Find the point of the line \(x = 1+3t\), \(y = 2-t\) with \(x = -5\).',
         (r'\((-5,0)\)', r'\((-5,4)\)', r'\((-5,7)\)', r'\((-5,-3)\)'), 1,
         r'\(1+3t = -5\) gives \(t = -2\), so \(y = 2-(-2) = 4\): the point \((-5,4)\).',

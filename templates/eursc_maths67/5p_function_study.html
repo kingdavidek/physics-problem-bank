@@ -1,5 +1,6 @@
 {#- 5p_function_study: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F7_Derivatives_Function_Study_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("Derivatives of the S7 functions, tangents, where a function increases and decreases, its local maximum and minimum, where it is convex or concave and its points of inflexion, and how to put it all together in a BAC-style study.") }}
+{{ S.hero("Derivatives describe the shape of a graph. This lesson finds tangents, where an S7 function increases or decreases, its largest and smallest values and how its graph bends, and puts these together in a full study of the function.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Finding derivatives and the equation of a tangent", syllabus="5p.s7.AN01", checks=("tangent_exp",),
-               graph=("explorer", "tangent", "s7_m5_f7"),
-               caption="Move <i>a</i> along the graph of <i>x</i> ln <i>x</i> and read the slope and the equation of the tangent. Find the value of <i>a</i> where the tangent is horizontal.", open=True) %}
+{% call S.idea(1, "Finding derivatives and the equation of a tangent", syllabus="5p.s7.AN01", checks=("tangent_exp",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you learned the product, quotient and chain rules and the derivatives of e<sup>x</sup> and ln <i>x</i>. Every study of a function starts with <i>f</i>′, so this lesson first collects them.</p></div>
+  {{ S.graph("explorer", "tangent", "s7_m5_f7", "Move <i>a</i> along the graph of <i>x</i> ln <i>x</i> and read the slope and the equation of the tangent. Find the value of <i>a</i> where the tangent is horizontal.") }}
   <ul>
   <li>Use the table for the basic functions. Use the <b>product rule</b> when <i>f</i> is a product, such as <i>x</i> ln <i>x</i>, the <b>quotient rule</b> when <i>f</i> is a fraction, and the <b>chain rule</b> when one function is inside another, such as <span class="s67-nw">e<sup>3<i>x</i></sup></span> or <span class="s67-nw">ln(2<i>x</i> + 1)</span>.</li>
   <li>When the inside function is <i>ax</i> + <i>b</i>, the chain rule only multiplies by <i>a</i>: see the last line of the box.</li>
@@ -43,9 +44,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
-{% call S.idea(2, "Where f increases and decreases: the table of variations", syllabus="5p.s7.AN01", checks=("local_extremes",),
-               graph=("explorer", "vary", "s7_m5_f7"),
-               caption="Choose a function and move <i>x</i>. The graph is green where <i>f</i>′ is positive (<i>f</i> increases) and orange where <i>f</i>′ is negative (<i>f</i> decreases). The dashed graph is <i>y</i> = <span class=\"s67-nw\"><i>f</i>′(<i>x</i>):</span> notice where it meets the <i>x</i>-axis.") %}
+{% call S.idea(2, "Where f increases and decreases: the table of variations", syllabus="5p.s7.AN01", checks=("local_extremes",)) %}
+  <div class="s67-why" data-origin="added"><p><i>f</i>′(<i>x</i>) is the slope of the tangent at <i>x</i>, and a tangent that slopes upwards means that the graph is going up at that point.</p></div>
+  {{ S.graph("explorer", "vary", "s7_m5_f7", "Choose a function and move <i>x</i>. The graph is green where <i>f</i>′ is positive (<i>f</i> increases) and orange where <i>f</i>′ is negative (<i>f</i> decreases). The dashed graph is <i>y</i> = <span class=\"s67-nw\"><i>f</i>′(<i>x</i>):</span> notice where it meets the <i>x</i>-axis.") }}
   <ul>
   <li>If <span class="s67-nw"><i>f</i>′(<i>x</i>)</span> is positive for every <i>x</i> in an interval, <i>f</i> increases there. If <span class="s67-nw"><i>f</i>′(<i>x</i>)</span> is negative, <i>f</i> decreases there.</li>
   <li>If you are asked where <i>f</i> increases and decreases, or for its table of variations: <b>Step 1:</b> find <span class="s67-nw"><i>f</i>′(<i>x</i>)</span> and factorise it; say which factors are always positive (e to any power, <span class="s67-nw"><i>x</i>² + 1</span>, or <i>x</i> when the domain is <i>x</i> &gt; 0). <b>Step 2:</b> solve <span class="s67-nw"><i>f</i>′(<i>x</i>) = 0.</span> <b>Step 3:</b> make a sign table of <span class="s67-nw"><i>f</i>′(<i>x</i>).</span> <b>Step 4:</b> draw ↗ where <i>f</i>′ is positive and ↘ where it is negative, and work out <i>f</i> at each <i>x</i> from Step 2.</li>
@@ -73,6 +74,7 @@
 
 {#- sheet key idea 2, second part -#}
 {% call S.idea(3, "Local maximum and minimum, and the largest and smallest value", syllabus="5p.s7.AN01", checks=("largest_value",)) %}
+  <div class="s67-why" data-origin="added"><p>At a turning point the graph stops going up and starts going down, or the other way round, so the sign of <i>f</i>′ changes there.</p></div>
   <ul>
   <li>If the signs of <i>f</i>′ change from + to −, <i>f</i> has a <b>local maximum</b> there; from − to +, a <b>local minimum</b>.</li>
   <li>If you are asked for the largest or smallest value of <i>f</i>, look at the local maximum and minimum <b>and</b> at the values or limits at the ends of the table.</li>
@@ -91,9 +93,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "Where f is convex or concave, and points of inflexion", syllabus="5p.s7.AN01", checks=("inflexion_point",),
-               graph=("explorer", "bend", "s7_m5_f7"),
-               caption="Move <i>x</i> along the graph of <i>x</i> e<sup>−<i>x</i></sup>. Before <span class=\"s67-nw\"><i>x</i> = 2</span> the graph is concave (purple, dashed) and the tangent lies above it; after <span class=\"s67-nw\"><i>x</i> = 2</span> it is convex (blue) and the tangent lies below it. At the point of inflexion the tangent crosses the graph.") %}
+{% call S.idea(4, "Where f is convex or concave, and points of inflexion", syllabus="5p.s7.AN01", checks=("inflexion_point",)) %}
+  <div class="s67-why" data-origin="added"><p><i>f</i>″ is the slope of the slope: it tells you whether the slope of the tangent grows or falls as <i>x</i> increases, and that decides which way the graph bends.</p></div>
+  {{ S.graph("explorer", "bend", "s7_m5_f7", "Move <i>x</i> along the graph of <i>x</i> e<sup>−<i>x</i></sup>. Before <span class=\"s67-nw\"><i>x</i> = 2</span> the graph is concave (purple, dashed) and the tangent lies above it; after <span class=\"s67-nw\"><i>x</i> = 2</span> it is convex (blue) and the tangent lies below it. At the point of inflexion the tangent crosses the graph.") }}
   <ul>
   <li>The sign of <i>f</i>″ tells you how the graph bends. Where <span class="s67-nw"><i>f</i>″(<i>x</i>)</span> is positive, the graph is <b>convex</b>: it bends upwards, like ∪. Where <span class="s67-nw"><i>f</i>″(<i>x</i>)</span> is negative, it is <b>concave</b>: it bends downwards, like ∩.</li>
   <li>A <b>point of inflexion</b> is a point where the graph changes from convex to concave, or back. There the tangent crosses the graph.</li>
@@ -118,9 +120,9 @@
 {% endcall %}
 
 {#- sheet key idea 4, first part (split, rubric: over 260 words) -#}
-{% call S.idea(5, "Studying a function: limits, variations and extreme values", syllabus="5p.s7.AN01", checks=("study_min",),
-               graph=("explorer", "study", "s7_m5_f7"),
-               caption="Move the step slider through the study of <i>x</i>² ln <i>x</i>. Each step adds one feature of the graph: the domain, the limits, the sign of <i>f</i>′, the local minimum, the <i>x</i>-intercept, the point of inflexion and finally the graph.") %}
+{% call S.idea(5, "Studying a function: limits, variations and extreme values", syllabus="5p.s7.AN01", checks=("study_min",)) %}
+  <div class="s67-why" data-origin="added"><p>A study puts the tools of this lesson in a fixed order, so that each step uses what the step before found, and the graph can be drawn at the end.</p></div>
+  {{ S.graph("explorer", "study", "s7_m5_f7", "Move the step slider through the study of <i>x</i>² ln <i>x</i>. Each step adds one feature of the graph: the domain, the limits, the sign of <i>f</i>′, the local minimum, the <i>x</i>-intercept, the point of inflexion and finally the graph.") }}
   <p>If you are asked to study a function <i>f</i> or to sketch its graph:</p>
   <ul>
   <li><b>Step 1:</b> find the domain.</li>
@@ -146,6 +148,7 @@
 
 {#- sheet key idea 4, second part -#}
 {% call S.idea(6, "Finishing the study: zeros, sign and points of inflexion", syllabus="5p.s7.AN01", checks=("zeros_sign",)) %}
+  <div class="s67-why" data-origin="added"><p>Limits and variations give the shape of the graph but do not fix where it crosses the axes, so the sketch still needs a few exact points.</p></div>
   <p data-origin="added">Then, for the rest of the study:</p>
   <ul>
   <li><b>Step 5:</b> find the <i>x</i>-intercepts (also called the zeros of <i>f</i>: solve <span class="s67-nw"><i>f</i>(<i>x</i>) = 0</span>), the <i>y</i>-intercept and the sign of <i>f</i>.</li>
@@ -167,9 +170,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(7, "Using the study: how many solutions does f(x) = k have?", syllabus="5p.s7.AN01", checks=("count_solutions",),
-               graph=("explorer", "count", "s7_m5_f7"),
-               caption="Move the line <span class=\"s67-nw\"><i>y</i> = <i>k</i>.</span> Count how many times it cuts the graph of <i>x</i> ln <i>x</i>, and compare with the table in the example. Look at <i>k</i> = −1/e and at <i>k</i> = 0.") %}
+{% call S.idea(7, "Using the study: how many solutions does f(x) = k have?", syllabus="5p.s7.AN01", checks=("count_solutions",)) %}
+  <div class="s67-why" data-origin="added"><p>Counting solutions does not need the solutions themselves: on a part where <i>f</i> only rises or only falls, each value is reached at most once, so the table of variations is enough.</p></div>
+  {{ S.graph("explorer", "count", "s7_m5_f7", "Move the line <span class=\"s67-nw\"><i>y</i> = <i>k</i>.</span> Count how many times it cuts the graph of <i>x</i> ln <i>x</i>, and compare with the table in the example. Look at <i>k</i> = −1/e and at <i>k</i> = 0.") }}
   <ul>
   <li>The number of solutions of <span class="s67-nw"><i>f</i>(<i>x</i>) = <i>k</i></span> is the number of times the horizontal line <span class="s67-nw"><i>y</i> = <i>k</i></span> cuts the graph of <i>f</i>.</li>
   <li>If you are asked how many solutions <span class="s67-nw"><i>f</i>(<i>x</i>) = <i>k</i></span> has: <b>Step 1:</b> make the table of variations of <i>f</i>. <b>Step 2:</b> in each part of the table where <i>f</i> only increases or only decreases, check whether <i>k</i> is between the values (or limits) at the two ends of that part. <b>Step 3:</b> each such part gives exactly one solution; add them up. If the question gives no value of <i>k</i>, give the number of solutions for each range of <i>k</i>.</li>

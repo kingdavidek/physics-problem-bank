@@ -1,5 +1,6 @@
 {#- 5p_exp_log: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F12_Exponentials_Logarithms_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson">
 
-{{ S.hero("The exponential function and its inverse, the natural logarithm: their graphs and laws, how to solve equations with them, their derivatives, and models of growth and decay.") }}
+{{ S.hero("The exponential function eˣ and its inverse, the natural logarithm, model growth and decay. This lesson studies their graphs and laws, solves equations with them, finds their derivatives, and builds growth and decay models.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Exponential functions y = aˣ and the number e", syllabus="5p.s6.AN19 5p.s6.AN22 5p.s6.AN23", checks=("exp_laws",),
-               graph=("explorer", "expbase", "s6_m5_f12"),
-               caption="Move <i>a</i> and watch the graph of <i>y</i> = <i>a</i><sup><i>x</i></sup>: every graph passes through (0, 1). The solid line is the tangent at (0, 1). It matches the dashed line <i>y</i> = <i>x</i> + 1, with slope exactly 1, only at <i>a</i> = e (the stop between 2.6 and 2.8).", open=True) %}
+{% call S.idea(1, "Exponential functions y = aˣ and the number e", syllabus="5p.s6.AN19 5p.s6.AN22 5p.s6.AN23", checks=("exp_laws",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the lesson on sequences, <i>q</i><sup><i>n</i></sup> grew or shrank by the same factor at each step <i>n</i>. Letting the exponent be any real number gives a smooth curve, the graph of an exponential function, which models growth and decay by a fixed percentage.</p></div>
+  {{ S.graph("explorer", "expbase", "s6_m5_f12", "Move <i>a</i> and watch the graph of <i>y</i> = <i>a</i><sup><i>x</i></sup>: every graph passes through (0, 1). The solid line is the tangent at (0, 1). It matches the dashed line <i>y</i> = <i>x</i> + 1, with slope exactly 1, only at <i>a</i> = e (the stop between 2.6 and 2.8).") }}
   <ul>
   <li>An exponential function is <i>y</i> = <i>a</i><sup><i>x</i></sup>, where the base <i>a</i> is a positive number other than 1.</li>
   <li>Its graph passes through (0, 1) and stays above the <i>x</i>-axis: <i>a</i><sup><i>x</i></sup> is never 0 or negative. The <i>x</i>-axis (<i>y</i> = 0) is a horizontal asymptote (limits in the box).</li>
@@ -39,9 +40,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
-{% call S.idea(2, "The natural logarithm ln x", syllabus="5p.s6.AN22 5p.s6.AN19 5p.s6.AN24", checks=("ln_solve",),
-               graph=("explorer", "mirror", "s6_m5_f12"),
-               caption="Move P along <i>y</i> = e<sup><i>x</i></sup> (or <i>y</i> = 2<sup><i>x</i></sup>). Its mirror point P′ on <i>y</i> = ln <i>x</i> (or <i>y</i> = log₂ <i>x</i>) has the coordinates swapped. Stop at <i>x</i> = 0 and <i>x</i> = 1 to see the key pairs (0, 1) and (1, 0), and (1, e) and (e, 1).") %}
+{% call S.idea(2, "The natural logarithm ln x", syllabus="5p.s6.AN22 5p.s6.AN19 5p.s6.AN24", checks=("ln_solve",)) %}
+  <div class="s67-why" data-origin="added"><p>Equations such as \(e^x = 5\) need a function that undoes the exponential, as the square root undoes squaring.</p></div>
+  {{ S.graph("explorer", "mirror", "s6_m5_f12", "Move P along <i>y</i> = e<sup><i>x</i></sup> (or <i>y</i> = 2<sup><i>x</i></sup>). Its mirror point P′ on <i>y</i> = ln <i>x</i> (or <i>y</i> = log₂ <i>x</i>) has the coordinates swapped. Stop at <i>x</i> = 0 and <i>x</i> = 1 to see the key pairs (0, 1) and (1, 0), and (1, e) and (e, 1).") }}
   <ul>
   <li>ln <i>x</i> is the power you must raise e to, to get <i>x</i>. For example, ln 1 = 0 because e<sup>0</sup> = 1, and ln e = 1.</li>
   <li>So <i>y</i> = ln <i>x</i> and <i>x</i> = e<sup><i>y</i></sup> say the same thing. If you are asked to solve e<sup>2<i>x</i></sup> = 5, take ln of both sides. If you are asked to solve ln(<i>x</i> − 1) = 2, raise e to the power of both sides (Example).</li>
@@ -66,6 +67,7 @@
 
 {#- sheet key idea 2, second part -#}
 {% call S.idea(3, "Logarithms in other bases: log x and log₂ x", syllabus="5p.s6.AN19 5p.s6.AN23", checks=("other_bases",)) %}
+  <div class="s67-why" data-origin="added"><p>Equations such as <span class="s67-nw">2<sup><i>x</i></sup> = 8</span> or <span class="s67-nw">10<sup><i>x</i></sup> = 1000</span> ask for a power of 2 or of 10, not of <i>e</i>, so each base needs its own logarithm.</p></div>
   <ul>
   <li>Logarithms in other bases work the same way: log<sub><i>a</i></sub> <i>x</i> is the power you must raise <i>a</i> to, to get <i>x</i>. Base 10 is written log (the log key on the calculator). Base 2 is written log₂ (sometimes lb).</li>
   <li data-origin="added">Like ln, \(\log_a x\) exists only for <span class="s67-nw">\(x>0\),</span> and <span class="s67-nw">\(\log_a 1 = 0\),</span> <span class="s67-nw">\(\log_a a = 1\).</span></li>
@@ -88,9 +90,9 @@
 {% endcall %}
 
 {#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
-{% call S.idea(4, "Laws of logarithms", syllabus="5p.s6.AN23", checks=("log_laws",),
-               graph=("explorer", "solveab", "s6_m5_f12"),
-               caption="Move <i>b</i> to slide the line <i>y</i> = <i>b</i>, and change the base <i>a</i>. The solution of <i>a</i><sup><i>x</i></sup> = <i>b</i> is where the line meets the curve. Try <i>b</i> = 1 (<i>x</i> = 0), <i>b</i> ≤ 0 (no solution) and <i>a</i> = 0.5 (ln <i>a</i> is negative).") %}
+{% call S.idea(4, "Laws of logarithms", syllabus="5p.s6.AN23", checks=("log_laws",)) %}
+  <div class="s67-why" data-origin="added"><p>Expressions with several logarithms can usually be combined into one, which makes equations much easier to solve.</p></div>
+  {{ S.graph("explorer", "solveab", "s6_m5_f12", "Move <i>b</i> to slide the line <i>y</i> = <i>b</i>, and change the base <i>a</i>. The solution of <i>a</i><sup><i>x</i></sup> = <i>b</i> is where the line meets the curve. Try <i>b</i> = 1 (<i>x</i> = 0), <i>b</i> ≤ 0 (no solution) and <i>a</i> = 0.5 (ln <i>a</i> is negative).") }}
   <ul>
   <li>The laws in the box work for positive <i>u</i> and <i>v</i>, and in every base (ln, log, log₂, …). If you are asked to write an expression as a single logarithm, or to split one up, use them.</li>
   <li>If you are asked to solve an equation with the unknown in the power, such as 2<sup><i>x</i></sup> = 10: <b>Step 1:</b> take ln of both sides. <b>Step 2:</b> bring the power down in front (third law). <b>Step 3:</b> divide to find <i>x</i>.</li>
@@ -113,6 +115,7 @@
 
 {#- sheet key idea 3, second part -#}
 {% call S.idea(5, "Equations and inequalities with logarithms", syllabus="5p.s6.AN24", checks=("log_equation",)) %}
+  <div class="s67-why" data-origin="added"><p>Models with exponentials lead to equations and inequalities, such as when a population passes a given size.</p></div>
   <ul>
   <li>If you are asked to solve an equation with several ln terms: <b>Step 1:</b> find the domain (every ln must exist). <b>Step 2:</b> use the laws to write one ln on each side. <b>Step 3:</b> set the two insides equal and solve. <b>Step 4:</b> reject any solution outside the domain.</li>
   <li>If you are asked to solve an inequality: taking ln of both sides, or raising e to the power of both sides, keeps the inequality sign. But if you then divide by a negative number, such as ln 0.5, reverse the sign.</li>
@@ -136,9 +139,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(6, "Derivatives of eˣ and ln x", syllabus="5p.s6.AN26", checks=("exp_ln_derivative",),
-               graph=("explorer", "tangent", "s6_m5_f12"),
-               caption="Choose <i>y</i> = e<sup><i>x</i></sup> and move <i>x</i>: the height of the point and the slope of the tangent are always equal, and the tangent meets the <i>x</i>-axis one unit to the left. Then choose <i>y</i> = ln <i>x</i>: the slope is 1/<i>x</i>, and there is no point for <i>x</i> ≤ 0.") %}
+{% call S.idea(6, "Derivatives of eˣ and ln x", syllabus="5p.s6.AN26", checks=("exp_ln_derivative",)) %}
+  <div class="s67-why" data-origin="added"><p>To study exponential and logarithmic functions like any other function, their derivatives are needed.</p></div>
+  {{ S.graph("explorer", "tangent", "s6_m5_f12", "Choose <i>y</i> = e<sup><i>x</i></sup> and move <i>x</i>: the height of the point and the slope of the tangent are always equal, and the tangent meets the <i>x</i>-axis one unit to the left. Then choose <i>y</i> = ln <i>x</i>: the slope is 1/<i>x</i>, and there is no point for <i>x</i> ≤ 0.") }}
   <ul>
   <li>If you are asked to differentiate a function with e or ln, use the rules in the box together with the product, quotient and chain rules (see the lesson on differentiation rules).</li>
   <li>e<sup><i>x</i></sup> is its own derivative: at every point of <i>y</i> = e<sup><i>x</i></sup> the slope equals the height.</li>
@@ -165,9 +168,9 @@
 {% endcall %}
 
 {#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
-{% call S.idea(7, "Exponential growth and decay: the models", syllabus="5p.s6.AN19", checks=("half_life",),
-               graph=("explorer", "decay", "s6_m5_f12"),
-               caption="Choose decay or growth, set the starting amount <i>N</i><sub>0</sub> and the half-life (or doubling time) <i>T</i>, then move <i>t</i>. The dashed lines mark each half-life: the amount halves (or doubles) in each equal time step. The readout gives <i>k</i> = ln 2 / <i>T</i>.") %}
+{% call S.idea(7, "Exponential growth and decay: the models", syllabus="5p.s6.AN19", checks=("half_life",)) %}
+  <div class="s67-why" data-origin="added"><p>Exponential functions are the natural models for quantities that change in proportion to their size: the more there is, the faster it grows.</p></div>
+  {{ S.graph("explorer", "decay", "s6_m5_f12", "Choose decay or growth, set the starting amount <i>N</i><sub>0</sub> and the half-life (or doubling time) <i>T</i>, then move <i>t</i>. The dashed lines mark each half-life: the amount halves (or doubles) in each equal time step. The readout gives <i>k</i> = ln 2 / <i>T</i>.") }}
   <ul>
   <li>Use these models when a quantity grows or decays by the same percentage in each equal time step (bacteria, populations, radioactive decay, money in a bank).</li>
   <li><i>N</i><sub>0</sub> is the starting amount, at <i>t</i> = 0, and the positive number <i>k</i> tells you how fast the amount changes. For decay the power has a minus sign; for growth it has none (box).</li>
@@ -190,6 +193,7 @@
 
 {#- sheet key idea 5, second part -#}
 {% call S.idea(8, "Finding k, and when an amount is reached", syllabus="5p.s6.AN24 5p.s6.AN19", checks=("find_k",)) %}
+  <div class="s67-why" data-origin="added"><p>A model is only useful once its numbers fit the data. Two measurements are enough to fix both of them.</p></div>
   <ul>
   <li>If you are asked to find <i>k</i>: <b>Step 1:</b> put the second piece of data into the formula, for example <i>N</i>(3) = 800. <b>Step 2:</b> divide by <i>N</i><sub>0</sub>. <b>Step 3:</b> take ln of both sides and divide by the time. If you are asked when the amount reaches a value, use the same steps, but solve for <i>t</i>.</li>
   </ul>

@@ -6,6 +6,13 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_lines_3d'
 
 ITEMS = (
+    # section 1, added 2026-12-08 (what coordinates in space are)
+    mcq('space_point', 'foundational', r'Which point lies on the \(z\)-axis?',
+        (r'\((4,\,0,\,0)\)', r'\((0,\,4,\,4)\)', r'\((4,\,4,\,0)\)', r'\((0,\,0,\,4)\)'), 3,
+        r'On the \(z\)-axis, \(x = 0\) and \(y = 0\): the point is \((0,\,0,\,4)\).',
+        notes={0: 'That point is on the x-axis: on the z-axis, x and y are both 0.',
+               1: 'x = 0 but y = 4: the point is in the yz-plane, not on the z-axis.', 2: 'z = 0: this point is in the xy-plane.'},
+        truth=None, by_hand='Reading coordinates: a point of the z-axis has x = 0 and y = 0.', quick=True),
     mcq('space_coords', 'foundational', r'Find the distance between A(1, 2, −1) and B(3, −1, 5).',
         (r'\(\sqrt{13}\)', r'\(7\)', r'\(49\)', r'\(11\)'), 1,
         r'\(\overrightarrow{AB} = \begin{pmatrix}2\\-3\\6\end{pmatrix}\), so \(AB = \sqrt{4+9+36} = 7\).',

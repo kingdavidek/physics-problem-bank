@@ -1,5 +1,6 @@
 {#- 5p_functions_review: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F1_Review_Bisection_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("This lesson applies what you learned in S6 (domain, range, even and odd functions, x-intercepts and sign) to the S7 functions.") }}
+{{ S.hero("This lesson applies what you learned in S6 about domains, ranges, symmetry and signs to the S7 functions, and shows how to close in on a solution of f(x) = 0 by bisection.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Finding the domain from a formula", syllabus="5p.s7.AN01", checks=("ln_sqrt_domain",),
-               graph=("explorer", "domtest", "s7_m5_f1"),
-               caption="Choose a function and move <i>x</i> along the number line. The readout says whether <i>f</i>(<i>x</i>) can be calculated, and if not, which condition fails. Filled dots are included, open dots are not.", open=True) %}
+{% call S.idea(1, "Finding the domain from a formula", syllabus="5p.s7.AN01", checks=("ln_sqrt_domain",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you found domains for roots and fractions, and met ln <i>x</i> and tan <i>x</i>, which cannot be calculated everywhere either. The S7 functions combine these pieces, so one domain may need several conditions.</p></div>
+  {{ S.graph("explorer", "domtest", "s7_m5_f1", "Choose a function and move <i>x</i> along the number line. The readout says whether <i>f</i>(<i>x</i>) can be calculated, and if not, which condition fails. Filled dots are included, open dots are not.") }}
   <ul>
   <li>If no domain is given, the <b>domain</b> is every <i>x</i> for which <i>f</i>(<i>x</i>) can be calculated.</li>
   <li>Four things stop the calculation: the square root of a negative number, the logarithm of 0 or of a negative number, dividing by 0, and the values where tan is not defined (see the box). Exponentials, sin, cos and polynomials can always be calculated.</li>
@@ -39,9 +40,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Finding the range", syllabus="5p.s7.AN01", checks=("cos_range",),
-               graph=("explorer", "range", "s7_m5_f1"),
-               caption="Choose a function and move the point along its graph. The bar on the <i>x</i>-axis is the domain and the bar on the <i>y</i>-axis is the range: see where each bar starts, and which value is left out.") %}
+{% call S.idea(2, "Finding the range", syllabus="5p.s7.AN01", checks=("cos_range",)) %}
+  <div class="s67-why" data-origin="added"><p>Without a graph, the range has to be worked out from the formula, and the quickest method depends on how the formula is built.</p></div>
+  {{ S.graph("explorer", "range", "s7_m5_f1", "Choose a function and move the point along its graph. The bar on the <i>x</i>-axis is the domain and the bar on the <i>y</i>-axis is the range: see where each bar starts, and which value is left out.") }}
   <ul>
   <li>The <b>range</b> is the set of all values that <i>f</i>(<i>x</i>) takes.</li>
   <li>If <i>f</i> is a basic function with numbers added or multiplied, start from the range of the basic function (see the box) and build up one step at a time. Multiplying by a negative number turns the inequality round.</li>
@@ -69,9 +70,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Even, odd or neither: testing f(−x)", syllabus="5p.s7.AN01", checks=("odd_even",),
-               graph=("explorer", "parity", "s7_m5_f1"),
-               caption="Choose a function and move <i>x</i>. Compare the heights at <i>x</i> and at −<i>x</i>: the same for an even function, opposite for an odd one. The open dots show where the point at −<i>x</i> would have to be.") %}
+{% call S.idea(3, "Even, odd or neither: testing f(−x)", syllabus="5p.s7.AN01", checks=("odd_even",)) %}
+  <div class="s67-why" data-origin="added"><p>Knowing that a function is even or odd halves the work: its graph on one side of the <i>y</i>-axis gives the other side by symmetry.</p></div>
+  {{ S.graph("explorer", "parity", "s7_m5_f1", "Choose a function and move <i>x</i>. Compare the heights at <i>x</i> and at −<i>x</i>: the same for an even function, opposite for an odd one. The open dots show where the point at −<i>x</i> would have to be.") }}
   <ul>
   <li>Whether a function is even or odd is called its <b>parity</b>. The graph of an even function is symmetric about the <i>y</i>-axis. The graph of an odd function is symmetric about the origin.</li>
   <li>If you are asked whether <i>f</i> is even, odd or neither:</li>
@@ -96,9 +97,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "x-intercepts and the sign table", syllabus="5p.s7.AN01", checks=("sign_quotient",),
-               graph=("explorer", "signTable", "s7_m5_f1"),
-               caption="Move <i>p</i>, <i>q</i> and <i>r</i> to change <i>f</i>(<i>x</i>) = (<i>x</i> − <i>p</i>)(<i>x</i> − <i>q</i>)/(<i>x</i> − <i>r</i>), then move the cursor <i>x</i>. The graph is green where <i>f</i>(<i>x</i>) is positive and orange where it is negative; the sign changes only at the <i>x</i>-intercepts and at <i>r</i>.") %}
+{% call S.idea(4, "x-intercepts and the sign table", syllabus="5p.s7.AN01", checks=("sign_quotient",)) %}
+  <div class="s67-why" data-origin="added"><p>The sign of a product or a quotient follows from the signs of its factors, which is why a table with one row per factor gives the sign of <i>f</i>.</p></div>
+  {{ S.graph("explorer", "signTable", "s7_m5_f1", "Move <i>p</i>, <i>q</i> and <i>r</i> to change <i>f</i>(<i>x</i>) = (<i>x</i> − <i>p</i>)(<i>x</i> − <i>q</i>)/(<i>x</i> − <i>r</i>), then move the cursor <i>x</i>. The graph is green where <i>f</i>(<i>x</i>) is positive and orange where it is negative; the sign changes only at the <i>x</i>-intercepts and at <i>r</i>.") }}
   <ul>
   <li>The <b><i>x</i>-intercepts</b> of the graph of <i>f</i> (also called the zeros of <i>f</i>) are the solutions of <i>f</i>(<i>x</i>) = 0.</li>
   <li>The sign of <i>f</i> can change only at an <i>x</i>-intercept or at a value where <i>f</i> is not defined. Between these values, <i>f</i> keeps one sign.</li>
@@ -131,6 +132,7 @@
 
 {#- added (syllabus 5p.s7.AN01 names the bisection method; the sheet does not teach it) -#}
 {% call S.idea(5, "The bisection method: closing in on a solution of f(x) = 0", syllabus="5p.s7.AN01", checks=("bisection_step",), origin="added") %}
+  <div class="s67-why" data-origin="added"><p>Some equations, such as <span class="s67-nw">e<sup><i>x</i></sup> = 3 − <i>x</i></span>, cannot be solved by algebra. Bisection traps the solution in an interval and shortens that interval until it is as small as you need.</p></div>
   <ul>
   <li>If <i>f</i> is continuous on [<i>a</i>, <i>b</i>] and <i>f</i>(<i>a</i>) and <i>f</i>(<i>b</i>) have opposite signs, the equation <span class="s67-nw"><i>f</i>(<i>x</i>) = 0</span> has a solution between <i>a</i> and <i>b</i>.</li>
   <li>If you are asked to use the <b>bisection method</b>: <b>Step 1:</b> work out the midpoint <span class="s67-nw"><i>m</i> = (<i>a</i> + <i>b</i>)/2</span> and the sign of <i>f</i>(<i>m</i>). <b>Step 2:</b> keep the half where the sign changes. <b>Step 3:</b> repeat until the interval is as short as the accuracy you need.</li>

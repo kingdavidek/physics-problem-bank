@@ -1,5 +1,6 @@
 {#- 3p_probability_rules: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_P1_Probability_Rules_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
 
-{{ S.hero("How to calculate probabilities: equally likely outcomes, “not”, “and” and “or”, tree diagrams for experiments in stages, and “at least one”.") }}
+{{ S.hero("Probability measures how likely an event is. This lesson finds probabilities by counting and from data, uses the rules for “not”, “and” and “or”, and works with Venn diagrams and tree diagrams.") }}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "Finding a probability by counting equally likely outcomes", syllabus="3p.s6.SP07", checks=("sum_ten",),
-               graph=("explorer", "dice", "s6_m3_p1"),
-               caption="Choose an event and move the slider. Count the shaded cells: the probability is always the number of shaded cells divided by 36.", open=True) %}
+{% call S.idea(1, "Finding a probability by counting equally likely outcomes", syllabus="3p.s6.SP07", checks=("sum_ten",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 you found probabilities with dice, coins and spinners. S6 uses the same idea for experiments with many more outcomes, such as a lottery draw.</p></div>
+  {{ S.graph("explorer", "dice", "s6_m3_p1", "Choose an event and move the slider. Count the shaded cells: the probability is always the number of shaded cells divided by 36.") }}
   <ul>
   <li>The <b>sample space</b> is the list of all the possible outcomes, for example the 36 pairs of numbers when two dice are thrown. An <b>event</b> is a group of these outcomes, for example “the sum is 8”.</li>
   <li>If all the outcomes are equally likely, count the <b>favourable outcomes</b> (the outcomes in the event) and divide by the total number of outcomes.</li>
@@ -42,6 +43,7 @@
 
 {#- sheet key idea 1, second part -#}
 {% call S.idea(2, "Relative frequency and expected numbers", syllabus="3p.s6.SP07", checks=("coin_estimate",)) %}
+  <div class="s67-why" data-origin="added"><p>Not every probability can be counted: the chance that a drawing pin lands point up can only be estimated from experiments.</p></div>
   <ul>
   <li>If you are asked to estimate a probability from data, divide the number of times the event happened by the number of trials. This is called the <b>relative frequency</b>.</li>
   <li>If you are asked how many times you expect an event in <i>n</i> trials, multiply <i>n</i> by the probability of the event.</li>
@@ -61,6 +63,7 @@
 
 {#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
 {% call S.idea(3, "“Not”, “and”, “or”: the complement and the addition rule", syllabus="3p.s6.SP08", checks=("addition_rule",)) %}
+  <div class="s67-why" data-origin="added"><p>Many events are described with “not”, “or” and “and”, such as “not a six” or “red or a king”. Each word has its own rule.</p></div>
   <ul>
   <li>“Not <i>A</i>” is called the <b>complement</b> of <i>A</i>: it happens exactly when <i>A</i> does not. If “not <i>A</i>” is easier to count, find it first and subtract its probability from 1.</li>
   <li>“<i>A</i> and <i>B</i>” means that both happen. “<i>A</i> or <i>B</i>” means that at least one of them happens.</li>
@@ -85,9 +88,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, second part -#}
-{% call S.idea(4, "Venn diagrams: both, only, neither", syllabus="3p.s6.SP08", checks=("venn_neither",),
-               graph=("explorer", "venn", "s6_m3_p1"),
-               caption="Change the numbers in each group and choose a region. Notice that “A or B” adds the three parts inside the circles, so the overlap is counted only once.") %}
+{% call S.idea(4, "Venn diagrams: both, only, neither", syllabus="3p.s6.SP08", checks=("venn_neither",)) %}
+  <div class="s67-why" data-origin="added"><p>When two groups overlap, such as pupils who play football and pupils who play tennis, a diagram keeps the counts apart.</p></div>
+  {{ S.graph("explorer", "venn", "s6_m3_p1", "Change the numbers in each group and choose a region. Notice that “A or B” adds the three parts inside the circles, so the overlap is counted only once.") }}
   <ul>
   <li>If you are given the sizes of two groups and of their overlap, draw a <b>Venn diagram</b>. Step 1: write the number in both groups in the overlap. Step 2: subtract it from each group to fill in the rest of each circle. Step 3: subtract everything from the total to fill in the outside (neither).</li>
   <li>If you are asked for the probability of “<i>A</i> but not <i>B</i>” (<i>A</i> only), take the overlap away from <i>A</i>.</li>
@@ -109,9 +112,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(5, "Experiments in stages: tree diagrams", syllabus="3p.s6.SP08", checks=("both_blue",),
-               graph=("explorer", "draws", "s6_m3_p1"),
-               caption="Change the numbers of red and blue balls and switch between with and without replacement. Notice that without replacement the second-stage branches change, and that the four paths always add up to 1.") %}
+{% call S.idea(5, "Experiments in stages: tree diagrams", syllabus="3p.s6.SP08", checks=("both_blue",)) %}
+  <div class="s67-why" data-origin="added"><p>Many experiments happen in stages, such as two penalty kicks in a row.</p></div>
+  {{ S.graph("explorer", "draws", "s6_m3_p1", "Change the numbers of red and blue balls and switch between with and without replacement. Notice that without replacement the second-stage branches change, and that the four paths always add up to 1.") }}
   <ul>
   <li>If an experiment happens in stages (two draws, three tosses), draw a <b>tree diagram</b>. On each branch write its probability.</li>
   <li>With replacement (the first object is put back), and for coins and dice, the probabilities are the same at every stage.</li>
@@ -139,9 +142,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(6, "Finding the probability of “at least one”", syllabus="3p.s6.SP08", checks=("four_throws",),
-               graph=("explorer", "atleast", "s6_m3_p1"),
-               caption="Change the probability <i>p</i> of success in one try and the number of tries <i>n</i>. Notice that “at least one” gets closer to 1 with every extra try, but never reaches it.") %}
+{% call S.idea(6, "Finding the probability of “at least one”", syllabus="3p.s6.SP08", checks=("four_throws",)) %}
+  <div class="s67-why" data-origin="added"><p>“At least one” covers many cases at once: at least one six in four throws can be one, two, three or four sixes.</p></div>
+  {{ S.graph("explorer", "atleast", "s6_m3_p1", "Change the probability <i>p</i> of success in one try and the number of tries <i>n</i>. Notice that “at least one” gets closer to 1 with every extra try, but never reaches it.") }}
   <ul>
   <li>If you are asked for the probability of “at least one”, find the probability of “none” and subtract it from 1.</li>
   <li>“None” is a single path of the tree diagram: every stage fails, so multiply the probabilities of failing.</li>
@@ -168,6 +171,7 @@
 
 {#- sheet key idea 5 -#}
 {% call S.idea(7, "Choosing a method from the words in the question", syllabus="3p.s6.SP07 3p.s6.SP08", checks=("which_method",)) %}
+  <div class="s67-why" data-origin="added"><p>In an exam the method is not named: you must recognise it from the question.</p></div>
   <p>Read the question for these words:</p>
   <ul>
   <li>If the outcomes are all equally likely (fair dice, cards, a random choice of people), count the favourable outcomes: Key idea 1.</li>

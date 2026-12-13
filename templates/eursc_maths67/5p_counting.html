@@ -1,5 +1,6 @@
 {#- 5p_counting: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_C1_Counting_Permutations_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a counting problem is) and a why-paragraph per section added; the sheet's idea 1 defines no term, so nothing moved. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,35 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-alt-teal">
 
-{{ S.hero("How to count: multiply for stages and add for separate cases, then factorials and permutations, with and without repetition.") }}
+{{ S.hero("Counting problems ask how many outcomes there are, when there are too many to list. This lesson multiplies for stages and adds for separate cases, then counts arrangements with factorials and permutations.") }}
+
+{#- added 2026-12-09 (plan, section 23): what a counting problem is; the sheet's first idea defines no term, so nothing moved -#}
+{% call S.idea(1, "What is a counting problem?", syllabus="5p.s6.SP01", checks=("count_list",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 probabilities came from counting equally likely outcomes, often by listing them all. With codes, passwords or teams there are far too many outcomes to list, so they must be counted without being written down.</p></div>
+  <ul>
+  <li data-origin="added">A <b>counting problem</b> asks how many outcomes there are: how many codes, how many orders, how many teams. The answer is a number, not a list.</li>
+  <li data-origin="added">For small cases, list the outcomes in a fixed order, so that none is missed or counted twice: AB, AC, BA, BC, CA, CB.</li>
+  <li data-origin="added">For larger cases, the rules of this lesson give the number without the list. Check a rule on a small case that you can list.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">a counting problem: how many outcomes?<br>small cases: list them in a fixed order<br>large cases: count with a rule, and check it on a small case</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> How many two-letter codes can be made from A, B and C if a letter cannot be used twice? In order: AB, AC, BA, BC, CA, CB, so 6 codes.</p>
+  <p>With the 26 letters of the alphabet there are 650 such codes: far too many to list, so a rule is needed (Key idea 2).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> decide first whether the order matters: AB and BA are two different codes, but the same pair of people.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>List all the ways to arrange the letters of the word CAT. How many are there?
+  <details class="s67-ans"><summary>Answer</summary>CAT, CTA, ACT, ATC, TCA, TAC: 6.</details></li>
+  <li>A menu has 3 starters and 4 main courses. How many meals with one starter and one main course are there? List a few, then count.
+  <details class="s67-ans"><summary>Answer</summary>12: each of the 3 starters goes with each of the 4 main courses, <span class="s67-nw">3 × 4 = 12.</span></details></li>
+  </ol></div>
+{% endcall %}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "Counting choices made in stages: multiply", syllabus="5p.s6.SP02 5p.s6.SP01", checks=("stages",),
-               graph=("explorer", "mult_tree", "s6_m5_c1"),
-               caption="Choose the number of stages and the number of ways at each stage. Each path through the tree is one outcome, so the number of ends is the product; when the tree gets too big, you see one box per stage.", open=True) %}
+{% call S.idea(2, "Counting choices made in stages: multiply", syllabus="5p.s6.SP02 5p.s6.SP01", checks=("stages",)) %}
+  <div class="s67-why" data-origin="added"><p>Most outcomes are built from a series of choices: a code is a first digit, then a second, then a third.</p></div>
+  {{ S.graph("explorer", "mult_tree", "s6_m5_c1", "Choose the number of stages and the number of ways at each stage. Each path through the tree is one outcome, so the number of ends is the product; when the tree gets too big, you see one box per stage.") }}
   <ul>
   <li>If a task is done in stages, one after the other (first this, and then that), <b>multiply</b> the number of ways at each stage.</li>
   <li>This still works when the options change, as long as their number does not depend on the earlier choice, for example 9, then 9, then 8 digits.</li>
@@ -36,13 +60,14 @@
 {% endcall %}
 
 {#- sheet key idea 1, second part -#}
-{% call S.idea(2, "Restrictions and “at least one”: count all, then subtract", syllabus="5p.s6.SP02", checks=("complement",)) %}
+{% call S.idea(3, "Restrictions and “at least one”: count all, then subtract", syllabus="5p.s6.SP02", checks=("complement",)) %}
+  <div class="s67-why" data-origin="added"><p>Counting what is not allowed is often much easier than counting what is.</p></div>
   <ul>
   <li>If some choices are not allowed, or you are asked for “at least one”: count all the outcomes, then subtract the ones you do not want.</li>
   </ul>
   <div class="s67-key" data-origin="added">allowed = all − not allowed<br>at least one = all − none</div>
   <div class="s67-ex">
-  <p data-origin="added"><b>Example.</b> At the café of Key idea 1, a hot drink (2 of the 4 drinks) is never served with ice cream (1 of the 3 desserts). How many meals are possible now?</p>
+  <p data-origin="added"><b>Example.</b> At the café of Key idea 2, a hot drink (2 of the 4 drinks) is never served with ice cream (1 of the 3 desserts). How many meals are possible now?</p>
   <p>Count the meals that are not allowed: a hot drink (2 ways), any sandwich (5) and ice cream (1), so \(2\times 5\times 1 = 10\). Subtract: \(80-10 = 70\) meals.</p></div>
   <div class="s67-watch" data-origin="added"><b>Watch out:</b> “at least one 7” is not “exactly one 7”: count all the outcomes, then subtract those with no 7.</div>
   <div class="s67-qc">
@@ -54,9 +79,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(3, "Counting separate cases: add", syllabus="5p.s6.SP02 5p.s6.SP01", checks=("add_cases",),
-               graph=("explorer", "routes", "s6_m5_c1"),
-               caption="Change the numbers of roads. A route through B uses one road and then another, so multiply; the direct roads are a separate case, so add.") %}
+{% call S.idea(4, "Counting separate cases: add", syllabus="5p.s6.SP02 5p.s6.SP01", checks=("add_cases",)) %}
+  <div class="s67-why" data-origin="added"><p>Some outcomes come in kinds that one product cannot count, such as numbers with two digits and numbers with three.</p></div>
+  {{ S.graph("explorer", "routes", "s6_m5_c1", "Change the numbers of roads. A route through B uses one road and then another, so multiply; the direct roads are a separate case, so add.") }}
   <ul>
   <li>If the outcomes split into separate cases (this or that) that cannot happen together, count each case and <b>add</b>.</li>
   <li>If the question says “and then”, multiply; if it says “or”, add. Many problems need both: multiply inside each case, then add the cases.</li>
@@ -79,9 +104,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "Simplifying factorials and solving equations with them", syllabus="5p.s6.SP02", checks=("factorials",),
-               graph=("explorer", "factorial", "s6_m5_c1"),
-               caption="Choose <i>n</i> and <i>m</i>. The factors of <i>m</i>! cancel, and the answer is the product of the factors that are left.") %}
+{% call S.idea(5, "Simplifying factorials and solving equations with them", syllabus="5p.s6.SP02", checks=("factorials",)) %}
+  <div class="s67-why" data-origin="added"><p>Products such as 10 × 9 × 8 × … × 1 come up so often in counting that they have their own short notation.</p></div>
+  {{ S.graph("explorer", "factorial", "s6_m5_c1", "Choose <i>n</i> and <i>m</i>. The factors of <i>m</i>! cancel, and the answer is the product of the factors that are left.") }}
   <ul>
   <li><i>n</i>! (say “<i>n</i> factorial”) means: multiply all the whole numbers from <i>n</i> down to 1.</li>
   <li>If you are asked to simplify a fraction of factorials: <b>Step 1:</b> write the larger factorial as a product down to the smaller one. <b>Step 2:</b> cancel. <b>Step 3:</b> multiply what is left.</li>
@@ -106,9 +131,9 @@
 {% endcall %}
 
 {#- sheet key idea 4, first part (split, rubric: over 260 words) -#}
-{% call S.idea(5, "Permutations: choosing k of n in order", syllabus="5p.s6.SP02", checks=("permutations",),
-               graph=("explorer", "podium", "s6_m5_c1"),
-               caption="Choose <i>n</i> objects and <i>k</i> places. With no repeats, each place has one object fewer to choose from; with repeats allowed, every place has all <i>n</i>.") %}
+{% call S.idea(6, "Permutations: choosing k of n in order", syllabus="5p.s6.SP02", checks=("permutations",)) %}
+  <div class="s67-why" data-origin="added"><p>Many questions ask for arrangements in order, such as the first three places in a race.</p></div>
+  {{ S.graph("explorer", "podium", "s6_m5_c1", "Choose <i>n</i> objects and <i>k</i> places. With no repeats, each place has one object fewer to choose from; with repeats allowed, every place has all <i>n</i>.") }}
   <ul>
   <li>A <b>permutation</b> is an arrangement of different objects in order. Use it when you choose <i>k</i> of <i>n</i> different objects and the order matters (podium, officers, codes with no repeated symbol).</li>
   <li>On the calculator, type <i>n</i>, then <b>nPr</b>, then <i>k</i>.</li>
@@ -129,7 +154,8 @@
 {% endcall %}
 
 {#- sheet key idea 4, second part -#}
-{% call S.idea(6, "Next to each other, or not: blocks and gaps", syllabus="5p.s6.SP02", checks=("blocks_gaps",)) %}
+{% call S.idea(7, "Next to each other, or not: blocks and gaps", syllabus="5p.s6.SP02", checks=("blocks_gaps",)) %}
+  <div class="s67-why" data-origin="added"><p>Conditions such as “these two friends sit together” change the count, and they are common in exam questions.</p></div>
   <ul>
   <li>If some objects must be next to each other: <b>Step 1:</b> glue them into one block. <b>Step 2:</b> arrange the block and the other objects. <b>Step 3:</b> multiply by the number of orders inside the block.</li>
   <li>If some objects must not be next to each other: for two objects, count all the arrangements and subtract those where they are together. For three or more (no two together): place the other objects first, then put the restricted objects in different gaps.</li>
@@ -148,9 +174,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(7, "Arranging objects when some are identical", syllabus="5p.s6.SP02", checks=("identical",),
-               graph=("explorer", "repeats", "s6_m5_c1"),
-               caption="Pick a word. All the labelled copies shown spell the same word, so divide the number of orders by the number of copies.") %}
+{% call S.idea(8, "Arranging objects when some are identical", syllabus="5p.s6.SP02", checks=("identical",)) %}
+  <div class="s67-why" data-origin="added"><p>When some objects look the same, such as the letters of BANANA, many arrangements are the same and must not be counted twice.</p></div>
+  {{ S.graph("explorer", "repeats", "s6_m5_c1", "Pick a word. All the labelled copies shown spell the same word, so divide the number of orders by the number of copies.") }}
   <ul>
   <li>If some objects are identical (letters of a word, balls of one colour), swapping them gives nothing new.</li>
   <li>To count: <b>Step 1:</b> count the arrangements as if all the objects were different (<i>n</i>!). <b>Step 2:</b> divide by the factorial of the size of each group of identical objects.</li>
@@ -174,15 +200,15 @@
 {% endcall %}
 
 {#- sheet key idea 6 -#}
-{% call S.idea(8, "Choosing the right count", syllabus="5p.s6.SP02 5p.s6.SP01", checks=("right_count",),
-               graph=("explorer", "chooser", "s6_m5_c1"),
-               caption="Pick a situation and change <i>n</i> and <i>k</i>. The readout names the key idea to use and gives the count.") %}
+{% call S.idea(9, "Choosing the right count", syllabus="5p.s6.SP02 5p.s6.SP01", checks=("right_count",)) %}
+  <div class="s67-why" data-origin="added"><p>In an exam the method is not named: you must recognise it from the question.</p></div>
+  {{ S.graph("explorer", "chooser", "s6_m5_c1", "Pick a situation and change <i>n</i> and <i>k</i>. The readout names the key idea to use and gives the count.") }}
   <p>If you are not sure which count to use, ask these questions in order.</p>
   <div class="s67-key">
   <ul>
-  <li><b>Step 1:</b> Is the task done in stages (multiply, Key idea 1) or split into separate cases (add, Key idea 3)?</li>
+  <li><b>Step 1:</b> Is the task done in stages (multiply, Key idea 2) or split into separate cases (add, Key idea 4)?</li>
   <li><b>Step 2:</b> Does the order matter? If not (teams, hands of cards), use combinations (see the lesson on combinations).</li>
-  <li><b>Step 3:</b> Can symbols repeat (Key idea 1), or are some objects identical (Key idea 7)? If neither, use permutations (Key idea 5).</li>
+  <li><b>Step 3:</b> Can symbols repeat (Key idea 2), or are some objects identical (Key idea 8)? If neither, use permutations (Key idea 6).</li>
   </ul></div>
   <div class="s67-ex">
   <p><b>Example.</b> You use the digits 0 to 9. How many of each can you make? (a) 4-digit codes. (b) 4-digit codes with all digits different. (c) 4-digit numbers that do not start with 0 and have all digits different. (d) 4-digit codes that use exactly the digits 1, 1, 2 and 3.</p>

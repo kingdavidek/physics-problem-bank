@@ -6,6 +6,15 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_bivariate_statistics'
 
 ITEMS = (
+    # section 1, added 2026-12-08 (what bivariate data are)
+    mcq('bivariate_meaning', 'foundational', r'Which of these are bivariate data?',
+        (r'the heights of 30 pupils', r'the height and the mass of each of 30 pupils', r'the mean height of 30 pupils',
+         r'the heights of 30 pupils and the masses of 30 other pupils'), 1,
+        r'Bivariate data give two numbers for each individual: here the height and the mass of the same pupil.',
+        notes={0: 'One variable only: bivariate data have two numbers for each individual.',
+               2: 'A mean is one number that sums up data; it is not the data.',
+               3: 'The two values of a pair must come from the same individual.'},
+        truth=None, by_hand='A definition: two variables measured on the same individuals.', quick=True),
     mcq('mean_point', 'foundational', r'Find the mean point of (1, 5), (3, 9), (5, 10) and (7, 16).',
         (r'(10, 4)', r'(4, 9.5)', r'(4, 10)', r'(3, 9)'), 2,
         r'\(\bar x = \frac{16}{4} = 4\) and \(\bar y = \frac{40}{4} = 10\): G(4, 10).',

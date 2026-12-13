@@ -1,5 +1,6 @@
 {#- 3p_combinations: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_C2_Combinations_Pascal_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a combination is) and a why-paragraph per section added; the sheet's idea 1 gave its first two bullets to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,15 +8,36 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
 
-{{ S.hero("Counting choices where the order does not matter: combinations, Pascal’s triangle, problems with groups and “at least one”.") }}
+{{ S.hero("A combination is a choice of objects where the order does not matter, such as a team or a hand of cards. This lesson counts combinations, builds Pascal’s triangle, and handles conditions such as “at least one” and choices from several groups.") }}
 
-{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "Combinations: choosing when order does not matter", syllabus="3p.s6.SP04 3p.s6.SP05", checks=("representatives",),
-               graph=("explorer", "groups", "s6_m3_c2"),
-               caption="Change <i>n</i> and <i>k</i>, then move through the groups. Each row is one group of <i>k</i> letters written in all its <i>k</i>! orders, so the number of groups is the number of ordered choices divided by <i>k</i>!.", open=True) %}
+{#- added 2026-12-09 (plan, section 23): what a combination is; the sheet's first two bullets moved here -#}
+{% call S.idea(1, "What is a combination?", syllabus="3p.s6.SP04", checks=("combo_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson you counted arrangements in order, such as the first three places in a race. Many choices have no order at all, such as the numbers on a lottery ticket.</p></div>
   <ul>
   <li>Use a <b>combination</b> if you choose <i>k</i> of <i>n</i> different objects and only <b>which</b> objects you choose matters, not their order: a team, a committee, a hand of cards.</li>
   <li>To check whether the order matters, swap two of the chosen objects. If you get a different outcome, use an ordered choice (see the lesson on counting). If not, use a combination.</li>
+  <li data-origin="added">Each group of <i>k</i> objects can be put in order in <i>k</i>! ways, so there are <i>k</i>! times fewer combinations than ordered choices.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">order matters: an ordered choice (a race, a code)<br>order does not matter: a combination (a team, a hand of cards)<br>number of combinations = number of ordered choices ÷ <i>k</i>!</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> Choose 2 of the 4 friends A, B, C and D to go to a concert. The pairs are AB, AC, AD, BC, BD and CD: 6 combinations.</p>
+  <p>In order there are <span class="s67-nw">4 × 3 = 12</span> choices, and each pair appears twice (AB and BA), so <span class="s67-nw">12 ÷ 2 = 6.</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the same people can give either kind of question: choosing a captain and a vice-captain is in order, choosing two players is not.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Does the order matter: (a) the 4 digits of a PIN code; (b) 5 cards dealt to a player; (c) the gold, silver and bronze medals for 3 of 8 runners?
+  <details class="s67-ans"><summary>Answer</summary>(a) Yes. (b) No: a combination. (c) Yes.</details></li>
+  <li>List the combinations of 2 letters from A, B and C. How many ordered choices of 2 letters are there?
+  <details class="s67-ans"><summary>Answer</summary>AB, AC and BC: 3 combinations. There are <span class="s67-nw">3 × 2 = 6</span> ordered choices, twice as many.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(2, "Calculating n choose k", syllabus="3p.s6.SP04 3p.s6.SP05", checks=("representatives",)) %}
+  <div class="s67-why" data-origin="added"><p>Listing the groups only works for small numbers. A formula, or the nCr key, counts them in one step.</p></div>
+  {{ S.graph("explorer", "groups", "s6_m3_c2", "Change <i>n</i> and <i>k</i>, then move through the groups. Each row is one group of <i>k</i> letters written in all its <i>k</i>! orders, so the number of groups is the number of ordered choices divided by <i>k</i>!.") }}
+  <ul>
   <li>On the GDC, use the <b>nCr</b> key: type <i>n</i>, then nCr, then <i>k</i>. Still write the combination in your answer, so that your method is visible.</li>
   <li>To work one out by hand: <b>Step 1:</b> on top, multiply <i>k</i> numbers counting down from <i>n</i>. <b>Step 2:</b> underneath, write <i>k</i>!. <b>Step 3:</b> cancel and calculate.</li>
   </ul>
@@ -35,9 +57,9 @@
 {% endcall %}
 
 {#- sheet key idea 1, second part -#}
-{% call S.idea(2, "A member who must be in; choosing, then arranging; grid routes", syllabus="3p.s6.SP04", checks=("captain_in_team",),
-               figure_name="5p_combinations_grid_route",
-               caption="A shortest route from A to B takes 3 steps East and 2 steps North, in some order. Choosing which 2 of the 5 steps go North fixes the route, so there are C(5, 2) = 10 routes.") %}
+{% call S.idea(3, "A member who must be in; choosing, then arranging; grid routes", syllabus="3p.s6.SP04", checks=("captain_in_team",)) %}
+  <div class="s67-why" data-origin="added"><p>Real selections often come with extra conditions, or with a second step after the choice.</p></div>
+  {{ S.figure("5p_combinations_grid_route", caption="A shortest route from A to B takes 3 steps East and 2 steps North, in some order. Choosing which 2 of the 5 steps go North fixes the route, so there are C(5, 2) = 10 routes.") }}
   <ul>
   <li>If one particular person must be in the group, put that person in first, then choose the other <span style="white-space:nowrap"><i>k</i> − 1</span> from the remaining <span style="white-space:nowrap"><i>n</i> − 1</span>.</li>
   <li>If you must choose and then arrange, choose with a combination, then multiply by the number of orders.</li>
@@ -62,9 +84,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(3, "Pascal’s triangle: combinations by hand", syllabus="3p.s6.SP05 3p.s6.SP04", checks=("pascal_row_7",),
-               graph=("explorer", "pascal", "s6_m3_c2"),
-               caption="Choose a row <i>n</i> and a position <i>k</i>. The number is the sum of the two numbers above it, and the row reads the same from both ends.") %}
+{% call S.idea(4, "Pascal’s triangle: combinations by hand", syllabus="3p.s6.SP05 3p.s6.SP04", checks=("pascal_row_7",)) %}
+  <div class="s67-why" data-origin="added"><p>Without a calculator, small combinations can be read from a triangle of numbers that is quick to build.</p></div>
+  {{ S.graph("explorer", "pascal", "s6_m3_c2", "Choose a row <i>n</i> and a position <i>k</i>. The number is the sum of the two numbers above it, and the row reads the same from both ends.") }}
   <ul>
   <li>If you are asked to find a combination by hand and the numbers are small, use Pascal’s triangle.</li>
   <li><b>Step 1:</b> write row 0 (1) and row 1 (1 1). <b>Step 2:</b> start and end each new row with 1; every other number is the sum of the two numbers just above it. <b>Step 3:</b> read the answer in row <i>n</i> at position <i>k</i>, counting rows and positions from 0.</li>
@@ -91,9 +113,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Choosing from groups and counting “at least one”", syllabus="3p.s6.SP04 3p.s6.SP07", checks=("two_red",),
-               graph=("explorer", "atleast", "s6_m3_c2"),
-               caption="The bar shows all the committees, split by the number of boys. Choose “exactly”, “at least” or “at most” and a number of boys: the shaded parts are the committees you count.") %}
+{% call S.idea(5, "Choosing from groups and counting “at least one”", syllabus="3p.s6.SP04 3p.s6.SP07", checks=("two_red",)) %}
+  <div class="s67-why" data-origin="added"><p>Committees and hands of cards often need a number from each of several groups, such as teachers and pupils.</p></div>
+  {{ S.graph("explorer", "atleast", "s6_m3_c2", "The bar shows all the committees, split by the number of boys. Choose “exactly”, “at least” or “at most” and a number of boys: the shaded parts are the committees you count.") }}
   <ul>
   <li>If the objects come in groups (girls and boys, red and blue balls, aces and other cards), choose from each group separately, then multiply.</li>
   <li>If a question asks for exactly some of a special kind (aces, your lottery numbers), split the objects into the special ones and the others, and choose from each.</li>
@@ -124,7 +146,8 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Permutation or combination?", syllabus="3p.s6.SP04", checks=("cone_flavours",)) %}
+{% call S.idea(6, "Permutation or combination?", syllabus="3p.s6.SP04", checks=("cone_flavours",)) %}
+  <div class="s67-why" data-origin="added"><p>In an exam the method is not named: you must recognise it from the question.</p></div>
   <p>If you are asked to count the ways to choose <i>k</i> objects from <i>n</i>:</p>
   <ul>
   <li><b>Step 1:</b> swap two of the chosen objects. If the outcome changes (different roles, places or positions), the order matters: it is an ordered choice, a permutation (see the lesson on counting). If nothing changes, it is a combination.</li>
@@ -132,7 +155,7 @@
   <li><b>Step 3:</b> check your answer with a small case that you can list.</li>
   </ul>
   <div class="s67-key">Order matters: \(n^k\) with repeats, \(\frac{n!}{(n-k)!}\) without (the lesson on counting)<br>
-  Order does not matter, no repeats: \(\binom{n}{k}\) (Key idea 1)</div>
+  Order does not matter, no repeats: \(\binom{n}{k}\) (Key idea 2)</div>
   <div class="s67-ex">
   <p><b>Example.</b> An ice-cream shop has 6 flavours. How many ways are there to (a) choose 2 different flavours for a cone; (b) choose a flavour for the bottom and a different one for the top; (c) fill in a “favourite, second favourite” survey where the same flavour may be given twice?</p>
   <p>(a) The order does not matter and there are no repeats: \(\binom{6}{2} = 15\).</p>

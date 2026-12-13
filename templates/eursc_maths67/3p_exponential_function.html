@@ -1,5 +1,6 @@
 {#- 3p_exponential_function: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_F2_Exponential_Function_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-blue">
 
-{{ S.hero("Exponential functions Aˣ, the function eˣ and its derivative, how to read a growth factor from K·e^(ax+b), and how to solve an exponential equation with the GDC.") }}
+{{ S.hero("Exponential functions model quantities that change by the same percentage at each step, such as a population or the value of a car. This lesson studies eˣ and its derivative, reads the percentage change from a model, and solves exponential equations with the GDC.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Exponential functions y = Aˣ: growth or decay", syllabus="3p.s7.AN02", checks=("decay_percent",),
-               graph=("explorer", "expoA", "s7_m3_f2"),
-               caption="Move <i>A</i>. The graph grows when <i>A</i> is more than 1 and decreases when <i>A</i> is between 0 and 1. Notice that every graph passes through (0, 1) and stays above the <i>x</i>-axis.", open=True) %}
+{% call S.idea(1, "Exponential functions y = Aˣ: growth or decay", syllabus="3p.s7.AN02", checks=("decay_percent",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you modelled populations and the value of a car with <span class="s67-nw"><i>y</i> = <i>a</i>·<i>b</i><sup><i>x</i></sup>,</span> and you differentiated polynomials. S7 differentiates exponential models too, so this lesson first recalls how they grow or decay.</p></div>
+  {{ S.graph("explorer", "expoA", "s7_m3_f2", "Move <i>A</i>. The graph grows when <i>A</i> is more than 1 and decreases when <i>A</i> is between 0 and 1. Notice that every graph passes through (0, 1) and stays above the <i>x</i>-axis.") }}
   <ul>
   <li>In <i>y</i> = <i>A</i><sup><i>x</i></sup> (with <i>A</i> positive), <i>y</i> is multiplied by the same factor <i>A</i> each time <i>x</i> increases by 1.</li>
   <li>If <i>A</i> is more than 1, <i>y</i> grows (growth). If <i>A</i> is between 0 and 1, <i>y</i> decreases (decay).</li>
@@ -37,9 +38,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "The function eˣ and its derivative", syllabus="3p.s7.AN01", checks=("tangent_e",),
-               graph=("explorer", "eslope", "s7_m3_f2"),
-               caption="Move the point along <i>y</i> = e<sup><i>x</i></sup>. The orange height and the slope of the tangent are always the same number.") %}
+{% call S.idea(2, "The function eˣ and its derivative", syllabus="3p.s7.AN01", checks=("tangent_e",)) %}
+  <div class="s67-why" data-origin="added"><p>Among all the exponential functions, one base makes the derivative as simple as possible. This base is the number <i>e</i>, and the models of S7 use it.</p></div>
+  {{ S.graph("explorer", "eslope", "s7_m3_f2", "Move the point along <i>y</i> = e<sup><i>x</i></sup>. The orange height and the slope of the tangent are always the same number.") }}
   <ul>
   <li>e ≈ 2.718 is a number, like π. On the GDC use the e<sup>□</sup> key and put the whole exponent in brackets: <code>e^(0.4*3)</code>, not <code>e^0.4*3</code>.</li>
   <li>e<sup><i>x</i></sup> is always positive and always increasing. For large negative <i>x</i> it is close to 0 (the graph gets close to the <i>x</i>-axis). For large positive <i>x</i> it grows very fast.</li>
@@ -69,9 +70,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Differentiating K·e^(ax+b)", syllabus="3p.s7.AN01", checks=("diff_kexp",),
-               graph=("explorer", "kexp", "s7_m3_f2"),
-               caption="Change <i>K</i> and <i>a</i>, then move the point. The slope of the tangent is always <i>a</i> times the height, so the derivative of <i>K</i>·e<sup><i>ax</i></sup> is <i>a</i>·<i>K</i>·e<sup><i>ax</i></sup>.") %}
+{% call S.idea(3, "Differentiating K·e^(ax+b)", syllabus="3p.s7.AN01", checks=("diff_kexp",)) %}
+  <div class="s67-why" data-origin="added"><p>Models are written with a number in the exponent, such as <span class="s67-nw">\(500e^{0.2t}\).</span> That number changes the slope, so the rule for e<sup>x</sup> needs one small change.</p></div>
+  {{ S.graph("explorer", "kexp", "s7_m3_f2", "Change <i>K</i> and <i>a</i>, then move the point. The slope of the tangent is always <i>a</i> times the height, so the derivative of <i>K</i>·e<sup><i>ax</i></sup> is <i>a</i>·<i>K</i>·e<sup><i>ax</i></sup>.") }}
   <ul>
   <li>If you are asked to differentiate <i>K</i>·e<sup><i>ax</i>+<i>b</i></sup>, multiply by <i>a</i>, the number in front of <i>x</i>. The exponent does not change.</li>
   <li>So the slope of <i>y</i> = <i>K</i>·e<sup><i>ax</i></sup> is <i>a</i> times the height. With <i>K</i> positive, the function increases if <i>a</i> is positive and decreases if <i>a</i> is negative.</li>
@@ -97,9 +98,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Writing K·e^(ax+b) as C·Aˣ: the growth factor and the percentage change", syllabus="3p.s7.AN02", checks=("growth_percent",),
-               graph=("explorer", "convert", "s7_m3_f2"),
-               caption="Change <i>K</i>, <i>a</i> and <i>b</i>. Each bar is <i>A</i> = e<sup><i>a</i></sup> times the one before: <i>C</i> is the starting value and <i>A</i> the growth factor per unit.") %}
+{% call S.idea(4, "Writing K·e^(ax+b) as C·Aˣ: the growth factor and the percentage change", syllabus="3p.s7.AN02", checks=("growth_percent",)) %}
+  <div class="s67-why" data-origin="added"><p>The form \(Ke^{ax+b}\) is convenient for calculus, but it hides the percentage change per unit. Another form makes it visible.</p></div>
+  {{ S.graph("explorer", "convert", "s7_m3_f2", "Change <i>K</i>, <i>a</i> and <i>b</i>. Each bar is <i>A</i> = e<sup><i>a</i></sup> times the one before: <i>C</i> is the starting value and <i>A</i> the growth factor per unit.") }}
   <ul>
   <li>The form <i>C</i>·<i>A</i><sup><i>x</i></sup> shows the starting value <i>C</i> (the value at <i>x</i> = 0) and the growth factor <i>A</i> per unit of <i>x</i>.</li>
   <li>If you are asked for the growth factor or the percentage change per unit of <i>K</i>·e<sup><i>ax</i>+<i>b</i></sup>:</li>
@@ -126,9 +127,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Solving an exponential equation with the GDC", syllabus="3p.s7.AN01 3p.s7.AN07", checks=("gdc_time",),
-               graph=("explorer", "solveG", "s7_m3_f2"),
-               caption="Change the model and the target <i>c</i>. The solution of <i>K</i>·e<sup><i>at</i></sup> = <i>c</i> is where the curve meets the line. When they do not meet, there is no solution.") %}
+{% call S.idea(5, "Solving an exponential equation with the GDC", syllabus="3p.s7.AN01 3p.s7.AN07", checks=("gdc_time",)) %}
+  <div class="s67-why" data-origin="added"><p>Questions such as when a population reaches 1000 lead to an equation with the unknown in the exponent. The GDC solves it from two graphs.</p></div>
+  {{ S.graph("explorer", "solveG", "s7_m3_f2", "Change the model and the target <i>c</i>. The solution of <i>K</i>·e<sup><i>at</i></sup> = <i>c</i> is where the curve meets the line. When they do not meet, there is no solution.") }}
   <ul>
   <li>If you are asked when a model reaches a value, for example when <i>K</i>·e<sup><i>at</i></sup> = <i>c</i>:</li>
   <li><b>Step 1:</b> enter the model as Y1 and the value as Y2. The GDC uses <i>x</i> for <i>t</i>.</li>

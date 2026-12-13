@@ -1,5 +1,6 @@
 {#- 3p_bivariate_statistics: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_S1_Bivariate_Statistics_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what bivariate data are) and a why-paragraph per section added; the sheet's idea 1 gave its first two bullets to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,14 +8,33 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-teal">
 
-{{ S.hero("How two quantities vary together: picturing the data, measuring the strength of a linear correlation, the best-fitting line, and using it to predict and forecast.") }}
+{{ S.hero("Bivariate data pair two quantities, such as hours of revision and test scores. This lesson draws and describes them, measures how strongly they are linked, finds the line that fits them best, and uses it to predict and forecast.") }}
+
+{#- added 2026-12-09 (plan, section 23): what bivariate data are; the sheet's first two bullets moved here -#}
+{% call S.idea(1, "What are bivariate data?", syllabus="3p.s7.SP01", checks=("bivariate_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>The statistics of S4 and S5 looked at one quantity at a time, such as test scores. Many questions ask how two quantities are linked, such as revision time and score, and this needs two values for each person or object.</p></div>
+  <ul>
+  <li><b>Bivariate data</b>: when two quantities are measured for each person or object (for example hours of revision and test score), each one gives a pair of values (<i>x</i>, <i>y</i>). Plot each pair as a point: this is a <b>scatter diagram</b>.</li>
+  <li>Put the quantity you use to predict (the hours of revision) on the horizontal axis, and the one you want to predict (the score) on the vertical axis.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">bivariate data: a pair \((x,\,y)\) for each person or object<br><i>x</i>: the quantity you use to predict (horizontal axis)<br><i>y</i>: the quantity you want to predict (vertical axis)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> For 5 pupils, the hours of revision and the test scores are (1, 52), (2, 60), (3, 58), (5, 71) and (6, 80). Each pupil is one point, and the points rise: more revision tends to go with a higher score.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> keep each pair together: the <i>x</i>-value and the <i>y</i>-value of a point come from the same person or object.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For each of 10 cars, the age and the price are recorded. Which quantity goes on the horizontal axis, and why?
+  <details class="s67-ans"><summary>Answer</summary>The age: it is used to predict the price.</details></li>
+  <li>In the example, does the score tend to go up or down as the hours of revision go up?
+  <details class="s67-ans"><summary>Answer</summary>Up: the points rise from left to right.</details></li>
+  </ol></div>
+{% endcall %}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "Scatter diagrams: plotting and describing", syllabus="3p.s7.SP01 3p.s7.SP02", checks=("describe_scatter",),
-               open=True) %}
+{% call S.idea(2, "Describing a scatter diagram", syllabus="3p.s7.SP01 3p.s7.SP02", checks=("describe_scatter",)) %}
+  <div class="s67-why" data-origin="added"><p>A scatter diagram shows at a glance whether two quantities are linked. Describing it in words comes before any calculation.</p></div>
   <ul>
-  <li>When two quantities are measured for each person or object (for example hours of revision and test score), each one gives a pair of values (<i>x</i>, <i>y</i>). Plot each pair as a point: this is a <b>scatter diagram</b>.</li>
-  <li>Put the quantity you use to predict (the hours of revision) on the horizontal axis, and the one you want to predict (the score) on the vertical axis.</li>
   <li>If you are asked to describe a scatter diagram, say whether the points rise or fall (positive or negative), whether they lie close to a straight line, how close (strong or weak), and any point far from the others (an <b>outlier</b>).</li>
   </ul>
   <div class="s67-key" data-origin="added">positive: the points rise; negative: they fall<br>strong: close to a straight line; weak: spread out<br>outlier: a point far from the others</div>
@@ -34,16 +54,16 @@
 {% endcall %}
 
 {#- sheet key idea 1, second part -#}
-{% call S.idea(2, "The mean point G", syllabus="3p.s7.SP01 3p.s7.SP06", checks=("mean_point",),
-               graph=("explorer", "meanpt", "s7_m3_s1"),
-               caption="A ninth student joins the eight. Change their hours and score, and watch how the mean point G moves and when the new point becomes an outlier.") %}
+{% call S.idea(3, "The mean point G", syllabus="3p.s7.SP01 3p.s7.SP06", checks=("mean_point",)) %}
+  <div class="s67-why" data-origin="added"><p>A list of numbers is summed up by its mean; a cloud of points needs a mean in each direction.</p></div>
+  {{ S.graph("explorer", "meanpt", "s7_m3_s1", "A ninth student joins the eight. Change their hours and score, and watch how the mean point G moves and when the new point becomes an outlier.") }}
   <ul>
   <li>The <b>mean point</b> G has the mean of the <i>x</i>-values and the mean of the <i>y</i>-values as its coordinates. Plot it on the diagram: it is the centre of the points, and a line of best fit, drawn by eye or found with the GDC, passes through G.</li>
   <li>On the GDC or in a spreadsheet, enter the data in two columns and use two-variable statistics. It gives the means, <i>r</i> and the regression line.</li>
   </ul>
   <div class="s67-key">Mean point: \(G(\bar{x},~\bar{y})\)<br>\(\bar{x} = \dfrac{\text{sum of the }x\text{-values}}{n}\) and \(\bar{y} = \dfrac{\text{sum of the }y\text{-values}}{n}\), where <i>n</i> is the number of points</div>
   <div class="s67-ex">
-  <p data-origin="added"><b>Example.</b> Find the mean point of the revision data of Key idea 1 (the hours 1 to 8 add up to 36, the scores to 532).</p>
+  <p data-origin="added"><b>Example.</b> Find the mean point of the revision data of Key idea 2 (the hours 1 to 8 add up to 36, the scores to 532).</p>
   <p>\(\bar{x} = \dfrac{36}{8} = 4.5\) and \(\bar{y} = \dfrac{532}{8} = 66.5\), so the mean point is \(G(4.5,~66.5)\).</p></div>
   <div class="s67-watch"><b>Watch out:</b> \(\bar{x}\) uses only the <i>x</i>-values and \(\bar{y}\) only the <i>y</i>-values; G is usually not one of the data points.</div>
   <div class="s67-qc">
@@ -55,9 +75,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(3, "Correlation and Pearson’s coefficient r", syllabus="3p.s7.SP05 3p.s7.SP02", checks=("interpret_r",),
-               graph=("explorer", "corr", "s7_m3_s1"),
-               caption="Change <i>r</i> and watch how closely the points follow a line. Then choose “points on a curve”: <i>r</i> can be close to 0 even when the points follow a curve exactly.") %}
+{% call S.idea(4, "Correlation and Pearson’s coefficient r", syllabus="3p.s7.SP05 3p.s7.SP02", checks=("interpret_r",)) %}
+  <div class="s67-why" data-origin="added"><p>Words such as “strong” and “weak” depend on who looks at the diagram. A single number makes the description precise, so that everyone agrees.</p></div>
+  {{ S.graph("explorer", "corr", "s7_m3_s1", "Change <i>r</i> and watch how closely the points follow a line. Then choose “points on a curve”: <i>r</i> can be close to 0 even when the points follow a curve exactly.") }}
   <ul>
   <li><b>Pearson’s correlation coefficient</b> <i>r</i> tells you how close the points are to a straight line. Find it with the GDC or a spreadsheet.</li>
   <li>The sign of <i>r</i> gives the direction: positive if the points rise, negative if they fall.</li>
@@ -67,7 +87,7 @@
   </ul>
   <div class="s67-key">\(-1\le r\le 1\)<br>\(|r|>0.8\): strong    \(0.5\le|r|\le 0.8\): moderate    \(|r|&lt;0.5\): weak<br>\(r = 1\) or \(r = -1\): all the points are on a line</div>
   <div class="s67-ex">
-  <p><b>Example.</b> For the revision data of Key idea 1, the GDC gives \(r\approx 0.995\). Interpret it. Can we conclude that revising causes higher scores?</p>
+  <p><b>Example.</b> For the revision data of Key idea 2, the GDC gives \(r\approx 0.995\). Interpret it. Can we conclude that revising causes higher scores?</p>
   <p>\(r\) is positive and very close to 1: a strong positive linear correlation. Students who revise more tend to get higher scores.</p>
   <p data-origin="added">We cannot conclude that revising causes the higher scores: keen students may both revise more and score higher.</p>
   </div>
@@ -83,9 +103,9 @@
 {% endcall %}
 
 {#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
-{% call S.idea(4, "The least squares regression line", syllabus="3p.s7.SP04 3p.s7.SP06 3p.s7.SP03", checks=("line_from_mean",),
-               graph=("explorer", "fit", "s7_m3_s1"),
-               caption="Change <i>m</i> and <i>p</i> to move your line, and watch the total of the squared vertical distances. It is smallest for the regression line <span style=\"white-space:nowrap\"><i>y</i> = 4.21<i>x</i> + 47.5</span> (dashed), which passes through G.") %}
+{% call S.idea(5, "The least squares regression line", syllabus="3p.s7.SP04 3p.s7.SP06 3p.s7.SP03", checks=("line_from_mean",)) %}
+  <div class="s67-why" data-origin="added"><p>A line drawn by eye depends on who draws it. A rule that everyone uses gives everyone the same line, and the same predictions.</p></div>
+  {{ S.graph("explorer", "fit", "s7_m3_s1", "Change <i>m</i> and <i>p</i> to move your line, and watch the total of the squared vertical distances. It is smallest for the regression line <span style=\"white-space:nowrap\"><i>y</i> = 4.21<i>x</i> + 47.5</span> (dashed), which passes through G.") }}
   <ul>
   <li>The <b>least squares regression line</b> is the straight line that fits the points best: it makes the total of the squared vertical distances from the points to the line as small as possible.</li>
   <li>If you are asked for the regression line: Step 1: enter the data in the GDC or a spreadsheet. Step 2: use linear regression to get <i>m</i> and <i>p</i> (and <i>r</i>). Step 3: write the line, with <i>m</i> and <i>p</i> to 3 significant figures.</li>
@@ -107,7 +127,8 @@
 {% endcall %}
 
 {#- sheet key idea 3, second part -#}
-{% call S.idea(5, "Interpreting the slope and the intercept", syllabus="3p.s7.SP07 3p.s7.SP04", checks=("interpret_slope",)) %}
+{% call S.idea(6, "Interpreting the slope and the intercept", syllabus="3p.s7.SP07 3p.s7.SP04", checks=("interpret_slope",)) %}
+  <div class="s67-why" data-origin="added"><p>The numbers <i>m</i> and <i>p</i> only help if you can say what they mean for the data, in words and with units.</p></div>
   <ul>
   <li>The slope <i>m</i> is the change in <i>y</i>, on average, for each extra 1 in <i>x</i>. Interpret it in context, for example “each extra hour of revision goes with about 4.2 more points”.</li>
   <li>The intercept <i>p</i> is the predicted <i>y</i> when <span style="white-space:nowrap"><i>x</i> = 0.</span> If <span style="white-space:nowrap"><i>x</i> = 0</span> is outside the data, it is only a rough value, or it has no meaning in the context.</li>
@@ -115,7 +136,7 @@
   </ul>
   <div class="s67-key" data-origin="added"><i>m</i>: the change in <i>y</i>, on average, for each extra 1 in <i>x</i><br><i>p</i>: the predicted <i>y</i> when <span class="s67-nw"><i>x</i> = 0</span></div>
   <div class="s67-ex">
-  <p data-origin="added"><b>Example.</b> Interpret <i>m</i> and <i>p</i> in the regression line <span class="s67-nw">\(y = 4.21x+47.5\)</span> of the revision data (Key idea 4).</p>
+  <p data-origin="added"><b>Example.</b> Interpret <i>m</i> and <i>p</i> in the regression line <span class="s67-nw">\(y = 4.21x+47.5\)</span> of the revision data (Key idea 5).</p>
   <p>Each extra hour of revision goes with about 4.2 more points. \(p = 47.5\) is the predicted score with no revision; <span style="white-space:nowrap"><i>x</i> = 0</span> is outside the data, so this is only a rough value.</p></div>
   <div class="s67-watch"><b>Watch out:</b> say “goes with”, not “causes” or “adds”: the slope describes the trend in the data, not a cause.</div>
   <div class="s67-qc">
@@ -127,9 +148,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(6, "Using the line: interpolation, extrapolation, forecasting", syllabus="3p.s7.SP08 3p.s7.SP07", checks=("extrapolation",),
-               graph=("explorer", "predict", "s7_m3_s1"),
-               caption="Move <i>x</i> to predict a score. Inside the data (the green bar, 1 to 8 hours) the prediction is an interpolation; outside it is an extrapolation, and beyond about 12.5 hours the line even predicts more than 100.") %}
+{% call S.idea(7, "Using the line: interpolation, extrapolation, forecasting", syllabus="3p.s7.SP08 3p.s7.SP07", checks=("extrapolation",)) %}
+  <div class="s67-why" data-origin="added"><p>The line is made from the data, so it has only been tested inside their range. Predictions further away need more care.</p></div>
+  {{ S.graph("explorer", "predict", "s7_m3_s1", "Move <i>x</i> to predict a score. Inside the data (the green bar, 1 to 8 hours) the prediction is an interpolation; outside it is an extrapolation, and beyond about 12.5 hours the line even predicts more than 100.") }}
   <ul>
   <li>If you are asked to estimate <i>y</i> for a given <i>x</i>, put the <i>x</i> into the regression line.</li>
   <li>If you are asked to comment on the estimate, say whether the <i>x</i> is inside the range of the data (interpolation) or outside it (extrapolation), and whether the correlation is strong.</li>

@@ -1,5 +1,6 @@
 {#- 5p_distances_angles_3d: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-blue s67-alt-teal">
 
-{{ S.hero("The distance from a point to a plane or to a line, between parallel planes and parallel lines, and the angles between vectors, lines and planes, with the tests for parallel and perpendicular.") }}
+{{ S.hero("Distances and angles in space can be calculated from equations, without a drawing. This lesson finds the distance from a point to a plane or a line, between parallel planes or lines, and the angle between two lines, two planes, or a line and a plane.") }}
 
 {#- written: key idea 1 -#}
-{% call S.idea(1, "The distance from a point to a plane", syllabus="5p.s7.GE09", checks=("dist_point_plane",), origin="written",
-               graph=("explorer", "ptplane", "5p_distances_angles_3d"),
-               caption="Move P up and down. The value of <i>x</i> + 2<i>y</i> + 2<i>z</i> − 5 at P, divided by 3, gives the distance; its sign tells you the side.", open=True) %}
+{% call S.idea(1, "The distance from a point to a plane", syllabus="5p.s7.GE09", checks=("dist_point_plane",), origin="written", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson you found the projection H of a point P on a plane. Often only the distance PH is wanted, and then there is no need to find H first.</p></div>
+  {{ S.graph("explorer", "ptplane", "5p_distances_angles_3d", "Move P up and down. The value of <i>x</i> + 2<i>y</i> + 2<i>z</i> − 5 at P, divided by 3, gives the distance; its sign tells you the side.") }}
   <ul>
   <li>The distance from a point P to a plane is the length PH, where H is the orthogonal projection of P on the plane: no point of the plane is closer to P.</li>
   <li>For \(P(x_0, y_0, z_0)\) and the plane \(ax+by+cz = d\) there is a formula (box): put the coordinates of P into <span class="s67-nw">\(ax+by+cz-d\),</span> take the absolute value and divide by the length of the normal vector.</li>
@@ -33,9 +34,9 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "The distance between two parallel planes", syllabus="5p.s7.GE09", checks=("dist_planes",), origin="written",
-               graph=("explorer", "parplanes", "5p_distances_angles_3d"),
-               caption="Move <i>e</i>: the second plane moves parallel to the first. The distance is measured along the common normal.") %}
+{% call S.idea(2, "The distance between two parallel planes", syllabus="5p.s7.GE09", checks=("dist_planes",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Two parallel planes have normal vectors in the same direction, so the gap between them, measured along that direction, is one fixed number.</p></div>
+  {{ S.graph("explorer", "parplanes", "5p_distances_angles_3d", "Move <i>e</i>: the second plane moves parallel to the first. The distance is measured along the common normal.") }}
   <ul>
   <li>Two parallel planes are the same distance apart everywhere. If you are asked for this distance: <b>Step 1:</b> choose any point A of the first plane. <b>Step 2:</b> find the distance from A to the second plane (Key idea 1).</li>
   <li>If the two equations have the same coefficients <i>a</i>, <i>b</i>, <i>c</i>, the distance is \(\frac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}\) (box). If the coefficients are multiples of each other, divide one equation first so that they match.</li>
@@ -56,9 +57,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "The distance from a point to a line", syllabus="5p.s7.GE09", checks=("dist_point_line",), origin="written",
-               graph=("explorer", "ptline", "5p_distances_angles_3d"),
-               caption="Move M along the line. PM is shortest when it is perpendicular to the line: then M is the point H, and PH is the distance.") %}
+{% call S.idea(3, "The distance from a point to a line", syllabus="5p.s7.GE09", checks=("dist_point_line",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Of all the segments from P to the line, the perpendicular one is the shortest, which is why a scalar product of 0 locates the closest point.</p></div>
+  {{ S.graph("explorer", "ptline", "5p_distances_angles_3d", "Move M along the line. PM is shortest when it is perpendicular to the line: then M is the point H, and PH is the distance.") }}
   <ul>
   <li>The distance from a point P to a line is PH, where H is the point of the line closest to P: \(\overrightarrow{PH}\) is perpendicular to the direction vector <span class="s67-nw">\(\vec u\).</span></li>
   <li>If you are asked for this distance: <b>Step 1:</b> write a point of the line as <span class="s67-nw">\(M = A+t\,\vec u\).</span> <b>Step 2:</b> solve \(\overrightarrow{PM}\cdot\vec u = 0\) for <i>t</i>: this gives H. <b>Step 3:</b> the distance is PH.</li>
@@ -80,9 +81,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "The angle between two vectors, and between two lines", syllabus="5p.s7.GE10", checks=("angle_lines",), origin="written",
-               graph=("explorer", "anglelines", "5p_distances_angles_3d"),
-               caption="Move <i>a</i>: the vector <i>v</i> turns. When the angle between the vectors passes 90°, the angle between the lines is 180° minus it.") %}
+{% call S.idea(4, "The angle between two vectors, and between two lines", syllabus="5p.s7.GE10", checks=("angle_lines",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A line has a direction but no arrow: its direction vector can be reversed. Reversing it turns an angle θ into 180° − θ, so for two lines the smaller of the two, at most 90°, is kept.</p></div>
+  {{ S.graph("explorer", "anglelines", "5p_distances_angles_3d", "Move <i>a</i>: the vector <i>v</i> turns. When the angle between the vectors passes 90°, the angle between the lines is 180° minus it.") }}
   <ul>
   <li>The angle θ between two vectors comes from the scalar product: <span class="s67-nw">\(\cos\theta = \frac{\vec u\cdot\vec v}{|\vec u|\,|\vec v|}\),</span> with θ between 0° and 180°.</li>
   <li>The angle between two lines is the angle between their direction vectors, taken between 0° and 90°: use \(|\vec u\cdot\vec v|\) (box). It exists even for skew lines.</li>
@@ -103,9 +104,9 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "The angle between two planes", syllabus="5p.s7.GE10", checks=("angle_planes",), origin="written",
-               graph=("explorer", "angleplanes", "5p_distances_angles_3d"),
-               caption="Move <i>k</i>: the second plane turns about the <i>y</i>-axis, and so does its normal. The angle between the planes is the angle between the normals.") %}
+{% call S.idea(5, "The angle between two planes", syllabus="5p.s7.GE10", checks=("angle_planes",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>The tilt of a plane is given by its normal vector: tilting the plane tilts its normal by the same angle.</p></div>
+  {{ S.graph("explorer", "angleplanes", "5p_distances_angles_3d", "Move <i>k</i>: the second plane turns about the <i>y</i>-axis, and so does its normal. The angle between the planes is the angle between the normals.") }}
   <ul>
   <li>The angle between two planes is the angle between their normal vectors, again taken between 0° and 90° (box).</li>
   <li>The planes are <b>parallel</b> when their normal vectors are parallel, and <b>perpendicular</b> when <span class="s67-nw">\(\vec n_1\cdot\vec n_2 = 0\).</span></li>
@@ -125,9 +126,9 @@
 {% endcall %}
 
 {#- written: key idea 6 -#}
-{% call S.idea(6, "The angle between a line and a plane", syllabus="5p.s7.GE10", checks=("angle_line_plane",), origin="written",
-               graph=("explorer", "lineangle", "5p_distances_angles_3d"),
-               caption="Move <i>m</i>: the line tips up or down. The angle with the plane is measured from its projection on the plane (dashed).") %}
+{% call S.idea(6, "The angle between a line and a plane", syllabus="5p.s7.GE10", checks=("angle_line_plane",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>The angle between a line and a plane says how steeply the line crosses it: 90° when the line stands straight up from the plane, 0° when it runs along it.</p></div>
+  {{ S.graph("explorer", "lineangle", "5p_distances_angles_3d", "Move <i>m</i>: the line tips up or down. The angle with the plane is measured from its projection on the plane (dashed).") }}
   <ul>
   <li>The angle between a line and a plane is the angle between the line and its orthogonal projection on the plane. It is 90° minus the angle between the line and the normal, so the formula uses a sine (box).</li>
   <li><b>The line is parallel to the plane</b> (or lies in it) when <span class="s67-nw">\(\vec u\cdot\vec n = 0\).</span> <b>The line is perpendicular to the plane</b> when \(\vec u\) is parallel to <span class="s67-nw">\(\vec n\).</span></li>

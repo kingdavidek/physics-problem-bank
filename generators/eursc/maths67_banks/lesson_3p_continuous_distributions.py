@@ -10,6 +10,14 @@ def _n(mu, s, a, b):
 
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what a continuous random variable is)
+    mcq('continuous_meaning', 'foundational', r'Which random variable is continuous?',
+        (r'the number of goals in a match', r'the number of pupils in a class', r'the time a pupil takes to run 100 m',
+         r'the score on a die'), 2,
+        r'A time is measured and can take any value in an interval: continuous. The others are counts or scores: discrete.',
+        notes={0: 'A number of goals is 0, 1, 2, …: discrete.', 1: 'A number of pupils is a count: discrete.',
+               3: 'A die gives 1 to 6: discrete.'},
+        truth=None, by_hand='A definition: a time is measured, so it is continuous.', quick=True),
     mcq('density_k', 'intermediate', r'\(f(x) = kx\) for \(0\le x\le 3\), and 0 elsewhere, is a density function. Find \(k\).',
         (r'\(\tfrac{1}{3}\)', r'\(\tfrac{2}{9}\)', r'\(\tfrac{1}{9}\)', r'\(\tfrac{2}{3}\)'), 1,
         r'The total area is 1: \(\int_0^3 kx\,dx = \Big[\tfrac{kx^2}{2}\Big]_0^3 = \tfrac{9k}{2} = 1\), so \(k = \tfrac{2}{9}\).',

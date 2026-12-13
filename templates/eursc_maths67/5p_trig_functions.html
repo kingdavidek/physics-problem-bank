@@ -1,5 +1,6 @@
 {#- 5p_trig_functions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F3_Trig_Functions_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("This lesson covers exact values in radians, the graphs of the sine, cosine and tangent functions, trigonometric equations, their derivatives and the limit of sin x / x.") }}
+{{ S.hero("Angles in radians give exact values of sin, cos and tan on the unit circle. This lesson uses them to sketch the graphs, solve trigonometric equations in an interval, differentiate sin, cos and tan, and find the limit of sin x / x.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Exact values of sin, cos and tan in radians", syllabus="5p.s7.AN01", checks=("exact_value",),
-               graph=("explorer", "circle", "s7_m5_f3"),
-               caption="Move θ round the circle. The height of the point is sin θ, and the graph on the right plots that height against θ. At the angles of the table the readout gives the exact values.", open=True) %}
+{% call S.idea(1, "Exact values of sin, cos and tan in radians", syllabus="5p.s7.AN01", checks=("exact_value",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S5 you placed angles on the unit circle, and in S6 you drew and differentiated sin and cos in radians. Only a few angles have values you learn by heart; the values at angles such as π − θ follow from them by symmetry.</p></div>
+  {{ S.graph("explorer", "circle", "s7_m5_f3", "Move θ round the circle. The height of the point is sin θ, and the graph on the right plots that height against θ. At the angles of the table the readout gives the exact values.") }}
   <ul>
   <li>In these lessons angles are always in radians: π radians is 180°, so a full turn is 2π.</li>
   <li>The point at angle θ on the unit circle (centre O, radius 1) has coordinates (cos θ, sin θ): cos θ is its horizontal position and sin θ is its height. Also tan θ = sin θ / cos θ.</li>
@@ -45,9 +46,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Sine and cosine graphs: y = λ sin(ax + b) + c", syllabus="5p.s7.AN01", checks=("amplitude_period",),
-               graph=("explorer", "wave", "s7_m5_f3"),
-               caption="Change λ, <i>a</i>, <i>b</i> and <i>c</i> one at a time. The dashed curve is sin <i>x</i> (or cos <i>x</i>) and the dotted line is the midline; the dots mark the largest values.") %}
+{% call S.idea(2, "Sine and cosine graphs: y = λ sin(ax + b) + c", syllabus="5p.s7.AN01", checks=("amplitude_period",)) %}
+  <div class="s67-why" data-origin="added"><p>Each of the numbers λ, <i>a</i>, <i>b</i> and <i>c</i> changes the graph of sin <i>x</i> in one way only, so the shape can be read straight from the formula.</p></div>
+  {{ S.graph("explorer", "wave", "s7_m5_f3", "Change λ, <i>a</i>, <i>b</i> and <i>c</i> one at a time. The dashed curve is sin <i>x</i> (or cos <i>x</i>) and the dotted line is the midline; the dots mark the largest values.") }}
   <ul>
   <li>sin <i>x</i> and cos <i>x</i> are defined for every <i>x</i>, take every value from −1 to 1, and repeat every 2π.</li>
   <li>Every sine or cosine function in this course has the form y = λ sin(ax + b) + c or y = λ cos(ax + b) + c: sin <i>x</i> or cos <i>x</i> stretched and moved. Read λ, <i>a</i>, <i>b</i> and <i>c</i> from the equation, with their signs.</li>
@@ -72,9 +73,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "The tangent function: y = tan x", syllabus="5p.s7.AN01", checks=("tan_asymptotes",),
-               graph=("explorer", "tangent", "s7_m5_f3"),
-               caption="Move <i>x</i> towards π/2. As cos <i>x</i> gets close to 0, tan <i>x</i> becomes very large; at π/2 itself it is not defined.") %}
+{% call S.idea(3, "The tangent function: y = tan x", syllabus="5p.s7.AN01", checks=("tan_asymptotes",)) %}
+  <div class="s67-why" data-origin="added"><p>Every feature of the graph of tan <i>x</i> comes from <span class="s67-nw">tan <i>x</i> = sin <i>x</i> ÷ cos <i>x</i></span>, so the graphs of sin and cos explain it.</p></div>
+  {{ S.graph("explorer", "tangent", "s7_m5_f3", "Move <i>x</i> towards π/2. As cos <i>x</i> gets close to 0, tan <i>x</i> becomes very large; at π/2 itself it is not defined.") }}
   <ul>
   <li>tan <i>x</i> is sin <i>x</i> divided by cos <i>x</i>, so it is not defined where cos <i>x</i> = 0 (see the box). At these <i>x</i>-values the graph has vertical asymptotes.</li>
   <li>Just to the left of such an asymptote the values become very large and positive; just to the right they become very large and negative.</li>
@@ -97,9 +98,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Solving trigonometric equations in an interval", syllabus="5p.s7.AN01", checks=("sin_equation",),
-               graph=("explorer", "solve", "s7_m5_f3"),
-               caption="Choose sin, cos or tan and move the line y = m. The filled dots are the solutions in [0, 2π] (shown by the green bar); the small dots are the copies one period further on.") %}
+{% call S.idea(4, "Solving trigonometric equations in an interval", syllabus="5p.s7.AN01", checks=("sin_equation",)) %}
+  <div class="s67-why" data-origin="added"><p>A value of sine, cosine or tangent is taken by infinitely many angles, because the graphs repeat. So an equation such as sin <i>x</i> = <i>k</i>, with <i>k</i> from −1 to 1, has one or two solutions in each period, and the interval decides how many periods to keep.</p></div>
+  {{ S.graph("explorer", "solve", "s7_m5_f3", "Choose sin, cos or tan and move the line y = m. The filled dots are the solutions in [0, 2π] (shown by the green bar); the small dots are the copies one period further on.") }}
   <ul>
   <li>If you are asked to solve sin <i>x</i> = <i>m</i>, cos <i>x</i> = <i>m</i> or tan <i>x</i> = <i>m</i> in an interval:</li>
   <li><b>Step 1:</b> find one solution α from the table of exact values.</li>
@@ -127,9 +128,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Derivatives of sin, cos and tan", syllabus="5p.s7.AN01", checks=("trig_derivative",),
-               graph=("explorer", "slope", "s7_m5_f3"),
-               caption="Move <i>x</i> along the curve. The slope of the tangent is plotted on the same axes as a dashed curve: for sin <i>x</i> it traces cos <i>x</i>, for cos <i>x</i> it traces −sin <i>x</i>.") %}
+{% call S.idea(5, "Derivatives of sin, cos and tan", syllabus="5p.s7.AN01", checks=("trig_derivative",)) %}
+  <div class="s67-why" data-origin="added"><p>As a point moves round the unit circle, its height changes fastest when it crosses the <i>x</i>-axis and stops changing at the top and the bottom. This is the pattern of cos <i>x</i>: ±1 where the point crosses the <i>x</i>-axis, and 0 at the top and the bottom.</p></div>
+  {{ S.graph("explorer", "slope", "s7_m5_f3", "Move <i>x</i> along the curve. The slope of the tangent is plotted on the same axes as a dashed curve: for sin <i>x</i> it traces cos <i>x</i>, for cos <i>x</i> it traces −sin <i>x</i>.") }}
   <ul>
   <li>Learn the three derivatives in the box. They hold only when <i>x</i> is in radians.</li>
   <li>If the angle is <i>ax</i> + <i>b</i>, use the chain rule (see the lesson on composite and inverse functions): multiply by <i>a</i>.</li>
@@ -152,9 +153,9 @@
 {% endcall %}
 
 {#- sheet key idea 6 -#}
-{% call S.idea(6, "A trigonometric limit: sin x / x tends to 1 as x tends to 0", syllabus="5p.s7.AN01 5p.s7.AN02", checks=("sin_limit",),
-               graph=("explorer", "limit", "s7_m5_f3"),
-               caption="Move <i>x</i> towards 0 from either side. The values of sin <i>x</i> / <i>x</i> get close to 1, but at <i>x</i> = 0 itself the fraction is not defined (open circle).") %}
+{% call S.idea(6, "A trigonometric limit: sin x / x tends to 1 as x tends to 0", syllabus="5p.s7.AN01 5p.s7.AN02", checks=("sin_limit",)) %}
+  <div class="s67-why" data-origin="added"><p>For a small angle in radians, the arc and the height of the point on the unit circle are almost the same length. So sin <i>x</i> and <i>x</i> are almost equal near 0, and their quotient tends to 1.</p></div>
+  {{ S.graph("explorer", "limit", "s7_m5_f3", "Move <i>x</i> towards 0 from either side. The values of sin <i>x</i> / <i>x</i> get close to 1, but at <i>x</i> = 0 itself the fraction is not defined (open circle).") }}
   <ul>
   <li>At <i>x</i> = 0, sin <i>x</i> / <i>x</i> gives 0/0, so you cannot just put <i>x</i> = 0 in. You must know the limit in the box.</li>
   <li>If you are asked for a limit with sin(<i>ax</i>) as <i>x</i> → 0:</li>

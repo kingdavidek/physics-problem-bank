@@ -1,5 +1,6 @@
 {#- 3p_continuous_distributions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_S2_Normal_Distribution_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a continuous random variable is) and a why-paragraph per section added; the first sentence of the sheet's first bullet moved to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,14 +8,37 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-teal">
 
-{{ S.hero("Probabilities as areas under a density curve, and the most important density of all: the bell curve. When it is a good model, and how to find probabilities and values with it.") }}
+{{ S.hero("A continuous random variable, such as a time or a mass, has probabilities that are areas under a curve. This lesson works with density functions and with the most important one, the normal distribution: when it is a good model, and how to find probabilities and values with it.") }}
+
+{#- added 2026-12-09 (plan, section 23): what a continuous random variable is; the first sentence of the sheet's first bullet moved here -#}
+{% call S.idea(1, "What is a continuous random variable?", syllabus="3p.s7.SP09", checks=("continuous_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 a random variable, such as a number of heads, took separate values listed in a table of probabilities. A waiting time or a mass cannot be listed like that, so it needs a new kind of random variable.</p></div>
+  <ul>
+  <li>A <b>discrete</b> random variable takes separate values (a number of heads, the score on a die), each with its own probability. A <b>continuous</b> random variable, such as a time, a length or a mass, can take any value in an interval.</li>
+  <li data-origin="added">As a guide, a quantity that is <b>counted</b> is discrete, and a quantity that is <b>measured</b> is continuous.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">discrete: separate values, listed in a table<br>continuous: any value in an interval (a time, a length, a mass)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> Which are continuous: the number of emails received in a day, the time between two emails, the mass of a parcel?</p>
+  <p>The number of emails is 0, 1, 2, …: discrete.</p>
+  <p>A time and a mass can take any value in an interval: both are continuous.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a count is discrete even when it can be very large, such as the number of grains of rice in a bag.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Discrete or continuous: the height of a pupil; the number of brothers and sisters of a pupil?
+  <details class="s67-ans"><summary>Answer</summary>The height is measured: continuous. The number of brothers and sisters is counted: discrete.</details></li>
+  <li>A die is thrown until a 6 appears. Discrete or continuous: the number of throws; the time this takes?
+  <details class="s67-ans"><summary>Answer</summary>The number of throws is counted: discrete. The time is measured: continuous.</details></li>
+  </ol></div>
+{% endcall %}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Continuous random variables and density functions", syllabus="3p.s7.SP09 3p.s7.SP14", checks=("density_k",),
-               graph=("explorer", "density", "s7_m3_s2"),
-               caption="Choose “the constant k” and move <i>k</i> until the total area is 1. Then choose “a probability” and move <i>a</i> and <i>b</i>: the probability is the shaded area, and the same width gives more where the graph is higher.", open=True) %}
+{% call S.idea(2, "Density functions: probabilities as areas", syllabus="3p.s7.SP09 3p.s7.SP14", checks=("density_k",)) %}
+  <div class="s67-why" data-origin="added"><p>A continuous variable can take any value in an interval, so its values cannot be listed one by one. Probabilities are therefore given to intervals, such as a wait of between 2 and 3 minutes.</p></div>
+  {{ S.graph("explorer", "density", "s7_m3_s2", "Choose “the constant k” and move <i>k</i> until the total area is 1. Then choose “a probability” and move <i>a</i> and <i>b</i>: the probability is the shaded area, and the same width gives more where the graph is higher.") }}
   <ul>
-  <li>A <b>continuous</b> random variable, such as a time, a length or a mass, can take any value in an interval. Its probabilities are areas under the graph of a function <i>f</i>, called its <b>probability density function</b> (density function for short).</li>
+  <li>The probabilities of a continuous random variable are areas under the graph of a function <i>f</i>, called its <b>probability density function</b> (density function for short).</li>
   <li>If you are asked for a probability such as <span style="white-space:nowrap">P(1 ≤ <i>X</i> ≤ 2),</span> find the area under <i>f</i> from 1 to 2: integrate <i>f</i> from 1 to 2, by hand or with the GDC.</li>
   <li>If you are asked to show that <i>f</i> is a probability density function, check the first two lines of the box.</li>
   <li>If <i>f</i> contains an unknown number <i>k</i>: Step 1: integrate <i>f</i> over the whole interval where it is not 0. Step 2: set the result equal to 1 and solve for <i>k</i>.</li>
@@ -40,7 +64,8 @@
 {% endcall %}
 
 {#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
-{% call S.idea(2, "The normal distribution N(μ, σ²)", syllabus="3p.s7.SP10 3p.s7.SP13", checks=("sigma_from_n",)) %}
+{% call S.idea(3, "The normal distribution N(μ, σ²)", syllabus="3p.s7.SP10 3p.s7.SP13", checks=("sigma_from_n",)) %}
+  <div class="s67-why" data-origin="added"><p>A density can have any shape. One shape appears so often in real data that it has its own name and its own GDC commands.</p></div>
   <ul>
   <li>Many measurements, such as heights, masses and test marks, have a histogram with one peak that is symmetric and shaped like a bell. They can be modelled by a <b>normal distribution</b>.</li>
   <li>A normal distribution is given by its expected value μ (the mean) and its standard deviation σ. It is written N(μ, σ²): the second number is σ², the square of the standard deviation (the variance).</li>
@@ -61,9 +86,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, second part -#}
-{% call S.idea(3, "The empirical rule, and checking a normal model", syllabus="3p.s7.SP11 3p.s7.SP10", checks=("empirical_above",),
-               graph=("explorer", "model", "s7_m3_s2"),
-               caption="Move μ and σ: μ moves the bell sideways and a larger σ makes it wider and lower. Choose 1, 2 or 3 standard deviations and notice that the shaded share is always about 68 %, 95 % or 99.7 %.") %}
+{% call S.idea(4, "The empirical rule, and checking a normal model", syllabus="3p.s7.SP11 3p.s7.SP10", checks=("empirical_above",)) %}
+  <div class="s67-why" data-origin="added"><p>A few areas of the normal curve are the same for every μ and σ. Knowing them by heart makes many questions quick.</p></div>
+  {{ S.graph("explorer", "model", "s7_m3_s2", "Move μ and σ: μ moves the bell sideways and a larger σ makes it wider and lower. Choose 1, 2 or 3 standard deviations and notice that the shaded share is always about 68 %, 95 % or 99.7 %.") }}
   <ul>
   <li>The <b>empirical rule</b> in the box gives quick estimates without the GDC. Use it with the symmetry: about 95 % of the values lie within 2σ of μ, so about 5 % lie outside and about 2.5 % lie above μ + 2σ.</li>
   <li>If you are asked whether a normal model fits data: Step 1: use the mean and the standard deviation of the data as μ and σ. Step 2: find the proportions of the data from μ − σ to μ + σ and from μ − 2σ to μ + 2σ. Step 3: compare them with 68 % and 95 %, and check that the histogram is roughly symmetric with one peak.</li>
@@ -87,9 +112,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "Finding normal probabilities with the GDC", syllabus="3p.s7.SP12", checks=("normal_above",),
-               graph=("explorer", "prob", "s7_m3_s2"),
-               caption="Choose the kind of probability and move the ends <i>a</i> and <i>b</i>. The readout gives the shaded area and the normal cdf entries; notice that a region on one side of μ always has a probability below 0.5.") %}
+{% call S.idea(5, "Finding normal probabilities with the GDC", syllabus="3p.s7.SP12", checks=("normal_above",)) %}
+  <div class="s67-why" data-origin="added"><p>The normal density has no primitive that can be written with the usual functions (powers, e, ln), so its areas cannot be calculated exactly by hand. The GDC finds them.</p></div>
+  {{ S.graph("explorer", "prob", "s7_m3_s2", "Choose the kind of probability and move the ends <i>a</i> and <i>b</i>. The readout gives the shaded area and the normal cdf entries; notice that a region on one side of μ always has a probability below 0.5.") }}
   <ul>
   <li>If you are asked for a probability for a normal variable, use the <b>normal cdf</b> command of the GDC. You enter the lower end, the upper end, μ and σ, as in the box.</li>
   <li>Step 1: sketch a bell with μ in the middle and shade the region you want. Step 2: write the probability, for example <span style="white-space:nowrap">P(<i>X</i> &lt; 182).</span> Step 3: use normal cdf. Check with the sketch: a region that lies on one side of μ has a probability below 0.5.</li>
@@ -116,9 +141,9 @@
 {% endcall %}
 
 {#- sheet key idea 4, first part (split, rubric: over 260 words) -#}
-{% call S.idea(5, "Finding a value when the probability is given: inverse normal", syllabus="3p.s7.SP12", checks=("inverse_right",),
-               graph=("explorer", "quant", "s7_m3_s2"),
-               caption="Choose where the given area lies and move the area slider. Notice that for an area to the right the GDC needs 1 minus that area, and that an area of 0.5 gives <i>a</i> = μ.") %}
+{% call S.idea(6, "Finding a value when the probability is given: inverse normal", syllabus="3p.s7.SP12", checks=("inverse_right",)) %}
+  <div class="s67-why" data-origin="added"><p>Some questions turn the problem round: the probability is known and the value is wanted, such as the height of a door that 99 % of people can walk through.</p></div>
+  {{ S.graph("explorer", "quant", "s7_m3_s2", "Choose where the given area lies and move the area slider. Notice that for an area to the right the GDC needs 1 minus that area, and that an area of 0.5 gives <i>a</i> = μ.") }}
   <ul>
   <li>If you know a probability and are asked for the value <i>a</i> with <span style="white-space:nowrap">P(<i>X</i> ≤ <i>a</i>) = <i>k</i>,</span> use the <b>inverse normal</b> command of the GDC. You enter the area to the left of <i>a</i>, μ and σ.</li>
   <li>You use it for questions such as a guaranteed lifetime, the mark needed to be in the top 10 %, or the mass below which 1 % of bags lie.</li>
@@ -140,7 +165,8 @@
 {% endcall %}
 
 {#- sheet key idea 4, second part -#}
-{% call S.idea(6, "The interval that holds the middle p %", syllabus="3p.s7.SP12", checks=("middle_interval",)) %}
+{% call S.idea(7, "The interval that holds the middle p %", syllabus="3p.s7.SP12", checks=("middle_interval",)) %}
+  <div class="s67-why" data-origin="added"><p>Questions about what is usual, such as the usual range of the mass of a newborn baby, ask for an interval in the middle of the distribution.</p></div>
   <ul>
   <li>If you are asked for the interval, symmetric about μ, that holds the middle 80 %: the other 20 % is split into two tails of 10 %, so use inverse normal with the areas 0.1 and 0.9.</li>
   </ul>
@@ -358,7 +384,7 @@
   <p>A machine fills bottles; the volume \(V\) (ml) follows \(N(750,4^2)\). A bottle is underfilled if \(V&lt;745\).</p>
   <ul class="s67-parts">
   <li><b class="pl">(a)</b>Find the probability that a bottle is underfilled.</li>
-  <li><b class="pl">(b)</b>Find the proportion of bottles between 742 and 758 ml. Which rule from Key idea 3 gives this value approximately?</li>
+  <li><b class="pl">(b)</b>Find the proportion of bottles between 742 and 758 ml. Which rule from Key idea 4 gives this value approximately?</li>
   <li><b class="pl">(c)</b>Find the volume that 95 % of the bottles exceed.</li>
   <li><b class="pl">(d)</b>A pack has 50 bottles. Find the probability that at least 5 are underfilled.</li></ul>
   {% call S.reveal("Answers") %}<p><b>(a)</b> 0.106 <b>(b)</b> 0.954, the empirical rule <b>(c)</b> about 743.4 ml <b>(d)</b> 0.619</p>{% endcall %}

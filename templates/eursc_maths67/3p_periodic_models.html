@@ -1,5 +1,6 @@
 {#- 3p_periodic_models: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F7_Periodic_Models_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
 
-{{ S.hero("Many things that repeat, such as tides, daylight or a Ferris wheel, can be modelled by a sine wave. What each parameter a, b, c and d does, how to build a model from data, and how to use it to predict.") }}
+{{ S.hero("Many things that repeat, such as tides, daylight or a Ferris wheel, can be modelled by a sine wave. This lesson shows what each number in the model does, builds a model from data, and uses it to answer questions.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "The graph of y = sin x and its key values", syllabus="3p.s6.AN23", checks=("degrees_to_radians",),
-               graph=("explorer", "unitCircle", "s6_m3_f7"),
-               caption="Move <i>x</i>, the angle in radians. The height of the point on the circle of radius 1 is sin <i>x</i>; notice that it draws the sine graph, which repeats after 2π.", open=True) %}
+{% call S.idea(1, "The graph of y = sin x and its key values", syllabus="3p.s6.AN23", checks=("degrees_to_radians",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 the sine was used for angles in triangles. As a function of a real number it gives a wave, a model for many things that repeat.</p></div>
+  {{ S.graph("explorer", "unitCircle", "s6_m3_f7", "Move <i>x</i>, the angle in radians. The height of the point on the circle of radius 1 is sin <i>x</i>; notice that it draws the sine graph, which repeats after 2π.") }}
   <ul>
   <li>In this topic, angles are measured in <b>radians</b>: π radians is 180°. To change between degrees and radians, use the formulas in the box.</li>
   <li>The graph of <span style="white-space:nowrap">y = sin x</span> is a wave that goes up to 1 and down to −1.</li>
@@ -34,9 +35,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Amplitude and midline: y = a sin x + d", syllabus="3p.s6.AN23 3p.s6.AN25", checks=("range_of_wave",),
-               graph=("explorer", "ampMid", "s6_m3_f7"),
-               caption="Change <i>a</i> and <i>d</i>. The grey dashed lines show the maximum and the minimum, and the purple dashed line is the midline <i>y</i> = <i>d</i>. Notice that <i>d</i> moves the midline and <i>a</i> sets the distance from the midline to the top.") %}
+{% call S.idea(2, "Amplitude and midline: y = a sin x + d", syllabus="3p.s6.AN23 3p.s6.AN25", checks=("range_of_wave",)) %}
+  <div class="s67-why" data-origin="added"><p>Real waves are taller or shorter than sin <i>x</i>, and they swing about a level other than 0, such as a tide about the mean sea level.</p></div>
+  {{ S.graph("explorer", "ampMid", "s6_m3_f7", "Change <i>a</i> and <i>d</i>. The grey dashed lines show the maximum and the minimum, and the purple dashed line is the midline <i>y</i> = <i>d</i>. Notice that <i>d</i> moves the midline and <i>a</i> sets the distance from the midline to the top.") }}
   <ul>
   <li>The number <i>a</i> in front of sin <i>x</i> stretches the wave vertically by the factor <i>a</i>. If <i>a</i> is negative, the wave is also flipped: it starts by going down from the midline.</li>
   <li>The number <i>d</i> at the end moves the whole wave up or down.</li>
@@ -56,9 +57,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "The period of y = sin(bx)", syllabus="3p.s6.AN24 3p.s6.AN23", checks=("period_of_wave",),
-               graph=("explorer", "period", "s6_m3_f7"),
-               caption="Change <i>b</i>. The purple bar shows one period. Notice that <i>b</i> = 2 gives two full waves between 0 and 2π, so the period is π.") %}
+{% call S.idea(3, "The period of y = sin(bx)", syllabus="3p.s6.AN24 3p.s6.AN23", checks=("period_of_wave",)) %}
+  <div class="s67-why" data-origin="added"><p>Each repeating quantity has its own rhythm, and the model must repeat with the same rhythm.</p></div>
+  {{ S.graph("explorer", "period", "s6_m3_f7", "Change <i>b</i>. The purple bar shows one period. Notice that <i>b</i> = 2 gives two full waves between 0 and 2π, so the period is π.") }}
   <ul>
   <li>The period <i>p</i> is the length of one full wave, for example the distance from one maximum to the next.</li>
   <li>If <i>b</i> is bigger than 1, the wave is squeezed horizontally and the period is shorter than 2π. If <i>b</i> is between 0 and 1, the wave is stretched and the period is longer.</li>
@@ -82,9 +83,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "The phase shift: y = sin(b(x − c))", syllabus="3p.s6.AN23 3p.s6.AN25", checks=("phase_shift",),
-               graph=("explorer", "phase", "s6_m3_f7"),
-               caption="Change <i>c</i>, and switch between <i>b</i> = 1 and <i>b</i> = 2. The purple dot marks where the wave crosses its midline going up; notice that it moves to <i>x</i> = <i>c</i>, and the maximum comes a quarter of a period later.") %}
+{% call S.idea(4, "The phase shift: y = sin(b(x − c))", syllabus="3p.s6.AN23 3p.s6.AN25", checks=("phase_shift",)) %}
+  <div class="s67-why" data-origin="added"><p>Real waves rarely start at zero at time 0: high tide may come at 3 a.m.</p></div>
+  {{ S.graph("explorer", "phase", "s6_m3_f7", "Change <i>c</i>, and switch between <i>b</i> = 1 and <i>b</i> = 2. The purple dot marks where the wave crosses its midline going up; notice that it moves to <i>x</i> = <i>c</i>, and the maximum comes a quarter of a period later.") }}
   <ul>
   <li>The number <i>c</i> moves the wave sideways: <span style="white-space:nowrap">x − c</span> moves it <i>c</i> to the right, and <span style="white-space:nowrap">x + c</span> moves it <i>c</i> to the left. This horizontal shift is also called the <b>phase shift</b>.</li>
   <li>If <i>a</i> &gt; 0, the wave crosses its midline going up at <span style="white-space:nowrap">x = c</span>, and its maximum comes a quarter of a period later.</li>
@@ -107,9 +108,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Finding a sine model from data or a graph", syllabus="3p.s6.AN25", checks=("model_from_extremes",),
-               graph=("explorer", "fitModel", "s6_m3_f7"),
-               caption="The purple dots are the depths in the example, measured every hour. Change <i>a</i>, <i>d</i>, <i>p</i> and <i>c</i> until the curve passes through them; the readout tells you which numbers already match the data.") %}
+{% call S.idea(5, "Finding a sine model from data or a graph", syllabus="3p.s6.AN25", checks=("model_from_extremes",)) %}
+  <div class="s67-why" data-origin="added"><p>In practice the model is not given: it must be built from measurements or from a graph.</p></div>
+  {{ S.graph("explorer", "fitModel", "s6_m3_f7", "The purple dots are the depths in the example, measured every hour. Change <i>a</i>, <i>d</i>, <i>p</i> and <i>c</i> until the curve passes through them; the readout tells you which numbers already match the data.") }}
   <p>If you are asked to find a model <span style="white-space:nowrap">y = a sin(b(x − c)) + d</span> from data or a graph:</p>
   <ul>
   <li><b>Step 1:</b> find <i>a</i> and <i>d</i> from the maximum and the minimum, with the formulas in the box. Use a positive <i>a</i> unless the question says otherwise.</li>
@@ -136,6 +137,7 @@
 
 {#- sheet key idea 6, first part (split, rubric: over 260 words) -#}
 {% call S.idea(6, "Using a model: values, largest and smallest, levels", syllabus="3p.s6.AN26", checks=("wheel_height",)) %}
+  <div class="s67-why" data-origin="added"><p>Once built, a model answers questions about any time, such as the depth of the water at noon.</p></div>
   <p>In a word problem, if you are asked to:</p>
   <ul>
   <li>find the value at a given time, put the time into the model;</li>
@@ -153,9 +155,9 @@
 {% endcall %}
 
 {#- sheet key idea 6, second part -#}
-{% call S.idea(7, "How long above a level, and the limits of a model", syllabus="3p.s6.AN26 3p.s6.AN27", checks=("time_above_level",),
-               graph=("explorer", "levelK", "s6_m3_f7"),
-               caption="Move the level <i>k</i> and the day <i>t</i>. The shaded part shows the days with more than <i>k</i> hours of daylight; for <i>k</i> = 16 it runs from about day 116 to day 226.") %}
+{% call S.idea(7, "How long above a level, and the limits of a model", syllabus="3p.s6.AN26 3p.s6.AN27", checks=("time_above_level",)) %}
+  <div class="s67-why" data-origin="added"><p>Boats can only enter some harbours while the water is deep enough, so the time spent above a level matters.</p></div>
+  {{ S.graph("explorer", "levelK", "s6_m3_f7", "Move the level <i>k</i> and the day <i>t</i>. The shaded part shows the days with more than <i>k</i> hours of daylight; for <i>k</i> = 16 it runs from about day 116 to day 226.") }}
   <p>If you are asked how long the quantity stays above <i>k</i>:</p>
   <ul>
   <li><b>Step 1:</b> find a time when the curve goes up through <i>k</i>, and the next time, when it comes down through <i>k</i>.</li>

@@ -1,5 +1,6 @@
 {#- 5p_projection_distances: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V6_Projection_Distances_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
 
-{{ S.hero("The perpendicular projection of a point on a line, the distance from a point to a line and between parallel lines, which side of a line a point is on, and reflections and areas.") }}
+{{ S.hero("The shortest path from a point to a line meets the line at a right angle. This lesson finds that point, the projection, and the distances from a point to a line and between parallel lines, and uses them for reflections and areas.") }}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "Projection on a line given by a vector equation", syllabus="5p.s6.GE07", checks=("proj_vector",),
-               graph=("explorer", "projSlide", "s6_m5_v6"),
-               caption="Slide Q along the line <i>d</i>. PQ is shortest, and the scalar product of the vector PQ with <i>u</i> is 0, exactly when Q is the projection H.", open=True) %}
+{% call S.idea(1, "Projection on a line given by a vector equation", syllabus="5p.s6.GE07", checks=("proj_vector",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson the scalar product showed when two vectors are perpendicular. The point of a line closest to P is where the segment from P meets the line at a right angle, so the scalar product finds it.</p></div>
+  {{ S.graph("explorer", "projSlide", "s6_m5_v6", "Slide Q along the line <i>d</i>. PQ is shortest, and the scalar product of the vector PQ with <i>u</i> is 0, exactly when Q is the projection H.") }}
   <ul>
   <li>The <b>perpendicular projection</b> of a point P on a line is the point H of the line where the perpendicular from P meets it. It is also called the foot of the perpendicular.</li>
   <li>H is the point of the line closest to P, so the distance from P to the line is the length PH.</li>
@@ -32,6 +33,7 @@
 
 {#- sheet key idea 1, second part -#}
 {% call S.idea(2, "Projection on a line given by a Cartesian equation, and the distance PH", syllabus="5p.s6.GE07 5p.s6.GE08", checks=("proj_cartesian",)) %}
+  <div class="s67-why" data-origin="added"><p>When the line is given by a Cartesian equation, there is a shorter route to the projection.</p></div>
   <ul>
   <li>If the line is given by a Cartesian equation <span style="white-space:nowrap"><i>ax</i> + <i>by</i> = <i>c</i></span>, its normal vector (<i>a</i>, <i>b</i>) is the direction of the perpendicular from P. Step 1: write the parametric equations of the perpendicular (in the box). Step 2: put them into <span style="white-space:nowrap"><i>ax</i> + <i>by</i> = <i>c</i></span> and solve for <i>t</i>. Step 3: put <i>t</i> back in to get H.</li>
   </ul>
@@ -48,9 +50,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(3, "The distance from a point to a line, and which side of the line a point is on", syllabus="5p.s6.GE08", checks=("point_line_distance",),
-               graph=("explorer", "sideDist", "s6_m5_v6"),
-               caption="Move P across the line. The sign of 2<i>x</i> + <i>y</i> − 2 tells you the side (positive on the shaded side), and its size divided by √5 is the distance.") %}
+{% call S.idea(3, "The distance from a point to a line, and which side of the line a point is on", syllabus="5p.s6.GE08", checks=("point_line_distance",)) %}
+  <div class="s67-why" data-origin="added"><p>Many questions only ask how far a point is from a line, or on which side of the line it lies.</p></div>
+  {{ S.graph("explorer", "sideDist", "s6_m5_v6", "Move P across the line. The sign of 2<i>x</i> + <i>y</i> − 2 tells you the side (positive on the shaded side), and its size divided by √5 is the distance.") }}
   <ul>
   <li>If a question asks only for the distance from a point to a line, use the formula in the box: you do not need H. If later parts also need H (for example for a reflection), find H first with Key idea 1 or 2; the distance is then PH.</li>
   <li>First write the equation of the line in the form <span style="white-space:nowrap"><i>ax</i> + <i>by</i> = <i>c</i>.</span></li>
@@ -75,9 +77,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "The distance between two parallel lines", syllabus="5p.s6.GE08", checks=("parallel_distance",),
-               graph=("explorer", "parallelGap", "s6_m5_v6"),
-               caption="Change <i>c</i> to move the second line, and move A along the first line: the green gap does not change. With the second button the second line is written as 4<i>x</i> + 2<i>y</i> = 2<i>c</i>: divide it by 2 first so that <i>a</i> and <i>b</i> are the same.") %}
+{% call S.idea(4, "The distance between two parallel lines", syllabus="5p.s6.GE08", checks=("parallel_distance",)) %}
+  <div class="s67-why" data-origin="added"><p>Two parallel lines have the same normal vector, so the gap between them can be measured straight across, along that normal, with one formula.</p></div>
+  {{ S.graph("explorer", "parallelGap", "s6_m5_v6", "Change <i>c</i> to move the second line, and move A along the first line: the green gap does not change. With the second button the second line is written as 4<i>x</i> + 2<i>y</i> = 2<i>c</i>: divide it by 2 first so that <i>a</i> and <i>b</i> are the same.") }}
   <ul>
   <li>Parallel lines are the same distance apart everywhere, so you can also take any point of one line and use the formula of Key idea 3.</li>
   <li>If you are asked for the distance between two parallel lines, Step 1: write both equations with the same <i>a</i> and <i>b</i> (multiply or divide one equation if needed). Step 2: use the formula in the box.</li>
@@ -100,9 +102,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(5, "Reflections and areas with the projection and the distance", syllabus="5p.s6.GE07 5p.s6.GE08", checks=("reflection",),
-               graph=("explorer", "reflect", "s6_m5_v6"),
-               caption="Move P. H is the midpoint of P and its reflection P′, so P′ = 2H − P. When P is on the line, P′ = P.") %}
+{% call S.idea(5, "Reflections and areas with the projection and the distance", syllabus="5p.s6.GE07 5p.s6.GE08", checks=("reflection",)) %}
+  <div class="s67-why" data-origin="added"><p>Mirror images and the areas of triangles both come down to a projection or a distance.</p></div>
+  {{ S.graph("explorer", "reflect", "s6_m5_v6", "Move P. H is the midpoint of P and its reflection P′, so P′ = 2H − P. When P is on the line, P′ = P.") }}
   <p>In a problem, if you are asked to:</p>
   <ul>
   <li>reflect a point P in a line: Step 1: find the projection H of P (Key idea 1 or 2). Step 2: H is the midpoint of P and its reflection P′, so use the formula in the box;</li>

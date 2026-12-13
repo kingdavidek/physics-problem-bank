@@ -1,5 +1,6 @@
 {#- 5p_sequences: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_Q1_Sequences_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a sequence is) and a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,14 +8,35 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-teal s67-alt-red">
 
-{{ S.hero("Lists of numbers that follow a rule: how to find their terms, how to show that they increase or decrease, and what happens to them in the long run.") }}
+{{ S.hero("A sequence is a list of numbers that follows a rule. This lesson shows how to find its terms, how to show that it increases or decreases, and how to find its limit.") }}
 
-{#- sheet key idea 1 -#}
-{% call S.idea(1, "Finding terms: explicit and recursive rules", syllabus="5p.s6.AL05 5p.s6.AL06 5p.s6.AL07", checks=("next_term",),
-               graph=("explorer", "seqdef", "s6_m5_q1"),
-               caption="Choose a definition and move <i>n</i>. An explicit formula gives any term at once; a recursive rule needs all the terms before it.", open=True) %}
+{#- added 2026-12-08 (plan, section 23): what a sequence is -#}
+{% call S.idea(1, "What is a sequence?", syllabus="5p.s6.AL06 5p.s6.AL05", checks=("term_index",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>Many lists of numbers follow a rule: 3, 7, 11, 15, … goes up by 4 each time. Such a list is a sequence. Its rule lets you find any term without writing out the whole list.</p></div>
   <ul>
   <li>A <b>sequence</b> is a list of numbers <i>u</i><sub>0</sub>, <i>u</i><sub>1</sub>, <i>u</i><sub>2</sub>, … The first term may be <i>u</i><sub>0</sub> or <i>u</i><sub>1</sub>: read which one the question gives.</li>
+  <li data-origin="added">Each number in the list is a <b>term</b>. In <i>u</i><sub><i>n</i></sub>, the number <i>n</i> is the <b>index</b>: it gives the position of the term in the list.</li>
+  <li data-origin="added">A sequence can be given by its first terms, by an explicit formula or by a recursive rule (Key idea 2).</li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(u_0,~u_1,~u_2,~\ldots\) or \(u_1,~u_2,~u_3,~\ldots\)<br>\(u_n\): the term with index \(n\)<br>\(u_{n+1}\): the term after \(u_n\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> The sequence 2, 4, 8, 16, … starts with <span class="s67-nw">\(u_1\).</span> So <span class="s67-nw">\(u_1 = 2\),</span> <span class="s67-nw">\(u_2 = 4\),</span> \(u_3 = 8\) and <span class="s67-nw">\(u_4 = 16\).</span> Each term is double the one before, so <span class="s67-nw">\(u_5 = 32\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> if the first term is <span class="s67-nw">\(u_0\),</span> then \(u_3\) is the fourth term, not the third.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>The sequence 5, 8, 11, 14, … starts with <span class="s67-nw">\(u_0\).</span> Find \(u_2\) and <span class="s67-nw">\(u_5\).</span>
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(u_0 = 5\),</span> <span class="s67-nw">\(u_1 = 8\),</span> <span class="s67-nw">\(u_2 = 11\).</span> Each term is 3 more than the one before, so <span class="s67-nw">\(u_3 = 14\),</span> \(u_4 = 17\) and <span class="s67-nw">\(u_5 = 20\).</span></details></li>
+  <li>The sequence 10, 7, 4, 1, … starts with <span class="s67-nw">\(u_1\).</span> Which term is <span class="s67-nw">\(-5\)?</span>
+  <details class="s67-ans"><summary>Answer</summary>Each term is 3 less than the one before: <span class="s67-nw">\(u_5 = -2\)</span> and <span class="s67-nw">\(u_6 = -5\).</span> So \(-5\) is <span class="s67-nw">\(u_6\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1 (its definition of a sequence moved to section 1 on 2026-12-08) -#}
+{% call S.idea(2, "Finding terms: explicit and recursive rules", syllabus="5p.s6.AL05 5p.s6.AL06 5p.s6.AL07", checks=("next_term",)) %}
+  <div class="s67-why" data-origin="added"><p>A list only shows the first few terms and does not say for certain what comes next. A rule fixes every term, so nothing is left to guessing.</p></div>
+  {{ S.graph("explorer", "seqdef", "s6_m5_q1", "Choose a definition and move <i>n</i>. An explicit formula gives any term at once; a recursive rule needs all the terms before it.") }}
+  <ul>
   <li>An <b>explicit</b> formula gives <i>u</i><sub><i>n</i></sub> straight from <i>n</i>. If you are asked for a term, put the value of <i>n</i> into the formula.</li>
   <li>A <b>recursive</b> rule gives the first term and a rule that makes each term from the one before. If you are asked for a term:</li>
   <li><b>Step 1:</b> start from the first term.</li>
@@ -43,9 +65,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Showing that a sequence is increasing or decreasing", syllabus="5p.s6.AL09 5p.s6.AL08", checks=("difference_sign",),
-               graph=("explorer", "mono", "s6_m5_q1"),
-               caption="Move <i>a</i> and <i>b</i>, then move <i>k</i> to look at one step. The sign of <i>u</i><sub><i>n</i>+1</sub> − <i>u</i><sub><i>n</i></sub> is the same for every <i>n</i>, so it decides whether the sequence is increasing or decreasing.") %}
+{% call S.idea(3, "Showing that a sequence is increasing or decreasing", syllabus="5p.s6.AL09 5p.s6.AL08", checks=("difference_sign",)) %}
+  <div class="s67-why" data-origin="added"><p><i>u</i><sub><i>n</i>+1</sub> − <i>u</i><sub><i>n</i></sub> is the change from one term to the next, so its sign tells you whether each step goes up or down.</p></div>
+  {{ S.graph("explorer", "mono", "s6_m5_q1", "Move <i>a</i> and <i>b</i>, then move <i>k</i> to look at one step. The sign of <i>u</i><sub><i>n</i>+1</sub> − <i>u</i><sub><i>n</i></sub> is the same for every <i>n</i>, so it decides whether the sequence is increasing or decreasing.") }}
   <ul>
   <li>A sequence is <b>increasing</b> if each term is greater than or equal to the one before, and <b>decreasing</b> if each term is less than or equal to the one before. A sequence that is increasing or decreasing is called <b>monotonic</b>.</li>
   <li>On a graph of the points (<i>n</i>, <i>u</i><sub><i>n</i></sub>), the points of an increasing sequence go up, and those of a decreasing sequence go down.</li>
@@ -73,9 +95,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Finding the limit of a sequence given by a formula", syllabus="5p.s6.AL10", checks=("limit_fraction",),
-               graph=("explorer", "lim", "s6_m5_q1"),
-               caption="Choose a type and move the numbers. For a fraction, divide by the highest power of <i>n</i>; for <i>q</i><sup><i>n</i></sup>, look at the size of <i>q</i>.") %}
+{% call S.idea(4, "Finding the limit of a sequence given by a formula", syllabus="5p.s6.AL10", checks=("limit_fraction",)) %}
+  <div class="s67-why" data-origin="added"><p>When <i>n</i> is very large, a number divided by a power of <i>n</i> becomes tiny, so only the highest powers of <i>n</i> decide where a fraction in <i>n</i> goes.</p></div>
+  {{ S.graph("explorer", "lim", "s6_m5_q1", "Choose a type and move the numbers. For a fraction, divide by the highest power of <i>n</i>; for <i>q</i><sup><i>n</i></sup>, look at the size of <i>q</i>.") }}
   <ul>
   <li>If the terms get closer and closer to one number <i>L</i>, then <i>L</i> is the <b>limit</b> of the sequence; we say the sequence <b>converges</b> to <i>L</i>.</li>
   <li>If not, the sequence has no limit; we say it <b>diverges</b>. For example, the terms can grow without bound (they tend to +∞).</li>
@@ -103,9 +125,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Exploring a recursive rule with the GDC", syllabus="5p.s6.AL07 5p.s6.AL10 5p.s6.AL05 5p.s6.AL08", checks=("recursive_limit",),
-               graph=("explorer", "recur", "s6_m5_q1"),
-               caption="The rule is <i>u</i><sub><i>n</i>+1</sub> = <i>r</i><i>u</i><sub><i>n</i></sub> + <i>d</i>. Move the first term and the numbers in the rule, and read the terms like a GDC table: do they increase or decrease, and which number do they seem to approach?") %}
+{% call S.idea(5, "Exploring a recursive rule with the GDC", syllabus="5p.s6.AL07 5p.s6.AL10 5p.s6.AL05 5p.s6.AL08", checks=("recursive_limit",)) %}
+  <div class="s67-why" data-origin="added"><p>If the terms approach <i>L</i>, then for large <i>n</i> both <i>u</i><sub><i>n</i></sub> and <i>u</i><sub><i>n</i>+1</sub> are close to <i>L</i>. The rule <span class="s67-nw"><i>u</i><sub><i>n</i>+1</sub> = <i>f</i>(<i>u</i><sub><i>n</i></sub>)</span> then becomes <span class="s67-nw"><i>L</i> = <i>f</i>(<i>L</i>)</span>, which is why <i>L</i> can be checked this way.</p></div>
+  {{ S.graph("explorer", "recur", "s6_m5_q1", "The rule is <i>u</i><sub><i>n</i>+1</sub> = <i>r</i><i>u</i><sub><i>n</i></sub> + <i>d</i>. Move the first term and the numbers in the rule, and read the terms like a GDC table: do they increase or decrease, and which number do they seem to approach?") }}
   <ul>
   <li>For a recursive rule there is usually no quick formula, so you compute the terms with the GDC (sequence mode, or the Ans key).</li>
   <li>If you are asked to explore a recursive rule:</li>

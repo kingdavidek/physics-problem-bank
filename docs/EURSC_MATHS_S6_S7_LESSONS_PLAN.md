@@ -1,6 +1,6 @@
 # European School mathematics, S6 and S7: lessons from revision sheets (plan)
 
-**Status:** planned 2026-11-16 on the Phase 6 tree of `docs/EURSC_MATHS_S4_S5_PLAN.md`. All decisions taken (David, 2026-11-16 and 2026-11-17): D1 to D11 as recommended, D12 syllabus order (there is no full maths-support plan). Phase 0 done 2026-11-17 (section 13): the syllabus map and the lesson list. Phase 1 done 2026-11-21 (section 14): the platform and a fixture lesson; no real lesson yet. Phase 2 done 2026-11-21 (section 15): the import tool; extended 2026-11-28 to David's 63 interactive sheets, with D3 revised to one lesson per sheet (section 16). Phase 3 done 2026-11-28 (section 17): the three pilot lessons, live on the Learn page, reviewed by David and revised (the rubric adjusted, five long sections split). Nothing committed. A prototype of the two mechanical steps (maths and animations) was run on the two example pairs; its numbers are in sections 2 and 4.
+**Status:** planned 2026-11-16 on the Phase 6 tree of `docs/EURSC_MATHS_S4_S5_PLAN.md`. All decisions taken (David, 2026-11-16 and 2026-11-17): D1 to D11 as recommended, D12 syllabus order (there is no full maths-support plan). Phase 0 done 2026-11-17 (section 13): the syllabus map and the lesson list. Phase 1 done 2026-11-21 (section 14): the platform and a fixture lesson; no real lesson yet. Phase 2 done 2026-11-21 (section 15): the import tool; extended 2026-11-28 to David's 63 interactive sheets, with D3 revised to one lesson per sheet (section 16). Phase 3 done 2026-11-28 (section 17): the three pilot lessons, live on the Learn page, reviewed by David and revised (the rubric adjusted, five long sections split). Nothing committed. A prototype of the two mechanical steps (maths and animations) was run on the two example pairs; its numbers are in sections 2 and 4. A pilot of context and a new section layout, on the S6 5P complex numbers lesson (2026-12-07, section 22), was reviewed by David on 2026-12-08 and trimmed; the rules and plan for the other lessons are section 23 (decisions taken 2026-12-08).
 
 **Goal.** A full suite of S6 and S7 lessons (75, section 8) for both maths courses, 3 periods (3P) and 5 periods (5P), made by translating David's revision sheets into Problem Bank lessons. A sheet is an HTML page with animated "key ideas" and practice problems, plus a separate worked-solutions page. The lessons:
 - keep the sheets' layout and their animations;
@@ -1132,3 +1132,274 @@ They reported **166 findings: 34 major, 132 minor.** No worked example on a page
 3. The steps in the written lessons stay inside one bullet.
 
 **Test changes.** `scripts/test_eursc_maths67_import_smoke.py` expects the explorer scripts at `?v=2`. The site's CSS total (cap 306,800 B in `test_u8_a11y_smoke.py` and `test_zorp_charm_smoke.py`) is kept under the cap by writing the new phone rules compactly.
+
+## 22. Context and layout: the complex numbers pilot (2026-12-07)
+
+David looked at `5p_complex_numbers_intro` (S6 5P) on 2026-12-07 and asked for two changes, on this lesson first, before the other lessons follow:
+- **Context.** The sheets were written for revision, so a lesson starts straight with how to do things. A lesson on the platform also has to say what the idea is and why it is needed (what a complex or an imaginary number is).
+- **Layout.** All the text sat in the left column and the figure in the right one, so below the figure the right column was empty.
+
+**Context added** (all marked `data-origin="added"`, D8):
+- A new section 1, "What is a complex number?": why x² = −1 has no real solution, the number i with i² = −1, imaginary numbers, a + bi with its real and imaginary parts, the real numbers inside ℂ, and equal complex numbers (moved from the sheet's idea 1). It has a new still figure, `figures/5p_complex_numbers_intro_sets.svg` (the nested sets ℕ to ℂ, with two example numbers in each), a table example, a Try it, and a new Quick Check (`parts`: the imaginary part of 4 − 7i).
+- The sheet's idea 1 becomes section 2, "Powers of i": why the powers repeat every four (i³ and i⁴ worked out), a Watch out for the remainder 0, and a second Try it.
+- Sections 3 to 6 (the sheet's ideas 2 to 5) each open with a short paragraph on what the idea is and why it works (treat i as a letter; why the conjugate makes the bottom real; square roots of a negative number; why z = x + yi turns one equation into two). The "Key idea" references are renumbered.
+- The hero summary is a full sentence.
+- **Trimmed after David's first look (2026-12-08).** The context has to be plain and short for a pupil meeting complex numbers for the first time. Out: the story of mathematicians "adding" numbers (confusing), the history note, the point-with-two-coordinates comparison, and anything the bullets already say. The figure now shows example numbers in each set instead of the equations each set solves, and the why-paragraphs are one to three sentences.
+
+**Layout.** A section opens with its why-paragraph across the full width (`.s67-why`). The figure or explorer is placed inside the text, after it (`S.figure` or `S.graph` in the body instead of the `idea()` argument). From 761 px it floats on the right, and the bullets, box, examples, Watch out and Try it flow beside it and then under it, so neither side is left empty. On a phone it comes after the why-paragraph, before the bullets. The bullets of such a section have a line height of 1.6 instead of 1.9. Sections that keep their figure in the `idea()` argument are unchanged, so the other lessons look as before. `s67-lesson.css` is loaded as `?v=3`.
+
+**Checks.** The lessons smoke passes (76 pages, 1,640 MCQs, 21 figures); its CSS cap is 23,500 B (the stylesheet is 22,897 B). The site's CSS total rose to 307,645 B, so the caps in `test_u8_a11y_smoke.py`, `test_zorp_charm_smoke.py` and `test_gcse_maths_hints_ladder_smoke.py` are raised from 306,800 to 307,800 B; those three smokes and the import smoke pass. Browser check of the lesson at 1,280 and 390 px, light and dark: no MathJax error, no raw TeX, no horizontal scroll. Every new statement and answer was checked by hand.
+
+**Next.** David reviews the lesson. If he keeps the approach, the other lessons get the same two changes, lesson by lesson (a why-paragraph per section, a "What is …?" section where a lesson starts without one, and the figure moved into the text).
+
+## 23. Context and layout for the other lessons: rules and plan (planned 2026-12-08)
+
+David asked on 2026-12-08 for rules and a plan to give the other lessons the changes of the pilot (section 22), and took decisions D1 to D5 the same day. The plan is also in the chat as a Claude Doc.
+
+### Summary
+
+The other 74 S6–S7 lessons get the two changes piloted on the S6 5P complex numbers lesson. Each section opens with a short, plain paragraph on what the idea is and why it works. The figure or explorer moves into the section text, so that no column is left empty.
+
+- **Why.** The lessons were translated from revision sheets, which start straight with how to do things. A lesson on the platform is also where pupils meet the idea, so it must say what the idea is first.
+- **What David's review of the pilot added.** The context has to be plain and short for a pupil meeting the idea for the first time: no story of how mathematics developed, no history notes, no comparisons with later topics, and nothing the bullets already say.
+- **How.** The layout change is mechanical and goes to all lessons at once. The context is written lesson by lesson, in batches by course, and David reviews the first batch before the others follow.
+
+### Content rules
+
+The reader is a pupil meeting the idea for the first time. Every added sentence must help that pupil understand or solve something.
+
+1. **A why-paragraph opens every section.** One to three sentences, at most 55 words. It says what the idea is, or why the method works. It does not give the steps: the bullets do that.
+2. **State facts directly.** Define a term ("i is defined by i² = −1") instead of telling how it came about.
+3. **No fluff.** Leave out:
+    - stories of how mathematics developed ("mathematicians added new numbers");
+    - history notes and names;
+    - lists of applications ("used in electronics");
+    - comparisons that need a later topic ("like a point with two coordinates", before the complex plane);
+    - rhetorical questions, "imagine", and words such as "powerful" or "magic".
+4. **Say each fact once.** The why-paragraph does not repeat a bullet, the box or an example. If a bullet already says what the idea is, the why-paragraph gives only the reason it works, in one sentence.
+5. **Plain words, the course's own terms.** A new term is in bold where it first appears and is defined there. Notation and level follow the syllabus line, as the bullets already do.
+6. **A "What is …?" section** opens a lesson whose main topic is new to the pupil (D2; the list is under The lessons). It holds the definitions, one example, a Watch out, a Try it and one new Quick Check. A figure is added only if it shows the idea plainly. The "Key idea" references are renumbered.
+7. **David's sheet text stays as he wrote it.** Additions are marked `data-origin="added"`. A sheet bullet is moved only when it belongs in a new "What is …?" section.
+8. **The summary under the title** is one or two full sentences on what the lesson lets the pupil do. No fragments.
+9. **A lesson that continues an earlier one** names what it builds on in one sentence of its first why-paragraph ("In S6 you wrote complex numbers as a + bi.").
+10. **Every new statement and answer is checked by hand.** A new Quick Check follows the bank's rules: a computed key, four distinct options, and a note on each wrong one.
+
+| Instead of | Write |
+| --- | --- |
+| Each time an equation had no solution, mathematicians added new numbers. | The square of a real number is never negative, so x² = −1 has no real solution. |
+| Cardano and Bombelli first calculated with square roots of negative numbers in the 1500s. | (nothing) |
+| You calculate with complex numbers as with algebraic expressions such as 2 + 3x: treat i like a letter, and replace i² by −1 whenever it appears. The answer is again a complex number, written in the form a + bi. | Calculate with complex numbers as with expressions such as 2 + 3x: treat i like a letter, and replace i² by −1. |
+| Each set solves an equation that the one before cannot. | Each set of numbers contains the one before it. |
+
+### Layout rules
+
+The layout is the pilot's, applied the same way to every section that has a figure or an explorer (369 of the 436 sections).
+
+1. **The figure goes inside the section text,** right after the why-paragraph. In the template, the `idea()` call keeps no figure arguments, and the body calls `S.graph(…)` or `S.figure(…)` instead.
+2. **From 761 px wide,** the figure sits on the right, at most 340 px wide. The bullets, the box, the examples, the Watch out and the Try it run beside it, then continue at full width below it. No column is left empty.
+3. **On a phone,** the figure comes after the why-paragraph and before the bullets.
+4. **Sections without a figure** (67) stay at full width, with the why-paragraph first.
+5. **No layout code per lesson.** Every lesson uses the same styles in `s67-lesson.css`, as built for the pilot. A lesson that needs something else is raised with David first.
+6. **The bullets keep the pilot's line spacing** (1.6 instead of 1.9), which comes with the layout.
+
+### Check rules
+
+A lesson counts as done only when all five checks pass.
+
+1. **The lessons smoke** passes: one Quick Check per section, the bank keys, the syllabus lines and `data-origin` on every section.
+2. **A new context check in the same smoke,** for each lesson already converted. It requires:
+    - a why-paragraph first in every section, of at most 55 words;
+    - the figure inside the text, with no figure argument left on `idea()`;
+    - none of a short list of banned words ("mathematician", "invented", "discovered", "century", "history", "imagine").
+3. **A maths check by hand** of every new statement, example and answer.
+4. **A browser check** of the lesson at 1,280 px and 390 px, in light and dark mode:
+    - no MathJax error, no raw TeX and no sideways scroll;
+    - no section where the figure runs more than about 120 px below the text beside it (an empty strip).
+5. **A read-through against the content rules,** sentence by sentence, before the batch goes to David.
+
+### The lessons
+
+The 74 other lessons have 436 sections: 436 why-paragraphs to write and 369 figures to move. Each course's counts:
+
+| Course | Lessons | Sections | With a figure or explorer | Text only |
+| --- | --- | --- | --- | --- |
+| S6 3P | 14 | 91 | 74 | 17 |
+| S7 3P | 11 | 63 | 52 | 11 |
+| S6 5P (without the pilot) | 26 | 153 | 129 | 24 |
+| S7 5P | 23 | 129 | 114 | 15 |
+| **All** | **74** | **436** | **369** | **67** |
+
+**"What is …?" sections (D2).** A lesson gets one when its main topic is new to the pupil: a new kind of object or idea that is not in the course's S4–S5 syllabus (4P before 3P, 6P before 5P) and not in an earlier S6–S7 lesson. A new member of a known family, such as a new kind of function, does not count. When the first section already defines the idea, its definition bullets move into the new section. Twenty-nine lessons qualify; two of them already open with such a section, so 27 new sections are written. The titles are working titles.
+
+| Lesson | Course | New first section | Batch |
+| --- | --- | --- | --- |
+| `3p_rate_of_change` | S6 3P | What is a rate of change? | Calibration |
+| `3p_derivative` | S6 3P | What is the derivative? | S6 3P |
+| `3p_counting` | S6 3P | What is a counting problem? | S6 3P |
+| `3p_combinations` | S6 3P | What is a combination? | S6 3P |
+| `3p_random_variables` | S6 3P | What is a random variable? | S6 3P |
+| `3p_binomial` | S6 3P | What is a binomial distribution? | S6 3P |
+| `3p_natural_logarithm` | S7 3P | What is ln x? | Calibration |
+| `3p_area_approximation` | S7 3P | already opens with one ("Why areas matter") | S7 3P |
+| `3p_integration` | S7 3P | What is a primitive? | S7 3P |
+| `3p_bivariate_statistics` | S7 3P | What is bivariate data? | S7 3P |
+| `3p_continuous_distributions` | S7 3P | What is a continuous random variable? | S7 3P |
+| `3p_hypothesis_testing` | S7 3P | What is a hypothesis test? | S7 3P |
+| `5p_sequences` | S6 5P | What is a sequence? | Calibration |
+| `5p_inverse_functions` | S6 5P | What is an inverse function? | S6 5P |
+| `5p_limits` | S6 5P | already opens with one ("What a limit means") | S6 5P |
+| `5p_derivative` | S6 5P | What is the derivative? | S6 5P |
+| `5p_line_equations` | S6 5P | What is a vector equation of a line? | S6 5P |
+| `5p_counting` | S6 5P | What is a counting problem? | S6 5P |
+| `5p_combinations` | S6 5P | What is a combination? | S6 5P |
+| `5p_random_variables` | S6 5P | What is a random variable? | S6 5P |
+| `5p_binomial` | S6 5P | What is a binomial distribution? | S6 5P |
+| `5p_primitives` | S7 5P | What is a primitive? | S7 5P |
+| `5p_definite_integral` | S7 5P | What does a definite integral measure? | S7 5P |
+| `5p_lines_3d` | S7 5P | What are coordinates in space? | S7 5P |
+| `5p_vector_product` | S7 5P | What is the vector product? | S7 5P |
+| `5p_planes_intersections` | S7 5P | What is the equation of a plane? | S7 5P |
+| `5p_bivariate_statistics` | S7 5P | What is bivariate data? | S7 5P |
+| `5p_continuous_distributions` | S7 5P | What is a continuous random variable? | S7 5P |
+| `5p_normal_distribution` | S7 5P | What is the normal distribution? | S7 5P |
+
+The other lessons continue a topic the pupil already knows. They get rule 9 of the content rules instead: one sentence naming what they build on.
+
+**Section length.** Five sections are already over the 250-word guide (in `3p_functions_from_graphs`, `3p_test_errors`, `5p_function_study`, `5p_definite_integral` and `5p_improper_volumes`). If a why-paragraph of about 40 words counted, 89 sections would pass 250 words (decision D3).
+
+### The plan
+
+The layout goes to all lessons first, in one pass, because it is mechanical. The context follows in five batches, starting with a calibration batch of four lessons that David reviews before the rest.
+
+1. **Phase 0: rules into the repo.** These rules become section 23 of the lessons plan. The context check goes into the lessons smoke, for a list of converted lessons that starts with the pilot. A script moves each figure from the `idea()` call into the section text.
+2. **Phase 1: layout for all 74 lessons.** The script runs on every lesson. The figure goes to the top of the section text until the why-paragraph exists. Then the lessons smoke runs, and the browser check covers every lesson. *Gate: David looks at three lessons of his choice.*
+3. **Phase 2: calibration batch.** One lesson per course gets its context, including three new "What is …?" sections. *Gate: David reviews all four, and the rules are adjusted to his comments.*
+4. **Phases 3 to 6: the four courses,** one batch each, in the order of decision D1. Each batch is written, checked, then summarised for David lesson by lesson. *Gate: David spot-checks; a batch goes live once he agrees.*
+5. **Phase 7: closing.** Two reviewer agents read every converted lesson, one against the content rules and one for the maths. Their findings are fixed. Then the full suite runs, the docs are updated and the laptop is synced. A commit follows only when David asks.
+
+| Batch | Lessons | Sections (+ new) | What it holds |
+| --- | --- | --- | --- |
+| Calibration | 4 | 23 (+3) | `5p_sequences` (S6 5P), `3p_rate_of_change` (S6 3P) and `3p_natural_logarithm` (S7 3P), each with a "What is …?" section, and `5p_complex_numbers` (S7 5P, continues the pilot) |
+| S7 5P | 22 | 123 (+8) | the rest of S7 5P |
+| S7 3P | 10 | 58 (+4) | the rest of S7 3P |
+| S6 5P | 25 | 149 (+7) | the rest of S6 5P |
+| S6 3P | 13 | 83 (+5) | the rest of S6 3P |
+
+The browser check needs a browser that the laptop's shell does not have. So the work is done in the cloud copy of the repo, as before, and every changed file is copied to the laptop after its batch. Each batch's files are checked against the laptop's copies before they are overwritten.
+
+### Decisions for David
+
+David took the five decisions on 8 December 2026: D1 (a), D2 (b), D3 (a), D4 (a) and D5 (a).
+
+| # | Decision | Options | Chosen |
+| --- | --- | --- | --- |
+| D1 | Order of the four course batches | (a) S7 5P, S7 3P, S6 5P, S6 3P, as for the generators; (b) S6 first | **(a)** |
+| D2 | Which lessons get a "What is …?" section | (a) the three that start with a method; (b) every lesson whose main topic is new to the pupil; (c) none | **(b)**: 27 lessons, listed under The lessons |
+| D3 | Does the why-paragraph count toward the 250-word guide? | (a) no, like the Try it; (b) yes, and the sections that go over are split | **(a)** |
+| D4 | When the layout changes | (a) all lessons at once, first; (b) each lesson with its context | **(a)** |
+| D5 | The closing review | (a) two reviewer agents, one for the rules and one for the maths; (b) my own checks only | **(a)** |
+
+### Risks and open points
+
+The main risk is 436 paragraphs drifting into the vague, repeated text David objected to in the pilot.
+
+- **Padding and repeats.** Mitigated by the 55-word cap, the banned-word check, the calibration batch and the closing review. Any paragraph that only restates a bullet is cut to one sentence.
+- **An empty strip beside a tall explorer** when a section has little text. The browser check flags it; the fix is raised with David rather than solved with per-lesson styles.
+- **Twenty-seven lessons gain a section,** so their progress rail counts one more step, and each needs a new Quick Check with notes on its wrong options.
+- **Size.** About 17,000 new words over several sessions. Each batch stands on its own, so the work can pause between batches.
+- **Laptop sync.** If the laptop is offline at the end of a batch, the batch's files wait in the chat until it is back.
+- **Nothing is committed** until David asks; a commit per batch is possible.
+
+### Phases 0 and 1 (2026-12-08)
+
+- **Phase 0.** `scripts/s67_figure_into_text.py` moves each key idea's figure or explorer from the `idea()` call into the section text (right after the why-paragraph when there is one). It parses the call's arguments, changes nothing on a second run, and `--check` lists any idea still carrying a figure argument. The lessons smoke now checks, for every lesson but the fixture, that no section keeps its figure beside the text; and, for the lessons in `CONTEXT_DONE` (so far the pilot), that every section opens with a why-paragraph of at most 55 words with none of the banned words in it or in an added section. A test with made-up sections shows each check firing.
+- **Phase 1.** The script moved 369 figures in 74 lessons (the pilot already had its 6 in the text; the fixture keeps the old form, so the macro's figure arguments stay tested). Every lesson was rendered before and after: the figures and the page text are identical, only the figures' place changed, and no two-column idea is left. The lessons smoke and the import smoke pass. Browser check of all 75 lessons at 1,280 px and 390 px in light and dark mode and at 820 px: no MathJax error, no raw TeX, no sideways scroll, no page error, and no section where the figure runs below the text beside it (375 floated figures). The narrowest text column beside a figure is 350 px.
+- **New sheets.** The import tool still writes the figure into the `idea()` call (its smoke expects that form). After importing a sheet, run `scripts/s67_figure_into_text.py <slug>`; the lessons smoke fails until it is done.
+
+### Phase 2: the calibration batch (2026-12-08)
+
+David looked at the layout on 2026-12-08 ("looks fine, please start"). The four calibration lessons are in `CONTEXT_DONE`.
+
+- **`5p_sequences` (S6 5P).** New section 1, "What is a sequence?": the sheet's definition bullet moved from its idea 1, the term and the index, a box, an example, a Watch out (u₃ is the fourth term when the list starts at u₀), a Try it and the Quick Check `term_index`. Why-paragraphs on the other four sections; a full-sentence summary.
+- **`3p_rate_of_change` (S6 3P).** New section 1, "What is a rate of change?": change in y over change in x, the same everywhere on a line and not on a curve, its sign; Quick Check `rate_meaning`. The nine "Key idea" references in the text and the practice are renumbered. The summary is no longer a question.
+- **`3p_natural_logarithm` (S7 3P).** New section 1, "What is ln x?": the sheet's two definition bullets and the first two lines of its box moved there; Quick Check `ln_meaning`. The sheet's idea 1 keeps the graph and the exact values and is retitled "The graph of ln x and exact values".
+- **`5p_complex_numbers` (S7 5P, written in Phase 5).** Why-paragraphs only; the first names what S6 gave (rule 9). The bullet on alternating currents is removed (an application, content rule 3).
+- **Style.** Bullets in a section with a why-paragraph and no figure also get the 1.6 line height; `s67-lesson.css` is loaded as `?v=4` (22,921 B).
+- **Checks.** The lessons smoke passes with its context check on the five converted lessons (1,643 MCQs); the u8 a11y, zorp charm and hints ladder smokes pass (CSS budgets). Every new statement and answer was checked by hand. Browser check of the four lessons at 1,280 and 390 px, light and dark: no MathJax error, no raw TeX, no sideways scroll, no empty strip. Why-paragraphs are 22 to 42 words.
+- **For David's review.** Whether the "What is …?" sections need a figure (they have none), the retitled ln section, and the length and tone of the why-paragraphs.
+
+### Phase 3: the S7 5P batch (2026-12-09)
+
+David approved the calibration batch on 2026-12-08: no figure is needed in a "What is …?" section, the ln retitle stands, and the why-paragraphs have the right length and tone. The other 22 S7 5P lessons are now in `CONTEXT_DONE`; with `5p_complex_numbers`, the whole S7 5P course is done.
+
+- **Why-paragraphs only (14 lessons).** `5p_complex_roots`, `5p_arithmetic_geometric_sequences`, `5p_sums_of_terms`, `5p_functions_review`, `5p_composite_inverse`, `5p_trig_functions`, `5p_exp_log_functions`, `5p_limits_growth`, `5p_asymptotes`, `5p_function_study`, `5p_optimisation`, `5p_integration_techniques`, `5p_improper_volumes`, `5p_distances_angles_3d`. Each has a full-sentence summary where the old one was a list of topics.
+- **`5p_primitives`.** New section 1, "What is a primitive?"; Quick Check `primitive_meaning`. The sheet's idea 1 is retitled "The family of primitives F + C".
+- **`5p_definite_integral`.** New section 1, "What does a definite integral measure?": the bullet on the ends of the integral and the area moved there; Quick Check `integral_area`.
+- **`5p_lines_3d`.** New section 1, "What are coordinates in space?": the bullet on the axes and the "coords" explorer moved there; Quick Check `space_point`. The bullet on navigation is removed (an application, content rule 3). The old idea 1 is retitled "Vectors in space: unit vectors, lengths and midpoints".
+- **`5p_vector_product`.** New section 1, "What is the vector product?": the written idea 2's bullets on what u × v means, its "area" explorer, two box lines and its Watch out moved there; Quick Check `cross_length`. The old idea 2 is retitled "Testing for parallel vectors, and a vector perpendicular to two vectors" and has a new Watch out (u × v = 0 means parallel; u · v = 0 means perpendicular).
+- **`5p_planes_intersections`.** New section 1, "What is a plane in space?" (working title "What is the equation of a plane?"); Quick Check `plane_equation`.
+- **`5p_bivariate_statistics`.** New section 1, "What are bivariate data?" (plural, to agree with "data are"): the definition bullet moved there; Quick Check `bivariate_meaning`.
+- **`5p_continuous_distributions`.** New section 1, "What is a continuous random variable?": the discrete-or-continuous bullet, the e-mail example and the Quick Check `continuous_rv` moved there. The old idea 1 is retitled "Probabilities as areas under a curve" and has a new example (a bus waiting time with a flat density: the probability is a rectangle's area) and a new Quick Check, `area_zero`.
+- **`5p_normal_distribution`.** New section 1, "What is the normal distribution?": the bell-curve bullet and the central limit theorem bullet moved there (the second no longer opens with a question), and a new bullet says how μ and σ shape the curve; Quick Check `normal_shape`. The old idea 1 is retitled "Normal probabilities with the GDC".
+- **Two "What is …?" sections have a figure.** In `5p_lines_3d` and `5p_vector_product` the explorer showed exactly what the moved bullets define, so it moved with them.
+- **Fixes on the way.** The Quick Check solution of `primitive_meaning` had a prime inside a raw string and broke the bank's Python; it is fixed. Seven formula boxes separated two items with plain spaces, which the browser shows as one space; they now use an em space, as the imported sheets do. Four of these are outside this batch: `3p_conditional_probability`, `3p_functions_from_graphs`, `3p_natural_logarithm` and `3p_quadratic_functions`.
+- **Checks.** The lessons smoke passes with its context check on 27 lessons (1,651 MCQs); the import and syllabus smokes pass. The stylesheet did not change, so the CSS budget smokes were not needed. Every new statement and answer was checked by hand. Browser check of the 22 lessons at 1,280 px (light and dark), 820 px and 390 px (light and dark): no MathJax error, no raw TeX, no sideways scroll, no page error, no empty strip. There are 131 why-paragraphs, of 13 to 43 words.
+- **For David's review.** The spot-check gate before the S7 3P batch.
+
+### Phase 4: the S7 3P batch (2026-12-09)
+
+David said "please go ahead" after the S7 5P report. The ten other S7 3P lessons are now in `CONTEXT_DONE`; with `3p_natural_logarithm`, the whole S7 3P course is done.
+
+- **Why-paragraphs only (6 lessons).** `3p_functions_review`, `3p_exponential_function`, `3p_exp_log_models`, `3p_area_approximation` (its section 1 already says why areas matter), `3p_integration_applications`, `3p_test_errors`. Each has a full-sentence summary.
+- **`3p_integration`.** New section 1, "What is a primitive?", as in `5p_primitives`, with an eˣ example for 3P: the sheet's definition bullet moved there; Quick Check `prim_meaning`. The sheet's idea 1 is retitled "The family of primitives F + C".
+- **`3p_bivariate_statistics`.** New section 1, "What are bivariate data?": the sheet's bullets on pairs of values and on the axes moved there; Quick Check `bivariate_meaning`. The sheet's idea 1 keeps the description and is retitled "Describing a scatter diagram".
+- **`3p_continuous_distributions`.** New section 1, "What is a continuous random variable?", as in the 5P lesson: the first sentence of the sheet's first bullet moved there; Quick Check `continuous_meaning`. The sheet's idea 1 is retitled "Density functions: probabilities as areas"; its first bullet now starts with the density.
+- **`3p_hypothesis_testing`.** New section 1, "What is a hypothesis test?": the sheet's first bullet moved there, with the idea of a test (assume the claim, then ask how likely the data are), an example with 9 heads in 10 tosses (probability 0.011) and Quick Check `test_idea`. The sheet's idea 1 keeps its title.
+- **`5p_primitives`.** Its section 2 why-paragraph repeated the first bullet; it now has the same wording as section 2 of `3p_integration`.
+- **Checks.** The lessons smoke passes with its context check on 37 lessons (1,655 MCQs). Every new statement and answer was checked by hand; the two binomial probabilities were computed. Browser check of the 10 lessons and `5p_primitives` at 1,280 px (light and dark), 820 px and 390 px (light and dark): no MathJax error, no raw TeX, no sideways scroll, no page error, no empty strip. There are 62 why-paragraphs, of 14 to 40 words.
+- **For David's review.** The spot-check gate before the S6 5P batch.
+
+### Phase 5: the S6 5P batch (2026-12-09)
+
+David said "please go ahead" after the S7 3P report. The other 25 S6 5P lessons are now in `CONTEXT_DONE`; with the pilot and `5p_sequences`, the whole S6 5P course is done.
+
+- **Why-paragraphs only (18 lessons).** `5p_functions_domain_range`, `5p_function_properties`, `5p_combining_functions`, `5p_graph_transformations`, `5p_rational_functions`, `5p_limits` (its section 1 already says what a limit means), `5p_differentiation_rules`, `5p_derivative_applications`, `5p_exp_log`, `5p_exp_log_methods`, `5p_vectors_distance`, `5p_circles`, `5p_intersecting_lines`, `5p_scalar_product`, `5p_projection_distances`, `5p_velocity_vectors`, `5p_binomial_theorem`, `5p_probability`. Each has a full-sentence summary.
+- **`5p_inverse_functions`.** New section 1, "What is an inverse function?": the sheet's first bullet moved there, with f(2) = 7 meaning f⁻¹(7) = 2 and an example that undoes 2x + 3 step by step; Quick Check `inverse_meaning`.
+- **`5p_derivative`.** New section 1, "What is the derivative?": the slope of the tangent, its sign, and the sheet's bullet on the rate of change at one instant (moved there); Quick Check `derivative_meaning`. The sheet's idea 1 is retitled "From the average rate of change to the derivative".
+- **`5p_line_equations`.** New section 1, "What is a vector equation of a line?": the sheet's bullets on a point and a direction vector and on the parameter moved there, with the picture of a walker moving at constant velocity; Quick Check `line_meaning`. The sheet's idea 1 keeps its title, box, example and Try it.
+- **`5p_counting`.** New section 1, "What is a counting problem?": counting instead of listing, listing small cases in a fixed order, and checking a rule on a small case; Quick Check `count_list`. The sheet's idea 1 defines no term, so nothing moved.
+- **`5p_combinations`.** New section 1, "What is a combination?": the sheet's definition bullet and its swap test moved there, with "k! times fewer than the ordered choices"; Quick Check `combo_meaning`. The sheet's idea 1 is retitled "Calculating n choose k".
+- **`5p_random_variables`.** New section 1, "What is a random variable?": the sheet's first bullet moved there, with the notation P(X = k) and two coins as the example; Quick Check `rv_meaning`.
+- **`5p_binomial`.** New section 1, "What is a binomial distribution?": success or failure in repeated trials, the notation B(n, p) and a penalty example; Quick Check `binom_meaning`. The sheet's idea 1, "When is X binomial?", keeps the exact conditions, so nothing moved.
+- **Checks.** The lessons smoke passes with its context check on 62 lessons (1,662 MCQs). Every new statement and answer was checked by hand. Browser check of the 25 lessons at 1,280 px (light and dark), 820 px and 390 px (light and dark): no MathJax error, no raw TeX, no sideways scroll, no page error, no empty strip. There are 156 why-paragraphs, of 11 to 40 words.
+- **For David's review.** The spot-check gate before the S6 3P batch.
+
+### Phase 6: the S6 3P batch (2026-12-09)
+
+David said "please go ahead" after the S6 5P report. The other 13 S6 3P lessons are now in `CONTEXT_DONE`; with `3p_rate_of_change`, all 75 lessons have their context.
+
+- **Why-paragraphs only (8 lessons).** `3p_functions_from_graphs`, `3p_quadratic_functions`, `3p_linear_inverse_exponential`, `3p_derivative_applications`, `3p_periodic_models`, `3p_probability_rules`, `3p_conditional_probability`, `3p_models_overview` (its summary was already full sentences and is kept). The others have a full-sentence summary.
+- **`3p_derivative`.** New section 1, "What is the derivative?": the sheet's bullets on the slope of the tangent at x and on the derivative function moved there, with f(x) = x² as the example (slopes 2, 6 and −4, so f′(x) = 2x); Quick Check `derivative_function`. The sheet's idea 1 is retitled "Using f′: slopes, tangents and units".
+- **`3p_counting`, `3p_combinations`, `3p_random_variables`, `3p_binomial`.** New sections 1 as in the S6 5P lessons, with 3P wording and their own Quick Checks (`count_list`, `combo_meaning`, `rv_meaning`, `binom_meaning`). In `3p_counting` the second Try it lists two-digit codes with repeats, and nothing moved; in `3p_combinations` the definition bullet and the swap test moved, and the sheet's idea 1 is retitled "Calculating n choose k"; in `3p_random_variables` the first bullet moved; in `3p_binomial` the sheet's idea 1 keeps the conditions and the formula.
+- **Checks.** The lessons smoke passes with its context check on all 75 lessons (1,667 MCQs). Every new statement and answer was checked by hand. Browser check of the 13 lessons at 1,280 px (light and dark), 820 px and 390 px (light and dark): no MathJax error, no raw TeX, no sideways scroll, no page error, no empty strip. There are 88 why-paragraphs, of 11 to 40 words.
+- **Next.** David's spot-check, then Phase 7: the two reviewer agents (content rules and maths) over all 75 lessons, the full suite, the docs and the laptop sync. Once every lesson is converted, the smoke can check the context of every lesson instead of a list.
+
+### Phase 7: closing (2026-12-10)
+
+David asked for the closing phase after the S6 3P batch. Nothing is committed.
+
+- **Two independent reviewers (D5).** Each read a plain-text dump of everything the project added. The content reviewer checked the summaries, the why-paragraphs, the "What is …?" sections and the retitles against the content rules, comparing each why-paragraph with the full section. The maths reviewer recomputed every example, Try it answer and Quick Check, and checked every mathematical claim. Content: 28 must-fix, 74 should-fix, 26 nits. Maths: 2 must-fix, 15 should-fix, 30 nits; every Quick Check key was right.
+- **What they found, and what changed.** All must-fix and should-fix findings are fixed (174 changes in 70 files), with the maths nits that make a statement exact:
+  - Why-paragraphs that repeated a bullet of their section now give the reason instead.
+  - Four wrong claims about earlier lessons: S6 already taught ln and tan (`5p_functions_review`), composition, inverses and the chain rule (`5p_composite_inverse`), the product, quotient and chain rules (`5p_function_study`), and y = a·bˣ (`3p_exponential_function`).
+  - Misleading statements: shrinking terms do not make a sum settle (`5p_sums_of_terms`); a slanted asymptote needs a top of degree one more (`5p_asymptotes`); multiplying powers, not adding them, becomes adding logarithms (`5p_exp_log_functions`); an integral is an area only for a positive function (`5p_definite_integral`); a recursive rule does not give the 100th term at once (`5p_sequences`); a hypothesis test asks how likely a result at least this extreme is (`3p_hypothesis_testing`).
+  - Why-paragraphs that were only a list of applications now give the idea (decibels, air traffic, tides, casinos).
+  - Summaries that were lists of topics are full sentences (`5p_trig_functions`, `5p_distances_angles_3d`, `5p_function_study`, `5p_functions_review`, `3p_functions_review`).
+  - Rule 9 links added where a lesson builds on the one before (`5p_projection_distances`, `3p_conditional_probability`, `5p_improper_volumes`, `5p_lines_3d`); "S4 and S5 found …" is now "In S4 and S5 you found …".
+  - New terms in "What is …?" sections are bold where they first appear; apostrophes in added text are typographic.
+  - Quick Checks: `inverse_meaning` now says that f has an inverse; in the 3P `bivariate_meaning` a list of daily temperatures (a time series) is replaced by noon temperatures in 30 towns.
+  - Lessons David had already approved got small fixes too: `5p_sequences` (sections 2 to 4), `3p_rate_of_change` (sections 2 and 7, "large in size"), `3p_natural_logarithm` (section 3, "for x > 0"), `5p_complex_numbers` (sections 3 to 5) and the pilot ("a non-zero real number times i").
+  - Left as they are: nits of taste, such as a summary that shares a phrase with the first why-paragraph.
+- **The kinds map.** The new first sections moved the sheet's sections down by one in 28 lessons, which the kinds map smoke caught in the full suite. The map is renumbered, six kinds now practise the new section, and the other 22 new sections are in `SECTION_GAPS` (section 17 of the generators plan).
+- **The lessons smoke** no longer keeps a list of converted lessons: every lesson must have its context.
+

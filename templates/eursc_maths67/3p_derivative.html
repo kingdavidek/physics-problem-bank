@@ -1,6 +1,7 @@
 {#- 3p_derivative: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F5_Derivative_Function_v2.html, all five key ideas
     and all twelve questions. Phase 3 pilot (plan, section 17): Quick Checks from maths67_bank.BANKS, syllabus lines on
-    every section and card, additions marked data-origin="added". Waiting for David's review. -#}
+    every section and card, additions marked data-origin="added". Waiting for David's review.
+    2026-12-08 (plan, section 23): section 1 (what the derivative is) and a why-paragraph per section added; the sheet's idea 1 gave its first two bullets to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -8,15 +9,36 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
 
-{{ S.hero("From slopes at single points to a whole new function: the derivative f′. The power rule for xⁿ, derivatives of polynomials, reading graphs of f and f′, and motion.") }}
+{{ S.hero("The derivative f′ gives the slope of a graph at every point. This lesson differentiates powers and polynomials, links the graphs of f and f′, and uses the derivative for tangents and for motion.") }}
 
-{#- sheet key idea 1 -#}
-{% call S.idea(1, "The derivative f′: the slope of the tangent at every point", syllabus="3p.s6.AN11 3p.s6.AN12", checks=("slope_x2_at_4",),
-               graph=("explorer", "derivFn", "s6_m3_f5"),
-               caption="Move <i>x</i> along the curve. The purple point shows the slope of the tangent at <i>x</i>, and as <i>x</i> moves these points draw the graph of the derivative <i>f</i>′. Notice that for <i>y</i> = <i>x</i>² they lie on the line <i>y</i> = 2<i>x</i>.", open=True) %}
+{#- added 2026-12-09 (plan, section 23): what the derivative is; the sheet's first two bullets moved here -#}
+{% call S.idea(1, "What is the derivative?", syllabus="3p.s6.AN11", checks=("derivative_function",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the lesson on rates of change you found the slope of a curve at one point at a time, with a new calculation for each point. One formula that gives the slope at every <i>x</i> saves all that work.</p></div>
   <ul>
   <li>The <b>derivative</b> <i>f</i>′(<i>x</i>) is the slope of the tangent to the graph at <i>x</i> (see the lesson on rates of change). The slope is also called the gradient.</li>
   <li>Finding the slope for every <i>x</i> gives a new function, the <b>derivative function</b> <i>f</i>′. It is also written d<i>y</i>/d<i>x</i>, read “d y by d x”.</li>
+  <li data-origin="added"><i>f</i>′ is read “<i>f</i> prime”. <i>f</i> gives the heights of the graph; <i>f</i>′ gives its slopes.</li>
+  </ul>
+  <div class="s67-key" data-origin="added"><i>f</i>(<i>x</i>): the height of the graph at <i>x</i><br><i>f</i>′(<i>x</i>): the slope of the tangent at <i>x</i>, also written d<i>y</i>/d<i>x</i></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> For <span class="s67-nw">\(f(x) = x^2\),</span> the slope of the tangent is 2 at <span class="s67-nw"><i>x</i> = 1,</span> 6 at <span class="s67-nw"><i>x</i> = 3</span> and −4 at <span class="s67-nw"><i>x</i> = −2:</span> always twice <i>x</i>.</p>
+  <p>So <span class="s67-nw"><i>f</i>′(<i>x</i>) = 2<i>x</i>:</span> one formula for every slope.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> <i>f</i>′(3) is a slope, not a height: for <span class="s67-nw">\(f(x) = x^2\),</span> <span class="s67-nw"><i>f</i>(3) = 9</span> but <span class="s67-nw"><i>f</i>′(3) = 6.</span></div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>For <span class="s67-nw">\(f(x) = x^2\),</span> use <span class="s67-nw"><i>f</i>′(<i>x</i>) = 2<i>x</i></span> to find the slope at <span class="s67-nw"><i>x</i> = 5</span> and at <span class="s67-nw"><i>x</i> = −1.</span>
+  <details class="s67-ans"><summary>Answer</summary>10 and −2.</details></li>
+  <li><span class="s67-nw"><i>f</i>′(2) = 0.</span> What does the tangent at <span class="s67-nw"><i>x</i> = 2</span> look like?
+  <details class="s67-ans"><summary>Answer</summary>It is horizontal: its slope is 0.</details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(2, "Using f′: slopes, tangents and units", syllabus="3p.s6.AN11 3p.s6.AN12", checks=("slope_x2_at_4",)) %}
+  <div class="s67-why" data-origin="added"><p>With a formula for <i>f</i>′, the slope at any point, and the tangent there, take one short calculation.</p></div>
+  {{ S.graph("explorer", "derivFn", "s6_m3_f5", "Move <i>x</i> along the curve. The purple point shows the slope of the tangent at <i>x</i>, and as <i>x</i> moves these points draw the graph of the derivative <i>f</i>′. Notice that for <i>y</i> = <i>x</i>² they lie on the line <i>y</i> = 2<i>x</i>.") }}
+  <ul>
   <li>If you are asked for the slope at <i>x</i> = <i>a</i>, put <i>a</i> into <i>f</i>′(<i>x</i>). For the equation of the tangent there, use the formula in the box.</li>
   <li>If you are asked where the slope is a given number <i>m</i>:
   <ul class="s67-stp">
@@ -40,14 +62,14 @@
   <li>For <span class="s67-nw">\(f(x) = x^2\),</span> find the point where the slope of the tangent is <span class="s67-nw">\(-6\).</span> 
   <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(2x = -6\),</span> so <span class="s67-nw">\(x = -3\).</span> <span class="s67-nw">\(f(-3) = 9\),</span> so the point is <span class="s67-nw">\((-3,\,9)\).</span></details></li>
   <li><span class="s67-calc">calc</span> Use your GDC to find \(f'(2)\) for <span class="s67-nw">\(f(x) = x^3-x\).</span> 
-  <details class="s67-ans"><summary>Answer</summary>The GDC gives <span class="s67-nw">\(f'(2) = 11\).</span> (Check with Key idea 3: <span class="s67-nw">\(f'(x) = 3x^2-1\),</span> and <span class="s67-nw">\(3\times 4-1 = 11\).)</span></details></li>
+  <details class="s67-ans"><summary>Answer</summary>The GDC gives <span class="s67-nw">\(f'(2) = 11\).</span> (Check with Key idea 4: <span class="s67-nw">\(f'(x) = 3x^2-1\),</span> and <span class="s67-nw">\(3\times 4-1 = 11\).)</span></details></li>
   </ol></div>
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Differentiating powers of x: the power rule", syllabus="3p.s6.AN13 3p.s6.AN14 3p.s6.AN15", checks=("power_m2x4",),
-               graph=("explorer", "powerRule", "s6_m3_f5"),
-               caption="Choose the power <i>n</i> and the number in front <i>a</i>, then move <i>x</i>. Compare the slope from the power rule with the slope measured on the graph: they agree.") %}
+{% call S.idea(3, "Differentiating powers of x: the power rule", syllabus="3p.s6.AN13 3p.s6.AN14 3p.s6.AN15", checks=("power_m2x4",)) %}
+  <div class="s67-why" data-origin="added"><p>Finding <i>f</i>′ from the slopes of many tangents only works in simple cases. A rule gives <i>f</i>′ for every power of <i>x</i> at once.</p></div>
+  {{ S.graph("explorer", "powerRule", "s6_m3_f5", "Choose the power <i>n</i> and the number in front <i>a</i>, then move <i>x</i>. Compare the slope from the power rule with the slope measured on the graph: they agree.") }}
   <ul>
   <li>If you are asked to differentiate a power of <i>x</i>:
   <ul class="s67-stp">
@@ -75,9 +97,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Differentiating a polynomial term by term", syllabus="3p.s6.AN16 3p.s6.AN15", checks=("vertex_by_derivative",),
-               graph=("explorer", "polyDeriv", "s6_m3_f5"),
-               caption="Change <i>a</i>, <i>b</i> and <i>c</i>, then move <i>x</i>. The purple line is the graph of <i>f</i>′: where it is below the <i>x</i>-axis the parabola is decreasing, and where it is above, the parabola is increasing. Notice that <i>f</i>′ = 0 exactly under the vertex.") %}
+{% call S.idea(4, "Differentiating a polynomial term by term", syllabus="3p.s6.AN16 3p.s6.AN15", checks=("vertex_by_derivative",)) %}
+  <div class="s67-why" data-origin="added"><p>Many models are sums of powers of <i>x</i>, such as a cost of \(0.5x^2+3x+20\) euros.</p></div>
+  {{ S.graph("explorer", "polyDeriv", "s6_m3_f5", "Change <i>a</i>, <i>b</i> and <i>c</i>, then move <i>x</i>. The purple line is the graph of <i>f</i>′: where it is below the <i>x</i>-axis the parabola is decreasing, and where it is above, the parabola is increasing. Notice that <i>f</i>′ = 0 exactly under the vertex.") }}
   <ul>
   <li>To differentiate a polynomial, differentiate each term separately and add the results. A constant term gives 0.</li>
   <li>If the function has brackets or a number in the denominator, first write it as a sum of terms like 5<i>x</i>³:
@@ -109,9 +131,9 @@
 {% endcall %}
 
 {#- sheet key idea 4, first part (split at David's review, 2026-11-28) -#}
-{% call S.idea(4, "Sketching the graph of f′ from the graph of f", syllabus="3p.s6.AN17 3p.s6.AN11", checks=("fprime_negative",),
-               graph=("explorer", "fToFprime", "s6_m3_f5"),
-               caption="Pick a function and move <i>x</i>. Where <i>f</i> is increasing (green), the graph of <i>f</i>′ is above the <i>x</i>-axis; where <i>f</i> is decreasing (orange), it is below. Notice that <i>f</i>′ = 0 at the turning points of <i>f</i>.") %}
+{% call S.idea(5, "Sketching the graph of f′ from the graph of f", syllabus="3p.s6.AN17 3p.s6.AN11", checks=("fprime_negative",)) %}
+  <div class="s67-why" data-origin="added"><p>The graph of <i>f</i>′ can be sketched from the graph of <i>f</i> without any formula, by looking only at its slopes.</p></div>
+  {{ S.graph("explorer", "fToFprime", "s6_m3_f5", "Pick a function and move <i>x</i>. Where <i>f</i> is increasing (green), the graph of <i>f</i>′ is above the <i>x</i>-axis; where <i>f</i> is decreasing (orange), it is below. Notice that <i>f</i>′ = 0 at the turning points of <i>f</i>.") }}
   <p>If you are asked to sketch the graph of <i>f</i>′ from the graph of <i>f</i>:</p>
   <ul>
   <li><b>Step 1:</b> mark the <i>x</i> of each turning point of <i>f</i> (a maximum or a minimum of the graph). There <i>f</i>′ = 0, so these are the <i>x</i>-intercepts of the graph of <i>f</i>′ (also called its zeros).</li>
@@ -139,11 +161,11 @@
 {% endcall %}
 
 {#- sheet key idea 4, second part -#}
-{% call S.idea(5, "Reading the graph of f′ to describe f", syllabus="3p.s6.AN17", checks=("fprime_sign_change",),
-               figure_name="3p_derivative_read_fprime",
-               caption="The graph of <i>f</i>′(<i>x</i>) = <i>x</i>² − <i>x</i> − 2. Where it is above the <i>x</i>-axis, <i>f</i> increases; where it is below, <i>f</i> decreases. Where it crosses the <i>x</i>-axis, <i>f</i> has a turning point.") %}
+{% call S.idea(6, "Reading the graph of f′ to describe f", syllabus="3p.s6.AN17", checks=("fprime_sign_change",)) %}
+  <div class="s67-why" data-origin="added"><p>Sometimes only the slopes are known, for example a speed recorded over time, and the question is about the quantity itself.</p></div>
+  {{ S.figure("3p_derivative_read_fprime", caption="The graph of <i>f</i>′(<i>x</i>) = <i>x</i>² − <i>x</i> − 2. Where it is above the <i>x</i>-axis, <i>f</i> increases; where it is below, <i>f</i> decreases. Where it crosses the <i>x</i>-axis, <i>f</i> has a turning point.") }}
   <ul>
-  <li>If you are given the graph of <i>f</i>′, use the table of Key idea 4 the other way round to find where <i>f</i> is increasing or decreasing. Where <i>f</i>′ changes from positive to negative, <i>f</i> has a maximum; where it changes from negative to positive, <i>f</i> has a minimum.</li>
+  <li>If you are given the graph of <i>f</i>′, use the table of Key idea 5 the other way round to find where <i>f</i> is increasing or decreasing. Where <i>f</i>′ changes from positive to negative, <i>f</i> has a maximum; where it changes from negative to positive, <i>f</i> has a minimum.</li>
   <li>The graph of <i>f</i>′ does not tell you how high the graph of <i>f</i> is, because <i>f</i>(<i>x</i>), <i>f</i>(<i>x</i>) + 1 and <i>f</i>(<i>x</i>) − 3 all have the same derivative.</li>
   </ul>
   <div class="s67-key" data-origin="added">\(f'(x)>0\): \(f\) increasing<br>\(f'(x)&lt;0\): \(f\) decreasing<br>\(f'\) changes from + to −: maximum of \(f\)<br>\(f'\) changes from − to +: minimum of \(f\)</div>
@@ -162,9 +184,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(6, "Motion on a line: velocity and acceleration from the position", syllabus="3p.s6.AN12 3p.s6.AN11", checks=("acceleration",),
-               graph=("explorer", "motion", "s6_m3_f5"),
-               caption="Pick a motion, then move <i>t</i> or press ▶ Play. Notice that the particle on the top line moves to the right while <i>v</i> is positive, stops when <i>v</i> = 0, and moves to the left while <i>v</i> is negative.") %}
+{% call S.idea(7, "Motion on a line: velocity and acceleration from the position", syllabus="3p.s6.AN12 3p.s6.AN11", checks=("acceleration",)) %}
+  <div class="s67-why" data-origin="added"><p>A car on a road, a lift or a ball thrown upwards moves along a line. Derivatives describe its motion at every instant.</p></div>
+  {{ S.graph("explorer", "motion", "s6_m3_f5", "Pick a motion, then move <i>t</i> or press ▶ Play. Notice that the particle on the top line moves to the right while <i>v</i> is positive, stops when <i>v</i> = 0, and moves to the left while <i>v</i> is negative.") }}
   <p>An object moves along a line. Its position at time <i>t</i> is <i>s</i>(<i>t</i>).</p>
   <ul>
   <li>If you are given the position <i>s</i>(<i>t</i>), differentiate once to get the velocity <i>v</i>(<i>t</i>), and again to get the acceleration <i>a</i>(<i>t</i>).</li>

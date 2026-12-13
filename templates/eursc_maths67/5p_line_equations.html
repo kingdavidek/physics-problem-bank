@@ -1,5 +1,6 @@
 {#- 5p_line_equations: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V2_Equations_of_a_Line_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a vector equation of a line is) and a why-paragraph per section added; the sheet's idea 1 gave its first two bullets to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,15 +8,36 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
 
-{{ S.hero("The vector, parametric, Cartesian and slope forms of the equation of a line, and how to move between them.") }}
+{{ S.hero("A line is fixed by one of its points and a direction. This lesson writes the vector, parametric, Cartesian and slope forms of the equation of a line, and moves between them.") }}
 
-{#- sheet key idea 1 -#}
-{% call S.idea(1, "Writing the vector and parametric equations of a line", syllabus="5p.s6.GE01", checks=("point_on_line",),
-               graph=("explorer", "line_param", "s6_m5_v2"),
-               caption="Change <i>t</i> to move P along the line, and change the direction vector <i>u</i>. Choose “test (5, 4)” or “test (5, 2)” to see whether both equations give the same <i>t</i>.", open=True) %}
+{#- added 2026-12-09 (plan, section 23): what a vector equation of a line is; the sheet's first two bullets moved here -#}
+{% call S.idea(1, "What is a vector equation of a line?", syllabus="5p.s6.GE01", checks=("line_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 a line was written as <span class="s67-nw"><i>y</i> = <i>mx</i> + <i>p</i>.</span> That form cannot describe a vertical line, such as <span class="s67-nw"><i>x</i> = 3.</span> A description with vectors covers every line, vertical or not.</p></div>
   <ul>
   <li>To write the equation of a line you need one point A of the line and a <b>direction vector</b> <span class="s67-nw">\(\vec{u}\):</span> a vector along the line (not the zero vector).</li>
   <li>Every point P of the line is A plus a multiple of <span class="s67-nw">\(\vec{u}\).</span> The number <i>t</i> is the <b>parameter</b>: each value of <i>t</i> gives one point. <i>t</i> = 0 gives A, and a negative <i>t</i> gives a point on the other side of A.</li>
+  <li data-origin="added">A walker who starts at A and moves with the constant velocity \(\vec{u}\) is at P after a time <i>t</i>. The line is the whole path, for every <i>t</i>, negative ones included.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">a point A and a direction vector \(\vec{u}\) fix the line<br>\(\vec{AP} = t\,\vec{u}\): each value of <i>t</i> gives one point P</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> The line through A(1, 2) with direction vector <span class="s67-nw">\(\left( \begin{array}{c}3 \\ 1\end{array}\right)\):</span> <span class="s67-nw"><i>t</i> = 1</span> gives the point (4, 3), <span class="s67-nw"><i>t</i> = 2</span> gives (7, 4) and <span class="s67-nw"><i>t</i> = −1</span> gives (−2, 1).</p>
+  <p>All these points lie on one straight line through A.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> <i>t</i> is a number, not a point: P is the point, and <i>t</i> only says how far along the line P is.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A line goes through A(0, 1) with direction vector <span class="s67-nw">\(\left( \begin{array}{c}2 \\ 3\end{array}\right)\).</span> Give its points for <span class="s67-nw"><i>t</i> = 1</span> and <span class="s67-nw"><i>t</i> = −2.</span>
+  <details class="s67-ans"><summary>Answer</summary>(2, 4) and (−4, −5).</details></li>
+  <li>Is <span class="s67-nw">\(\left( \begin{array}{c}1 \\ 2\end{array}\right)\)</span> a direction vector of the line through (0, 0) and (3, 6)?
+  <details class="s67-ans"><summary>Answer</summary>Yes: the vector from (0, 0) to (3, 6) is <span class="s67-nw">\(\left( \begin{array}{c}3 \\ 6\end{array}\right) = 3\left( \begin{array}{c}1 \\ 2\end{array}\right)\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(2, "Writing the vector and parametric equations of a line", syllabus="5p.s6.GE01", checks=("point_on_line",)) %}
+  <div class="s67-why" data-origin="added"><p>Written out in coordinates, the idea gives two equations, one for <i>x</i> and one for <i>y</i>. They are the tool for every question about the points of the line.</p></div>
+  {{ S.graph("explorer", "line_param", "s6_m5_v2", "Change <i>t</i> to move P along the line, and change the direction vector <i>u</i>. Choose “test (5, 4)” or “test (5, 2)” to see whether both equations give the same <i>t</i>.") }}
+  <ul>
   <li>If you are asked whether a point lies on the line: Step 1: put its <i>x</i>-coordinate into the <i>x</i>-equation and solve for <i>t</i>. Step 2: do the same with its <i>y</i>-coordinate. Step 3: the point is on the line only if both values of <i>t</i> are the same.</li>
   <li>If you are asked for the point of the line with a given <i>x</i> (or <i>y</i>), solve that equation for <i>t</i>, then put this <i>t</i> into the other equation.</li>
   </ul>
@@ -40,9 +62,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Cartesian equation of a line: ax + by = c", syllabus="5p.s6.GE01", checks=("cartesian",),
-               graph=("explorer", "line_cartesian", "s6_m5_v2"),
-               caption="Change <i>a</i>, <i>b</i> and <i>c</i>, and move P along the line. Every point of the line makes <i>ax</i> + <i>by</i> equal to <i>c</i>, and the direction vector (−<i>b</i>, <i>a</i>) takes you from P to another point Q of the line.") %}
+{% call S.idea(3, "Cartesian equation of a line: ax + by = c", syllabus="5p.s6.GE01", checks=("cartesian",)) %}
+  <div class="s67-why" data-origin="added"><p>A single equation in <i>x</i> and <i>y</i>, with no parameter, is often quicker to work with.</p></div>
+  {{ S.graph("explorer", "line_cartesian", "s6_m5_v2", "Change <i>a</i>, <i>b</i> and <i>c</i>, and move P along the line. Every point of the line makes <i>ax</i> + <i>by</i> equal to <i>c</i>, and the direction vector (−<i>b</i>, <i>a</i>) takes you from P to another point Q of the line.") }}
   <ul>
   <li>The <b>Cartesian equation</b> of a line has the form <i>ax</i> + <i>by</i> = <i>c</i>. A point lies on the line if its coordinates make the equation true.</li>
   <li>If you are given parametric equations and asked for the Cartesian equation: Step 1: make <i>t</i> the subject of one equation. Step 2: put it into the other equation. Step 3: rearrange to the form <i>ax</i> + <i>by</i> = <i>c</i>.</li>
@@ -69,9 +91,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Slope and y-intercept: y = mx + p, and horizontal and vertical lines", syllabus="5p.s6.GE01", checks=("slope",),
-               graph=("explorer", "line_slope", "s6_m5_v2"),
-               caption="Change <i>m</i> and <i>p</i>. The slope triangle shows 1 step right and <i>m</i> up (down when <i>m</i> is negative). Try <i>m</i> = 0: the line is horizontal.") %}
+{% call S.idea(4, "Slope and y-intercept: y = mx + p, and horizontal and vertical lines", syllabus="5p.s6.GE01", checks=("slope",)) %}
+  <div class="s67-why" data-origin="added"><p>The form <span class="s67-nw"><i>y</i> = <i>mx</i> + <i>p</i></span> from S4 and S5 shows at a glance how steep a line is and where it crosses the <i>y</i>-axis.</p></div>
+  {{ S.graph("explorer", "line_slope", "s6_m5_v2", "Change <i>m</i> and <i>p</i>. The slope triangle shows 1 step right and <i>m</i> up (down when <i>m</i> is negative). Try <i>m</i> = 0: the line is horizontal.") }}
   <ul>
   <li>If the line is not vertical, make <i>y</i> the subject of its equation to write it as <i>y</i> = <i>mx</i> + <i>p</i>.</li>
   <li><i>m</i> is the <b>slope</b> (also called the gradient): how far the line goes up for each step of 1 to the right (down if <i>m</i> is negative). <i>p</i> is the <b>y-intercept</b>: the line crosses the <i>y</i>-axis at (0, <i>p</i>).</li>
@@ -100,9 +122,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Finding the line through two points", syllabus="5p.s6.GE01", checks=("two_points",),
-               graph=("explorer", "line_two_points", "s6_m5_v2"),
-               caption="Move B with its sliders and choose a form. The vector form always works. When B is straight above or below A, the line is vertical and has no slope.") %}
+{% call S.idea(5, "Finding the line through two points", syllabus="5p.s6.GE01", checks=("two_points",)) %}
+  <div class="s67-why" data-origin="added"><p>Often a line is not given by a point and a direction but by two of its points, such as two points read from a graph.</p></div>
+  {{ S.graph("explorer", "line_two_points", "s6_m5_v2", "Move B with its sliders and choose a form. The vector form always works. When B is straight above or below A, the line is vertical and has no slope.") }}
   <ul>
   <li>If you are given two points A and B, use A as the point and \(\vec{AB}\) as the direction vector.</li>
   <li>If you need <i>y</i> = <i>mx</i> + <i>p</i> or <i>ax</i> + <i>by</i> = <i>c</i>: Step 1: find the slope <i>m</i> with the formula in the box. Step 2: put <i>m</i> and the coordinates of A into the second formula. Step 3: rearrange.</li>

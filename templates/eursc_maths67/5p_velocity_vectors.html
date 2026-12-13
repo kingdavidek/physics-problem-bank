@@ -1,5 +1,6 @@
 {#- 5p_velocity_vectors: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V7_Velocity_Motion_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
 
-{{ S.hero("Lines in motion: position and velocity vectors, speed, the path of an object, whether two objects collide, and when they are closest.") }}
+{{ S.hero("Vectors describe objects that move in straight lines, such as ships and planes. This lesson finds their position, velocity, speed and path, decides whether two of them collide, and finds when they are closest.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Position and velocity of a moving object", syllabus="5p.s6.GE09 5p.s6.GE01", checks=("position",),
-               graph=("explorer", "boatPos", "s6_m5_v7"),
-               caption="Move the time <i>t</i>, or press Play. Notice that in every half hour the boat moves by the same step, half of the velocity vector: that is what a constant velocity means.", open=True) %}
+{% call S.idea(1, "Position and velocity of a moving object", syllabus="5p.s6.GE09 5p.s6.GE01", checks=("position",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the lesson on the equations of a line, each value of <i>t</i> gave one point. Read <i>t</i> as a clock, and the same equation tells you where an object is at each moment.</p></div>
+  {{ S.graph("explorer", "boatPos", "s6_m5_v7", "Move the time <i>t</i>, or press Play. Notice that in every half hour the boat moves by the same step, half of the velocity vector: that is what a constant velocity means.") }}
   <ul>
   <li>If an object moves in a straight line at constant velocity, its position at time <i>t</i> is given by the first formula in the box. This is the parametric equation of a line, where <i>t</i> is now the time.</li>
   <li>\({\vec{r}}_0\) is the position at the start (<i>t</i> = 0), and \(\vec{v}\) is the <b>velocity vector</b>: in each unit of time (for example each hour) the object moves by <span style="white-space:nowrap">\(\vec{v}\).</span></li>
@@ -34,9 +35,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Finding the speed, and a velocity with a given speed", syllabus="5p.s6.GE09", checks=("speed",),
-               graph=("explorer", "speedDir", "s6_m5_v7"),
-               caption="Change the two components of the velocity. The length of the arrow is the speed. Make the first component negative and see why the calculator’s angle needs a sketch.") %}
+{% call S.idea(2, "Finding the speed, and a velocity with a given speed", syllabus="5p.s6.GE09", checks=("speed",)) %}
+  <div class="s67-why" data-origin="added"><p>A velocity vector gives a direction and a size. The size is what a speedometer shows.</p></div>
+  {{ S.graph("explorer", "speedDir", "s6_m5_v7", "Change the two components of the velocity. The length of the arrow is the speed. Make the first component negative and see why the calculator’s angle needs a sketch.") }}
   <ul>
   <li>The <b>speed</b> is the length of the velocity vector. It is a number, with units such as km/h.</li>
   <li>At constant velocity, the distance travelled is the speed times the time.</li>
@@ -59,9 +60,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "The path of an object, and when it reaches a line or a point", syllabus="5p.s6.GE09 5p.s6.GE01", checks=("path_point",),
-               graph=("explorer", "pathTime", "s6_m5_v7"),
-               caption="Move the time <i>t</i>. Notice when the object is on an axis, and that every position satisfies the Cartesian equation of the path. Negative times are before the start.") %}
+{% call S.idea(3, "The path of an object, and when it reaches a line or a point", syllabus="5p.s6.GE09 5p.s6.GE01", checks=("path_point",)) %}
+  <div class="s67-why" data-origin="added"><p>Questions about a moving object often ask where it goes: which line it follows, and when it reaches a coast, a road or a point.</p></div>
+  {{ S.graph("explorer", "pathTime", "s6_m5_v7", "Move the time <i>t</i>. Notice when the object is on an axis, and that every position satisfies the Cartesian equation of the path. Negative times are before the start.") }}
   <ul>
   <li>The <b>path</b> is the line the object moves along. If you are asked for its Cartesian equation: <b>Step 1:</b> write <i>x</i> and <i>y</i> in terms of <i>t</i>. <b>Step 2:</b> make <i>t</i> the subject of one of them. <b>Step 3:</b> put it into the other one and simplify, to remove <i>t</i>.</li>
   <li>If you are asked when the object crosses the <i>x</i>-axis, set <i>y</i> = 0 and solve for <i>t</i>, then put this <i>t</i> in to find where. For the <i>y</i>-axis, set <i>x</i> = 0.</li>
@@ -82,9 +83,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Deciding whether two objects collide", syllabus="5p.s6.GE09 5p.s6.GE04", checks=("collide",),
-               graph=("explorer", "twoShips", "s6_m5_v7"),
-               caption="Move the time and watch both ships. A passes the crossing point first and B reaches it later, so they do not collide. Then choose “ships that collide”: B now reaches (4, 3) at the same time as A.") %}
+{% call S.idea(4, "Deciding whether two objects collide", syllabus="5p.s6.GE09 5p.s6.GE04", checks=("collide",)) %}
+  <div class="s67-why" data-origin="added"><p>Knowing where each object is at every time <i>t</i> makes it possible to predict a collision before it happens.</p></div>
+  {{ S.graph("explorer", "twoShips", "s6_m5_v7", "Move the time and watch both ships. A passes the crossing point first and B reaches it later, so they do not collide. Then choose “ships that collide”: B now reaches (4, 3) at the same time as A.") }}
   <ul>
   <li>Two objects <b>collide</b> only if they are at the same place <b>at the same time</b>.</li>
   <li>If you are asked whether they collide: <b>Step 1:</b> set the <i>x</i>-coordinates equal and solve for <i>t</i>. <b>Step 2:</b> set the <i>y</i>-coordinates equal and solve for <i>t</i>. <b>Step 3:</b> they collide only if both give the same <i>t</i>; put it in to find where.</li>
@@ -106,9 +107,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Finding when two objects are closest", syllabus="5p.s6.GE09 5p.s6.GE02", checks=("closest",),
-               graph=("explorer", "closest", "s6_m5_v7"),
-               caption="Move the time <i>t</i> and read the distance between the ships of Key idea 4. It falls to its smallest value at <i>t</i> = 2.1 h and then grows again; <i>d</i> and <i>d</i>² are smallest at the same time.") %}
+{% call S.idea(5, "Finding when two objects are closest", syllabus="5p.s6.GE09 5p.s6.GE02", checks=("closest",)) %}
+  <div class="s67-why" data-origin="added"><p>When two objects do not collide, the next question is how close they come, and when.</p></div>
+  {{ S.graph("explorer", "closest", "s6_m5_v7", "Move the time <i>t</i> and read the distance between the ships of Key idea 4. It falls to its smallest value at <i>t</i> = 2.1 h and then grows again; <i>d</i> and <i>d</i>² are smallest at the same time.") }}
   <ul>
   <li>Write <i>d</i>(<i>t</i>) for the distance between the two objects at time <i>t</i>.</li>
   <li>If you are asked when two objects are closest: <b>Step 1:</b> find the vector from one object to the other at time <i>t</i>. <b>Step 2:</b> square its length to get <i>d</i>(<i>t</i>)², a quadratic in <i>t</i>. <b>Step 3:</b> the closest time is the <i>t</i> of the vertex of this parabola. <b>Step 4:</b> put this <i>t</i> into <i>d</i>(<i>t</i>)² and take the square root to get the smallest distance.</li>

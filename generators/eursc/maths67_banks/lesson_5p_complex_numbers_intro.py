@@ -4,7 +4,14 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_complex_numbers_intro'
 
 ITEMS = (
-    mcq('power_of_i', 'foundational', r'Simplify \(i^{23}\).',
+    # section 1, added 2026-12-07 (what a complex number is)
+    mcq('parts', 'foundational', r'What is the imaginary part of \(4-7i\)?',
+        (r'\(-7i\)', r'\(-7\)', r'\(7\)', r'\(4\)'), 1,
+        r'\(4-7i = 4+(-7)i\), so the imaginary part is \(-7\): a real number, with no \(i\).',
+        notes={0: 'The imaginary part is the real number b in a + bi: write it without the i.',
+               2: 'Keep the sign: 4 − 7i = 4 + (−7)i, so b = −7.', 3: 'That is the real part, the number without i.'},
+        truth='expand(((4 - 7*I) - (4 + 7*I))/(2*I))', values=('-7*I', '-7', '7', '4'), quick=True),
+    mcq('power_of_i','foundational', r'Simplify \(i^{23}\).',
         (r'\(i\)', r'\(-1\)', r'\(-i\)', r'\(1\)'), 2,
         r'\(23 = 4\times 5+3\), so \(i^{23} = i^3 = -i\).',
         notes={0: 'Divide 23 by 4: the remainder is 3, so the answer is i³, not i¹.', 1: 'That is i² (remainder 2): the remainder of 23 ÷ 4 is 3.',

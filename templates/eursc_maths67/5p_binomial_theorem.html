@@ -1,6 +1,7 @@
 {#- 5p_binomial_theorem: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_C3_Pascal_Binomial_Theorem_v2.html, all five key ideas
     and all twelve questions. Phase 3 pilot (plan, section 17): Quick Checks from maths67_bank.BANKS, syllabus lines on
-    every section and card, additions marked data-origin="added". Waiting for David's review. -#}
+    every section and card, additions marked data-origin="added". Waiting for David's review.
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -8,12 +9,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-alt-teal">
 
-{{ S.hero("Where combinations meet algebra: Pascal’s triangle, proving formulas in two ways, the binomial theorem, Σ notation and the general term.") }}
+{{ S.hero("Combinations also appear in algebra. This lesson builds Pascal’s triangle, proves formulas with combinations in two ways, expands brackets with the binomial theorem, and uses Σ notation.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Building Pascal’s triangle and reading combinations from it", syllabus="5p.s6.SP03 5p.s6.SP04", checks=("pascal_rule",),
-               graph=("explorer", "pascal", "s6_m5_c3"),
-               caption="Choose a row and a position, then pick a button. Notice that each number is the sum of the two above it, that each row adds up to a power of 2, and that each row reads the same from both ends.", open=True) %}
+{% call S.idea(1, "Building Pascal’s triangle and reading combinations from it", syllabus="5p.s6.SP03 5p.s6.SP04", checks=("pascal_rule",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson you counted combinations with a formula. Arranged in a triangle, the same numbers show patterns that make them quicker to find.</p></div>
+  {{ S.graph("explorer", "pascal", "s6_m5_c3", "Choose a row and a position, then pick a button. Notice that each number is the sum of the two above it, that each row adds up to a power of 2, and that each row reads the same from both ends.") }}
   <ul>
   <li>Row <i>n</i> of Pascal’s triangle lists <i>n</i> choose <i>k</i> (written C(<i>n</i>, <i>k</i>) in the graphs), for <i>k</i> = 0 up to <i>k</i> = <i>n</i>. The top row is row 0.</li>
   <li>Each row starts and ends with 1.</li>
@@ -38,6 +39,7 @@
 
 {#- sheet key idea 2, first part (split at David's review, 2026-11-28) -#}
 {% call S.idea(2, "Proving formulas with factorials", syllabus="5p.s6.SP03", checks=("factorial_ratio",)) %}
+  <div class="s67-why" data-origin="added"><p>Formulas that link combinations, such as the rule of Pascal’s triangle, must be proved, not only checked on examples.</p></div>
   <ul>
   <li>If you are asked to prove a formula with combinations using factorials:
   <ul class="s67-stp">
@@ -55,9 +57,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, second part -#}
-{% call S.idea(3, "Proving formulas by counting", syllabus="5p.s6.SP03 5p.s6.SP04", checks=("subsets",),
-               graph=("explorer", "subsets", "s6_m5_c3"),
-               caption="Change <i>n</i> and <i>k</i> to list all the groups you can choose from the letters A, B, …, by size. Notice that the numbers of groups in the columns form row <i>n</i> of Pascal’s triangle, and that together they make 2ⁿ groups.") %}
+{% call S.idea(3, "Proving formulas by counting", syllabus="5p.s6.SP03 5p.s6.SP04", checks=("subsets",)) %}
+  <div class="s67-why" data-origin="added"><p>A second proof, by counting, often explains why a formula is true, not only that it is.</p></div>
+  {{ S.graph("explorer", "subsets", "s6_m5_c3", "Change <i>n</i> and <i>k</i> to list all the groups you can choose from the letters A, B, …, by size. Notice that the numbers of groups in the columns form row <i>n</i> of Pascal’s triangle, and that together they make 2ⁿ groups.") }}
   <ul>
   <li>If you are asked to prove a formula by counting:
   <ul class="s67-stp">
@@ -83,9 +85,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "The binomial theorem", syllabus="5p.s6.SP04", checks=("expand_x_minus_2",),
-               graph=("explorer", "expand", "s6_m5_c3"),
-               caption="Set the bracket (<i>px</i> + <i>q</i>)ⁿ with the sliders. Each box multiplies a number from row <i>n</i> by the powers of <i>p</i> and <i>q</i>; notice that the signs alternate when exactly one of <i>p</i> and <i>q</i> is negative.") %}
+{% call S.idea(4, "The binomial theorem", syllabus="5p.s6.SP04", checks=("expand_x_minus_2",)) %}
+  <div class="s67-why" data-origin="added"><p>Powers of brackets appear in probability and in algebra, and their coefficients turn out to be combinations.</p></div>
+  {{ S.graph("explorer", "expand", "s6_m5_c3", "Set the bracket (<i>px</i> + <i>q</i>)ⁿ with the sliders. Each box multiplies a number from row <i>n</i> by the powers of <i>p</i> and <i>q</i>; notice that the signs alternate when exactly one of <i>p</i> and <i>q</i> is negative.") }}
   <p>Use the binomial theorem to expand a bracket raised to a power, such as <span style="white-space:nowrap">(2<i>x</i> − 1)⁴</span>, without multiplying out one bracket at a time.</p>
   <ul>
   <li>To expand <span style="white-space:nowrap">(<i>a</i> + <i>b</i>)ⁿ</span>:
@@ -114,6 +116,7 @@
 
 {#- sheet key idea 4, first part (split after David's review, 2026-11-28: the added infinite sum took it over 250 words) -#}
 {% call S.idea(5, "Sum notation", syllabus="5p.s6.SP05", checks=("sigma_value",)) %}
+  <div class="s67-why" data-origin="added"><p>Long sums appear in the binomial theorem and in probability. A short notation writes them in one line.</p></div>
   <ul>
   <li>The symbol Σ (sigma) means “add up”. The letter under it, often <i>k</i>, takes every whole number from the bottom value to the top value, and you add all the terms.</li>
   <li data-origin="added">A sum can also go on for ever. Then the top value is ∞: <span class="s67-nw">\(1+\tfrac{1}{2}+\tfrac{1}{4}+\tfrac{1}{8}+\cdots = \sum_{k = 0}^{\infty}\left(\tfrac{1}{2}\right)^k\).</span> Its value is a limit: the sums of more and more terms, <span class="s67-nw">\(1,\ 1.5,\ 1.75,\ 1.875,\ \ldots\),</span> get as close to 2 as you like, so the sum is 2.</li>
@@ -132,9 +135,9 @@
 {% endcall %}
 
 {#- sheet key idea 4, second part -#}
-{% call S.idea(6, "The general term", syllabus="5p.s6.SP04", checks=("coeff_x3",),
-               graph=("explorer", "general_term", "s6_m5_c3"),
-               caption="Set the bracket and the power <i>t</i> that you want. The table shows the power of <i>x</i> in every term; notice that a term exists only when <i>k</i> is a whole number from 0 to <i>n</i>.") %}
+{% call S.idea(6, "The general term", syllabus="5p.s6.SP04", checks=("coeff_x3",)) %}
+  <div class="s67-why" data-origin="added"><p>Often only one term of a long expansion is needed, and writing out all the others is a waste of time.</p></div>
+  {{ S.graph("explorer", "general_term", "s6_m5_c3", "Set the bracket and the power <i>t</i> that you want. The table shows the power of <i>x</i> in every term; notice that a term exists only when <i>k</i> is a whole number from 0 to <i>n</i>.") }}
   <ul>
   <li>If you are asked for one term (for example the term in <i>x</i>⁵ or the constant term):
   <ul class="s67-stp">
@@ -162,9 +165,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(7, "Using the binomial theorem", syllabus="5p.s6.SP04 5p.s6.SP05", checks=("sum_powers_2",),
-               graph=("explorer", "special_x", "s6_m5_c3"),
-               caption="Choose <i>n</i> and a value of <i>x</i>, and follow the running total down the table. Notice that the total is always (1 + <i>x</i>)ⁿ.") %}
+{% call S.idea(7, "Using the binomial theorem", syllabus="5p.s6.SP04 5p.s6.SP05", checks=("sum_powers_2",)) %}
+  <div class="s67-why" data-origin="added"><p>The binomial theorem also gives the values of sums of combinations that would be long to add up.</p></div>
+  {{ S.graph("explorer", "special_x", "s6_m5_c3", "Choose <i>n</i> and a value of <i>x</i>, and follow the running total down the table. Notice that the total is always (1 + <i>x</i>)ⁿ.") }}
   <ul>
   <li>If you are asked for a sum of combinations, compare it with <span style="white-space:nowrap">(1 + <i>x</i>)ⁿ</span> in the box and choose the value of <i>x</i> that makes them match.</li>
   <li>If you are asked for every second term, add the results for <i>x</i> = 1 and <i>x</i> = −1, then halve.</li>

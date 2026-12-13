@@ -1,5 +1,6 @@
 {#- 3p_quadratic_functions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F2_Quadratic_Functions_v2 (1).html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
 
-{{ S.hero("The quadratic model from S5, revisited: the shape of a parabola, its vertex and axis, its zeros, its sign, and how to build and use quadratic models.") }}
+{{ S.hero("Quadratic functions, met in S5, model quantities such as the height of a ball or a profit. This lesson revisits the parabola: its vertex and axis, its zeros, its sign, and how to build a quadratic model.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "The general form: y = ax² + bx + c", syllabus="3p.s6.AN04", checks=("coefficients_abc",),
-               graph=("explorer", "general", "s6_m3_f2"),
-               caption="Change <i>a</i>, <i>b</i> and <i>c</i>. The sign of <i>a</i> decides whether the graph opens up or down, and <i>c</i> is where it crosses the <i>y</i>-axis.", open=True) %}
+{% call S.idea(1, "The general form: y = ax² + bx + c", syllabus="3p.s6.AN04", checks=("coefficients_abc",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>Quadratics, met in S5, are the simplest functions whose graph turns, so they suit quantities that rise and then fall, or fall and then rise.</p></div>
+  {{ S.graph("explorer", "general", "s6_m3_f2", "Change <i>a</i>, <i>b</i> and <i>c</i>. The sign of <i>a</i> decides whether the graph opens up or down, and <i>c</i> is where it crosses the <i>y</i>-axis.") }}
   <ul>
   <li>A quadratic is any function whose highest power of x is x².</li>
   <li>When you see <i>a</i>, <i>b</i> or <i>c</i> in a formula (for example the formula for the vertex in Key idea 3), use these numbers from the general form, including their signs.</li>
@@ -38,9 +39,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Vertex form of a quadratic: y = a(x − h)² + k", syllabus="3p.s6.AN04", checks=("vertex_form_read",),
-               graph=("explorer", "vertex", "s6_m3_f2"),
-               caption="Move <i>h</i> and <i>k</i> and compare the vertex with the numbers in the equation.") %}
+{% call S.idea(2, "Vertex form of a quadratic: y = a(x − h)² + k", syllabus="3p.s6.AN04", checks=("vertex_form_read",)) %}
+  <div class="s67-why" data-origin="added"><p>The general form hides where the parabola turns. Rewriting it makes the turning point visible.</p></div>
+  {{ S.graph("explorer", "vertex", "s6_m3_f2", "Move <i>h</i> and <i>k</i> and compare the vertex with the numbers in the equation.") }}
   <ul>
   <li>Use the vertex form when a question asks for the vertex, the maximum or minimum value, or the range.</li>
   <li>You can read the vertex straight from the equation: take the number in the bracket with its sign changed, and the number at the end as it is.</li>
@@ -64,9 +65,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Finding the coordinates of the vertex", syllabus="3p.s6.AN04", checks=("vertex_coordinates",),
-               graph=("explorer", "standard", "s6_m3_f2"),
-               caption="Change <i>a</i>, <i>b</i> and <i>c</i> and check the vertex with <i>x</i> = −<i>b</i>/(2<i>a</i>).") %}
+{% call S.idea(3, "Finding the coordinates of the vertex", syllabus="3p.s6.AN04", checks=("vertex_coordinates",)) %}
+  <div class="s67-why" data-origin="added"><p>Completing the square takes time. A short formula gives the turning point straight from <i>a</i>, <i>b</i> and <i>c</i>.</p></div>
+  {{ S.graph("explorer", "standard", "s6_m3_f2", "Change <i>a</i>, <i>b</i> and <i>c</i> and check the vertex with <i>x</i> = −<i>b</i>/(2<i>a</i>).") }}
   <ul>
   <li>Find the vertex when a question asks for the vertex, the maximum or minimum value, or the range.</li>
   <li>If you are asked for the vertex of <span style="white-space:nowrap">y = ax² + bx + c</span>:</li>
@@ -89,9 +90,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "x-intercepts: factorising and the discriminant", syllabus="3p.s6.AN04", checks=("discriminant",),
-               graph=("explorer", "zeros", "s6_m3_f2"),
-               caption="Change <i>a</i>, <i>b</i> and <i>c</i> and watch Δ: the graph crosses the <i>x</i>-axis twice, touches it once, or misses it.") %}
+{% call S.idea(4, "x-intercepts: factorising and the discriminant", syllabus="3p.s6.AN04", checks=("discriminant",)) %}
+  <div class="s67-why" data-origin="added"><p>The points where a parabola crosses the <i>x</i>-axis split it into the parts above and below the axis, and they answer many word problems.</p></div>
+  {{ S.graph("explorer", "zeros", "s6_m3_f2", "Change <i>a</i>, <i>b</i> and <i>c</i> and watch Δ: the graph crosses the <i>x</i>-axis twice, touches it once, or misses it.") }}
   <ul>
   <li>The <b>x-intercepts</b> (also called zeros or roots) are where the parabola crosses the x-axis. To find them, set f(x) = 0 and solve for x. Often there are two answers.</li>
   <li>First try to <b>factorise</b>. Then set each bracket equal to 0.</li>
@@ -115,9 +116,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Solving quadratic inequalities", syllabus="3p.s6.AN04", checks=("inequality_outside",),
-               graph=("explorer", "sign", "s6_m3_f2"),
-               caption="The graph is green where it is above the <i>x</i>-axis and orange where it is below. Pick an inequality: the thick bar shows its solution.") %}
+{% call S.idea(5, "Solving quadratic inequalities", syllabus="3p.s6.AN04", checks=("inequality_outside",)) %}
+  <div class="s67-why" data-origin="added"><p>Questions such as “when is the profit positive?” ask for whole intervals, not single values.</p></div>
+  {{ S.graph("explorer", "sign", "s6_m3_f2", "The graph is green where it is above the <i>x</i>-axis and orange where it is below. Pick an inequality: the thick bar shows its solution.") }}
   <ul>
   <li>If you are asked to solve an inequality (such as <span style="white-space:nowrap">x² − 2x − 3 &gt; 0</span>): first make sure 0 is on one side, then find the x-intercepts, sketch the parabola, and read off the x-values where the graph is above the x-axis (for <span style="white-space:nowrap">x² − 2x − 3 &gt; 0</span>) or below it (for <span style="white-space:nowrap">x² − 2x − 3 &lt; 0</span>).</li>
   <li>For &lt; and &gt; the x-intercepts are not included in the answer; for ≤ and ≥ they are.</li>
@@ -141,9 +142,9 @@
 {% endcall %}
 
 {#- sheet key idea 6 -#}
-{% call S.idea(6, "Quadratic models", syllabus="3p.s6.AN04", checks=("ball_maximum",),
-               graph=("explorer", "ball", "s6_m3_f2"),
-               caption="Set the speed and start height, then press ▶ Play to follow the ball.") %}
+{% call S.idea(6, "Quadratic models", syllabus="3p.s6.AN04", checks=("ball_maximum",)) %}
+  <div class="s67-why" data-origin="added"><p>In a word problem most of the work is the translation: which feature of the parabola answers the question.</p></div>
+  {{ S.graph("explorer", "ball", "s6_m3_f2", "Set the speed and start height, then press ▶ Play to follow the ball.") }}
   <p>In a word problem, if you are asked to:</p>
   <ul>
   <li>find the largest or smallest value (and when it happens), find the <b>vertex</b>;</li>
@@ -168,9 +169,9 @@
 {% endcall %}
 
 {#- sheet key idea 7 -#}
-{% call S.idea(7, "Where a line meets a parabola", syllabus="3p.s6.AN04", checks=("line_meets",),
-               graph=("explorer", "line", "s6_m3_f2"),
-               caption="Change <i>m</i> and <i>p</i>. Δ tells you whether the line cuts the parabola <i>y</i> = <i>x</i>² − 1, touches it, or misses it.") %}
+{% call S.idea(7, "Where a line meets a parabola", syllabus="3p.s6.AN04", checks=("line_meets",)) %}
+  <div class="s67-why" data-origin="added"><p>A straight path and a curved one can meet twice, once or not at all.</p></div>
+  {{ S.graph("explorer", "line", "s6_m3_f2", "Change <i>m</i> and <i>p</i>. Δ tells you whether the line cuts the parabola <i>y</i> = <i>x</i>² − 1, touches it, or misses it.") }}
   <p>If you are asked where a line meets a parabola:</p>
   <ul>
   <li>set the two equations equal to each other;</li>
@@ -178,7 +179,7 @@
   <li>put each x back into the line's equation to get the y-coordinate.</li>
   </ul>
   <p>Δ tells you how many meeting points there are: two, one (the line just touches the parabola) or none.</p>
-  <div class="s67-key" data-origin="added">line \(y = mx+p\) and parabola \(y = ax^2+bx+c\): solve <span class="s67-nw">\(ax^2+bx+c = mx+p\)</span><br>\(\Delta>0\): two points    \(\Delta = 0\): the line touches    \(\Delta&lt;0\): no point</div>
+  <div class="s67-key" data-origin="added">line \(y = mx+p\) and parabola \(y = ax^2+bx+c\): solve <span class="s67-nw">\(ax^2+bx+c = mx+p\)</span><br>\(\Delta>0\): two points  \(\Delta = 0\): the line touches  \(\Delta&lt;0\): no point</div>
   <div class="s67-ex">
   <p><b>Example.</b> \(y = x^2-1\) and \(y = x+1\):<br>\(x^2-1 = x+1\), so \(x^2-x-2 = 0\), so \((x-2)(x+1) = 0\).<br>The points are \((2,3)\) and \((-1,0)\).</p></div>
   <div class="s67-watch" data-origin="added"><b>Watch out:</b> the answer is points. After finding <i>x</i>, put each <i>x</i> into the line to get <i>y</i>: \((2,3)\) and <span class="s67-nw">\((-1,0)\),</span> not just \(x = 2\) and \(x = -1\).</div>

@@ -1,5 +1,6 @@
 {#- 5p_combining_functions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F3_Combining_Functions_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson">
 
-{{ S.hero("Sum, difference, product and quotient of functions, composite functions, the domain of each combination, and how to write a function as a composite of two simpler ones.") }}
+{{ S.hero("New functions are built from old ones by adding, multiplying or applying one after another. This lesson combines functions, finds the domain of each combination, and splits a function into simpler ones.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Adding, subtracting, multiplying and dividing functions, and their domain", syllabus="5p.s6.AN05", checks=("sum_domain",),
-               graph=("explorer", "domainOverlap", "s6_m5_f3"),
-               caption="Move the ends of the two domains with <i>p</i> and <i>q</i>, and choose a combination. It exists only where the two domains overlap; for a quotient, the <i>x</i> where the denominator is 0 is removed (open dot).", open=True) %}
+{% call S.idea(1, "Adding, subtracting, multiplying and dividing functions, and their domain", syllabus="5p.s6.AN05", checks=("sum_domain",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 each function had its own formula. Many functions are built from simpler ones: a profit, for example, is an income minus a cost.</p></div>
+  {{ S.graph("explorer", "domainOverlap", "s6_m5_f3", "Move the ends of the two domains with <i>p</i> and <i>q</i>, and choose a combination. It exists only where the two domains overlap; for a quotient, the <i>x</i> where the denominator is 0 is removed (open dot).") }}
   <ul>
   <li>To add, subtract, multiply or divide two functions, do it to their values at the <b>same</b> <i>x</i> (see the box).</li>
   <li>The domain of a function is the set of <i>x</i>-values where it can be calculated.</li>
@@ -38,9 +39,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Composition: one function after another", syllabus="5p.s6.AN05", checks=("compose_value",),
-               graph=("explorer", "compose", "s6_m5_f3"),
-               caption="Choose the order and the input <i>x</i>. The function written on the right acts first. Compare <i>f</i>∘<i>g</i> with <i>g</i>∘<i>f</i>: the order matters.") %}
+{% call S.idea(2, "Composition: one function after another", syllabus="5p.s6.AN05", checks=("compose_value",)) %}
+  <div class="s67-why" data-origin="added"><p>Many processes happen in steps: a price has VAT added, then a discount taken off. Each step is a function, and the whole process is one function after another.</p></div>
+  {{ S.graph("explorer", "compose", "s6_m5_f3", "Choose the order and the input <i>x</i>. The function written on the right acts first. Compare <i>f</i>∘<i>g</i> with <i>g</i>∘<i>f</i>: the order matters.") }}
   <ul>
   <li><i>f</i> ∘ <i>g</i> means: apply <i>g</i> first, then <i>f</i>. Read it as “<i>f</i> after <i>g</i>”: the output of <i>g</i> becomes the input of <i>f</i>.</li>
   <li>If you are asked for (<i>f</i> ∘ <i>g</i>)(3): <b>Step 1:</b> find <i>g</i>(3). <b>Step 2:</b> put the result into <i>f</i>.</li>
@@ -68,9 +69,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Finding the domain of a composite", syllabus="5p.s6.AN05", checks=("composite_domain",),
-               graph=("explorer", "composeDomain", "s6_m5_f3"),
-               caption="Send different <i>x</i>-values through both machines. An <i>x</i> is in the domain of the composite only if it gets through both machines; the number line shows the domain in green.") %}
+{% call S.idea(3, "Finding the domain of a composite", syllabus="5p.s6.AN05", checks=("composite_domain",)) %}
+  <div class="s67-why" data-origin="added"><p>The domain of a composite is not simply the domain of <i>f</i> or the domain of <i>g</i>.</p></div>
+  {{ S.graph("explorer", "composeDomain", "s6_m5_f3", "Send different <i>x</i>-values through both machines. An <i>x</i> is in the domain of the composite only if it gets through both machines; the number line shows the domain in green.") }}
   <ul>
   <li>An input <i>x</i> can go through <i>f</i> ∘ <i>g</i> only if it gets through <b>both</b> machines.</li>
   <li>If you are asked for the domain of <i>f</i> ∘ <i>g</i>:<br><b>Step 1:</b> write the condition for <i>x</i> to be in the domain of <i>g</i>.<br><b>Step 2:</b> write the condition for <i>g</i>(<i>x</i>) to be in the domain of <i>f</i>.<br><b>Step 3:</b> solve both and keep the <i>x</i>-values that satisfy both. Do this <b>before</b> you simplify.</li>
@@ -99,9 +100,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Writing a function as a composite f(g(x))", syllabus="5p.s6.AN05", checks=("decompose",),
-               graph=("explorer", "decompose", "s6_m5_f3"),
-               caption="Choose a function and an <i>x</i>. What you calculate first is the inner function <i>g</i>; what you do to its result is the outer function <i>f</i>. Check that the two machines give the whole function.") %}
+{% call S.idea(4, "Writing a function as a composite f(g(x))", syllabus="5p.s6.AN05", checks=("decompose",)) %}
+  <div class="s67-why" data-origin="added"><p>A complicated function is easier to differentiate or to study once it is split into simpler steps.</p></div>
+  {{ S.graph("explorer", "decompose", "s6_m5_f3", "Choose a function and an <i>x</i>. What you calculate first is the inner function <i>g</i>; what you do to its result is the outer function <i>f</i>. Check that the two machines give the whole function.") }}
   <ul>
   <li>If you are asked to write a function as <i>f</i>(<i>g</i>(<i>x</i>)):</li>
   <li><b>Step 1:</b> choose an <i>x</i> and ask what you would calculate <b>first</b>. That is the <b>inner</b> function <i>g</i>.</li>
@@ -132,9 +133,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Finding an unknown function, and inverses", syllabus="5p.s6.AN06 5p.s6.AN05", checks=("unknown_function",),
-               graph=("explorer", "undo", "s6_m5_f3"),
-               caption="Choose <i>g</i> and send <i>x</i> through both orders. Only the inverse of <i>f</i> gives back the input <i>x</i> in both rows.") %}
+{% call S.idea(5, "Finding an unknown function, and inverses", syllabus="5p.s6.AN06 5p.s6.AN05", checks=("unknown_function",)) %}
+  <div class="s67-why" data-origin="added"><p>Sometimes one part of a composite is unknown, while the other part and the result are given: an equation whose unknown is a function.</p></div>
+  {{ S.graph("explorer", "undo", "s6_m5_f3", "Choose <i>g</i> and send <i>x</i> through both orders. Only the inverse of <i>f</i> gives back the input <i>x</i> in both rows.") }}
   <ul>
   <li>If you know the outer function <i>f</i> and <i>f</i> ∘ <i>g</i>, and are asked for <i>g</i>: <b>Step 1:</b> write <i>f</i>(<i>g</i>(<i>x</i>)) using the rule of <i>f</i>, with <i>g</i>(<i>x</i>) in place of <i>x</i>. <b>Step 2:</b> set it equal to the given formula and solve for <i>g</i>(<i>x</i>).</li>
   <li>If you know the inner function <i>f</i> and <i>h</i> ∘ <i>f</i>, and are asked for <i>h</i>: write the given expression using the bracket <i>f</i>(<i>x</i>), then read off <i>h</i>.</li>

@@ -1,5 +1,6 @@
 {#- 3p_integration: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): section 1 (what a primitive is) and a why-paragraph per section added; the sheet's idea 1 gave its definition bullet to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,14 +8,33 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-teal">
 
-{{ S.hero("Primitives as derivatives read backwards, the area function, the primitives of polynomials, k·e^(ax+b) and k/(ax+b), the definite integral F(b) − F(a) and its properties, and areas by hand and with the GDC.") }}
+{{ S.hero("A primitive undoes a derivative, and it gives the exact area under a graph. This lesson finds the primitives of polynomials, exponentials and k/(ax + b), calculates definite integrals, and finds areas by hand and with the GDC.") }}
 
-{#- written: key idea 1 -#}
-{% call S.idea(1, "Primitives: undoing the derivative", syllabus="3p.s7.AN13", checks=("prim_check",), origin="written",
-               graph=("explorer", "family", "3p_integration"),
-               caption="Move <i>C</i>: every curve <i>y</i> = <i>x</i>³/3 − <i>x</i> + <i>C</i> has the derivative <i>x</i>² − 1, so all of them are primitives of <i>x</i>² − 1. Move <i>x</i>: at the same <i>x</i> all the curves have the same slope.", open=True) %}
+{#- added 2026-12-09 (plan, section 23): what a primitive is; the sheet's definition bullet moved here -#}
+{% call S.idea(1, "What is a primitive?", syllabus="3p.s7.AN13", checks=("prim_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 and in the lesson on e<sup>x</sup>, differentiating turned a function into its slope function. The area under a graph needs the reverse step: from the slope function back to the function it came from.</p></div>
   <ul>
   <li>A <b>primitive</b> of <i>f</i> is a function <i>F</i> whose derivative is <i>f</i>: <span class="s67-nw">\(F'(x) = f(x)\).</span> For example, \(x^2\) is a primitive of 2<i>x</i>, because <span class="s67-nw">\((x^2)' = 2x\).</span></li>
+  </ul>
+  <div class="s67-key" data-origin="added">derivative: from \(F\) to \(f = F'\)<br>primitive: from \(f\) back to \(F\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> \(x^3\) is a primitive of <span class="s67-nw">\(3x^2\),</span> because <span class="s67-nw">\((x^3)' = 3x^2\).</span> And \(e^x\) is a primitive of <span class="s67-nw">\(e^x\),</span> because <span class="s67-nw">\((e^x)' = e^x\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a primitive goes backwards. A primitive of \(x^2\) is <span class="s67-nw">\(\dfrac{x^3}{3}\),</span> not \(2x\): \(2x\) is its derivative.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Is \(x^4\) a primitive of <span class="s67-nw">\(4x^3\)?</span> Is \(4x^3\) a primitive of <span class="s67-nw">\(x^4\)?</span>
+  <details class="s67-ans"><summary>Answer</summary>Yes: <span class="s67-nw">\((x^4)' = 4x^3\).</span> No: <span class="s67-nw">\((4x^3)' = 12x^2\),</span> not <span class="s67-nw">\(x^4\).</span></details></li>
+  <li>Find a function whose derivative is <span class="s67-nw">\(2x+1\).</span>
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(x^2+x\):</span> check, <span class="s67-nw">\((x^2+x)' = 2x+1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- written: key idea 1 -#}
+{% call S.idea(2, "The family of primitives F + C", syllabus="3p.s7.AN13", checks=("prim_check",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A function has only one derivative, but many primitives. To pick the one a question wants, you need one more piece of information, such as a starting value.</p></div>
+  {{ S.graph("explorer", "family", "3p_integration", "Move <i>C</i>: every curve <i>y</i> = <i>x</i>³/3 − <i>x</i> + <i>C</i> has the derivative <i>x</i>² − 1, so all of them are primitives of <i>x</i>² − 1. Move <i>x</i>: at the same <i>x</i> all the curves have the same slope.") }}
+  <ul>
   <li>If <i>F</i> is a primitive, so is <i>F</i> + <i>C</i> for any number <i>C</i>: a constant disappears when you differentiate. The graphs of the primitives are the same curve moved up or down.</li>
   <li>If you are asked to check that <i>F</i> is a primitive of <i>f</i>, differentiate <i>F</i> and show that you get <i>f</i>.</li>
   <li>If you are asked for the primitive with a given value, such as <span class="s67-nw">\(F(1) = 4\):</span> <b>Step 1:</b> find a primitive and add + <i>C</i>. <b>Step 2:</b> put in the given <i>x</i> and set the result equal to the given value. <b>Step 3:</b> solve for <i>C</i>.</li>
@@ -34,14 +54,14 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "The area function is a primitive", syllabus="3p.s7.AN13", checks=("area_function",), origin="written",
-               graph=("explorer", "areafn", "3p_integration"),
-               caption="Move <i>x</i>: <i>A</i>(<i>x</i>) is the area under <i>f</i> from 0 to <i>x</i>. The thin strip of width <i>h</i> adds about <i>f</i>(<i>x</i>) × <i>h</i>, so the area grows at the rate <i>f</i>(<i>x</i>). Make <i>h</i> small: the rate gets closer and closer to <i>f</i>(<i>x</i>).") %}
+{% call S.idea(3, "The area function is a primitive", syllabus="3p.s7.AN13", checks=("area_function",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson you could only estimate areas under curves, with many rectangles. Watching how the area grows as its right end moves links areas to derivatives, and so to primitives.</p></div>
+  {{ S.graph("explorer", "areafn", "3p_integration", "Move <i>x</i>: <i>A</i>(<i>x</i>) is the area under <i>f</i> from 0 to <i>x</i>. The thin strip of width <i>h</i> adds about <i>f</i>(<i>x</i>) × <i>h</i>, so the area grows at the rate <i>f</i>(<i>x</i>). Make <i>h</i> small: the rate gets closer and closer to <i>f</i>(<i>x</i>).") }}
   <ul>
   <li>For a non-negative <i>f</i>, let \(A(x)\) be the area under the graph of <i>f</i> from a fixed number <i>a</i> to <i>x</i>. As <i>x</i> moves to the right, the area grows.</li>
   <li>Moving from <i>x</i> to <i>x</i> + <i>h</i> adds a thin strip of width <i>h</i> and height about <span class="s67-nw">\(f(x)\),</span> so <span class="s67-nw">\(A(x+h)-A(x)\approx f(x)\times h\).</span> As <i>h</i> → 0 this gives \(A'(x) = f(x)\) (box).</li>
   <li>So the area function is a primitive of <i>f</i>. This is the link between areas and derivatives: to find an area, find a primitive.</li>
-  <li>Since \(A(a) = 0\) (no width), \(A(x) = F(x)-F(a)\) for any primitive <i>F</i> of <i>f</i>. This gives the formula of Key idea 4.</li>
+  <li>Since \(A(a) = 0\) (no width), \(A(x) = F(x)-F(a)\) for any primitive <i>F</i> of <i>f</i>. This gives the formula of Key idea 5.</li>
   </ul>
   <div class="s67-key">\(A(x)\) = the area under <i>f</i> from <i>a</i> to <i>x</i><br><span class="s67-nw">\(A'(x) = f(x)\),</span> <span class="s67-nw">\(A(a) = 0\),</span> so \(A(x) = F(x)-F(a)\)</div>
   <div class="s67-ex">
@@ -59,9 +79,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "The primitives of polynomials, k·e^(ax+b) and k/(ax+b)", syllabus="3p.s7.AN14", checks=("table_prim",), origin="written",
-               graph=("explorer", "prim", "3p_integration"),
-               caption="Choose <i>f</i> (dashed) and move <i>x</i>: the slope of the tangent to the primitive <i>F</i> (orange) is always the value of <i>f</i>. Each row of the table is a derivative read backwards.") %}
+{% call S.idea(4, "The primitives of polynomials, k·e^(ax+b) and k/(ax+b)", syllabus="3p.s7.AN14", checks=("table_prim",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>To use primitives for areas, you need them for the functions of S7: polynomials, exponentials and fractions such as \(\frac{1}{x}\).</p></div>
+  {{ S.graph("explorer", "prim", "3p_integration", "Choose <i>f</i> (dashed) and move <i>x</i>: the slope of the tangent to the primitive <i>F</i> (orange) is always the value of <i>f</i>. Each row of the table is a derivative read backwards.") }}
   <ul>
   <li>Each row of the box is a derivative rule read backwards. In the box <i>a</i>, <i>b</i> and <i>k</i> are numbers, with <i>a</i> ≠ 0 and <i>k</i> ≠ 0, and + <i>C</i> is left out.</li>
   <li>If you are asked for a primitive: <b>Step 1:</b> split a sum into its terms and keep each number in front. <b>Step 2:</b> use the box for each term. <b>Step 3:</b> add + <i>C</i>, and check by differentiating.</li>
@@ -85,11 +105,11 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "The definite integral: F(b) − F(a)", syllabus="3p.s7.AN15", checks=("ftc_value",), origin="written",
-               graph=("explorer", "ftc", "3p_integration"),
-               caption="Move <i>a</i> and <i>b</i>. The shaded area under <i>y</i> = <i>x</i>² + 1 is always <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>) with <i>F</i>(<i>x</i>) = <i>x</i>³/3 + <i>x</i>.") %}
+{% call S.idea(5, "The definite integral: F(b) − F(a)", syllabus="3p.s7.AN15", checks=("ftc_value",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>With a primitive in hand, an exact area takes one subtraction instead of many rectangles.</p></div>
+  {{ S.graph("explorer", "ftc", "3p_integration", "Move <i>a</i> and <i>b</i>. The shaded area under <i>y</i> = <i>x</i>² + 1 is always <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>) with <i>F</i>(<i>x</i>) = <i>x</i>³/3 + <i>x</i>.") }}
   <ul>
-  <li>From Key idea 2, the area under a non-negative <i>f</i> from <i>a</i> to <i>b</i> is <span class="s67-nw">\(F(b)-F(a)\),</span> for any primitive <i>F</i> of <i>f</i>. This number is the <b>definite integral</b> \(\int_a^b f(x)\,dx\) (box).</li>
+  <li>From Key idea 3, the area under a non-negative <i>f</i> from <i>a</i> to <i>b</i> is <span class="s67-nw">\(F(b)-F(a)\),</span> for any primitive <i>F</i> of <i>f</i>. This number is the <b>definite integral</b> \(\int_a^b f(x)\,dx\) (box).</li>
   <li>If you are asked to calculate <span class="s67-nw">\(\int_a^b f(x)\,dx\):</span> <b>Step 1:</b> find a primitive <i>F</i>; you do not need + <i>C</i>, because it cancels. <b>Step 2:</b> write <span class="s67-nw">\(\big[F(x)\big]_a^b\).</span> <b>Step 3:</b> calculate <span class="s67-nw">\(F(b)-F(a)\).</span></li>
   <li>If <i>f</i> is not negative from <i>a</i> to <i>b</i>, the result is the area under the graph. The GDC calculates the same number directly: use it to check.</li>
   </ul>
@@ -110,9 +130,9 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "Properties of the integral, seen on the graph", syllabus="3p.s7.AN16", checks=("integral_properties",), origin="written",
-               graph=("explorer", "props", "3p_integration"),
-               caption="Move <i>b</i>: the area from 1 to <i>b</i> (orange) plus the area from <i>b</i> to 5 (teal) is always the area from 1 to 5. Move <i>k</i>: multiplying the function by <i>k</i> multiplies every area by <i>k</i>.") %}
+{% call S.idea(6, "Properties of the integral, seen on the graph", syllabus="3p.s7.AN16", checks=("integral_properties",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Sometimes an integral is not calculated from a primitive but built from integrals that are already known.</p></div>
+  {{ S.graph("explorer", "props", "3p_integration", "Move <i>b</i>: the area from 1 to <i>b</i> (orange) plus the area from <i>b</i> to 5 (teal) is always the area from 1 to 5. Move <i>k</i>: multiplying the function by <i>k</i> multiplies every area by <i>k</i>.") }}
   <ul>
   <li>Three properties follow from the picture of the integral as an area (box).</li>
   <li><b>Width 0.</b> From <i>a</i> to <i>a</i> there is no width, so the integral is 0.</li>
@@ -135,9 +155,9 @@
 {% endcall %}
 
 {#- written: key idea 6 -#}
-{% call S.idea(6, "Areas when the graph changes sign, and between two graphs", syllabus="3p.s7.AN17", checks=("sign_area",), origin="written",
-               graph=("explorer", "sign", "3p_integration"),
-               caption="Move the end <i>b</i>. The part of the region below the <i>x</i>-axis (teal) counts as negative in the integral, so the integral and the area are different once the graph crosses the axis at 4.") %}
+{% call S.idea(7, "Areas when the graph changes sign, and between two graphs", syllabus="3p.s7.AN17", checks=("sign_area",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Real questions often ask for a region that dips below the <i>x</i>-axis, or one that lies between two curves.</p></div>
+  {{ S.graph("explorer", "sign", "3p_integration", "Move the end <i>b</i>. The part of the region below the <i>x</i>-axis (teal) counts as negative in the integral, so the integral and the area are different once the graph crosses the axis at 4.") }}
   <ul>
   <li>Where the graph of <i>f</i> is below the <i>x</i>-axis, \(F(b)-F(a)\) is negative. So when <i>f</i> changes sign, the integral is not the area.</li>
   <li>If you are asked for the area between the graph and the <i>x</i>-axis: <b>Step 1:</b> solve \(f(x) = 0\) to find the <i>x</i>-intercepts between <i>a</i> and <i>b</i>. <b>Step 2:</b> split the interval there and integrate on each piece. <b>Step 3:</b> add the results without their minus signs.</li>
@@ -158,9 +178,9 @@
 {% endcall %}
 
 {#- written: key idea 7 -#}
-{% call S.idea(7, "Areas with the GDC: the integral of |f(x)| or |f(x) − g(x)|", syllabus="3p.s7.AN18 3p.s7.AN19", checks=("gdc_area",), origin="written",
-               graph=("explorer", "absval", "3p_integration"),
-               caption="Show <i>f</i> or |<i>f</i>| and move the end <i>b</i>. The integral of <i>f</i> cancels the parts above and below the axis; the integral of |<i>f</i>| reflects the parts below upwards, so it gives the whole area.") %}
+{% call S.idea(8, "Areas with the GDC: the integral of |f(x)| or |f(x) − g(x)|", syllabus="3p.s7.AN18 3p.s7.AN19", checks=("gdc_area",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Splitting a region by hand takes time, and some functions have no primitive that you can find. The GDC gives such areas in one step.</p></div>
+  {{ S.graph("explorer", "absval", "3p_integration", "Show <i>f</i> or |<i>f</i>| and move the end <i>b</i>. The integral of <i>f</i> cancels the parts above and below the axis; the integral of |<i>f</i>| reflects the parts below upwards, so it gives the whole area.") }}
   <ul>
   <li>The GDC calculates a definite integral directly, for polynomials, <span class="s67-nw">\(ke^{ax+b}\),</span> \(\frac{k}{ax+b}\) and their combinations, even when you cannot find a primitive by hand.</li>
   <li>|<i>f</i>(<i>x</i>)| is <i>f</i>(<i>x</i>) with its minus sign removed: the parts of the graph below the axis are reflected above it. So \(\int_a^b|f(x)|\,dx\) is the area between the graph and the axis, with no need to split.</li>

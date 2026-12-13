@@ -1,5 +1,6 @@
 {#- 5p_limits: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F8_Limits_Asymptotes_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson">
 
-{{ S.hero("What a limit means, one-sided limits and continuity, infinite limits and vertical asymptotes, limits at infinity and horizontal asymptotes, and limits at the end of a domain.") }}
+{{ S.hero("A limit describes the value a function approaches, even where it cannot be calculated. This lesson finds limits at a point, from one side and at infinity, links them to continuity and to asymptotes, and chooses the right method.") }}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "What a limit means, and finding it by substituting", syllabus="5p.s6.AN10", checks=("substitute_limit",),
-               graph=("explorer", "limhole", "s6_m5_f8"),
-               caption="Move <i>x</i> towards 1 from the left and from the right and read <i>f</i>(<i>x</i>). Notice that <i>f</i>(<i>x</i>) gets close to the limit, although <i>f</i>(1) is not defined: the graph has a hole.", open=True) %}
+{% call S.idea(1, "What a limit means, and finding it by substituting", syllabus="5p.s6.AN10", checks=("substitute_limit",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>Some functions cannot be calculated at a point, such as \(\frac{x^2-1}{x-1}\) at <span class="s67-nw"><i>x</i> = 1,</span> yet their values near it settle down. The derivative, in the next lesson, is built on this idea.</p></div>
+  {{ S.graph("explorer", "limhole", "s6_m5_f8", "Move <i>x</i> towards 1 from the left and from the right and read <i>f</i>(<i>x</i>). Notice that <i>f</i>(<i>x</i>) gets close to the limit, although <i>f</i>(1) is not defined: the graph has a hole.") }}
   <ul>
   <li>The <b>limit</b> of <i>f</i>(<i>x</i>) as <i>x</i> tends to <i>a</i> is the value that <i>f</i>(<i>x</i>) gets closer and closer to when <i>x</i> gets closer and closer to <i>a</i>, from both sides.</li>
   <li>The value <i>f</i>(<i>a</i>) itself does not matter: it may be different from the limit, or not exist at all. On a graph, an open circle is a missing point, and a filled circle shows the value <i>f</i>(<i>a</i>).</li>
@@ -36,6 +37,7 @@
 
 {#- sheet key idea 1, second part -#}
 {% call S.idea(2, "Limits of the form 0/0: factorise and cancel", syllabus="5p.s6.AN10 5p.s6.AN07", checks=("zero_over_zero",)) %}
+  <div class="s67-why" data-origin="added"><p>Substituting often gives 0/0, which is not a number. The function itself may still have a clear limit there.</p></div>
   <ul>
   <li>If putting <i>x</i> = <i>a</i> in (Key idea 1) gives 0/0, factorise the top and the bottom, cancel the common bracket, and put <i>x</i> = <i>a</i> in again. When a bracket cancels like this, the graph has a <b>hole</b> there (also called a removable discontinuity).</li>
   <li>If <i>x</i> = <i>a</i> makes a polynomial equal to 0, then (<i>x</i> − <i>a</i>) is a factor: divide by (<i>x</i> − <i>a</i>) to find the other factor. With a square root, use the last line of the box (Example 2).</li>
@@ -59,9 +61,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(3, "One-sided limits and continuity", syllabus="5p.s6.AN07", checks=("one_sided",),
-               graph=("explorer", "onesided", "s6_m5_f8"),
-               caption="Make <i>h</i> smaller to bring the two points towards <i>x</i> = 1, from the left (at 1 − <i>h</i>) and from the right (at 1 + <i>h</i>). Notice the jump, then find the value of <i>k</i> that makes the two limits equal.") %}
+{% call S.idea(3, "One-sided limits and continuity", syllabus="5p.s6.AN07", checks=("one_sided",)) %}
+  <div class="s67-why" data-origin="added"><p>Some functions behave differently on each side of a point, such as a postage price that jumps from one weight band to the next.</p></div>
+  {{ S.graph("explorer", "onesided", "s6_m5_f8", "Make <i>h</i> smaller to bring the two points towards <i>x</i> = 1, from the left (at 1 − <i>h</i>) and from the right (at 1 + <i>h</i>). Notice the jump, then find the value of <i>k</i> that makes the two limits equal.") }}
   <ul>
   <li>A limit <b>from the left</b> uses only <i>x</i>-values smaller than <i>a</i>; a limit <b>from the right</b> uses only <i>x</i>-values larger than <i>a</i>. The notation is in the box.</li>
   <li>The limit at <i>a</i> exists only when the limit from the left and the limit from the right are equal.</li>
@@ -86,9 +88,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "Infinite limits and vertical asymptotes", syllabus="5p.s6.AN10 5p.s6.AN11", checks=("infinite_limit",),
-               graph=("explorer", "vasym", "s6_m5_f8"),
-               caption="Make <i>h</i> small to bring the point towards <i>x</i> = <i>a</i> from each side, and watch the sign of the bottom. Then set <i>p</i> = −<i>a</i>, so that the top is also 0 at <i>a</i>: the asymptote becomes a hole.") %}
+{% call S.idea(4, "Infinite limits and vertical asymptotes", syllabus="5p.s6.AN10 5p.s6.AN11", checks=("infinite_limit",)) %}
+  <div class="s67-why" data-origin="added"><p>Near some points a function grows or falls without bound, and its graph runs along a vertical line.</p></div>
+  {{ S.graph("explorer", "vasym", "s6_m5_f8", "Make <i>h</i> small to bring the point towards <i>x</i> = <i>a</i> from each side, and watch the sign of the bottom. Then set <i>p</i> = −<i>a</i>, so that the top is also 0 at <i>a</i>: the asymptote becomes a hole.") }}
   <ul>
   <li>If putting <i>x</i> = <i>a</i> in gives a number (not 0) divided by 0, the limit from each side is +∞ or −∞.</li>
   <li>If you are asked for the limits on each side of <i>x</i> = <i>a</i>:</li>
@@ -117,9 +119,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(5, "Limits at infinity and horizontal asymptotes", syllabus="5p.s6.AN10 5p.s6.AN11", checks=("limit_infinity",),
-               graph=("explorer", "hasym", "s6_m5_f8"),
-               caption="Choose a case, then move <i>x</i> far to the right and far to the left and watch the gap to the asymptote. Notice that a graph may cross its horizontal asymptote (equal degrees, <i>a</i> = 2, <i>x</i> = −2).") %}
+{% call S.idea(5, "Limits at infinity and horizontal asymptotes", syllabus="5p.s6.AN10 5p.s6.AN11", checks=("limit_infinity",)) %}
+  <div class="s67-why" data-origin="added"><p>Models are often used to predict the long run: what happens to a quantity after a very long time.</p></div>
+  {{ S.graph("explorer", "hasym", "s6_m5_f8", "Choose a case, then move <i>x</i> far to the right and far to the left and watch the gap to the asymptote. Notice that a graph may cross its horizontal asymptote (equal degrees, <i>a</i> = 2, <i>x</i> = −2).") }}
   <ul>
   <li>If you are asked for the limit of a fraction as <i>x</i> tends to +∞ or −∞:</li>
   <li><b>Step 1:</b> divide the top and the bottom by the highest power of <i>x</i> in the bottom.</li>
@@ -147,9 +149,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(6, "Limits at an end point of the domain", syllabus="5p.s6.AN11", checks=("end_point",),
-               graph=("explorer", "endpoint", "s6_m5_f8"),
-               caption="Choose a function and move <i>c</i> to place the end point. Move <i>x</i> towards the end point, then far to the right: √ and 1/√ do opposite things at each end, and there is no value outside the domain.") %}
+{% call S.idea(6, "Limits at an end point of the domain", syllabus="5p.s6.AN11", checks=("end_point",)) %}
+  <div class="s67-why" data-origin="added"><p>Functions with a square root often start at a point, such as \(\sqrt{x}\) at 0. Their behaviour there needs its own care.</p></div>
+  {{ S.graph("explorer", "endpoint", "s6_m5_f8", "Choose a function and move <i>c</i> to place the end point. Move <i>x</i> towards the end point, then far to the right: √ and 1/√ do opposite things at each end, and there is no value outside the domain.") }}
   <ul>
   <li>A square root can only be calculated when the number inside is 0 or more, so the domain can stop at an <b>end point</b>.</li>
   <li>To find the end point of √(<i>ax</i> + <i>b</i>), solve <i>ax</i> + <i>b</i> = 0, then check which side is in the domain.</li>
@@ -175,6 +177,7 @@
 
 {#- sheet key idea 6 -#}
 {% call S.idea(7, "Which method? Choosing how to find a limit", syllabus="5p.s6.AN10 5p.s6.AN11 5p.s6.AN07", checks=("which_method",)) %}
+  <div class="s67-why" data-origin="added"><p>In an exam the method is not given: the form of the limit decides it.</p></div>
   <p>If you are asked to find a limit, first put the number in (or look at what happens as <i>x</i> tends to +∞ or −∞). Then use this table.</p>
   <div class="s67-key">
   <table class="s67-data s67-guide" style="width:100%"><tbody>

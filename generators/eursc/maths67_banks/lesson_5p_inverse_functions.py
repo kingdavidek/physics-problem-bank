@@ -4,6 +4,14 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_inverse_functions'
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what an inverse function is)
+    mcq('inverse_meaning', 'foundational', r'\(f\) has an inverse and \(f(3) = 8\). Which statement is true?',
+        (r'\(f^{-1}(3) = 8\)', r'\(f^{-1}(8) = 3\)', r'\(f^{-1}(8) = \frac{1}{8}\)', r'\(f(8) = 3\)'), 1,
+        r'\(f^{-1}\) takes the output 8 back to the input 3: \(f^{-1}(8) = 3\).',
+        notes={0: 'f⁻¹ goes from the output back to the input: it takes 8 to 3.',
+               2: 'f⁻¹ is not one over f: it undoes f.',
+               3: 'f(8) is not known: f⁻¹, not f, takes 8 back to 3.'},
+        truth=None, by_hand='The definition: f(a) = b means f⁻¹(b) = a.', quick=True),
     mcq('has_inverse', 'foundational', r'Which of these functions has an inverse on \(\mathbb{R}\)?',
         (r'\(f(x) = x^2-2\)', r'\(f(x) = \cos x\)', r'\(f(x) = |x|\)', r'\(f(x) = x^3-5\)'), 3,
         r'\(x^3-5\) is strictly increasing on \(\mathbb{R}\): every horizontal line meets its graph once.',

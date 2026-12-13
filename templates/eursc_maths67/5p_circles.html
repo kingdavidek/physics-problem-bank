@@ -1,5 +1,6 @@
 {#- 5p_circles: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_V3_Circles_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
 
-{{ S.hero("The equation of a circle from its centre and radius, where a circle cuts the axes, finding the centre and radius by completing the square, and where a circle meets points and lines.") }}
+{{ S.hero("A circle is the set of points at a fixed distance from its centre. This lesson writes its equation, finds where it cuts the axes, finds its centre and radius by completing the square, and finds where a line meets it.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Writing the equation of a circle from its centre and radius", syllabus="5p.s6.GE03", checks=("circle_equation",),
-               graph=("explorer", "circle_eq", "s6_m5_v3"),
-               caption="Set the centre (<i>a</i>, <i>b</i>) and the radius <i>r</i>, then move P round the circle. Its steps across and up from C always give across² + up² = <i>r</i>².", open=True) %}
+{% call S.idea(1, "Writing the equation of a circle from its centre and radius", syllabus="5p.s6.GE03", checks=("circle_equation",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 circles were drawn with compasses, and their area and circumference were calculated. With coordinates, a circle also has an equation, and questions about it become algebra.</p></div>
+  {{ S.graph("explorer", "circle_eq", "s6_m5_v3", "Set the centre (<i>a</i>, <i>b</i>) and the radius <i>r</i>, then move P round the circle. Its steps across and up from C always give across² + up² = <i>r</i>².") }}
   <ul>
   <li>A <b>circle</b> is the set of all points at the same distance <i>r</i>, the <b>radius</b>, from its <b>centre</b> C.</li>
   <li>If you are given the centre (<i>a</i>, <i>b</i>) and the radius <i>r</i>, write the equation in the box. A circle centred at the origin O has the equation <span style="white-space:nowrap">x² + y² = r².</span></li>
@@ -39,9 +40,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Where a circle cuts the axes", syllabus="5p.s6.GE03", checks=("axes",),
-               graph=("explorer", "circle_axes", "s6_m5_v3"),
-               caption="Change the centre and the radius. The readout puts <i>y</i> = 0 and <i>x</i> = 0 into the equation: notice when there are two points, one point (the circle touches the axis) or none.") %}
+{% call S.idea(2, "Where a circle cuts the axes", syllabus="5p.s6.GE03", checks=("axes",)) %}
+  <div class="s67-why" data-origin="added"><p>Where a circle crosses the axes is often the first thing to find when you sketch it.</p></div>
+  {{ S.graph("explorer", "circle_axes", "s6_m5_v3", "Change the centre and the radius. The readout puts <i>y</i> = 0 and <i>x</i> = 0 into the equation: notice when there are two points, one point (the circle touches the axis) or none.") }}
   <ul>
   <li>If you are asked where a circle cuts the <i>x</i>-axis, put <i>y</i> = 0 in its equation and solve for <i>x</i>.</li>
   <li>If you are asked where it cuts the <i>y</i>-axis, put <i>x</i> = 0 and solve for <i>y</i>.</li>
@@ -64,9 +65,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Finding the centre and radius by completing the square", syllabus="5p.s6.GE03", checks=("complete_square",),
-               graph=("explorer", "circle_square", "s6_m5_v3"),
-               caption="Change <i>D</i>, <i>E</i> and <i>F</i> in <span style=\"white-space:nowrap\"><i>x</i>² + <i>y</i>² + <i>Dx</i> + <i>Ey</i> + <i>F</i> = 0.</span> The readout completes the square for <i>x</i> and for <i>y</i> and gives the centre and the radius.") %}
+{% call S.idea(3, "Finding the centre and radius by completing the square", syllabus="5p.s6.GE03", checks=("complete_square",)) %}
+  <div class="s67-why" data-origin="added"><p>An equation is often given multiplied out, which hides the centre and the radius.</p></div>
+  {{ S.graph("explorer", "circle_square", "s6_m5_v3", "Change <i>D</i>, <i>E</i> and <i>F</i> in <span style=\"white-space:nowrap\"><i>x</i>² + <i>y</i>² + <i>Dx</i> + <i>Ey</i> + <i>F</i> = 0.</span> The readout completes the square for <i>x</i> and for <i>y</i> and gives the centre and the radius.") }}
   <p>If the equation is written out, like <span style="white-space:nowrap">x² + y² + Dx + Ey + F = 0,</span> and you are asked for the centre and the radius:</p>
   <ul>
   <li><b>Step 1:</b> if the numbers in front of <i>x</i>² and <i>y</i>² are not 1, divide the whole equation by that number (they must be equal).</li>
@@ -90,9 +91,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Deciding whether an equation is a circle, a point or no points", syllabus="5p.s6.GE03", checks=("circle_or_not",),
-               graph=("explorer", "circle_k", "s6_m5_v3"),
-               caption="Change <i>F</i>. While <i>k</i> = 5 − <i>F</i> is positive you see a circle; at <i>F</i> = 5 it shrinks to one point; after that there are no points.") %}
+{% call S.idea(4, "Deciding whether an equation is a circle, a point or no points", syllabus="5p.s6.GE03", checks=("circle_or_not",)) %}
+  <div class="s67-why" data-origin="added"><p>Equations of the same shape as the equation of a circle can still describe something else.</p></div>
+  {{ S.graph("explorer", "circle_k", "s6_m5_v3", "Change <i>F</i>. While <i>k</i> = 5 − <i>F</i> is positive you see a circle; at <i>F</i> = 5 it shrinks to one point; after that there are no points.") }}
   <ul>
   <li>Not every equation <span style="white-space:nowrap">x² + y² + Dx + Ey + F = 0</span> is a circle. Complete the square first (Key idea 3) and look at the number <i>k</i> on the right-hand side.</li>
   <li>A sum of two squares is never negative, and it is 0 only when both squares are 0. So the sign of <i>k</i> decides, as in the box.</li>
@@ -111,9 +112,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Deciding whether a point is inside, on or outside a circle", syllabus="5p.s6.GE03 5p.s6.GE02", checks=("inside_outside",),
-               graph=("explorer", "circle_pos", "s6_m5_v3"),
-               caption="Move P. The readout puts its coordinates into the left-hand side of the equation and compares the result with <i>r</i>² = 6.25.") %}
+{% call S.idea(5, "Deciding whether a point is inside, on or outside a circle", syllabus="5p.s6.GE03 5p.s6.GE02", checks=("inside_outside",)) %}
+  <div class="s67-why" data-origin="added"><p>A point is inside the circle when it is closer to the centre than the radius, and the left-hand side of the equation is the square of that distance.</p></div>
+  {{ S.graph("explorer", "circle_pos", "s6_m5_v3", "Move P. The readout puts its coordinates into the left-hand side of the equation and compares the result with <i>r</i>² = 6.25.") }}
   <p>If you are asked whether a point P is inside, on or outside the circle <span style="white-space:nowrap">(x − a)² + (y − b)² = r²:</span></p>
   <ul>
   <li><b>Step 1:</b> put the coordinates of P into the left-hand side.</li>
@@ -136,9 +137,9 @@
 {% endcall %}
 
 {#- sheet key idea 6 -#}
-{% call S.idea(6, "Where a line meets a circle; tangents", syllabus="5p.s6.GE03", checks=("line_circle",),
-               graph=("explorer", "circle_line", "s6_m5_v3"),
-               caption="Slide the line <span style=\"white-space:nowrap\"><i>x</i> + 2<i>y</i> = <i>c</i>.</span> The readout puts <span style=\"white-space:nowrap\"><i>x</i> = <i>c</i> − 2<i>y</i></span> into the circle's equation: two solutions, one solution (a tangent, at <i>c</i> = 5 and <i>c</i> = −5) or none.") %}
+{% call S.idea(6, "Where a line meets a circle; tangents", syllabus="5p.s6.GE03", checks=("line_circle",)) %}
+  <div class="s67-why" data-origin="added"><p>A line can cut a circle twice, touch it once, or miss it. Finding which, and where, is a common exam question.</p></div>
+  {{ S.graph("explorer", "circle_line", "s6_m5_v3", "Slide the line <span style=\"white-space:nowrap\"><i>x</i> + 2<i>y</i> = <i>c</i>.</span> The readout puts <span style=\"white-space:nowrap\"><i>x</i> = <i>c</i> − 2<i>y</i></span> into the circle's equation: two solutions, one solution (a tangent, at <i>c</i> = 5 and <i>c</i> = −5) or none.") }}
   <p>If you are asked where a line meets a circle:</p>
   <ul>
   <li><b>Step 1:</b> make <i>x</i> or <i>y</i> the subject of the line's equation.</li>

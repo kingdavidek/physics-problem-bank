@@ -1,5 +1,6 @@
 {#- 5p_arithmetic_geometric_sequences: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_Q1_Arithmetic_Geometric_Sequences_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-teal s67-alt-red">
 
-{{ S.hero("The two most important families of sequences, adding the same number or multiplying by the same number: the formula for the nth term, what happens in the long run, and how they model interest, growth and decay.") }}
+{{ S.hero("Arithmetic sequences add the same number each time, and geometric sequences multiply by the same number. This lesson finds their terms and their limits, and uses them for interest, growth and decay.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Arithmetic sequences: finding d and any term", syllabus="5p.s7.AL05", checks=("arith_from_two",),
-               graph=("explorer", "arith", "s7_m5_q1"),
-               caption="Move <i>u</i><sub>0</sub> and <i>d</i>: the points (<i>n</i>, <i>u</i><sub><i>n</i></sub>) always lie on a straight line, and <i>d</i> is the step from one point to the next. Move <i>n</i> to see the formula with the numbers in it. Choose “from two terms” to find <i>d</i> from <i>u</i><sub><i>p</i></sub> and <i>u</i><sub><i>n</i></sub>.", open=True) %}
+{% call S.idea(1, "Arithmetic sequences: finding d and any term", syllabus="5p.s7.AL05", checks=("arith_from_two",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you found terms from explicit and recursive rules. When the rule is to add the same number each time, there is a formula for any term at once: <i>n</i> steps of <i>d</i> take you from <i>u</i><sub>0</sub> to <span class="s67-nw"><i>u</i><sub>0</sub> + <i>nd</i></span>.</p></div>
+  {{ S.graph("explorer", "arith", "s7_m5_q1", "Move <i>u</i><sub>0</sub> and <i>d</i>: the points (<i>n</i>, <i>u</i><sub><i>n</i></sub>) always lie on a straight line, and <i>d</i> is the step from one point to the next. Move <i>n</i> to see the formula with the numbers in it. Choose “from two terms” to find <i>d</i> from <i>u</i><sub><i>p</i></sub> and <i>u</i><sub><i>n</i></sub>.") }}
   <ul>
   <li>A sequence is <b>arithmetic</b> if you add the same number <i>d</i>, the <b>common difference</b>, to get from each term to the next.</li>
   <li>The first term may be <i>u</i><sub>0</sub> or <i>u</i><sub>1</sub>: read which one the question gives, and use the matching formula in the box.</li>
@@ -40,9 +41,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Geometric sequences: finding q and any term", syllabus="5p.s7.AL05", checks=("geom_from_two",),
-               graph=("explorer", "geom", "s7_m5_q1"),
-               caption="Move <i>u</i><sub>0</sub> and <i>q</i>, then move <i>n</i>: each point is <i>q</i> times the one before. When <i>q</i> is positive the points lie on an exponential curve; when <i>q</i> is negative they change sign at each step.") %}
+{% call S.idea(2, "Geometric sequences: finding q and any term", syllabus="5p.s7.AL05", checks=("geom_from_two",)) %}
+  <div class="s67-why" data-origin="added"><p>Multiplying by <i>q</i> again and again makes a power: <i>n</i> steps of ×<i>q</i> take you from <i>u</i><sub>0</sub> to <span class="s67-nw"><i>u</i><sub>0</sub> × <i>q</i><sup><i>n</i></sup></span>. So a geometric sequence also has a formula for any term.</p></div>
+  {{ S.graph("explorer", "geom", "s7_m5_q1", "Move <i>u</i><sub>0</sub> and <i>q</i>, then move <i>n</i>: each point is <i>q</i> times the one before. When <i>q</i> is positive the points lie on an exponential curve; when <i>q</i> is negative they change sign at each step.") }}
   <ul>
   <li>A sequence is <b>geometric</b> if you multiply by the same number <i>q</i>, the <b>common ratio</b>, to get from each term to the next.</li>
   <li>If you are asked to prove that a sequence is geometric: <b>Step 1:</b> work out <i>u</i><sub><i>n</i>+1</sub> ÷ <i>u</i><sub><i>n</i></sub> (the terms must not be 0) and simplify it. <b>Step 2:</b> if the result does not depend on <i>n</i>, the sequence is geometric and the result is <i>q</i>.</li>
@@ -67,9 +68,9 @@
 {% endcall %}
 
 {#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
-{% call S.idea(3, "The limit of an arithmetic or geometric sequence", syllabus="5p.s7.AL06", checks=("geom_limit",),
-               graph=("explorer", "limits", "s7_m5_q1"),
-               caption="Choose arithmetic or geometric and move the numbers. Watch what the terms do when <i>n</i> is large: the readout gives the limit, or says why there is none. Try <i>q</i> = 1, <i>q</i> = −1 and <i>b</i> = 0.") %}
+{% call S.idea(3, "The limit of an arithmetic or geometric sequence", syllabus="5p.s7.AL06", checks=("geom_limit",)) %}
+  <div class="s67-why" data-origin="added"><p>An arithmetic sequence with <span class="s67-nw"><i>d</i> ≠ 0</span> moves by the same step each time, so its terms never settle on one number. A geometric sequence is multiplied by <i>q</i> each time, so what happens depends on the size of <i>q</i>.</p></div>
+  {{ S.graph("explorer", "limits", "s7_m5_q1", "Choose arithmetic or geometric and move the numbers. Watch what the terms do when <i>n</i> is large: the readout gives the limit, or says why there is none. Try <i>q</i> = 1, <i>q</i> = −1 and <i>b</i> = 0.") }}
   <ul>
   <li>If the terms get closer and closer to one number <i>L</i>, then <i>L</i> is the <b>limit</b> of the sequence.</li>
   <li>If the terms grow without bound, the sequence has no finite limit; we say it <b>tends to +∞</b> (or to −∞). If the terms jump between positive and negative values that get bigger in size, the sequence has <b>no limit</b>.</li>
@@ -94,6 +95,7 @@
 
 {#- sheet key idea 3, second part -#}
 {% call S.idea(4, "Compared growth: a geometric sequence overtakes an arithmetic one", syllabus="5p.s7.AL06", checks=("overtake",)) %}
+  <div class="s67-why" data-origin="added"><p>An arithmetic sequence adds the same amount at every step. A geometric sequence with <span class="s67-nw"><i>q</i> &gt; 1</span> and a positive first term adds (<i>q</i> − 1) times the current term, so its steps keep growing and in the end are bigger than any fixed step.</p></div>
   <ul>
   <li>If <i>q</i> &gt; 1, a geometric sequence of positive terms grows faster than any arithmetic sequence (compared growth, see the lesson on limits and compared growth): in the end it is larger, and arithmetic ÷ geometric tends to 0.</li>
   </ul>
@@ -110,9 +112,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(5, "Simple and compound interest: the capital after n years", syllabus="5p.s7.AL08 5p.s7.AL05", checks=("compound_years",),
-               graph=("explorer", "interest", "s7_m5_q1"),
-               caption="Move <i>C</i><sub>0</sub>, the rate <i>t</i> and the year <i>n</i>. The simple capital grows by the same amount each year (the points lie on a line); the compound capital is multiplied by <i>q</i> each year and bends upwards. The ringed points show when each capital has doubled.") %}
+{% call S.idea(5, "Simple and compound interest: the capital after n years", syllabus="5p.s7.AL08 5p.s7.AL05", checks=("compound_years",)) %}
+  <div class="s67-why" data-origin="added"><p>Each year’s capital comes from the year before, so the capitals form a sequence, and the formulas of Key ideas 1 and 2 apply.</p></div>
+  {{ S.graph("explorer", "interest", "s7_m5_q1", "Move <i>C</i><sub>0</sub>, the rate <i>t</i> and the year <i>n</i>. The simple capital grows by the same amount each year (the points lie on a line); the compound capital is multiplied by <i>q</i> each year and bends upwards. The ringed points show when each capital has doubled.") }}
   <ul>
   <li>A capital <i>C</i><sub>0</sub> is invested at <i>t</i> % a year. <i>C</i><sub><i>n</i></sub> is the capital after <i>n</i> years.</li>
   <li><b>Simple interest</b> is always calculated on the starting capital, so the same amount <i>d</i> is added each year: the capitals form an arithmetic sequence.</li>
@@ -139,9 +141,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(6, "Growth and decay: a percentage change each period", syllabus="5p.s7.AL08 5p.s7.AL06", checks=("decay_level",),
-               graph=("explorer", "decay", "s7_m5_q1"),
-               caption="Choose an increase or a decrease and move <i>t</i> and the level <i>L</i>. The readout solves the inequality with logarithms and gives the first whole <i>n</i>. For a decrease it also gives the half-life, and for an increase the doubling time.") %}
+{% call S.idea(6, "Growth and decay: a percentage change each period", syllabus="5p.s7.AL08 5p.s7.AL06", checks=("decay_level",)) %}
+  <div class="s67-why" data-origin="added"><p>The rules for interest apply to anything that changes by a fixed percentage, because only the factor <i>q</i> matters, not what the quantity is.</p></div>
+  {{ S.graph("explorer", "decay", "s7_m5_q1", "Choose an increase or a decrease and move <i>t</i> and the level <i>L</i>. The readout solves the inequality with logarithms and gives the first whole <i>n</i>. For a decrease it also gives the half-life, and for an increase the doubling time.") }}
   <ul>
   <li>A quantity that changes by the same percentage each period (a population, a price, the value of a car, a radioactive mass) is a geometric sequence.</li>
   <li>For an increase of <i>t</i> %, <i>q</i> is the same as for compound interest (Key idea 5). For a decrease of <i>t</i> %, <i>q</i> is less than 1 (box).</li>

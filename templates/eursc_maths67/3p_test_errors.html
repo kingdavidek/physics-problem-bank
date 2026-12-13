@@ -1,5 +1,6 @@
 {#- 3p_test_errors: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_S4_Errors_Normal_Tests_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-teal">
 
-{{ S.hero("Every test can go wrong in two ways. How likely each error is, how the level and the sample size change them, and how to test a mean with the normal distribution.") }}
+{{ S.hero("Every test can go wrong in two ways. This lesson finds how likely each error is, shows how the significance level and the sample size change them, and tests a mean with the normal distribution.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Type 1 and type 2 errors", syllabus="3p.s7.SP15", checks=("type2_prob",),
-               graph=("explorer", "errors_binom", "s7_m3_s4"),
-               caption="Move the true <i>p</i>. The shaded top bars are the type 1 error and the shaded bottom bars are the type 2 error. Notice that the probability of a type 2 error gets smaller as <i>p</i> moves away from 0.5, while the type 1 error stays the same.", open=True) %}
+{% call S.idea(1, "Type 1 and type 2 errors", syllabus="3p.s7.SP15", checks=("type2_prob",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>The tests of the last lesson end with a decision based on a sample, and a sample can mislead. A good test keeps the chance of a wrong decision small.</p></div>
+  {{ S.graph("explorer", "errors_binom", "s7_m3_s4", "Move the true <i>p</i>. The shaded top bars are the type 1 error and the shaded bottom bars are the type 2 error. Notice that the probability of a type 2 error gets smaller as <i>p</i> moves away from 0.5, while the type 1 error stays the same.") }}
   <ul>
   <li>A test can give a wrong decision in two ways, called type 1 and type 2 errors (also written type I and type II). A <b>type 1 error</b>: you reject \(H_0\) although it is true. A <b>type 2 error</b>: you accept \(H_0\) although it is false. Accepting \(H_0\) means that the data do not give enough evidence against it.</li>
   <li>If you are asked to describe an error in context, say what the test concludes and what is actually true, for example “type 1 error: the test concludes that the coin favours heads, but in fact it is fair”.</li>
@@ -39,9 +40,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "How the significance level and the sample size change the errors", syllabus="3p.s7.SP15", checks=("smaller_level",),
-               graph=("explorer", "level_size", "s7_m3_s4"),
-               caption="Change the number of tosses <i>n</i>, the true <i>p</i> and the level. Notice that the 1 % level makes a type 2 error more likely, and that a larger sample makes it less likely.") %}
+{% call S.idea(2, "How the significance level and the sample size change the errors", syllabus="3p.s7.SP15", checks=("smaller_level",)) %}
+  <div class="s67-why" data-origin="added"><p>The person who runs a test chooses the significance level and the sample size. These choices decide how likely each error is.</p></div>
+  {{ S.graph("explorer", "level_size", "s7_m3_s4", "Change the number of tosses <i>n</i>, the true <i>p</i> and the level. Notice that the 1 % level makes a type 2 error more likely, and that a larger sample makes it less likely.") }}
   <ul>
   <li>A smaller significance level makes the critical region smaller, so \(H_0\) is rejected less often.</li>
   <li>With a larger sample, the distributions for <i>p</i>₀ and for the true <i>p</i> overlap less, so the test detects a change more often.</li>
@@ -64,9 +65,9 @@
 {% endcall %}
 
 {#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
-{% call S.idea(3, "Testing a mean with the normal distribution", syllabus="3p.s7.SP16 3p.s7.SP15", checks=("mean_p_value",),
-               graph=("explorer", "mean_test", "s7_m3_s4"),
-               caption="Move the observed sample mean <i>m</i> and choose the alternative hypothesis. The shaded area is the p-value. Notice that it is 0.05 or less exactly when <i>m</i> is beyond a critical value.") %}
+{% call S.idea(3, "Testing a mean with the normal distribution", syllabus="3p.s7.SP16 3p.s7.SP15", checks=("mean_p_value",)) %}
+  <div class="s67-why" data-origin="added"><p>The tests so far were about a proportion <i>p</i>, with the binomial distribution. Many questions are about a mean instead, such as the mean mass of the packets filled by a machine.</p></div>
+  {{ S.graph("explorer", "mean_test", "s7_m3_s4", "Move the observed sample mean <i>m</i> and choose the alternative hypothesis. The shaded area is the p-value. Notice that it is 0.05 or less exactly when <i>m</i> is beyond a critical value.") }}
   <ul>
   <li>Use this test when a question is about the mean μ of a quantity (a mass, a length, a volume) and gives a normal distribution for the mean of a sample.</li>
   <li>Call <i>M</i> the mean of the sample and <i>m</i> the value you observe. If \(H_0\) is true, <i>M</i> follows a normal distribution with expected value μ₀, the value in \(H_0\). The question gives the standard deviation σ to use.</li>
@@ -92,6 +93,7 @@
 
 {#- sheet key idea 3, second part -#}
 {% call S.idea(4, "The critical value of a test on a mean", syllabus="3p.s7.SP16 3p.s7.SP17", checks=("mean_critical",)) %}
+  <div class="s67-why" data-origin="added"><p>A critical value turns the test into a simple rule: compare the observed mean with one number, fixed before the data are collected.</p></div>
   <ul>
   <li>If you are asked for a critical value <i>c</i>, use the inverse normal on the GDC with the area of the level (lower-tailed test) or 1 − level (upper-tailed test).</li>
   <li>The normal distribution is continuous, so the probability of a type 1 error is exactly the significance level.</li>

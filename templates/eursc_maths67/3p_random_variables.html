@@ -1,5 +1,6 @@
 {#- 3p_random_variables: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_R1_Random_Variables_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a random variable is) and a why-paragraph per section added; the sheet's idea 1 gave its first bullet to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,14 +8,36 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
 
-{{ S.hero("How to describe a random quantity: the table of its values and probabilities, its expected value, and how spread out it is; then how to use these to judge a game or compare two choices.") }}
+{{ S.hero("A random variable is a number that depends on chance, such as a number of heads or a prize. This lesson finds its probability distribution, its expected value and its standard deviation, and uses them to judge games.") }}
 
-{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "The probability distribution of a random variable", syllabus="3p.s6.SP12 3p.s6.SP13", checks=("no_boys",),
-               figure_name="3p_random_variables_girls",
-               caption="The distribution of the number of girls <i>X</i> in the example, as a bar chart. The bars add up to 1.", open=True) %}
+{#- added 2026-12-09 (plan, section 23): what a random variable is; the sheet's first bullet moved here -#}
+{% call S.idea(1, "What is a random variable?", syllabus="3p.s6.SP12", checks=("rv_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson you found the probabilities of events, such as “a six”. Many questions ask about a number instead, such as the total of two dice or the money won in a game, and how large it tends to be.</p></div>
   <ul>
   <li>A <b>random variable</b> <i>X</i> gives a number to each outcome of an experiment, for example the number of heads, the prize won or the number of throws.</li>
+  <li data-origin="added">Several outcomes can give the same value: with two coins, HT and TH both give one head.</li>
+  <li data-origin="added">Write <span class="s67-nw"><i>X</i> = 2</span> for the event “<i>X</i> takes the value 2”, and <span class="s67-nw"><i>P</i>(<i>X</i> = 2)</span> for its probability.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">a random variable <i>X</i>: a number given by each outcome<br><i>X</i> = <i>k</i>: the event “<i>X</i> takes the value <i>k</i>”<br><i>P</i>(<i>X</i> = <i>k</i>): its probability</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> Two fair coins are tossed, and <i>X</i> is the number of heads. The outcomes HH, HT, TH and TT give <span class="s67-nw"><i>X</i> = 2,</span> 1, 1 and 0.</p>
+  <p>So <i>X</i> can take the values 0, 1 and 2, and <span class="s67-nw">\(P(X = 1) = \frac{2}{4} = \frac{1}{2}\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> <i>X</i> is the number, not the experiment: “toss two coins” is the experiment, and “the number of heads” is <i>X</i>.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A die is thrown, and <i>X</i> is 1 if the score is a six and 0 if not. Which values can <i>X</i> take, and what is <span class="s67-nw"><i>P</i>(<i>X</i> = 1)?</span>
+  <details class="s67-ans"><summary>Answer</summary>0 and 1; <span class="s67-nw">\(P(X = 1) = \frac{1}{6}\).</span></details></li>
+  <li>Two dice are thrown, and <i>X</i> is the sum of the scores. Give the smallest and the largest value of <i>X</i>, and the outcomes that give <span class="s67-nw"><i>X</i> = 3.</span>
+  <details class="s67-ans"><summary>Answer</summary>2 and 12. The outcomes (1, 2) and (2, 1) give <span class="s67-nw"><i>X</i> = 3.</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
+{% call S.idea(2, "The probability distribution of a random variable", syllabus="3p.s6.SP12 3p.s6.SP13", checks=("no_boys",)) %}
+  <div class="s67-why" data-origin="added"><p>To answer questions about a random variable, you need the probability of each of its values.</p></div>
+  {{ S.figure("3p_random_variables_girls", caption="The distribution of the number of girls <i>X</i> in the example, as a bar chart. The bars add up to 1.") }}
+  <ul>
   <li>Its <b>probability distribution</b> is a table: the values of <i>X</i> in the first row and their probabilities in the second.</li>
   <li>If you are asked for the distribution of <i>X</i>: <b>Step 1:</b> list the values <i>X</i> can take. <b>Step 2:</b> find the probability of each value by counting, with a grid or with a tree diagram (the lessons on counting and on probability). <b>Step 3:</b> write them in a table and check that they add up to 1.</li>
   <li>If all <i>n</i> values are equally likely (for example a spinner with equal sectors), <i>X</i> has a <b>discrete uniform distribution</b>: each value has the same probability (see the box).</li>
@@ -39,9 +62,9 @@
 {% endcall %}
 
 {#- sheet key idea 1, second part -#}
-{% call S.idea(2, "An unknown probability, and probabilities such as P(X ≥ 2)", syllabus="3p.s6.SP12", checks=("find_k",),
-               graph=("explorer", "rv_table", "s6_m3_r1"),
-               caption="Choose an experiment and move <i>a</i>. Add the shaded bars to get <i>P</i>(<i>X</i> ≥ <i>a</i>). Notice that all the bars always add up to 1.") %}
+{% call S.idea(3, "An unknown probability, and probabilities such as P(X ≥ 2)", syllabus="3p.s6.SP12", checks=("find_k",)) %}
+  <div class="s67-why" data-origin="added"><p>Some tables leave one probability unknown, and many questions ask about several values at once, such as “at least 2”.</p></div>
+  {{ S.graph("explorer", "rv_table", "s6_m3_r1", "Choose an experiment and move <i>a</i>. Add the shaded bars to get <i>P</i>(<i>X</i> ≥ <i>a</i>). Notice that all the bars always add up to 1.") }}
   <ul>
   <li>If one probability is unknown (for example <i>k</i>): <b>Step 1:</b> add all the probabilities. <b>Step 2:</b> set the sum equal to 1 and solve for <i>k</i>.</li>
   <li>If you are asked for a probability such as <span style="white-space:nowrap"><i>P</i>(<i>X</i> ≥ 2)</span>, add the probabilities of all the values that are allowed: 2, 3, and so on.</li>
@@ -50,7 +73,7 @@
   <div class="s67-key">\(P(X\ge 2) =\) \(P(X = 2)+P(X = 3)+\ldots\)</div>
   <div class="s67-ex">
   <p data-origin="added"><b>Example 1.</b> <i>X</i> takes the values 0, 1 and 2 with probabilities 0.5, \(2k\) and \(k\). Then \(0.5+3k = 1\), so <span class="s67-nw">\(k = \tfrac{1}{6}\).</span></p>
-  <p><b>Example 2.</b> In the girls example of Key idea 1, at least one girl: \(P(X\ge 1) = 0.6+0.3 = 0.9\).</p></div>
+  <p><b>Example 2.</b> In the girls example of Key idea 2, at least one girl: \(P(X\ge 1) = 0.6+0.3 = 0.9\).</p></div>
   <div class="s67-watch"><b>Watch out:</b> <span style="white-space:nowrap"><i>P</i>(<i>X</i> &gt; 1)</span> does not include the value 1, but <span style="white-space:nowrap"><i>P</i>(<i>X</i> ≥ 1)</span> does.</div>
   <div class="s67-qc">
   <p class="s67-qc-h"><b>Try it</b></p>
@@ -63,7 +86,8 @@
 {% endcall %}
 
 {#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
-{% call S.idea(3, "The expected value: the long-run mean", syllabus="3p.s6.SP13", checks=("expected_value",)) %}
+{% call S.idea(4, "The expected value: the long-run mean", syllabus="3p.s6.SP13", checks=("expected_value",)) %}
+  <div class="s67-why" data-origin="added"><p>A game, an insurance policy or a bet is judged by what it gives on average, not by a single try.</p></div>
   <ul>
   <li>The <b>expected value</b> <i>E</i>(<i>X</i>) is the long-run mean: the average value of <i>X</i> if the experiment is repeated many times. Find it with the formula in the box.</li>
   <li><i>E</i>(<i>X</i>) does not have to be a possible value of <i>X</i>: a game that pays 0 € or 1 € with equal chances pays 0.50 € on average.</li>
@@ -84,9 +108,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, second part -#}
-{% call S.idea(4, "Fair games: the expected gain", syllabus="3p.s6.SP14 3p.s6.SP13", checks=("expected_gain",),
-               graph=("explorer", "expected_gain", "s6_m3_r1"),
-               caption="Choose a game and move the stake. <i>E</i>(<i>X</i>) is where the bars balance. Notice that the game is fair only when the stake is equal to <i>E</i>(<i>X</i>).") %}
+{% call S.idea(5, "Fair games: the expected gain", syllabus="3p.s6.SP14 3p.s6.SP13", checks=("expected_gain",)) %}
+  <div class="s67-why" data-origin="added"><p>A single game can be won or lost by luck, but over many games the average gain per game gets close to the expected gain. That is what decides whether a game is worth playing.</p></div>
+  {{ S.graph("explorer", "expected_gain", "s6_m3_r1", "Choose a game and move the stake. <i>E</i>(<i>X</i>) is where the bars balance. Notice that the game is fair only when the stake is equal to <i>E</i>(<i>X</i>).") }}
   <ul>
   <li>In a game, the <b>stake</b> is what you pay to play. Your <b>gain</b> is what you receive minus what you pay; it is negative when you lose money. The game is <b>fair</b> when the expected gain is 0, so a fair stake is equal to <i>E</i>(<i>X</i>).</li>
   <li>If a prize or a probability is unknown and you are told the expected gain (0 for a fair game): <b>Step 1:</b> write <i>E</i>(<i>X</i>) with the unknown. <b>Step 2:</b> subtract the stake and set the result equal to the expected gain you are given. <b>Step 3:</b> solve.</li>
@@ -94,7 +118,7 @@
   </ul>
   <div class="s67-key">expected gain = \(E(X)\) − stake<br>fair game: expected gain = 0<br>total gain over <i>n</i> games ≈ <i>n</i> × expected gain</div>
   <div class="s67-ex">
-  <p><b>Example.</b> In the die game of Key idea 3, a player pays 2 € to play. A six wins 6 €, a 4 or a 5 wins 2 €, anything else wins nothing. Is the game fair?</p>
+  <p><b>Example.</b> In the die game of Key idea 4, a player pays 2 € to play. A six wins 6 €, a 4 or a 5 wins 2 €, anything else wins nothing. Is the game fair?</p>
   <p>The expected prize is \(E(X) = \frac{5}{3}\approx 1.67\) €.<br>
   Expected gain: \(\frac{5}{3}-2 = -\frac{1}{3}\approx-0.33\) €. Not fair: on average the player loses about 0.33 € per game.<br>
   A stake of \(\frac{5}{3}\approx 1.67\) € would make the game fair.</p></div>
@@ -110,9 +134,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(5, "Standard deviation: how spread out the values are", syllabus="3p.s6.SP13 3p.s6.SP15", checks=("sd_two_values",),
-               graph=("explorer", "spread", "s6_m3_r1"),
-               caption="Move <i>d</i> to push the outer values away from 5, and <i>q</i> to give them more probability. <i>E</i>(<i>X</i>) stays at 5, while σ and the shaded band around 5 grow with the spread.") %}
+{% call S.idea(6, "Standard deviation: how spread out the values are", syllabus="3p.s6.SP13 3p.s6.SP15", checks=("sd_two_values",)) %}
+  <div class="s67-why" data-origin="added"><p>The expected value says what happens on average, but not how far single results stray from it.</p></div>
+  {{ S.graph("explorer", "spread", "s6_m3_r1", "Move <i>d</i> to push the outer values away from 5, and <i>q</i> to give them more probability. <i>E</i>(<i>X</i>) stays at 5, while σ and the shaded band around 5 grow with the spread.") }}
   <ul>
   <li>The <b>standard deviation</b> σ tells you how far the values of <i>X</i> typically are from <i>E</i>(<i>X</i>). Questions may write it σ(<i>X</i>).</li>
   <li>σ is in the same units as <i>X</i> (euros, points). A larger σ means the values are more spread out.</li>
@@ -122,7 +146,7 @@
   </ul>
   <div class="s67-key">\(V(X) =\) \(P(X = x_1)\,\big(x_1-E(X)\big)^2\)<br>\(\qquad\quad+\) \(\,P(X = x_2)\,\big(x_2-E(X)\big)^2+\ldots\)<br>\(\sigma= \sqrt{V(X)}\)</div>
   <div class="s67-ex">
-  <p><b>Example.</b> Find σ for the number of girls in Key idea 1: \(P(X = 0) = 0.1\), \(P(X = 1) = 0.6\), \(P(X = 2) = 0.3\).</p>
+  <p><b>Example.</b> Find σ for the number of girls in Key idea 2: \(P(X = 0) = 0.1\), \(P(X = 1) = 0.6\), \(P(X = 2) = 0.3\).</p>
   <p>Step 1: \(E(X) =\) \(0\times 0.1+1\times 0.6+2\times 0.3 =\) \(1.2\).<br>
   Step 2: \((0-1.2)^2 = 1.44\), \((1-1.2)^2 = 0.04\), \((2-1.2)^2 = 0.64\).<br>
   Step 3: \(V(X) =\) \(0.1\times 1.44+0.6\times 0.04+0.3\times 0.64\) \(= 0.144+0.024+0.192 = 0.36\).<br>
@@ -139,9 +163,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(6, "Comparing two games: expected value and standard deviation", syllabus="3p.s6.SP14", checks=("compare_games",),
-               graph=("explorer", "two_games", "s6_m3_r1"),
-               caption="Change game B's prize and its probability; game A stays the same, and both games cost 3 €. Notice that two games can have the same expected value but very different σ.") %}
+{% call S.idea(7, "Comparing two games: expected value and standard deviation", syllabus="3p.s6.SP14", checks=("compare_games",)) %}
+  <div class="s67-why" data-origin="added"><p>Two games with the same average can carry very different risks, so a choice between them looks at the average and at the spread.</p></div>
+  {{ S.graph("explorer", "two_games", "s6_m3_r1", "Change game B's prize and its probability; game A stays the same, and both games cost 3 €. Notice that two games can have the same expected value but very different σ.") }}
   <ul>
   <li>If you are asked to compare two games or two investments: <b>Step 1:</b> find <i>E</i>(<i>X</i>) and σ for each. <b>Step 2:</b> compare the expected values: the higher one is better in the long run. <b>Step 3:</b> if the expected values are equal, compare σ: the smaller σ is safer, the larger σ is riskier.</li>
   <li>Give your answer in words, with units, for example: “On average the player loses 0.50 € per game.”</li>

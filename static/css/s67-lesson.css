@@ -48,6 +48,17 @@
 .s67-lesson .lesson-quickcheck { margin-top: var(--space-4); }
 .s67-note { display: block; margin-top: var(--space-1); color: var(--text); font-weight: 400; }
 @media (max-width: 760px) { .s67-idea { grid-template-columns: minmax(0, 1fr); } }
+/* figure inside the text (2026-12-07, piloted on 5p_complex_numbers_intro): an idea that puts its figure in its text,
+   after a .s67-why paragraph, has the figure on the right and the text, box, examples and Try it flowing beside and
+   then under it, so neither side is left empty; on a phone the figure comes after the why paragraph */
+.s67-itext:has(> .s67-figure)::after { content: ""; display: block; clear: both; }
+.s67-itext:has(> .s67-figure, > .s67-why) > ul { line-height: 1.6; } .s67-itext:has(> .s67-figure, > .s67-why) > ul > li { margin: 0 0 var(--space-2); }
+.s67-why p { margin: 0 0 var(--space-3); }
+.s67-itext > .s67-figure { margin: 0 0 var(--space-4); }
+@media (min-width: 761px) {
+  .s67-itext > .s67-figure { float: right; width: min(340px, 50%); margin: 0 0 var(--space-3) var(--space-5); position: static; }
+  .s67-itext:has(> .s67-figure) > :is(.s67-key, .s67-ex, .s67-watch, .s67-qc) { display: flow-root; }
+}
 
 /* the still version under reduced motion and in print; the animated one otherwise */
 .cap-still, .s67-lesson .still { display: none; }

@@ -1,5 +1,6 @@
 {#- 5p_improper_volumes: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_I4_Improper_Volumes_Numerical_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-teal">
 
-{{ S.hero("Integrals that reach to infinity or up to a vertical asymptote, the volume of a solid made by turning a curve about the x-axis, and estimates of an integral with the rectangle and trapezium rules.") }}
+{{ S.hero("Some regions reach to infinity and still have a finite area. This lesson calculates such integrals, the volume of a solid made by turning a curve about the x-axis, and estimates of an integral with rectangles and trapeziums.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Improper integrals: an end at infinity or at an asymptote", syllabus="5p.s7.AN07", checks=("improper_value",),
-               graph=("explorer", "improper", "s7_m5_i4"),
-               caption="Choose a function and move <i>b</i>. The shaded area is the integral from the lower end to <i>b</i>. Under 1/<i>x</i>² and e<sup>−<i>x</i>/4</sup> the area levels off at a finite value, so the integral converges, even though the region is infinitely long. Under 1/<i>x</i> it keeps growing, so the integral diverges.", open=True) %}
+{% call S.idea(1, "Improper integrals: an end at infinity or at an asymptote", syllabus="5p.s7.AN07", checks=("improper_value",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>The definite integrals so far had two finite ends and a bounded function. A region that goes on for ever, to the right or up along an asymptote, can still have a finite area if it gets thin fast enough.</p></div>
+  {{ S.graph("explorer", "improper", "s7_m5_i4", "Choose a function and move <i>b</i>. The shaded area is the integral from the lower end to <i>b</i>. Under 1/<i>x</i>² and e<sup>−<i>x</i>/4</sup> the area levels off at a finite value, so the integral converges, even though the region is infinitely long. Under 1/<i>x</i> it keeps growing, so the integral diverges.") }}
   <ul>
   <li>An integral is <b>improper</b> when one end is +∞, or when <i>f</i>(<i>x</i>) tends to +∞ or −∞ at one end of the interval: the graph has a vertical asymptote there, as <i>x</i><sup>−1/3</sup> has at <i>x</i> = 0 (Example, part (c)).</li>
   </ul>
@@ -44,9 +45,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Volume of a solid of revolution", syllabus="5p.s7.AN08", checks=("volume_revolution",),
-               graph=("explorer", "volume", "s7_m5_i4"),
-               caption="Choose a curve and move <i>b</i>. The shaded region from 0 to <i>b</i> turns around the <i>x</i>-axis; each end of the solid is a circle of radius <i>f</i>(<i>x</i>). The readout follows the three steps. For the cone and the cylinder, it checks the answer with the formula you know.") %}
+{% call S.idea(2, "Volume of a solid of revolution", syllabus="5p.s7.AN08", checks=("volume_revolution",)) %}
+  <div class="s67-why" data-origin="added"><p>A thin disc of radius <i>r</i> and thickness d<i>x</i> has volume π<i>r</i>² d<i>x</i>, like a very flat cylinder. Adding the volumes of all these discs gives the volume of the solid, as thin strips gave an area.</p></div>
+  {{ S.graph("explorer", "volume", "s7_m5_i4", "Choose a curve and move <i>b</i>. The shaded region from 0 to <i>b</i> turns around the <i>x</i>-axis; each end of the solid is a circle of radius <i>f</i>(<i>x</i>). The readout follows the three steps. For the cone and the cylinder, it checks the answer with the formula you know.") }}
   <ul>
   <li>When the region under the graph of <i>f</i>, from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>, is turned once around the <i>x</i>-axis, it makes a solid, such as a cone, a bowl or a ball. Each slice of the solid is a disc of radius <i>f</i>(<i>x</i>).</li>
   </ul>
@@ -77,6 +78,7 @@
 
 {#- added (syllabus 5p.s7.AN08 names numerical integration; the sheet, despite its file name, does not teach it) -#}
 {% call S.idea(3, "Numerical integration: the rectangle and trapezium rules", syllabus="5p.s7.AN08", checks=("trapezium_estimate",), origin="added") %}
+  <div class="s67-why" data-origin="added"><p>A strip with straight sides is easy to measure, and thin strips follow the graph closely, so their total area is close to the integral.</p></div>
   <ul>
   <li>When you cannot find a primitive, or only have a table of values, estimate the integral with strips. Cut the interval from <i>a</i> to <i>b</i> into <i>n</i> strips of the same width <span class="s67-nw"><i>h</i> = (<i>b</i> − <i>a</i>)/<i>n</i>.</span> Their ends are <span class="s67-nw"><i>x</i><sub>0</sub> = <i>a</i>,</span> <span class="s67-nw"><i>x</i><sub>1</sub> = <i>a</i> + <i>h</i>,</span> …, <span class="s67-nw"><i>x<sub>n</sub></i> = <i>b</i>.</span></li>
   <li>If you are asked to use the <b>rectangle rule</b>: give each strip the height of <i>f</i> at its left end, and add the areas (box). With the right ends, use <i>f</i>(<i>x</i><sub>1</sub>) to <i>f</i>(<i>x<sub>n</sub></i>) instead.</li>

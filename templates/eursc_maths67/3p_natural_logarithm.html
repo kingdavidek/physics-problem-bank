@@ -1,5 +1,7 @@
 {#- 3p_natural_logarithm: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_F3_Natural_Logarithm_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what ln x is) and a why-paragraph per section added; the sheet's idea 1 gave
+    its definition of ln x to section 1 and is now titled by what it keeps (the graph and exact values). -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,21 +9,40 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-blue">
 
-{{ S.hero("ln x as the inverse of eˣ, solving exponential equations exactly and with the GDC, the derivative of ln x, and writing C·Aˣ with base e (doubling time and half-life).") }}
+{{ S.hero("The natural logarithm ln x undoes eˣ. This lesson uses it to solve exponential equations, exactly and with the GDC, to differentiate, and to find doubling times and half-lives.") }}
 
-{#- sheet key idea 1 -#}
-{% call S.idea(1, "The natural logarithm ln x: the inverse of eˣ", syllabus="3p.s7.AN04 3p.s7.AN03", checks=("ln_exact",),
-               graph=("explorer", "mirror", "s7_m3_f3"),
-               caption="Move <i>a</i> to slide the point along y = eˣ. Its mirror image in the line y = x lies on y = ln x: notice that e<sup><i>a</i></sup> = <i>b</i> means ln <i>b</i> = <i>a</i>.", open=True) %}
+{#- added 2026-12-08 (plan, section 23): what ln x is; the sheet's definition bullets and box lines moved here -#}
+{% call S.idea(1, "What is ln x?", syllabus="3p.s7.AN04", checks=("ln_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>The equation <span class="s67-nw">e<sup><i>x</i></sup> = 20</span> asks: to which power must e be raised to give 20? The answer has its own name, the natural logarithm of 20, written ln 20.</p></div>
   <ul>
-  <li>ln <i>x</i> is the power of e that gives <i>x</i>. For example, <span style="white-space:nowrap">ln 20 ≈ 3.00</span> because <span style="white-space:nowrap">e³ ≈ 20.</span></li>
-  <li>ln and e are inverse functions: each one undoes the other (see the box).</li>
+  <li>For <span class="s67-nw"><i>x</i> &gt; 0,</span> the <b>natural logarithm</b> ln <i>x</i> is the power of e that gives <i>x</i>. For example, <span style="white-space:nowrap">ln 20 ≈ 3.00</span> because <span style="white-space:nowrap">e³ ≈ 20.</span></li>
+  <li>ln <i>x</i> and e<sup><i>x</i></sup> are inverse functions: each one undoes the other (see the box).</li>
+  </ul>
+  <div class="s67-key">\(y = e^x\) means \(x = \ln y\)<br>\(e^{\ln x} = x\) for \(x>0\)    \(\ln(e^x) = x\) for every \(x\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> \(e^2\approx 7.39\), so <span class="s67-nw">\(\ln 7.39\approx 2\).</span> And <span class="s67-nw">\(e^{0.5}\approx 1.65\),</span> so <span class="s67-nw">\(\ln 1.65\approx 0.5\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> ln 20 is not “ln times 20”: \(\ln 2x\) means ln of \(2x\), and it is not <span class="s67-nw">\(2\ln x\).</span></div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>\(e^3\approx 20.1\). Give <span class="s67-nw">\(\ln 20.1\)</span> to 1 decimal place without a calculator.
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\ln 20.1\approx 3.0\),</span> because ln gives the power of e.</details></li>
+  <li>Use your GDC to find <span class="s67-nw">\(\ln 50\),</span> then check your answer with <span class="s67-nw">\(e^x\).</span>
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(\ln 50\approx 3.91\),</span> and <span class="s67-nw">\(e^{3.91}\approx 49.9\approx 50\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1 (its definition of ln x moved to section 1 on 2026-12-08) -#}
+{% call S.idea(2, "The graph of ln x and exact values", syllabus="3p.s7.AN04 3p.s7.AN03", checks=("ln_exact",)) %}
+  <div class="s67-why" data-origin="added"><p><span class="s67-nw"><i>y</i> = ln <i>x</i></span> undoes <span class="s67-nw"><i>y</i> = e<sup><i>x</i></sup></span>, so its graph is the mirror image of the graph of e<sup><i>x</i></sup> in the line <span class="s67-nw"><i>y</i> = <i>x</i></span>. Each property below comes from a property of e<sup><i>x</i></sup>.</p></div>
+  {{ S.graph("explorer", "mirror", "s7_m3_f3", "Move <i>a</i> to slide the point along y = eˣ. Its mirror image in the line y = x lies on y = ln x: notice that e<sup><i>a</i></sup> = <i>b</i> means ln <i>b</i> = <i>a</i>.") }}
+  <ul>
   <li>ln <i>x</i> is only defined for <i>x</i> more than 0: you cannot take ln of 0 or of a negative number. So the domain is <span style="white-space:nowrap">]0, +∞[</span> and the range is all real numbers.</li>
   <li>ln <i>x</i> is negative for <i>x</i> between 0 and 1, equal to 0 at <i>x</i> = 1, and positive for <i>x</i> more than 1.</li>
   <li>ln <i>x</i> is always increasing. It keeps growing, but very slowly (<span style="white-space:nowrap">ln 1000 ≈ 6.9</span>). Near <i>x</i> = 0 it takes large negative values.</li>
   <li>If you are asked for an exact value, first write the number as a power of e (see the example).</li>
   </ul>
-  <div class="s67-key">\(y = e^x\) means \(x = \ln y\)<br>\(e^{\ln x} = x\) for \(x>0\)    \(\ln(e^x) = x\) for every \(x\)<br>\(\ln 1 = 0\)    \(\ln e = 1\)</div>
+  <div class="s67-key">\(\ln 1 = 0\)    \(\ln e = 1\)</div>
   <div class="s67-ex">
   <p><b>Example.</b> \(\ln e^5 = 5\) and \(e^{\ln 3} = 3\).</p>
   <p>\(\dfrac{1}{e^2} = e^{-2}\), so \(\ln\dfrac{1}{e^2} = -2\). \(\sqrt[3]{e} = e^{1/3}\), so \(\ln\sqrt[3]{e} = \dfrac{1}{3}\).</p></div>
@@ -39,9 +60,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Solving an exponential equation exactly", syllabus="3p.s7.AN04", checks=("solve_exact",),
-               graph=("explorer", "exact", "s7_m3_f3"),
-               caption="Move the line y = <i>c</i>. Where it meets the curve, the readout solves the equation in three steps. Notice that there is no solution when <i>c</i> is 0 or negative.") %}
+{% call S.idea(3, "Solving an exponential equation exactly", syllabus="3p.s7.AN04", checks=("solve_exact",)) %}
+  <div class="s67-why" data-origin="added"><p>In \(4e^{0.3x} = 20\) the unknown is in the exponent, where adding, multiplying or dividing cannot reach it; only ln, which undoes e<sup>x</sup>, can bring it down.</p></div>
+  {{ S.graph("explorer", "exact", "s7_m3_f3", "Move the line y = <i>c</i>. Where it meets the curve, the readout solves the equation in three steps. Notice that there is no solution when <i>c</i> is 0 or negative.") }}
   <p>If you are asked to solve an equation such as <span style="white-space:nowrap">4e<sup>0.3<i>x</i></sup> = 20</span> exactly:</p>
   <ul>
   <li><b>Step 1:</b> divide, so that the e-power is on its own.</li>
@@ -68,9 +89,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Solving an equation with the GDC", syllabus="3p.s7.AN04 3p.s7.AN07", checks=("gdc_solve",),
-               graph=("explorer", "gdc", "s7_m3_f3"),
-               caption="Change <i>A</i> and <i>c</i>, as if you typed Y1 = <i>A</i>^X and Y2 = <i>c</i> into the GDC. The readout gives the intersection; notice when it is outside the window.") %}
+{% call S.idea(4, "Solving an equation with the GDC", syllabus="3p.s7.AN04 3p.s7.AN07", checks=("gdc_solve",)) %}
+  <div class="s67-why" data-origin="added"><p>A solution of an equation is an <i>x</i> where the two sides are equal, which is where their graphs meet. So a GDC can solve such an equation by finding the intersection.</p></div>
+  {{ S.graph("explorer", "gdc", "s7_m3_f3", "Change <i>A</i> and <i>c</i>, as if you typed Y1 = <i>A</i>^X and Y2 = <i>c</i> into the GDC. The readout gives the intersection; notice when it is outside the window.") }}
   <p>If the question says to use your GDC, or you cannot get <i>x</i> on its own by hand (for example <span style="white-space:nowrap">1.5<sup><i>x</i></sup> = 6</span> or <span style="white-space:nowrap">ln <i>x</i> = 4 − <i>x</i></span>):</p>
   <ul>
   <li><b>Step 1:</b> enter the left side as Y1 and the right side as Y2.</li>
@@ -80,7 +101,7 @@
   <ul>
   <li>On the GDC, ln is the <b>LN</b> key (not LOG).</li>
   </ul>
-  <div class="s67-key" data-origin="added">Y1 = the left side    Y2 = the right side<br>the solution: the <i>x</i>-coordinate of the intersection point</div>
+  <div class="s67-key" data-origin="added">Y1 = the left side  Y2 = the right side<br>the solution: the <i>x</i>-coordinate of the intersection point</div>
   <div class="s67-ex">
   <p><b>Example.</b> Solve \(1.5^x = 6\) to 3 significant figures.<br>Step 1: Y1 = 1.5^X, Y2 = 6. Step 2: intersect at \(x = 4.419\ldots\) Step 3: \(x\approx 4.42\).</p></div>
   <div class="s67-watch"><b>Watch out:</b> if you see no intersection, change the window before you say there is no solution.</div>
@@ -95,9 +116,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "The derivative of ln x, and using it", syllabus="3p.s7.AN03", checks=("diff_ln",),
-               graph=("explorer", "slope", "s7_m3_f3"),
-               caption="Move <i>x</i>₀ along the curve. The orange curve traces the slope of the tangent: for ln <i>x</i> it is 1/<i>x</i>, always positive and smaller as <i>x</i> grows. Change <i>k</i>, <i>a</i> and <i>b</i> to check the rule <i>ka</i>/(<i>ax</i> + <i>b</i>).") %}
+{% call S.idea(5, "The derivative of ln x, and using it", syllabus="3p.s7.AN03", checks=("diff_ln",)) %}
+  <div class="s67-why" data-origin="added"><p>Knowing the derivative of ln <i>x</i> lets you find tangents and study functions that contain ln, as you did for powers of <i>x</i>.</p></div>
+  {{ S.graph("explorer", "slope", "s7_m3_f3", "Move <i>x</i>₀ along the curve. The orange curve traces the slope of the tangent: for ln <i>x</i> it is 1/<i>x</i>, always positive and smaller as <i>x</i> grows. Change <i>k</i>, <i>a</i> and <i>b</i> to check the rule <i>ka</i>/(<i>ax</i> + <i>b</i>).") }}
   <ul>
   <li>If you are asked to differentiate a function with ln, use the rules in the box. Differentiate a sum term by term.</li>
   <li>The derivative 1/<i>x</i> is positive for every <i>x</i> more than 0, so ln <i>x</i> is always increasing. 1/<i>x</i> gets smaller as <i>x</i> grows, so ln <i>x</i> rises more and more slowly.</li>
@@ -124,9 +145,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Writing C·Aˣ as K·e^(ax); doubling time and half-life", syllabus="3p.s7.AN04 3p.s7.AN06", checks=("doubling_time",),
-               graph=("explorer", "doubling", "s7_m3_f3"),
-               caption="Change the growth factor <i>A</i>: <i>a</i> = ln <i>A</i> is positive for growth and negative for decay. Notice that each doubling (or halving) takes the same time <i>T</i>, whatever the starting value <i>C</i>.") %}
+{% call S.idea(6, "Writing C·Aˣ as K·e^(ax); doubling time and half-life", syllabus="3p.s7.AN04 3p.s7.AN06", checks=("doubling_time",)) %}
+  <div class="s67-why" data-origin="added"><p>Every positive number <i>A</i> is a power of e: <span class="s67-nw"><i>A</i> = e<sup>ln <i>A</i></sup></span>. So any growth or decay by a fixed factor can be written with base e, which makes doubling times and half-lives quick to find.</p></div>
+  {{ S.graph("explorer", "doubling", "s7_m3_f3", "Change the growth factor <i>A</i>: <i>a</i> = ln <i>A</i> is positive for growth and negative for decay. Notice that each doubling (or halving) takes the same time <i>T</i>, whatever the starting value <i>C</i>.") }}
   <ul>
   <li>If you are asked to write C·A<sup><i>x</i></sup> in the form K·e<sup><i>ax</i></sup>: the starting value stays the same (<i>K</i> = <i>C</i>) and <i>a</i> = ln <i>A</i>.</li>
   <li>If <i>A</i> is more than 1, <i>a</i> is positive: growth. If <i>A</i> is between 0 and 1, <i>a</i> is negative: decay.</li>

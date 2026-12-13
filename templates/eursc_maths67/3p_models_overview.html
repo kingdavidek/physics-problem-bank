@@ -1,5 +1,6 @@
 {#- 3p_models_overview: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_O2_Overview_of_Models.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -10,9 +11,9 @@
 {{ S.hero("This lesson brings together the linear, quadratic, exponential and periodic models from the lessons on quadratic functions, on linear, inverse and exponential models and on periodic models. You will choose a model from a table, a graph or a situation, fit it to data with your GDC, check how well it fits and use it to predict.") }}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "Which model fits a table?", syllabus="3p.s6.SP26", checks=("which_table_model",),
-               graph=("explorer", "tables", "s6_m3_o2"),
-               caption="Pick a table, then move the step slider (or press ▶ Play) to follow Steps 1 to 4. Notice which step first gives equal values: the readout names the model, and the graph draws it through the points.", open=True) %}
+{% call S.idea(1, "Which model fits a table?", syllabus="3p.s6.SP26", checks=("which_table_model",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>This lesson uses four kinds of model from S6: linear, quadratic, exponential and periodic. Faced with real data, the first task is to choose between them.</p></div>
+  {{ S.graph("explorer", "tables", "s6_m3_o2", "Pick a table, then move the step slider (or press ▶ Play) to follow Steps 1 to 4. Notice which step first gives equal values: the readout names the model, and the graph draws it through the points.") }}
   <p>If you are asked which model fits a table, follow these steps:</p>
   <ol class="s67-mini">
   <li><b>Step 1:</b> look at the values. If they go up and down and the pattern repeats, the model is periodic (a sine model).</li>
@@ -49,6 +50,7 @@
 
 {#- sheet key idea 1, second part -#}
 {% call S.idea(2, "Which model fits a graph or a situation?", syllabus="3p.s6.SP26 3p.s6.SP27", checks=("which_situation_model",)) %}
+  <div class="s67-why" data-origin="added"><p>Data do not always come as a table: sometimes as a graph, or as a description in words.</p></div>
   <ul>
   <li>If you are given a graph, look at its shape: a straight line means linear, a parabola with one turning point means quadratic, a curve that gets steeper and steeper (or flattens out towards a level) means exponential, and a wave that repeats means periodic.</li>
   <li>If you are given a situation in words, look at how it changes: the same amount added at each step means linear, the same percentage at each step means exponential, going up to a maximum and down again (like a thrown ball) means quadratic, and a pattern that repeats (like tides or the seasons) means periodic. Some data, such as share prices, follow no simple model, so predictions are unreliable.</li>
@@ -70,9 +72,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
-{% call S.idea(3, "Fitting a model with the GDC", syllabus="3p.s6.SP27 3p.s6.SP26", checks=("gdc_reach_value",),
-               graph=("explorer", "fit", "s6_m3_o2"),
-               caption="Choose a type of fit to see a GDC fit for a data set. Move <i>x</i> along the curve: the readout says what each number in the model means and gives the value of the model at <i>x</i>.") %}
+{% call S.idea(3, "Fitting a model with the GDC", syllabus="3p.s6.SP27 3p.s6.SP26", checks=("gdc_reach_value",)) %}
+  <div class="s67-why" data-origin="added"><p>Finding the numbers of a model by hand is slow; the GDC does it in seconds.</p></div>
+  {{ S.graph("explorer", "fit", "s6_m3_o2", "Choose a type of fit to see a GDC fit for a data set. Move <i>x</i> along the curve: the readout says what each number in the model means and gives the value of the model at <i>x</i>.") }}
   <p>Real data are rarely exact. If no test in Key idea 1 gives exactly equal values, choose the type whose test gives values that are nearly equal. The GDC then finds the curve of that type that is closest to the points. This is called a <b>fit</b> (on some GDCs the menu calls it <i>regression</i>). If you are asked to fit a model:</p>
   <ol class="s67-mini">
   <li><b>Step 1:</b> enter the x-values in one list and the y-values in another.</li>
@@ -100,6 +102,7 @@
 
 {#- sheet key idea 2, second part -#}
 {% call S.idea(4, "What the numbers in a model mean", syllabus="3p.s6.SP26 3p.s6.SP27", checks=("meaning_factor",)) %}
+  <div class="s67-why" data-origin="added"><p>A model is only useful if its numbers can be explained: a starting value, a growth factor, a rate per year.</p></div>
   <ul>
   <li>If you are asked what a number in a model means, say it in the context, with units. The box shows what each number means.</li>
   <li>For a periodic model, do not use a GDC fit: find a, b and d by hand from the largest value, the smallest value and the period, with the box in Key idea 1.</li>
@@ -129,6 +132,7 @@
 
 {#- sheet key idea 3, first part (split, rubric: over 260 words) -#}
 {% call S.idea(5, "Checking a model: the errors", syllabus="3p.s6.SP27", checks=("error_sign",)) %}
+  <div class="s67-why" data-origin="added"><p>A model that looks right on a graph can still be far off at some points.</p></div>
   <p>If you are asked to check a model, put each x-value of the data into the model. The result is the model value: compare it with the data value. The difference is the <b>error</b> (see the box).</p>
   <ul>
   <li>When you compare errors, ignore their signs: an error of −0.4 is as far from the data as an error of 0.4.</li>
@@ -151,9 +155,9 @@
 {% endcall %}
 
 {#- sheet key idea 3, second part -#}
-{% call S.idea(6, "Choosing the better of two models", syllabus="3p.s6.SP27", checks=("better_model",),
-               graph=("explorer", "errors", "s6_m3_o2"),
-               caption="The points are the weekly visitors to a new website (thousands) in weeks 1 to 6; the open circle in week 7 is a new value that was not used for the fits. Choose a fit and move the week slider: the readout works out the error in that week. Notice which fit has the smallest largest error and the best prediction for week 7.") %}
+{% call S.idea(6, "Choosing the better of two models", syllabus="3p.s6.SP27", checks=("better_model",)) %}
+  <div class="s67-why" data-origin="added"><p>Often two models seem to fit, and the data must decide between them.</p></div>
+  {{ S.graph("explorer", "errors", "s6_m3_o2", "The points are the weekly visitors to a new website (thousands) in weeks 1 to 6; the open circle in week 7 is a new value that was not used for the fits. Choose a fit and move the week slider: the readout works out the error in that week. Notice which fit has the smallest largest error and the best prediction for week 7.") }}
   <p>If you are asked which of two models fits better:</p>
   <div class="s67-key">
   <ol class="s67-mini">
@@ -178,9 +182,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(7, "Making predictions: inside or outside the data", syllabus="3p.s6.SP26 3p.s6.SP27", checks=("inside_outside",),
-               graph=("explorer", "extrap", "s6_m3_o2"),
-               caption="The height of a sunflower was measured for 8 weeks (the shaded part). A linear fit (purple line) and a quadratic fit (green curve) agree inside the data. Move <i>x</i> to the right and watch the two predictions move apart.") %}
+{% call S.idea(7, "Making predictions: inside or outside the data", syllabus="3p.s6.SP26 3p.s6.SP27", checks=("inside_outside",)) %}
+  <div class="s67-why" data-origin="added"><p>Predictions are the main reason to build a model, and some predictions are much safer than others.</p></div>
+  {{ S.graph("explorer", "extrap", "s6_m3_o2", "The height of a sunflower was measured for 8 weeks (the shaded part). A linear fit (purple line) and a quadratic fit (green curve) agree inside the data. Move <i>x</i> to the right and watch the two predictions move apart.") }}
   <ul>
   <li>If you are asked how reliable a prediction is, first check whether its x-value is inside or outside the data (see the box).</li>
   <li>Two models can fit the data almost equally well and still give very different predictions far outside the data.</li>
@@ -204,9 +208,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(8, "Models in context: the spread of a virus", syllabus="3p.s6.SP27 3p.s6.SP26", checks=("virus_generation",),
-               graph=("explorer", "virus", "s6_m3_o2"),
-               caption="The bars are the new cases in each generation, starting with 100, and the line is the total so far. Move the R slider from below 1 to above 1 and notice: the total levels off when R is less than 1, grows in a straight line when R = 1, and grows faster and faster when R is more than 1. The scale of the cases axis changes with R.") %}
+{% call S.idea(8, "Models in context: the spread of a virus", syllabus="3p.s6.SP27 3p.s6.SP26", checks=("virus_generation",)) %}
+  <div class="s67-why" data-origin="added"><p>Epidemics are a real case where the choice of model changes the predictions a great deal.</p></div>
+  {{ S.graph("explorer", "virus", "s6_m3_o2", "The bars are the new cases in each generation, starting with 100, and the line is the total so far. Move the R slider from below 1 to above 1 and notice: the total levels off when R is less than 1, grows in a straight line when R = 1, and grows faster and faster when R is more than 1. The scale of the cases axis changes with R.") }}
   <ul>
   <li>The reproduction number R is the average number of people that one infected person infects. Each round of new infections is called a generation. \(N_0\) is the number of new cases in generation 0.</li>
   <li>If R is more than 1, the number of new cases is multiplied by R in each generation, so the new cases grow exponentially.</li>

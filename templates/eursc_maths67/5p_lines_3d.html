@@ -1,5 +1,6 @@
 {#- 5p_lines_3d: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): section 1 (what coordinates in space are) and a why-paragraph per section added; the sheet's bullet on the axes and its explorer moved to section 1, and the bullet on navigation removed (no applications). -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,14 +8,33 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-blue s67-alt-teal">
 
-{{ S.hero("Coordinates and vectors in space, the vector, parametric and Cartesian equations of a line, parallel vectors and lines, and the scalar product with perpendicular vectors in space.") }}
+{{ S.hero("Space needs three coordinates instead of two. This lesson extends points and vectors to space, writes the equations of a line in space, and decides when vectors and lines are parallel or perpendicular.") }}
+
+{#- added 2026-12-08 (plan, section 23): what coordinates in space are; the sheet's bullet on the axes and its explorer moved here -#}
+{% call S.idea(1, "What are coordinates in space?", syllabus="5p.s7.GE01", checks=("space_point",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the plane, two numbers give the position of a point. Space has one more direction, up and down, so a point in space needs three numbers.</p></div>
+  {{ S.graph("explorer", "coords", "5p_lines_3d", "Move <i>x</i>, <i>y</i> and <i>z</i> to place P, and turn the view. The dotted path goes from O along the <i>x</i>-axis, then parallel to the <i>y</i>-axis, then up: the three coordinates of P.") }}
+  <ul>
+  <li>In space, three perpendicular axes <i>x</i>, <i>y</i> and <i>z</i> meet at the <b>origin</b> O. A point has three <b>coordinates</b>: P(<i>x</i>, <i>y</i>, <i>z</i>). The axes are drawn right-handed: turning <i>x</i> towards <i>y</i> (the short way) makes a screw go up along <i>z</i>.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(O(0,\,0,\,0)\)<br>on the <i>x</i>-axis: \((x,\,0,\,0)\)  on the <i>z</i>-axis: \((0,\,0,\,z)\)<br>in the <i>xy</i>-plane: \(z = 0\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> To reach P(2, 3, 4), start at O, go 2 along the <i>x</i>-axis, 3 parallel to the <i>y</i>-axis and 4 up, parallel to the <i>z</i>-axis. The point straight below P in the <i>xy</i>-plane is (2, 3, 0).</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> the order of the coordinates matters: (1, 2, 3) and (3, 2, 1) are different points.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Give the point of the <i>z</i>-axis at height 5, and the point straight below P(4, −1, 3) in the <i>xy</i>-plane.
+  <details class="s67-ans"><summary>Answer</summary>(0, 0, 5) and (4, −1, 0).</details></li>
+  <li>Which of A(0, 2, 0), B(3, 0, 1) and C(0, 0, −2) lie on an axis, and on which one?
+  <details class="s67-ans"><summary>Answer</summary>A is on the <i>y</i>-axis and C on the <i>z</i>-axis. B is on no axis: two of its coordinates would have to be 0.</details></li>
+  </ol></div>
+{% endcall %}
 
 {#- written: key idea 1 -#}
-{% call S.idea(1, "Coordinates in space: points, vectors and unit vectors", syllabus="5p.s7.GE01", checks=("space_coords",), origin="written",
-               graph=("explorer", "coords", "5p_lines_3d"),
-               caption="Move <i>x</i>, <i>y</i> and <i>z</i> to place P, and turn the view. The dotted path goes from O along the <i>x</i>-axis, then parallel to the <i>y</i>-axis, then up: the three coordinates of P.", open=True) %}
+{% call S.idea(2, "Vectors in space: unit vectors, lengths and midpoints", syllabus="5p.s7.GE01", checks=("space_coords",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A vector in space is three separate moves, one along each axis, and each coordinate is worked out on its own.</p></div>
   <ul>
-  <li>In space, three perpendicular axes <i>x</i>, <i>y</i> and <i>z</i> meet at the origin O. A point has three coordinates: P(<i>x</i>, <i>y</i>, <i>z</i>). The axes are drawn right-handed: turning <i>x</i> towards <i>y</i> (the short way) makes a screw go up along <i>z</i>.</li>
   <li><span class="s67-nw">\(\vec i\),</span> \(\vec j\) and \(\vec k\) are the <b>unit vectors</b> along the axes: length 1, directions <i>x</i>, <i>y</i>, <i>z</i>. Every vector is <span class="s67-nw">\(\vec v = a\vec i+b\vec j+c\vec k\),</span> written <span class="s67-nw">\(\begin{pmatrix}a\\b\\c\end{pmatrix}\).</span> In a line of text a vector is also written in a row, <span class="s67-nw">\((a,\,b,\,c)\).</span></li>
   <li>Everything from the plane works with a third coordinate: <span class="s67-nw">\(\overrightarrow{AB} = B-A\),</span> the sum and multiples of vectors, the midpoint, and the length (box).</li>
   <li>If you are asked for a distance or a length in space: <b>Step 1:</b> find the vector, coordinate by coordinate. <b>Step 2:</b> use the formula with three squares.</li>
@@ -34,15 +54,14 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "A line in space: vector and parametric equations", syllabus="5p.s7.GE02", checks=("line_param",), origin="written",
-               graph=("explorer", "line3", "5p_lines_3d"),
-               caption="Move <i>t</i>: the point M runs along the line through A with direction <i>u</i>. Turn the view to see the line in space.") %}
+{% call S.idea(3, "A line in space: vector and parametric equations", syllabus="5p.s7.GE02", checks=("line_param",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>In S6 you wrote the vector equation of a line in the plane. In space a line has no slope and no equation <span class="s67-nw"><i>y</i> = <i>mx</i> + <i>p</i>,</span> so the vector equation, with a third coordinate, becomes the main way to describe it.</p></div>
+  {{ S.graph("explorer", "line3", "5p_lines_3d", "Move <i>t</i>: the point M runs along the line through A with direction <i>u</i>. Turn the view to see the line in space.") }}
   <ul>
   <li>A line is fixed by a point A and a <b>direction vector</b> \(\vec u\) (not zero). A point M is on the line when \(\overrightarrow{AM} = t\,\vec u\) for some number <i>t</i>.</li>
   <li>This gives the <b>vector equation</b> <span class="s67-nw">\(\vec r = \vec a+t\,\vec u\),</span> and, coordinate by coordinate, the three <b>parametric equations</b> (box).</li>
   <li>If you are asked for the line through two points A and B: take A as the point and \(\vec u = \overrightarrow{AB}\) as the direction.</li>
   <li>If you are asked whether a point P is on the line: put its coordinates into the parametric equations and solve each one for <i>t</i>. P is on the line only if the three values of <i>t</i> are equal.</li>
-  <li>Navigation uses the same idea: a plane flying straight at constant velocity \(\vec v\) from A is at \(\vec a+t\,\vec v\) after a time <i>t</i>.</li>
   </ul>
   <div class="s67-key">\(\vec r = \vec a+t\,\vec u\)<br><span class="s67-nw">\(x = x_A+ta\),</span> <span class="s67-nw">\(y = y_A+tb\),</span> <span class="s67-nw">\(z = z_A+tc\),</span> with \(\vec u = \begin{pmatrix}a\\b\\c\end{pmatrix}\)</div>
   <div class="s67-ex">
@@ -59,9 +78,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "Cartesian equations of a line in space", syllabus="5p.s7.GE02", checks=("line_cartesian",), origin="written",
-               graph=("explorer", "ratios", "5p_lines_3d"),
-               caption="Move P along the line, or off it. On the line, the three ratios of the Cartesian equations are equal (they all equal <i>t</i>); off the line they are not.") %}
+{% call S.idea(4, "Cartesian equations of a line in space", syllabus="5p.s7.GE02", checks=("line_cartesian",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>At a point of the line, the three parametric equations give the same value of <i>t</i>, so <i>x</i>, <i>y</i> and <i>z</i> are tied to each other without <i>t</i>.</p></div>
+  {{ S.graph("explorer", "ratios", "5p_lines_3d", "Move P along the line, or off it. On the line, the three ratios of the Cartesian equations are equal (they all equal <i>t</i>); off the line they are not.") }}
   <ul>
   <li>Solve each parametric equation for <i>t</i> and set the results equal: this gives the <b>Cartesian equations</b> of the line (box), when <i>a</i>, <i>b</i> and <i>c</i> are not 0.</li>
   <li>If one coordinate of \(\vec u\) is 0, say <i>c</i> = 0, that coordinate is fixed: \(\frac{x-x_A}{a} = \frac{y-y_A}{b}\) and <span class="s67-nw">\(z = z_A\).</span></li>
@@ -83,9 +102,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "Parallel vectors and parallel lines", syllabus="5p.s7.GE03", checks=("parallel_lines",), origin="written",
-               graph=("explorer", "parallel", "5p_lines_3d"),
-               caption="Move <i>k</i>: the second line has direction <i>v</i> = (2, 4, <i>k</i>). Only for <i>k</i> = 4 is <i>v</i> a multiple of <i>u</i> = (1, 2, 2), and then the two lines are parallel.") %}
+{% call S.idea(5, "Parallel vectors and parallel lines", syllabus="5p.s7.GE03", checks=("parallel_lines",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A direction vector can be stretched or reversed without changing the line, which is why parallel directions are recognised by multiples.</p></div>
+  {{ S.graph("explorer", "parallel", "5p_lines_3d", "Move <i>k</i>: the second line has direction <i>v</i> = (2, 4, <i>k</i>). Only for <i>k</i> = 4 is <i>v</i> a multiple of <i>u</i> = (1, 2, 2), and then the two lines are parallel.") }}
   <ul>
   <li>Two vectors are <b>parallel</b> when one is a multiple of the other: <span class="s67-nw">\(\vec v = k\,\vec u\).</span> Coordinate by coordinate, the three ratios are equal.</li>
   <li>Three points A, B and C are on one line exactly when \(\overrightarrow{AB}\) and \(\overrightarrow{AC}\) are parallel.</li>
@@ -107,9 +126,9 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "The scalar product in space: perpendicular vectors", syllabus="5p.s7.GE03", checks=("perp_vectors",), origin="written",
-               graph=("explorer", "perp", "5p_lines_3d"),
-               caption="Move the last two coordinates of <i>v</i>. The scalar product <i>u</i>·<i>v</i> gives the angle between the vectors, and it is 0 exactly when they are perpendicular.") %}
+{% call S.idea(6, "The scalar product in space: perpendicular vectors", syllabus="5p.s7.GE03", checks=("perp_vectors",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>In S6 you used the scalar product to find angles in the plane. In space, angles are hard to see or measure on a drawing, so a calculation is the reliable way to find them and to check right angles.</p></div>
+  {{ S.graph("explorer", "perp", "5p_lines_3d", "Move the last two coordinates of <i>v</i>. The scalar product <i>u</i>·<i>v</i> gives the angle between the vectors, and it is 0 exactly when they are perpendicular.") }}
   <ul>
   <li>The scalar product works in space as in the plane, with a third term (box). It is also <span class="s67-nw">\(|\vec u|\,|\vec v|\cos\theta\),</span> where θ is the angle between the vectors.</li>
   <li>Two non-zero vectors are perpendicular exactly when their scalar product is 0.</li>

@@ -1,5 +1,6 @@
 {#- 5p_exp_log_methods: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-teal s67-alt-red">
 
-{{ S.hero("The exponential as the function equal to its own derivative, Euler's method to build it step by step, Newton's method to find roots, limits with e and ln, and the full study of a function with its models.") }}
+{{ S.hero("The exponential eˣ is the only function that equals its own derivative and takes the value 1 at 0. This lesson builds it step by step with Euler’s method, finds roots with Newton’s method, compares the growth of eˣ, ln x and powers, and carries out the full study of a function.") }}
 
 {#- written: key idea 1 -#}
-{% call S.idea(1, "eˣ: the function equal to its own derivative", syllabus="5p.s6.AN20", checks=("own_derivative",), origin="written",
-               graph=("explorer", "ownslope", "5p_exp_log_methods"),
-               caption="Move <i>k</i>: the slope of <i>y</i> = e<sup><i>kx</i></sup> is always <i>k</i> times its height. At <i>k</i> = 1 the slope equals the height at every point: this is eˣ. Move the point to compare the slope and the height along the curve.", open=True) %}
+{% call S.idea(1, "eˣ: the function equal to its own derivative", syllabus="5p.s6.AN20", checks=("own_derivative",), origin="written", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson you used e<sup>x</sup> through its graph and its laws. This section shows what makes <i>e</i> special among all the bases.</p></div>
+  {{ S.graph("explorer", "ownslope", "5p_exp_log_methods", "Move <i>k</i>: the slope of <i>y</i> = e<sup><i>kx</i></sup> is always <i>k</i> times its height. At <i>k</i> = 1 the slope equals the height at every point: this is eˣ. Move the point to compare the slope and the height along the curve.") }}
   <ul>
   <li>The exponential function is the only function that is equal to its own derivative and takes the value 1 at 0: if \(f'(x) = f(x)\) for every <i>x</i> and <span class="s67-nw">\(f(0) = 1\),</span> then <span class="s67-nw">\(f(x) = e^x\).</span> Its value at 1 is the number <span class="s67-nw">\(e\approx 2.718\).</span></li>
   <li>So at every point of the graph of <span class="s67-nw">\(e^x\),</span> the slope equals the height. For <span class="s67-nw">\(e^{kx}\),</span> the slope is <i>k</i> times the height.</li>
@@ -37,9 +38,9 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "Euler's method: building eˣ step by step", syllabus="5p.s6.AN21", checks=("euler_step",), origin="written",
-               graph=("explorer", "euler", "5p_exp_log_methods"),
-               caption="Move the number of steps <i>n</i>. The broken line is Euler's method from (0, 1) to <i>x</i> = 1 with <i>h</i> = 1/<i>n</i>; the curve is eˣ. With more, shorter steps the end point gets closer to <i>e</i>, but it always stays below.") %}
+{% call S.idea(2, "Euler's method: building eˣ step by step", syllabus="5p.s6.AN21", checks=("euler_step",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A rule for the rate of change of a quantity is often known before any formula for the quantity itself. A step-by-step method then gives its values anyway.</p></div>
+  {{ S.graph("explorer", "euler", "5p_exp_log_methods", "Move the number of steps <i>n</i>. The broken line is Euler's method from (0, 1) to <i>x</i> = 1 with <i>h</i> = 1/<i>n</i>; the curve is eˣ. With more, shorter steps the end point gets closer to <i>e</i>, but it always stays below.") }}
   <ul>
   <li>Euler’s method builds the solution of <span class="s67-nw">\(y' = y\),</span> \(y(0) = 1\) without knowing <span class="s67-nw">\(e^x\):</span> follow the tangent for a short step <i>h</i>, then start again from the new point.</li>
   <li>Along a tangent, <i>y</i> goes up by <i>h</i> times the slope, and here the slope is <i>y</i> itself. So each step is <span class="s67-nw">\(y_{n+1} = y_n+h\,y_n = (1+h)\,y_n\),</span> with \(x_{n+1} = x_n+h\) (box).</li>
@@ -64,9 +65,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "Newton's method: finding a root with tangents", syllabus="5p.s6.AN25", checks=("newton_step",), origin="written",
-               graph=("explorer", "newton", "5p_exp_log_methods"),
-               caption="Move the start <i>x</i>₀ and the number of steps. Each tangent meets the <i>x</i>-axis at the next value. From every start the values reach the root 0.567143 of ln <i>x</i> + <i>x</i> = 0 within five steps.") %}
+{% call S.idea(3, "Newton's method: finding a root with tangents", syllabus="5p.s6.AN25", checks=("newton_step",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Near a point, a curve is close to its tangent, and a straight line meets the <i>x</i>-axis at a point that is easy to find. So following the tangent from a good first guess usually lands closer to the root.</p></div>
+  {{ S.graph("explorer", "newton", "5p_exp_log_methods", "Move the start <i>x</i>₀ and the number of steps. Each tangent meets the <i>x</i>-axis at the next value. From every start the values reach the root 0.567143 of ln <i>x</i> + <i>x</i> = 0 within five steps.") }}
   <ul>
   <li>Some equations, such as <span class="s67-nw">\(\ln x+x = 0\),</span> cannot be solved with algebra. Newton’s method finds a root of \(f(x) = 0\) to any accuracy: start near the root, follow the tangent to the <i>x</i>-axis, and repeat from there.</li>
   <li>The tangent at \(x_n\) meets the <i>x</i>-axis at \(x_{n+1} = x_n-\frac{f(x_n)}{f'(x_n)}\) (box).</li>
@@ -91,9 +92,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "Limits with eˣ and ln x: which one wins", syllabus="5p.s6.AN26", checks=("compare_growth",), origin="written",
-               graph=("explorer", "growth", "5p_exp_log_methods"),
-               caption="Move the power <i>n</i> and <i>x</i>. The graph of <i>x</i>ⁿe⁻ˣ rises to its top at <i>x</i> = <i>n</i>, then falls towards 0: in the long run eˣ grows faster than any power of <i>x</i>.") %}
+{% call S.idea(4, "Limits with eˣ and ln x: which one wins", syllabus="5p.s6.AN26", checks=("compare_growth",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>When e<sup>x</sup>, ln <i>x</i> and powers of <i>x</i> meet in one function, its long-run behaviour depends on which part grows fastest.</p></div>
+  {{ S.graph("explorer", "growth", "5p_exp_log_methods", "Move the power <i>n</i> and <i>x</i>. The graph of <i>x</i>ⁿe⁻ˣ rises to its top at <i>x</i> = <i>n</i>, then falls towards 0: in the long run eˣ grows faster than any power of <i>x</i>.") }}
   <ul>
   <li>As <i>x</i> tends to +∞, \(e^x\) grows faster than any power of <i>x</i>, and \(\ln x\) more slowly than any power. These limits settle the indeterminate forms ∞/∞ and 0 × ∞ that appear when <span class="s67-nw">\(e^x\),</span> \(\ln x\) and powers are mixed (box).</li>
   <li>If you are asked for a limit with \(e^x\) or <span class="s67-nw">\(\ln x\):</span> <b>Step 1:</b> put the value in; if the result is clear, you are done. <b>Step 2:</b> if it is indeterminate, rewrite the expression as a product or a quotient that matches a line of the box. <b>Step 3:</b> use the box, then the rules for sums and products.</li>
@@ -116,9 +117,9 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "The full study of a function, from the domain to the sketch", syllabus="5p.s6.AN26", checks=("full_study",), origin="written",
-               graph=("explorer", "study", "5p_exp_log_methods"),
-               caption="Move <i>x</i> along the graph of <i>f</i>(<i>x</i>) = ln <i>x</i>/<i>x</i>. The readout gives the signs of <i>f</i>′ and <i>f</i>″: they change at the maximum (<i>x</i> = <i>e</i>) and at the inflexion point (<i>x</i> = <i>e</i><sup>1.5</sup>). The dashed line <i>x</i> = 0 and the <i>x</i>-axis are the asymptotes.") %}
+{% call S.idea(5, "The full study of a function, from the domain to the sketch", syllabus="5p.s6.AN26", checks=("full_study",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Exam questions often ask for the full study of a function. Doing it in a fixed order means that no part is forgotten.</p></div>
+  {{ S.graph("explorer", "study", "5p_exp_log_methods", "Move <i>x</i> along the graph of <i>f</i>(<i>x</i>) = ln <i>x</i>/<i>x</i>. The readout gives the signs of <i>f</i>′ and <i>f</i>″: they change at the maximum (<i>x</i> = <i>e</i>) and at the inflexion point (<i>x</i> = <i>e</i><sup>1.5</sup>). The dashed line <i>x</i> = 0 and the <i>x</i>-axis are the asymptotes.") }}
   <ul>
   <li>If you are asked to study <i>f</i> and sketch its graph, go through these steps:</li>
   <li><b>Step 1:</b> the domain: ln needs a positive argument, and a fraction a non-zero bottom. <b>Step 2:</b> the intercepts: \(f(0)\) if 0 is in the domain, and the solutions of <span class="s67-nw">\(f(x) = 0\).</span></li>
@@ -142,9 +143,9 @@
 {% endcall %}
 
 {#- written: key idea 6 -#}
-{% call S.idea(6, "Models: reading a situation from the study of a function", syllabus="5p.s6.AN26", checks=("model_peak",), origin="written",
-               graph=("explorer", "drug", "5p_exp_log_methods"),
-               caption="A drug model <i>C</i>(<i>t</i>) = <i>at</i> e<sup>−<i>bt</i></sup>. Move <i>a</i> and <i>b</i>: the peak is always at <i>t</i> = 1/<i>b</i> and the fastest fall at <i>t</i> = 2/<i>b</i>. Move <i>t</i> to read the concentration.") %}
+{% call S.idea(6, "Models: reading a situation from the study of a function", syllabus="5p.s6.AN26", checks=("model_peak",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>The study of a function answers questions about real situations, such as when a quantity is largest and what happens to it in the long run.</p></div>
+  {{ S.graph("explorer", "drug", "5p_exp_log_methods", "A drug model <i>C</i>(<i>t</i>) = <i>at</i> e<sup>−<i>bt</i></sup>. Move <i>a</i> and <i>b</i>: the peak is always at <i>t</i> = 1/<i>b</i> and the fastest fall at <i>t</i> = 2/<i>b</i>. Move <i>t</i> to read the concentration.") }}
   <ul>
   <li>Functions with <i>e</i> and ln model many situations: a drug in the blood, a cooling drink, the charge of a capacitor, a population that levels off, the cost of producing <i>q</i> items. The study of the function answers the questions about the situation.</li>
   <li>If you are asked about a model, first translate the question: “the highest value” is a maximum, where <span class="s67-nw">\(f' = 0\);</span> “the fastest change” is an extremum of <span class="s67-nw">\(f'\),</span> where <span class="s67-nw">\(f'' = 0\);</span> “in the long run” is the limit at +∞; “when does it reach a value” is an equation, solved with ln, a graph, or Newton’s method.</li>

@@ -1,5 +1,6 @@
 {#- 5p_complex_numbers: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): a why-paragraph per section added; the bullet on alternating currents removed (no applications). -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,18 +8,17 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("Complex numbers as points of the plane, their modulus and argument, the trigonometric form r(cos θ + i sin θ), the exponential form re^(iθ) with Euler's formula, and how each form makes some calculations easy.") }}
+{{ S.hero("In S6 you wrote complex numbers as a + bi. This lesson draws them as points of a plane and writes them in two new forms, r(cos θ + i sin θ) and re^(iθ), which make products and powers easy.") }}
 
 {#- written: key idea 1 -#}
-{% call S.idea(1, "The complex plane: a + bi as a point", syllabus="5p.s7.AL01", checks=("plane_point",), origin="written",
-               graph=("explorer", "plane", "5p_complex_numbers"),
-               caption="Move the real and imaginary parts of <i>z</i>₁ and <i>z</i>₂. Each number is a point, or the vector from O to it; the sum is the fourth corner of the parallelogram, and the conjugate is the reflection in the real axis.", open=True) %}
+{% call S.idea(1, "The complex plane: a + bi as a point", syllabus="5p.s7.AL01", checks=("plane_point",), origin="written", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you wrote a complex number as <span class="s67-nw"><i>a</i> + <i>bi</i></span>, made of two real numbers <i>a</i> and <i>b</i>. A pair of real numbers is also a point of the plane, so every complex number can be drawn as a point.</p></div>
+  {{ S.graph("explorer", "plane", "5p_complex_numbers", "Move the real and imaginary parts of <i>z</i>₁ and <i>z</i>₂. Each number is a point, or the vector from O to it; the sum is the fourth corner of the parallelogram, and the conjugate is the reflection in the real axis.") }}
   <ul>
   <li>The complex number \(z = a+bi\) is drawn as the point <span class="s67-nw">\(M(a,\,b)\),</span> or as the vector <span class="s67-nw">\(\overrightarrow{OM}\).</span> The horizontal axis is the <b>real axis</b> and the vertical one the <b>imaginary axis</b>: this is the <b>complex plane</b>.</li>
   <li>Real numbers lie on the real axis, and the numbers <i>bi</i> on the imaginary axis.</li>
   <li>The conjugate \(\bar z = a-bi\) is the reflection of <i>z</i> in the real axis, and \(-z\) its image through O.</li>
   <li>Adding complex numbers adds their vectors: \(z_1+z_2\) is the fourth corner of the parallelogram on \(z_1\) and <span class="s67-nw">\(z_2\).</span> So the distance between the points of \(z_1\) and \(z_2\) is \(|z_1-z_2|\) (Key idea 2).</li>
-  <li>In physics, alternating voltages and currents are drawn as turning vectors of this plane.</li>
   <li>If you are asked to place a number: <b>Step 1:</b> write it as <i>a</i> + <i>bi</i>, calculating first if needed. <b>Step 2:</b> plot the point (<i>a</i>, <i>b</i>).</li>
   </ul>
   <div class="s67-key">\(z = a+bi\ \leftrightarrow\ M(a,\,b)\)<br><span class="s67-nw">\(\bar z = a-bi\):</span> the reflection in the real axis<br><span class="s67-nw">\(z_1+z_2\):</span> the sum of the vectors</div>
@@ -36,9 +36,9 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "Modulus and argument", syllabus="5p.s7.AL02 5p.s7.AL03", checks=("mod_arg",), origin="written",
-               graph=("explorer", "modarg", "5p_complex_numbers"),
-               caption="Move <i>a</i> and <i>b</i>. The modulus is the length of the arrow, and the argument is the angle from the positive real axis, between −π and π. Watch how the quadrant changes the argument.") %}
+{% call S.idea(2, "Modulus and argument", syllabus="5p.s7.AL02 5p.s7.AL03", checks=("mod_arg",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A point can also be located by its distance from O and its direction. For a complex number these are the modulus and the argument, and products and powers depend on them.</p></div>
+  {{ S.graph("explorer", "modarg", "5p_complex_numbers", "Move <i>a</i> and <i>b</i>. The modulus is the length of the arrow, and the argument is the angle from the positive real axis, between −π and π. Watch how the quadrant changes the argument.") }}
   <ul>
   <li>The <b>modulus</b> \(|z| = \sqrt{a^2+b^2}\) is the distance OM. The <b>argument</b> arg <i>z</i> is the angle θ from the positive real axis to <span class="s67-nw">\(\overrightarrow{OM}\),</span> anticlockwise positive. It is taken in <span class="s67-nw">\(]-\pi,\,\pi]\);</span> 0 has no argument.</li>
   <li>If you are asked for the argument of <span class="s67-nw">\(a+bi\):</span> <b>Step 1:</b> find the quadrant from the signs of <i>a</i> and <i>b</i> (sketch). <b>Step 2:</b> find the angle α with <span class="s67-nw">\(\tan\alpha = \left|\frac{b}{a}\right|\).</span> <b>Step 3:</b> first quadrant θ = α; second θ = π − α; third θ = −π + α; fourth θ = −α.</li>
@@ -60,9 +60,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "The trigonometric form r(cos θ + i sin θ)", syllabus="5p.s7.AL03", checks=("trig_form",), origin="written",
-               graph=("explorer", "polar", "5p_complex_numbers"),
-               caption="Move <i>r</i> and θ: the point is <i>r</i>(cos θ + <i>i</i> sin θ). Its real part is <i>r</i> cos θ (teal, on the real axis) and its imaginary part is <i>r</i> sin θ (green, dotted).") %}
+{% call S.idea(3, "The trigonometric form r(cos θ + i sin θ)", syllabus="5p.s7.AL03", checks=("trig_form",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>The vector \(\overrightarrow{OM}\) has length <i>r</i> and makes the angle θ with the real axis. Projecting it onto the two axes gives its real part <i>r</i> cos θ and its imaginary part <i>r</i> sin θ.</p></div>
+  {{ S.graph("explorer", "polar", "5p_complex_numbers", "Move <i>r</i> and θ: the point is <i>r</i>(cos θ + <i>i</i> sin θ). Its real part is <i>r</i> cos θ (teal, on the real axis) and its imaginary part is <i>r</i> sin θ (green, dotted).") }}
   <ul>
   <li>Since \(a = r\cos\theta\) and <span class="s67-nw">\(b = r\sin\theta\),</span> with \(r = |z|\) and θ = arg <i>z</i>, every non-zero number can be written <span class="s67-nw">\(z = r(\cos\theta+i\sin\theta)\):</span> the <b>trigonometric form</b> (box).</li>
   <li>If you are asked for the trigonometric form of <span class="s67-nw">\(a+bi\):</span> find <i>r</i> and θ (Key idea 2) and write <span class="s67-nw">\(r(\cos\theta+i\sin\theta)\).</span></li>
@@ -84,9 +84,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "The exponential form and Euler's formula", syllabus="5p.s7.AL03", checks=("exp_form",), origin="written",
-               graph=("explorer", "euler", "5p_complex_numbers"),
-               caption="Move θ: the point <i>e</i><sup><i>i</i>θ</sup> = cos θ + <i>i</i> sin θ turns around the unit circle. At θ = π it reaches −1: <i>e</i><sup><i>i</i>π</sup> + 1 = 0.") %}
+{% call S.idea(4, "The exponential form and Euler's formula", syllabus="5p.s7.AL03", checks=("exp_form",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>The trigonometric form is long, and multiplying two numbers written in it needs the addition formulas of trigonometry. Writing cos θ + <i>i</i> sin θ as a power of <i>e</i> makes it short and lets the rules for powers do that work.</p></div>
+  {{ S.graph("explorer", "euler", "5p_complex_numbers", "Move θ: the point <i>e</i><sup><i>i</i>θ</sup> = cos θ + <i>i</i> sin θ turns around the unit circle. At θ = π it reaches −1: <i>e</i><sup><i>i</i>π</sup> + 1 = 0.") }}
   <ul>
   <li><b>Euler’s formula</b> \(e^{i\theta} = \cos\theta+i\sin\theta\) names the point of the unit circle at angle θ. So every non-zero number can be written <span class="s67-nw">\(z = re^{i\theta}\):</span> the <b>exponential form</b> (box).</li>
   <li>With θ = π: <span class="s67-nw">\(e^{i\pi} = -1\),</span> so <span class="s67-nw">\(e^{i\pi}+1 = 0\).</span> This is <b>Euler’s identity</b>: it links 0, 1, <i>e</i>, <i>i</i> and π.</li>
@@ -109,9 +109,9 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "Products, quotients and the inverse", syllabus="5p.s7.AL02", checks=("product_rule",), origin="written",
-               graph=("explorer", "product", "5p_complex_numbers"),
-               caption="Move the moduli and the arguments of <i>z</i>₁ and <i>z</i>₂. The product (green) has the product of the moduli and the sum of the arguments: multiplying by <i>z</i>₂ turns <i>z</i>₁ and stretches it.") %}
+{% call S.idea(5, "Products, quotients and the inverse", syllabus="5p.s7.AL02", checks=("product_rule",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>In the algebraic form a product means expanding brackets, and a quotient needs the conjugate. In the exponential form both take one line, because the moduli and the arguments are dealt with separately.</p></div>
+  {{ S.graph("explorer", "product", "5p_complex_numbers", "Move the moduli and the arguments of <i>z</i>₁ and <i>z</i>₂. The product (green) has the product of the moduli and the sum of the arguments: multiplying by <i>z</i>₂ turns <i>z</i>₁ and stretches it.") }}
   <ul>
   <li>With \(z_1 = r_1e^{i\theta_1}\) and <span class="s67-nw">\(z_2 = r_2e^{i\theta_2}\),</span> the laws of powers give the product and the quotient (box).</li>
   <li>So the modulus of a product is the product of the moduli, and its argument is the sum of the arguments. For a quotient, divide the moduli and subtract the arguments. In particular <span class="s67-nw">\(\frac{1}{re^{i\theta}} = \frac{1}{r}e^{-i\theta}\).</span></li>
@@ -133,9 +133,9 @@
 {% endcall %}
 
 {#- written: key idea 6 -#}
-{% call S.idea(6, "Powers, and choosing the best form", syllabus="5p.s7.AL03", checks=("best_form",), origin="written",
-               graph=("explorer", "powers", "5p_complex_numbers"),
-               caption="Move <i>r</i>, θ and the power <i>n</i>. Each power turns by θ and multiplies the distance from O by <i>r</i>: the points spiral out if <i>r</i> > 1, in if <i>r</i> &lt; 1, and stay on the circle if <i>r</i> = 1.") %}
+{% call S.idea(6, "Powers, and choosing the best form", syllabus="5p.s7.AL03", checks=("best_form",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A power is a repeated product, so each factor multiplies the modulus by <i>r</i> again and adds θ to the argument again. That is why a large power needs only one power of <i>r</i> and one product <i>n</i>θ.</p></div>
+  {{ S.graph("explorer", "powers", "5p_complex_numbers", "Move <i>r</i>, θ and the power <i>n</i>. Each power turns by θ and multiplies the distance from O by <i>r</i>: the points spiral out if <i>r</i> > 1, in if <i>r</i> &lt; 1, and stay on the circle if <i>r</i> = 1.") }}
   <ul>
   <li>Powers follow from the products: \(\left(re^{i\theta}\right)^n = r^ne^{in\theta}\) (box). This gives large powers, such as <span class="s67-nw">\((1+i)^{10}\),</span> without expanding.</li>
   <li>Choosing the best form: for sums and differences, use the algebraic form <span class="s67-nw">\(a+bi\).</span> For products, quotients, powers and roots, use the exponential (or trigonometric) form.</li>

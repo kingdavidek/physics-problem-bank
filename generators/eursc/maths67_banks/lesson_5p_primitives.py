@@ -4,6 +4,13 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_primitives'
 
 ITEMS = (
+    # section 1, added 2026-12-08 (what a primitive is)
+    mcq('primitive_meaning', 'foundational', r'Which function is a primitive of \(f(x) = 6x^2\)?',
+        (r'\(12x\)', r'\(6x^3\)', r'\(2x^3\)', r'\(x^3\)'), 2,
+        r"\((2x^3)' = 6x^2\), so \(2x^3\) is a primitive of \(6x^2\).",
+        notes={0: 'That is the derivative of 6x², not a primitive: a primitive goes backwards.',
+               1: 'Check by differentiating: (6x³)′ = 18x², not 6x².', 3: '(x³)′ = 3x²: you need twice as much, 2x³.'},
+        truth='integrate(6*x**2, x)', values=('12*x', '6*x**3', '2*x**3', 'x**3'), wrong={0: 'diff(6*x**2, x)'}, quick=True),
     mcq('primitive_value', 'foundational', r'Find the primitive \(F\) of \(f(x) = 3x^2+2\) with \(F(1) = 5\).',
         (r'\(F(x) = x^3+2x+5\)', r'\(F(x) = x^3+2x+2\)', r'\(F(x) = 6x+5\)', r'\(F(x) = x^3+2x\)'), 1,
         r'\(F(x) = x^3+2x+C\), and \(F(1) = 3+C = 5\) gives \(C = 2\).',

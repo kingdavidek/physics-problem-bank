@@ -1,5 +1,6 @@
 {#- 5p_optimisation: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F8_Optimisation_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("How to find the largest or smallest value of a quantity: the global maximum and minimum of a function, often built from a real situation. Rectangles and triangles against curves, boxes and cans, shortest distances, and areas under curves that depend on a letter a.") }}
+{{ S.hero("Many questions ask for the best value of a quantity: the largest area, the least material, the shortest distance. This lesson finds such values with the derivative, as the global maximum or minimum of a function.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "The largest and smallest value: global maximum and minimum", syllabus="5p.s7.AN01", checks=("global_on_interval",),
-               graph=("explorer", "closedInterval", "s7_m5_f8"),
-               caption="Move the end points <i>a</i> and <i>b</i>. The readout tests the end points and the stationary points inside the interval, then names the largest and smallest value. Notice that they are often at an end point.", open=True) %}
+{% call S.idea(1, "The largest and smallest value: global maximum and minimum", syllabus="5p.s7.AN01", checks=("global_on_interval",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the study of a function you found local maxima and minima. A question about the best value needs more: the largest or smallest value on the whole interval, which can also be at an end.</p></div>
+  {{ S.graph("explorer", "closedInterval", "s7_m5_f8", "Move the end points <i>a</i> and <i>b</i>. The readout tests the end points and the stationary points inside the interval, then names the largest and smallest value. Notice that they are often at an end point.") }}
   <ul>
   <li>A local maximum or minimum is only the largest or smallest value of <i>f</i> nearby. The largest value of <i>f</i> on the whole interval is the <b>global maximum</b>; the smallest value is the <b>global minimum</b>.</li>
   <li>If you are asked for the global maximum and minimum of <i>f</i> on an interval with end points, such as [−1, 5]:</li>
@@ -40,6 +41,7 @@
 
 {#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
 {% call S.idea(2, "Word problems: building the function to optimise", syllabus="5p.s7.AN01", checks=("build_function",)) %}
+  <div class="s67-why" data-origin="added"><p>The derivative can only be used on a function of one letter. Most of the work in a word problem is turning the situation into such a function.</p></div>
   <p>If you are asked to make a quantity as large or as small as possible in a word problem:</p>
   <ul>
   <li><b>Step 1:</b> draw a sketch and name the lengths with letters (for example <i>x</i> and <i>y</i>).</li>
@@ -63,9 +65,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, second part -#}
-{% call S.idea(3, "Word problems: finding the best value and answering", syllabus="5p.s7.AN01", checks=("best_value",),
-               graph=("explorer", "poster", "s7_m5_f8"),
-               caption="Change the width <i>x</i> of the printed part. Its area stays 50 cm², but the paper area <i>A</i> changes: find the width that uses the least paper on the graph.") %}
+{% call S.idea(3, "Word problems: finding the best value and answering", syllabus="5p.s7.AN01", checks=("best_value",)) %}
+  <div class="s67-why" data-origin="added"><p>At the best value the quantity stops improving and starts getting worse, so its derivative changes sign there. The signs prove that the value found is the best one.</p></div>
+  {{ S.graph("explorer", "poster", "s7_m5_f8", "Change the width <i>x</i> of the printed part. Its area stays 50 cm², but the paper area <i>A</i> changes: find the width that uses the least paper on the graph.") }}
   <ul>
   <li><b>Step 5:</b> find the derivative, solve it equal to 0, and use its signs (and the limits at the ends) to show that you have the global maximum or minimum.</li>
   <li><b>Step 6:</b> answer the question that is asked, in words and with units. It is often the largest or smallest value, not <i>x</i>. Give an exact value if you can.</li>
@@ -85,9 +87,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "The largest or smallest area of a shape against a curve", syllabus="5p.s7.AN01", checks=("tangent_triangle",),
-               graph=("explorer", "tangentTriangle", "s7_m5_f8"),
-               caption="Move the point P along the curve with <i>a</i>. The tangent and the axes make a triangle: find where its area is largest.") %}
+{% call S.idea(4, "The largest or smallest area of a shape against a curve", syllabus="5p.s7.AN01", checks=("tangent_triangle",)) %}
+  <div class="s67-why" data-origin="added"><p>Once a corner of the shape is fixed on the curve at <span class="s67-nw"><i>x</i> = <i>a</i></span>, the area of the shape is a function of <i>a</i>, which can be optimised like any other.</p></div>
+  {{ S.graph("explorer", "tangentTriangle", "s7_m5_f8", "Move the point P along the curve with <i>a</i>. The tangent and the axes make a triangle: find where its area is largest.") }}
   <ul>
   <li>Put one corner of the shape on the curve at the point (<i>a</i>, <i>f</i>(<i>a</i>)). Every length then depends on <i>a</i>.</li>
   <li>If a rectangle has one corner at the origin and the opposite corner on the curve, its width is <i>a</i> and its height is <i>f</i>(<i>a</i>).</li>
@@ -111,9 +113,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(5, "Shortest distance from a point to a curve", syllabus="5p.s7.AN01", checks=("closest_point",),
-               graph=("explorer", "shortestDistance", "s7_m5_f8"),
-               caption="Move P along the curve. The readout gives AP² and AP: notice that both are smallest at the same point, <i>x</i> = 3.5.") %}
+{% call S.idea(5, "Shortest distance from a point to a curve", syllabus="5p.s7.AN01", checks=("closest_point",)) %}
+  <div class="s67-why" data-origin="added"><p>Every point of the curve is at some distance from A. The closest point is where this distance, written as a function of <i>x</i>, is smallest.</p></div>
+  {{ S.graph("explorer", "shortestDistance", "s7_m5_f8", "Move P along the curve. The readout gives AP² and AP: notice that both are smallest at the same point, <i>x</i> = 3.5.") }}
   <p>If you are asked for the point of a curve closest to a point A:</p>
   <ul>
   <li><b>Step 1:</b> take a point P(<i>x</i>, <i>f</i>(<i>x</i>)) on the curve.</li>
@@ -139,9 +141,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(6, "An area that depends on a: the largest or smallest value", syllabus="5p.s7.AN01 5p.s7.AN05", checks=("strip_area",),
-               graph=("explorer", "stripArea", "s7_m5_f8"),
-               caption="Slide the strip of width 1 under the curve with <i>a</i>. Its area is a function of <i>a</i>: find where it is largest, and compare the two end values.") %}
+{% call S.idea(6, "An area that depends on a: the largest or smallest value", syllabus="5p.s7.AN01 5p.s7.AN05", checks=("strip_area",)) %}
+  <div class="s67-why" data-origin="added"><p>When the interval of integration moves with <i>a</i>, the area changes with <i>a</i>, so it is a function of <i>a</i> like any other.</p></div>
+  {{ S.graph("explorer", "stripArea", "s7_m5_f8", "Slide the strip of width 1 under the curve with <i>a</i>. Its area is a function of <i>a</i>: find where it is largest, and compare the two end values.") }}
   <p>If the area under a curve depends on a letter such as <i>a</i>:</p>
   <ul>
   <li><b>Step 1:</b> write the area <i>A</i>(<i>a</i>) as an integral and work it out with a primitive (also called an antiderivative), using the end values of the interval, for example <i>a</i> and <i>a</i> + 1 (see the lessons on primitives and on the definite integral).</li>

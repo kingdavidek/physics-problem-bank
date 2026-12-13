@@ -1,5 +1,6 @@
 {#- 3p_integration_applications: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_F7_Integral_Calculus_Tool_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-blue">
 
-{{ S.hero("What integrals are used for: finding how far something has moved, how much has flowed or grown, the volume of a solid of revolution and the length of a curve.") }}
+{{ S.hero("Integrals turn a rate of change into a total. This lesson finds the distance travelled from a velocity, the velocity and the position from an acceleration, a total amount from a rate, the volume of a solid of revolution and the length of a curve.") }}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
-{% call S.idea(1, "Displacement and distance travelled from the velocity", syllabus="3p.s7.AN20", checks=("distance_travelled",),
-               graph=("explorer", "disp", "s7_m3_f7"),
-               caption="Choose a velocity and move the end time <i>b</i>. The area above the axis is forward movement and the area below is backward movement. Compare the displacement with the distance travelled.", open=True) %}
+{% call S.idea(1, "Displacement and distance travelled from the velocity", syllabus="3p.s7.AN20", checks=("distance_travelled",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson you calculated definite integrals. A speedometer shows the speed at each moment, not how far the car has gone: the integral of the velocity answers that, as long as backward movement is handled with care.</p></div>
+  {{ S.graph("explorer", "disp", "s7_m3_f7", "Choose a velocity and move the end time <i>b</i>. The area above the axis is forward movement and the area below is backward movement. Compare the displacement with the distance travelled.") }}
   <ul>
   <li>If you know the velocity <i>v</i>(<i>t</i>) of an object moving along a line, the definite integral of <i>v</i> from <i>t</i> = <i>a</i> to <i>t</i> = <i>b</i> gives the <b>displacement</b>: the change of position (where the object ends minus where it started).</li>
   <li>Where <i>v</i>(<i>t</i>) is negative, the object moves backwards. In the displacement this part counts as negative; in the <b>distance travelled</b> it counts as positive.</li>
@@ -39,6 +40,7 @@
 
 {#- sheet key idea 1, second part -#}
 {% call S.idea(2, "Distance from a velocity graph or a table, and the average speed", syllabus="3p.s7.AN20 3p.s7.AN09", checks=("table_estimate",)) %}
+  <div class="s67-why" data-origin="added"><p>Real measurements often come as a graph made of straight pieces or as a table, not as a formula. The distance can still be found or estimated.</p></div>
   <ul>
   <li>If the velocity graph is made of straight pieces (speeding up, a steady speed, slowing down), the distance is the area under it: add the areas of the triangles and rectangles.</li>
   <li>If you only have a table of speeds, estimate the distance with <b>left rectangles</b> (the left-rectangle sum of the lesson on area by approximation): multiply the width of each time interval by the speed at its start, then add.</li>
@@ -58,9 +60,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(3, "Velocity and position from acceleration", syllabus="3p.s7.AN20", checks=("stopping_distance",),
-               graph=("explorer", "fall", "s7_m3_f7"),
-               caption="Change the starting velocity <i>v</i>(0) and height <i>s</i>(0), then move <i>t</i>. The highest point is where <i>v</i> = 0, and the object lands where <i>s</i> = 0.") %}
+{% call S.idea(3, "Velocity and position from acceleration", syllabus="3p.s7.AN20", checks=("stopping_distance",)) %}
+  <div class="s67-why" data-origin="added"><p>Often only the acceleration is known, for example the 9.8 m/s² of gravity for a falling object. From it you can predict the whole motion.</p></div>
+  {{ S.graph("explorer", "fall", "s7_m3_f7", "Change the starting velocity <i>v</i>(0) and height <i>s</i>(0), then move <i>t</i>. The highest point is where <i>v</i> = 0, and the object lands where <i>s</i> = 0.") }}
   <ul>
   <li>The velocity is the derivative of the position, and the acceleration is the derivative of the velocity. To go from position to velocity to acceleration, differentiate.</li>
   <li>To go back, use primitives (also called antiderivatives): the velocity is a primitive of the acceleration, and the position is a primitive of the velocity.</li>
@@ -86,9 +88,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "Total amount from a rate of change", syllabus="3p.s7.AN20", checks=("total_from_rate",),
-               graph=("explorer", "rate", "s7_m3_f7"),
-               caption="Change the rate and move the end time <i>b</i>. The shaded area under the rate graph is the amount that has flowed in so far; the readout adds the starting amount.") %}
+{% call S.idea(4, "Total amount from a rate of change", syllabus="3p.s7.AN20", checks=("total_from_rate",)) %}
+  <div class="s67-why" data-origin="added"><p>A rate says how fast an amount changes, not how much there is. The rate is the derivative of the amount, so integrating the rate brings back the change in the amount.</p></div>
+  {{ S.graph("explorer", "rate", "s7_m3_f7", "Change the rate and move the end time <i>b</i>. The shaded area under the rate graph is the amount that has flowed in so far; the readout adds the starting amount.") }}
   <ul>
   <li>If you are given the rate at which a quantity changes (litres per minute, people per year, power in kW), the definite integral of the rate gives the <b>total change</b>: the area under the rate graph.</li>
   <li>The amount at the end is the starting amount plus the total change.</li>
@@ -112,9 +114,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(5, "Volume of a solid of revolution", syllabus="3p.s7.AN20", checks=("cylinder_volume",),
-               graph=("explorer", "vol", "s7_m3_f7"),
-               caption="Choose a curve and move <i>a</i> and <i>b</i>. The shaded region turns around the <i>x</i>-axis; each end of the solid is a circle of radius <i>f</i>(<i>x</i>).") %}
+{% call S.idea(5, "Volume of a solid of revolution", syllabus="3p.s7.AN20", checks=("cylinder_volume",)) %}
+  <div class="s67-why" data-origin="added"><p>Every slice across a solid of revolution is a disc. An integral adds up the volumes of these thin discs, as it added thin strips to give an area.</p></div>
+  {{ S.graph("explorer", "vol", "s7_m3_f7", "Choose a curve and move <i>a</i> and <i>b</i>. The shaded region turns around the <i>x</i>-axis; each end of the solid is a circle of radius <i>f</i>(<i>x</i>).") }}
   <ul>
   <li>When the region under the graph of <i>f</i>, from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>, is turned once around the <i>x</i>-axis, it makes a solid, such as a vase, a bowl or a glass.</li>
   <li>The formula for its volume is given in the exam.</li>
@@ -141,9 +143,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(6, "Arc length: the length of a curve", syllabus="3p.s7.AN20", checks=("line_length",),
-               graph=("explorer", "arc", "s7_m3_f7"),
-               caption="Choose a graph, move the end <i>b</i> and add chords (straight pieces between points on the curve). Their total length gets closer to the arc length <i>L</i>.") %}
+{% call S.idea(6, "Arc length: the length of a curve", syllabus="3p.s7.AN20", checks=("line_length",)) %}
+  <div class="s67-why" data-origin="added"><p>A ruler measures only straight lines. Cutting a curve into many tiny straight pieces and adding their lengths gives its length, and an integral does this adding exactly.</p></div>
+  {{ S.graph("explorer", "arc", "s7_m3_f7", "Choose a graph, move the end <i>b</i> and add chords (straight pieces between points on the curve). Their total length gets closer to the arc length <i>L</i>.") }}
   <ul>
   <li>The length of the graph of <i>f</i> between two points is called its <b>arc length</b>. The formula is given in the exam.</li>
   <li>If you are asked for the length of the graph of <i>f</i> from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>:</li>

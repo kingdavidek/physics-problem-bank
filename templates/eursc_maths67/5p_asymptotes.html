@@ -1,5 +1,6 @@
 {#- 5p_asymptotes: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_F6_Asymptotes_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("How to find every asymptote of a graph, including oblique (slanted) ones, by division or by limits, and how to tell on which side of it the curve lies.") }}
+{{ S.hero("An asymptote is a line that a graph gets closer and closer to as it runs off to infinity. This lesson finds every asymptote of a graph, including slanted ones, and finds on which side of it the curve lies.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Vertical asymptotes", syllabus="5p.s7.AN03", checks=("vertical_side",),
-               graph=("explorer", "vasym", "s7_m5_f6"),
-               caption="Move <i>x</i> towards 1 from each side and watch the sign of the bottom. Then choose the second function: its top is also 0 at <i>x</i> = 1, so the graph has a hole instead of an asymptote.", open=True) %}
+{% call S.idea(1, "Vertical asymptotes", syllabus="5p.s7.AN03", checks=("vertical_side",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you met the vertical asymptotes of simple fractions such as 1/<i>x</i>. Dividing by a number close to 0 gives a very large result, which is one way a graph can shoot up or down next to a vertical line; ln <i>x</i> near 0 is another.</p></div>
+  {{ S.graph("explorer", "vasym", "s7_m5_f6", "Move <i>x</i> towards 1 from each side and watch the sign of the bottom. Then choose the second function: its top is also 0 at <i>x</i> = 1, so the graph has a hole instead of an asymptote.") }}
   <ul>
   <li>If <i>f</i>(<i>x</i>) tends to +∞ or −∞ as <i>x</i> tends to <i>a</i> from the left or from the right, the line <i>x</i> = <i>a</i> is a <b>vertical asymptote</b>. The graph never touches the line <i>x</i> = <i>a</i>, because <i>f</i> is not defined at <i>a</i>.</li>
   <li>For a fraction, look at the <i>x</i>-values where the bottom (the denominator) is 0 and the top (the numerator) is not 0.</li>
@@ -39,9 +40,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Horizontal asymptotes and the position of the curve", syllabus="5p.s7.AN03", checks=("horizontal_position",),
-               graph=("explorer", "hasym", "s7_m5_f6"),
-               caption="Move <i>x</i> far to the right and far to the left. The bar is the gap <i>f</i>(<i>x</i>) − <i>L</i>: green when the curve is above the asymptote, orange when it is below. The first curve crosses <i>y</i> = 1 at <i>x</i> = ¼.") %}
+{% call S.idea(2, "Horizontal asymptotes and the position of the curve", syllabus="5p.s7.AN03", checks=("horizontal_position",)) %}
+  <div class="s67-why" data-origin="added"><p>Far to the left or to the right, many graphs flatten out towards a fixed height <i>L</i>. The difference <span class="s67-nw"><i>f</i>(<i>x</i>) − <i>L</i></span> measures the gap to that height, so its sign tells you on which side the curve is.</p></div>
+  {{ S.graph("explorer", "hasym", "s7_m5_f6", "Move <i>x</i> far to the right and far to the left. The bar is the gap <i>f</i>(<i>x</i>) − <i>L</i>: green when the curve is above the asymptote, orange when it is below. The first curve crosses <i>y</i> = 1 at <i>x</i> = ¼.") }}
   <ul>
   <li>If <i>f</i>(<i>x</i>) tends to a number <i>L</i> as <i>x</i> tends to +∞ (or −∞), the line <i>y</i> = <i>L</i> is a <b>horizontal asymptote</b>.</li>
   <li>Check +∞ and −∞ separately: the answers can be different, or there can be an asymptote at one end only (for example <i>y</i> = 0 for e<sup><i>x</i></sup>, on the left only).</li>
@@ -68,9 +69,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Oblique asymptotes of a fraction: divide", syllabus="5p.s7.AN03", checks=("divide_oblique",),
-               graph=("explorer", "oblique", "s7_m5_f6"),
-               caption="Choose a function and move <i>x</i>. The bar is the gap between the curve and the oblique asymptote: it is large near the vertical asymptote and tends to 0 far from it.") %}
+{% call S.idea(3, "Oblique asymptotes of a fraction: divide", syllabus="5p.s7.AN03", checks=("divide_oblique",)) %}
+  <div class="s67-why" data-origin="added"><p>When the degree of the top is one more than the degree of the bottom, the fraction behaves far away like a linear function, so its graph follows a slanted line instead of flattening out. Division shows which line.</p></div>
+  {{ S.graph("explorer", "oblique", "s7_m5_f6", "Choose a function and move <i>x</i>. The bar is the gap between the curve and the oblique asymptote: it is large near the vertical asymptote and tends to 0 far from it.") }}
   <ul>
   <li>An <b>oblique asymptote</b> is a slanted line <span style="white-space:nowrap"><i>y</i> = <i>ax</i> + <i>b</i></span> (<i>a</i> not 0) that the curve gets closer and closer to as <i>x</i> tends to +∞ or −∞: the gap <span style="white-space:nowrap"><i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>)</span> tends to 0 (box).</li>
   <li>If you can write <i>f</i>(<i>x</i>) as <span style="white-space:nowrap"><i>ax</i> + <i>b</i></span> plus an extra term that tends to 0, then <span style="white-space:nowrap"><i>y</i> = <i>ax</i> + <i>b</i></span> is an oblique asymptote.</li>
@@ -97,9 +98,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Oblique asymptotes of other functions: find a, then b", syllabus="5p.s7.AN03 5p.s7.AN02", checks=("a_then_b",),
-               graph=("explorer", "general", "s7_m5_f6"),
-               caption="Choose a function and move <i>x</i> to the right. The readout gives <i>f</i>(<i>x</i>)/<i>x</i> and <i>f</i>(<i>x</i>) − <i>x</i> at that <i>x</i>: for the first curve the gap tends to 0, for the second it keeps growing.") %}
+{% call S.idea(4, "Oblique asymptotes of other functions: find a, then b", syllabus="5p.s7.AN03 5p.s7.AN02", checks=("a_then_b",)) %}
+  <div class="s67-why" data-origin="added"><p>Far away, a graph that follows the line <span class="s67-nw"><i>y</i> = <i>ax</i> + <i>b</i></span> has <i>f</i>(<i>x</i>) close to <span class="s67-nw"><i>ax</i> + <i>b</i></span>, so <i>f</i>(<i>x</i>)/<i>x</i> is close to the slope <i>a</i>. Once <i>a</i> is known, <span class="s67-nw"><i>f</i>(<i>x</i>) − <i>ax</i></span> is close to <i>b</i>.</p></div>
+  {{ S.graph("explorer", "general", "s7_m5_f6", "Choose a function and move <i>x</i> to the right. The readout gives <i>f</i>(<i>x</i>)/<i>x</i> and <i>f</i>(<i>x</i>) − <i>x</i> at that <i>x</i>: for the first curve the gap tends to 0, for the second it keeps growing.") }}
   <ul>
   <li>Use this method when you cannot divide (for example with e<sup><i>x</i></sup> or ln <i>x</i>), or when a question asks for <i>a</i> and <i>b</i> as limits.</li>
   <li>If you are asked for an oblique asymptote at +∞ (or −∞):</li>
@@ -128,6 +129,7 @@
 
 {#- sheet key idea 5 -#}
 {% call S.idea(5, "Finding all the asymptotes of a graph", syllabus="5p.s7.AN03", checks=("all_asymptotes",)) %}
+  <div class="s67-why" data-origin="added"><p>Each kind of asymptote is found in a different place: vertical ones at the edges of the domain, the others at +∞ and −∞. Checking each place in turn finds them all.</p></div>
   <p>If you are asked for all the asymptotes of a graph:</p>
   <div class="s67-key">
   <ul>

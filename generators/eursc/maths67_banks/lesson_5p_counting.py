@@ -4,6 +4,14 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_counting'
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what a counting problem is)
+    mcq('count_list', 'foundational', r'In how many ways can the letters A, B and C be arranged in a row, each used once?',
+        (r'\(3\)', r'\(6\)', r'\(9\)', r'\(27\)'), 1,
+        r'Listed in order: ABC, ACB, BAC, BCA, CAB, CBA, so 6 ways.',
+        notes={0: 'Each letter can come first, but for each first letter there are 2 orders of the other two.',
+               2: '3 × 3 counts only two places, with repeats allowed.',
+               3: '3³ allows repeats, such as AAA.'},
+        truth='factorial(3)', values=('3', '6', '9', '27'), wrong={2: '3*3', 3: '3**3'}, quick=True),
     mcq('stages', 'foundational', r'A number plate has 2 letters (A–Z) followed by 3 digits (0–9). How many plates are possible?',
         (r'\(82\)', r'\(676\,000\)', r'\(36^5\)', r'\(468\,000\)'), 1,
         r'Five stages: \(26\times 26\times 10\times 10\times 10 = 676\,000\).',

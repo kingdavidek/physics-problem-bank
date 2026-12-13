@@ -1,5 +1,6 @@
 {#- 5p_planes_intersections: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): section 1 (what a plane in space is) and a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,34 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-blue s67-alt-teal">
 
-{{ S.hero("Planes in space from a point and two vectors, three points or two lines, their Cartesian equation and normal vector, how lines and planes meet, and the orthogonal projection of a point on a plane.") }}
+{{ S.hero("A plane is a flat surface in space. This lesson writes its equations from points, vectors or lines, finds how lines and planes meet, and projects a point onto a plane.") }}
+
+{#- added 2026-12-08 (plan, section 23): what a plane in space is -#}
+{% call S.idea(1, "What is a plane in space?", syllabus="5p.s7.GE06", checks=("plane_equation",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>Lines are not enough to describe objects in space. Flat surfaces, such as the faces of a cube or a roof, lie in planes, and planes too can be described by equations.</p></div>
+  <ul>
+  <li data-origin="added">A <b>plane</b> is a flat surface without edges, such as a floor or a wall that goes on for ever.</li>
+  <li data-origin="added">A point and two directions in the plane that are not parallel give its vector equation (Key idea 2). A point and a <b>normal vector</b>, at right angles to the plane, give its Cartesian equation (Key idea 3).</li>
+  <li data-origin="added">The planes through two of the axes are the simplest: the <i>xy</i>-plane, for example, is the set of points with <span class="s67-nw"><i>z</i> = 0</span>.</li>
+  </ul>
+  <div class="s67-key" data-origin="added"><i>xy</i>-plane: \(z = 0\)  <i>xz</i>-plane: \(y = 0\)  <i>yz</i>-plane: \(x = 0\)<br>\(z = 3\): the horizontal plane at height 3</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> The plane \(z = 3\) is the horizontal plane at height 3: it holds every point <span class="s67-nw">\((x,\,y,\,3)\).</span> A normal vector is <span class="s67-nw">\(\vec k\),</span> straight up.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> in space, \(x+y = 2\) is a plane, not a line: <i>z</i> can take any value.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Which plane has the equation <span class="s67-nw">\(x = 0\)?</span> Give two of its points.
+  <details class="s67-ans"><summary>Answer</summary>The <i>yz</i>-plane, for example (0, 0, 0) and (0, 1, 2).</details></li>
+  <li>Is the point \((2,\,-1,\,5)\) in the plane <span class="s67-nw">\(x+y = 1\)?</span>
+  <details class="s67-ans"><summary>Answer</summary>Yes: <span class="s67-nw">\(2+(-1) = 1\),</span> whatever the value of <i>z</i>.</details></li>
+  </ol></div>
+{% endcall %}
 
 {#- written: key idea 1 -#}
-{% call S.idea(1, "A plane: vector and parametric equations", syllabus="5p.s7.GE06", checks=("plane_param",), origin="written",
-               graph=("explorer", "plane3pts", "5p_planes_intersections"),
-               caption="Move C and turn the view. The plane through A, B and C is fixed by the point A and the two directions <i>AB</i> and <i>AC</i>.", open=True) %}
+{% call S.idea(2, "A plane: vector and parametric equations", syllabus="5p.s7.GE06", checks=("plane_param",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>In the lesson on lines in space, one direction vector and one parameter <i>t</i> gave every point of a line. A plane is flat in two directions, so it needs two parameters instead of one.</p></div>
+  {{ S.graph("explorer", "plane3pts", "5p_planes_intersections", "Move C and turn the view. The plane through A, B and C is fixed by the point A and the two directions <i>AB</i> and <i>AC</i>.") }}
   <ul>
   <li>A plane is fixed by a point A and two non-parallel direction vectors \(\vec u\) and <span class="s67-nw">\(\vec v\):</span> M is in the plane when <span class="s67-nw">\(\overrightarrow{AM} = s\,\vec u+t\,\vec v\).</span> This gives the <b>vector equation</b> <span class="s67-nw">\(\vec r = \vec a+s\,\vec u+t\,\vec v\),</span> and three parametric equations with two parameters <i>s</i> and <i>t</i> (box).</li>
   <li>The other ways to fix a plane come back to this one: three points A, B, C not on one line (take <span class="s67-nw">\(\vec u = \overrightarrow{AB}\),</span> \(\vec v = \overrightarrow{AC}\)); two lines that meet (the meeting point and both directions); two parallel lines (a point of each gives the second vector).</li>
@@ -33,9 +56,9 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "The Cartesian equation ax + by + cz = d", syllabus="5p.s7.GE06", checks=("plane_cart",), origin="written",
-               graph=("explorer", "cartplane", "5p_planes_intersections"),
-               caption="Move <i>d</i>: the plane <i>x</i> + 2<i>y</i> + 2<i>z</i> = <i>d</i> moves parallel to itself, and its normal vector (1, 2, 2) stays the same.") %}
+{% call S.idea(3, "The Cartesian equation ax + by + cz = d", syllabus="5p.s7.GE06", checks=("plane_cart",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A normal vector \(\vec n\) is at right angles to every vector in the plane, so <span class="s67-nw">\(\vec n\cdot\overrightarrow{AM} = 0\)</span> for every point M of the plane. Written out, this is the equation <span class="s67-nw"><i>ax</i> + <i>by</i> + <i>cz</i> = <i>d</i></span>.</p></div>
+  {{ S.graph("explorer", "cartplane", "5p_planes_intersections", "Move <i>d</i>: the plane <i>x</i> + 2<i>y</i> + 2<i>z</i> = <i>d</i> moves parallel to itself, and its normal vector (1, 2, 2) stays the same.") }}
   <ul>
   <li>A plane has a <b>Cartesian equation</b> <span class="s67-nw">\(ax+by+cz = d\).</span> The vector \(\vec n = \begin{pmatrix}a\\b\\c\end{pmatrix}\) is a <b>normal vector</b>: it is perpendicular to every vector of the plane (box).</li>
   <li>If you are asked for the equation from a point A and a normal <span class="s67-nw">\(\vec n\):</span> write \(ax+by+cz = d\) and find <i>d</i> by putting in A.</li>
@@ -57,9 +80,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "A line as two planes meeting", syllabus="5p.s7.GE06", checks=("plane_line",), origin="written",
-               graph=("explorer", "twoplanes", "5p_planes_intersections"),
-               caption="Move <i>d</i> and turn the view. Two planes that are not parallel meet in a line, whose direction is the vector product of their normals.") %}
+{% call S.idea(4, "A line as two planes meeting", syllabus="5p.s7.GE06", checks=("plane_line",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A point on both planes satisfies both equations at once, so the two equations together describe the points that the planes share, like the fold between the two pages of an open book.</p></div>
+  {{ S.graph("explorer", "twoplanes", "5p_planes_intersections", "Move <i>d</i> and turn the view. Two planes that are not parallel meet in a line, whose direction is the vector product of their normals.") }}
   <ul>
   <li>Two planes that are not parallel meet in a line. Its direction is perpendicular to both normal vectors, so it is <span class="s67-nw">\(\vec n_1\times\vec n_2\).</span></li>
   <li>If you are asked for this line: <b>Step 1:</b> <span class="s67-nw">\(\vec u = \vec n_1\times\vec n_2\).</span> <b>Step 2:</b> find one point: give one coordinate a value (often <i>z</i> = 0) and solve the two equations for the other two. <b>Step 3:</b> write <span class="s67-nw">\(\vec r = \vec p+t\,\vec u\).</span></li>
@@ -80,9 +103,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "Two lines in space: intersecting, parallel or skew", syllabus="5p.s7.GE07", checks=("two_lines",), origin="written",
-               graph=("explorer", "twolines", "5p_planes_intersections"),
-               caption="Move <i>h</i>: the second line moves up and down. Only for <i>h</i> = −2 do the two lines meet; for any other value they are skew.") %}
+{% call S.idea(5, "Two lines in space: intersecting, parallel or skew", syllabus="5p.s7.GE07", checks=("two_lines",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>In space, lines that are not parallel can miss each other, so a meeting point has to be checked, not assumed.</p></div>
+  {{ S.graph("explorer", "twolines", "5p_planes_intersections", "Move <i>h</i>: the second line moves up and down. Only for <i>h</i> = −2 do the two lines meet; for any other value they are skew.") }}
   <ul>
   <li>In space, two lines can be the same line, parallel, intersecting (one common point) or <b>skew</b>: not parallel and not meeting, because they do not lie in one plane.</li>
   <li>If you are asked how two lines lie: <b>Step 1:</b> compare their directions: parallel or not. <b>Step 2:</b> if they are not parallel, write the parametric equations with two different parameters, <i>t</i> and <i>s</i>, set them equal, and solve two of the three equations. <b>Step 3:</b> check the third equation: if it holds, the lines meet at that point; if not, they are skew.</li>
@@ -102,13 +125,13 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "A line and a plane; two planes", syllabus="5p.s7.GE07", checks=("line_plane",), origin="written",
-               graph=("explorer", "lineplane", "5p_planes_intersections"),
-               caption="Move <i>k</i>: the line (0, 0, −1) + <i>t</i>(1, 1, <i>k</i>) meets the plane <i>x</i> + <i>y</i> + <i>z</i> = 3 at one point, except for <i>k</i> = −2, when it is parallel to the plane.") %}
+{% call S.idea(6, "A line and a plane; two planes", syllabus="5p.s7.GE07", checks=("line_plane",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Each point of a line comes from one value of <i>t</i>, so the question of where the line meets the plane becomes the question of which values of <i>t</i> work.</p></div>
+  {{ S.graph("explorer", "lineplane", "5p_planes_intersections", "Move <i>k</i>: the line (0, 0, −1) + <i>t</i>(1, 1, <i>k</i>) meets the plane <i>x</i> + <i>y</i> + <i>z</i> = 3 at one point, except for <i>k</i> = −2, when it is parallel to the plane.") }}
   <ul>
   <li>If you are asked where a line \(\vec r = \vec a+t\,\vec u\) meets a plane <span class="s67-nw">\(ax+by+cz = d\):</span> put the parametric <i>x</i>, <i>y</i> and <i>z</i> into the plane equation and solve for <i>t</i>.</li>
   <li>One solution: the line meets the plane at one point. No solution (an equation like 0<i>t</i> = 5): the line is parallel to the plane. Every <i>t</i> works (0<i>t</i> = 0): the line lies in the plane. The last two happen exactly when <span class="s67-nw">\(\vec u\cdot\vec n = 0\).</span></li>
-  <li>Two planes are parallel when their normal vectors are parallel; they are the same plane when their equations are multiples of each other. Otherwise they meet in a line (Key idea 3).</li>
+  <li>Two planes are parallel when their normal vectors are parallel; they are the same plane when their equations are multiples of each other. Otherwise they meet in a line (Key idea 4).</li>
   </ul>
   <div class="s67-key"><span class="s67-nw">\(\vec u\cdot\vec n\neq 0\):</span> one point<br><span class="s67-nw">\(\vec u\cdot\vec n = 0\):</span> parallel to the plane, or in it<br><span class="s67-nw">\(\vec n_1\parallel\vec n_2\):</span> parallel planes</div>
   <div class="s67-ex">
@@ -125,9 +148,9 @@
 {% endcall %}
 
 {#- written: key idea 6 -#}
-{% call S.idea(6, "The orthogonal projection of a point on a plane", syllabus="5p.s7.GE08", checks=("projection",), origin="written",
-               graph=("explorer", "project", "5p_planes_intersections"),
-               caption="Move P up and down. H is the foot of the perpendicular from P to the plane: the line PH has the direction of the normal vector.") %}
+{% call S.idea(7, "The orthogonal projection of a point on a plane", syllabus="5p.s7.GE08", checks=("projection",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>The shortest way from a point to a plane is along the normal, so the end of that path is the point of the plane closest to P.</p></div>
+  {{ S.graph("explorer", "project", "5p_planes_intersections", "Move P up and down. H is the foot of the perpendicular from P to the plane: the line PH has the direction of the normal vector.") }}
   <ul>
   <li>The <b>orthogonal projection</b> H of a point P on a plane is the foot of the perpendicular from P: \(\overrightarrow{PH}\) is parallel to the normal vector <span class="s67-nw">\(\vec n\).</span></li>
   <li>If you are asked for H: <b>Step 1:</b> write the line through P with direction <span class="s67-nw">\(\vec n\):</span> <span class="s67-nw">\(\vec r = \vec p+t\,\vec n\).</span> <b>Step 2:</b> put it into the plane equation and solve for <i>t</i>. <b>Step 3:</b> H is the point of the line for this <i>t</i>.</li>

@@ -1,5 +1,6 @@
 {#- 5p_inverse_functions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F4_Inverse_Functions_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what an inverse function is) and a why-paragraph per section added; the sheet's idea 1 gave its first bullet to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,14 +8,36 @@
 {% block content %}
 <div class="lesson-shell s67-lesson">
 
-{{ S.hero("How to decide whether a function has an inverse, how to find the inverse and check it, how its graph is related to the graph of f, and how to restrict the domain so that an inverse exists.") }}
+{{ S.hero("An inverse function undoes a function, taking each output back to its input. This lesson decides whether a function has an inverse, finds the inverse and checks it, and draws its graph.") }}
+
+{#- added 2026-12-09 (plan, section 23): what an inverse function is; the sheet's first bullet moved here -#}
+{% call S.idea(1, "What is an inverse function?", syllabus="5p.s6.AN06", checks=("inverse_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>Solving an equation undoes a function for one number. Many questions need this for every number at once, such as changing any temperature in °F back to °C.</p></div>
+  <ul>
+  <li>The <b>inverse function</b> \(f^{-1}\) undoes <i>f</i>: it takes each <i>y</i>-value back to the <i>x</i>-value it came from.</li>
+  <li data-origin="added">If <i>f</i> takes 2 to 7, then \(f^{-1}\) takes 7 back to 2: \(f(2) = 7\) means <span class="s67-nw">\(f^{-1}(7) = 2\).</span></li>
+  <li data-origin="added">Doing <i>f</i> and then \(f^{-1}\) gives back the number you started with.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(f(a) = b\iff f^{-1}(b) = a\)<br>\(f^{-1}\) undoes <i>f</i>: <span class="s67-nw">\(f^{-1}(f(x)) = x\)</span></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> <span class="s67-nw">\(f(x) = 2x+3\)</span> multiplies by 2, then adds 3. To undo it, do the opposite steps in the reverse order: subtract 3, then divide by 2.</p>
+  <p>So <span class="s67-nw">\(f^{-1}(x) = \frac{x-3}{2}\).</span> For example <span class="s67-nw">\(f(4) = 11\)</span> and <span class="s67-nw">\(f^{-1}(11) = 4\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> not every function has an inverse: if two inputs give the same output, <i>f</i> cannot be undone (Key idea 2).</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(f(5) = 12\).</span> What is <span class="s67-nw">\(f^{-1}(12)\)?</span>
+  <details class="s67-ans"><summary>Answer</summary>5: \(f^{-1}\) takes 12 back to 5.</details></li>
+  <li><span class="s67-nw">\(g(x) = x-4\).</span> Say in words what \(g^{-1}\) does, and give <span class="s67-nw">\(g^{-1}(x)\).</span>
+  <details class="s67-ans"><summary>Answer</summary>It adds 4: <span class="s67-nw">\(g^{-1}(x) = x+4\).</span></details></li>
+  </ol></div>
+{% endcall %}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Deciding whether a function has an inverse: the horizontal line test", syllabus="5p.s6.AN06", checks=("has_inverse",),
-               graph=("explorer", "hlt", "s6_m5_f4"),
-               caption="Move the horizontal line up and down. On all <i>x</i> it meets the graph twice, so <i>f</i> has no inverse; choose <i>x</i> ≥ 1 and the inverse appears as the mirror image in <i>y</i> = <i>x</i>.", open=True) %}
+{% call S.idea(2, "Deciding whether a function has an inverse: the horizontal line test", syllabus="5p.s6.AN06", checks=("has_inverse",)) %}
+  <div class="s67-why" data-origin="added"><p>Not every function can be undone: squaring, for example, sends both 3 and −3 to 9.</p></div>
+  {{ S.graph("explorer", "hlt", "s6_m5_f4", "Move the horizontal line up and down. On all <i>x</i> it meets the graph twice, so <i>f</i> has no inverse; choose <i>x</i> ≥ 1 and the inverse appears as the mirror image in <i>y</i> = <i>x</i>.") }}
   <ul>
-  <li>The inverse function \(f^{-1}\) undoes <i>f</i>: it takes each <i>y</i>-value back to the <i>x</i>-value it came from.</li>
   <li>A function has an inverse only if no two <i>x</i>-values give the same <i>y</i>-value. We then say that <i>f</i> is <b>one-to-one</b>. To decide, use the horizontal line test in the box.</li>
   <li>If <i>f</i> is strictly increasing or strictly decreasing on its domain, it has an inverse.</li>
   <li>If you are asked to show that <i>f</i> has no inverse, give two <i>x</i>-values with the same <i>y</i>-value.</li>
@@ -39,9 +62,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Finding the formula of the inverse and checking it", syllabus="5p.s6.AN06", checks=("find_inverse",),
-               graph=("explorer", "machine", "s6_m5_f4"),
-               caption="Choose a starting number <i>x</i> and an order. The number goes through one machine and then the other, and it always comes back to the start.") %}
+{% call S.idea(3, "Finding the formula of the inverse and checking it", syllabus="5p.s6.AN06", checks=("find_inverse",)) %}
+  <div class="s67-why" data-origin="added"><p>Simple functions can be undone in your head. For others, such as a fraction, you need a method that always works.</p></div>
+  {{ S.graph("explorer", "machine", "s6_m5_f4", "Choose a starting number <i>x</i> and an order. The number goes through one machine and then the other, and it always comes back to the start.") }}
   <ul>
   <li>If you are asked to find \(f^{-1}(x)\):</li>
   <li><b>Step 1:</b> write <i>y</i> = <i>f</i>(<i>x</i>).</li>
@@ -69,9 +92,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "The graph of the inverse: reflect in the line y = x", syllabus="5p.s6.AN06", checks=("inverse_graph",),
-               graph=("explorer", "reflect", "s6_m5_f4"),
-               caption="Move the point P along the graph of <i>f</i>. Its mirror image P′ in <i>y</i> = <i>x</i> is on the graph of <i>f</i>⁻¹: the coordinates swap, and so do the asymptotes.") %}
+{% call S.idea(4, "The graph of the inverse: reflect in the line y = x", syllabus="5p.s6.AN06", checks=("inverse_graph",)) %}
+  <div class="s67-why" data-origin="added"><p>The inverse swaps the roles of <i>x</i> and <i>y</i>, so its graph is linked to the graph of <i>f</i> in a simple way.</p></div>
+  {{ S.graph("explorer", "reflect", "s6_m5_f4", "Move the point P along the graph of <i>f</i>. Its mirror image P′ in <i>y</i> = <i>x</i> is on the graph of <i>f</i>⁻¹: the coordinates swap, and so do the asymptotes.") }}
   <ul>
   <li>If you are asked to draw the graph of \(f^{-1}\), reflect the graph of <i>f</i> in the line <i>y</i> = <i>x</i>.</li>
   <li>Each point (<i>p</i>, <i>q</i>) on the graph of <i>f</i> becomes the point (<i>q</i>, <i>p</i>) on the graph of \(f^{-1}\): the coordinates swap.</li>
@@ -94,12 +117,12 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Functions that are their own inverse, and the notation f⁻¹", syllabus="5p.s6.AN06", checks=("own_inverse",),
-               graph=("explorer", "own", "s6_m5_f4"),
-               caption="Choose a function and move the point. Its mirror image in <i>y</i> = <i>x</i> is on the same graph, because <i>f</i>(<i>f</i>(<i>a</i>)) = <i>a</i>.") %}
+{% call S.idea(5, "Functions that are their own inverse, and the notation f⁻¹", syllabus="5p.s6.AN06", checks=("own_inverse",)) %}
+  <div class="s67-why" data-origin="added"><p>Changing the sign of a number twice gives back the number you started with: doing this function twice undoes it.</p></div>
+  {{ S.graph("explorer", "own", "s6_m5_f4", "Choose a function and move the point. Its mirror image in <i>y</i> = <i>x</i> is on the same graph, because <i>f</i>(<i>f</i>(<i>a</i>)) = <i>a</i>.") }}
   <ul>
   <li>Some functions are their own inverse: \(f^{-1}\) is the same function as <i>f</i>.</li>
-  <li>If you are asked to show this, find \(f^{-1}\) with the steps of Key idea 2 and show that you get the same formula, or show that <i>f</i>(<i>f</i>(<i>x</i>)) = <i>x</i>.</li>
+  <li>If you are asked to show this, find \(f^{-1}\) with the steps of Key idea 3 and show that you get the same formula, or show that <i>f</i>(<i>f</i>(<i>x</i>)) = <i>x</i>.</li>
   <li>The graph of a function that is its own inverse is symmetric about the line <i>y</i> = <i>x</i>.</li>
   <li data-origin="added">If f is its own inverse and <span class="s67-nw">\(f(a) = b\),</span> then <span class="s67-nw">\(f(b) = a\):</span> the points \((a,b)\) and \((b,a)\) are both on the graph.</li>
   </ul>

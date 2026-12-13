@@ -1,5 +1,6 @@
 {#- 3p_binomial: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_B1_Binomial_Distribution_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a binomial distribution is) and a why-paragraph per section added; the sheet's idea 1 keeps the exact conditions. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,33 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-red s67-alt-blue">
 
-{{ S.hero("Counting successes in repeated independent trials: when the binomial model applies, the formula, probabilities with the GDC, the expected value and the standard deviation, and why it also works for small samples from a large population.") }}
+{{ S.hero("A binomial variable counts the successes in a fixed number of independent trials, such as goals from penalties. This lesson checks when the model applies, finds exact and cumulative probabilities, the expected value and the standard deviation, and uses it for samples.") }}
+
+{#- added 2026-12-09 (plan, section 23): what a binomial distribution is; the sheet's idea 1 keeps the exact conditions, so nothing moved -#}
+{% call S.idea(1, "What is a binomial distribution?", syllabus="3p.s6.SP16", checks=("binom_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson you built a table of probabilities for each random variable separately. One kind of random variable appears so often that its probabilities have a formula of their own.</p></div>
+  <ul>
+  <li data-origin="added">Many experiments repeat the same trial several times, and each trial ends in success or failure: a penalty is scored or not, a seed grows or not. <i>X</i> counts the successes.</li>
+  <li data-origin="added">When the trials do not affect each other and the chance of success stays the same, <i>X</i> has a <b>binomial distribution</b>, written B(<i>n</i>, <i>p</i>): <i>n</i> is the number of trials and <i>p</i> the probability of success in one trial. Key idea 2 gives the exact conditions.</li>
+  </ul>
+  <div class="s67-key" data-origin="added"><i>X</i>: the number of successes in <i>n</i> trials<br><i>X</i> ~ B(<i>n</i>, <i>p</i>): <i>n</i> trials, probability of success <i>p</i> in each<br><i>X</i> takes the values 0, 1, 2, …, <i>n</i></div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> A player takes 5 penalties and scores each one with probability 0.8, whatever happened before. The number of goals <i>X</i> follows B(5, 0.8), and it can take the values 0, 1, 2, 3, 4 and 5.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> <i>p</i> is the probability of success in one trial, not in all of them: in B(5, 0.8), each penalty is scored with probability 0.8.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>A die is thrown 12 times, and <i>X</i> is the number of sixes. Give <i>n</i> and <i>p</i>.
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw"><i>n</i> = 12</span> and <span class="s67-nw">\(p = \frac{1}{6}\).</span></details></li>
+  <li>For B(5, 0.8), what is the probability of failure in one trial? Which values can <i>X</i> take?
+  <details class="s67-ans"><summary>Answer</summary>0.2. <i>X</i> can take the values 0 to 5.</details></li>
+  </ol></div>
+{% endcall %}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Recognising a binomial distribution and using its formula", syllabus="3p.s6.SP16 3p.s6.SP17 3p.s6.SP18 3p.s6.SP19 3p.s6.SP21", checks=("formula_one_success",),
-               graph=("explorer", "binom_tree", "s6_m3_b1"),
-               caption="Choose <i>n</i>, <i>p</i> and <i>k</i>. All the highlighted paths have the same probability, so P(<i>X</i> = <i>k</i>) is the number of paths times the probability of one path.", open=True) %}
+{% call S.idea(2, "Recognising a binomial distribution and using its formula", syllabus="3p.s6.SP16 3p.s6.SP17 3p.s6.SP18 3p.s6.SP19 3p.s6.SP21", checks=("formula_one_success",)) %}
+  <div class="s67-why" data-origin="added"><p>Not every count of successes is binomial. Once the conditions are checked, one formula gives the probability of any exact number of successes.</p></div>
+  {{ S.graph("explorer", "binom_tree", "s6_m3_b1", "Choose <i>n</i>, <i>p</i> and <i>k</i>. All the highlighted paths have the same probability, so P(<i>X</i> = <i>k</i>) is the number of paths times the probability of one path.") }}
   <p>If <i>X</i> is the number of <b>successes</b> in a series of trials, <i>X</i> follows the <b>binomial distribution</b> B(<i>n</i>, <i>p</i>) when:</p>
   <ul>
   <li>there is a fixed number <i>n</i> of trials;</li>
@@ -23,7 +45,7 @@
   <ul>
   <li>A series of Bernoulli trials that are independent and have the same <i>p</i> is called a <b>Bernoulli process</b>. The numbers <i>n</i> and <i>p</i> are called the <b>parameters</b> of B(<i>n</i>, <i>p</i>).</li>
   <li>In a tree diagram, every path with <i>k</i> successes has the same probability. So <span style="white-space:nowrap">P(<i>X</i> = <i>k</i>)</span> is the number of these paths times the probability of one path.</li>
-  <li><b>Step 1:</b> say what <i>X</i> counts and give <i>n</i> and <i>p</i>. <b>Step 2:</b> use the formula in the box, or binomial pdf on the GDC (Key idea 2).</li>
+  <li><b>Step 1:</b> say what <i>X</i> counts and give <i>n</i> and <i>p</i>. <b>Step 2:</b> use the formula in the box, or binomial pdf on the GDC (Key idea 3).</li>
   </ul>
   <div class="s67-key">\(P(X = k) =\) \(\binom{n}{k}\,p^k\,(1-p)^{n-k}\)<br>\(\binom{n}{k}\): the number of paths with \(k\) successes (GDC key nCr)<br>\(p^k(1-p)^{n-k}\): the probability of one of these paths</div>
   <div class="s67-ex">
@@ -47,9 +69,9 @@
 {% endcall %}
 
 {#- sheet key idea 2, first part (split, rubric: over 260 words) -#}
-{% call S.idea(2, "“At most”, “at least”, “between”: using the GDC", syllabus="3p.s6.SP20", checks=("which_cdf",),
-               graph=("explorer", "binom_cdf", "s6_m3_b1"),
-               caption="Choose <i>n</i>, <i>p</i>, a question and the numbers <i>a</i> and <i>b</i>. The shaded bars are the values of <i>X</i> you add up, and the readout shows what to use on the GDC.") %}
+{% call S.idea(3, "“At most”, “at least”, “between”: using the GDC", syllabus="3p.s6.SP20", checks=("which_cdf",)) %}
+  <div class="s67-why" data-origin="added"><p>Questions such as “at most 3 faulty items” or “between 4 and 7 goals” cover many values at once.</p></div>
+  {{ S.graph("explorer", "binom_cdf", "s6_m3_b1", "Choose <i>n</i>, <i>p</i>, a question and the numbers <i>a</i> and <i>b</i>. The shaded bars are the values of <i>X</i> you add up, and the readout shows what to use on the GDC.") }}
   <ul>
   <li>The GDC gives two things. <b>Binomial pdf</b> gives the probability of exactly <i>k</i> successes, <span style="white-space:nowrap">P(<i>X</i> = <i>k</i>)</span>. <b>Binomial cdf</b> gives the probability of at most <i>k</i> successes, <span style="white-space:nowrap">P(<i>X</i> ≤ <i>k</i>)</span>. (Some GDCs call them binompdf and binomcdf.)</li>
   <li>If you are asked for any other probability, <b>Step 1:</b> write it with =, ≤ or ≥, as in the table. <b>Step 2:</b> turn it into pdf or cdf, as in the last column.</li>
@@ -83,7 +105,8 @@
 {% endcall %}
 
 {#- sheet key idea 2, second part -#}
-{% call S.idea(3, "How many trials are needed?", syllabus="3p.s6.SP20 3p.s6.SP19", checks=("at_least_one_faulty",)) %}
+{% call S.idea(4, "How many trials are needed?", syllabus="3p.s6.SP20 3p.s6.SP19", checks=("at_least_one_faulty",)) %}
+  <div class="s67-why" data-origin="added"><p>Some questions ask how many tries are needed, for example how many tickets to buy for a good chance of winning at least once.</p></div>
   <ul>
   <li>If you are asked how many trials are needed for the probability of at least one success to be more than a given value, use a table of values on the GDC (see the example).</li>
   </ul>
@@ -101,9 +124,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "Expected value and standard deviation of B(n, p)", syllabus="3p.s6.SP22 3p.s6.SP19 3p.s6.SP23", checks=("mean_sd",),
-               graph=("explorer", "binom_shape", "s6_m3_b1"),
-               caption="Change <i>n</i> and <i>p</i>. The highest bars stay near <i>np</i> (the dashed line), and the graph is symmetric only when <i>p</i> = 0.5.") %}
+{% call S.idea(5, "Expected value and standard deviation of B(n, p)", syllabus="3p.s6.SP22 3p.s6.SP19 3p.s6.SP23", checks=("mean_sd",)) %}
+  <div class="s67-why" data-origin="added"><p><i>X</i> adds up the successes of <i>n</i> trials that are alike and independent, so its mean and its variance are <i>n</i> times those of one trial.</p></div>
+  {{ S.graph("explorer", "binom_shape", "s6_m3_b1", "Change <i>n</i> and <i>p</i>. The highest bars stay near <i>np</i> (the dashed line), and the graph is symmetric only when <i>p</i> = 0.5.") }}
   <ul>
   <li>If you are asked for the expected value or the standard deviation of a binomial <i>X</i>, you do not need a table of values: use the formulas in the box.</li>
   <li>The expected value <i>np</i> is the average number of successes over many repeats.</li>
@@ -129,9 +152,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(5, "Sampling from a large population", syllabus="3p.s6.SP24 3p.s6.SP25", checks=("binomial_situation",),
-               graph=("explorer", "sample_pop", "s6_m3_b1"),
-               caption="Make the population larger and change the sample size. The bars (exact, without replacement) move onto the dots (binomial): for a small sample from a large population the binomial is almost exact.") %}
+{% call S.idea(6, "Sampling from a large population", syllabus="3p.s6.SP24 3p.s6.SP25", checks=("binomial_situation",)) %}
+  <div class="s67-why" data-origin="added"><p>Opinion polls and quality checks take a sample from a large population, not repeated trials of one experiment.</p></div>
+  {{ S.graph("explorer", "sample_pop", "s6_m3_b1", "Make the population larger and change the sample size. The bars (exact, without replacement) move onto the dots (binomial): for a small sample from a large population the binomial is almost exact.") }}
   <ul>
   <li>If you choose people or objects <b>without replacement</b>, the trials are not exactly independent: after each choice the proportion left changes a little.</li>
   <li>If a small sample is taken from a large population, this change is tiny, so you can use the binomial distribution, with <i>p</i> = the proportion in the population.</li>

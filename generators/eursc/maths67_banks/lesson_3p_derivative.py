@@ -4,6 +4,14 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '3p_derivative'
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what the derivative is)
+    mcq('derivative_function', 'foundational', r'For \(f(x) = x^3\), the derivative is \(f^{\prime}(x) = 3x^2\). What is the slope of the tangent at \(x = 2\)?',
+        (r'\(8\)', r'\(12\)', r'\(6\)', r'\(4\)'), 1,
+        r'Put \(x = 2\) into \(f^{\prime}(x)\): \(3\times 2^2 = 12\).',
+        notes={0: '8 = f(2), the height of the graph, not the slope.',
+               2: 'Put x = 2 into 3x²: 3 × 4 = 12, not 3 × 2.',
+               3: '4 = 2² is only part of 3x²: multiply by 3.'},
+        truth='3*2**2', values=('8', '12', '6', '4'), wrong={0: '2**3', 2: '3*2', 3: '2**2'}, quick=True),
     mcq('slope_x2_at_4', 'foundational', r'For \(f(x) = x^2\), what is the slope of the tangent at \(x = 4\)?',
         (r'\(16\)', r'\(8\)', r'\(4\)', r'\(2\)'), 1,
         r"\(f'(x) = 2x\), so the slope is \(f'(4) = 2 \times 4 = 8\).",

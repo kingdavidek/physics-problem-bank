@@ -1,5 +1,6 @@
 {#- 5p_primitives: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_I1_Primitives_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): section 1 (what a primitive is) and a why-paragraph per section added; the sheet's idea 1 gave its definition to section 1 and is titled by what it keeps. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,14 +8,33 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-teal">
 
-{{ S.hero("How to find a primitive: the family of primitives F + C, the table of primitives, the reverse chain rule, rewriting a function before you integrate, and finding velocity and position from the acceleration.") }}
+{{ S.hero("A primitive undoes a derivative. This lesson finds primitives with a table, the reverse chain rule and rewriting, and uses them to find velocity and position from the acceleration.") }}
 
-{#- sheet key idea 1 -#}
-{% call S.idea(1, "Primitives: undoing the derivative", syllabus="5p.s7.AN04", checks=("primitive_value",),
-               graph=("explorer", "family", "s7_m5_i1"),
-               caption="Move <i>C</i> to move the curve <i>y</i> = <i>x</i>³ − 3<i>x</i> + <i>C</i> up or down, and find the <i>C</i> that makes it pass through the point (1, 0). Move <i>x</i>: at the same <i>x</i>, all the curves have the same slope <i>f</i>(<i>x</i>) = 3<i>x</i>² − 3, because they are all primitives of <i>f</i>.", open=True) %}
+{#- added 2026-12-08 (plan, section 23): what a primitive is; the sheet's definition bullet moved here -#}
+{% call S.idea(1, "What is a primitive?", syllabus="5p.s7.AN04", checks=("primitive_meaning",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>Differentiating turns a function into its slope function. Many questions ask the reverse, such as finding the position of a car from its velocity: the slope function is known, and the function it came from is wanted.</p></div>
   <ul>
   <li>A <b>primitive</b> of <i>f</i> (also called an antiderivative) is a function <i>F</i> whose derivative is <i>f</i>. For example, <i>x</i>² is a primitive of 2<i>x</i>.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">derivative: from \(F\) to \(f = F'\)<br>primitive: from \(f\) back to \(F\)</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> \(x^3\) is a primitive of <span class="s67-nw">\(3x^2\),</span> because <span class="s67-nw">\((x^3)' = 3x^2\).</span> And \(\sin x\) is a primitive of <span class="s67-nw">\(\cos x\),</span> because <span class="s67-nw">\((\sin x)' = \cos x\).</span></p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a primitive goes backwards. A primitive of \(x^2\) is <span class="s67-nw">\(\dfrac{x^3}{3}\),</span> not \(2x\): \(2x\) is its derivative.</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li>Is \(x^4\) a primitive of <span class="s67-nw">\(4x^3\)?</span> Is \(4x^3\) a primitive of <span class="s67-nw">\(x^4\)?</span>
+  <details class="s67-ans"><summary>Answer</summary>Yes: <span class="s67-nw">\((x^4)' = 4x^3\).</span> No: <span class="s67-nw">\((4x^3)' = 12x^2\),</span> not <span class="s67-nw">\(x^4\).</span></details></li>
+  <li>Find a function whose derivative is <span class="s67-nw">\(2x+1\).</span>
+  <details class="s67-ans"><summary>Answer</summary><span class="s67-nw">\(x^2+x\):</span> check, <span class="s67-nw">\((x^2+x)' = 2x+1\).</span></details></li>
+  </ol></div>
+{% endcall %}
+
+{#- sheet key idea 1 -#}
+{% call S.idea(2, "The family of primitives F + C", syllabus="5p.s7.AN04", checks=("primitive_value",)) %}
+  <div class="s67-why" data-origin="added"><p>A function has only one derivative, but many primitives. To pick the one a question wants, you need one more piece of information, such as a starting value.</p></div>
+  {{ S.graph("explorer", "family", "s7_m5_i1", "Move <i>C</i> to move the curve <i>y</i> = <i>x</i>³ − 3<i>x</i> + <i>C</i> up or down, and find the <i>C</i> that makes it pass through the point (1, 0). Move <i>x</i>: at the same <i>x</i>, all the curves have the same slope <i>f</i>(<i>x</i>) = 3<i>x</i>² − 3, because they are all primitives of <i>f</i>.") }}
+  <ul>
   <li>If <i>F</i> is one primitive, every other primitive is <i>F</i> + <i>C</i>, where <i>C</i> is a constant: the graphs are the same curve moved up or down. The <b>indefinite integral</b> is this whole family (box).</li>
   <li>If you are asked for the primitive with a given value, such as <i>F</i>(1) = 0: <b>Step 1:</b> find a primitive and add + <i>C</i>. <b>Step 2:</b> put in the given <i>x</i> and set the result equal to the given value. <b>Step 3:</b> solve for <i>C</i> and write <i>F</i>(<i>x</i>) with this <i>C</i>.</li>
   <li>Always check a primitive by differentiating it. If you are asked to show that <i>F</i> is a primitive of <i>f</i>, this is the whole method: differentiate <i>F</i> and show that you get <i>f</i>.</li>
@@ -38,9 +58,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "The table of primitives", syllabus="5p.s7.AN04", checks=("table_primitive",),
-               graph=("explorer", "table", "s7_m5_i1"),
-               caption="Choose a row of the table and move <i>a</i>. The orange curve is the primitive <i>F</i> (with <i>C</i> = 0) and the teal curve is <i>f</i>. Move <i>x</i>: the slope of the tangent to <i>F</i> is always the value <i>f</i>(<i>x</i>), and the 1/<i>a</i> in <i>F</i> is what makes this work.") %}
+{% call S.idea(3, "The table of primitives", syllabus="5p.s7.AN04", checks=("table_primitive",)) %}
+  <div class="s67-why" data-origin="added"><p>Most functions in this course are sums of a few basic functions, so a short table of their primitives covers most questions.</p></div>
+  {{ S.graph("explorer", "table", "s7_m5_i1", "Choose a row of the table and move <i>a</i>. The orange curve is the primitive <i>F</i> (with <i>C</i> = 0) and the teal curve is <i>f</i>. Move <i>x</i>: the slope of the tangent to <i>F</i> is always the value <i>f</i>(<i>x</i>), and the 1/<i>a</i> in <i>F</i> is what makes this work.") }}
   <ul>
   <li>Each row of the table is a derivative read backwards. In the table <i>a</i> ≠ 0, and the + <i>C</i> is left out.</li>
   <li>Find a primitive of each term separately, and keep any number in front of a term (last line of the box).</li>
@@ -80,9 +100,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Reverse chain rule: spotting u′ times a function of u", syllabus="5p.s7.AN04", checks=("reverse_chain",),
-               graph=("explorer", "revchain", "s7_m5_i1"),
-               caption="Choose a form and move <i>m</i>, the number in front of <i>x</i>. The readout writes the function as a number times <i>u</i>′ times a function of <i>u</i>, then reads off the primitive <i>F</i> (orange). Move <i>x</i>: the slope of <i>F</i> is always <i>f</i>(<i>x</i>) (teal).") %}
+{% call S.idea(4, "Reverse chain rule: spotting u′ times a function of u", syllabus="5p.s7.AN04", checks=("reverse_chain",)) %}
+  <div class="s67-why" data-origin="added"><p>The chain rule multiplies by <i>u</i>′. So a function that has <i>u</i>′ next to a function of <i>u</i> is the derivative of something, and the table can be used backwards on <i>u</i>.</p></div>
+  {{ S.graph("explorer", "revchain", "s7_m5_i1", "Choose a form and move <i>m</i>, the number in front of <i>x</i>. The readout writes the function as a number times <i>u</i>′ times a function of <i>u</i>, then reads off the primitive <i>F</i> (orange). Move <i>x</i>: the slope of <i>F</i> is always <i>f</i>(<i>x</i>) (teal).") }}
   <ul>
   <li>Use it when the function is a product or a fraction, and one part is (a number times) the derivative of an expression inside the other part.</li>
   <li>If you are asked for a primitive of such a function: <b>Step 1:</b> find the inside expression <i>u</i> (in a bracket, a power, an exponent, a sine or cosine, or the bottom of a fraction). <b>Step 2:</b> differentiate it and check that <i>u</i>′ is there, apart from a number in front. <b>Step 3:</b> write the function as a number times one of the forms in the box, and read off the primitive. <b>Step 4:</b> check by differentiating.</li>
@@ -106,9 +126,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Rewriting before you integrate: linear over linear, and sums of exponentials", syllabus="5p.s7.AN04", checks=("linear_over_linear",),
-               graph=("explorer", "linlin", "s7_m5_i1"),
-               caption="Move <i>a</i>, <i>b</i>, <i>c</i> and <i>d</i> to change <i>f</i>(<i>x</i>) = (<i>ax</i> + <i>b</i>)/(<i>cx</i> + <i>d</i>) (teal). The readout follows the three steps. The orange curve is the primitive on the side of the asymptote <i>x</i> = −<i>d</i>/<i>c</i> that you choose; on the left side the absolute value in ln|<i>cx</i> + <i>d</i>| is needed.") %}
+{% call S.idea(5, "Rewriting before you integrate: linear over linear, and sums of exponentials", syllabus="5p.s7.AN04", checks=("linear_over_linear",)) %}
+  <div class="s67-why" data-origin="added"><p>A primitive of a fraction is not the fraction of the primitives, so a fraction has to be rewritten as a sum of terms that the table knows.</p></div>
+  {{ S.graph("explorer", "linlin", "s7_m5_i1", "Move <i>a</i>, <i>b</i>, <i>c</i> and <i>d</i> to change <i>f</i>(<i>x</i>) = (<i>ax</i> + <i>b</i>)/(<i>cx</i> + <i>d</i>) (teal). The readout follows the three steps. The orange curve is the primitive on the side of the asymptote <i>x</i> = −<i>d</i>/<i>c</i> that you choose; on the left side the absolute value in ln|<i>cx</i> + <i>d</i>| is needed.") }}
   <ul>
   <li>Some functions are not in the table as they stand. Rewrite them first.</li>
   <li>If you are asked for a primitive of (<i>ax</i> + <i>b</i>)/(<i>cx</i> + <i>d</i>): <b>Step 1:</b> write the top as a number times the bottom, plus a number <i>k</i>. <b>Step 2:</b> split the fraction into a number plus <i>k</i>/(<i>cx</i> + <i>d</i>). <b>Step 3:</b> use the table: the second part gives a logarithm, divided by <i>c</i>.</li>
@@ -134,9 +154,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Velocity and position from acceleration", syllabus="5p.s7.AN04", checks=("velocity_from_a",),
-               graph=("explorer", "motion", "s7_m5_i1"),
-               caption="Change the acceleration <i>a</i> and the starting velocity <i>v</i>(0), then move <i>t</i>. The readout finds <i>v</i>(<i>t</i>) and <i>s</i>(<i>t</i>) with <i>s</i>(0) = 0, and the time when the object is at rest. On the graph of <i>v</i>, the position <i>s</i>(<i>t</i>) is the shaded area, where area below the <i>t</i>-axis counts as negative (see the lesson on the definite integral).") %}
+{% call S.idea(6, "Velocity and position from acceleration", syllabus="5p.s7.AN04", checks=("velocity_from_a",)) %}
+  <div class="s67-why" data-origin="added"><p>Often only the acceleration of an object is known. Each primitive undoes one derivative, so two primitives in a row lead back to the position.</p></div>
+  {{ S.graph("explorer", "motion", "s7_m5_i1", "Change the acceleration <i>a</i> and the starting velocity <i>v</i>(0), then move <i>t</i>. The readout finds <i>v</i>(<i>t</i>) and <i>s</i>(<i>t</i>) with <i>s</i>(0) = 0, and the time when the object is at rest. On the graph of <i>v</i>, the position <i>s</i>(<i>t</i>) is the shaded area, where area below the <i>t</i>-axis counts as negative (see the lesson on the definite integral).") }}
   <ul>
   <li>The velocity is the derivative of the position, and the acceleration is the derivative of the velocity.</li>
   <li>To go back, use primitives: the velocity is a primitive of the acceleration, and the position is a primitive of the velocity.</li>

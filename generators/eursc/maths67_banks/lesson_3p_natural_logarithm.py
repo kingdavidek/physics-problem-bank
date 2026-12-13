@@ -4,6 +4,14 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '3p_natural_logarithm'
 
 ITEMS = (
+    # section 1, added 2026-12-08 (what ln x is)
+    mcq('ln_meaning', 'foundational', r'\(\ln x = 2.5\). What is \(x\)?',
+        (r'\(2.5e\)', r'\(e^{2.5}\)', r'\(\ln 2.5\)', r'\(2.5^{e}\)'), 1,
+        r'\(\ln x\) is the power of e that gives \(x\), so \(x = e^{2.5}\approx 12.2\).',
+        notes={0: 'ln x = 2.5 means that x is e to the power 2.5, not 2.5 times e.', 2: 'Use e to undo ln: x = e^2.5.',
+               3: 'The base is e and the power is 2.5, not the other way round.'},
+        truth='solve(Eq(log(x), Rational(5, 2)), x)[0]',
+        values=('Rational(5, 2)*exp(1)', 'exp(Rational(5, 2))', 'log(Rational(5, 2))', 'Rational(5, 2)**exp(1)'), quick=True),
     mcq('ln_exact', 'foundational', r'Give the exact value of \(\ln\dfrac{1}{e^3}\).',
         (r'\(3\)', r'\(-3\)', r'\(\tfrac{1}{3}\)', r'\(-\tfrac{1}{3}\)'), 1,
         r'\(\dfrac{1}{e^3} = e^{-3}\), and \(\ln(e^x) = x\), so the value is \(-3\).',

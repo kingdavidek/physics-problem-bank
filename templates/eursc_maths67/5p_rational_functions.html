@@ -1,5 +1,6 @@
 {#- 5p_rational_functions: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F7_Rational_Functions_Inequalities_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson">
 
-{{ S.hero("How to find the domain, the asymptotes and the intercepts of a rational function, where two graphs meet and which one is higher, how to solve inequalities with a fraction using a sign table, and how to draw a table of variations.") }}
+{{ S.hero("A rational function is a fraction whose top and bottom are polynomials, such as (2<i>x</i> + 1)/(<i>x</i> − 3). This lesson finds its domain, asymptotes and intercepts, finds where two graphs meet and which one is above, solves inequalities with a sign table, and draws tables of variations.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Rational functions y = (ax + b)/(cx + d): domain, asymptotes and intercepts", syllabus="5p.s6.AN08 5p.s6.AN17 5p.s6.AN04", checks=("rational_features",),
-               graph=("explorer", "rational", "s6_m5_f7"),
-               caption="Change <i>a</i>, <i>b</i>, <i>c</i> and <i>d</i> and watch the dashed asymptotes move. The readout works out the domain, the asymptotes and the intercepts from the numbers.", open=True) %}
+{% call S.idea(1, "Rational functions y = (ax + b)/(cx + d): domain, asymptotes and intercepts", syllabus="5p.s6.AN08 5p.s6.AN17 5p.s6.AN04", checks=("rational_features",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last lesson you drew \(\frac{ax+b}{cx+d}\) as a moved and stretched \(\frac{1}{x}\). The main features of such a graph can also be read straight from the formula.</p></div>
+  {{ S.graph("explorer", "rational", "s6_m5_f7", "Change <i>a</i>, <i>b</i>, <i>c</i> and <i>d</i> and watch the dashed asymptotes move. The readout works out the domain, the asymptotes and the intercepts from the numbers.") }}
   <p>If you are asked about the graph of a rational function <span style="white-space:nowrap">f(x) = (ax + b)/(cx + d)</span>:</p>
   <ul>
   <li><b>Step 1:</b> find the x-value where the denominator is 0. The domain is every x except this value.</li>
@@ -38,9 +39,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Where two graphs meet, and solving f(x) > g(x)", syllabus="5p.s6.AN04", checks=("meet_inequality",),
-               graph=("explorer", "meet", "s6_m5_f7"),
-               caption="The line is <i>g</i>(<i>x</i>) = <i>x</i> + <i>p</i>. Choose an inequality and move <i>x</i>: the gap between the graphs is green where the inequality is true and orange where it is false. The thick bar on the <i>x</i>-axis is the solution.") %}
+{% call S.idea(2, "Where two graphs meet, and solving f(x) > g(x)", syllabus="5p.s6.AN04", checks=("meet_inequality",)) %}
+  <div class="s67-why" data-origin="added"><p>Many questions compare two quantities: when one equals the other, and when one is larger.</p></div>
+  {{ S.graph("explorer", "meet", "s6_m5_f7", "The line is <i>g</i>(<i>x</i>) = <i>x</i> + <i>p</i>. Choose an inequality and move <i>x</i>: the gap between the graphs is green where the inequality is true and orange where it is false. The thick bar on the <i>x</i>-axis is the solution.") }}
   <p>If you are asked where the graphs of f and g meet:</p>
   <ul>
   <li><b>Step 1:</b> set f(x) = g(x) and get 0 on one side. <b>Step 2:</b> solve the equation (factorise, or use the quadratic formula).</li>
@@ -71,9 +72,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Solving inequalities with a fraction: the sign table", syllabus="5p.s6.AN04", checks=("fraction_inequality",),
-               graph=("explorer", "signtab", "s6_m5_f7"),
-               caption="Solve (<i>x</i> + <i>p</i>)/(<i>x</i> + <i>q</i>) compared with <i>k</i>: change <i>p</i>, <i>q</i> and <i>k</i> and choose the inequality. The graph shows the one-fraction form, green where it has the sign you need; the thick bar is the solution.") %}
+{% call S.idea(3, "Solving inequalities with a fraction: the sign table", syllabus="5p.s6.AN04", checks=("fraction_inequality",)) %}
+  <div class="s67-why" data-origin="added"><p>Multiplying both sides of an inequality by an expression in <i>x</i> is risky, because its sign is not known. A sign table avoids this.</p></div>
+  {{ S.graph("explorer", "signtab", "s6_m5_f7", "Solve (<i>x</i> + <i>p</i>)/(<i>x</i> + <i>q</i>) compared with <i>k</i>: change <i>p</i>, <i>q</i> and <i>k</i> and choose the inequality. The graph shows the one-fraction form, green where it has the sign you need; the thick bar is the solution.") }}
   <p>If you are asked to solve an inequality with x in the denominator:</p>
   <ul>
   <li><b>Step 1:</b> get 0 on one side.</li>
@@ -105,9 +106,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Tables of variations: where a function increases and decreases", syllabus="5p.s6.AN17 5p.s6.AN08", checks=("variation",),
-               graph=("explorer", "vary", "s6_m5_f7"),
-               caption="Choose a type of function and change <i>h</i>, <i>k</i> and <i>a</i> (or <i>m</i>). The graph is green where it increases and orange where it decreases; the readout gives the table of variations.") %}
+{% call S.idea(4, "Tables of variations: where a function increases and decreases", syllabus="5p.s6.AN17 5p.s6.AN08", checks=("variation",)) %}
+  <div class="s67-why" data-origin="added"><p>A table of variations sums up the shape of a graph in two rows, and it is the usual way to describe a function in an exam.</p></div>
+  {{ S.graph("explorer", "vary", "s6_m5_f7", "Choose a type of function and change <i>h</i>, <i>k</i> and <i>a</i> (or <i>m</i>). The graph is green where it increases and orange where it decreases; the readout gives the table of variations.") }}
   <ul>
   <li>A <b>table of variations</b> shows, from left to right, where a function increases (↗) and where it decreases (↘).</li>
   <li>In the top row, write the important x-values: the ends of the domain, the vertex, and any vertical asymptote. In the bottom row, write the arrows and the values of f at these x-values.</li>

@@ -1,5 +1,6 @@
 {#- 5p_integration_techniques: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_I3_Substitution_Parts_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-amber s67-alt-blue">
 
-{{ S.hero("Two techniques that extend the table of primitives: substitution, the chain rule in reverse, and integration by parts, the product rule in reverse.") }}
+{{ S.hero("Many functions are not in the table of primitives. This lesson integrates them with two techniques: substitution, which reverses the chain rule, and integration by parts, which reverses the product rule.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Integration by substitution", syllabus="5p.s7.AN06", checks=("substitution_bounds",),
-               graph=("explorer", "subst", "s7_m5_i3"),
-               caption="Choose a function and move <i>a</i> and <i>b</i>. The orange area (in <i>x</i>, from <i>a</i> to <i>b</i>) and the blue area (in <i>u</i>, between the new bounds) are always equal, so you can work in <i>u</i> with the new bounds and never go back to <i>x</i>.", open=True) %}
+{% call S.idea(1, "Integration by substitution", syllabus="5p.s7.AN06", checks=("substitution_bounds",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the lesson on primitives you spotted <i>u</i>′ times a function of <i>u</i>. Substitution does the same in writing: it renames the inside expression <i>u</i>, so that the integral becomes one that the table knows.</p></div>
+  {{ S.graph("explorer", "subst", "s7_m5_i3", "Choose a function and move <i>a</i> and <i>b</i>. The orange area (in <i>x</i>, from <i>a</i> to <i>b</i>) and the blue area (in <i>u</i>, between the new bounds) are always equal, so you can work in <i>u</i> with the new bounds and never go back to <i>x</i>.") }}
   <ul>
   <li>Use substitution when the function you integrate contains an expression and a multiple of its derivative. For example, in <span class="s67-nw"><i>x</i>²(<i>x</i>³ + 1)²</span> the derivative of <i>x</i>³ + 1 is 3<i>x</i>². In the exam you are usually given the substitution.</li>
   <li>The bounds of an integral (its ends, in the lesson on the definite integral) are the numbers at the bottom and the top of the integral sign: you integrate from <i>x</i> = <i>a</i> to <i>x</i> = <i>b</i>.</li>
@@ -38,9 +39,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Substitution for x times a root: u = ax + b", syllabus="5p.s7.AN06", checks=("linear_root_sub",),
-               graph=("explorer", "rootsub", "s7_m5_i3"),
-               caption="Choose <i>a</i> and move the upper bound <i>b</i> of the integral of <span class=\"s67-nw\"><i>x</i>√(<i>ax</i> + 1)</span> from 0 to <i>b</i>. The readout rewrites the integral in <i>u</i> = <i>ax</i> + 1, splits it into powers of <i>u</i> and gives its value, the shaded area.") %}
+{% call S.idea(2, "Substitution for x times a root: u = ax + b", syllabus="5p.s7.AN06", checks=("linear_root_sub",)) %}
+  <div class="s67-why" data-origin="added"><p>In <span class="s67-nw"><i>x</i>√(<i>x</i> + 1)</span> the <i>x</i> outside the root is not the derivative of the inside, so the reverse chain rule fails. Writing everything in <span class="s67-nw"><i>u</i> = <i>x</i> + 1</span> turns the product into a sum of powers of <i>u</i>.</p></div>
+  {{ S.graph("explorer", "rootsub", "s7_m5_i3", "Choose <i>a</i> and move the upper bound <i>b</i> of the integral of <span class=\"s67-nw\"><i>x</i>√(<i>ax</i> + 1)</span> from 0 to <i>b</i>. The readout rewrites the integral in <i>u</i> = <i>ax</i> + 1, splits it into powers of <i>u</i> and gives its value, the shaded area.") }}
   <ul>
   <li>Use this when the function you integrate is <i>x</i> times a root (or a power) of a linear expression <i>ax</i> + <i>b</i>, for example <span class="s67-nw"><i>x</i>√(<i>x</i> + 1)</span>. Put <i>u</i> = <i>ax</i> + <i>b</i>.</li>
   <li><b>Step 1:</b> write <i>x</i> and d<i>x</i> in terms of <i>u</i> (box). <b>Step 2:</b> change the bounds. <b>Step 3:</b> multiply out, so that you have a sum of powers of <i>u</i>. <b>Step 4:</b> integrate each power with the power rule.</li>
@@ -64,9 +65,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Integration by parts", syllabus="5p.s7.AN06", checks=("by_parts",),
-               graph=("explorer", "parts", "s7_m5_i3"),
-               caption="Choose a product and move <i>b</i>. The readout splits the integral from 0 to <i>b</i> into the [<i>uv</i>] part and the new integral; together they give the shaded area. Area below the <i>x</i>-axis counts as negative.") %}
+{% call S.idea(3, "Integration by parts", syllabus="5p.s7.AN06", checks=("by_parts",)) %}
+  <div class="s67-why" data-origin="added"><p>The product rule says <span class="s67-nw">(<i>uv</i>)′ = <i>u</i>′<i>v</i> + <i>uv</i>′</span>. Integrating both sides moves the derivative from one factor to the other, which helps when the new integral is simpler.</p></div>
+  {{ S.graph("explorer", "parts", "s7_m5_i3", "Choose a product and move <i>b</i>. The readout splits the integral from 0 to <i>b</i> into the [<i>uv</i>] part and the new integral; together they give the shaded area. Area below the <i>x</i>-axis counts as negative.") }}
   <ul>
   <li>Use integration by parts when the function you integrate is a product, such as <i>x</i> e<sup><i>x</i></sup> or <i>x</i> sin <i>x</i>, and substitution does not help.</li>
   <li><b>Step 1:</b> choose <i>u</i>, the factor that becomes simpler when you differentiate it: a polynomial, or ln <i>x</i>. The other factor is <i>v</i>′; it must be easy to integrate, for example e<sup><i>ax</i></sup>, sin(<i>ax</i>), cos(<i>ax</i>) or a power of <i>x</i>. <b>Step 2:</b> find <i>u</i>′ and <i>v</i>. <b>Step 3:</b> put them into the formula, then work out the new integral.</li>
@@ -90,9 +91,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Integrals with ln x: integration by parts with u = ln x", syllabus="5p.s7.AN06", checks=("parts_ln",),
-               graph=("explorer", "lnparts", "s7_m5_i3"),
-               caption="Choose ln <i>x</i> or <i>x</i> ln <i>x</i> and move the upper bound <i>b</i>. The readout uses integration by parts with <i>u</i> = ln <i>x</i> and gives the shaded area from 1 to <i>b</i>.") %}
+{% call S.idea(4, "Integrals with ln x: integration by parts with u = ln x", syllabus="5p.s7.AN06", checks=("parts_ln",)) %}
+  <div class="s67-why" data-origin="added"><p>A product such as <i>x</i> ln <i>x</i> cannot be integrated with the methods met so far. Integration by parts trades it for a simpler integral.</p></div>
+  {{ S.graph("explorer", "lnparts", "s7_m5_i3", "Choose ln <i>x</i> or <i>x</i> ln <i>x</i> and move the upper bound <i>b</i>. The readout uses integration by parts with <i>u</i> = ln <i>x</i> and gives the shaded area from 1 to <i>b</i>.") }}
   <ul>
   <li>If the function you integrate is ln <i>x</i> times a power of <i>x</i>, such as <i>x</i> ln <i>x</i>, <i>x</i>² ln <i>x</i> or ln <i>x</i> divided by <i>x</i>², use integration by parts with <i>u</i> = ln <i>x</i>. ln <i>x</i> is easy to differentiate, but you cannot integrate it directly.</li>
   <li><b>Step 1:</b> <i>u</i> = ln <i>x</i>, so <i>u</i>′ = 1/<i>x</i>. <b>Step 2:</b> <i>v</i>′ is the power of <i>x</i>; integrate it to get <i>v</i>. <b>Step 3:</b> in the new integral the ln <i>x</i> has gone, so only a power of <i>x</i> is left to integrate.</li>
@@ -116,9 +117,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Linear over linear: a linear expression divided by a linear expression", syllabus="5p.s7.AN06", checks=("linear_fraction_integral",),
-               graph=("explorer", "linlin", "s7_m5_i3"),
-               caption="Move <i>p</i>, <i>q</i> and the upper bound <i>b</i> of the integral of <span class=\"s67-nw\">(<i>px</i> + <i>q</i>)/(<i>x</i> + 2)</span> from 0 to <i>b</i>. The readout rewrites the fraction as <span class=\"s67-nw\"><i>p</i> + <i>k</i>/(<i>x</i> + 2)</span>, then integrates. The dashed lines are the asymptotes <i>x</i> = −2 and <i>y</i> = <i>p</i>.") %}
+{% call S.idea(5, "Linear over linear: a linear expression divided by a linear expression", syllabus="5p.s7.AN06", checks=("linear_fraction_integral",)) %}
+  <div class="s67-why" data-origin="added"><p>Dividing one linear expression by another is like dividing two numbers: you get a whole part and a remainder over the bottom, and each part has a primitive in the table.</p></div>
+  {{ S.graph("explorer", "linlin", "s7_m5_i3", "Move <i>p</i>, <i>q</i> and the upper bound <i>b</i> of the integral of <span class=\"s67-nw\">(<i>px</i> + <i>q</i>)/(<i>x</i> + 2)</span> from 0 to <i>b</i>. The readout rewrites the fraction as <span class=\"s67-nw\"><i>p</i> + <i>k</i>/(<i>x</i> + 2)</span>, then integrates. The dashed lines are the asymptotes <i>x</i> = −2 and <i>y</i> = <i>p</i>.") }}
   <ul>
   <li>If the function you integrate is a linear expression divided by a linear expression, such as <span class="s67-nw">(2<i>x</i> + 3)/(<i>x</i> + 2)</span>, rewrite it before you integrate (see also the lesson on primitives). There is no quotient rule for primitives.</li>
   <li><b>Step 1:</b> write the top as a multiple of the bottom plus a number <i>k</i>. <b>Step 2:</b> divide each part by the bottom. <b>Step 3:</b> integrate each part: a number divided by the bottom gives a ln (box).</li>
@@ -141,6 +142,7 @@
 
 {#- sheet key idea 6 -#}
 {% call S.idea(6, "Which method? Choosing how to start", syllabus="5p.s7.AN06", checks=("choose_method",)) %}
+  <div class="s67-why" data-origin="added"><p>Each technique fits one shape of function. Recognising the shape is most of the work.</p></div>
   <p>If you are given a substitution, or told to use integration by parts, do that. Otherwise, look at the function you integrate and find it in this table.</p>
   <div class="s67-tblwrap">
   <table class="s67-data s67-guide" style="width:100%"><tbody>

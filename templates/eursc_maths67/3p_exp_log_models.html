@@ -1,5 +1,6 @@
 {#- 3p_exp_log_models: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_F4_Exp_Log_Models_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-blue">
 
-{{ S.hero("Using eˣ and ln x as models: moving and stretching their graphs, growth and decay, percentage growth and depreciation, and answering questions with the GDC.") }}
+{{ S.hero("Real data are modelled with eˣ and ln x, moved and stretched to fit. This lesson writes growth, decay and percentage models, answers questions with them on the GDC, and looks at what they do in the long run.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Moving and stretching the graphs: y = k·e^(a(x + b)) and y = k·ln(a(x + b))", syllabus="3p.s7.AN05", checks=("ln_domain",),
-               graph=("explorer", "transform", "s7_m3_f4"),
-               caption="Choose e<sup><i>x</i></sup> or ln <i>x</i>, then move one slider at a time. Watch which way the graph moves or stretches, and follow the orange point.", open=True) %}
+{% call S.idea(1, "Moving and stretching the graphs: y = k·e^(a(x + b)) and y = k·ln(a(x + b))", syllabus="3p.s7.AN05", checks=("ln_domain",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In the last two lessons you met e<sup>x</sup> and ln <i>x</i>. Data rarely follow them exactly: a model may start higher, grow faster or be shifted in time, so the basic graphs are moved and stretched to fit.</p></div>
+  {{ S.graph("explorer", "transform", "s7_m3_f4", "Choose e<sup><i>x</i></sup> or ln <i>x</i>, then move one slider at a time. Watch which way the graph moves or stretches, and follow the orange point.") }}
   <ul>
   <li>Each of the numbers <i>k</i>, <i>a</i> and <i>b</i> in the box changes the graph of e<sup><i>x</i></sup> or ln <i>x</i> in one way.</li>
   <li>Start from e<sup><i>x</i></sup> or ln <i>x</i> and apply them in this order: first <i>a</i>, then <i>b</i>, then <i>k</i>.</li>
@@ -36,9 +37,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Growth and decay: y = K·eᵃᵗ", syllabus="3p.s7.AN06", checks=("half_life",),
-               graph=("explorer", "growth", "s7_m3_f4"),
-               caption="Change <i>K</i> and <i>a</i>, then move <i>t</i>. The orange points mark the doubling times or half-lives: each step takes the same time, whatever the start.") %}
+{% call S.idea(2, "Growth and decay: y = K·eᵃᵗ", syllabus="3p.s7.AN06", checks=("half_life",)) %}
+  <div class="s67-why" data-origin="added"><p>Writing every exponential model in the same form <i>K</i>·e<sup><i>at</i></sup> means that the same few questions, about the start, the speed and the doubling time, are always answered in the same way.</p></div>
+  {{ S.graph("explorer", "growth", "s7_m3_f4", "Change <i>K</i> and <i>a</i>, then move <i>t</i>. The orange points mark the doubling times or half-lives: each step takes the same time, whatever the start.") }}
   <ul>
   <li>Use this model when a quantity is multiplied by the same number in each unit of time (each hour, day or year).</li>
   <li><i>K</i> is the starting value: the value at <i>t</i> = 0.</li>
@@ -61,9 +62,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Percentage growth and depreciation: y = C·Aᵗ", syllabus="3p.s7.AN06", checks=("depreciation",),
-               graph=("explorer", "percent", "s7_m3_f4"),
-               caption="Choose growth or depreciation, then change <i>C</i> and <i>r</i>. The dots show the value at each whole year, and the readout also gives <i>a</i> = ln <i>A</i>.") %}
+{% call S.idea(3, "Percentage growth and depreciation: y = C·Aᵗ", syllabus="3p.s7.AN06", checks=("depreciation",)) %}
+  <div class="s67-why" data-origin="added"><p>Interest on savings and the loss in value of a car are given as a percentage per year, so their models are written with that percentage directly.</p></div>
+  {{ S.graph("explorer", "percent", "s7_m3_f4", "Choose growth or depreciation, then change <i>C</i> and <i>r</i>. The dots show the value at each whole year, and the readout also gives <i>a</i> = ln <i>A</i>.") }}
   <ul>
   <li>If a value grows by the same percentage <i>r</i> every year (for example interest paid once a year), multiply by 1 + <i>r</i> each year. Write <i>r</i> as a decimal: 3 % is 0.03.</li>
   <li>If it loses the same percentage <i>r</i> every year (depreciation), multiply by 1 − <i>r</i> each year.</li>
@@ -85,9 +86,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Answering questions with a model", syllabus="3p.s7.AN07 3p.s7.AN06", checks=("gdc_reach",),
-               graph=("explorer", "intersect", "s7_m3_f4"),
-               caption="Change <i>K</i>, <i>a</i> and the level <i>c</i>. The orange point is where the curve meets the line <i>y</i> = <i>c</i>: this is what intersect on the GDC finds.") %}
+{% call S.idea(4, "Answering questions with a model", syllabus="3p.s7.AN07 3p.s7.AN06", checks=("gdc_reach",)) %}
+  <div class="s67-why" data-origin="added"><p>A model is only useful when it answers the question asked, and most questions ask for one of a few things.</p></div>
+  {{ S.graph("explorer", "intersect", "s7_m3_f4", "Change <i>K</i>, <i>a</i> and the level <i>c</i>. The orange point is where the curve meets the line <i>y</i> = <i>c</i>: this is what intersect on the GDC finds.") }}
   <p>In a word problem, if you are asked to:</p>
   <ul>
   <li>find the value at a given time, put that time into the model;</li>
@@ -119,6 +120,7 @@
 
 {#- added (syllabus 3p.s7.AN06 and AN08, not on the sheet) -#}
 {% call S.idea(5, "In the long run: levelling off, logistic growth and log scales", syllabus="3p.s7.AN06 3p.s7.AN08", checks=("logistic_limit",), origin="added") %}
+  <div class="s67-why" data-origin="added"><p>Predictions far into the future need to know what a model does for large <i>t</i>. Models that agree at first can then behave very differently.</p></div>
   <ul>
   <li>For large <i>t</i>, <span class="s67-nw">\(K\,e^{at}\)</span> grows without limit if <span class="s67-nw">\(a>0\),</span> and gets closer and closer to 0 if <span class="s67-nw">\(a&lt;0\).</span> A model <span class="s67-nw">\(C+K\,e^{-at}\)</span> (with <span class="s67-nw">\(a>0\))</span> levels off at <i>C</i>: a cup of tea at <span class="s67-nw">\(T(t) = 20+60e^{-0.05t}\)</span> °C cools towards the room temperature, 20 °C.</li>
   <li>Exponential growth cannot last: food or space runs out. A <b>logistic</b> model <span class="s67-nw">\(N(t) = \dfrac{L}{1+c\,e^{-at}}\)</span> grows almost exponentially at first, then more and more slowly, and levels off at <i>L</i>, the <b>carrying capacity</b>.</li>

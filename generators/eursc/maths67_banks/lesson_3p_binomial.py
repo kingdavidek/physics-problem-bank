@@ -10,6 +10,14 @@ def _b(n, p, lo, hi):
 
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what a binomial distribution is)
+    mcq('binom_meaning', 'foundational', r'A coin is tossed 8 times, and \(X\) is the number of heads. Which distribution does \(X\) follow?',
+        (r'B(8, 0.5)', r'B(0.5, 8)', r'B(2, 8)', r'B(8, 4)'), 0,
+        r'There are \(n = 8\) tosses, and each gives a head with probability \(p = 0.5\): \(X\sim\) B(8, 0.5).',
+        notes={1: 'The number of trials comes first: B(n, p).',
+               2: 'n is the number of tosses, 8, and p the probability of a head, 0.5.',
+               3: 'p is a probability between 0 and 1, here 0.5, not the expected number of heads.'},
+        truth=None, by_hand='n = 8 tosses, p = 0.5 for a head.', quick=True),
     mcq('formula_one_success', 'foundational', r'\(X \sim B(5,\,0.2)\). Find \(P(X = 1)\).',
         (r'\(0.08192\)', r'\(0.4096\)', r'\(0.2\)', r'\(0.8\)'), 1,
         r'\(\binom{5}{1} \times 0.2 \times 0.8^4 = 5 \times 0.2 \times 0.4096 = 0.4096\).',

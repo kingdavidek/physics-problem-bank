@@ -5,6 +5,13 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '3p_integration'
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what a primitive is)
+    mcq('prim_meaning', 'foundational', r'Which function is a primitive of \(f(x) = 5x^4\)?',
+        (r'\(20x^3\)', r'\(5x^5\)', r'\(x^5\)', r'\(\frac{x^5}{5}\)'), 2,
+        r"\((x^5)' = 5x^4\), so \(x^5\) is a primitive of \(5x^4\).",
+        notes={0: 'That is the derivative of 5x⁴, not a primitive: a primitive goes backwards.',
+               1: 'Check by differentiating: (5x⁵)′ = 25x⁴, not 5x⁴.', 3: '(x⁵/5)′ = x⁴: you need five times as much, x⁵.'},
+        truth='integrate(5*x**4, x)', values=('20*x**3', '5*x**5', 'x**5', 'x**5/5'), wrong={0: 'diff(5*x**4, x)'}, quick=True),
     mcq('prim_check', 'foundational', r'Which function is a primitive of \(f(x) = 4x^3-2x\)?',
         (r'\(12x^2-2\)', r'\(x^4-x^2+7\)', r'\(x^4-2x^2\)', r'\(4x^4-2x^2\)'), 1,
         r'\((x^4-x^2+7)^{\prime} = 4x^3-2x\). The + 7 is one value of the constant \(C\).',

@@ -6,6 +6,13 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_vector_product'
 
 ITEMS = (
+    # section 1, added 2026-12-08 (what the vector product is)
+    mcq('cross_length', 'foundational', r'\(|\vec u| = 2\), \(|\vec v| = 5\) and the angle between them is 90°. What is \(|\vec u\times\vec v|\)?',
+        (r'\(0\)', r'\(7\)', r'\(10\)', r'\(\sqrt{29}\)'), 2,
+        r'\(|\vec u\times\vec v| = |\vec u|\,|\vec v|\sin\theta = 2\times 5\times\sin 90^{\circ} = 10\).',
+        notes={0: 'That is the scalar product of perpendicular vectors; the length of u × v is |u||v| sin θ.',
+               1: 'Multiply the lengths, do not add them.', 3: 'That is the length of u + v; the length of u × v is |u||v| sin θ.'},
+        truth='2*5*sin(pi/2)', values=('0', '7', '10', 'sqrt(29)'), wrong={1: '2 + 5', 3: 'sqrt(2**2 + 5**2)'}, quick=True),
     mcq('cross_compute', 'foundational', r'Calculate \(\begin{pmatrix}1\\2\\0\end{pmatrix}\times\begin{pmatrix}0\\1\\3\end{pmatrix}\).',
         (r'\(\begin{pmatrix}6\\-3\\1\end{pmatrix}\)', r'\(\begin{pmatrix}6\\3\\1\end{pmatrix}\)', r'\(\begin{pmatrix}0\\2\\0\end{pmatrix}\)', r'\(\begin{pmatrix}-6\\3\\-1\end{pmatrix}\)'), 0,
         r'\(\begin{pmatrix}2\cdot 3-0\cdot 1\\0\cdot 0-1\cdot 3\\1\cdot 1-2\cdot 0\end{pmatrix} = \begin{pmatrix}6\\-3\\1\end{pmatrix}\). Check: \(6-6+0 = 0\) and \(0-3+3 = 0\).',

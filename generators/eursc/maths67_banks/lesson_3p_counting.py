@@ -4,6 +4,14 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '3p_counting'
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what a counting problem is)
+    mcq('count_list', 'foundational', r'In how many ways can 3 friends, Ana, Ben and Cleo, stand in a row?',
+        (r'\(3\)', r'\(6\)', r'\(9\)', r'\(27\)'), 1,
+        r'Listed in order: ABC, ACB, BAC, BCA, CAB, CBA (with their first letters), so 6 ways.',
+        notes={0: 'Each friend can stand first, but for each first friend there are 2 orders of the other two.',
+               2: '3 × 3 counts only two places, and lets a friend appear twice.',
+               3: '3³ lets a friend stand in several places at once, such as AAA.'},
+        truth='factorial(3)', values=('3', '6', '9', '27'), wrong={2: '3*3', 3: '3**3'}, quick=True),
     mcq('three_courses', 'foundational',
         r'A menu has 3 starters, 5 main courses and 2 desserts. How many meals of one starter, one main course and one dessert are there?',
         (r'\(10\)', r'\(15\)', r'\(30\)', r'\(45\)'), 2,

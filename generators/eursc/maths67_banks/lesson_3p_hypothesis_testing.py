@@ -10,6 +10,14 @@ def _b(n, p, lo, hi):
 
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what a hypothesis test is)
+    mcq('test_idea', 'foundational', r'A coin is claimed to be fair. Which result from 20 tosses gives the strongest evidence against the claim?',
+        (r'10 heads', r'12 heads', r'17 heads', r'11 heads'), 2,
+        r'A fair coin is expected to give about 10 heads in 20 tosses. 17 heads is the result furthest from this, and the least likely for a fair coin.',
+        notes={0: '10 heads is exactly what a fair coin is expected to give.',
+               1: '12 heads is close to 10: a fair coin often gives it.',
+               3: '11 heads is close to 10: a fair coin often gives it.'},
+        truth=None, by_hand='The result furthest from the expected 10 heads is the least likely for a fair coin.', quick=True),
     mcq('hypotheses_words', 'foundational', r'A firm says 15 % of its parcels arrive late. A customer thinks it is more. Which hypotheses are right?',
         (r'\(H_0:p = 0.15\), \(H_1:p>0.15\), one-tailed', r'\(H_0:p = 0.15\), \(H_1:p\ne 0.15\), two-tailed', r'\(H_0:p>0.15\), \(H_1:p = 0.15\)',
          r'\(H_0:p = 0.15\), \(H_1:p&lt;0.15\), one-tailed'), 0,

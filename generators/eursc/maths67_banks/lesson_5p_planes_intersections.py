@@ -6,6 +6,13 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_planes_intersections'
 
 ITEMS = (
+    # section 1, added 2026-12-08 (what a plane in space is)
+    mcq('plane_equation', 'foundational', r'Which equation describes the horizontal plane through the point \((4,\,-2,\,3)\)?',
+        (r'\(x+y+z = 5\)', r'\(z = 3\)', r'\(z = 0\)', r'\(x = 4\)'), 1,
+        r'A horizontal plane has the same height \(z\) everywhere; the point is at height 3, so the plane is \(z = 3\).',
+        notes={0: 'This plane holds the point, but it is not horizontal: a horizontal plane has only z in its equation.',
+               2: 'That is the xy-plane, at height 0; the point is at height 3.', 3: 'x = 4 is a vertical plane.'},
+        truth=None, by_hand='Reading a plane: a horizontal plane is z = constant, here the height 3 of the point.', quick=True),
     mcq('plane_param', 'foundational', r'The plane through A(1, 0, 0), B(0, 1, 0) and C(0, 0, 1) is written \(\vec r = \overrightarrow{OA}+s\,\vec u+t\,\vec v\). Which can be \(\vec u\) and \(\vec v\)?',
         (r'\(\begin{pmatrix}0\\1\\0\end{pmatrix}\) and \(\begin{pmatrix}0\\0\\1\end{pmatrix}\)', r'\(\begin{pmatrix}-1\\1\\0\end{pmatrix}\) and \(\begin{pmatrix}1\\-1\\0\end{pmatrix}\)', r'\(\begin{pmatrix}-1\\1\\0\end{pmatrix}\) and \(\begin{pmatrix}-1\\0\\1\end{pmatrix}\)', r'\(\begin{pmatrix}1\\0\\0\end{pmatrix}\) and \(\begin{pmatrix}0\\1\\0\end{pmatrix}\)'), 2,
         r'The two directions \(\overrightarrow{AB} = \begin{pmatrix}-1\\1\\0\end{pmatrix}\) and \(\overrightarrow{AC} = \begin{pmatrix}-1\\0\\1\end{pmatrix}\).',

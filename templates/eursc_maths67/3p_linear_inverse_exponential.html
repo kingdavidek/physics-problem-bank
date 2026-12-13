@@ -1,5 +1,6 @@
 {#- 3p_linear_inverse_exponential: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M3_F3_Linear_Inverse_Exponential_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-green s67-alt-violet">
 
-{{ S.hero("The other S5 models, revisited: linear (add the same amount each step), inverse proportionality (x·y stays the same) and exponential (multiply by the same number each step), how to use them and how to tell them apart.") }}
+{{ S.hero("Three models from S5 come back in S6: linear (add the same amount each step), inverse proportional (the product x·y stays the same) and exponential (multiply by the same factor each step). This lesson finds, uses and compares them, and tests which one fits a table.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Linear models: finding and using y = mx + p", syllabus="3p.s6.AN04", checks=("line_two_points",),
-               graph=("explorer", "linear", "s6_m3_f3"),
-               caption="Change the slope <i>m</i> and the <i>y</i>-intercept <i>p</i>. Each step of 1 in <i>x</i> adds the same amount <i>m</i>, so the graph is a straight line through (0, <i>p</i>).", open=True) %}
+{% call S.idea(1, "Linear models: finding and using y = mx + p", syllabus="3p.s6.AN04", checks=("line_two_points",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>The models of S5 come back in S6. The simplest describes costs such as a taxi fare: a fixed charge plus a price per kilometre.</p></div>
+  {{ S.graph("explorer", "linear", "s6_m3_f3", "Change the slope <i>m</i> and the <i>y</i>-intercept <i>p</i>. Each step of 1 in <i>x</i> adds the same amount <i>m</i>, so the graph is a straight line through (0, <i>p</i>).") }}
   <ul>
   <li>A <b>linear model</b> changes by the <b>same amount</b> for each step of 1 in <i>x</i>. Its graph is a straight line.</li>
   <li><i>m</i> is the <b>slope</b> (also called the gradient): the change in <i>y</i> for each extra unit of <i>x</i>. In a word problem it has units such as “€ per km”, and <i>p</i> is the starting value.</li>
@@ -40,9 +41,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Inverse proportionality: y = k/x (x·y stays the same)", syllabus="3p.s6.AN04", checks=("inverse_value",),
-               graph=("explorer", "inverse", "s6_m3_f3"),
-               caption="Move the point along the curve. The rectangle changes shape, but its area <i>x</i>·<i>y</i> is always <i>k</i>. Doubling <i>x</i> halves <i>y</i>.") %}
+{% call S.idea(2, "Inverse proportionality: y = k/x (x·y stays the same)", syllabus="3p.s6.AN04", checks=("inverse_value",)) %}
+  <div class="s67-why" data-origin="added"><p>Some quantities shrink when others grow, such as each person’s share of a bill as more people join.</p></div>
+  {{ S.graph("explorer", "inverse", "s6_m3_f3", "Move the point along the curve. The rectangle changes shape, but its area <i>x</i>·<i>y</i> is always <i>k</i>. Doubling <i>x</i> halves <i>y</i>.") }}
   <ul>
   <li><i>y</i> is <b>inversely proportional</b> to <i>x</i> when the <b>product</b> <i>x</i>·<i>y</i> always has the same value <i>k</i>.</li>
   <li>Doubling <i>x</i> halves <i>y</i>; multiplying <i>x</i> by 3 divides <i>y</i> by 3.</li>
@@ -67,9 +68,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Exponential models: y = a·bˣ from a percentage or two points", syllabus="3p.s6.AN04", checks=("decay_factor",),
-               graph=("explorer", "expo", "s6_m3_f3"),
-               caption="Change the starting value <i>a</i> and the factor <i>b</i>. Each bar is <i>b</i> times the one before: <i>y</i> grows when <i>b</i> &gt; 1 and decreases when <i>b</i> &lt; 1.") %}
+{% call S.idea(3, "Exponential models: y = a·bˣ from a percentage or two points", syllabus="3p.s6.AN04", checks=("decay_factor",)) %}
+  <div class="s67-why" data-origin="added"><p>After <i>x</i> steps of the same percentage change, the starting value has been multiplied by the same number <i>x</i> times, and that is the power <i>b</i><sup><i>x</i></sup>.</p></div>
+  {{ S.graph("explorer", "expo", "s6_m3_f3", "Change the starting value <i>a</i> and the factor <i>b</i>. Each bar is <i>b</i> times the one before: <i>y</i> grows when <i>b</i> &gt; 1 and decreases when <i>b</i> &lt; 1.") }}
   <ul>
   <li>If a quantity is multiplied by the <b>same factor</b> at each step, for example when it changes by the same percentage each year, the model is <b>exponential</b>.</li>
   <li><i>a</i> is the starting value (at <span style="white-space:nowrap"><i>x</i> = 0</span>). <i>b</i> is the factor for each step of 1 in <i>x</i>: if <i>b</i> is more than 1, <i>y</i> grows; if <i>b</i> is between 0 and 1, <i>y</i> decreases (this is called decay).</li>
@@ -95,9 +96,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "Comparing linear and exponential growth", syllabus="3p.s6.AN04", checks=("linear_vs_exponential",),
-               graph=("explorer", "race", "s6_m3_f3"),
-               caption="Linear adds the same amount <i>d</i> each year, exponential the same percentage <i>r</i>. Raise <i>d</i> as much as you like: the exponential still overtakes, only later.") %}
+{% call S.idea(4, "Comparing linear and exponential growth", syllabus="3p.s6.AN04", checks=("linear_vs_exponential",)) %}
+  <div class="s67-why" data-origin="added"><p>The choice between a fixed rise and a percentage rise, for a salary or a savings plan, depends on how far ahead you look.</p></div>
+  {{ S.graph("explorer", "race", "s6_m3_f3", "Linear adds the same amount <i>d</i> each year, exponential the same percentage <i>r</i>. Raise <i>d</i> as much as you like: the exponential still overtakes, only later.") }}
   <ul>
   <li>In a linear model you add the same <b>amount</b> each year. In an exponential model you add the same <b>percentage</b>, so the amount added gets bigger every year.</li>
   <li>Exponential growth (<i>a</i> positive, <i>b</i> more than 1) always overtakes linear growth in the end, however steep the line is.</li>
@@ -126,9 +127,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "Solving exponential equations with a table or a GDC", syllabus="3p.s6.AN04", checks=("whole_steps",),
-               graph=("explorer", "solveExp", "s6_m3_f3"),
-               caption="Step through the whole hours until the curve drops below the target line, then switch to 0.1 steps or to intersect to find <i>t</i> more accurately.") %}
+{% call S.idea(5, "Solving exponential equations with a table or a GDC", syllabus="3p.s6.AN04", checks=("whole_steps",)) %}
+  <div class="s67-why" data-origin="added"><p>Exponential equations cannot be solved with the algebra of S5, yet questions such as “when does the value halve?” need their solutions.</p></div>
+  {{ S.graph("explorer", "solveExp", "s6_m3_f3", "Step through the whole hours until the curve drops below the target line, then switch to 0.1 steps or to intersect to find <i>t</i> more accurately.") }}
   <ul>
   <li>If you are asked when an exponential model reaches a value, solve the equation with a table of values or with a graph on the GDC.</li>
   <li><b>With a table:</b> Step 1: make a table with steps of 1. Step 2: find the two whole numbers between which the model passes the value. Step 3: for more accuracy, make a new table with steps of 0.1 between them.</li>
@@ -156,9 +157,9 @@
 {% endcall %}
 
 {#- sheet key idea 6 -#}
-{% call S.idea(6, "Which model? Testing a table", syllabus="3p.s6.AN04", checks=("which_model",),
-               graph=("explorer", "tables", "s6_m3_f3"),
-               caption="Choose a table and a test. The test that gives a constant row tells you the model. Table 4 has unequal steps in <i>x</i>, so only the products test works there.") %}
+{% call S.idea(6, "Which model? Testing a table", syllabus="3p.s6.AN04", checks=("which_model",)) %}
+  <div class="s67-why" data-origin="added"><p>Real data come as a table, not as a formula. The table itself shows which model fits.</p></div>
+  {{ S.graph("explorer", "tables", "s6_m3_f3", "Choose a table and a test. The test that gives a constant row tells you the model. Table 4 has unequal steps in <i>x</i>, so only the products test works there.") }}
   <p>If you are asked which model fits a table:</p>
   <ul>
   <li><b>Step 1:</b> if the steps in <i>x</i> are equal, work out the difference between each <i>y</i>-value and the next, and if needed the differences of those differences (the second differences).</li>

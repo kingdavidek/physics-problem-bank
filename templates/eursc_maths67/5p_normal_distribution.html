@@ -1,5 +1,6 @@
 {#- 5p_normal_distribution: written for Phase 5 (plan, section 20): no sheet covers these syllabus lines, so the lesson is written
-    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks. -#}
+    from the syllabus in the translated lessons' format. Quick Checks from maths67_banks.
+    2026-12-08 (plan, section 23): section 1 (what the normal distribution is) and a why-paragraph per section added; written idea 1 gave its first and third bullets to section 1. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,16 +8,37 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-violet s67-alt-teal">
 
-{{ S.hero("The normal distribution and standardisation, finding the mean or the standard deviation, the normal approximation of the binomial, the exponential distribution, and fitting a normal model to data.") }}
+{{ S.hero("The normal distribution models measurements, such as heights and masses, whose histogram is a symmetric bell. This lesson finds normal probabilities, works back to the mean or the standard deviation, approximates the binomial, meets the exponential distribution for waiting times, and fits a normal model to data.") }}
+
+{#- added 2026-12-08 (plan, section 23): what the normal distribution is; the written idea 1's first and third bullets moved here -#}
+{% call S.idea(1, "What is the normal distribution?", syllabus="5p.s7.SP10", checks=("normal_shape",), origin="added", open=True) %}
+  <div class="s67-why" data-origin="added"><p>Histograms of real measurements, such as heights or the masses of apples, often have the same shape: high in the middle and falling away evenly on both sides. One family of densities models all of them.</p></div>
+  <ul>
+  <li>Many measurements (masses, heights, errors) approximately follow a <b>normal distribution</b> <span class="s67-nw">\(N(\mu,\,\sigma^2)\):</span> a bell-shaped density, symmetric about the mean μ, with points of inflexion at <span class="s67-nw">\(\mu\pm\sigma\).</span></li>
+  <li data-origin="added">μ is the mean and σ the standard deviation, so the second number, σ², is the variance. μ places the centre of the curve and σ sets its width. A larger σ gives a wider and lower bell, since the total area stays 1.</li>
+  <li>It is so common because of the <b>central limit theorem</b>: a sum, or a mean, of many independent random variables with the same distribution is approximately normal, whatever that distribution is.</li>
+  </ul>
+  <div class="s67-key" data-origin="added">\(N(\mu,\,\sigma^2)\): centre μ, width set by σ<br>symmetric about μ; total area 1</div>
+  <div class="s67-ex" data-origin="added">
+  <p><b>Example.</b> The masses of one variety of apples follow <span class="s67-nw">\(N(150,\,20^2)\)</span> in grams. Masses near 150 g are the most likely; masses far from it, such as 90 g or 210 g, are rare.</p>
+  <p>A second variety follows <span class="s67-nw">\(N(150,\,10^2)\):</span> the same centre, but a narrower and taller bell, so its masses are closer to 150 g.</p></div>
+  <div class="s67-watch" data-origin="added"><b>Watch out:</b> a normal model only suits data whose histogram is roughly symmetric with one peak (Key idea 7).</div>
+  <div class="s67-qc" data-origin="added">
+  <p class="s67-qc-h"><b>Try it</b></p>
+  <ol>
+  <li><span class="s67-nw">\(X\sim N(50,\,4^2)\).</span> Give the mean, the standard deviation and the variance of <i>X</i>.
+  <details class="s67-ans"><summary>Answer</summary>The mean is 50, the standard deviation 4 and the variance 16.</details></li>
+  <li>The scores of two classes follow <span class="s67-nw">\(N(60,\,5^2)\)</span> and <span class="s67-nw">\(N(60,\,12^2)\).</span> Which scores are more spread out, and which curve is taller?
+  <details class="s67-ans"><summary>Answer</summary>The second class (σ = 12) has the more spread-out scores. The first curve is taller, because both total areas are 1.</details></li>
+  </ol></div>
+{% endcall %}
 
 {#- written: key idea 1 -#}
-{% call S.idea(1, "The normal distribution", syllabus="5p.s7.SP10", checks=("normal_model",), origin="written",
-               graph=("explorer", "bell", "5p_normal_distribution"),
-               caption="Change the mean and the standard deviation. The teal area, within one standard deviation of the mean, always holds about 68 % of the probability.", open=True) %}
+{% call S.idea(2, "Normal probabilities with the GDC", syllabus="5p.s7.SP10", checks=("normal_model",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>As for every continuous variable, probabilities are areas under the density. For a normal curve the GDC gives them, and three areas are worth knowing by heart.</p></div>
+  {{ S.graph("explorer", "bell", "5p_normal_distribution", "Change the mean and the standard deviation. The teal area, within one standard deviation of the mean, always holds about 68 % of the probability.") }}
   <ul>
-  <li>Many measurements (masses, heights, errors) follow a <b>normal distribution</b> <span class="s67-nw">\(N(\mu,\,\sigma^2)\):</span> a bell-shaped density, symmetric about the mean μ, with points of inflection at <span class="s67-nw">\(\mu\pm\sigma\).</span></li>
-  <li>Its density has no simple primitive: find probabilities with the GDC (the normal cumulative distribution, with a lower bound, an upper bound, μ and σ). Use the rule in the box as a check.</li>
-  <li>Why is it so common? The <b>central limit theorem</b> says that a sum, or a mean, of many independent random variables is approximately normal, whatever their own distribution.</li>
+  <li>The normal density has no simple primitive: find probabilities with the GDC (the normal cumulative distribution, with a lower bound, an upper bound, μ and σ). Use the rule in the box as a check.</li>
   </ul>
   <div class="s67-key"><span class="s67-nw">\(X\sim N(\mu,\,\sigma^2)\):</span> mean μ, standard deviation σ<br>within <span class="s67-nw">\(\mu\pm\sigma\):</span> about 68 %<br>within <span class="s67-nw">\(\mu\pm 2\sigma\):</span> about 95 %; within <span class="s67-nw">\(\mu\pm 3\sigma\):</span> about 99.7 %</div>
   <div class="s67-ex">
@@ -33,9 +55,9 @@
 {% endcall %}
 
 {#- written: key idea 2 -#}
-{% call S.idea(2, "Standardisation", syllabus="5p.s7.SP11", checks=("standardise",), origin="written",
-               graph=("explorer", "zscore", "5p_normal_distribution"),
-               caption="Choose a mass <i>x</i>: it becomes <i>z</i> = (<i>x</i> − 150)/20 on the standard normal curve, and the shaded area is the probability of a smaller mass.") %}
+{% call S.idea(3, "Standardisation", syllabus="5p.s7.SP11", checks=("standardise",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Every normal curve has its own μ and σ. Changing to one standard curve lets you compare values from different normal distributions and use a single table.</p></div>
+  {{ S.graph("explorer", "zscore", "5p_normal_distribution", "Choose a mass <i>x</i>: it becomes <i>z</i> = (<i>x</i> − 150)/20 on the standard normal curve, and the shaded area is the probability of a smaller mass.") }}
   <ul>
   <li>Every normal variable can be turned into the <b>standard normal</b> variable \(Z\sim N(0,\,1)\) (box): <i>z</i> counts how many standard deviations <i>x</i> is from the mean.</li>
   <li>Then <span class="s67-nw">\(P(X\le x) = P(Z\le z) = \Phi(z)\),</span> where Φ is the cumulative distribution function of <i>Z</i>, given by the GDC or a table.</li>
@@ -56,9 +78,9 @@
 {% endcall %}
 
 {#- written: key idea 3 -#}
-{% call S.idea(3, "Finding the mean or the standard deviation", syllabus="5p.s7.SP11", checks=("find_param",), origin="written",
-               graph=("explorer", "inverse", "5p_normal_distribution"),
-               caption="Move the mean until the shaded area beyond 60 is 0.1: the standard deviation stays 4.") %}
+{% call S.idea(4, "Finding the mean or the standard deviation", syllabus="5p.s7.SP11", checks=("find_param",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A machine filling packets can be set to a chosen mean. Choosing that mean so that only 1 % of the packets are underweight means working from a probability back to μ.</p></div>
+  {{ S.graph("explorer", "inverse", "5p_normal_distribution", "Move the mean until the shaded area beyond 60 is 0.1: the standard deviation stays 4.") }}
   <ul>
   <li>If a probability is given and μ or σ is unknown, work backwards. <b>Step 1:</b> find <i>z</i> with the inverse normal of <span class="s67-nw">\(N(0,\,1)\),</span> so that \(\Phi(z)\) is the area to the left of <i>x</i>. <b>Step 2:</b> write <span class="s67-nw">\(x = \mu+z\sigma\).</span> <b>Step 3:</b> solve for the unknown.</li>
   <li>With two conditions you get two equations: solve them as a system for μ and σ.</li>
@@ -78,9 +100,9 @@
 {% endcall %}
 
 {#- written: key idea 4 -#}
-{% call S.idea(4, "The normal approximation of the binomial", syllabus="5p.s7.SP10", checks=("normal_approx",), origin="written",
-               graph=("explorer", "binapprox", "5p_normal_distribution"),
-               caption="Change <i>n</i>, <i>p</i> and <i>k</i>: the bars are the binomial probabilities, the curve the normal approximation. Compare the two values of P(<i>X</i> ≤ <i>k</i>).") %}
+{% call S.idea(5, "The normal approximation of the binomial", syllabus="5p.s7.SP10", checks=("normal_approx",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>Binomial probabilities with a large <i>n</i>, such as at least 60 successes in 200 trials, need long sums. The right normal curve gives them in one step.</p></div>
+  {{ S.graph("explorer", "binapprox", "5p_normal_distribution", "Change <i>n</i>, <i>p</i> and <i>k</i>: the bars are the binomial probabilities, the curve the normal approximation. Compare the two values of P(<i>X</i> ≤ <i>k</i>).") }}
   <ul>
   <li>For large <i>n</i>, \(B(n,\,p)\) is close to the normal distribution with the same mean and variance (box). Use it when <span class="s67-nw">\(npq > 9\),</span> where <span class="s67-nw">\(q = 1-p\).</span></li>
   <li>The binomial takes whole values and the normal any value: a <b>continuity correction</b> replaces each whole number <i>k</i> by the interval from \(k-0.5\) to <span class="s67-nw">\(k+0.5\).</span></li>
@@ -101,9 +123,9 @@
 {% endcall %}
 
 {#- written: key idea 5 -#}
-{% call S.idea(5, "The exponential distribution", syllabus="5p.s7.SP10", checks=("exponential",), origin="written",
-               graph=("explorer", "expo", "5p_normal_distribution"),
-               caption="Change the rate and the time <i>t</i>: the shaded area is the probability of waiting longer than <i>t</i>.") %}
+{% call S.idea(6, "The exponential distribution", syllabus="5p.s7.SP10", checks=("exponential",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>A normal model suits measurements that cluster around a mean. A waiting time, such as the time until the next call, is more often short than long, so it needs a different density.</p></div>
+  {{ S.graph("explorer", "expo", "5p_normal_distribution", "Change the rate and the time <i>t</i>: the shaded area is the probability of waiting longer than <i>t</i>.") }}
   <ul>
   <li>Waiting times between random events (calls, arrivals, breakdowns) often follow an <b>exponential distribution</b> with rate \(\lambda > 0\) (box).</li>
   <li>Its cumulative distribution function gives <span class="s67-nw">\(P(X\le t) = 1-e^{-\lambda t}\),</span> so <span class="s67-nw">\(P(X > t) = e^{-\lambda t}\).</span></li>
@@ -124,9 +146,9 @@
 {% endcall %}
 
 {#- written: key idea 6 -#}
-{% call S.idea(6, "Fitting a normal model to data", syllabus="5p.s7.SP12", checks=("fit_normal",), origin="written",
-               graph=("explorer", "fitdata", "5p_normal_distribution"),
-               caption="Change the mean and the standard deviation of the curve until it fits the histogram of the 200 reaction times.") %}
+{% call S.idea(7, "Fitting a normal model to data", syllabus="5p.s7.SP12", checks=("fit_normal",), origin="written") %}
+  <div class="s67-why" data-origin="added"><p>In practice μ and σ are not given: they are estimated from data, and the data also show whether a normal model is suitable at all.</p></div>
+  {{ S.graph("explorer", "fitdata", "5p_normal_distribution", "Change the mean and the standard deviation of the curve until it fits the histogram of the 200 reaction times.") }}
   <ul>
   <li>To model data with a normal curve: <b>Step 1:</b> use technology to find the mean \(\bar x\) and the standard deviation <i>s</i> of the data. <b>Step 2:</b> check the histogram: it should be roughly symmetric and bell-shaped. <b>Step 3:</b> use \(N(\bar x,\,s^2)\) to estimate probabilities, and compare them with the data.</li>
   <li>A skewed histogram, or one with two peaks, is not well modelled by a normal curve.</li>

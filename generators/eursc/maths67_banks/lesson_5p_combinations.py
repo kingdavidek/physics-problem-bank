@@ -4,6 +4,15 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '5p_combinations'
 
 ITEMS = (
+    # section 1, added 2026-12-09 (what a combination is)
+    mcq('combo_meaning', 'foundational', r'Which choice is a combination, where the order does not matter?',
+        (r'a 4-digit PIN code', r'the first, second and third places in a race', r'a team of 5 players chosen from 12',
+         r'a president and a secretary chosen from a club'), 2,
+        r'Swapping two players gives the same team, so the order does not matter: a combination.',
+        notes={0: 'Swapping two digits gives a different code: the order matters.',
+               1: 'Swapping two runners gives a different result: the order matters.',
+               3: 'Swapping the two people swaps their jobs: the order matters.'},
+        truth=None, by_hand='The swap test: only the team stays the same when two of its members are swapped.', quick=True),
     mcq('toppings', 'foundational',
         r'A pizza takes 3 different toppings from a list of 9. How many different pizzas are possible?',
         (r'\(504\)', r'\(729\)', r'\(84\)', r'\(27\)'), 2,

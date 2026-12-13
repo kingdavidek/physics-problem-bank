@@ -1,5 +1,6 @@
 {#- 5p_functions_domain_range: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S6_M5_F1_Functions_Domain_Range_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson">
 
-{{ S.hero("What makes a rule a function, how to use function notation, and how to find the domain and range: from a graph, from a formula and in a real context.") }}
+{{ S.hero("A function gives one output for each input. This lesson checks whether a rule is a function, uses function notation, and finds the domain and the range from a graph, from a formula and from a context.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Is it a function? Lists, equations and graphs", syllabus="5p.s6.AN01", checks=("is_function",),
-               graph=("explorer", "vline", "s6_m5_f1"),
-               caption="Move the vertical line across the graph and count the meeting points. Switch graphs: a graph shows a function of <i>x</i> only if no vertical line meets it more than once.", open=True) %}
+{% call S.idea(1, "Is it a function? Lists, equations and graphs", syllabus="5p.s6.AN01", checks=("is_function",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S4 and S5 functions such as lines and parabolas were given by a formula. In S6 they also come as lists, equations or graphs, and not every one of these is a function.</p></div>
+  {{ S.graph("explorer", "vline", "s6_m5_f1", "Move the vertical line across the graph and count the meeting points. Switch graphs: a graph shows a function of <i>x</i> only if no vertical line meets it more than once.") }}
   <ul>
   <li>A <b>function</b> gives <b>exactly one</b> output <i>y</i> for every input <i>x</i>.</li>
   <li>If you are given a list of pairs, check that no <i>x</i>-value appears twice with different <i>y</i>-values.</li>
@@ -36,9 +37,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "Function notation: finding f(3), f(a + 1) and solving f(x) = k", syllabus="5p.s6.AN01", checks=("notation",),
-               graph=("explorer", "machine", "s6_m5_f1"),
-               caption="Change the input <i>a</i> and watch the rule act on it, in brackets. Then compare <i>f</i>(<i>a</i> + 1) with <i>f</i>(<i>a</i>) + 1: they are different.") %}
+{% call S.idea(2, "Function notation: finding f(3), f(a + 1) and solving f(x) = k", syllabus="5p.s6.AN01", checks=("notation",)) %}
+  <div class="s67-why" data-origin="added"><p>Questions about functions are written in function notation. Reading it correctly is the first step of almost every calculation.</p></div>
+  {{ S.graph("explorer", "machine", "s6_m5_f1", "Change the input <i>a</i> and watch the rule act on it, in brackets. Then compare <i>f</i>(<i>a</i> + 1) with <i>f</i>(<i>a</i>) + 1: they are different.") }}
   <ul>
   <li><i>f</i>(<i>x</i>) means the value of the function <i>f</i> at <i>x</i>: the output when the input is <i>x</i>. Think of a machine: put in <i>x</i>, apply the rule, get <i>f</i>(<i>x</i>).</li>
   <li>If you are asked to find <i>f</i>(3), <i>f</i>(−2) or <span style="white-space:nowrap"><i>f</i>(<i>a</i> + 1)</span>, replace every <i>x</i> in the rule by the number or the expression, <b>in brackets</b>, then simplify.</li>
@@ -62,9 +63,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "Domain and range from a graph", syllabus="5p.s6.AN02", checks=("graph_domain_range",),
-               graph=("explorer", "domrange", "s6_m5_f1"),
-               caption="Move the ends <i>p</i> and <i>q</i> of the graph and switch the end dots between filled and open. Notice that the lowest point can be in the middle, not at an end.") %}
+{% call S.idea(3, "Domain and range from a graph", syllabus="5p.s6.AN02", checks=("graph_domain_range",)) %}
+  <div class="s67-why" data-origin="added"><p>Before using a function, you need to know which inputs it accepts and which outputs it can give. A graph shows both at a glance.</p></div>
+  {{ S.graph("explorer", "domrange", "s6_m5_f1", "Move the ends <i>p</i> and <i>q</i> of the graph and switch the end dots between filled and open. Notice that the lowest point can be in the middle, not at an end.") }}
   <ul>
   <li>The <b>domain</b> is the set of <i>x</i>-values the function uses. On a graph, read it on the <i>x</i>-axis, from the leftmost to the rightmost point.</li>
   <li>The <b>range</b> is the set of <i>y</i>-values the graph actually reaches. Read it on the <i>y</i>-axis, from the lowest to the highest point.</li>
@@ -87,9 +88,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "The domain from a formula", syllabus="5p.s6.AN02", checks=("domain_formula",),
-               graph=("explorer", "domtest", "s6_m5_f1"),
-               caption="Choose a formula and move <i>x</i> along the number line. The readout says whether <i>f</i>(<i>x</i>) can be calculated, and why not. Watch the end points: filled means included, open means excluded.") %}
+{% call S.idea(4, "The domain from a formula", syllabus="5p.s6.AN02", checks=("domain_formula",)) %}
+  <div class="s67-why" data-origin="added"><p>Without a graph, the formula itself shows which inputs it cannot accept.</p></div>
+  {{ S.graph("explorer", "domtest", "s6_m5_f1", "Choose a formula and move <i>x</i> along the number line. The readout says whether <i>f</i>(<i>x</i>) can be calculated, and why not. Watch the end points: filled means included, open means excluded.") }}
   <ul>
   <li>If no domain is given, the domain is every <i>x</i> for which the formula can be calculated.</li>
   <li>Two things stop the calculation: the square root of a negative number, and dividing by 0.</li>
@@ -118,9 +119,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(5, "The range from a formula", syllabus="5p.s6.AN02", checks=("range_formula",),
-               graph=("explorer", "rangeform", "s6_m5_f1"),
-               caption="Choose a type of formula and move <i>h</i> and <i>k</i>. The thick bar on the <i>y</i>-axis shows the range: see where it starts, and which value is left out.") %}
+{% call S.idea(5, "The range from a formula", syllabus="5p.s6.AN02", checks=("range_formula",)) %}
+  <div class="s67-why" data-origin="added"><p>The outputs of a formula are harder to find than its inputs, because a formula is written to work out <i>y</i> from <i>x</i>, not the other way round.</p></div>
+  {{ S.graph("explorer", "rangeform", "s6_m5_f1", "Choose a type of formula and move <i>h</i> and <i>k</i>. The thick bar on the <i>y</i>-axis shows the range: see where it starts, and which value is left out.") }}
   <ul>
   <li>If you are asked for the range of a formula, think about the shape of its graph. A quick sketch helps.</li>
   <li>For a quadratic, find the vertex (complete the square): its <i>y</i>-coordinate is the smallest value when <span style="white-space:nowrap"><i>a</i> &gt; 0</span> and the largest value when <span style="white-space:nowrap"><i>a</i> &lt; 0</span>.</li>
@@ -143,9 +144,9 @@
 {% endcall %}
 
 {#- sheet key idea 6 -#}
-{% call S.idea(6, "Functions as models: the domain from the context", syllabus="5p.s6.AN01 5p.s6.AN02", checks=("context_domain",),
-               graph=("explorer", "rect", "s6_m5_f1"),
-               caption="Change the side <i>x</i> of a rectangle with perimeter 12 cm. The formula works for every <i>x</i>, but only sides between 0 and 6 make sense. The area is largest for a square.") %}
+{% call S.idea(6, "Functions as models: the domain from the context", syllabus="5p.s6.AN01 5p.s6.AN02", checks=("context_domain",)) %}
+  <div class="s67-why" data-origin="added"><p>Functions often model real situations, such as the area of a garden fenced with a fixed length of fence.</p></div>
+  {{ S.graph("explorer", "rect", "s6_m5_f1", "Change the side <i>x</i> of a rectangle with perimeter 12 cm. The formula works for every <i>x</i>, but only sides between 0 and 6 make sense. The area is largest for a square.") }}
   <ul>
   <li>In a word problem, the formula may work for every <i>x</i>, but only some <i>x</i> make sense: a length or a time cannot be negative.</li>
   <li>If you are asked for the domain in the context, write a condition for each quantity (for example, each side must be positive), then solve them together.</li>

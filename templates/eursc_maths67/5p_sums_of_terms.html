@@ -1,5 +1,6 @@
 {#- 5p_sums_of_terms: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M5_Q2_Sums_Consecutive_Terms_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,12 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-teal s67-alt-red">
 
-{{ S.hero("Adding up the terms of a sequence: sigma notation, the sums of arithmetic and geometric sequences, the limit of the sums of a geometric sequence, and totals in real situations such as savings plans.") }}
+{{ S.hero("This lesson adds up the terms of a sequence. It writes sums with Σ, finds the sums of arithmetic and geometric sequences and their limit, and uses them for totals such as savings plans.") }}
 
 {#- sheet key idea 1 -#}
-{% call S.idea(1, "Sigma notation: reading and writing a sum", syllabus="5p.s7.AL07", checks=("count_terms",),
-               graph=("explorer", "sigma", "s7_m5_q2"),
-               caption="Choose a formula for the terms and move <i>p</i> and <i>m</i>, the first and the last value of <i>k</i>. Each box is one term. Count the terms with <i>m</i> − <i>p</i> + 1 and check the sum.", open=True) %}
+{% call S.idea(1, "Sigma notation: reading and writing a sum", syllabus="5p.s7.AL07", checks=("count_terms",), open=True) %}
+  <div class="s67-why" data-origin="added"><p>In S6 you met the symbol Σ in the binomial theorem. Here it shortens sums of the terms of a sequence, which are long to write out when there are many terms.</p></div>
+  {{ S.graph("explorer", "sigma", "s7_m5_q2", "Choose a formula for the terms and move <i>p</i> and <i>m</i>, the first and the last value of <i>k</i>. Each box is one term. Count the terms with <i>m</i> − <i>p</i> + 1 and check the sum.") }}
   <ul>
   <li>A sum of consecutive terms can be written with the Greek capital letter sigma, Σ. Under the Σ is the first value of <i>k</i>, on top the last value, and after it the formula <i>u</i><sub><i>k</i></sub> for the terms (box).</li>
   <li>If you are asked how many terms a sum has, take the last value of <i>k</i>, subtract the first and add 1 (box).</li>
@@ -39,9 +40,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(2, "The sum of consecutive terms of an arithmetic sequence", syllabus="5p.s7.AL07", checks=("arith_sum",),
-               graph=("explorer", "arsum", "s7_m5_q2"),
-               caption="Move the first term <i>u</i><sub>1</sub>, the common difference <i>d</i> and the number of terms <i>n</i>. Then choose \"add the copy upside down\": every column is first term + last term, so twice the sum is <i>n</i> × (first term + last term).") %}
+{% call S.idea(2, "The sum of consecutive terms of an arithmetic sequence", syllabus="5p.s7.AL07", checks=("arith_sum",)) %}
+  <div class="s67-why" data-origin="added"><p>Write the sum twice, the second time backwards. Each column then adds the first and the last term, so twice the sum is the number of terms times (first term + last term).</p></div>
+  {{ S.graph("explorer", "arsum", "s7_m5_q2", "Move the first term <i>u</i><sub>1</sub>, the common difference <i>d</i> and the number of terms <i>n</i>. Then choose \"add the copy upside down\": every column is first term + last term, so twice the sum is <i>n</i> × (first term + last term).") }}
   <ul>
   <li>The sum of consecutive terms of an arithmetic sequence is the number of terms times the average of the first and the last term (box).</li>
   <li>If you are asked for a sum like 3 + 7 + 11 + … + 99: <b>Step 1:</b> find the common difference <i>d</i>. <b>Step 2:</b> find which term the last number is: solve first term + (<i>n</i> − 1)<i>d</i> = last term for <i>n</i>. This <i>n</i> is the number of terms. <b>Step 3:</b> use the formula in the box.</li>
@@ -73,9 +74,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(3, "The sum of consecutive terms of a geometric sequence", syllabus="5p.s7.AL07", checks=("geom_sum",),
-               graph=("explorer", "geosum", "s7_m5_q2"),
-               caption="Move the first term <i>u</i><sub>1</sub>, the common ratio <i>q</i> and the target. The dots are the sums <i>S</i><sub><i>n</i></sub>. The readout uses the formula and logarithms to find the first <i>n</i> for which the sum passes the target.") %}
+{% call S.idea(3, "The sum of consecutive terms of a geometric sequence", syllabus="5p.s7.AL07", checks=("geom_sum",)) %}
+  <div class="s67-why" data-origin="added"><p>Multiplying a geometric sum by <i>q</i> moves every term one place along. Subtracting the two sums cancels all the terms in the middle, and this gives the formula.</p></div>
+  {{ S.graph("explorer", "geosum", "s7_m5_q2", "Move the first term <i>u</i><sub>1</sub>, the common ratio <i>q</i> and the target. The dots are the sums <i>S</i><sub><i>n</i></sub>. The readout uses the formula and logarithms to find the first <i>n</i> for which the sum passes the target.") }}
   <ul>
   <li>For a geometric sequence with common ratio <i>q</i> (not 1), use the formula in the box. You need the first term, <i>q</i> and the number of terms <i>n</i>.</li>
   <li>If <i>q</i> is greater than 1, the second form in the box avoids negative signs. If <i>q</i> = 1, every term is the same, so the sum is <i>n</i> × first term.</li>
@@ -104,9 +105,9 @@
 {% endcall %}
 
 {#- sheet key idea 4 -#}
-{% call S.idea(4, "The limit of the sums of a geometric sequence", syllabus="5p.s7.AL07 5p.s7.AL06", checks=("sum_limit",),
-               graph=("explorer", "geolim", "s7_m5_q2"),
-               caption="Move <i>q</i> and <i>n</i> and watch the sums <i>S</i><sub><i>n</i></sub>. When <i>q</i> is between −1 and 1 they get closer and closer to the dashed line, first term ÷ (1 − <i>q</i>). Try <i>q</i> = 1, <i>q</i> = −1 and values beyond: then the sums have no finite limit.") %}
+{% call S.idea(4, "The limit of the sums of a geometric sequence", syllabus="5p.s7.AL07 5p.s7.AL06", checks=("sum_limit",)) %}
+  <div class="s67-why" data-origin="added"><p>When −1 &lt; <i>q</i> &lt; 1, each term is the one before times <i>q</i>, so the terms shrink by a fixed factor. In \(\frac{1}{2}+\frac{1}{4}+\frac{1}{8}+\cdots\) each term fills half the gap left to 1, so the sums close in on 1 without passing it.</p></div>
+  {{ S.graph("explorer", "geolim", "s7_m5_q2", "Move <i>q</i> and <i>n</i> and watch the sums <i>S</i><sub><i>n</i></sub>. When <i>q</i> is between −1 and 1 they get closer and closer to the dashed line, first term ÷ (1 − <i>q</i>). Try <i>q</i> = 1, <i>q</i> = −1 and values beyond: then the sums have no finite limit.") }}
   <ul>
   <li>The sums <i>S</i><sub>1</sub>, <i>S</i><sub>2</sub>, <i>S</i><sub>3</sub>, … form a new sequence: <i>S</i><sub><i>n</i></sub> is the sum of the first <i>n</i> terms.</li>
   <li>If the common ratio <i>q</i> is between −1 and 1, <i>q</i><sup><i>n</i></sup> tends to 0. So the sums get closer and closer to first term ÷ (1 − <i>q</i>). This number is the limit of the sums (box).</li>
@@ -133,6 +134,7 @@
 
 {#- sheet key idea 5, first part (split, rubric: over 260 words) -#}
 {% call S.idea(5, "Totals over several periods: arithmetic or geometric?", syllabus="5p.s7.AL07 5p.s7.AL08", checks=("which_total",)) %}
+  <div class="s67-why" data-origin="added"><p>The two kinds of sum have different formulas, so deciding which kind you have is the first step.</p></div>
   <ul>
   <li>A total over several periods is a sum of consecutive terms. The same amount added each period gives an arithmetic sum; the same percentage each period gives a geometric sum (box).</li>
   <li>If you are asked when an arithmetic total and a geometric total compare (which is bigger, or when one first passes the other), make a table of values on the calculator and find the first period where the order changes.</li>
@@ -153,9 +155,9 @@
 {% endcall %}
 
 {#- sheet key idea 5, second part -#}
-{% call S.idea(6, "Savings plans: deposits that earn interest", syllabus="5p.s7.AL07 5p.s7.AL08", checks=("savings_total",),
-               graph=("explorer", "savings", "s7_m5_q2"),
-               caption="Move the deposit <i>P</i>, the rate <i>t</i> and the number of years <i>n</i>. Each bar is one deposit with its interest, the oldest on the left. The total is a geometric sum with first term <i>P</i> × <i>q</i>.") %}
+{% call S.idea(6, "Savings plans: deposits that earn interest", syllabus="5p.s7.AL07 5p.s7.AL08", checks=("savings_total",)) %}
+  <div class="s67-why" data-origin="added"><p>Each deposit stays in the account for a different number of periods, so each grows by a different power of <i>q</i>. Added together, their values form a geometric sum.</p></div>
+  {{ S.graph("explorer", "savings", "s7_m5_q2", "Move the deposit <i>P</i>, the rate <i>t</i> and the number of years <i>n</i>. Each bar is one deposit with its interest, the oldest on the left. The total is a geometric sum with first term <i>P</i> × <i>q</i>.") }}
   <ul>
   <li>A rate of <i>t</i> % per period gives the common ratio <i>q</i> = 1 + <i>t</i>/100 (see the lesson on arithmetic and geometric sequences). With a rate per month, <i>n</i> counts months.</li>
   <li>If you are asked for the value of a savings plan (the same deposit at the start of each period): <b>Step 1:</b> each deposit earns interest for the number of periods it stays in the account: write what the last and the first deposit are worth at the end. <b>Step 2:</b> the total is a geometric sum: find its first term, <i>q</i> and the number of terms. <b>Step 3:</b> use the formula of Key idea 3.</li>

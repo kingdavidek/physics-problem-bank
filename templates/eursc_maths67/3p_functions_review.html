@@ -1,5 +1,6 @@
 {#- 3p_functions_review: imported by scripts/eursc_maths67_import.py on 2026-11-28 from S7_M3_F1_Functions_Derivatives_Review_v2.html. Phase 4 (plan, section 18):
-    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added". -#}
+    Quick Checks from maths67_banks, syllabus lines on every section and card, additions marked data-origin="added".
+    2026-12-08 (plan, section 23): a why-paragraph per section added. -#}
 {% extends "base.html" %}
 {% import "partials/eursc_maths67_lesson.html" as S with context %}
 {% block title %}{{ topic_cfg.name }} – European School Mathematics{% endblock %}
@@ -7,11 +8,12 @@
 {% block content %}
 <div class="lesson-shell s67-lesson s67-acc-blue">
 
-{{ S.hero("The S6 tools you need in S7: reading a graph, rates of change, derivatives of polynomials, tangents, tables of variations and optimisation.") }}
+{{ S.hero("S7 builds on the tools of S6. This lesson lets you read a function from its graph, find rates of change, differentiate polynomials, find tangents and tables of variations, and solve optimisation problems.") }}
 
 {#- sheet key idea 1, first part (split, rubric: over 260 words) -#}
 {% call S.idea(1, "Reading a graph: domain, range, increasing and decreasing", syllabus="3p.s6.AN01 3p.s6.AN02", checks=("range_from_points",),
                open=True) %}
+  <div class="s67-why" data-origin="added"><p>S7 starts from the functions of S6. A graph already answers many questions about a function before any calculation is done.</p></div>
   <p>If you are given the graph of a function <i>f</i>, you can read:</p>
   <ul>
   <li>the <b>domain</b>: the <i>x</i>-values covered by the graph;</li>
@@ -34,9 +36,9 @@
 {% endcall %}
 
 {#- sheet key idea 1, second part -#}
-{% call S.idea(2, "The x-intercepts, the sign of f(x), and solving f(x) = k", syllabus="3p.s6.AN03 3p.s6.AN01", checks=("count_solutions",),
-               graph=("explorer", "readGraph", "s7_m3_f1"),
-               caption="Move <i>x</i> along the graph: it is green where <span style=\"white-space:nowrap\"><i>f</i>(<i>x</i>)</span> is positive and orange where it is negative. Move the line <span style=\"white-space:nowrap\"><i>y</i> = <i>k</i></span> and count the points where it cuts the graph. The blue bars show the domain and the range.") %}
+{% call S.idea(2, "The x-intercepts, the sign of f(x), and solving f(x) = k", syllabus="3p.s6.AN03 3p.s6.AN01", checks=("count_solutions",)) %}
+  <div class="s67-why" data-origin="added"><p>Many questions in S7, such as when a model reaches a value, come down to solving \(f(x) = k\) or finding where <i>f</i> is positive. A graph answers both.</p></div>
+  {{ S.graph("explorer", "readGraph", "s7_m3_f1", "Move <i>x</i> along the graph: it is green where <span style=\"white-space:nowrap\"><i>f</i>(<i>x</i>)</span> is positive and orange where it is negative. Move the line <span style=\"white-space:nowrap\"><i>y</i> = <i>k</i></span> and count the points where it cuts the graph. The blue bars show the domain and the range.") }}
   <p data-origin="added">From the graph of <i>f</i> you can also read:</p>
   <ul>
   <li>the <b>x-intercepts</b> (also called zeros): the <i>x</i>-values where the graph meets the <i>x</i>-axis. They are the solutions of <span style="white-space:nowrap"><i>f</i>(<i>x</i>) = 0</span>;</li>
@@ -60,9 +62,9 @@
 {% endcall %}
 
 {#- sheet key idea 2 -#}
-{% call S.idea(3, "Average rate of change and rate of change at a point", syllabus="3p.s6.AN05 3p.s6.AN10", checks=("average_speed",),
-               graph=("explorer", "twoPoints", "s7_m3_f1"),
-               caption="Move Q with <i>b</i>: the readout gives the average rate of change, the slope of the line PQ. Move Q close to P: the line PQ gets close to the dashed tangent at P, whose slope is <span style=\"white-space:nowrap\"><i>f</i>′(<i>a</i>)</span>.") %}
+{% call S.idea(3, "Average rate of change and rate of change at a point", syllabus="3p.s6.AN05 3p.s6.AN10", checks=("average_speed",)) %}
+  <div class="s67-why" data-origin="added"><p>Most models in S7 describe a quantity that changes, such as a population or a distance. Its rate of change says how fast it changes.</p></div>
+  {{ S.graph("explorer", "twoPoints", "s7_m3_f1", "Move Q with <i>b</i>: the readout gives the average rate of change, the slope of the line PQ. Move Q close to P: the line PQ gets close to the dashed tangent at P, whose slope is <span style=\"white-space:nowrap\"><i>f</i>′(<i>a</i>)</span>.") }}
   <ul>
   <li>If you are asked for the <b>average rate of change</b> of <i>f</i> from <span style="white-space:nowrap"><i>x</i> = <i>a</i></span> to <span style="white-space:nowrap"><i>x</i> = <i>b</i></span>, divide the change in <i>f</i> by the change in <i>x</i> (formula in the box). On the graph, it is the <b>slope</b> of the line through the two points <span style="white-space:nowrap">(<i>a</i>, <i>f</i>(<i>a</i>))</span> and <span style="white-space:nowrap">(<i>b</i>, <i>f</i>(<i>b</i>))</span>. The slope is also called the gradient.</li>
   <li>If you are asked for the <b>rate of change at one point</b> <span style="white-space:nowrap"><i>x</i> = <i>a</i></span>, use the derivative: <span style="white-space:nowrap"><i>f</i>′(<i>a</i>)</span> is the slope of the tangent at that point (Key idea 4).</li>
@@ -83,9 +85,9 @@
 {% endcall %}
 
 {#- sheet key idea 3 -#}
-{% call S.idea(4, "Differentiating polynomials and the equation of a tangent", syllabus="3p.s6.AN16 3p.s6.AN18", checks=("tangent_equation",),
-               graph=("explorer", "tangentTrace", "s7_m3_f1"),
-               caption="Move <i>a</i> along the curve: the readout gives the slope <span style=\"white-space:nowrap\"><i>f</i>′(<i>a</i>)</span> and the equation of the tangent. The orange dot plots the slope, and it draws the graph of <span style=\"white-space:nowrap\"><i>f</i>′</span>. Notice that <span style=\"white-space:nowrap\"><i>f</i>′(<i>a</i>) = 0</span> where the tangent is horizontal.") %}
+{% call S.idea(4, "Differentiating polynomials and the equation of a tangent", syllabus="3p.s6.AN16 3p.s6.AN18", checks=("tangent_equation",)) %}
+  <div class="s67-why" data-origin="added"><p>Rates of change at a point and tangents need the derivative. For a polynomial it comes from two short rules.</p></div>
+  {{ S.graph("explorer", "tangentTrace", "s7_m3_f1", "Move <i>a</i> along the curve: the readout gives the slope <span style=\"white-space:nowrap\"><i>f</i>′(<i>a</i>)</span> and the equation of the tangent. The orange dot plots the slope, and it draws the graph of <span style=\"white-space:nowrap\"><i>f</i>′</span>. Notice that <span style=\"white-space:nowrap\"><i>f</i>′(<i>a</i>) = 0</span> where the tangent is horizontal.") }}
   <ul>
   <li>The derivative <span style="white-space:nowrap"><i>f</i>′(<i>x</i>)</span> gives the slope of the tangent at every <i>x</i>. If you are asked to differentiate a polynomial, differentiate term by term with the rules in the box.</li>
   <li>If you are asked for the equation of the tangent at <span style="white-space:nowrap"><i>x</i> = <i>a</i></span>:</li>
@@ -112,9 +114,9 @@
 {% endcall %}
 
 {#- sheet key idea 4, first part (split, rubric: over 260 words) -#}
-{% call S.idea(5, "Where f increases or decreases: the table of variations", syllabus="3p.s6.AN20 3p.s6.AN21", checks=("local_max",),
-               graph=("explorer", "tableVar", "s7_m3_f1"),
-               caption="Move <i>x</i> from left to right: the graph is green where <span style=\"white-space:nowrap\"><i>f</i>′</span> is positive (<i>f</i> increasing) and orange where <span style=\"white-space:nowrap\"><i>f</i>′</span> is negative (<i>f</i> decreasing), and the table of variations fills in. Then move the right end <i>b</i> of the interval [0, <i>b</i>]: the greatest and least values are ringed. Notice that they can be at an end point.") %}
+{% call S.idea(5, "Where f increases or decreases: the table of variations", syllabus="3p.s6.AN20 3p.s6.AN21", checks=("local_max",)) %}
+  <div class="s67-why" data-origin="added"><p>To sketch a function or find its turning points, you need to know where it goes up and where it goes down. The derivative tells you this without plotting points.</p></div>
+  {{ S.graph("explorer", "tableVar", "s7_m3_f1", "Move <i>x</i> from left to right: the graph is green where <span style=\"white-space:nowrap\"><i>f</i>′</span> is positive (<i>f</i> increasing) and orange where <span style=\"white-space:nowrap\"><i>f</i>′</span> is negative (<i>f</i> decreasing), and the table of variations fills in. Then move the right end <i>b</i> of the interval [0, <i>b</i>]: the greatest and least values are ringed. Notice that they can be at an end point.") }}
   <p>If you are asked where <i>f</i> is increasing or decreasing, or for its table of variations:</p>
   <ul>
   <li><b>Step 1:</b> differentiate and factorise <span style="white-space:nowrap"><i>f</i>′(<i>x</i>)</span>.</li>
@@ -140,6 +142,7 @@
 
 {#- sheet key idea 4, second part -#}
 {% call S.idea(6, "The greatest and least value on an interval", syllabus="3p.s6.AN21", checks=("greatest_on_interval",)) %}
+  <div class="s67-why" data-origin="added"><p>In a real problem <i>x</i> can only take some values, such as a length between 0 and 10 cm. The question is then the greatest or least value on that interval.</p></div>
   <ul>
   <li>If you are asked for the greatest or least value of <i>f</i> on an interval [<i>a</i>, <i>b</i>], also calculate <span style="white-space:nowrap"><i>f</i>(<i>a</i>)</span> and <span style="white-space:nowrap"><i>f</i>(<i>b</i>)</span> and compare them with the local maximum and minimum values: the greatest or least value can be at an end point.</li>
   </ul>
@@ -157,9 +160,9 @@
 {% endcall %}
 
 {#- sheet key idea 5 -#}
-{% call S.idea(7, "Optimisation: the largest or smallest value in a problem", syllabus="3p.s6.AN21", checks=("max_area",),
-               graph=("explorer", "openBox", "s7_m3_f1"),
-               caption="Move <i>x</i> to cut bigger squares from the card. The volume rises, is largest where the slope <span style=\"white-space:nowrap\"><i>V</i>′(<i>x</i>)</span> is 0, at <i>x</i> = 2 cm, and then falls.") %}
+{% call S.idea(7, "Optimisation: the largest or smallest value in a problem", syllabus="3p.s6.AN21", checks=("max_area",)) %}
+  <div class="s67-why" data-origin="added"><p>Many problems ask for the best choice: the largest box made from a card, or the lowest cost. The derivative finds it without trying every value.</p></div>
+  {{ S.graph("explorer", "openBox", "s7_m3_f1", "Move <i>x</i> to cut bigger squares from the card. The volume rises, is largest where the slope <span style=\"white-space:nowrap\"><i>V</i>′(<i>x</i>)</span> is 0, at <i>x</i> = 2 cm, and then falls.") }}
   <p>If you are asked for the largest or smallest possible value of a quantity (an area, a volume, a profit):</p>
   <ul>
   <li><b>Step 1:</b> draw a sketch, choose the variable <i>x</i> and give its possible values.</li>
@@ -182,6 +185,7 @@
 
 {#- sheet key idea 6 -#}
 {% call S.idea(8, "Choosing the right method", syllabus="3p.s6.AN01 3p.s6.AN03 3p.s6.AN05 3p.s6.AN18 3p.s6.AN20 3p.s6.AN21", checks=("which_method",)) %}
+  <div class="s67-why" data-origin="added"><p>An exam question often mixes these tools. The table matches each kind of question with the key idea that answers it.</p></div>
   <div class="s67-key">
   <table class="s67-data" style="width:100%"><tbody>
   <tr><th>If you are asked …</th><th>use</th></tr>

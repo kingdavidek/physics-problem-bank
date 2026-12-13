@@ -4,6 +4,16 @@ from generators.eursc.maths67_banks import mcq
 SLUG = '3p_rate_of_change'
 
 ITEMS = (
+    # section 1, added 2026-12-08 (what a rate of change is)
+    mcq('rate_meaning', 'foundational',
+        r'A cup of tea cools at a steady rate from 80 °C to 60 °C in 10 minutes. What is the rate of change of its temperature?',
+        (r'\(2\) °C per minute', r'\(-20\) °C per minute', r'\(-2\) °C per minute', r'\(-0.5\) °C per minute'), 2,
+        r'\(\dfrac{60-80}{10-0} = -2\) °C per minute: negative, because the temperature goes down.',
+        notes={0: 'The temperature goes down, so the rate of change is negative.',
+               1: 'That is the change in temperature: divide it by the change in time, 10 minutes.',
+               3: 'Divide the change in temperature by the change in time, not the other way round.'},
+        truth='(60 - 80)/(10 - 0)', values=('2', '-20', '-2', '-1/2'),
+        wrong={0: '(80 - 60)/10', 1: '60 - 80', 3: '10/(60 - 80)'}, quick=True),
     mcq('average_rate', 'foundational', r'Find the average rate of change of \(f(x) = x^2 - 2x\) on \([1,~4]\).',
         (r'\(9\)', r'\(3\)', r'\(\tfrac{7}{3}\)', r'\(-3\)'), 1,
         r'\(f(4) = 8\) and \(f(1) = -1\), so \(\dfrac{8 - (-1)}{4 - 1} = \dfrac{9}{3} = 3\).',
